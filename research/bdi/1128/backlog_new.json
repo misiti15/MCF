@@ -1,0 +1,37 @@
+[
+ {
+  "id": "mh-1128-brake-queue-k6-priority",
+  "title": "Burst-brake queue priority: when BRAKE-BURST binds (30 entries per setup per 10 min), keep the lots the K6 09:50 big-mover ranker scores highest instead of first-come",
+  "category": "risk",
+  "status": "idea",
+  "configs_tried": 0,
+  "tags": [
+   "move-hunt",
+   "bdi1128",
+   "brake",
+   "execution",
+   "k6"
+  ],
+  "mechanism": "BRAKE-BURST (from 11-23) drops entries in arrival order once a setup has 30 in 10 minutes. The K6 ranker (MOVEHUNT_1127; 4 of 34 big movers in its 09:50 top 20 on 11-27, ~10x chance) ranks which names are likely to keep moving. Falsified if the K6-kept lots do no better than the arrival-order lots on the same brake events after costs, or the effect is 1-2 days.",
+  "hypothesis": "Move Hunt 11-23..11-27: the brake skipped 5 of the week's 200 big movers (11-25 ZBRA; 11-27 VRTX, MO, HONA, PANW, all long). Choosing which lots survive the brake by mover rank keeps the same trade count and moves capture toward the big movers.",
+  "test_needed": "Paired what-if on the journals' run-2 'burst brake' skips vs the lots taken in the same brake windows (same count kept, K6 rank vs arrival order), costs in (LR8), per account and per setup, w/o best day; then the 2-year lab list replay of brake windows. No live change; Testing D's 11-25 GEN-261027-10 brake cost (+287R blocked) is the case to explain.",
+  "notes": "Filed from the BD&I Saturday Move Hunt scan (research/bdi/1128/scan/NOTES.md); untested."
+ },
+ {
+  "id": "gb-1128-stopcluster-breakeven",
+  "title": "SCB: after a setup's 3rd stop in 10 min, move its open lots marked >= +0.25R / +0.50R to a breakeven stop (no entries blocked)",
+  "category": "exit",
+  "status": "parked",
+  "configs_tried": 2,
+  "module": "research/bdi/1128/giveback/scb.py",
+  "tags": [
+   "giveback",
+   "bdi1128",
+   "remedy",
+   "breakeven",
+   "stop-cluster"
+  ],
+  "hypothesis": "Week 11-23..11-27 Primary give-back: 61% (-44.6R) was open winners stopped together (11-25 L3 basket). Protecting open winners only at a stop cluster should keep them without the cost of an unconditional breakeven.",
+  "notes": "Tested 2026-11-28 (research/bdi/1128/giveback, PLAN.md addendum pre-registered; live journals + per-poll marks 11-12..11-27, 11 sessions, 9 accounts, LR8; breakeven booked at -0.13R if a later poll marks <= 0). SCB-25: 409 lots touched, 112 booked at breakeven, dR +10.1R, w/o best day / w/o 11-25 -8.6R, winners cut 41 (10%, -41.2R), random-time control 60th pct, setups 20 better / 10 worse. SCB-50: dR +2.6R, w/o 11-25 -3.5R, 56th pct, 8 / 8. FAIL both. Polls 2-6 min apart (optimistic). Same family as the failed 11-19 exit classes."
+ }
+]

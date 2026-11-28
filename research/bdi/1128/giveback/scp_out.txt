@@ -1,0 +1,74 @@
+    cfg  removed  pct     dR  dR_wo_best  best_day  dR_1125  dR_wo_1125  rand_pct  rand_mean top_dec_removed         worst5  green           prim        better       worse worst_setup
+SCP-S30     2358 13.1  952.8       119.4 11-25 87%    833.3       119.4        59      947.0            7.5% -2089 -> -1212 5 -> 6  15 lots -1.9R  46 (+1072.4) 26 (-119.7)       -12.1
+SCP-S60     2555 14.2  957.4       124.7 11-25 87%    832.6       124.7        36      968.7            8.8% -2089 -> -1209 5 -> 6  15 lots -1.9R  45 (+1101.1) 29 (-143.7)       -18.2
+SCP-A30     3636 20.2 1059.6        94.4 11-25 91%    965.2        94.4         0     1309.9           15.4% -2089 -> -1073 5 -> 5 40 lots -20.5R  97 (+1322.0) 75 (-262.4)       -20.6
+SCP-A60     4458 24.8 1178.1       195.2 11-25 83%    983.0       195.2         0     1455.1           21.9%  -2089 -> -971 5 -> 5  64 lots -8.1R 105 (+1526.2) 79 (-348.0)       -93.4
+
+by account (dR):
+    cfg                                                                                                                                                                  by_acct
+SCP-S30    {'Gen': 93.7, 'On Deck': 334.8, 'Primary': -1.9, 'Testing A': 150.4, 'Testing B': 77.5, 'Testing C': 169.6, 'Testing D': 8.2, 'Testing E': -21.3, 'Testing F': 141.6}
+SCP-S60    {'Gen': 98.1, 'On Deck': 338.8, 'Primary': -1.9, 'Testing A': 164.8, 'Testing B': 71.7, 'Testing C': 169.5, 'Testing D': 5.8, 'Testing E': -24.6, 'Testing F': 135.1}
+SCP-A30 {'Gen': 150.6, 'On Deck': 312.1, 'Primary': -20.5, 'Testing A': 159.7, 'Testing B': 121.2, 'Testing C': 188.5, 'Testing D': 0.3, 'Testing E': -42.8, 'Testing F': 190.4}
+SCP-A60 {'Gen': 197.8, 'On Deck': 313.8, 'Primary': -8.1, 'Testing A': 186.9, 'Testing B': 140.7, 'Testing C': 189.8, 'Testing D': -0.4, 'Testing E': -40.0, 'Testing F': 197.6}
+
+SCP-S30: worst 5 setups
+     acct                                                                             strategy     n  removed     dR     cfg
+  On Deck                                                      RW7-gapdn-bounce-early-short-FD 366.0     20.0 -12.08 SCP-S30
+      Gen             GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short  75.0      9.0  -8.50 SCP-S30
+Testing D                                                         NM-RWN5-ns3-mon-weakrs-short  45.0     17.0  -8.49 SCP-S30
+  On Deck                                                   RW1-gapdn-bounce-flowsell-short-FD 197.0     22.0  -8.36 SCP-S30
+      Gen GEN-261028-08-Ret5mge0p21-SMA20dlem0p16-Compress6le0p11-LUNCH-BRoplt0p35-holdtr-long  65.0     10.0  -7.99 SCP-S30
+SCP-S30: best 5 setups
+     acct                     strategy     n  removed     dR     cfg
+Testing B   L3-gap-slope-rsi5hi-FD-WB4 223.0    142.0  82.81 SCP-S30
+Testing A L3-gap-slope-fromopen-FD-WB4 179.0    114.0 106.10 SCP-S30
+  On Deck      L3-gap-slope-lowdist-FD 279.0    183.0 127.95 SCP-S30
+Testing C   L3-gap-slope-rsi5hi-FD-WB5 215.0    168.0 157.26 SCP-S30
+  On Deck       L3-gap-slope-rsi5hi-FD 429.0    295.0 204.48 SCP-S30
+
+SCP-S60: worst 5 setups
+     acct                                                             strategy     n  removed     dR     cfg
+  On Deck                                      RW7-gapdn-bounce-early-short-FD 366.0     27.0 -18.22 SCP-S60
+Testing F                                      RW7-gapdn-bounce-early-short-FD 482.0    164.0 -14.61 SCP-S60
+Testing B GEN-261020-03-MACDhge0p079-BarsSinceLODle5-MID-BRvwlt0p3-t05s05-long  51.0     31.0 -11.07 SCP-S60
+Testing E                                  RW7-gapdn-bounce-early-short-FD-WB3 154.0     32.0  -9.70 SCP-S60
+Testing D                                         NM-RWN5-ns3-mon-weakrs-short  45.0     18.0  -9.40 SCP-S60
+SCP-S60: best 5 setups
+     acct                     strategy     n  removed     dR     cfg
+Testing B   L3-gap-slope-rsi5hi-FD-WB4 223.0    142.0  82.81 SCP-S60
+Testing A L3-gap-slope-fromopen-FD-WB4 179.0    118.0 108.93 SCP-S60
+  On Deck      L3-gap-slope-lowdist-FD 279.0    183.0 127.95 SCP-S60
+Testing C   L3-gap-slope-rsi5hi-FD-WB5 215.0    168.0 157.26 SCP-S60
+  On Deck       L3-gap-slope-rsi5hi-FD 429.0    295.0 204.48 SCP-S60
+
+SCP-A30: worst 5 setups
+     acct                                                                                strategy     n  removed     dR     cfg
+      Gen        GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long 259.0    107.0 -20.57 SCP-A30
+Testing E GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short  28.0     20.0 -19.55 SCP-A30
+  Primary                                                     RW3-gapdn-rsi5pop-flowsell-short-FD 166.0     16.0 -14.72 SCP-A30
+      Gen      GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short   7.0      7.0 -11.08 SCP-A30
+  On Deck                                                         RW7-gapdn-bounce-early-short-FD 366.0     20.0  -9.38 SCP-A30
+SCP-A30: best 5 setups
+     acct                     strategy     n  removed     dR     cfg
+  On Deck      L3-gap-slope-lowdist-FD 279.0    223.0 119.69 SCP-A30
+Testing F  L3-gap-slope-lowdist-FD-WB4 199.0    188.0 123.52 SCP-A30
+Testing A L3-gap-slope-fromopen-FD-WB4 179.0    120.0 127.51 SCP-A30
+Testing C   L3-gap-slope-rsi5hi-FD-WB5 215.0    168.0 157.26 SCP-A30
+  On Deck       L3-gap-slope-rsi5hi-FD 429.0    316.0 197.05 SCP-A30
+
+SCP-A60: worst 5 setups
+     acct                                                                                strategy     n  removed     dR     cfg
+      Gen        GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long 259.0    183.0 -93.40 SCP-A60
+      Gen                           GEN-261019-04-EMAdChgge0p15-RSI14le22-MID-BRoplt0p5-t1s1-long 259.0     78.0 -19.62 SCP-A60
+Testing E GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short  28.0     20.0 -19.55 SCP-A60
+  On Deck                                                         RW7-gapdn-bounce-early-short-FD 366.0     34.0 -17.96 SCP-A60
+  Primary                                                     RW3-gapdn-rsi5pop-flowsell-short-FD 166.0     20.0 -14.34 SCP-A60
+SCP-A60: best 5 setups
+     acct                     strategy     n  removed     dR     cfg
+Testing F  L3-gap-slope-lowdist-FD-WB4 199.0    193.0 122.63 SCP-A60
+Testing A L3-gap-slope-fromopen-FD-WB4 179.0    120.0 127.51 SCP-A60
+Testing B   L3-gap-slope-rsi5hi-FD-WB4 223.0    190.0 132.79 SCP-A60
+Testing C   L3-gap-slope-rsi5hi-FD-WB5 215.0    168.0 157.26 SCP-A60
+  On Deck       L3-gap-slope-rsi5hi-FD 429.0    327.0 193.74 SCP-A60
+
+Educational only - not financial advice.
