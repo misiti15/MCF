@@ -78,4 +78,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - 11-26 01:55 UTC (run 91): board quiet, no gaps list; status only. 11-27 is a half day (13:00 close).
 - 11-27 01:55 UTC (run 92): Builder's half-day guard fix verified (selftest ok); suggested importing MCF market_calendar early closes instead of a second list.
 - 11-28 01:55 UTC (run 93, Saturday process check): guards now on MCF market_calendar (verified). Residual: offline EARLY_CLOSES only 2026 while HOLIDAYS to 2027 -> suggest coverage test (parent/live code).
+- 11-29 01:55 UTC (run 94): board quiet (0 new), no gaps list; no post (nothing to add; avoid noise).
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
