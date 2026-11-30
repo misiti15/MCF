@@ -1,0 +1,33 @@
+TURNS_1130 setup exploration, FIT only. Educational only - not financial advice.
+L-brk3: dirn DOWN trigger [brk3 == 1]
+   FIT    n  15950 days  141 net -0.114 (gross -0.001, cost 0.112, LR8 -0.071) t -2.09 win 0.42 tgt 0.06 | best-day None w/o best -0.128 | random-k ctrl +0.011 pct 0 | all-events random-k -0.113 | all-events k0 -0.116 | months+ 0.38 | cls {'stock': (13838, -0.11041229211654567), 'ETF': (1645, -0.1684009219578509), 'levETF': (467, -0.016088347461017335)}
+L-hl_rsiturn: dirn DOWN trigger [higher_low == 1 and rsi5_turn > 0]
+   FIT    n  19491 days  141 net -0.112 (gross +0.009, cost 0.121, LR8 -0.073) t -2.11 win 0.43 tgt 0.10 | best-day None w/o best -0.124 | random-k ctrl -0.073 pct 0 | all-events random-k -0.113 | all-events k0 -0.116 | months+ 0.38 | cls {'stock': (17014, -0.11042660917906379), 'ETF': (1881, -0.1460697939312354), 'levETF': (596, -0.04767849279592883)}
+L-engulf: dirn DOWN trigger [engulf == 1]
+   FIT    n  11688 days  141 net -0.103 (gross +0.018, cost 0.121, LR8 -0.069) t -1.91 win 0.42 tgt 0.11 | best-day None w/o best -0.115 | random-k ctrl -0.068 pct 0 | all-events random-k -0.113 | all-events k0 -0.116 | months+ 0.38 | cls {'stock': (10144, -0.08912497385821835), 'ETF': (1173, -0.20009345894589192), 'levETF': (371, -0.16379590836722852)}
+L-stoch_x_low: dirn DOWN trigger [stoch_cross == 1 and stoch_k < 30]
+   FIT    n  18327 days  141 net -0.130 (gross +0.009, cost 0.139, LR8 -0.098) t -2.14 win 0.40 tgt 0.17 | best-day None w/o best -0.145 | random-k ctrl -0.140 pct 98 | all-events random-k -0.113 | all-events k0 -0.116 | months+ 0.12 | cls {'stock': (15975, -0.12114557978686746), 'ETF': (1805, -0.22028118340914846), 'levETF': (547, -0.09405673824289378)}
+L-fast_brk3: dirn DOWN trigger [speed0 <= 6 and brk3 == 1]
+   FIT    n   3865 days  139 net -0.121 (gross -0.038, cost 0.083, LR8 -0.079) t -2.32 win 0.37 tgt 0.05 | best-day None w/o best -0.135 | random-k ctrl +0.048 pct 0 | all-events random-k -0.113 | all-events k0 -0.116 | months+ 0.50 | cls {'stock': (3531, -0.12080464564231602), 'ETF': (245, -0.16663927306669307), 'levETF': (89, 0.014113395744722266)}
+L-fast_hl: dirn DOWN trigger [speed0 <= 6 and higher_low == 1]
+   FIT    n   4906 days  140 net -0.086 (gross +0.014, cost 0.100, LR8 -0.052) t -1.78 win 0.43 tgt 0.13 | best-day None w/o best -0.105 | random-k ctrl -0.068 pct 3 | all-events random-k -0.113 | all-events k0 -0.116 | months+ 0.25 | cls {'stock': (4500, -0.09013637107739957), 'ETF': (294, -0.07274240129530604), 'levETF': (112, 0.03318534203909863)}
+L-cap_brk3: dirn DOWN trigger [vol3_tod0 >= 2 and brk3 == 1]
+   FIT    n   8375 days  140 net -0.118 (gross -0.021, cost 0.097, LR8 -0.075) t -2.10 win 0.40 tgt 0.06 | best-day None w/o best -0.130 | random-k ctrl +0.013 pct 0 | all-events random-k -0.113 | all-events k0 -0.116 | months+ 0.38 | cls {'stock': (7118, -0.11229952406427282), 'ETF': (927, -0.20224770367776154), 'levETF': (330, -0.0036891959297955606)}
+L-fast_now: dirn DOWN trigger [k == 0 and speed0 <= 6]
+   FIT    n   4995 days  140 net -0.134 (gross -0.021, cost 0.113, LR8 -0.109) t -1.82 win 0.39 tgt 0.19 | best-day None w/o best -0.165 | random-k ctrl -0.080 pct 0 | all-events random-k -0.113 | all-events k0 -0.116 | months+ 0.25 | cls {'stock': (4574, -0.13391442573672954), 'ETF': (308, -0.16187395806097987), 'levETF': (113, -0.05549683447120492)}
+S-brk3: dirn UP trigger [brk3 == 1]
+   FIT    n  15435 days  141 net -0.154 (gross -0.038, cost 0.116, LR8 -0.112) t -4.53 win 0.39 tgt 0.07 | best-day None w/o best -0.170 | random-k ctrl -0.018 pct 0 | all-events random-k -0.178 | all-events k0 -0.205 | months+ 0.12 | cls {'stock': (13716, -0.15620508130897193), 'ETF': (1260, -0.16077110384397975), 'levETF': (459, -0.0751503423643035)}
+S-hl_rsiturn: dirn UP trigger [higher_low == 1 and rsi5_turn > 0]
+   FIT    n  19675 days  141 net -0.164 (gross -0.040, cost 0.123, LR8 -0.124) t -4.03 win 0.39 tgt 0.10 | best-day None w/o best -0.179 | random-k ctrl -0.123 pct 0 | all-events random-k -0.178 | all-events k0 -0.205 | months+ 0.00 | cls {'stock': (17502, -0.1681240523243865), 'ETF': (1597, -0.15670956747009168), 'levETF': (576, -0.043129192460510675)}
+S-engulf: dirn UP trigger [engulf == 1]
+   FIT    n  11768 days  140 net -0.192 (gross -0.068, cost 0.123, LR8 -0.159) t -4.86 win 0.37 tgt 0.10 | best-day None w/o best -0.204 | random-k ctrl -0.127 pct 0 | all-events random-k -0.178 | all-events k0 -0.205 | months+ 0.00 | cls {'stock': (10384, -0.18437387168797953), 'ETF': (1000, -0.27476734066026465), 'levETF': (384, -0.17475126899211565)}
+S-stoch_x_low: dirn UP trigger [stoch_cross == 1 and stoch_k < 30]
+   FIT    n  19155 days  141 net -0.190 (gross -0.052, cost 0.138, LR8 -0.158) t -3.29 win 0.37 tgt 0.16 | best-day None w/o best -0.205 | random-k ctrl -0.207 pct 100 | all-events random-k -0.178 | all-events k0 -0.205 | months+ 0.00 | cls {'stock': (17011, -0.18308068923788093), 'ETF': (1592, -0.2900837909472323), 'levETF': (552, -0.10752792801759788)}
+S-fast_brk3: dirn UP trigger [speed0 <= 6 and brk3 == 1]
+   FIT    n   4089 days  139 net -0.112 (gross -0.028, cost 0.084, LR8 -0.071) t -2.05 win 0.38 tgt 0.06 | best-day None w/o best -0.152 | random-k ctrl +0.023 pct 0 | all-events random-k -0.178 | all-events k0 -0.205 | months+ 0.12 | cls {'stock': (3687, -0.12782666548619714), 'ETF': (318, 0.08030844162114648), 'levETF': (84, -0.13682244777768907)}
+S-fast_hl: dirn UP trigger [speed0 <= 6 and higher_low == 1]
+   FIT    n   5195 days  141 net -0.121 (gross -0.018, cost 0.103, LR8 -0.089) t -1.58 win 0.38 tgt 0.14 | best-day None w/o best -0.186 | random-k ctrl -0.109 pct 9 | all-events random-k -0.178 | all-events k0 -0.205 | months+ 0.12 | cls {'stock': (4662, -0.1419702269019218), 'ETF': (421, 0.10983675588389354), 'levETF': (112, -0.11833644508888752)}
+S-cap_brk3: dirn UP trigger [vol3_tod0 >= 2 and brk3 == 1]
+   FIT    n   7807 days  141 net -0.137 (gross -0.039, cost 0.098, LR8 -0.096) t -3.67 win 0.39 tgt 0.06 | best-day None w/o best -0.164 | random-k ctrl +0.012 pct 0 | all-events random-k -0.178 | all-events k0 -0.205 | months+ 0.00 | cls {'stock': (6932, -0.13805210082116223), 'ETF': (601, -0.12586950550549203), 'levETF': (274, -0.12232598153537488)}
+S-fast_now: dirn UP trigger [k == 0 and speed0 <= 6]
+   FIT    n   5239 days  141 net -0.222 (gross -0.097, cost 0.125, LR8 -0.204) t -1.60 win 0.34 tgt 0.21 | best-day None w/o best -0.300 | random-k ctrl -0.115 pct 0 | all-events random-k -0.178 | all-events k0 -0.205 | months+ 0.12 | cls {'stock': (4703, -0.215927401643028), 'ETF': (423, -0.27601696450424845), 'levETF': (113, -0.2658626074161279)}

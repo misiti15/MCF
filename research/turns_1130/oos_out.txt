@@ -1,0 +1,329 @@
+TURNS_1130 stage 3: CHECK and T2 scored once (FIT shown for reference). Educational only - not financial advice.
+
+===== clock I DOWN
+FIT    events   20792 days  141 turn 0.289 against 0.286 neither 0.424 | LT gross +0.022 cost 0.103 net -0.081 (t -1.73) break-even hit 0.551
+         stock  n  18096 turn 0.291 LT net -0.082
+         ETF    n   2053 turn 0.274 LT net -0.093
+         levETF n    643 turn 0.303 LT net -0.005
+CHECK  events   44374 days  275 turn 0.238 against 0.257 neither 0.505 | LT gross +0.001 cost 0.097 net -0.095 (t -4.34) break-even hit 0.548
+         stock  n  38331 turn 0.242 LT net -0.090
+         ETF    n   4429 turn 0.219 LT net -0.139
+         levETF n   1614 turn 0.212 LT net -0.108
+T2     events   23558 days  426 turn 0.232 against 0.261 neither 0.507 | LT gross -0.015 cost 0.106 net -0.121 (t -4.95) break-even hit 0.553
+         stock  n  18666 turn 0.240 LT net -0.108
+         ETF    n   3877 turn 0.198 LT net -0.180
+         levETF n   1015 turn 0.206 LT net -0.145
+feature        or | FIT AUC | CHK AUC      t   top   lift  LTnet |  T2 AUC      t   top   lift  LTnet |  OOS t  mono C/T  mo% | stk/ETF/lev AUC (OOS)
+rsi2           +1 |   0.549 |   0.529   4.48 0.304 +0.066 -0.096 |   0.523   2.54 0.296 +0.065 -0.150 |   5.12  0.3/ 0.4   79 | 0.533/0.477/0.491
+rsi5           +1 |   0.539 |   0.527   3.20 0.315 +0.077 -0.083 |   0.518   1.94 0.306 +0.074 -0.131 |   3.74  0.1/ 0.3   73 | 0.530/0.471/0.511
+rsi14          +1 |   0.510 |   0.503   0.29 0.333 +0.095 -0.092 |   0.495  -0.53 0.312 +0.081 -0.143 |  -0.01  0.0/ 0.1   52 | 0.503/0.468/0.514
+rsi5_turn      +1 |   0.504 |   0.528   3.78 0.287 +0.048 -0.091 |   0.537   4.79 0.283 +0.051 -0.135 |   5.60  0.3/ 0.7   82 | 0.532/0.530/0.498
+vwap_dist      +1 |   0.520 |   0.481  -1.82 0.255 +0.017 -0.093 |   0.506   0.63 0.299 +0.067 -0.122 |  -1.32 -0.4/ 0.3   40 | 0.493/0.453/0.438
+vwap_reclaim   +1 |   0.513 |   0.508   6.25 0.415 +0.176 -0.092 |   0.508   6.01 0.439 +0.207 -0.141 |   8.33    -/   -   98 | 0.509/0.500/0.501
+vol_tod        +1 |   0.589 |   0.566   8.67 0.314 +0.076 -0.108 |   0.582   9.04 0.331 +0.100 -0.120 |  12.14  1.0/ 1.0  100 | 0.575/0.552/0.553
+vol3_tod       +1 |   0.606 |   0.580   9.51 0.355 +0.116 -0.091 |   0.596   9.77 0.361 +0.130 -0.111 |  13.19  1.0/ 1.0  100 | 0.591/0.547/0.560
+upvol6         +1 |   0.532 |   0.506   1.08 0.251 +0.013 -0.090 |   0.501   0.10 0.242 +0.011 -0.137 |   0.95  0.4/ 0.4   67 | 0.509/0.469/0.483
+lwick          +1 |   0.513 |   0.515   3.23 0.247 +0.009 -0.085 |   0.517   2.44 0.238 +0.007 -0.145 |   4.05  0.4/ 0.4   73 | 0.520/0.496/0.469
+engulf         +1 |   0.502 |   0.501   2.29 0.335 +0.097 -0.198 |   0.502   3.41 0.460 +0.228 -0.002 |   3.97    -/   -   83 | 0.502/0.500/0.500
+higher_low     +1 |   0.554 |   0.529   6.34 0.298 +0.060 -0.074 |   0.531   6.06 0.297 +0.065 -0.140 |   8.50    -/   -   98 | 0.534/0.498/0.488
+brk3           +1 |   0.501 |   0.501   2.67 0.443 +0.205 -0.062 |   0.502   3.25 0.533 +0.302 +0.070 |   3.92    -/   -   67 | 0.501/0.501/0.500
+macd_turn      -1 |   0.575 |   0.568   6.13 0.373 +0.135 -0.118 |   0.563   5.59 0.390 +0.158 -0.112 |   8.03  0.4/ 0.4  100 | 0.565/0.562/0.619
+bb_pctb        +1 |   0.569 |   0.535   4.20 0.333 +0.095 -0.074 |   0.528   3.13 0.313 +0.081 -0.129 |   5.19  0.4/ 0.2   82 | 0.539/0.493/0.484
+bb_reentry     +1 |   0.503 |   0.509   5.52 0.347 +0.109 -0.056 |   0.508   4.31 0.324 +0.093 -0.168 |   6.93    -/   -   89 | 0.509/0.502/0.505
+stoch_k        +1 |   0.578 |   0.541   5.88 0.326 +0.088 -0.092 |   0.546   4.93 0.343 +0.112 -0.135 |   7.65  0.6/ 0.6   85 | 0.550/0.498/0.481
+stoch_cross    +1 |   0.505 |   0.498  -0.88 0.233 -0.006 -0.106 |   0.505   1.49 0.245 +0.013 -0.113 |   0.21    -/   -   55 | 0.501/0.496/0.495
+stretch_atr    +1 |   0.614 |   0.603  11.41 0.383 +0.144 -0.119 |   0.605  11.81 0.388 +0.156 -0.132 |  15.53  1.0/ 1.0  100 | 0.608/0.561/0.605
+speed          -1 |   0.677 |   0.676  11.19 0.395 +0.157 -0.091 |   0.683  11.07 0.412 +0.180 -0.110 |  15.13  1.0/ 1.0  100 | 0.683/0.640/0.648
+tod            -1 |   0.655 |   0.665  10.38 0.388 +0.150 -0.076 |   0.674  10.23 0.400 +0.169 -0.102 |  14.04  1.0/ 1.0  100 | 0.675/0.614/0.633
+rs_spy         +1 |   0.536 |   0.515   1.42 0.280 +0.041 -0.101 |   0.500  -0.02 0.252 +0.020 -0.156 |   1.18  0.3/ 0.1   62 | 0.509/0.536/0.539
+gap            -1 |   0.583 |   0.503   0.19 0.279 +0.041 -0.043 |   0.509   0.74 0.274 +0.042 -0.130 |   0.49  0.4/ 0.3   55 | 0.506/0.511/0.471
+dist_open      +1 |   0.524 |   0.490  -1.29 0.283 +0.045 -0.070 |   0.471  -2.68 0.261 +0.029 -0.139 |  -2.60 -0.3/-0.4   24 | 0.479/0.514/0.494
+
+MODEL I_DOWN features ['speed', 'macd_turn', 'gap', 'rsi2']
+  lr   FIT    AUC 0.687 Brier 0.1876 (base 0.2057) | top-20% n   4159 turn 0.452 vs base 0.289 | LT gross +0.034 cost 0.106 net -0.072 t -1.17 best-day None w/o best -0.134 months+ 0.25
+  lr   CHECK  AUC 0.679 Brier 0.1700 (base 0.1815) | top-20% n   6109 turn 0.407 vs base 0.238 | LT gross -0.000 cost 0.105 net -0.105 t -3.22 best-day None w/o best -0.114 months+ 0.14285714285714285
+        calib (pred, actual) by decile: 0.09/0.07 0.13/0.10 0.17/0.15 0.21/0.19 0.25/0.21 0.29/0.25 0.33/0.29 0.36/0.33 0.40/0.38 0.47/0.42
+  lr   T2     AUC 0.686 Brier 0.1657 (base 0.1780) | top-20% n   3018 turn 0.416 vs base 0.232 | LT gross -0.015 cost 0.111 net -0.126 t -3.62 best-day None w/o best -0.139 months+ 0.3333333333333333
+        calib (pred, actual) by decile: 0.08/0.06 0.12/0.08 0.16/0.16 0.20/0.18 0.24/0.18 0.28/0.24 0.31/0.27 0.35/0.33 0.40/0.39 0.47/0.42
+  tree FIT    AUC 0.687 Brier 0.1861 (base 0.2057) | top-20% n   4708 turn 0.464 vs base 0.289 | LT gross +0.088 cost 0.100 net -0.011 t -0.16 best-day None w/o best -0.058 months+ 0.5
+  tree CHECK  AUC 0.652 Brier 0.1730 (base 0.1815) | top-20% n   6307 turn 0.345 vs base 0.238 | LT gross +0.045 cost 0.092 net -0.048 t -1.41 best-day None w/o best -0.066 months+ 0.35714285714285715
+        calib (pred, actual) by decile: 0.07/0.08 0.07/0.08 0.22/0.19 0.23/0.18 0.23/0.20 0.34/0.31 0.35/0.33 0.35/0.33 0.38/0.27 0.45/0.41
+  tree T2     AUC 0.655 Brier 0.1695 (base 0.1780) | top-20% n   2989 turn 0.327 vs base 0.232 | LT gross -0.033 cost 0.100 net -0.133 t -4.05 best-day None w/o best -0.139 months+ 0.14285714285714285
+        calib (pred, actual) by decile: 0.07/0.07 0.07/0.08 0.18/0.16 0.23/0.18 0.23/0.21 0.30/0.28 0.35/0.32 0.35/0.34 0.37/0.31 0.45/0.36
+
+===== clock I UP
+FIT    events   21610 days  141 turn 0.252 against 0.297 neither 0.451 | LT gross -0.056 cost 0.102 net -0.159 (t -3.18) break-even hit 0.551
+         stock  n  19132 turn 0.252 LT net -0.155
+         ETF    n   1845 turn 0.238 LT net -0.230
+         levETF n    633 turn 0.302 LT net -0.048
+CHECK  events   43271 days  275 turn 0.219 against 0.242 neither 0.539 | LT gross -0.010 cost 0.097 net -0.107 (t -6.35) break-even hit 0.549
+         stock  n  38131 turn 0.226 LT net -0.100
+         ETF    n   3518 turn 0.134 LT net -0.197
+         levETF n   1622 turn 0.228 LT net -0.097
+T2     events   23334 days  427 turn 0.225 against 0.241 neither 0.534 | LT gross -0.016 cost 0.105 net -0.122 (t -6.03) break-even hit 0.553
+         stock  n  18906 turn 0.232 LT net -0.113
+         ETF    n   3381 turn 0.183 LT net -0.158
+         levETF n   1047 turn 0.230 LT net -0.168
+feature        or | FIT AUC | CHK AUC      t   top   lift  LTnet |  T2 AUC      t   top   lift  LTnet |  OOS t  mono C/T  mo% | stk/ETF/lev AUC (OOS)
+rsi2           +1 |   0.522 |   0.536   5.15 0.281 +0.063 -0.109 |   0.534   4.11 0.284 +0.059 -0.120 |   6.56  0.3/ 0.2   89 | 0.539/0.490/0.488
+rsi5           +1 |   0.534 |   0.519   2.54 0.283 +0.064 -0.114 |   0.521   2.35 0.288 +0.063 -0.115 |   3.42  0.3/ 0.4   73 | 0.520/0.502/0.504
+rsi14          +1 |   0.546 |   0.478  -2.29 0.291 +0.072 -0.139 |   0.494  -0.53 0.340 +0.115 -0.080 |  -2.20  0.0/ 0.1   33 | 0.481/0.492/0.513
+rsi5_turn      +1 |   0.508 |   0.548   7.15 0.277 +0.059 -0.104 |   0.547   6.27 0.283 +0.058 -0.120 |   9.37  0.3/ 0.7   98 | 0.548/0.553/0.536
+vwap_dist      -1 |   0.500 |   0.496  -0.57 0.258 +0.040 -0.122 |   0.499  -0.12 0.257 +0.032 -0.152 |  -0.52  0.4/-0.1   46 | 0.498/0.510/0.521
+vwap_reclaim   +1 |   0.512 |   0.509   7.87 0.409 +0.190 -0.135 |   0.511   7.41 0.523 +0.298 +0.025 |  10.73    -/   -   95 | 0.510/0.504/0.505
+vol_tod        +1 |   0.589 |   0.575   9.14 0.313 +0.095 -0.117 |   0.597  10.23 0.334 +0.109 -0.134 |  13.21  1.0/ 1.0   96 | 0.587/0.531/0.531
+vol3_tod       +1 |   0.599 |   0.593  10.09 0.332 +0.114 -0.140 |   0.611  10.44 0.360 +0.135 -0.125 |  14.10  1.0/ 1.0  100 | 0.606/0.525/0.547
+upvol6         -1 |   0.500 |   0.495  -1.03 0.220 +0.002 -0.103 |   0.491  -1.31 0.225 -0.000 -0.122 |  -1.60  0.0/-0.4   35 | 0.491/0.514/0.539
+lwick          +1 |   0.535 |   0.517   3.93 0.227 +0.009 -0.121 |   0.525   4.28 0.246 +0.021 -0.116 |   5.71  0.8/ 0.8   86 | 0.522/0.512/0.461
+engulf         +1 |   0.501 |   0.502   4.26 0.403 +0.184 -0.096 |   0.501   1.87 0.329 +0.104 -0.243 |   4.64    -/   -   67 | 0.502/0.499/0.501
+higher_low     +1 |   0.559 |   0.533   7.01 0.277 +0.058 -0.127 |   0.527   5.21 0.283 +0.058 -0.136 |   8.70    -/   -   87 | 0.535/0.487/0.499
+brk3           +1 |   0.502 |   0.501   2.52 0.364 +0.145 -0.182 |   0.501   2.26 0.442 +0.217 -0.093 |   3.38    -/   -   65 | 0.501/0.500/0.501
+macd_turn      -1 |   0.565 |   0.544   5.76 0.359 +0.141 -0.152 |   0.562   5.83 0.419 +0.194 -0.106 |   8.12  0.7/ 0.7   90 | 0.547/0.572/0.571
+bb_pctb        +1 |   0.566 |   0.529   4.06 0.272 +0.053 -0.125 |   0.522   2.54 0.296 +0.071 -0.146 |   4.78  0.5/ 0.1   87 | 0.531/0.499/0.488
+bb_reentry     +1 |   0.505 |   0.514   6.91 0.337 +0.118 -0.114 |   0.513   6.53 0.368 +0.143 -0.068 |   9.22    -/   -   89 | 0.513/0.514/0.509
+stoch_k        +1 |   0.572 |   0.550   7.61 0.291 +0.073 -0.123 |   0.556   7.51 0.333 +0.108 -0.109 |  10.43  0.7/ 0.7   92 | 0.557/0.512/0.473
+stoch_cross    +1 |   0.504 |   0.506   2.91 0.236 +0.017 -0.099 |   0.507   2.19 0.244 +0.019 -0.107 |   3.64    -/   -   71 | 0.506/0.516/0.506
+stretch_atr    +1 |   0.603 |   0.602  11.91 0.364 +0.145 -0.138 |   0.612  11.73 0.416 +0.191 -0.099 |  16.29  1.0/ 1.0  100 | 0.609/0.556/0.571
+speed          -1 |   0.676 |   0.687  12.69 0.383 +0.165 -0.115 |   0.690  12.79 0.427 +0.202 -0.078 |  17.30  1.0/ 1.0  100 | 0.689/0.660/0.642
+tod            -1 |   0.649 |   0.683  11.99 0.375 +0.156 -0.113 |   0.689  12.14 0.422 +0.197 -0.068 |  16.39  1.0/ 1.0  100 | 0.684/0.686/0.639
+rs_spy         +1 |   0.503 |   0.480  -2.59 0.227 +0.008 -0.141 |   0.466  -2.79 0.202 -0.023 -0.171 |  -3.79 -0.4/-1.0   25 | 0.486/0.444/0.500
+gap            +1 |   0.537 |   0.476  -2.01 0.229 +0.010 -0.095 |   0.496  -0.26 0.299 +0.074 -0.071 |  -1.83 -0.3/ 0.3   31 | 0.477/0.522/0.536
+dist_open      +1 |   0.517 |   0.468  -4.28 0.240 +0.021 -0.134 |   0.457  -3.86 0.235 +0.010 -0.149 |  -5.76 -0.4/-0.4   11 | 0.466/0.436/0.487
+
+MODEL I_UP features ['speed', 'higher_low', 'stretch_atr', 'dist_open']
+  lr   FIT    AUC 0.690 Brier 0.1730 (base 0.1884) | top-20% n   4322 turn 0.452 vs base 0.252 | LT gross +0.016 cost 0.106 net -0.090 t -1.38 best-day None w/o best -0.158 months+ 0.125
+  lr   CHECK  AUC 0.688 Brier 0.1592 (base 0.1708) | top-20% n   6395 turn 0.394 vs base 0.219 | LT gross -0.031 cost 0.105 net -0.136 t -5.33 best-day None w/o best -0.140 months+ 0.14285714285714285
+        calib (pred, actual) by decile: 0.07/0.05 0.11/0.09 0.15/0.12 0.19/0.15 0.23/0.19 0.26/0.23 0.29/0.27 0.32/0.32 0.35/0.35 0.45/0.41
+  lr   T2     AUC 0.689 Brier 0.1621 (base 0.1744) | top-20% n   2794 turn 0.432 vs base 0.225 | LT gross +0.015 cost 0.110 net -0.095 t -3.97 best-day None w/o best -0.101 months+ 0.19047619047619047
+        calib (pred, actual) by decile: 0.07/0.05 0.10/0.11 0.13/0.15 0.17/0.15 0.20/0.19 0.23/0.24 0.27/0.24 0.30/0.32 0.34/0.38 0.44/0.43
+  tree FIT    AUC 0.689 Brier 0.1714 (base 0.1884) | top-20% n   7269 turn 0.399 vs base 0.252 | LT gross -0.033 cost 0.106 net -0.139 t -2.02 best-day None w/o best -0.187 months+ 0.125
+  tree CHECK  AUC 0.676 Brier 0.1603 (base 0.1708) | top-20% n  12822 turn 0.361 vs base 0.219 | LT gross -0.014 cost 0.103 net -0.117 t -4.73 best-day None w/o best -0.123 months+ 0.21428571428571427
+        calib (pred, actual) by decile: 0.10/0.07 0.10/0.09 0.15/0.12 0.18/0.17 0.22/0.22 0.22/0.22 0.28/0.22 0.33/0.33 0.33/0.34 0.46/0.41
+  tree T2     AUC 0.681 Brier 0.1621 (base 0.1744) | top-20% n   5809 turn 0.395 vs base 0.225 | LT gross +0.018 cost 0.109 net -0.091 t -3.46 best-day None w/o best -0.099 months+ 0.2857142857142857
+        calib (pred, actual) by decile: 0.10/0.08 0.10/0.09 0.13/0.13 0.16/0.16 0.20/0.21 0.22/0.22 0.24/0.25 0.31/0.30 0.33/0.38 0.44/0.43
+
+===== clock D DOWN
+FIT    events    7888 days  107 turn 0.497 against 0.369 neither 0.133 | LT gross +0.112 cost 0.092 net +0.021 (t 0.56) break-even hit 0.546
+         stock  n   6737 turn 0.492 LT net +0.017
+         ETF    n    814 turn 0.577 LT net +0.109
+         levETF n    337 turn 0.409 LT net -0.124
+CHECK  events   23249 days  271 turn 0.453 against 0.425 neither 0.122 | LT gross +0.003 cost 0.089 net -0.086 (t -2.97) break-even hit 0.545
+         stock  n  19282 turn 0.456 LT net -0.074
+         ETF    n   2845 turn 0.445 LT net -0.154
+         levETF n   1122 turn 0.422 LT net -0.130
+T2     events   12480 days  421 turn 0.461 against 0.421 neither 0.119 | LT gross +0.018 cost 0.092 net -0.074 (t -1.91) break-even hit 0.546
+         stock  n   9758 turn 0.460 LT net -0.066
+         ETF    n   2043 turn 0.471 LT net -0.095
+         levETF n    679 turn 0.434 LT net -0.125
+feature        or | FIT AUC | CHK AUC      t   top   lift  LTnet |  T2 AUC      t   top   lift  LTnet |  OOS t  mono C/T  mo% | stk/ETF/lev AUC (OOS)
+rsi2           -1 |   0.513 |   0.515   1.68 0.473 +0.020 -0.048 |   0.514   1.13 0.467 +0.007 -0.045 |   2.02  0.9/ 0.8   64 | 0.516/0.505/0.502
+rsi5           -1 |   0.508 |   0.510   1.18 0.469 +0.016 -0.049 |   0.483  -1.49 0.435 -0.026 -0.115 |   0.08  0.8/-0.9   51 | 0.506/0.472/0.471
+rsi14          +1 |   0.503 |   0.494  -0.58 0.466 +0.013 -0.085 |   0.522   1.86 0.509 +0.049 +0.037 |   0.54  0.0/ 0.9   44 | 0.499/0.528/0.526
+rsi5_turn      -1 |   0.511 |   0.522   1.98 0.466 +0.013 -0.109 |   0.515   1.28 0.467 +0.006 -0.092 |   2.35  0.9/ 0.7   62 | 0.522/0.510/0.501
+vwap_dist      +1 |   0.525 |   0.476  -2.04 0.433 -0.020 -0.133 |   0.515   0.89 0.497 +0.036 +0.023 |  -1.05 -0.9/ 0.5   42 | 0.485/0.500/0.540
+vwap_reclaim   +1 |   0.509 |   0.492  -1.43 0.432 -0.020 -0.132 |   0.513   1.52 0.494 +0.034 +0.022 |  -0.13    -/   -   45 | 0.496/0.507/0.528
+vol_tod        -1 |   0.505 |   0.484  -2.04 0.421 -0.032 -0.122 |   0.488  -1.16 0.443 -0.018 -0.049 |  -2.34 -0.9/-0.8   37 | 0.480/0.510/0.505
+vol3_tod       -1 |   0.506 |   0.492  -0.97 0.443 -0.010 -0.090 |   0.491  -0.92 0.452 -0.008 -0.054 |  -1.32 -0.7/-0.9   47 | 0.490/0.500/0.502
+upvol6         +1 |   0.514 |   0.499  -0.16 0.443 -0.009 -0.132 |   0.497  -0.34 0.457 -0.004 -0.057 |  -0.31 -0.5/-0.2   51 | 0.498/0.488/0.527
+lwick          +1 |   0.522 |   0.488  -1.18 0.417 -0.035 -0.157 |   0.516   1.05 0.510 +0.050 +0.040 |  -0.26 -0.7/ 0.3   38 | 0.494/0.509/0.535
+engulf         -1 |   0.500 |   0.500  -0.19   nan   +nan   +nan |   0.500   1.42   nan   +nan   +nan |   0.61    -/   -   12 | 0.500/0.500/0.500
+higher_low     -1 |   0.508 |   0.503   1.16   nan   +nan   +nan |   0.506   1.39   nan   +nan   +nan |   1.76    -/   -   73 | 0.505/0.500/0.502
+brk3           -1 |   0.503 |   0.500  -0.18   nan   +nan   +nan |   0.500   0.70   nan   +nan   +nan |   0.22    -/   -   51 | 0.500/0.500/0.497
+macd_turn      -1 |   0.515 |   0.522   1.93 0.477 +0.024 -0.071 |   0.521   1.71 0.497 +0.036 -0.030 |   2.53  0.9/ 0.9   70 | 0.525/0.506/0.511
+bb_pctb        +1 |   0.502 |   0.497  -0.31 0.460 +0.007 -0.082 |   0.529   2.35 0.501 +0.040 +0.007 |   1.14 -0.3/ 0.9   59 | 0.503/0.536/0.533
+bb_reentry     -1 |   0.500 |   0.500   0.60   nan   +nan   +nan |   0.500   1.42   nan   +nan   +nan |   1.20    -/   -   16 | 0.500/0.500/0.500
+stoch_k        +1 |   0.506 |   0.493  -0.82 0.459 +0.006 -0.083 |   0.543   3.18 0.509 +0.048 +0.035 |   1.40 -0.3/ 1.0   57 | 0.506/0.528/0.544
+stoch_cross    -1 |   0.501 |   0.500   0.39   nan   +nan   +nan |   0.501   0.92   nan   +nan   +nan |   0.89    -/   -   58 | 0.500/0.502/0.502
+stretch_atr    +1 |   0.501 |   0.521   2.76 0.476 +0.023 -0.062 |   0.503   0.38 0.458 -0.002 -0.099 |   2.53  0.9/ 0.1   73 | 0.519/0.495/0.499
+speed          +1 |   0.513 |   0.494  -0.66 0.440 -0.013 -0.102 |   0.464  -3.15 0.417 -0.044 -0.120 |  -2.30 -0.6/-0.9   46 | 0.483/0.492/0.466
+rs_spy         +1 |   0.530 |   0.529   3.06 0.487 +0.034 -0.042 |   0.504   0.35 0.463 +0.003 -0.085 |   2.75  1.0/ 0.4   83 | 0.518/0.547/0.539
+gap            -1 |   0.518 |   0.485  -1.01 0.432 -0.021 -0.130 |   0.501   0.05 0.455 -0.006 -0.061 |  -0.84 -0.7/ 0.2   54 | 0.490/0.497/0.478
+
+MODEL D_DOWN features ['lwick', 'upvol6', 'rsi2', 'vwap_reclaim']
+  lr   FIT    AUC 0.539 Brier 0.2487 (base 0.2500) | top-20% n   1578 turn 0.559 vs base 0.497 | LT gross +0.222 cost 0.094 net +0.128 t 2.07 best-day 0.26064379540821786 w/o best +0.099 months+ 0.8333333333333334
+  lr   CHECK  AUC 0.498 Brier 0.2510 (base 0.2478) | top-20% n   4050 turn 0.430 vs base 0.453 | LT gross -0.057 cost 0.089 net -0.146 t -3.44 best-day None w/o best -0.155 months+ 0.15384615384615385
+        calib (pred, actual) by decile: 0.44/0.44 0.46/0.46 0.47/0.45 0.48/0.46 0.49/0.46 0.50/0.46 0.51/0.47 0.52/0.47 0.53/0.45 0.56/0.42
+  lr   T2     AUC 0.518 Brier 0.2498 (base 0.2484) | top-20% n   2180 turn 0.481 vs base 0.461 | LT gross +0.069 cost 0.093 net -0.024 t -0.53 best-day None w/o best -0.035 months+ 0.47619047619047616
+        calib (pred, actual) by decile: 0.44/0.45 0.47/0.43 0.48/0.45 0.48/0.45 0.49/0.46 0.50/0.46 0.51/0.47 0.52/0.49 0.53/0.46 0.56/0.49
+  tree FIT    AUC 0.551 Brier 0.2475 (base 0.2500) | top-20% n   2740 turn 0.544 vs base 0.497 | LT gross +0.207 cost 0.092 net +0.116 t 2.83 best-day 0.20525335211223744 w/o best +0.098 months+ 1.0
+  tree CHECK  AUC 0.503 Brier 0.2518 (base 0.2478) | top-20% n   7823 turn 0.460 vs base 0.453 | LT gross +0.016 cost 0.089 net -0.074 t -2.16 best-day None w/o best -0.085 months+ 0.38461538461538464
+        calib (pred, actual) by decile: 0.42/0.46 0.45/0.44 0.45/0.45 0.50/0.45 0.50/0.45 0.50/0.45 0.51/0.45 0.52/0.47 0.54/0.46 0.58/0.45
+  tree T2     AUC 0.517 Brier 0.2506 (base 0.2484) | top-20% n   4282 turn 0.475 vs base 0.461 | LT gross +0.049 cost 0.093 net -0.043 t -1.00 best-day None w/o best -0.054 months+ 0.5238095238095238
+        calib (pred, actual) by decile: 0.42/0.45 0.45/0.47 0.46/0.40 0.50/0.45 0.50/0.48 0.50/0.47 0.51/0.44 0.52/0.47 0.54/0.48 0.57/0.49
+
+===== clock D UP
+FIT    events    9540 days  107 turn 0.408 against 0.462 neither 0.129 | LT gross -0.105 cost 0.092 net -0.198 (t -5.23) break-even hit 0.546
+         stock  n   7968 turn 0.412 LT net -0.180
+         ETF    n   1268 turn 0.374 LT net -0.315
+         levETF n    304 turn 0.438 LT net -0.176
+CHECK  events   22590 days  271 turn 0.440 against 0.452 neither 0.108 | LT gross -0.047 cost 0.091 net -0.137 (t -5.32) break-even hit 0.545
+         stock  n  18862 turn 0.432 LT net -0.148
+         ETF    n   2773 turn 0.469 LT net -0.100
+         levETF n    955 turn 0.508 LT net -0.030
+T2     events   12921 days  421 turn 0.419 against 0.468 neither 0.113 | LT gross -0.080 cost 0.093 net -0.173 (t -6.04) break-even hit 0.547
+         stock  n  10213 turn 0.418 LT net -0.171
+         ETF    n   2092 turn 0.411 LT net -0.191
+         levETF n    616 turn 0.458 LT net -0.143
+feature        or | FIT AUC | CHK AUC      t   top   lift  LTnet |  T2 AUC      t   top   lift  LTnet |  OOS t  mono C/T  mo% | stk/ETF/lev AUC (OOS)
+rsi2           -1 |   0.513 |   0.507   0.90 0.455 +0.015 -0.120 |   0.518   1.60 0.438 +0.019 -0.114 |   1.68  0.6/ 0.8   64 | 0.511/0.511/0.514
+rsi5           -1 |   0.525 |   0.514   1.74 0.468 +0.028 -0.117 |   0.509   0.79 0.393 -0.025 -0.222 |   1.86  0.8/ 0.4   62 | 0.514/0.508/0.507
+rsi14          -1 |   0.534 |   0.513   1.38 0.467 +0.027 -0.111 |   0.492  -0.63 0.402 -0.016 -0.212 |   0.72  0.8/-0.4   51 | 0.507/0.499/0.513
+rsi5_turn      -1 |   0.527 |   0.500   0.05 0.440 -0.000 -0.187 |   0.500  -0.04 0.408 -0.010 -0.220 |   0.02  0.1/-0.1   52 | 0.500/0.490/0.529
+vwap_dist      -1 |   0.520 |   0.505   0.50 0.443 +0.003 -0.180 |   0.483  -1.41 0.405 -0.014 -0.223 |  -0.40  0.9/-0.9   52 | 0.505/0.449/0.454
+vwap_reclaim   -1 |   0.508 |   0.502   0.41   nan   +nan   +nan |   0.488  -1.84   nan   +nan   +nan |  -0.61    -/   -   48 | 0.498/0.487/0.487
+vol_tod        +1 |   0.503 |   0.507   0.94 0.446 +0.006 -0.167 |   0.516   1.70 0.434 +0.016 -0.186 |   1.76  0.8/ 0.5   53 | 0.513/0.495/0.507
+vol3_tod       +1 |   0.507 |   0.504   0.56 0.441 +0.001 -0.163 |   0.514   1.46 0.425 +0.007 -0.191 |   1.30  0.1/ 0.7   42 | 0.511/0.487/0.510
+upvol6         +1 |   0.500 |   0.501   0.08 0.440 -0.001 -0.132 |   0.486  -1.47 0.401 -0.018 -0.207 |  -0.74 -0.3/-0.9   50 | 0.494/0.498/0.513
+lwick          -1 |   0.519 |   0.489  -1.26 0.418 -0.022 -0.187 |   0.479  -1.82 0.406 -0.013 -0.195 |  -2.10 -0.6/-0.6   38 | 0.493/0.446/0.432
+engulf         -1 |   0.500 |   0.500  -0.24   nan   +nan   +nan |   0.500   0.31   nan   +nan   +nan |   0.01    -/   -   12 | 0.500/0.500/0.500
+higher_low     -1 |   0.506 |   0.500   0.09   nan   +nan   +nan |   0.502   0.36   nan   +nan   +nan |   0.31    -/   -   49 | 0.502/0.491/0.507
+brk3           +1 |   0.501 |   0.502   1.98 0.617 +0.177 +0.161 |   0.500   0.41 0.448 +0.029 -0.230 |   1.96    -/   -   55 | 0.501/0.503/0.501
+macd_turn      -1 |   0.517 |   0.493  -0.78 0.447 +0.007 -0.145 |   0.517   1.39 0.442 +0.023 -0.137 |   0.19 -0.6/ 0.7   51 | 0.503/0.491/0.512
+bb_pctb        -1 |   0.531 |   0.504   0.50 0.448 +0.008 -0.162 |   0.501   0.08 0.423 +0.004 -0.175 |   0.44  0.6/-0.3   53 | 0.505/0.489/0.527
+bb_reentry     -1 |   0.500 |   0.500    nan   nan   +nan   +nan |   0.500    nan   nan   +nan   +nan |    nan    -/   -    0 | 0.500/0.500/0.500
+stoch_k        -1 |   0.519 |   0.506   0.70 0.463 +0.022 -0.111 |   0.485  -1.17 0.396 -0.023 -0.202 |  -0.21  0.7/-0.7   44 | 0.504/0.470/0.492
+stoch_cross    -1 |   0.501 |   0.500  -0.47   nan   +nan   +nan |   0.500  -0.50   nan   +nan   +nan |  -0.68    -/   -   45 | 0.500/0.498/0.501
+stretch_atr    +1 |   0.524 |   0.507   1.14 0.454 +0.014 -0.159 |   0.495  -0.69 0.409 -0.010 -0.207 |   0.59  0.9/-0.7   63 | 0.503/0.488/0.532
+speed          +1 |   0.511 |   0.511   1.21 0.455 +0.015 -0.100 |   0.470  -2.53 0.385 -0.034 -0.236 |  -0.58  0.8/-0.9   56 | 0.496/0.498/0.487
+rs_spy         +1 |   0.508 |   0.504   0.39 0.450 +0.010 -0.097 |   0.488  -1.24 0.394 -0.025 -0.209 |  -0.31  0.5/-0.9   65 | 0.495/0.511/0.506
+gap            -1 |   0.515 |   0.502   0.13 0.444 +0.004 -0.150 |   0.509   0.67 0.412 -0.007 -0.176 |   0.44 -0.3/ 0.4   49 | 0.499/0.512/0.536
+
+MODEL D_UP features ['rsi14', 'rsi5_turn', 'rs_spy', 'bb_pctb', 'brk3']
+  lr   FIT    AUC 0.547 Brier 0.2400 (base 0.2415) | top-20% n   1908 turn 0.455 vs base 0.408 | LT gross -0.017 cost 0.097 net -0.114 t -2.11 best-day None w/o best -0.145 months+ 0.0
+  lr   CHECK  AUC 0.508 Brier 0.2497 (base 0.2464) | top-20% n   3134 turn 0.460 vs base 0.440 | LT gross -0.053 cost 0.096 net -0.149 t -3.36 best-day None w/o best -0.162 months+ 0.23076923076923078
+        calib (pred, actual) by decile: 0.32/0.43 0.35/0.44 0.36/0.45 0.38/0.43 0.39/0.42 0.40/0.43 0.41/0.45 0.42/0.43 0.44/0.47 0.47/0.45
+  lr   T2     AUC 0.492 Brier 0.2460 (base 0.2434) | top-20% n   2124 turn 0.398 vs base 0.419 | LT gross -0.124 cost 0.098 net -0.222 t -5.53 best-day None w/o best -0.234 months+ 0.23809523809523808
+        calib (pred, actual) by decile: 0.33/0.42 0.35/0.42 0.37/0.42 0.39/0.44 0.40/0.43 0.41/0.43 0.42/0.40 0.43/0.43 0.44/0.40 0.47/0.40
+  tree FIT    AUC 0.556 Brier 0.2384 (base 0.2415) | top-20% n   4739 turn 0.450 vs base 0.408 | LT gross -0.032 cost 0.097 net -0.130 t -2.78 best-day None w/o best -0.148 months+ 0.0
+  tree CHECK  AUC 0.509 Brier 0.2513 (base 0.2464) | top-20% n   6565 turn 0.451 vs base 0.440 | LT gross -0.031 cost 0.096 net -0.126 t -3.59 best-day None w/o best -0.136 months+ 0.23076923076923078
+        calib (pred, actual) by decile: 0.32/0.42 0.37/0.45 0.37/0.43 0.38/0.44 0.38/0.42 0.38/0.44 0.38/0.45 0.43/0.46 0.43/0.45 0.50/0.44
+  tree T2     AUC 0.487 Brier 0.2482 (base 0.2434) | top-20% n   5414 turn 0.401 vs base 0.419 | LT gross -0.113 cost 0.098 net -0.211 t -6.45 best-day None w/o best -0.221 months+ 0.23809523809523808
+        calib (pred, actual) by decile: 0.33/0.41 0.37/0.44 0.37/0.42 0.38/0.43 0.38/0.45 0.39/0.42 0.43/0.39 0.43/0.42 0.43/0.41 0.50/0.39
+
+
+SELF-CHECK (Addendum A): AUC among decided events only (turn vs against; 'neither' dropped) and AUC for 'any barrier hit'
+  I UP   speed         AUC all C/T 0.687/0.690 | decided-only C/T 0.518/0.514 (top-q turn|decided 0.491/0.516 vs base 0.475/0.482) | move AUC C/T 0.756/0.766
+  I UP   tod           AUC all C/T 0.683/0.689 | decided-only C/T 0.522/0.522 (top-q turn|decided 0.490/0.522 vs base 0.475/0.482) | move AUC C/T 0.744/0.756
+  I UP   stretch_atr   AUC all C/T 0.602/0.612 | decided-only C/T 0.502/0.511 (top-q turn|decided 0.478/0.507 vs base 0.475/0.482) | move AUC C/T 0.646/0.653
+  I DOWN stretch_atr   AUC all C/T 0.603/0.605 | decided-only C/T 0.504/0.512 (top-q turn|decided 0.485/0.482 vs base 0.481/0.470) | move AUC C/T 0.651/0.646
+  I DOWN speed         AUC all C/T 0.676/0.683 | decided-only C/T 0.522/0.519 (top-q turn|decided 0.502/0.496 vs base 0.481/0.470) | move AUC C/T 0.747/0.757
+  I UP   vol3_tod      AUC all C/T 0.593/0.611 | decided-only C/T 0.504/0.501 (top-q turn|decided 0.474/0.483 vs base 0.475/0.482) | move AUC C/T 0.631/0.660
+  I DOWN tod           AUC all C/T 0.665/0.674 | decided-only C/T 0.520/0.519 (top-q turn|decided 0.510/0.500 vs base 0.481/0.470) | move AUC C/T 0.732/0.744
+  I UP   vol_tod       AUC all C/T 0.575/0.597 | decided-only C/T 0.500/0.500 (top-q turn|decided 0.482/0.476 vs base 0.475/0.482) | move AUC C/T 0.609/0.641
+  I DOWN vol3_tod      AUC all C/T 0.580/0.596 | decided-only C/T 0.503/0.515 (top-q turn|decided 0.497/0.493 vs base 0.482/0.470) | move AUC C/T 0.618/0.629
+  I DOWN vol_tod       AUC all C/T 0.566/0.582 | decided-only C/T 0.497/0.515 (top-q turn|decided 0.478/0.486 vs base 0.481/0.470) | move AUC C/T 0.602/0.609
+  I UP   vwap_reclaim  AUC all C/T 0.509/0.511 | decided-only C/T 0.501/0.505 (top-q turn|decided 0.485/0.577 vs base 0.475/0.482) | move AUC C/T 0.512/0.511
+  I UP   stoch_k       AUC all C/T 0.550/0.556 | decided-only C/T 0.503/0.512 (top-q turn|decided 0.477/0.499 vs base 0.475/0.482) | move AUC C/T 0.570/0.569
+  I UP   rsi5_turn     AUC all C/T 0.548/0.547 | decided-only C/T 0.506/0.503 (top-q turn|decided 0.487/0.490 vs base 0.475/0.482) | move AUC C/T 0.563/0.565
+  I UP   bb_reentry    AUC all C/T 0.514/0.513 | decided-only C/T 0.501/0.504 (top-q turn|decided 0.484/0.524 vs base 0.475/0.482) | move AUC C/T 0.519/0.515
+  I UP   higher_low    AUC all C/T 0.533/0.527 | decided-only C/T 0.503/0.499 (top-q turn|decided 0.481/0.480 vs base 0.475/0.482) | move AUC C/T 0.545/0.541
+  I DOWN higher_low    AUC all C/T 0.529/0.531 | decided-only C/T 0.513/0.501 (top-q turn|decided 0.512/0.472 vs base 0.481/0.470) | move AUC C/T 0.531/0.546
+  I DOWN vwap_reclaim  AUC all C/T 0.508/0.508 | decided-only C/T 0.501/0.501 (top-q turn|decided 0.502/0.481 vs base 0.481/0.470) | move AUC C/T 0.511/0.511
+  I UP   macd_turn     AUC all C/T 0.544/0.562 | decided-only C/T 0.499/0.508 (top-q turn|decided 0.473/0.500 vs base 0.475/0.482) | move AUC C/T 0.565/0.581
+  I DOWN macd_turn     AUC all C/T 0.568/0.563 | decided-only C/T 0.495/0.506 (top-q turn|decided 0.483/0.493 vs base 0.481/0.470) | move AUC C/T 0.608/0.591
+  I DOWN stoch_k       AUC all C/T 0.541/0.546 | decided-only C/T 0.503/0.507 (top-q turn|decided 0.494/0.483 vs base 0.481/0.470) | move AUC C/T 0.558/0.562
+  I DOWN bb_reentry    AUC all C/T 0.509/0.508 | decided-only C/T 0.503/0.499 (top-q turn|decided 0.517/0.454 vs base 0.481/0.470) | move AUC C/T 0.511/0.513
+  I UP   rsi2          AUC all C/T 0.536/0.534 | decided-only C/T 0.500/0.512 (top-q turn|decided 0.486/0.488 vs base 0.475/0.482) | move AUC C/T 0.552/0.537
+  I UP   lwick         AUC all C/T 0.517/0.525 | decided-only C/T 0.500/0.506 (top-q turn|decided 0.468/0.491 vs base 0.475/0.482) | move AUC C/T 0.525/0.531
+  I DOWN rsi5_turn     AUC all C/T 0.528/0.537 | decided-only C/T 0.504/0.503 (top-q turn|decided 0.489/0.466 vs base 0.481/0.470) | move AUC C/T 0.538/0.553
+  I DOWN bb_pctb       AUC all C/T 0.535/0.528 | decided-only C/T 0.520/0.500 (top-q turn|decided 0.513/0.474 vs base 0.481/0.470) | move AUC C/T 0.531/0.543
+  I DOWN rsi2          AUC all C/T 0.529/0.523 | decided-only C/T 0.511/0.498 (top-q turn|decided 0.496/0.463 vs base 0.481/0.470) | move AUC C/T 0.532/0.537
+  I UP   bb_pctb       AUC all C/T 0.529/0.522 | decided-only C/T 0.499/0.490 (top-q turn|decided 0.472/0.475 vs base 0.475/0.482) | move AUC C/T 0.542/0.543
+  I UP   engulf        AUC all C/T 0.502/0.501 | decided-only C/T 0.500/0.499 (top-q turn|decided 0.485/0.429 vs base 0.475/0.482) | move AUC C/T 0.503/0.502
+  I DOWN lwick         AUC all C/T 0.515/0.517 | decided-only C/T 0.503/0.503 (top-q turn|decided 0.490/0.453 vs base 0.481/0.470) | move AUC C/T 0.520/0.522
+  I DOWN engulf        AUC all C/T 0.501/0.502 | decided-only C/T 0.499/0.501 (top-q turn|decided 0.423/0.556 vs base 0.481/0.470) | move AUC C/T 0.502/0.502
+RANKING by pooled OOS t (bar 4.29; Holm over 92 tests). pass = AUC>0.5 on CHECK and T2 and OOS t>=bar
+  I UP   speed         OOS t  17.30 AUC C/T 0.687/0.690 top-q turn C/T 0.383/0.427 (base 0.219/0.225) top-q LT net C/T -0.115/-0.078 holm 1 pass 1 cost-clear 0
+  I UP   tod           OOS t  16.39 AUC C/T 0.683/0.689 top-q turn C/T 0.375/0.422 (base 0.219/0.225) top-q LT net C/T -0.113/-0.068 holm 1 pass 1 cost-clear 0
+  I UP   stretch_atr   OOS t  16.29 AUC C/T 0.602/0.612 top-q turn C/T 0.364/0.416 (base 0.219/0.225) top-q LT net C/T -0.138/-0.099 holm 1 pass 1 cost-clear 0
+  I DOWN stretch_atr   OOS t  15.53 AUC C/T 0.603/0.605 top-q turn C/T 0.383/0.388 (base 0.238/0.232) top-q LT net C/T -0.119/-0.132 holm 1 pass 1 cost-clear 0
+  I DOWN speed         OOS t  15.13 AUC C/T 0.676/0.683 top-q turn C/T 0.395/0.412 (base 0.238/0.232) top-q LT net C/T -0.091/-0.110 holm 1 pass 1 cost-clear 0
+  I UP   vol3_tod      OOS t  14.10 AUC C/T 0.593/0.611 top-q turn C/T 0.332/0.360 (base 0.219/0.225) top-q LT net C/T -0.140/-0.125 holm 1 pass 1 cost-clear 0
+  I DOWN tod           OOS t  14.04 AUC C/T 0.665/0.674 top-q turn C/T 0.388/0.400 (base 0.238/0.232) top-q LT net C/T -0.076/-0.102 holm 1 pass 1 cost-clear 0
+  I UP   vol_tod       OOS t  13.21 AUC C/T 0.575/0.597 top-q turn C/T 0.313/0.334 (base 0.219/0.225) top-q LT net C/T -0.117/-0.134 holm 1 pass 1 cost-clear 0
+  I DOWN vol3_tod      OOS t  13.19 AUC C/T 0.580/0.596 top-q turn C/T 0.355/0.361 (base 0.238/0.232) top-q LT net C/T -0.091/-0.111 holm 1 pass 1 cost-clear 0
+  I DOWN vol_tod       OOS t  12.14 AUC C/T 0.566/0.582 top-q turn C/T 0.314/0.331 (base 0.238/0.232) top-q LT net C/T -0.108/-0.120 holm 1 pass 1 cost-clear 0
+  I UP   vwap_reclaim  OOS t  10.73 AUC C/T 0.509/0.511 top-q turn C/T 0.409/0.523 (base 0.219/0.225) top-q LT net C/T -0.135/+0.025 holm 1 pass 1 cost-clear 0
+  I UP   stoch_k       OOS t  10.43 AUC C/T 0.550/0.556 top-q turn C/T 0.291/0.333 (base 0.219/0.225) top-q LT net C/T -0.123/-0.109 holm 1 pass 1 cost-clear 0
+  I UP   rsi5_turn     OOS t   9.37 AUC C/T 0.548/0.547 top-q turn C/T 0.277/0.283 (base 0.219/0.225) top-q LT net C/T -0.104/-0.120 holm 1 pass 1 cost-clear 0
+  I UP   bb_reentry    OOS t   9.22 AUC C/T 0.514/0.513 top-q turn C/T 0.337/0.368 (base 0.219/0.225) top-q LT net C/T -0.114/-0.068 holm 1 pass 1 cost-clear 0
+  I UP   higher_low    OOS t   8.70 AUC C/T 0.533/0.527 top-q turn C/T 0.277/0.283 (base 0.219/0.225) top-q LT net C/T -0.127/-0.136 holm 1 pass 1 cost-clear 0
+  I DOWN higher_low    OOS t   8.50 AUC C/T 0.529/0.531 top-q turn C/T 0.298/0.297 (base 0.238/0.232) top-q LT net C/T -0.074/-0.140 holm 1 pass 1 cost-clear 0
+  I DOWN vwap_reclaim  OOS t   8.33 AUC C/T 0.508/0.508 top-q turn C/T 0.415/0.439 (base 0.238/0.232) top-q LT net C/T -0.092/-0.141 holm 1 pass 1 cost-clear 0
+  I UP   macd_turn     OOS t   8.12 AUC C/T 0.544/0.562 top-q turn C/T 0.359/0.419 (base 0.219/0.225) top-q LT net C/T -0.152/-0.106 holm 1 pass 1 cost-clear 0
+  I DOWN macd_turn     OOS t   8.03 AUC C/T 0.568/0.563 top-q turn C/T 0.373/0.390 (base 0.238/0.232) top-q LT net C/T -0.118/-0.112 holm 1 pass 1 cost-clear 0
+  I DOWN stoch_k       OOS t   7.65 AUC C/T 0.541/0.546 top-q turn C/T 0.326/0.343 (base 0.238/0.232) top-q LT net C/T -0.092/-0.135 holm 1 pass 1 cost-clear 0
+  I DOWN bb_reentry    OOS t   6.93 AUC C/T 0.509/0.508 top-q turn C/T 0.347/0.324 (base 0.238/0.232) top-q LT net C/T -0.056/-0.168 holm 1 pass 1 cost-clear 0
+  I UP   rsi2          OOS t   6.56 AUC C/T 0.536/0.534 top-q turn C/T 0.281/0.284 (base 0.219/0.225) top-q LT net C/T -0.109/-0.120 holm 1 pass 1 cost-clear 0
+  I UP   lwick         OOS t   5.71 AUC C/T 0.517/0.525 top-q turn C/T 0.227/0.246 (base 0.219/0.225) top-q LT net C/T -0.121/-0.116 holm 1 pass 1 cost-clear 0
+  I DOWN rsi5_turn     OOS t   5.60 AUC C/T 0.528/0.537 top-q turn C/T 0.287/0.283 (base 0.238/0.232) top-q LT net C/T -0.091/-0.135 holm 1 pass 1 cost-clear 0
+  I DOWN bb_pctb       OOS t   5.19 AUC C/T 0.535/0.528 top-q turn C/T 0.333/0.313 (base 0.238/0.232) top-q LT net C/T -0.074/-0.129 holm 1 pass 1 cost-clear 0
+  I DOWN rsi2          OOS t   5.12 AUC C/T 0.529/0.523 top-q turn C/T 0.304/0.296 (base 0.238/0.232) top-q LT net C/T -0.096/-0.150 holm 1 pass 1 cost-clear 0
+  I UP   bb_pctb       OOS t   4.78 AUC C/T 0.529/0.522 top-q turn C/T 0.272/0.296 (base 0.219/0.225) top-q LT net C/T -0.125/-0.146 holm 1 pass 1 cost-clear 0
+  I UP   engulf        OOS t   4.64 AUC C/T 0.502/0.501 top-q turn C/T 0.403/0.329 (base 0.219/0.225) top-q LT net C/T -0.096/-0.243 holm 1 pass 1 cost-clear 0
+  I DOWN lwick         OOS t   4.05 AUC C/T 0.515/0.517 top-q turn C/T 0.247/0.238 (base 0.238/0.232) top-q LT net C/T -0.085/-0.145 holm 1 pass 0 cost-clear 0
+  I DOWN engulf        OOS t   3.97 AUC C/T 0.501/0.502 top-q turn C/T 0.335/0.460 (base 0.238/0.232) top-q LT net C/T -0.198/-0.002 holm 1 pass 0 cost-clear 0
+  I DOWN brk3          OOS t   3.92 AUC C/T 0.501/0.502 top-q turn C/T 0.443/0.533 (base 0.238/0.232) top-q LT net C/T -0.062/+0.070 holm 1 pass 0 cost-clear 0
+  I DOWN rsi5          OOS t   3.74 AUC C/T 0.527/0.518 top-q turn C/T 0.315/0.306 (base 0.238/0.232) top-q LT net C/T -0.083/-0.131 holm 1 pass 0 cost-clear 0
+  I UP   stoch_cross   OOS t   3.64 AUC C/T 0.506/0.507 top-q turn C/T 0.236/0.244 (base 0.219/0.225) top-q LT net C/T -0.099/-0.107 holm 1 pass 0 cost-clear 0
+  I UP   rsi5          OOS t   3.42 AUC C/T 0.519/0.521 top-q turn C/T 0.283/0.288 (base 0.219/0.225) top-q LT net C/T -0.114/-0.115 holm 1 pass 0 cost-clear 0
+  I UP   brk3          OOS t   3.38 AUC C/T 0.501/0.501 top-q turn C/T 0.364/0.442 (base 0.219/0.225) top-q LT net C/T -0.182/-0.093 holm 1 pass 0 cost-clear 0
+  D DOWN rs_spy        OOS t   2.75 AUC C/T 0.529/0.504 top-q turn C/T 0.487/0.463 (base 0.453/0.461) top-q LT net C/T -0.042/-0.085 holm 0 pass 0 cost-clear 0
+  D DOWN macd_turn     OOS t   2.53 AUC C/T 0.522/0.521 top-q turn C/T 0.477/0.497 (base 0.453/0.461) top-q LT net C/T -0.071/-0.030 holm 0 pass 0 cost-clear 0
+  D DOWN stretch_atr   OOS t   2.53 AUC C/T 0.521/0.503 top-q turn C/T 0.476/0.458 (base 0.453/0.461) top-q LT net C/T -0.062/-0.099 holm 0 pass 0 cost-clear 0
+  D DOWN rsi5_turn     OOS t   2.35 AUC C/T 0.522/0.515 top-q turn C/T 0.466/0.467 (base 0.453/0.461) top-q LT net C/T -0.109/-0.092 holm 0 pass 0 cost-clear 0
+  D DOWN rsi2          OOS t   2.02 AUC C/T 0.515/0.514 top-q turn C/T 0.473/0.467 (base 0.453/0.461) top-q LT net C/T -0.048/-0.045 holm 0 pass 0 cost-clear 0
+  D UP   brk3          OOS t   1.96 AUC C/T 0.502/0.500 top-q turn C/T 0.617/0.448 (base 0.440/0.419) top-q LT net C/T +0.161/-0.230 holm 0 pass 0 cost-clear 0
+  D UP   rsi5          OOS t   1.86 AUC C/T 0.514/0.509 top-q turn C/T 0.468/0.393 (base 0.440/0.419) top-q LT net C/T -0.117/-0.222 holm 0 pass 0 cost-clear 0
+  D DOWN higher_low    OOS t   1.76 AUC C/T 0.503/0.506 top-q turn C/T nan/nan (base 0.453/0.461) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  D UP   vol_tod       OOS t   1.76 AUC C/T 0.507/0.516 top-q turn C/T 0.446/0.434 (base 0.440/0.419) top-q LT net C/T -0.167/-0.186 holm 0 pass 0 cost-clear 0
+  D UP   rsi2          OOS t   1.68 AUC C/T 0.507/0.518 top-q turn C/T 0.455/0.438 (base 0.440/0.419) top-q LT net C/T -0.120/-0.114 holm 0 pass 0 cost-clear 0
+  D DOWN stoch_k       OOS t   1.40 AUC C/T 0.493/0.543 top-q turn C/T 0.459/0.509 (base 0.453/0.461) top-q LT net C/T -0.083/+0.035 holm 0 pass 0 cost-clear 0
+  D UP   vol3_tod      OOS t   1.30 AUC C/T 0.504/0.514 top-q turn C/T 0.441/0.425 (base 0.440/0.419) top-q LT net C/T -0.163/-0.191 holm 0 pass 0 cost-clear 0
+  D DOWN bb_reentry    OOS t   1.20 AUC C/T 0.500/0.500 top-q turn C/T nan/nan (base 0.453/0.461) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  I DOWN rs_spy        OOS t   1.18 AUC C/T 0.515/0.500 top-q turn C/T 0.280/0.252 (base 0.238/0.232) top-q LT net C/T -0.101/-0.156 holm 0 pass 0 cost-clear 0
+  D DOWN bb_pctb       OOS t   1.14 AUC C/T 0.497/0.529 top-q turn C/T 0.460/0.501 (base 0.453/0.461) top-q LT net C/T -0.082/+0.007 holm 0 pass 0 cost-clear 0
+  I DOWN upvol6        OOS t   0.95 AUC C/T 0.506/0.501 top-q turn C/T 0.251/0.242 (base 0.238/0.232) top-q LT net C/T -0.090/-0.137 holm 0 pass 0 cost-clear 0
+  D DOWN stoch_cross   OOS t   0.89 AUC C/T 0.500/0.501 top-q turn C/T nan/nan (base 0.453/0.461) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  D UP   rsi14         OOS t   0.72 AUC C/T 0.513/0.492 top-q turn C/T 0.467/0.402 (base 0.440/0.419) top-q LT net C/T -0.111/-0.212 holm 0 pass 0 cost-clear 0
+  D DOWN engulf        OOS t   0.61 AUC C/T 0.500/0.500 top-q turn C/T nan/nan (base 0.453/0.461) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  D UP   stretch_atr   OOS t   0.59 AUC C/T 0.507/0.495 top-q turn C/T 0.454/0.409 (base 0.440/0.419) top-q LT net C/T -0.159/-0.207 holm 0 pass 0 cost-clear 0
+  D DOWN rsi14         OOS t   0.54 AUC C/T 0.494/0.522 top-q turn C/T 0.466/0.509 (base 0.453/0.461) top-q LT net C/T -0.085/+0.037 holm 0 pass 0 cost-clear 0
+  I DOWN gap           OOS t   0.49 AUC C/T 0.503/0.509 top-q turn C/T 0.279/0.274 (base 0.238/0.232) top-q LT net C/T -0.043/-0.130 holm 0 pass 0 cost-clear 0
+  D UP   gap           OOS t   0.44 AUC C/T 0.502/0.509 top-q turn C/T 0.444/0.412 (base 0.440/0.419) top-q LT net C/T -0.150/-0.176 holm 0 pass 0 cost-clear 0
+  D UP   bb_pctb       OOS t   0.44 AUC C/T 0.504/0.501 top-q turn C/T 0.448/0.423 (base 0.440/0.419) top-q LT net C/T -0.162/-0.175 holm 0 pass 0 cost-clear 0
+  D UP   higher_low    OOS t   0.31 AUC C/T 0.500/0.502 top-q turn C/T nan/nan (base 0.440/0.419) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  D DOWN brk3          OOS t   0.22 AUC C/T 0.500/0.500 top-q turn C/T nan/nan (base 0.453/0.461) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  I DOWN stoch_cross   OOS t   0.21 AUC C/T 0.498/0.505 top-q turn C/T 0.233/0.245 (base 0.238/0.232) top-q LT net C/T -0.106/-0.113 holm 0 pass 0 cost-clear 0
+  D UP   macd_turn     OOS t   0.19 AUC C/T 0.493/0.517 top-q turn C/T 0.447/0.442 (base 0.440/0.419) top-q LT net C/T -0.145/-0.137 holm 0 pass 0 cost-clear 0
+  D DOWN rsi5          OOS t   0.08 AUC C/T 0.510/0.483 top-q turn C/T 0.469/0.435 (base 0.453/0.461) top-q LT net C/T -0.049/-0.115 holm 0 pass 0 cost-clear 0
+  D UP   rsi5_turn     OOS t   0.02 AUC C/T 0.500/0.500 top-q turn C/T 0.440/0.408 (base 0.440/0.419) top-q LT net C/T -0.187/-0.220 holm 0 pass 0 cost-clear 0
+  D UP   engulf        OOS t   0.01 AUC C/T 0.500/0.500 top-q turn C/T nan/nan (base 0.440/0.419) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  I DOWN rsi14         OOS t  -0.01 AUC C/T 0.503/0.495 top-q turn C/T 0.333/0.312 (base 0.238/0.232) top-q LT net C/T -0.092/-0.143 holm 0 pass 0 cost-clear 0
+  D DOWN vwap_reclaim  OOS t  -0.13 AUC C/T 0.492/0.513 top-q turn C/T 0.432/0.494 (base 0.453/0.461) top-q LT net C/T -0.132/+0.022 holm 0 pass 0 cost-clear 0
+  D UP   stoch_k       OOS t  -0.21 AUC C/T 0.506/0.485 top-q turn C/T 0.463/0.396 (base 0.440/0.419) top-q LT net C/T -0.111/-0.202 holm 0 pass 0 cost-clear 0
+  D DOWN lwick         OOS t  -0.26 AUC C/T 0.488/0.516 top-q turn C/T 0.417/0.510 (base 0.453/0.461) top-q LT net C/T -0.157/+0.040 holm 0 pass 0 cost-clear 0
+  D UP   rs_spy        OOS t  -0.31 AUC C/T 0.504/0.488 top-q turn C/T 0.450/0.394 (base 0.440/0.419) top-q LT net C/T -0.097/-0.209 holm 0 pass 0 cost-clear 0
+  D DOWN upvol6        OOS t  -0.31 AUC C/T 0.499/0.497 top-q turn C/T 0.443/0.457 (base 0.453/0.461) top-q LT net C/T -0.132/-0.057 holm 0 pass 0 cost-clear 0
+  D UP   vwap_dist     OOS t  -0.40 AUC C/T 0.505/0.483 top-q turn C/T 0.443/0.405 (base 0.440/0.419) top-q LT net C/T -0.180/-0.223 holm 0 pass 0 cost-clear 0
+  I UP   vwap_dist     OOS t  -0.52 AUC C/T 0.496/0.499 top-q turn C/T 0.258/0.257 (base 0.219/0.225) top-q LT net C/T -0.122/-0.152 holm 0 pass 0 cost-clear 0
+  D UP   speed         OOS t  -0.58 AUC C/T 0.511/0.470 top-q turn C/T 0.455/0.385 (base 0.440/0.419) top-q LT net C/T -0.100/-0.236 holm 0 pass 0 cost-clear 0
+  D UP   vwap_reclaim  OOS t  -0.61 AUC C/T 0.502/0.488 top-q turn C/T nan/nan (base 0.440/0.419) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  D UP   stoch_cross   OOS t  -0.68 AUC C/T 0.500/0.500 top-q turn C/T nan/nan (base 0.440/0.419) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+  D UP   upvol6        OOS t  -0.74 AUC C/T 0.501/0.486 top-q turn C/T 0.440/0.401 (base 0.440/0.419) top-q LT net C/T -0.132/-0.207 holm 0 pass 0 cost-clear 0
+  D DOWN gap           OOS t  -0.84 AUC C/T 0.485/0.501 top-q turn C/T 0.432/0.455 (base 0.453/0.461) top-q LT net C/T -0.130/-0.061 holm 0 pass 0 cost-clear 0
+  D DOWN vwap_dist     OOS t  -1.05 AUC C/T 0.476/0.515 top-q turn C/T 0.433/0.497 (base 0.453/0.461) top-q LT net C/T -0.133/+0.023 holm 0 pass 0 cost-clear 0
+  D DOWN vol3_tod      OOS t  -1.32 AUC C/T 0.492/0.491 top-q turn C/T 0.443/0.452 (base 0.453/0.461) top-q LT net C/T -0.090/-0.054 holm 0 pass 0 cost-clear 0
+  I DOWN vwap_dist     OOS t  -1.32 AUC C/T 0.481/0.506 top-q turn C/T 0.255/0.299 (base 0.238/0.232) top-q LT net C/T -0.093/-0.122 holm 0 pass 0 cost-clear 0
+  I UP   upvol6        OOS t  -1.60 AUC C/T 0.495/0.491 top-q turn C/T 0.220/0.225 (base 0.219/0.225) top-q LT net C/T -0.103/-0.122 holm 0 pass 0 cost-clear 0
+  I UP   gap           OOS t  -1.83 AUC C/T 0.476/0.496 top-q turn C/T 0.229/0.299 (base 0.219/0.225) top-q LT net C/T -0.095/-0.071 holm 0 pass 0 cost-clear 0
+  D UP   lwick         OOS t  -2.10 AUC C/T 0.489/0.479 top-q turn C/T 0.418/0.406 (base 0.440/0.419) top-q LT net C/T -0.187/-0.195 holm 0 pass 0 cost-clear 0
+  I UP   rsi14         OOS t  -2.20 AUC C/T 0.478/0.494 top-q turn C/T 0.291/0.340 (base 0.219/0.225) top-q LT net C/T -0.139/-0.080 holm 0 pass 0 cost-clear 0
+  D DOWN speed         OOS t  -2.30 AUC C/T 0.494/0.464 top-q turn C/T 0.440/0.417 (base 0.453/0.461) top-q LT net C/T -0.102/-0.120 holm 0 pass 0 cost-clear 0
+  D DOWN vol_tod       OOS t  -2.34 AUC C/T 0.484/0.488 top-q turn C/T 0.421/0.443 (base 0.453/0.461) top-q LT net C/T -0.122/-0.049 holm 0 pass 0 cost-clear 0
+  I DOWN dist_open     OOS t  -2.60 AUC C/T 0.490/0.471 top-q turn C/T 0.283/0.261 (base 0.238/0.232) top-q LT net C/T -0.070/-0.139 holm 0 pass 0 cost-clear 0
+  I UP   rs_spy        OOS t  -3.79 AUC C/T 0.480/0.466 top-q turn C/T 0.227/0.202 (base 0.219/0.225) top-q LT net C/T -0.141/-0.171 holm 1 pass 0 cost-clear 0
+  I UP   dist_open     OOS t  -5.76 AUC C/T 0.468/0.457 top-q turn C/T 0.240/0.235 (base 0.219/0.225) top-q LT net C/T -0.134/-0.149 holm 1 pass 0 cost-clear 0
+  D UP   bb_reentry    OOS t    nan AUC C/T 0.500/0.500 top-q turn C/T nan/nan (base 0.440/0.419) top-q LT net C/T +nan/+nan holm 0 pass 0 cost-clear 0
+
+Educational only - not financial advice.
