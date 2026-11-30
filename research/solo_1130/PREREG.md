@@ -104,3 +104,14 @@ Measured: same-symbol-day and opposite-side conflicts, daily R correlation, comb
 - Survivorship: today's 1,226 / 469 names applied to the past.
 - Engine vs live: the engine replays signals with frame features; live fills, partial context and benching differ. A
   parity check compares engine vs live trades/session and avg R on the overlap dates (2026-10-13..11-04).
+
+## ADDENDUM (POST-HOC, added 2026-11-30 after scoring; not part of the frozen design)
+The owner / coordinator raised a data-quality point after the solo books were scored. Live leaderboard records are
+dominated by pile-up days: in 11-17..11-27, setup-days with more than 20 lots are 15% of setup-days but 69% of lots and
+86% of R. Two extra views were therefore added and are labelled **post-hoc** everywhere (`posthoc_pileup.py`):
+- A pile-up setup-day has lots > 3x that setup's median lots per traded day, or > 20 lots.
+- (1) The live candidate ranking is redone per setup-day (mean daily R x days / (days + 20)) and with pile-up days
+  excluded. The report says which candidates lead only because of pile-up days.
+- (2) The solo bench books report R/week with and without pile-up days.
+The candidate list, the bar and the verdict are not changed by this addendum. It adds 0 configurations, because it
+re-reads existing books.
