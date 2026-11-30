@@ -130,7 +130,7 @@ Weekly R (W2 / W3 / W4 / W5; `out_weekly.txt`):
   - The netting rule and the symbol cap together cost under 2% of signals in every book.
 - **Per-setup contribution** (`results.json` → `per_setup`):
   - The top-10 books are carried by many small losers, not by one setup. The largest contributors are listed per book.
-  - The weekly lists were dominated by GEN setups with short records: 4-6 of each top 10.
+  - Half of each weekly top 10 (5 of 10) were GEN setups with short records.
   - L3-gap-slope-fromopen-FD was #1 in 3 of 4 weeks. It is already in Primary.
 - **Avg R/day without the best day:** negative in all 16 configs. No book was positive, so the best-day share is
   undefined everywhere.
