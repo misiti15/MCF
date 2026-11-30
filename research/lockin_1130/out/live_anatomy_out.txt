@@ -1,0 +1,160 @@
+PER ACCOUNT (R after LR8 costs; peak/give-back from the open+closed curve)
+     acct  days    sd       R  red  peak_med  giveback_mean  giveback_tot  pk_before_1030  pk_before_1100  up_days  up_closed_red  up_kept_half  open_win  open_lose   after  after_cost  maj_share_pk  short_share  first_hour   ac5
+  Primary    25 17.35 -146.99   17      5.40          13.86        346.55            0.16            0.32       13              5             4   -140.74      -8.81 -166.00       19.98          0.86         0.77        0.11  0.00
+  On Deck    25 79.23 -646.51   17      6.97          34.97        874.33            0.24            0.28        2              0             1   -193.90     -67.65 -587.08       62.45          0.89         0.70        0.17 -0.01
+Testing A    25 39.52 -573.43   20      4.56          34.08        851.92            0.56            0.60        5              1             2   -103.14     -67.23 -567.51       98.28          0.82         0.46        0.25 -0.07
+Testing B    16 53.08 -145.20    8      5.87          26.57        425.08            0.12            0.25        3              1             0    -51.86      -9.18 -237.08       15.54          0.82         0.41        0.18 -0.09
+Testing C    16 53.12 -352.29   10      3.14          26.34        421.49            0.25            0.25        1              1             0   -109.30     -29.79 -270.93       18.46          0.90         0.57        0.15 -0.14
+Testing D    11 14.55  -22.20    4      8.16          14.95        164.45            0.09            0.18        9              2             3    -58.71     -24.53  -41.39        9.46          0.87         0.37        0.22 -0.13
+Testing E    11 19.41 -123.01    9      6.71          23.46        258.08            0.27            0.36        8              6             0   -122.81     -14.57  -80.50       12.85          0.96         0.61        0.22 -0.14
+Testing F    11 78.52 -313.99    8      7.15          38.32        421.49            0.18            0.18        1              0             0   -103.66     -28.14 -270.39       24.22          0.73         0.72        0.10 -0.06
+
+PEAK TIME BUCKETS (account-days)
+peak_bucket  09:30-10:00  10:00-10:30  10:30-11:00  11:00-12:00  12:00-14:00  14:00-16:00
+acct                                                                                     
+Primary                3            1            4            4            6            7
+On Deck                4            2            1            7            4            7
+Testing A              7            7            1            1            4            5
+Testing B              1            1            2            3            3            6
+Testing C              0            4            0            2            3            7
+Testing D              0            1            1            3            1            5
+Testing E              0            3            1            4            2            1
+Testing F              0            2            0            3            0            6
+
+PEAK TIME BUCKETS, days with peak >= 0.25 daily sd
+peak_bucket  10:00-10:30  10:30-11:00  11:00-12:00  12:00-14:00  14:00-16:00
+acct                                                                        
+Primary                0            2            2            4            5
+On Deck                0            0            0            1            1
+Testing A              0            1            0            2            2
+Testing B              0            1            1            0            1
+Testing C              0            0            0            1            0
+Testing D              0            1            2            1            5
+Testing E              1            1            3            2            1
+Testing F              0            0            0            0            1
+
+Days whose curve reached +0.25 sd: how many reached it before 11:00 and how many closed green
+           hit_days  hit_before_1100  then_green
+acct                                            
+Primary          13                4           8
+On Deck           2                0           2
+Testing A         5                2           4
+Testing B         3                2           2
+Testing C         1                0           0
+Testing D         9                4           7
+Testing E         8                5           2
+Testing F         1                0           1
+
+Primary, +0.1% of the account (prior equity close / mean risk per lot):
+{'days': 25, 'thr01_med': np.float64(1.79), 'hit01': 15, 'hit01_before_1030': 5, 'hit01_before_1100': 9, 'hit01_then_green': 7, 'hit01_early_then_green': 4, 'hit01_early_then_red': 5}
+
+CURVE DRIFT PER LOT-HOUR BY TIME OF DAY (R change of the open+closed curve / open lot-hours)
+bucket     09:30-10:00  10:00-10:30  10:30-11:00  11:00-12:00  12:00-14:00  14:00-16:00
+acct                                                                                   
+Primary          0.103        0.015       -0.641       -0.042       -0.093       -0.038
+On Deck         -0.611       -0.532       -0.242       -0.099       -0.162       -0.101
+Testing A       -0.355       -0.702       -0.103       -0.076       -0.102        0.002
+Testing B        4.735        0.336        0.076       -0.227       -0.259        0.018
+Testing C        3.926       -0.034       -0.239       -0.185       -0.363       -0.198
+Testing D        0.721       -0.496        0.118        0.034        0.042       -0.041
+Testing E       -1.425       -0.017       -0.046       -0.046       -0.114       -0.021
+Testing F        3.133        0.386       -0.425       -0.192       -0.253       -0.018
+
+OPEN LOTS: at the peak vs the most open later in the day, mean; majority-side share at the peak vs at all minutes with >= 3 lots
+           open_at_peak  open_max_after  lotmin_before  lotmin_after  maj_share  maj_base
+acct                                                                                     
+Primary            9.84           17.24        1944.12       2166.68       0.86      0.88
+On Deck           23.92           45.00        3486.24       7442.48       0.89      0.85
+Testing A         24.92           68.80        4404.80      12325.48       0.82      0.73
+Testing B         11.19           28.81        2319.88       4526.25       0.82      0.80
+Testing C         12.25           28.38        1211.56       3944.06       0.90      0.81
+Testing D         25.64           43.09        5490.64       5198.18       0.87      0.84
+Testing E         17.36           42.27        3888.18       6688.91       0.96      0.80
+Testing F         37.27           58.09        5021.09       7525.64       0.73      0.78
+
+P(regain running max | fell D x daily sd below it, while up) vs within-day shuffle null
+     acct   D  events  recovered   nh  nr  P_obs  P_null
+  Primary 0.5      15          4 1552 436  0.267   0.281
+  Primary 1.0       8          2  892 130  0.250   0.146
+  Primary 2.0       4          0  331  10  0.000   0.030
+  On Deck 0.5       6          0  641  36  0.000   0.056
+  On Deck 1.0       1          0  146   8  0.000   0.055
+  On Deck 2.0       1          0   88   0  0.000   0.000
+Testing A 0.5      16          4 1811 267  0.250   0.147
+Testing A 1.0       9          0 1007  93  0.000   0.092
+Testing A 2.0       2          0  281  33  0.000   0.117
+Testing B 0.5       4          1  320 110  0.250   0.344
+Testing B 1.0       2          0  191  65  0.000   0.340
+Testing B 2.0       1          0  167  36  0.000   0.216
+Testing C 0.5       2          0  222  26  0.000   0.117
+Testing C 1.0       2          0  174   6  0.000   0.034
+Testing C 2.0       2          0  176   0  0.000   0.000
+Testing D 0.5       8          3  878 481  0.375   0.548
+Testing D 1.0       7          3  681 223  0.429   0.327
+Testing D 2.0       3          1  372  68  0.333   0.183
+Testing E 0.5      11          1 1003 339  0.091   0.338
+Testing E 1.0       7          1  647 149  0.143   0.230
+Testing E 2.0       3          0  322  50  0.000   0.155
+Testing F 0.5       3          0  278  16  0.000   0.058
+Testing F 1.0       1          0   97   0  0.000   0.000
+Testing F 2.0       1          0   81   0  0.000   0.000
+
+pooled
+     events  recovered    nh    nr  P_obs  P_null
+D                                                
+0.5      65         13  6705  1711  0.200   0.255
+1.0      37          6  3835   674  0.162   0.176
+2.0      17          1  1818   197  0.059   0.108
+
+GIVE-BACK (in daily sd) vs SPY move from peak to close signed against the book's net side (days with peak >= 0.25 sd)
+     acct  n  slope_sd_per_pct     r  against_share  gb_sd_against  gb_sd_with
+  Primary 11             0.351 0.385          0.545          1.074       0.987
+Testing D  8             0.703 0.554          0.625          0.862       0.180
+Testing E  7             0.594 0.699          0.571          1.544       0.575
+      ALL 35             0.385 0.382          0.571          0.947       0.555
+
+|book peak minute - SPY extreme minute| median by account: acct
+Primary      165.0
+On Deck      125.0
+Testing A    100.0
+Testing B    196.0
+Testing C    174.0
+Testing D     86.0
+Testing E     61.0
+Testing F     67.0
+
+CHANGE OF LOTS OPEN AT THE PEAK, by exit reason (R)
+exit_reason  flatten  scaled+breakeven  scaled+target  spy_exit   stop  target  timestop
+acct                                                                                    
+Primary        -30.2               0.0            0.0       0.0 -142.1    22.8       0.0
+On Deck        -63.5               0.0            0.0       0.0 -254.6    56.5       0.0
+Testing A      -38.1              -0.1            1.0       0.0 -170.0    37.3      -0.5
+Testing B       26.2               0.0            0.0       0.0  -97.1     9.9       0.0
+Testing C      -17.4               0.0            0.0      -2.2 -124.4     4.8       0.0
+Testing D      -40.1               0.0            0.0       0.0  -66.7    23.5       0.0
+Testing E      -19.5               0.0            0.0       0.0 -105.7     5.7     -17.9
+Testing F      -33.2               0.0            0.0       0.0 -118.1    19.5       0.0
+
+EXPOSURE RAMP (entries per bucket, total; avg open lots)
+bucket     09:30-10:00  10:00-10:30  10:30-11:00  11:00-12:00  12:00-14:00  14:00-16:00
+acct                                                                                   
+Primary             15           93          202          270          261          102
+On Deck            162          222          305          526          988          388
+Testing A          292          739          752          925         1117          405
+Testing B           28           43           49          130          522          229
+Testing C           20           52           53          176          390          218
+Testing D            9          191          103          106          345          353
+Testing E           51          240          195          284          349          187
+Testing F           24           85          187          228          652          201
+bucket     09:30-10:00  10:00-10:30  10:30-11:00  11:00-12:00  12:00-14:00  14:00-16:00
+acct                                                                                   
+Primary            0.0          1.6          5.0          9.9         13.6         13.7
+On Deck            0.7          7.6         12.2         20.9         34.6         40.0
+Testing A          0.9         15.2         31.4         48.6         52.5         49.5
+Testing B          0.1          2.2          4.2          7.5         18.3         33.2
+Testing C          0.1          2.1          4.4          8.3         17.2         19.7
+Testing D          0.1          5.4         16.8         18.6         24.1         49.7
+Testing E          0.1         11.2         29.4         32.6         31.0         30.3
+Testing F          0.2          4.3         11.8         25.8         39.7         47.4
+
+Educational only - not financial advice.

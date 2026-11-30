@@ -1,0 +1,33 @@
+POST-HOC: time-matched placebo (same action, same clock minute, on non-fired days of the split) and winners cut (base R >= +0.5R)
+        cfg   per  fired  actual_per_fired  placebo_per_fired  excess_per_fired  excess_t  excess_total  winners_cut  winners  winners_cut_share
+   L1-k0.25   FIT     94             3.976              2.635             1.340     1.379       125.996          476     1707              0.279
+   L1-k0.25 CHECK    137             2.430              3.178            -0.747    -0.755      -102.387         1140     3470              0.329
+   L1-k0.25    T2    130             0.775              1.016            -0.240    -0.679       -31.223          255     1872              0.136
+L3-k0.25-50   FIT     79             5.229              1.450             3.779     2.240       298.563          724     1707              0.424
+L3-k0.25-50 CHECK    123             1.373              2.304            -0.931    -0.733      -114.573         1508     3470              0.435
+L3-k0.25-50    T2     86             0.907              0.475             0.432     0.690        37.183          349     1872              0.186
+         S1   FIT     94             3.820              2.462             1.359     1.442       127.717          454     1707              0.266
+         S1 CHECK    137             2.375              3.098            -0.723    -0.736       -99.007         1093     3470              0.315
+         S1    T2    130             0.714              1.061            -0.346    -1.033       -44.988          227     1872              0.121
+         H1   FIT     94             2.797              2.568             0.229     0.259        21.565          362     1707              0.212
+         H1 CHECK    137             1.962              3.200            -1.238    -1.504      -169.670          812     3470              0.234
+         H1    T2    130             0.551              1.017            -0.466    -1.734       -60.553          130     1872              0.069
+
+L3-k0.25-50 robustness (dR per day)
+  per    L3     t  delay1  extra_cost  half1  half1_t  half2  half2_t  frac0_3  frac0_7  best_day_share
+  FIT 2.430 3.013   2.390       2.116  3.361    2.402  1.499    1.876    2.150    2.672           0.117
+CHECK 0.612 1.070   0.625       0.347  0.917    1.214  0.307    0.356    0.633    0.741           0.239
+   T2 0.188 1.428   0.186       0.107  0.420    2.257 -0.043   -0.230    0.176    0.233           0.234
+
+L3-k0.25-50 per setup (one-big-day check)
+  per                                      setup     dR  days_better  days_worse  best_day_share  dR_wo_best
+CHECK                   L3-gap-slope-fromopen-FD 124.45           50          43            0.21       97.94
+CHECK        RW3-gapdn-rsi5pop-flowsell-short-FD  16.23           62          56            1.05       -0.75
+CHECK RW5-heat30-flowsell-rsi5pop-gapdn-short-FD  28.75           60          59            0.72        8.10
+CHECK                    NM-ETF-late-dip-di-long  -0.55           23          22             NaN       -6.61
+   T2                   L3-gap-slope-fromopen-FD  37.58           26          21            0.23       28.94
+   T2        RW3-gapdn-rsi5pop-flowsell-short-FD  19.26           42          34            0.37       12.17
+   T2 RW5-heat30-flowsell-rsi5pop-gapdn-short-FD  24.03           47          32            0.36       15.43
+   T2                    NM-ETF-late-dip-di-long  -2.84           12          16             NaN       -8.02
+
+Educational only - not financial advice.
