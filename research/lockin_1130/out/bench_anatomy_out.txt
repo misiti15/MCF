@@ -1,0 +1,48 @@
+BENCH base Primary book (P4, LIVE-L). FIT daily sd 12.00R
+  per  days  R_day  red  peak_med  giveback_mean  up_days  up_red  up_kept_half  up_pk_before_1100  up_pk_after_1400  open_at_peak  open_max_after  maj_pk  maj_base    ac5
+  FIT   170 -4.234  107     3.834          9.662       94      37            38              0.074             0.468         8.112          14.565   0.989     0.988  0.018
+CHECK   276 -3.028  172     2.929          8.554      137      49            72              0.109             0.511         8.482          16.120   0.990     0.985  0.007
+   T2   415 -1.801  249     1.498          4.393      130      32            79              0.008             0.638         3.164           6.349   0.989     0.980 -0.008
+
+PEAK TIME BUCKETS, days with peak >= 0.25 sd
+peak_bucket  09:30-10:00  10:00-10:30  10:30-11:00  11:00-12:00  12:00-14:00  14:00-16:00
+per                                                                                      
+CHECK                  2            2           11           17           35           70
+FIT                    1            3            3           14           29           44
+T2                     0            1            0           10           36           83
+
+P(regain running max | fell D x sd below it, while up) vs within-day shuffle null
+           events  recovered     nh    nr  P_obs  P_null
+per   D                                                 
+CHECK 0.5     191         62  10078  2839  0.325   0.282
+      1.0      92         11   4958   613  0.120   0.124
+      2.0      31          0   1276    27  0.000   0.021
+FIT   0.5     111         41   5878  1460  0.369   0.248
+      1.0      58         13   2993   362  0.224   0.121
+      2.0      20          2    812    21  0.100   0.026
+T2    0.5     150         28   8369  1127  0.187   0.135
+      1.0      41          1   2310    88  0.024   0.038
+      2.0       3          0    250     5  0.000   0.020
+
+CURVE DRIFT PER OPEN LOT-HOUR BY TIME OF DAY
+bucket  09:30-10:00  10:00-10:30  10:30-11:00  11:00-12:00  12:00-14:00  14:00-16:00
+per                                                                                 
+CHECK        -2.003       -0.226       -0.279       -0.097       -0.059        0.016
+FIT          -1.485       -0.128       -0.414       -0.133       -0.069       -0.045
+T2           -2.775       -0.175       -0.560       -0.130       -0.092       -0.025
+bucket  09:30-10:00  10:00-10:30  10:30-11:00  11:00-12:00  12:00-14:00  14:00-16:00
+per                                                                                 
+CHECK          34.0        294.0        605.0       2390.0       6624.0       5902.0
+FIT            16.0        137.0        271.0       1273.0       3653.0       3251.0
+T2             13.0        112.0        233.0       1105.0       3540.0       3613.0
+
+GIVE-BACK (in sd) vs SPY move peak->close signed against the book (days with peak >= 0.25 sd)
+  per   n  slope_sd_per_pct     r    r2  against_share  gb_sd_against  gb_sd_with
+CHECK 131             1.240 0.437 0.191          0.763          0.804       0.496
+  FIT  89             0.396 0.416 0.173          0.798          1.056       0.483
+   T2 115             0.519 0.485 0.235          0.696          0.418       0.151
+
+SPY 10:00 reversal base rate (|open->10:00| >= 0.4%): bench {'FIT': {'days': 170, 'big_moves': 31, 'rev_by_1100': 0.484, 'rev_to_close': 0.323, 'med_retrace_1100': -0.041, 'all_rev_by_1100': 0.471}, 'CHECK': {'days': 276, 'big_moves': 40, 'rev_by_1100': 0.6, 'rev_to_close': 0.55, 'med_retrace_1100': 0.104, 'all_rev_by_1100': 0.504}, 'T2': {'days': 415, 'big_moves': 26, 'rev_by_1100': 0.462, 'rev_to_close': 0.462, 'med_retrace_1100': -0.091, 'all_rev_by_1100': 0.494}}
+live window 10-23..11-27: {'days': 25, 'big_moves': 9, 'rev_by_1100': 0.667, 'rev_to_close': 0.778, 'med_retrace_1100': 0.329, 'all_rev_by_1100': 0.48}
+
+Educational only - not financial advice.
