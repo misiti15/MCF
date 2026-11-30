@@ -1,0 +1,284 @@
+diff --git a/config/account_explore1.yaml b/config/account_explore1.yaml
+index 7c1e19a..e74bb5a 100644
+--- a/config/account_explore1.yaml
++++ b/config/account_explore1.yaml
+@@ -35,7 +35,7 @@ account:
+   max_concurrent_positions: 400   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 200
+   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 30 (comment: owner 2026-11-11 after close; from session 2026-11-12 (ODX-4 / REPV-7): generic cap was 10)
+   max_daily_loss_r: 300   # owner 2026-11-11 after close; from session 2026-11-12: account catastrophe backstop (was 120)
+-  max_setup_daily_loss_r: null
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was null)
+   max_trades_per_day: 1500
+ live:
+   max_stop_cost_r: 0.15
+diff --git a/config/account_gen.yaml b/config/account_gen.yaml
+index 1209cee..c8c7135 100644
+--- a/config/account_gen.yaml
++++ b/config/account_gen.yaml
+@@ -21,16 +21,24 @@
+ # as Primary + backtests; the account backstop is 300R (owner 2026-11-11, was 120R).
+ strategies_exclusive: true
+ account:
++  min_shares_notional_pct: 1.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  min_shares: 3   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  risk_per_trade_pct: 0.125   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
+   starting_equity: 100000
+   close_adopted_at_open: "2026-11-17"   # KILL-FLAT open (owner 2026-11-16): adopted lots (no journal lot) closed at 09:30 that day only
+-  slots: 300
+-  buying_power_multiple: 1.8
+-  max_concurrent_positions: 300
+-  max_positions_per_strategy: 150
++  slots: 400   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 300)
++  buying_power_multiple: 2.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 1.8)
++  max_concurrent_positions: 400   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 300)
++  max_positions_per_strategy: 100   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 150)
+   max_daily_loss_r: 300
+-  max_setup_daily_loss_r: null
+-  max_trades_per_day: 1000
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was null)
++  max_trades_per_day: 1500   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 1000)
+ live:
++  longs_first_on_ties: true   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  retry_after_release: true   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  scale_out_max_per_day: 0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  block_twin_same_symbol: false   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  max_stop_cost_r: 0.15   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
+   lab_refire: false
+   setup_order:
+   - GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short   # SPOTLIGHT 2026-11-20..11-25 in place (Gen = least-populated arena account; 4 traded sessions / 6 trades (live, all accounts, to 11-19))
+diff --git a/config/account_graveyard.yaml b/config/account_graveyard.yaml
+index 55cfaca..cae58c9 100644
+--- a/config/account_graveyard.yaml
++++ b/config/account_graveyard.yaml
+@@ -17,6 +17,9 @@
+ # 2026-10-21-graveyard-moves). Educational only - not financial advice.
+ strategies_exclusive: true
+ account:
++  min_shares_notional_pct: null   # ARENA-1130: pinned, Graveyard unchanged (default.yaml now carries the arena standard) (new key)
++  min_shares: null   # ARENA-1130: pinned, Graveyard unchanged (default.yaml now carries the arena standard) (new key)
++  risk_per_trade_pct: 0.25   # ARENA-1130: pinned, Graveyard unchanged (default.yaml now carries the arena standard) (new key)
+   starting_equity: 100000
+   close_adopted_at_open: "2026-11-17"   # KILL-FLAT open (owner 2026-11-16): adopted lots (no journal lot) closed at 09:30 that day only
+   slots: 300                      # owner 2026-11-11 after close; from session 2026-11-12 REPV-11 (was 200): smaller lots, more slots
+@@ -40,6 +43,7 @@ gy_footrace:
+   from: "2026-11-20"
+   file: docs/live/footrace.json
+ live:
++  max_stop_cost_r: null   # ARENA-1130: pinned, Graveyard unchanged (default.yaml now carries the arena standard) (new key)
+   block_twin_same_symbol: true    # no second lot on a symbol already held (or pending) by this setup's twin
+   scale_out_max_per_day: 0        # no live scale-out here (no setup sets live_scale_out either)
+   # Same flags these setups ran with in Testing 1 / Testing 2 (owner 2026-10-13, research/bdi/longs1013 Q3).
+diff --git a/config/account_livelab.yaml b/config/account_livelab.yaml
+index f6ec609..3b0b2be 100644
+--- a/config/account_livelab.yaml
++++ b/config/account_livelab.yaml
+@@ -32,7 +32,7 @@ account:
+   max_concurrent_positions: 400   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 200
+   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 30 (comment: owner 2026-11-11 after close; from session 2026-11-12 (ODX-4 / REPV-7): generic cap was 10)
+   max_daily_loss_r: 300   # owner 2026-11-11 after close; from session 2026-11-12: account catastrophe backstop (was 120)
+-  max_setup_daily_loss_r: null
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was null)
+   max_trades_per_day: 1500
+ live:
+   max_stop_cost_r: 0.15
+diff --git a/config/account_testing.yaml b/config/account_testing.yaml
+index 2d667e9..8f6b1c4 100644
+--- a/config/account_testing.yaml
++++ b/config/account_testing.yaml
+@@ -9,19 +9,24 @@
+ # (open two-year lab history, first qualifying bar per symbol-day; L3: computed in verify.json). Lab history only -
+ # most of these setups are negative after costs over the full day (see the 'exp' notes); this is a forward test.
+ # Educational only - not financial advice.
++strategies_exclusive: true   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>): default.yaml (Testing H) setups never leak in
+ account:
++  min_shares_notional_pct: 1.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  min_shares: 3   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  risk_per_trade_pct: 0.125   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
+   slots: 400
+-  buying_power_multiple: 3.8
++  buying_power_multiple: 2.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 3.8)
+   max_concurrent_positions: 400
+-  max_positions_per_strategy: 150
++  max_positions_per_strategy: 100   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 150)
+   max_daily_loss_r: 300          # owner 2026-11-11 after close; from session 2026-11-12: catastrophe backstop only (was 120; 60 before 2026-10-19)
+-  max_setup_daily_loss_r: null   # owner 2026-10-22 ST-A: off (was 2.0 from 2026-10-19) so testing runs as Primary + backtests
+-  max_trades_per_day: 3000
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was null)
++  max_trades_per_day: 1500   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 3000)
+ live:
++  block_twin_same_symbol: false   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
+   max_stop_cost_r: 0.15   # owner 2026-10-29 CF: forward test of the p3_1029 A3 cost filter (Testing only; Primary/Gen/Graveyard off)
+   # 2026-10-21 reallocation moved two live-scale-out setups here (CWT14-failbrk-pdh-p05-lowvol-short,
+   # CWT14-failbrk-pdl-p05-long); same cap as Testing 2 (owner SO1 2026-10-19: at most 2 scale-outs per day).
+-  scale_out_max_per_day: 2
++  scale_out_max_per_day: 0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 2)
+   # Owner 2026-10-13 (research/bdi/longs1013 Q3 Mf + Ma; off in config/default.yaml / Primary).
+   retry_after_release: true
+   longs_first_on_ties: true
+diff --git a/config/account_testing2.yaml b/config/account_testing2.yaml
+index 4ce5b7c..376a5d2 100644
+--- a/config/account_testing2.yaml
++++ b/config/account_testing2.yaml
+@@ -16,26 +16,28 @@
+ # 15:55). min_adv = the scored universe (package B adv20 >= $95M, package A >= $1M; the live universe tiers still apply).
+ # Comments per setup: source configuration, open-history n / exp (R after costs, R = 0.25 x daily ATR) / trades per day.
+ # Educational only - not financial advice.
++strategies_exclusive: true   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>): default.yaml (Testing H) setups never leak in
+ account:
+   risk_per_trade_pct: 0.125   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 0.25 (default; slot cap binds on ~every lot)
+   min_shares: 3                  # TSZ1: a lot under 3 shares is raised to 3 if 3 fit in min_shares_notional_pct of equity (= the old slot) and the risk budget
+-  min_shares_notional_pct: 0.95   # TSZ1: = old slot $ (equity x 3.8 / 400)
+-  slots: 800   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 400 (slot ~$475 at $100k equity, was ~$950)
+-  buying_power_multiple: 3.8
+-  max_concurrent_positions: 800   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 400
++  min_shares_notional_pct: 1.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 0.95)
++  slots: 400   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 800)
++  buying_power_multiple: 2.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 3.8)
++  max_concurrent_positions: 400   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 800)
+   # Playing time: a per-setup cap well below the slot count, so the busy setups (up to ~250 signals/day) cannot fill
+   # the account and every setup gets entries (Testing 1 uses 150 with fewer busy setups).
+   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 50 (comment: owner 2026-10-14 (was 25; it blocked 215 signals on 10-13 once stacking went live))
+   max_daily_loss_r: 300          # owner 2026-11-11 after close; from session 2026-11-12: catastrophe backstop only (was 120; 60 before 2026-10-19)
+-  max_setup_daily_loss_r: null   # owner 2026-10-22 ST-A: off (was 2.0 from 2026-10-19) so testing runs as Primary + backtests
+-  max_trades_per_day: 3000
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was null)
++  max_trades_per_day: 1500   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 3000)
+ # UNI1 (top-500 pool, 2026-11-04 .. 2026-11-11) ended by the owner 2026-11-11 after close; from session 2026-11-12: Testing A trades the full universe again
+ # (ledger 2026-11-12-testing-a-full-universe; same universe as On Deck and Primary).
+ live:
++  block_twin_same_symbol: false   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
+   max_stop_cost_r: 0.15   # owner 2026-10-29 CF: forward test of the p3_1029 A3 cost filter (Testing only; Primary/Gen/Graveyard off)
+   # Owner SO1 2026-10-19: the fixed live scale-out (cancel legs, bank half, protect the rest) runs on at most 2 lots
+   # per day until its first live scale-outs are checked; other lots keep their normal bracket.
+-  scale_out_max_per_day: 2
++  scale_out_max_per_day: 0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 2)
+   # Owner 2026-10-13 (research/bdi/longs1013 Q3 Mf + Ma; off in config/default.yaml / Primary).
+   retry_after_release: true
+   longs_first_on_ties: true
+diff --git a/config/account_testingd.yaml b/config/account_testingd.yaml
+index 7ecaaeb..fbe4b8a 100644
+--- a/config/account_testingd.yaml
++++ b/config/account_testingd.yaml
+@@ -28,7 +28,7 @@ account:
+   max_concurrent_positions: 400   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 200
+   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 50 (comment: ROT1 spotlight account 2026-11-16..11-19 (arena rotation block 1, max-exposure setting; ba); ROT block 2 spotlight account again 2026-11-20..11-25: cap stays 100 (already the testing maximum), spotlight setups first after the Workbench copies
+   max_daily_loss_r: 300   # owner 2026-11-11 after close; from session 2026-11-12: account catastrophe backstop (was 120)
+-  max_setup_daily_loss_r: null
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was null)
+   max_trades_per_day: 1500
+ live:
+   max_stop_cost_r: 0.15
+diff --git a/config/account_testinge.yaml b/config/account_testinge.yaml
+index 6b9000d..8627f7e 100644
+--- a/config/account_testinge.yaml
++++ b/config/account_testinge.yaml
+@@ -28,7 +28,7 @@ account:
+   max_concurrent_positions: 400   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 200
+   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 50 (comment: ROT1 spotlight account 2026-11-16..11-19 (arena rotation block 1, max-exposure setting; ba); ROT block 2 spotlight account again 2026-11-20..11-25: cap stays 100 (already the testing maximum), spotlight setups first after the Workbench copies
+   max_daily_loss_r: 300   # owner 2026-11-11 after close; from session 2026-11-12: account catastrophe backstop (was 120)
+-  max_setup_daily_loss_r: null
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was null)
+   max_trades_per_day: 1500
+ live:
+   max_stop_cost_r: 0.15
+diff --git a/config/account_testingf.yaml b/config/account_testingf.yaml
+index f9c7707..8a96cd5 100644
+--- a/config/account_testingf.yaml
++++ b/config/account_testingf.yaml
+@@ -28,7 +28,7 @@ account:
+   max_concurrent_positions: 400   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 200
+   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 30 (comment: owner 2026-11-11 after close; from session 2026-11-12 (ODX-4 / REPV-7): generic cap was 10)
+   max_daily_loss_r: 300   # owner 2026-11-11 after close; from session 2026-11-12: account catastrophe backstop (was 120)
+-  max_setup_daily_loss_r: null
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was null)
+   max_trades_per_day: 1500
+ live:
+   max_stop_cost_r: 0.15
+diff --git a/config/default.yaml b/config/default.yaml
+index 0e9ced1..1650a6e 100644
+--- a/config/default.yaml
++++ b/config/default.yaml
+@@ -1,23 +1,25 @@
+ # MCF default configuration. Copy to config/local.yaml to override (local.yaml is merged on top).
+ 
+ account:
++  min_shares_notional_pct: 1.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  min_shares: 3   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
+   starting_equity: 100000        # paper account size used for sizing in backtests
+-  slots: 77                      # owner 2026-10-27 (was 160, briefly 61): ~$4,000 per position now that Primary runs fewer setups
+-  buying_power_multiple: 3.2     # capital per slot = equity x 3.2 / 77 (~$3,980 at $95.7k);
++  slots: 400   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 77)
++  buying_power_multiple: 2.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 3.2)
+                                  # 77 slots use ~$306k, inside Alpaca paper's ~$321k intraday buying power
+-  risk_per_trade_pct: 0.25       # max % of equity lost if the stop is hit (sizing = min(risk, slot))
++  risk_per_trade_pct: 0.125   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 0.25)
+   max_position_notional_pct: 10  # hard cap on any single position
+-  max_concurrent_positions: 77   # owner 2026-10-27 (was 160, briefly 61), = slots
+-  max_positions_per_strategy: 30  # per-setup sleeve so one setup can't use every slot (was 100 of 160; now 30 of 77)
+-  max_daily_loss_r: 20           # risk control (not a signal filter): stop new entries after -20R in a day
++  max_concurrent_positions: 400   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 77)
++  max_positions_per_strategy: 100   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 30)
++  max_daily_loss_r: 300   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 20)
+   # LR3 (owner yes 2026-11-11, from 2026-11-12): in these accounts the -max_daily_loss_r halt and the per-setup latch
+   # count R after costs (pnl_adj / risk, mcf/costs.py), and the account halt also counts the open lots' marks (last bar,
+   # less a market-exit cost). Other accounts keep raw realized R (NOTES: Primary first; the Testing 120R backstop may follow).
+   loss_stops_cost_r_accounts: [primary]
+-  max_setup_daily_loss_r: 2.0    # owner 2026-10-28 ST-P (from 2026-10-29): a Primary setup takes no new entries for the rest of the
++  max_setup_daily_loss_r: 4.0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 2.0)
+                                  # day once its net realized R <= -2 (latched). Live only (backtests ignore it); Testing 1/2 + Gen
+                                  # set null in their overlays (owner: off there so it blocks no trades)
+-  max_trades_per_day: 1000
++  max_trades_per_day: 1500   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was 1000)
+ 
+ gates:
+   # A setup goes live (paper -> funds) only when ALL hold out of sample, after costs.
+@@ -506,17 +508,9 @@ shadow:
+ # PSHADOW 2026-11-22 (owner "shadow proceed"; RESEARCH_RULES 34(a) exception, ledger 2026-11-23-pshadow-l3rsi5hi-rw6): no orders, slots,
+ # latch or halt; a Primary-rules shadow record for the two up-and-coming setups while they still trade in their own homes.
+ # Every account overlay sets its own shadow_setups (default [] there), so this list applies to Primary only.
+-shadow_setups: [L3-gap-slope-rsi5hi-FD, RW6-ns2-up3-short-FD]
+-
+-# BASE1 baseline twin (owner C3-EPOCH + BASE1 yes 2026-11-18; research/consultant_p3/RESULTS.md #3, docs/RESEARCH_RULES.md
+-# rule 25). The Primary book exactly as it ran in session 2026-11-18 (Epoch 0: TEAM-6 lineup incl. NS5, same blocks, same
+-# priority order), FROZEN: evaluated in Primary's shadow book only (mcf/execution/shadow.py baseline_strategies; journal
+-# run kind "shadow", setups named "BASE1:<name>") - never an order, slot, latch or halt of the account. Each Primary
+-# epoch (a change made only in the Friday-after-close window; Epoch 1 = C3-NS5 from session 2026-11-19) is judged by the
+-# same-day paired difference of Primary's of_live shadow R vs BASE1's shadow R (python -m mcf.report.epoch). Never edit
+-# these blocks to follow Primary; a new baseline (BASE2) is a new owner decision.
++shadow_setups: []   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>): PSHADOW lane ends with Primary (was L3-gap-slope-rsi5hi-FD, RW6-ns2-up3-short-FD)
+ baseline:
+-  enabled: true
++  enabled: false   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>): BASE1 ends with Primary (PROT-31) (was true)
+   id: BASE1
+   account: primary
+   epoch: 1
+@@ -575,7 +569,7 @@ baseline:
+ arena_rotation:
+   enabled: true
+   from: "2026-11-19"
+-  accounts: [testing2, explore1, livelab, testingd, testinge, testingf, gen]
++  accounts: [primary, testing, testing2, explore1, livelab, testingd, testinge, testingf, gen]   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>)
+   reps_file: docs/live/arena_reps.json
+   caps:
+     CWT14: {prefix: "CWT14-", cap: 2, scope: arena}
+@@ -634,6 +628,9 @@ data:
+   feed: sip                      # owner subscribed to Algo Trader Plus (SIP) 2026-10-05
+ 
+ live:
++  scale_out_max_per_day: 0   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  block_twin_same_symbol: false   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
++  max_stop_cost_r: 0.15   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (new key)
+   # U9-TGT (research/usage/u9_execleaks; proposal, owner decision after hours): skip an entry whose fill-side quote is
+   # already at/through the target or whose exit-side quote is at/through the stop (no order sent; today the broker
+   # rejects most of these and fills the rest for <= 1 cent of upside).
+@@ -703,8 +700,8 @@ live:
+   # retry_after_release: a market entry skipped "already in symbol" may take its setup's next fresh signal on that
+   # symbol (latest bar) after the holding position closes, once per setup/symbol/day (journal info retry_after_release).
+   # longs_first_on_ties: setups firing on one symbol in the same poll are tried longs first, then by setup_order.
+-  retry_after_release: false
+-  longs_first_on_ties: false
++  retry_after_release: true   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was false)
++  longs_first_on_ties: true   # ARENA-1130 A3 (owner <DATE>; from session <EFFECTIVE>) (was false)
+   # Per-lot stacking (owner 2026-10-13): a lot = one setup's own bracket order on a symbol. 1 = one MCF position per
+   # symbol (a second setup is skipped "already in symbol"). N > 1: up to N setups may each hold a lot on the same symbol,
+   # SAME side only ("opposite side held" / "lot cap" otherwise); every lot keeps its own stop/target legs, trade

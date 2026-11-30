@@ -1,0 +1,629 @@
+{
+ "window": [
+  "2026-10-23",
+  "2026-11-27"
+ ],
+ "tsz_window": [
+  "2026-11-17",
+  "2026-11-27"
+ ],
+ "lots_window": 18007,
+ "accounts_tsz": {
+  "explore1": {
+   "sessions": 8,
+   "lots": 809,
+   "lots_per_day": 101.1,
+   "setups_traded_per_day": 10.6,
+   "R_per_day": -17.3,
+   "worst_day_R": -184.1,
+   "lots_per_setup_day": 9.52
+  },
+  "gen": {
+   "sessions": 8,
+   "lots": 855,
+   "lots_per_day": 106.9,
+   "setups_traded_per_day": 6.0,
+   "R_per_day": -27.0,
+   "worst_day_R": -128.7,
+   "lots_per_setup_day": 17.81
+  },
+  "graveyard": {
+   "sessions": 8,
+   "lots": 2641,
+   "lots_per_day": 330.1,
+   "setups_traded_per_day": 19.9,
+   "R_per_day": -69.9,
+   "worst_day_R": -191.0,
+   "lots_per_setup_day": 16.61
+  },
+  "livelab": {
+   "sessions": 8,
+   "lots": 777,
+   "lots_per_day": 97.1,
+   "setups_traded_per_day": 11.5,
+   "R_per_day": -43.4,
+   "worst_day_R": -186.9,
+   "lots_per_setup_day": 8.45
+  },
+  "primary": {
+   "sessions": 8,
+   "lots": 241,
+   "lots_per_day": 30.1,
+   "setups_traded_per_day": 4.5,
+   "R_per_day": -10.0,
+   "worst_day_R": -42.3,
+   "lots_per_setup_day": 6.69
+  },
+  "testing": {
+   "sessions": 8,
+   "lots": 957,
+   "lots_per_day": 119.6,
+   "setups_traded_per_day": 7.8,
+   "R_per_day": -56.7,
+   "worst_day_R": -390.8,
+   "lots_per_setup_day": 15.44
+  },
+  "testing2": {
+   "sessions": 8,
+   "lots": 1627,
+   "lots_per_day": 203.4,
+   "setups_traded_per_day": 13.5,
+   "R_per_day": -24.1,
+   "worst_day_R": -134.8,
+   "lots_per_setup_day": 15.06
+  },
+  "testingd": {
+   "sessions": 8,
+   "lots": 919,
+   "lots_per_day": 114.9,
+   "setups_traded_per_day": 7.0,
+   "R_per_day": -5.0,
+   "worst_day_R": -33.1,
+   "lots_per_setup_day": 16.41
+  },
+  "testinge": {
+   "sessions": 8,
+   "lots": 1166,
+   "lots_per_day": 145.8,
+   "setups_traded_per_day": 9.0,
+   "R_per_day": -9.4,
+   "worst_day_R": -46.3,
+   "lots_per_setup_day": 16.19
+  },
+  "testingf": {
+   "sessions": 8,
+   "lots": 1179,
+   "lots_per_day": 147.4,
+   "setups_traded_per_day": 11.2,
+   "R_per_day": -38.4,
+   "worst_day_R": -261.4,
+   "lots_per_setup_day": 13.1
+  }
+ },
+ "pileup": {
+  "setup_days": 1682,
+  "pile_days": 321,
+  "lots_in_pile_frac": 0.673,
+  "R_total": -3183.3,
+  "R_in_pile": -2453.9
+ },
+ "top20_by_total_r": {
+  "n_one_day": 20,
+  "n_neg_wo_pileup": 10,
+  "n_pos_wo_best": 11
+ },
+ "whatif_window": [
+  {
+   "rule": "none (arena today)",
+   "lots_kept": 18007,
+   "lots_removed": 0,
+   "removed_frac": 0.0,
+   "dR": 0.0,
+   "dR_wo_best_day": -0.0,
+   "best_day_share_of_dR": null,
+   "dR_wo_1125": -0.0,
+   "setups_better": 0,
+   "setups_worse": 0,
+   "worst_setup": [
+    "GEN-261027-08-ORBfailDn-FromPCATRlem0p96-LUNCH-QQQltm0p6-hold-short",
+    -0.0
+   ],
+   "best_setup": [
+    "CWT14-failbrk-pdl-p05-long",
+    0.0
+   ],
+   "setups_losing_20pct_reps": 0,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": 0.0
+  },
+  {
+   "rule": "latch -2R closed (Primary/GY today)",
+   "lots_kept": 14401,
+   "lots_removed": 3606,
+   "removed_frac": 0.2,
+   "dR": 1232.4,
+   "dR_wo_best_day": 255.8,
+   "best_day_share_of_dR": 0.79,
+   "dR_wo_1125": 255.8,
+   "setups_better": 62,
+   "setups_worse": 31,
+   "worst_setup": [
+    "RW7-gapdn-bounce-early-short-FD",
+    -29.3
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    204.3
+   ],
+   "setups_losing_20pct_reps": 35,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.342
+  },
+  {
+   "rule": "latch -3R closed",
+   "lots_kept": 15070,
+   "lots_removed": 2937,
+   "removed_frac": 0.163,
+   "dR": 1073.8,
+   "dR_wo_best_day": 156.0,
+   "best_day_share_of_dR": 0.85,
+   "dR_wo_1125": 156.0,
+   "setups_better": 54,
+   "setups_worse": 23,
+   "worst_setup": [
+    "RW7-gapdn-bounce-early-short-FD",
+    -32.8
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    203.4
+   ],
+   "setups_losing_20pct_reps": 25,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.366
+  },
+  {
+   "rule": "latch -4R closed",
+   "lots_kept": 15430,
+   "lots_removed": 2577,
+   "removed_frac": 0.143,
+   "dR": 945.0,
+   "dR_wo_best_day": 107.3,
+   "best_day_share_of_dR": 0.89,
+   "dR_wo_1125": 107.3,
+   "setups_better": 41,
+   "setups_worse": 24,
+   "worst_setup": [
+    "RW7-gapdn-bounce-early-short-FD",
+    -26.3
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    201.1
+   ],
+   "setups_losing_20pct_reps": 22,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.367
+  },
+  {
+   "rule": "latch -5R closed",
+   "lots_kept": 15658,
+   "lots_removed": 2349,
+   "removed_frac": 0.13,
+   "dR": 893.0,
+   "dR_wo_best_day": 94.6,
+   "best_day_share_of_dR": 0.89,
+   "dR_wo_1125": 94.6,
+   "setups_better": 36,
+   "setups_worse": 21,
+   "worst_setup": [
+    "RW7-gapdn-bounce-early-short-FD",
+    -25.1
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    198.9
+   ],
+   "setups_losing_20pct_reps": 18,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.38
+  },
+  {
+   "rule": "cap 10 lots/setup/day",
+   "lots_kept": 8359,
+   "lots_removed": 9648,
+   "removed_frac": 0.536,
+   "dR": 1946.5,
+   "dR_wo_best_day": 912.9,
+   "best_day_share_of_dR": 0.53,
+   "dR_wo_1125": 912.9,
+   "setups_better": 87,
+   "setups_worse": 38,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -104.4
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    191.6
+   ],
+   "setups_losing_20pct_reps": 94,
+   "median_rep_loss_frac": 0.123,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.202
+  },
+  {
+   "rule": "cap 20 lots/setup/day",
+   "lots_kept": 11562,
+   "lots_removed": 6445,
+   "removed_frac": 0.358,
+   "dR": 1446.7,
+   "dR_wo_best_day": 551.7,
+   "best_day_share_of_dR": 0.62,
+   "dR_wo_1125": 551.7,
+   "setups_better": 59,
+   "setups_worse": 28,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -107.6
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    187.9
+   ],
+   "setups_losing_20pct_reps": 56,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.224
+  },
+  {
+   "rule": "cap 30 lots/setup/day",
+   "lots_kept": 13425,
+   "lots_removed": 4582,
+   "removed_frac": 0.254,
+   "dR": 1166.1,
+   "dR_wo_best_day": 366.8,
+   "best_day_share_of_dR": 0.69,
+   "dR_wo_1125": 366.8,
+   "setups_better": 38,
+   "setups_worse": 24,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -95.7
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    180.3
+   ],
+   "setups_losing_20pct_reps": 39,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.254
+  },
+  {
+   "rule": "latch -4R + cap 20",
+   "lots_kept": 11276,
+   "lots_removed": 6731,
+   "removed_frac": 0.374,
+   "dR": 1500.2,
+   "dR_wo_best_day": 601.7,
+   "best_day_share_of_dR": 0.6,
+   "dR_wo_1125": 601.7,
+   "setups_better": 67,
+   "setups_worse": 33,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -107.6
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    189.0
+   ],
+   "setups_losing_20pct_reps": 61,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.223
+  },
+  {
+   "rule": "latch -2R + cap 20",
+   "lots_kept": 10855,
+   "lots_removed": 7152,
+   "removed_frac": 0.397,
+   "dR": 1632.5,
+   "dR_wo_best_day": 667.9,
+   "best_day_share_of_dR": 0.59,
+   "dR_wo_1125": 667.9,
+   "setups_better": 78,
+   "setups_worse": 35,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -108.2
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    192.1
+   ],
+   "setups_losing_20pct_reps": 67,
+   "median_rep_loss_frac": 0.043,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.228
+  }
+ ],
+ "whatif_tsz": [
+  {
+   "rule": "none (arena today)",
+   "lots_kept": 8530,
+   "lots_removed": 0,
+   "removed_frac": 0.0,
+   "dR": 0.0,
+   "dR_wo_best_day": -0.0,
+   "best_day_share_of_dR": null,
+   "dR_wo_1125": -0.0,
+   "setups_better": 0,
+   "setups_worse": 0,
+   "worst_setup": [
+    "MF4-h40-open-flowsell-FD",
+    -0.0
+   ],
+   "best_setup": [
+    "RW7-gapdn-bounce-early-short-FD",
+    0.0
+   ],
+   "setups_losing_20pct_reps": 0,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": 0.0
+  },
+  {
+   "rule": "latch -2R closed (Primary/GY today)",
+   "lots_kept": 6189,
+   "lots_removed": 2341,
+   "removed_frac": 0.274,
+   "dR": 1027.6,
+   "dR_wo_best_day": 51.0,
+   "best_day_share_of_dR": 0.95,
+   "dR_wo_1125": 51.0,
+   "setups_better": 36,
+   "setups_worse": 16,
+   "worst_setup": [
+    "RW7-gapdn-bounce-early-short-FD-WB3",
+    -14.2
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    203.8
+   ],
+   "setups_losing_20pct_reps": 26,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.439
+  },
+  {
+   "rule": "latch -3R closed",
+   "lots_kept": 6549,
+   "lots_removed": 1981,
+   "removed_frac": 0.232,
+   "dR": 936.2,
+   "dR_wo_best_day": 18.4,
+   "best_day_share_of_dR": 0.98,
+   "dR_wo_1125": 18.4,
+   "setups_better": 26,
+   "setups_worse": 16,
+   "worst_setup": [
+    "GEN-261020-03-MACDhge0p079-BarsSinceLODle5-MID-BRvwlt0p3-t05s05-long",
+    -11.1
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    203.4
+   ],
+   "setups_losing_20pct_reps": 19,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.473
+  },
+  {
+   "rule": "latch -4R closed",
+   "lots_kept": 6716,
+   "lots_removed": 1814,
+   "removed_frac": 0.213,
+   "dR": 828.3,
+   "dR_wo_best_day": -9.4,
+   "best_day_share_of_dR": 1.01,
+   "dR_wo_1125": -9.4,
+   "setups_better": 20,
+   "setups_worse": 16,
+   "worst_setup": [
+    "GEN-261020-03-MACDhge0p079-BarsSinceLODle5-MID-BRvwlt0p3-t05s05-long",
+    -11.1
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    201.1
+   ],
+   "setups_losing_20pct_reps": 16,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.457
+  },
+  {
+   "rule": "latch -5R closed",
+   "lots_kept": 6833,
+   "lots_removed": 1697,
+   "removed_frac": 0.199,
+   "dR": 788.1,
+   "dR_wo_best_day": -10.3,
+   "best_day_share_of_dR": 1.01,
+   "dR_wo_1125": -10.3,
+   "setups_better": 18,
+   "setups_worse": 15,
+   "worst_setup": [
+    "GEN-261020-03-MACDhge0p079-BarsSinceLODle5-MID-BRvwlt0p3-t05s05-long",
+    -11.1
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    198.9
+   ],
+   "setups_losing_20pct_reps": 15,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.464
+  },
+  {
+   "rule": "cap 10 lots/setup/day",
+   "lots_kept": 3285,
+   "lots_removed": 5245,
+   "removed_frac": 0.615,
+   "dR": 1374.3,
+   "dR_wo_best_day": 340.7,
+   "best_day_share_of_dR": 0.75,
+   "dR_wo_1125": 340.7,
+   "setups_better": 62,
+   "setups_worse": 31,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -117.8
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    204.3
+   ],
+   "setups_losing_20pct_reps": 79,
+   "median_rep_loss_frac": 0.012,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.262
+  },
+  {
+   "rule": "cap 20 lots/setup/day",
+   "lots_kept": 4633,
+   "lots_removed": 3897,
+   "removed_frac": 0.457,
+   "dR": 1082.7,
+   "dR_wo_best_day": 187.7,
+   "best_day_share_of_dR": 0.83,
+   "dR_wo_1125": 187.7,
+   "setups_better": 40,
+   "setups_worse": 22,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -105.6
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    194.0
+   ],
+   "setups_losing_20pct_reps": 50,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.278
+  },
+  {
+   "rule": "cap 30 lots/setup/day",
+   "lots_kept": 5457,
+   "lots_removed": 3073,
+   "removed_frac": 0.36,
+   "dR": 936.2,
+   "dR_wo_best_day": 136.9,
+   "best_day_share_of_dR": 0.85,
+   "dR_wo_1125": 136.9,
+   "setups_better": 24,
+   "setups_worse": 22,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -92.3
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    183.7
+   ],
+   "setups_losing_20pct_reps": 32,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.305
+  },
+  {
+   "rule": "latch -4R + cap 20",
+   "lots_kept": 4568,
+   "lots_removed": 3962,
+   "removed_frac": 0.464,
+   "dR": 1088.7,
+   "dR_wo_best_day": 190.2,
+   "best_day_share_of_dR": 0.83,
+   "dR_wo_1125": 190.2,
+   "setups_better": 42,
+   "setups_worse": 25,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -105.6
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    195.1
+   ],
+   "setups_losing_20pct_reps": 50,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.275
+  },
+  {
+   "rule": "latch -2R + cap 20",
+   "lots_kept": 4375,
+   "lots_removed": 4155,
+   "removed_frac": 0.487,
+   "dR": 1169.3,
+   "dR_wo_best_day": 204.7,
+   "best_day_share_of_dR": 0.82,
+   "dR_wo_1125": 204.7,
+   "setups_better": 48,
+   "setups_worse": 28,
+   "worst_setup": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    -110.0
+   ],
+   "best_setup": [
+    "L3-gap-slope-rsi5hi-FD",
+    197.8
+   ],
+   "setups_losing_20pct_reps": 53,
+   "median_rep_loss_frac": 0.0,
+   "sessions_lost": 0,
+   "removed_avg_r": -0.281
+  }
+ ],
+ "account_days": {
+  "n": 165,
+  "le_-20": 47,
+  "le_-60": 16,
+  "le_-100": 9,
+  "le_-150": 5,
+  "le_-300": 1,
+  "worst": [
+   [
+    "testing",
+    "2026-11-25"
+   ],
+   -390.8
+  ]
+ },
+ "conflicts": {
+  "pairs_flagged": 185,
+  "same_account_now": 14,
+  "opposite_side_flagged": 15
+ },
+ "reps_now": {
+  "sessions": 8,
+  "live_non_gy_setups": 166,
+  "with_0_lots": 25,
+  "lt_1_per_week": 32,
+  "1_to_5": 44,
+  "5_to_25": 50,
+  "ge_25": 40,
+  "median_lots_per_week": 5.6
+ }
+}
