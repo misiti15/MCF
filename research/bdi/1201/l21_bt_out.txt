@@ -1,0 +1,11 @@
+swing1201-L21 stack lots vs matched random null | configs 1 (lineage 16) | bar t 2.35 | lab lots 1165576, setups 95, stack lots 49493 (4.2%); stack avg r -0.009 vs non-stack -0.072
+  TRAIN: lots 555963, stack 21381 (3.8%; avg r -0.000 vs first/other -0.081) | dR +5.7R, null mean +699.2R (p95 +842.0; config at 0th pct) | SV -693.4R (-0.032 per stack lot), day-t -2.56, 44% days > 0, best day 2025-04-04 +35.4R (nan% of SV), w/o best -728.8R
+  VALID: lots 546792, stack 25572 (4.7%; avg r +0.006 vs first/other -0.063) | dR -143.2R, null mean +281.6R (p95 +392.8; config at 0th pct) | SV -424.9R (-0.017 per stack lot), day-t -3.08, 42% days > 0, best day 2026-07-29 +43.3R (nan% of SV), w/o best -468.2R
+  LATE: lots 62821, stack 2540 (4.0%; avg r -0.238 vs first/other -0.072) | dR +604.6R, null mean +594.1R (p95 +625.1; config at 70th pct) | SV +10.5R (+0.004 per stack lot), day-t 0.28, 59% days > 0, best day 2026-10-15 +18.4R (176% of SV), w/o best -7.9R
+VALID families (>= 30 stack lots): 1 better / 3 worse: MF +11.4 (339), RW -39.3 (3757), NS -73.9 (4342), L -319.6 (17115)
+VALID setups (>= 20 stack lots): 2 better (+21.9R) / 5 worse (-442.4R); best MF2-open-rsimidhi-flowsell-FD +11.4, RW6-ns2-up3-short-FD +10.5, NS3V1-am-widestop-short -4.6; worst L3-gap-slope-fromopen-FD -200.5, L3-gap-slope-rsi5hi-FD -119.1, NS3-failed-vwap-reclaim-short-FD -68.4
+Primary L3-gap-slope-fromopen-FD: TRAIN stack 15476/21045 lots, avg r stack -0.007 vs other -0.068, SV -481.5R; VALID stack 16178/19634 lots, avg r stack -0.003 vs other -0.044, SV -200.5R; LATE stack 1766/2166 lots, avg r stack -0.235 vs other -0.134, SV -0.7R
+Primary RW3-gapdn-rsi5pop-flowsell-short-FD: TRAIN stack 0/3118 lots, avg r stack +nan vs other -0.095, SV +0.0R; VALID stack 0/2835 lots, avg r stack +nan vs other -0.044, SV +0.0R; LATE stack 0/353 lots, avg r stack +nan vs other +0.113, SV +0.0R
+Primary RW5-heat30-flowsell-rsi5pop-gapdn-short-FD: TRAIN stack 0/2888 lots, avg r stack +nan vs other -0.054, SV +0.0R; VALID stack 0/2666 lots, avg r stack +nan vs other -0.067, SV +0.0R; LATE stack 0/325 lots, avg r stack +nan vs other +0.125, SV +0.0R
+PASS False (VALID t -3.08 >= 2.35; VALID dR -143.2 vs null p95 +392.8; TRAIN SV -693.4; VALID SV w/o best -468.2; families >= 60% better False)
+Educational only - not financial advice.
