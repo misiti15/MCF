@@ -48,12 +48,18 @@ HEADER = """\
 # as Primary + backtests; the account backstop is 300R (owner 2026-11-11, was 120R).
 """
 
+# ARENA-1201 (owner 2026-12-01; from session 2026-12-02): the Generator account runs the U2 rulebook like every testing
+# account (0.125% lots, 400 slots x BP 2.0, -2R closed per-setup stop, -20R halt, CF 0.15R, SHOCK-V); the file's own
+# keys win over this base (load_account), so this only matters for a fresh file.
 BASE = {
     "strategies_exclusive": True,
-    "account": {"starting_equity": 100000, "slots": 300, "buying_power_multiple": 1.8, "max_concurrent_positions": 300,
-                "max_positions_per_strategy": 150, "max_daily_loss_r": 300, "max_setup_daily_loss_r": None,
-                "max_trades_per_day": 1000},
-    "live": {"lab_refire": False, "setup_order": []},
+    "account": {"starting_equity": 100000, "risk_per_trade_pct": 0.125, "min_shares": 3, "min_shares_notional_pct": 1.0,
+                "slots": 400, "buying_power_multiple": 2.0, "max_concurrent_positions": 400,
+                "max_positions_per_strategy": 100, "max_daily_loss_r": 20, "max_setup_daily_loss_r": 2.0,
+                "max_trades_per_day": 1500},
+    "risk": {"shock_v": {"enabled": True}},
+    "live": {"lab_refire": False, "max_stop_cost_r": 0.15, "block_twin_same_symbol": True, "scale_out_max_per_day": 0,
+             "retry_after_release": True, "longs_first_on_ties": True, "setup_order": []},
     "strategies": {},
 }
 

@@ -16,26 +16,33 @@
 # 15:55). min_adv = the scored universe (package B adv20 >= $95M, package A >= $1M; the live universe tiers still apply).
 # Comments per setup: source configuration, open-history n / exp (R after costs, R = 0.25 x daily ATR) / trades per day.
 # Educational only - not financial advice.
+strategies_exclusive: true   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02): default.yaml (Testing H) setups never leak in
 account:
   risk_per_trade_pct: 0.125   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 0.25 (default; slot cap binds on ~every lot)
   min_shares: 3                  # TSZ1: a lot under 3 shares is raised to 3 if 3 fit in min_shares_notional_pct of equity (= the old slot) and the risk budget
-  min_shares_notional_pct: 0.95   # TSZ1: = old slot $ (equity x 3.8 / 400)
-  slots: 800   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 400 (slot ~$475 at $100k equity, was ~$950)
-  buying_power_multiple: 3.8
-  max_concurrent_positions: 800   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 400
+  min_shares_notional_pct: 1.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 0.95)
+  slots: 400   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 800)
+  buying_power_multiple: 2.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 3.8)
+  max_concurrent_positions: 400   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 800)
   # Playing time: a per-setup cap well below the slot count, so the busy setups (up to ~250 signals/day) cannot fill
   # the account and every setup gets entries (Testing 1 uses 150 with fewer busy setups).
   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 50 (comment: owner 2026-10-14 (was 25; it blocked 215 signals on 10-13 once stacking went live))
-  max_daily_loss_r: 300          # owner 2026-11-11 after close; from session 2026-11-12: catastrophe backstop only (was 120; 60 before 2026-10-19)
-  max_setup_daily_loss_r: null   # owner 2026-10-22 ST-A: off (was 2.0 from 2026-10-19) so testing runs as Primary + backtests
-  max_trades_per_day: 3000
+  max_daily_loss_r: 20   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 300)
+  max_setup_daily_loss_r: 2.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was null)
+  max_trades_per_day: 1500   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 3000)
 # UNI1 (top-500 pool, 2026-11-04 .. 2026-11-11) ended by the owner 2026-11-11 after close; from session 2026-11-12: Testing A trades the full universe again
 # (ledger 2026-11-12-testing-a-full-universe; same universe as On Deck and Primary).
+# ARENA-1201 HS-SCALE "shock-only" (owner 2026-12-01; from session 2026-12-02): SHOCK-V on in this account at 16R / 2 min
+# and 24R / 10 min (thresholds and account list in config/default.yaml risk.shock_v). Never a flatten.
+risk:
+  shock_v:
+    enabled: true
 live:
+  block_twin_same_symbol: true   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02): Primary's twin block (PROT-25 concentration cap)
   max_stop_cost_r: 0.15   # owner 2026-10-29 CF: forward test of the p3_1029 A3 cost filter (Testing only; Primary/Gen/Graveyard off)
   # Owner SO1 2026-10-19: the fixed live scale-out (cancel legs, bank half, protect the rest) runs on at most 2 lots
   # per day until its first live scale-outs are checked; other lots keep their normal bracket.
-  scale_out_max_per_day: 2
+  scale_out_max_per_day: 0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 2)
   # Owner 2026-10-13 (research/bdi/longs1013 Q3 Mf + Ma; off in config/default.yaml / Primary).
   retry_after_release: true
   longs_first_on_ties: true
@@ -45,12 +52,10 @@ live:
     # ROT1 2026-11-15 (from session 2026-11-16): fewest traded sessions first, then fewest trades (live, all accounts, to 11-13)
     - RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230   # Remedy-Q copy (WW-REMEDY-Q (a), owner 2026-11-20): FIRST (Workbench rule 5: copies at the top)
     - L3-gap-slope-fromopen-FD-WB4   # workbench copy, owner 2026-11-16 "L3 WB4 yes": FIRST
-    - MF2-open-rsimidhi-flowsell-FD-WB3   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - RW6G1-ns2-up3-vwap2sd-short-FD-WB3   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long   # 3 traded sessions / 18 trades
     - GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short   # 4 traded sessions / 75 trades
     - GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short   # 5 traded sessions / 10 trades
-    - GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long   # 5 traded sessions / 14 trades
     - GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long   # 5 traded sessions / 14 trades
     - GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short   # 6 traded sessions / 15 trades
     - GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long   # 6 traded sessions / 20 trades
@@ -58,12 +63,12 @@ live:
     - MF4-h40-open-flowsell   # 8 traded sessions / 25 trades
     - NS3V1-am-widestop-short   # 9 traded sessions / 56 trades
     - NM-AR-AM-gapdown-capitulation-long   # 12 traded sessions / 64 trades
-    - ULT-13-st7-sharp-long   # NEW 2026-11-20 ultimate_1119 (Tier A); appended last so existing setups keep their priority
-    - ULT-HV1-etf-late-pop-fade-short-X   # NEW 2026-11-20 ultimate_1119 (Tier B); appended last so existing setups keep their priority
     - ULT-07-pm-volatile-dip-long   # NEW 2026-11-20 ultimate_1119 (Tier B); moved from Testing F 2026-11-19 BATCH trim, siblings apart from ULT-14; appended last so existing setups keep their priority
     - GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 24 tr, 5/21 traded/active days, -2.9R, avg -0.122, w/o best day -0.178); appended last
     - GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 18 tr, 7/21 traded/active days, -1.2R, avg -0.069, w/o best day -0.166); appended last
     - CWT04-backside-vwaptest-a15-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 8 tr, 5/33 traded/active days, -6.2R, avg -0.777, w/o best day -1.332); appended last
+    - CWT09-gapdn-bounce-g10-lowerhalf-short   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - ST7-rsi50dn-long-pm-t1s1-FD   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
 # REPS2-LANE (owner yes 2026-11-18, research/reps2/NOTES.md section 3): the low-rep fast lane's rare-trigger setups
 # (< 0.5 signals/session where they live) run SHADOW-ONLY in Testing A (full universe since 11-12): no orders, slots,
 # latch or halt, never counted as live reps or toward On Deck / Primary minimums (SRCV1 weight 0). The list is
@@ -76,7 +81,7 @@ strategies:
     # research/workbench/MF2-open-rsimidhi-flowsell-FD/RESULTS.md. owner 2026-11-16 ~22:05 ET "Yes to all 15 WB copies"; effective session 2026-11-17; parent unchanged.
     refire: true
     refire_cooldown: 1
-    enabled: true
+    enabled: false   # moved to Testing H (primary) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP
     type: lab
     module: research/workbench/MF2-open-rsimidhi-flowsell-FD/modules/MF2-open-rsimidhi-flowsell-FD-WB3.py
     min_adv: 150000000
@@ -367,7 +372,6 @@ strategies:
   heat_fade_short: {enabled: false}
   exhaustion_short: {enabled: false}
   MF1-945-flowsell-vwapup: {enabled: false}
-  ST7-rsi50dn-long-pm-t1s1-FD: {enabled: false}   # Primary only (promoted 2026-10-25)
   MF2-open-rsimidhi-flowsell:   # back from Primary 2026-10-27 (owner rotation; effective 2026-10-28)
     enabled: false   # moved to Explore 1 2026-11-04 (owner, low-rep rotation); from session 2026-11-05
     former_primary: {demoted: "2026-10-27", first_testing_session: "2026-10-28", review_after_sessions: 10}
@@ -674,15 +678,6 @@ strategies:
     scale_out_r: null
     testing2: {batch: cwt-2026-10-12, source: "B5-m0.75-v3-Dnone-t05s1-full", fill: false}
   # Gap-Down Bounce Rejection Short (10% gap): CWT package A A7 gap<=-10 E=out T2 S guest (id 373); open history n 589, exp +0.1409R, t 0.78, 1.38/day; verdict fail; NOTE scored figure includes 22 artifact trades; live-tradable: n 567, exp +0.131R
-  CWT09-gapdn-bounce-g10-lowerhalf-short:
-    enabled: false   # moved to Explore 1 2026-11-04 (owner, low-rep rotation); from session 2026-11-05
-    type: lab
-    module: research/bdi/cwt/live/CWT09-gapdn-bounce-g10-lowerhalf-short.py
-    min_adv: 1000000
-    window: [1030, 1500]
-    scale_out_r: null
-    testing2: {batch: cwt-2026-10-12, source: "A7 gap<=-10 E=out T2 S guest", fill: false}
-  # Gap-Down Bounce Rejection Short (5% gap): CWT package A A7 gap<=-5 E=out T2 S guest (id 341); open history n 3885, exp +0.0472R, t 0.40, 9.12/day; verdict fail; NOTE scored figure includes 190 artifact trades; live-tradable: n 3695, exp +0.032R
   CWT09-gapdn-bounce-g5-lowerhalf-short:
     enabled: false   # moved to Graveyard 2026-10-21 (owner 2026-10-20 evening)
     type: lab
@@ -902,7 +897,7 @@ strategies:
         overlap_with: CWT09-gapdn-bounce-g5-lowerhalf-short
         n_tried_in_run: 3000
   GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long:   # moved from Setup Generator 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, rebalance); from session 2026-11-16
-    enabled: true
+    enabled: false   # moved to Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP
     type: lab
     module: research/generator/modules/GEN-261020-08-flowshift-lo-open-long.py
     context:
@@ -1571,7 +1566,7 @@ strategies:
     # NEW setup (ultimate_1119 variant ULT-13), owner 2026-11-19 "if the new setups meet or exceed those benchmark standards ... add them" +
     # testing-admission rule (ledger 2026-11-19-testing-admission). Tier A: meets the top-10 standard; debatable / derived from ST7-FD.
     # Normal-way backtest (LR8, testing book): T1 comb +0.010, check +0.021, T2 -0.023 (371). research/ultimate_1119/top10/VARIANTS.md. Effective session 2026-11-20.
-    enabled: true
+    enabled: false   # moved to Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP
     type: lab
     module: research/ultimate_1119/modules/ULT-13.py
     min_adv: 50000000
@@ -1587,7 +1582,7 @@ strategies:
     # NEW setup (ultimate_1119 variant H-V1), owner 2026-11-19 "if the new setups meet or exceed those benchmark standards ... add them" +
     # testing-admission rule (ledger 2026-11-19-testing-admission). Tier B: debatable / derived from NM-ETF-late-dip / WB4 (mirror, short).
     # Normal-way backtest (LR8, testing book): T1 comb +0.081 (w/o +0.060), check +0.103, T2 -0.130 (87, 9 symbols). research/ultimate_1119/top10/VARIANTS.md. Effective session 2026-11-20.
-    enabled: true
+    enabled: false   # moved to Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP
     type: lab
     module: research/ultimate_1119/round5/hunt_volume/H5V.py
     symbols: module
@@ -1769,4 +1764,22 @@ strategies:
         overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
         n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
+  # moved from Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testing block
+  CWT09-gapdn-bounce-g10-lowerhalf-short:
+    enabled: true
+    type: lab
+    module: research/bdi/cwt/live/CWT09-gapdn-bounce-g10-lowerhalf-short.py
+    min_adv: 1000000
+    window: [1030, 1500]
+    scale_out_r: null
+    testing2: {batch: cwt-2026-10-12, source: A7 gap<=-10 E=out T2 S guest, fill: false}
+  # moved from Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testing block
+  ST7-rsi50dn-long-pm-t1s1-FD:
+    enabled: true
+    type: lab
+    module: research/bdi/fullday/ST7-rsi50dn-long-pm-t1s1-FD.py
+    min_adv: 95000000
+    window: [950, 1500]
+    scale_out_r: null
+    twin_group: ST7-T1
 shadow_setups: []

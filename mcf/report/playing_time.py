@@ -392,7 +392,7 @@ def html(rep: dict | None) -> str:
     td = "style='padding:3px 8px;border-bottom:1px solid #e1e0d9;text-align:left'"
     st, cs = rep["today"]["summary"], rep["cumulative"]["summary"]
     today = {r["setup"]: r for r in rep["today"]["setups"]}
-    acct = {"primary": "Primary", "testing": "On Deck", "testing2": "Testing A", "gen": "Setup Generator",
+    acct = {"primary": "Testing H", "testing": "Testing G", "testing2": "Testing A", "gen": "Setup Generator",
             "graveyard": "Graveyard", "livelab": "Testing C", "explore1": "Testing B", "testingd": "Testing D",
             "testinge": "Testing E", "testingf": "Testing F"}.get(rep["account"], rep["account"])
 

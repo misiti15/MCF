@@ -19,19 +19,21 @@ def _cfg(monkeypatch, acct="gen"):
     return load_config()
 
 
-def test_config_loads_with_300_equal_slots(monkeypatch):   # owner REPV-1 / REPV-5 2026-11-11 (was 200 x 3.8, cap 48; 80 before GX2)
+def test_config_loads_with_400_equal_slots(monkeypatch):   # ARENA-1201 U2 (owner 2026-12-01); was 300 x 1.8, cap 150 (REPV-1 / REPV-5)
     from mcf.backtest.engine import slot_notional
     from mcf.research.generator import apply as GA
 
     cfg = _cfg(monkeypatch)
     a = cfg["account"]
     assert cfg["account_name"] == "gen"
-    assert a["slots"] == 300 and a["max_concurrent_positions"] == 300 and a["max_positions_per_strategy"] == 150
-    assert a["buying_power_multiple"] == 1.8                                      # smaller lots: ~$540 at $89k
+    assert a["slots"] == 400 and a["max_concurrent_positions"] == 400 and a["max_positions_per_strategy"] == 100
+    assert a["buying_power_multiple"] == 2.0 and a["risk_per_trade_pct"] == 0.125   # the U2 size of every testing account
     testing = yaml.safe_load((ROOT / "config/account_testing.yaml").read_text())["account"]
-    assert a["max_daily_loss_r"] == testing["max_daily_loss_r"] == 300           # the testing-area halt (was 120)
-    assert abs(slot_notional({**a, "equity": 100000}) - 100000 * a["buying_power_multiple"] / 300) < 1e-6
-    for k in ("slots", "buying_power_multiple", "max_concurrent_positions", "max_positions_per_strategy", "max_daily_loss_r"):
+    assert a["max_daily_loss_r"] == testing["max_daily_loss_r"] == 20            # U2: Primary's -20R halt (was 300)
+    assert a["max_setup_daily_loss_r"] == testing["max_setup_daily_loss_r"] == 2.0
+    assert abs(slot_notional({**a, "equity": 100000}) - 100000 * a["buying_power_multiple"] / 400) < 1e-6
+    for k in ("slots", "buying_power_multiple", "max_concurrent_positions", "max_positions_per_strategy", "max_daily_loss_r",
+              "max_setup_daily_loss_r", "risk_per_trade_pct"):
         assert GA.BASE["account"][k] == a[k], k                                   # the generator writes the same base
 
 
@@ -45,7 +47,7 @@ def test_only_gen_setups_run(monkeypatch):
     assert all(k.startswith("GEN-") for k in on)
     for f in ("config/default.yaml", *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "config").glob("account_*.yaml")
                                                 if p.name != "account_gen.yaml")):
-        other = yaml.safe_load((ROOT / f).read_text())["strategies"] or {}
+        other = yaml.safe_load((ROOT / f).read_text()).get("strategies") or {}   # account_primary.yaml: rules only
         # GY-BENCH guests (mcf/rotation.py) run elsewhere only inside their window, while benched away here
         assert not (on & {k for k, v in other.items() if (v or {}).get("enabled") and not (v or {}).get("guest")}), f   # one home
     away = set((cfg.get("rotation") or {}).get("away") or {})
@@ -69,16 +71,17 @@ def test_exclusive_switches_off_future_default_setups(monkeypatch, tmp_path):
 
 
 def test_other_accounts_unchanged_by_the_loader(monkeypatch):
-    for acct in ("primary", "testing", "graveyard"):
+    for acct in ("graveyard",):   # ARENA-1201: Testing H / G (primary / testing) are testing areas and may hold GEN setups
         cfg = _cfg(monkeypatch, acct)
         # GY-BENCH guests, and C3-EXIT100 / FOOTRACE-EXIT moves to the Graveyard (owner yes 2026-11-18 / 2026-11-19, tags)
-        assert not any(k.startswith("GEN-") and not (v or {}).get("guest")
+        # (enabled only: Testing H's GEN blocks in default.yaml reach the exclusive Graveyard switched off, ARENA-1201)
+        assert not any(k.startswith("GEN-") and (v or {}).get("enabled") and not (v or {}).get("guest")
                        and not (acct == "graveyard" and any("C3-EXIT100" in str(t) or "FOOTRACE-EXIT" in str(t) or "GYH V1" in str(t) or "ROT-B3" in str(t) for t in (v or {}).get("tags") or []))
                        for k, v in cfg["strategies"].items()), acct
     # GEN-GRAD (owner 2026-11-11): graduates run only in the testing areas (never Primary / On Deck / Graveyard), off in Gen;
     # testing arena (owner 2026-11-12): Testing A-F + Gen are one arena, so Testing A (testing2) takes Gen moves too (ROT1)
     gen = _cfg(monkeypatch, "gen")["strategies"]
-    for acct in ("testing2", "explore1", "livelab", "testingd", "testinge", "testingf"):
+    for acct in ("primary", "testing", "testing2", "explore1", "livelab", "testingd", "testinge", "testingf"):
         for k, v in _cfg(monkeypatch, acct)["strategies"].items():
             # Workbench copies of graduates (`...-WB<n>`, tag workbench, owner 2026-11-16) are new setups, never in Gen
             if k.startswith("GEN-") and v.get("enabled") and "workbench" not in (v.get("tags") or []):
@@ -152,8 +155,8 @@ def test_gen_setups_have_generated_display_names():
     others = set()   # GEN-GRAD graduates (testing arena A-F) keep their generated id and display name
     for f in ("config/default.yaml", "config/account_testing.yaml"):
         others |= set(yaml.safe_load((ROOT / f).read_text())["strategies"])
-    assert not any(k.startswith("GEN-") for k in others)
-    assert not any(names[k]["name"].startswith("Generated: ") for k in others if k in names)
+    # ARENA-1201 map: graduates also live in Testing H / G now; they keep the generated id (never a POD id)
+    assert not any(k.startswith("GEN-POD") for k in others)
 
 
 def test_dashboard_keeps_generated_setups_separate():

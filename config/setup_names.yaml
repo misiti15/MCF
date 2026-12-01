@@ -88,7 +88,7 @@ CWT04-backside-vwaptest-a25-short:
   name: "Backside VWAP-Test Short (big runner)"
   side: short
   what: "09:50-15:00: after a 2.5-ATR run breaks down below VWAP, a bar reaches back up to VWAP and closes below it; short."
-  account: testing2
+  account: "testing"
 CWT04-backside-vwaptest-a15-short:
   name: "Backside VWAP-Test Short"
   side: short
@@ -168,7 +168,7 @@ CWT05-flush-m05-v5-long:
   name: "Panic Flush Reversal (5x volume)"
   side: long
   what: "09:50-15:00: a 0.5-ATR drop in 30 minutes to a new low of day with a 5x volume bar, then the first bar closing above the prior bar's high; buy."
-  account: testing2
+  account: "primary"
 CWT05-flush-m05-v3-long:
   name: "Panic Flush Reversal (3x volume)"
   side: long
@@ -183,7 +183,7 @@ CWT09-gapdn-bounce-g10-lowerhalf-short:
   name: "Gap-Down Bounce Rejection Short (10% gap)"
   side: short
   what: "10:30-15:00: a stock that gapped down 10%+ (no earnings within 4 days) traded back above VWAP during 09:35-10:30; a bounce bar reaches VWAP or the 09:30-10:00 high and closes in its lower half; short, stop at the 09:30-10:30 high, hold to 15:55."
-  account: testing2
+  account: "testing2"
 CWT09-gapdn-bounce-g5-lowerhalf-short:
   name: "Gap-Down Bounce Rejection Short (5% gap)"
   side: short
@@ -969,7 +969,7 @@ MF2-open-rsimidhi-flowsell-FD-WB3:
   name: "Early Sellers, Mid-High RSI (all day) — WB3: skip rising 20-SMA / gap-ups > 2% + RSI 55-62 + heat -40..-30 + ADV $150M"
   side: "short"
   what: "09:50-15:00: bearish heat between -40 and -30, net selling, RSI(14) 55-62, on a stock whose 20-SMA is not rising and that did not gap up more than 2%; short; target 1R / stop 0.5R (1R = 0.25 ATR), flat 15:55."
-  account: "testing2"
+  account: "primary"
 RW6G1-ns2-up3-vwap2sd-short-FD-WB3:
   name: "Big Gainer Fade, VWAP Band Guard (all day) — WB3: from 11:00, stretched reclaim, liquid, no gap-up runners"
   side: "short"
@@ -1004,7 +1004,7 @@ ST7-rsi50dn-long-pm-t1s1-FD-WB1:
   name: "RSI Collapse Dip Buy (all day) — WB1: skip when SPY up > 0.10% since 09:50"
   side: "long"
   what: "as the parent; no buy while SPY is up more than 0.10% since its 09:50 close (dip with the market, not alone)"
-  account: "livelab"
+  account: "testing"
 orb20_a-WB3:
   name: "20-Minute Opening Range Breakout — WB3: top 10 in play + price >= $20"
   side: "both"
@@ -1039,7 +1039,7 @@ NM-RWN5-ns3-mon-weakrs-short-WB3:
   name: "Monday Weak-RS NS3 Short (near-miss) — WB3: reclaim volume >= 0.45x, from 10:05"
   side: "short"
   what: "Mondays 10:05-11:30: failed VWAP reclaim on a stock weaker than SPY, with reclaim-bar volume at least 0.45x normal; short. Target / stop 1R, flat 15:55."
-  account: "testinge"
+  account: "testing"
 GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1:
   name: "Generated: Lunch New-Low Short (selling) — WB1: down >= 1.3 ATR on the day"
   side: "short"
@@ -1054,7 +1054,7 @@ CWT14-failbrk-pdl-p10-lowvol-long-WB3:
   name: "Failed Prior-Day-Low Break Long (0.1 ATR, low vol) — WB3: stop 0.45 ATR + gap-down >= 0.5%"
   side: "long"
   what: "as the parent, stop 0.45 x daily ATR under the signal close (target unchanged +0.125 ATR), only names that opened >= 0.5% below yesterday's close"
-  account: "testingf"
+  account: "primary"
 CWT09-gapdn-vwaploss-g10-short-WB4:
   name: "Gap-Down VWAP Loss Short (10% gap) — WB4: below open, real bounce, ADV 20M"
   side: "short"
@@ -1073,7 +1073,7 @@ ETFDISP-late-dip-hidisp-long:
   name: "Late-Day ETF Dip Buy, High-Dispersion Days"
   side: "long"
   what: "14:00-15:00: on the WB4 ETF list, a 15-min drop of 0.75%+ with the trend intact, only after a session where stocks spread far apart (prior-day dispersion >= 2.64%); buy; +0.5R / -1R, out after 45 min."
-  account: "testingd"
+  account: "testing"
 ULT-HV2-shock-snap-etf-long-K:
   name: "ETF One-Bar Shock Snap-Back"
   side: "long"
@@ -1088,7 +1088,7 @@ ULT-14-snap-long:
   name: "Late Sharp Dip in an Uptrend, Long"
   side: "long"
   what: "14:00-15:00: a 15-min drop of 0.2+ daily ATR while +DI still leads and buyers still dominate; buy; +0.5R / -1R, out after 45 min."
-  account: "testingf"
+  account: "primary"
 ULT-14-snap-short:
   name: "Late Sharp Pop in a Downtrend, Short"
   side: "short"
@@ -1098,17 +1098,17 @@ ULT-13-st7-sharp-long:
   name: "RSI Collapse Buy, Down-Tape Guard"
   side: "long"
   what: "09:50-15:00: ST7's one-bar RSI(14) collapse with a down-tape guard; buy; 2R catastrophic stop, out after 45 min."
-  account: "testing2"
+  account: "testing"
 ULT-HV1-etf-late-pop-fade-short-X:
   name: "Late-Day ETF Pop Fade (WB4 mirror)"
   side: "short"
   what: "14:00-15:00: on the WB4 ETF list, a 15-min pop of 0.75%+ that is not a trend (DI and 60-min caps); short; +0.5R / -1R, out after 45 min."
-  account: "testing2"
+  account: "testing"
 ULT-05-withgap-cont-long:
   name: "With-the-Gap Continuation, Long"
   side: "long"
   what: "10:15-14:00: a gap-up name continues with the gap while SPY holds; buy; 2R catastrophic stop, out after 45 min."
-  account: "testinge"
+  account: "primary"
 ULT-05-withgap-cont-short:
   name: "With-the-Gap Continuation, Short"
   side: "short"
@@ -1138,7 +1138,7 @@ L3-gap-slope-fromopen-FD-RQa-1230:
   name: "Remedy-Q: Gap-Down Recovery Fade, no entries after 12:30"
   side: "short"
   what: "09:50-12:30: a stock that gapped down 2.7%+ has rallied more than 3.5% from its open with its 20-bar average turning up; short the rally. The Primary setup with no new entries after 12:30 (remedy_q (a))."
-  account: "testingf"
+  account: "testingd"
   remedy_q: true
 RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230:
   name: "Remedy-Q: Gap-Down Pop Fade, Heavy Selling, no entries after 12:30"

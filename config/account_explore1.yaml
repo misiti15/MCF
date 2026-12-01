@@ -34,12 +34,17 @@ account:
   buying_power_multiple: 2.0
   max_concurrent_positions: 400   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 200
   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 30 (comment: owner 2026-11-11 after close; from session 2026-11-12 (ODX-4 / REPV-7): generic cap was 10)
-  max_daily_loss_r: 300   # owner 2026-11-11 after close; from session 2026-11-12: account catastrophe backstop (was 120)
-  max_setup_daily_loss_r: null
+  max_daily_loss_r: 20   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 300)
+  max_setup_daily_loss_r: 2.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was null)
   max_trades_per_day: 1500
+# ARENA-1201 HS-SCALE "shock-only" (owner 2026-12-01; from session 2026-12-02): SHOCK-V on in this account at 16R / 2 min
+# and 24R / 10 min (thresholds and account list in config/default.yaml risk.shock_v). Never a flatten.
+risk:
+  shock_v:
+    enabled: true
 live:
   max_stop_cost_r: 0.15
-  block_twin_same_symbol: false
+  block_twin_same_symbol: true   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02): Primary's twin block (PROT-25 concentration cap) (was false)
   scale_out_max_per_day: 0
   retry_after_release: true
   longs_first_on_ties: true
@@ -59,15 +64,11 @@ live:
     - ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD   # 6 traded sessions / 11 trades
     - NM-RWN3-ns3-spyup-early-short   # 6 traded sessions / 13 trades
     - MF2-open-rsimidhi-flowsell   # 7 traded sessions / 17 trades
-    - GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short   # 7 traded sessions / 20 trades
     - ST8-volspikedn-long-pm-t1s1-FD   # 14 traded sessions / 30 trades
     - ULT-09-failed-vwap-reclaim-short   # NEW 2026-11-20 ultimate_1119 (Tier B); appended last so existing setups keep their priority
     - GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short   # moved in 2026-11-19 (arena rotation ROT block 2, spotlight 2026-11-20..11-25; setup-count rebalance (D/E take the spotlight)); appended last so existing setups keep their priority
     - BEG-GNG-gap-and-go-long   # NEW 2026-11-23 beginner_1120 (owner BEG-GNG yes; meets top-10 standard, 1 day); appended last so existing setups keep their priority
-    - CWT05-flush-m05-v5-long   # moved in 2026-11-25 (ROT-B3 OD-OUT; to 11-25: 24 tr, 15/33 traded/active days, -2.4R, avg -0.100, w/o best day -0.187); appended last
     - RW6G1-ns2-up3-vwap2sd-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 11 tr, 6/34 traded/active days, +0.5R, avg +0.045, w/o best day -0.125); appended last
-    - GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 25 tr, 4/21 traded/active days, +1.0R, avg +0.039, w/o best day -0.499); appended last
-    - ST3-rsi5up-short-pm-t1s1-FD   # moved in 2026-11-25 (ROT-B3 contender spread; to 11-25: 31 tr, 11/33 traded/active days, +2.2R, avg +0.071, w/o best day -0.006); appended last
 strategies:
   NM-ETF-late-dip-di-long-WB1:
     # Workbench copy of NM-ETF-late-dip-di-long (Primary), Mechanic 2026-11-16: + ret12 >= +0.5% (dip inside an up-hour);
@@ -331,7 +332,7 @@ strategies:
     scale_out_r: null
     testing2: {batch: cwt-2026-10-12, source: "B1-a1.5-trigT2-t1s1-guest", fill: false}
   CWT05-flush-m05-v5-long:   # moved from On Deck 2026-11-25 after the close (ROT-B3 OD-OUT; fails OD-IN at the 11-23 and 11-25 re-tiers; back to the testing area it came from); from session 2026-11-27
-    enabled: true   # ROT-B3 OD-OUT: block copied unchanged from On Deck. live to 11-25 (all accounts, run 1, LR8 R after costs, identical signals once): 24 tr, 15 traded / 33 active days, -2.4R, avg -0.100, shrunk -0.055, w/o best day -0.187 (best-day share n/a), w/o top 2 -0.280, day t -1.36, last-5 -0.517; 11-25 alone +0.0R
+    enabled: false   # moved to Testing H (primary) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP
     type: lab
     module: research/bdi/cwt/live/CWT05-flush-m05-v5-long.py
     min_adv: 95000000
@@ -618,7 +619,7 @@ strategies:
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3000
   GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short:   # moved from Setup Generator 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, rebalance); from session 2026-11-16
-    enabled: true
+    enabled: false   # moved to Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP
     type: lab
     module: research/generator/modules/GEN-261026-08-rsislope-hi-open-short.py
     context:
@@ -751,7 +752,7 @@ strategies:
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3082
   GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long:   # moved from Testing D 2026-11-25 after the close (ROT-B3 rebalance; setup count D 23 -> 22; back to its block-2 home); from session 2026-11-27
-    enabled: true   # ROT-B3 rebalance: block copied unchanged from Testing D. live to 11-25 (all accounts, run 1, LR8 R after costs, identical signals once): 25 tr, 4 traded / 21 active days, +1.0R, avg +0.039, shrunk +0.022, w/o best day -0.499 (best-day share 968%), w/o top 2 -0.706, day t -0.22, last-5 +0.039; 11-25 alone +0.0R
+    enabled: false   # moved to Testing H (primary) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP
     type: lab
     module: research/generator/modules/GEN-261028-05-emadchg-hi-lam-long.py
     context:
@@ -1140,7 +1141,7 @@ strategies:
     remedy_q: "(a) no new entries after 12:30 ET; parent RW5-heat30-flowsell-rsi5pop-gapdn-short-FD (Primary)"
     tags: [remedy_q, "Remedy-Q", workbench, "parent:RW5-heat30-flowsell-rsi5pop-gapdn-short-FD"]
   ST3-rsi5up-short-pm-t1s1-FD:   # moved from Testing C 2026-11-25 after the close (ROT-B3 contender spread; OD-IN contender; Testing C held 6 of 24 OD-IN contenders, Testing B 2); from session 2026-11-27
-    enabled: true   # ROT-B3 contender spread: block copied unchanged from Testing C. live to 11-25 (all accounts, run 1, LR8 R after costs, identical signals once): 31 tr, 11 traded / 33 active days, +2.2R, avg +0.071, shrunk +0.043, w/o best day -0.006 (best-day share 106%), w/o top 2 -0.054, day t +0.48, last-5 +0.023; 11-25 alone +0.0R
+    enabled: false   # moved to Testing H (primary) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP
     type: lab
     module: research/bdi/fullday/ST3-rsi5up-short-pm-t1s1-FD.py
     min_adv: 95000000

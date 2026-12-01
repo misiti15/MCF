@@ -250,6 +250,22 @@ class AlpacaBroker:
         print(f"close {symbol}: after-hours limit {limit} ({'sell' if long else 'buy'} {qty:g})")
         return True
 
+    def close_unowned(self, symbol: str, qty: int, client_order_id: str):
+        """T1X2 (owner 2026-12-01): ONE DAY market order that closes a position MCF never placed (`qty` signed, the
+        position as held: +12 = long 12 -> sell 12). Refuses (ValueError, nothing sent) while ANY open order exists in
+        the symbol. The client id must not carry this account's MCF prefix, so reconcile never takes it for a lot."""
+        from alpaca.trading.enums import OrderSide, QueryOrderStatus, TimeInForce
+        from alpaca.trading.requests import GetOrdersRequest, MarketOrderRequest
+
+        q = int(qty)
+        if q == 0 or q != qty:
+            raise ValueError(f"qty {qty} is not a whole, non-zero number")
+        if self.client.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[symbol], limit=50)):
+            raise ValueError(f"open order(s) already exist for {symbol}")
+        return self.client.submit_order(MarketOrderRequest(
+            symbol=symbol, qty=abs(q), side=OrderSide.SELL if q > 0 else OrderSide.BUY, time_in_force=TimeInForce.DAY,
+            client_order_id=client_order_id))
+
     def orders_today_with_prefix(self, prefix: str, after) -> list:
         """All of today's orders (any status, with bracket/OTO legs) whose client_order_id starts with prefix."""
         from alpaca.trading.enums import QueryOrderStatus

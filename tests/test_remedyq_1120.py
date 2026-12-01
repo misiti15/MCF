@@ -5,6 +5,7 @@ parents in Primary stay unchanged (PROT-06/07/08), each copy runs in exactly one
 other copies (WB4), is marked "Remedy-Q:" / remedy_q for the dashboard, and has one ledger entry with the protection
 fields. Educational only - not financial advice."""
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -18,7 +19,7 @@ TESTING = ["testing2", "explore1", "livelab", "testingd", "testinge", "testingf"
 OTHER = ["default", "testing", "graveyard", "gen"]
 CUT = 1230
 COPIES = {  # copy -> (parent, account)
-    "L3-gap-slope-fromopen-FD-RQa-1230": ("L3-gap-slope-fromopen-FD", "testingf"),
+    "L3-gap-slope-fromopen-FD-RQa-1230": ("L3-gap-slope-fromopen-FD", "testingd"),   # ARENA-MAP 2026-12-02: F -> D
     "RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230": ("RW3-gapdn-rsi5pop-flowsell-short-FD", "testing2"),
     "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230": ("RW5-heat30-flowsell-rsi5pop-gapdn-short-FD", "explore1"),
 }
@@ -54,7 +55,9 @@ def test_each_copy_is_the_parent_with_only_the_window_cut():
         assert n == f"{parent}-RQa-{CUT}"
         assert "remedy_q" in c["tags"] and c["remedy_q"].startswith("(a)")
         order = _raw(acct)["live"]["setup_order"]
-        assert order[0] == n, (acct, order[:2])
+        # Workbench rule 5: copies at the top (ARENA-MAP 2026-12-02 put the L3 copy in Testing D, whose first slot is RW5-WB4)
+        top = next(i for i, k in enumerate(order) if not re.search(r"-(WB\d+|RQa-\d+)$", k))
+        assert order.index(n) < top, (acct, order[:3])
 
 
 def test_copies_apart_from_parent_and_its_other_copies():

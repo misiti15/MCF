@@ -7,7 +7,10 @@ import yaml
 from mcf.backtest.engine import lot_shares, slot_notional
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTING = {"testing2": (800, 0.95), "explore1": (400, 1.0), "livelab": (400, 1.0), "testingd": (400, 1.0),
+# ARENA-1201 U2 (owner 2026-12-01, from 2026-12-02): Testing A to 400 slots / 1.0% like B-F; On Deck (Testing G) and
+# Primary (Testing H, config/account_primary.yaml overlay) take the same size; default.yaml (neutral base) and the
+# Graveyard keep theirs
+TESTING = {"testing2": (400, 1.0), "explore1": (400, 1.0), "livelab": (400, 1.0), "testingd": (400, 1.0),
            "testinge": (400, 1.0), "testingf": (400, 1.0)}
 KEYS = ("starting_equity", "slots", "buying_power_multiple", "risk_per_trade_pct", "max_position_notional_pct",
         "max_concurrent_positions", "max_positions_per_strategy", "max_daily_loss_r", "max_setup_daily_loss_r",
@@ -17,9 +20,6 @@ UNCHANGED = {
     "default": {"starting_equity": 100000, "slots": 77, "buying_power_multiple": 3.2, "risk_per_trade_pct": 0.25,
                 "max_position_notional_pct": 10, "max_concurrent_positions": 77, "max_positions_per_strategy": 30,
                 "max_daily_loss_r": 20, "max_setup_daily_loss_r": 2.0, "max_trades_per_day": 1000},
-    "account_testing": {"slots": 400, "buying_power_multiple": 3.8, "max_concurrent_positions": 400,
-                        "max_positions_per_strategy": 150, "max_daily_loss_r": 300, "max_setup_daily_loss_r": None,
-                        "max_trades_per_day": 3000},
     "account_graveyard": {"starting_equity": 100000, "slots": 300, "buying_power_multiple": 1.6,
                           "max_concurrent_positions": 300, "max_positions_per_strategy": 75, "max_daily_loss_r": 120,
                           "max_setup_daily_loss_r": 2.0, "max_trades_per_day": 1500},
@@ -43,7 +43,7 @@ def test_testing_accounts_resized():
         assert a["slots"] == a["max_concurrent_positions"] == slots, acct
         assert a["risk_per_trade_pct"] == 0.125 and a["max_positions_per_strategy"] == 100, acct
         assert a["min_shares"] == 3 and a["min_shares_notional_pct"] == pct, acct
-        assert a["max_daily_loss_r"] == 300, acct                                      # catastrophe halt kept
+        assert a["max_daily_loss_r"] == 20, acct                                       # ARENA-1201 U2: Primary's -20R halt (was 300)
         live = yaml.safe_load((ROOT / f"config/account_{acct}.yaml").read_text())["live"]
         assert live["max_stop_cost_r"] == 0.15, acct                                   # cost filter kept
         full = {"starting_equity": 100000, "max_position_notional_pct": 10, **a}

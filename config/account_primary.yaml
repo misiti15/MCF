@@ -1,0 +1,29 @@
+# Testing H (account key `primary`, Alpaca account / keys / mcf- prefix / mcf-data branch unchanged; was "Primary").
+# ARENA-1201 (owner 2026-12-01, MCF Board "Decisions made"; from session 2026-12-02): every non-Graveyard account is a
+# testing account under ONE rulebook (U2) based on Primary's live-money rules. This overlay carries the U2 account / live
+# keys for Testing H; the same values sit in every other non-Graveyard overlay. Loaded only when MCF_ACCOUNT=primary is
+# set explicitly (the trade / eod / kill / watchdog workflows always set it); with MCF_ACCOUNT unset, config/default.yaml
+# alone is the neutral base (tests, research tools). Setups stay in default.yaml `strategies:`.
+# Educational only - not financial advice.
+account:
+  risk_per_trade_pct: 0.125   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  min_shares: 3   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  min_shares_notional_pct: 1.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  slots: 400   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  buying_power_multiple: 2.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  max_concurrent_positions: 400   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  max_positions_per_strategy: 100   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  max_daily_loss_r: 20   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  max_setup_daily_loss_r: 2.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  max_trades_per_day: 1500   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+# ARENA-1201 HS-SCALE "shock-only" (owner 2026-12-01; from session 2026-12-02): SHOCK-V on in this account at 16R / 2 min
+# and 24R / 10 min (thresholds and account list in config/default.yaml risk.shock_v). Never a flatten.
+risk:
+  shock_v:
+    enabled: true
+live:
+  max_stop_cost_r: 0.15   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  block_twin_same_symbol: true   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02): Primary's twin block (PROT-25 concentration cap)
+  scale_out_max_per_day: 0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  retry_after_release: true   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
+  longs_first_on_ties: true   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)

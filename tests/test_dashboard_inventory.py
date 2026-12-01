@@ -99,7 +99,7 @@ STATIC_TH = [
 TILES = ["Trades today", "Win rate", "P/L today", "Signals", "Data health", "Equity", "Day P/L", "Since start", "vs SPY",
          "vs EW universe", "vs backtest replay", "Drawdown", "Holdings"]
 
-ACCOUNT_CARDS = ['"primary", name: "Primary"', '"testing", name: "On Deck"', '"testing2", name: "Testing A*"',   # * UNI1 top-500 trial (owner 2026-11-03)
+ACCOUNT_CARDS = ['"primary", name: "Testing H"', '"testing", name: "Testing G"', '"testing2", name: "Testing A*"',   # * UNI1 top-500 trial (owner 2026-11-03)
                  '"gen", name: "Setup Generator"', '"graveyard", name: "Graveyard"', '"longhold", name: "Long-hold (S6)"']
 
 # every data source the page reads
@@ -326,7 +326,7 @@ def test_total_trades_per_day_card_counts_every_account():
     assert "Total trades per day (all accounts)</h2>" in HTML
     eod = HTML[HTML.index('<div class="card" id="eod-card"'):]
     eod = eod[:eod.index("</script>")]
-    assert ('const TPD = [["Primary", ["primary"]], ["On Deck", ["testing"]], ["Testing (all)", TK], ["Gen", ["gen"]], '
+    assert ('const TPD = [["Testing H", ["primary"]], ["Testing G", ["testing"]], ["Testing (all)", TK], ["Gen", ["gen"]], '
             '["Grave\\u00ADyard", ["graveyard"]]];') in eod
     assert "const TK = window.MCF_TOTALS.TESTING.map(x => x[0]);" in eod
     assert "c.reduce((a, b) => a + b, 0)" in eod and '<div class="tablewrap"><table>' in eod

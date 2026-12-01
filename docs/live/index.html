@@ -355,7 +355,7 @@ window.MCF_TOTALS = (() => {
 <script>
 (() => {
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/", q = s => document.querySelector(s);
-  const A = [["primary", "Primary", "mcf-data"], ["testing", "On Deck", "mcf-data-testing"], ["testing2", "Testing A", "mcf-data-testing2"],
+  const A = [["primary", "Testing H", "mcf-data"], ["testing", "Testing G", "mcf-data-testing"], ["testing2", "Testing A", "mcf-data-testing2"],
     ["gen", "Generator", "mcf-data-gen"], ["graveyard", "Graveyard", "mcf-data-graveyard"],
     ["explore1", "Testing B", "mcf-data-explore1"], ["livelab", "Testing C", "mcf-data-livelab"],
     // Testing D/E/F (2026-11-11): read when their branches exist; a missing file is skipped
@@ -370,7 +370,7 @@ window.MCF_TOTALS = (() => {
     const nm = id => ((names || {})[id] || {}).name || id;
     // owner 2026-10-28: Graveyard setups never show in red / downward lists; they show in green lists only (green streaks at 3+)
     // owner 2026-10-29: every streak / trend line names the account the setup is in now (assignments.json, today's view)
-    const ACC = { primary: "Primary", testing: "On Deck", testing2: "Testing A", gen: "Generator", graveyard: "Graveyard", livelab: "Testing C", explore1: "Testing B",
+    const ACC = { primary: "Testing H", testing: "Testing G", testing2: "Testing A", gen: "Generator", graveyard: "Graveyard", livelab: "Testing C", explore1: "Testing B",
       testingd: "Testing D", testinge: "Testing E", testingf: "Testing F" };
     const where = id => { const a = (((asg || {}).setups || {})[id] || {}).accounts || []; return a.length ? a.map(x => ACC[x] || x).join(" + ") : "not running"; };
     const gy = id => { const s = ((asg || {}).setups || {})[id] || {}; const a = s.accounts || []; return a.length > 0 && a.every(x => x === "graveyard") && !s.guest; };   // GY-BENCH guests are not Graveyard setups
@@ -387,7 +387,7 @@ window.MCF_TOTALS = (() => {
     {
       const cnt = (i, d) => { const h = (((st[i] || {}).history) || []).find(x => x.date === d); return h ? (h.trades || 0) : 0; };
       const TK = window.MCF_TOTALS.TESTING.map(x => x[0]);
-      const TPD = [["Primary", ["primary"]], ["On Deck", ["testing"]], ["Testing (all)", TK], ["Gen", ["gen"]], ["Grave\u00ADyard", ["graveyard"]]];
+      const TPD = [["Testing H", ["primary"]], ["Testing G", ["testing"]], ["Testing (all)", TK], ["Gen", ["gen"]], ["Grave\u00ADyard", ["graveyard"]]];
       const ix = k => A.findIndex(a => a[0] === k);
       const all = [...new Set(st.flatMap(s => ((s || {}).history || []).filter(h => h.trades).map(h => h.date)))].sort();
       const closed = all.filter(d => !lastClosed || d <= lastClosed).slice(-5).reverse(), open = lastClosed ? all.filter(d => d > lastClosed) : [];
@@ -569,7 +569,7 @@ window.MCF_TOTALS = (() => {
 (() => {
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/", q = s => document.querySelector(s);
   const INBOX = RAW + "claude/intraday-trading-system-witis4/research/owner_inbox/OPEN_ITEMS.md";
-  const A = [["primary", "Primary", "mcf-data", "?"], ["testing", "On Deck", "mcf-data-testing", "?account=testing"], ["testing2", "Testing A", "mcf-data-testing2", "?account=testing2"],
+  const A = [["primary", "Testing H", "mcf-data", "?"], ["testing", "Testing G", "mcf-data-testing", "?account=testing"], ["testing2", "Testing A", "mcf-data-testing2", "?account=testing2"],
     ["gen", "Setup Generator", "mcf-data-gen", "?account=gen"], ["graveyard", "Graveyard", "mcf-data-graveyard", "?account=graveyard"],
     ["explore1", "Testing B", "mcf-data-explore1", "?account=explore1"], ["livelab", "Testing C", "mcf-data-livelab", "?account=livelab"],
     ["testingd", "Testing D", "mcf-data-testingd", "?account=testingd"], ["testinge", "Testing E", "mcf-data-testinge", "?account=testinge"], ["testingf", "Testing F", "mcf-data-testingf", "?account=testingf"]];
@@ -680,13 +680,13 @@ window.MCF = window.MCF || {};
 </style>
 <nav id="acc-all" aria-label="All accounts"></nav>
 <div class="note" id="acc-shown" style="margin:0 0 2px">Account totals shown: Primary, On Deck, Testing (all) — owner 2026-11-11; setup stats cover every account.</div>
-<div class="note" id="acc-rename" style="margin:0 0 8px">Accounts renamed 2026-11-11: Testing 1 → On Deck, Testing 2 → Testing A, Explore 1 → Testing B, Live Lab → Testing C.</div>
+<div class="note" id="acc-rename" style="margin:0 0 8px">Accounts renamed 2026-12-02 (ARENA, owner 2026-12-01): Primary → Testing H, On Deck → Testing G (same Alpaca accounts and history). Earlier, 2026-11-11: Testing 1 → On Deck, Testing 2 → Testing A, Explore 1 → Testing B, Live Lab → Testing C.</div>
 <script>
 (() => {
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/";
   const A = [
-    { k: "primary", name: "Primary", type: "intraday · promoted setups", br: "mcf-data", q: "?" },
-    { k: "testing", name: "On Deck", type: "intraday · promotion candidates", br: "mcf-data-testing", q: "?account=testing" },
+    { k: "primary", name: "Testing H", type: "intraday · testing area (was Primary)", br: "mcf-data", q: "?" },
+    { k: "testing", name: "Testing G", type: "intraday · testing area (was On Deck)", br: "mcf-data-testing", q: "?account=testing" },
     // UNI1 (owner 2026-11-03): asterisk + note while Testing A (testing2) trades a smaller ticker pool (top 500 from 11-04)
     { k: "testing2", name: "Testing A*", type: "intraday · testing area", br: "mcf-data-testing2", q: "?account=testing2", hide: true,
       note: "* smaller ticker pool trial: top 500 from 11-04" },
@@ -1177,7 +1177,7 @@ window.MCF.simBlend = (live, replay, shadow, w) => {   // mirror of mcf/report/s
   }
   ideas();
   // Accounts: code names stay primary / testing / testing2 / explore1 / livelab; shown as On Deck / Testing A / B / C (owner rename 2026-11-11).
-  const ACCOUNTS = { primary: ["Primary", "mcf-data", ""], testing: ["On Deck", "mcf-data-testing", "?account=testing"],
+  const ACCOUNTS = { primary: ["Testing H", "mcf-data", ""], testing: ["Testing G", "mcf-data-testing", "?account=testing"],
                      testing2: ["Testing A", "mcf-data-testing2", "?account=testing2"], gen: ["Setup Generator", "mcf-data-gen", "?account=gen"],
                      graveyard: ["Graveyard", "mcf-data-graveyard", "?account=graveyard"],
                      livelab: ["Testing C", "mcf-data-livelab", "?account=livelab"], explore1: ["Testing B", "mcf-data-explore1", "?account=explore1"],
@@ -1316,7 +1316,7 @@ window.MCF.simBlend = (live, replay, shadow, w) => {   // mirror of mcf/report/s
   document.querySelectorAll("section").forEach(s => { if (s.id !== "lh") s.style.display = "none"; });
   const lh = q("#lh"); lh.style.display = "grid";
   const sw = document.createElement("div"); sw.className = "sub";
-  sw.innerHTML = 'Account: <a href="?">Primary</a> · <a href="?account=testing">On Deck</a> · <a href="?#acc-testingall">Testing (all)</a><span class="owner-hidden"> · <a href="?account=testing2">Testing A</a> · <a href="?account=gen">Setup Generator</a> · <a href="?account=graveyard">Graveyard</a> · <a href="?account=explore1">Testing B</a> · <a href="?account=livelab">Testing C</a> · <a href="?account=testingd">Testing D</a> · <a href="?account=testinge">Testing E</a> · <a href="?account=testingf">Testing F</a></span> · <b>Long-hold (S6)</b>';
+  sw.innerHTML = 'Account: <a href="?">Testing H</a> · <a href="?account=testing">Testing G</a> · <a href="?#acc-testingall">Testing (all)</a><span class="owner-hidden"> · <a href="?account=testing2">Testing A</a> · <a href="?account=gen">Setup Generator</a> · <a href="?account=graveyard">Graveyard</a> · <a href="?account=explore1">Testing B</a> · <a href="?account=livelab">Testing C</a> · <a href="?account=testingd">Testing D</a> · <a href="?account=testinge">Testing E</a> · <a href="?account=testingf">Testing F</a></span> · <b>Long-hold (S6)</b>';
   q("#lh-asof").after(sw);
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/mcf-data-longhold/longhold/";
   const get = async (p, json) => { const r = await fetch(RAW + p + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw r.status; return json ? r.json() : r.text(); };
@@ -1408,7 +1408,7 @@ window.MCF_SHADOW = (() => {
 // falling back to docs/live/leaderboard.json (snapshot) for an account whose nightly scorecard has no leaderboard yet.
 (() => {
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/";
-  const ACC = { primary: ["Primary", "mcf-data"], testing: ["On Deck", "mcf-data-testing"], testing2: ["Testing A*", "mcf-data-testing2"],   // * UNI1 top-500 pool from 11-04
+  const ACC = { primary: ["Testing H", "mcf-data"], testing: ["Testing G", "mcf-data-testing"], testing2: ["Testing A*", "mcf-data-testing2"],   // * UNI1 top-500 pool from 11-04
                 graveyard: ["Graveyard", "mcf-data-graveyard"], livelab: ["Testing C", "mcf-data-livelab"],
                 explore1: ["Testing B", "mcf-data-explore1"],
                 // Testing D/E/F (2026-11-11): optional; listed in the account filter only once their scorecard exists
@@ -2218,7 +2218,7 @@ window.MCF_SHADOW = (() => {
   const pc = v => v == null || isNaN(v) ? "—" : Math.round(v * 100) + "%";
   const money = v => v == null || isNaN(v) ? "—" : (v < 0 ? "-$" : "$") + Math.abs(+v).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
-  const LBL = { primary: "Primary", testing: "On Deck", testing2: "Testing A", gen: "Setup Generator", graveyard: "Graveyard",
+  const LBL = { primary: "Testing H", testing: "Testing G", testing2: "Testing A", gen: "Setup Generator", graveyard: "Graveyard",
     livelab: "Testing C", explore1: "Testing B", testingd: "Testing D", testinge: "Testing E", testingf: "Testing F" };
   const ROWTABLES = ["lb-tab", "lv-score", "gen-tab", "pipe-tab", "pt-tab", "dm-tab", "lv-val"];
   // status.json changes every minute: short-lived cache; the rest (EOD files) once per page load via MCF.get
@@ -2464,7 +2464,7 @@ window.MCF_SHADOW = (() => {
 </style>
 <script>
 (() => {
-  const LBL = { primary: "Primary", testing: "On Deck", testing2: "Testing A", gen: "Setup Generator", graveyard: "Graveyard",
+  const LBL = { primary: "Testing H", testing: "Testing G", testing2: "Testing A", gen: "Setup Generator", graveyard: "Graveyard",
     livelab: "Testing C", explore1: "Testing B", testingd: "Testing D", testinge: "Testing E", testingf: "Testing F" };
   const KEY = "mcf.monitor";
   const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

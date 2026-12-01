@@ -13,6 +13,10 @@ from mcf.strategies.research_setups import ORB20
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTING = ["testing2", "explore1", "livelab", "testingd", "testinge", "testingf"]
+# ARENA-MAP (owner 2026-12-01, from 2026-12-02): four copies moved to Testing H (primary) / Testing G (testing), still apart
+# from their parents
+ARENA_MAP = {"MF2-open-rsimidhi-flowsell-FD-WB3": "primary", "CWT14-failbrk-pdl-p10-lowvol-long-WB3": "primary",
+             "ST7-rsi50dn-long-pm-t1s1-FD-WB1": "testing", "NM-RWN5-ns3-mon-weakrs-short-WB3": "testing"}
 COPIES = {   # copy -> (account, parent); RW3 / RW5 WB3 replaced by their WB4 (owner "SPYEXIT build yes" 2026-11-16)
     "MF2-open-rsimidhi-flowsell-FD-WB3": ("testing2", "MF2-open-rsimidhi-flowsell-FD"),
     "RW6G1-ns2-up3-vwap2sd-short-FD-WB3": ("testing2", "RW6G1-ns2-up3-vwap2sd-short-FD"),
@@ -36,10 +40,11 @@ COPIES = {   # copy -> (account, parent); RW3 / RW5 WB3 replaced by their WB4 (o
     "CWT09-gapdn-vwaploss-g10-short-WB4": ("testingf", "CWT09-gapdn-vwaploss-g10-short"),
     "NM-ETF-late-dip-di-long-WB4": ("testinge", "NM-ETF-late-dip-di-long"),   # owner 2026-11-17 "WB ETFDIP-4 yes"
 }
+COPIES = {k: (ARENA_MAP.get(k, a), p) for k, (a, p) in COPIES.items()}
 
 
 def _acct(a):
-    return yaml.safe_load((ROOT / f"config/account_{a}.yaml").read_text())
+    return yaml.safe_load((ROOT / ("config/default.yaml" if a == "primary" else f"config/account_{a}.yaml")).read_text())
 
 
 def _on(block):

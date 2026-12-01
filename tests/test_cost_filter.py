@@ -27,6 +27,7 @@ def test_cost_filter_off_unless_configured(tmp_path, monkeypatch):
 
 
 def test_cost_filter_testing_accounts_only(monkeypatch):
-    for acct, want in (("primary", None), ("gen", None), ("graveyard", None), ("testing", 0.15), ("testing2", 0.15)):
+    # ARENA-1201 (owner 2026-12-01): CF 0.15R in every non-Graveyard account (U2 rulebook); Graveyard keeps it off
+    for acct, want in (("primary", 0.15), ("gen", 0.15), ("graveyard", None), ("testing", 0.15), ("testing2", 0.15)):
         monkeypatch.setenv("MCF_ACCOUNT", acct)
         assert load_config()["live"].get("max_stop_cost_r") == want, acct

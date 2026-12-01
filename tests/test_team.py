@@ -90,7 +90,7 @@ def test_summarize_per_setup_r():
     sig = pd.DataFrame({"strategy": ["A", "A", "A", "B"]})
     rows = {r["id"]: r for r in team.summarize(picks, trades, sig)}
     assert rows["A"]["r"] == 0.5 and rows["A"]["trades"] == 2 and rows["A"]["open"] == 1 and rows["A"]["signals"] == 3
-    assert rows["A"]["account_tag"] == "Primary" and rows["B"]["account_tag"] == "Generator" and rows["B"]["r"] == 0
+    assert rows["A"]["account_tag"] == "Testing H" and rows["B"]["account_tag"] == "Generator" and rows["B"]["r"] == 0
 
 
 def test_r_definition():

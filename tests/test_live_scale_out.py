@@ -498,7 +498,7 @@ def test_scale_out_daily_cap_counts_banked_orders_at_the_broker():
     stub.live = {}
     assert cls._scale_cap_ok(stub, now) is True                     # no cap configured
     cfg = yaml.safe_load(open("config/account_testing2.yaml"))
-    assert cfg["live"]["scale_out_max_per_day"] == 2
+    assert cfg["live"]["scale_out_max_per_day"] == 0   # ARENA-1201 U2 (owner 2026-12-01): 0 everywhere (was 2; no enabled scale-out setup)
 
 
 def test_scale_out_cap_exempt_setups_skip_and_do_not_use_the_cap():
@@ -531,6 +531,6 @@ def test_scale_out_cap_exempt_setups_skip_and_do_not_use_the_cap():
     st = cfg["strategies"]
     assert st["CWT14-failbrk-pdl-p05-R2A-long"]["scale_out_cap_exempt"] is True
     assert st["CWT14-failbrk-pdl-p05-R2A-short"]["scale_out_cap_exempt"] is True
-    assert cfg["live"]["scale_out_max_per_day"] == 2
+    assert cfg["live"]["scale_out_max_per_day"] == 0   # ARENA-1201 U2 (owner 2026-12-01): 0 everywhere (was 2; no enabled scale-out setup)
     assert not [k for k, v in st.items() if isinstance(v, dict) and v.get("scale_out_cap_exempt")
                 and not k.startswith("CWT14-failbrk-pdl-p05-R2A-")]
