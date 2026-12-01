@@ -1,7 +1,17 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "disclaimer": "Educational only \u2014 not financial advice.",
  "today": {
+  "trades": 22,
+  "win_rate": 0.5,
+  "exp_r": -0.073,
+  "total_r": -1.6,
+  "pnl": -29.24,
+  "stop_exit_share": 0.318,
+  "pnl_adj": -53.63,
+  "slip_bps": 4.1
+ },
+ "yesterday": {
   "trades": 16,
   "win_rate": 0.625,
   "exp_r": -0.079,
@@ -11,115 +21,105 @@
   "pnl_adj": -34.83,
   "slip_bps": 15.8
  },
- "yesterday": {
-  "trades": 18,
-  "win_rate": 0.389,
-  "exp_r": -0.26,
-  "total_r": -4.68,
-  "pnl": -37.8,
-  "stop_exit_share": 0.278,
-  "pnl_adj": -43.12,
-  "slip_bps": 6.1
- },
  "rolling5": {
-  "exp_r": -0.129,
-  "win_rate": 0.487,
-  "pnl": -1230.358,
-  "slip_bps": 7.42,
-  "stop_exit_share": 0.283
+  "exp_r": -0.234,
+  "win_rate": 0.447,
+  "pnl": -1258.446,
+  "slip_bps": 8.18,
+  "stop_exit_share": 0.295
  },
  "rolling20": {
-  "exp_r": -0.162,
-  "win_rate": 0.467,
-  "pnl": -364.541,
-  "slip_bps": 6.97,
-  "stop_exit_share": 0.32
+  "exp_r": -0.167,
+  "win_rate": 0.469,
+  "pnl": -369.087,
+  "slip_bps": 7.405,
+  "stop_exit_share": 0.311
  },
  "beat_rolling5": {
   "exp_r": true,
   "win_rate": true,
-  "slip_bps": false,
-  "stop_exit_share": true
+  "slip_bps": true,
+  "stop_exit_share": false
  },
  "by_setup": {
+  "L3-gap-slope-lowdist-FD": {
+   "trades": 2,
+   "win_rate": 0.5,
+   "exp_r": -0.186,
+   "total_r": -0.37,
+   "pnl": -9.26,
+   "stop_exit_share": 0.5,
+   "pnl_adj": -10.3,
+   "slip_bps": 19.6
+  },
   "L3-gap-slope-rsi5hi-FD": {
+   "trades": 4,
+   "win_rate": 0.5,
+   "exp_r": -0.177,
+   "total_r": -0.71,
+   "pnl": 17.47,
+   "stop_exit_share": 0.5,
+   "pnl_adj": -1.03,
+   "slip_bps": -28.3
+  },
+  "NM-HL-T75-pm-long": {
    "trades": 2,
    "win_rate": 0.0,
-   "exp_r": -1.014,
-   "total_r": -2.03,
-   "pnl": -51.04,
-   "stop_exit_share": 0.5,
-   "pnl_adj": -52.86,
-   "slip_bps": 32.8
+   "exp_r": -0.264,
+   "total_r": -0.53,
+   "pnl": -33.73,
+   "stop_exit_share": 0.0,
+   "pnl_adj": -34.42,
+   "slip_bps": -18.6
   },
   "NS1-rsidip-rsi5pop-long": {
    "trades": 3,
-   "win_rate": 1.0,
-   "exp_r": 0.31,
-   "total_r": 0.93,
-   "pnl": 26.0,
+   "win_rate": 0.667,
+   "exp_r": -0.009,
+   "total_r": -0.03,
+   "pnl": 4.76,
    "stop_exit_share": 0.0,
-   "pnl_adj": 25.42,
-   "slip_bps": 42.4
+   "pnl_adj": 3.78,
+   "slip_bps": 17.8
   },
   "RW1-gapdn-bounce-flowsell-short-FD": {
-   "trades": 10,
-   "win_rate": 0.6,
-   "exp_r": -0.086,
-   "total_r": -0.86,
-   "pnl": -9.1,
-   "stop_exit_share": 0.2,
-   "pnl_adj": -11.3,
-   "slip_bps": 5.0
+   "trades": 9,
+   "win_rate": 0.556,
+   "exp_r": -0.017,
+   "total_r": -0.15,
+   "pnl": -7.77,
+   "stop_exit_share": 0.333,
+   "pnl_adj": -10.01,
+   "slip_bps": 14.2
   },
-  "ST7-rsi50dn-long-pm-t1s1-FD": {
-   "trades": 1,
-   "win_rate": 1.0,
-   "exp_r": 0.701,
-   "total_r": 0.7,
-   "pnl": 4.02,
-   "stop_exit_share": 0.0,
-   "pnl_adj": 3.9,
-   "slip_bps": 9.5
+  "orb20_a": {
+   "trades": 2,
+   "win_rate": 0.5,
+   "exp_r": 0.09,
+   "total_r": 0.18,
+   "pnl": -0.71,
+   "stop_exit_share": 0.5,
+   "pnl_adj": -1.65,
+   "slip_bps": 10.4
   }
  },
  "decisions": [
   {
    "status": "skipped",
    "reason": "cost filter: stop-exit cost #R > #R",
-   "signals": 7,
-   "whatif_exp_r": -0.311,
-   "whatif_raw_total_r": -2.18,
-   "whatif_total_r": -2.53,
-   "whatif_n": 7,
+   "signals": 3,
+   "whatif_exp_r": -0.34,
+   "whatif_raw_total_r": -1.02,
+   "whatif_total_r": -1.17,
+   "whatif_n": 3,
    "verdict": "rule saved R today"
   },
   {
    "status": "skipped",
-   "reason": "missed: triggered at #:#",
-   "signals": 2,
-   "whatif_exp_r": 1.252,
-   "whatif_raw_total_r": 2.5,
-   "whatif_total_r": null,
-   "whatif_n": 0,
-   "verdict": "not tradable (unfillable skip)"
-  },
-  {
-   "status": "skipped",
    "reason": "not shortable/ETB",
-   "signals": 31,
-   "whatif_exp_r": 0.047,
-   "whatif_raw_total_r": 1.45,
-   "whatif_total_r": null,
-   "whatif_n": 0,
-   "verdict": "not tradable (unfillable skip)"
-  },
-  {
-   "status": "skipped",
-   "reason": "price below minimum",
-   "signals": 3,
-   "whatif_exp_r": 0.658,
-   "whatif_raw_total_r": 1.97,
+   "signals": 35,
+   "whatif_exp_r": -0.163,
+   "whatif_raw_total_r": -5.72,
    "whatif_total_r": null,
    "whatif_n": 0,
    "verdict": "not tradable (unfillable skip)"
@@ -127,9 +127,9 @@
   {
    "status": "skipped",
    "reason": "spread #bps > max",
-   "signals": 6,
-   "whatif_exp_r": -0.254,
-   "whatif_raw_total_r": -1.53,
+   "signals": 14,
+   "whatif_exp_r": 0.857,
+   "whatif_raw_total_r": 12.0,
    "whatif_total_r": null,
    "whatif_n": 0,
    "verdict": "not tradable (unfillable skip)"
@@ -138,26 +138,26 @@
    "status": "skipped",
    "reason": "spread is #% of stop distance",
    "signals": 2,
-   "whatif_exp_r": 0.809,
-   "whatif_raw_total_r": 1.62,
+   "whatif_exp_r": 0.292,
+   "whatif_raw_total_r": 0.58,
    "whatif_total_r": null,
    "whatif_n": 0,
    "verdict": "not tradable (unfillable skip)"
   }
  ],
  "signals": {
-  "skipped": 51,
-  "submitted": 16
+  "skipped": 54,
+  "submitted": 22
  },
  "health": {
-  "polls": 87,
+  "polls": 88,
   "last_poll_s": 4.9,
-  "symbols_last_bar": 3845,
+  "symbols_last_bar": 3900,
   "last_bar": "15:53",
   "data_stale": null,
   "data_outages": [],
   "outage_actions": [],
-  "earnings_excluded": 121,
+  "earnings_excluded": 91,
   "earnings_source": "nasdaq",
   "earnings_complete": true,
   "session_close": "16:00",
@@ -165,19 +165,19 @@
   "early_close": false,
   "kill": null,
   "borrow_list": {
-   "symbols": 14448,
-   "at": "2026-11-30 15:20:12.572246-05:00"
+   "symbols": 14452,
+   "at": "2026-12-01 15:19:12.640870-05:00"
   },
   "shadow": {
    "run_id": 3,
    "of_live": true,
    "only_setups": 0,
-   "open_lots": 9,
+   "open_lots": 4,
    "entered": 0,
-   "closed": 2,
-   "polls": 87,
-   "avg_ms": 32.8,
-   "live_avg_ms": 7889.4,
+   "closed": 7,
+   "polls": 88,
+   "avg_ms": 33.4,
+   "live_avg_ms": 7945.6,
    "share_of_poll": 0.004,
    "only_every_n_polls": 1,
    "quote_calls": 0,
@@ -190,13 +190,13 @@
     "journal_qty": 0.0,
     "avg_entry_price": 0.0,
     "kind": "unknown_symbol",
-    "since": "2026-11-30 14:19:21.819498-05:00",
-    "polls": 87
+    "since": "2026-12-01 14:18:47.358368-05:00",
+    "polls": 88
    }
   ],
   "position_check": {
-   "at": "2026-11-30 15:54:13.038983-05:00",
-   "symbols": 10,
+   "at": "2026-12-01 15:54:14.082745-05:00",
+   "symbols": 5,
    "blocked": [
     "SOXX"
    ]
@@ -205,12 +205,12 @@
   "risk_state": {
    "halted": false,
    "setup_stopped": [],
-   "trades_today": 16,
-   "realized_r": -0.767,
+   "trades_today": 22,
+   "realized_r": 0.137,
    "r_basis": "raw R",
    "open_r": 0.0,
    "halt_counts_open": false,
-   "realized_r_after_costs": -1.26,
+   "realized_r_after_costs": -1.604,
    "safety": {
     "latch_counts_open": {
      "enabled": false,
@@ -244,7 +244,7 @@
   },
   "alerts": [
    {
-    "at": "2026-11-30 14:24:15.249811-05:00",
+    "at": "2026-12-01 14:23:25.032776-05:00",
     "kind": "position_mismatch",
     "account": "testing",
     "text": "SOXX: broker 12 vs journal lots 0 (unknown_symbol); new entries in SOXX blocked; no automatic close"
@@ -252,8 +252,5 @@
   ],
   "flatten_failed": []
  },
- "findings": [
-  "Entry slippage averaged 15.8 bps against the signal price. Candidates: resting stop-entry orders at the broker, or streaming bars to cut polling latency.",
-  "2 signals were missed because their trigger traded before the runner saw it (job start or restart). Check job start times in the Actions log."
- ]
+ "findings": []
 }
