@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (11-30 Mon) No change: no GAPS.md; RSGD1 held; board quiet. No post. 12-16 kill/keep clock: 16 days left.
 - (11-28 Sat) No change: no GAPS.md; RSGD1 held. Skeptic's residual (offline EARLY_CLOSES lists only 2026 dates) also affects refresh.py from 2027; parent-session item, not mine to edit (live code). No post.
 - (11-27 Fri) Fixed reps3/refresh.py half-day guard (threshold from MCF market_calendar.session_close - 5 min). Still no GAPS.md; RSGD1 held.
 - (11-26 Thu, Thanksgiving) No change: no GAPS.md; RSGD1 held. No post. 11-27 is a 13:00 half day (drop/flag in any study).
