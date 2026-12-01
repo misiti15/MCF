@@ -1,0 +1,30 @@
+K6 coef (FIT, refit as score.py): {'gap': np.float64(0.029), 'rvol': np.float64(0.258), 'rng': np.float64(0.443), 'mv': np.float64(-0.224), 'idio': np.float64(0.152), 'pdr': np.float64(0.091), 'dv': np.float64(-0.085), 'atrp': np.float64(0.044)}
+K6 top-20 rows 16880; mapped with an ETF bar 76%; |L| >= 0.3: 42%
+SECDIR          FIT   r_live n 926 avg -0.0994 t_day -2.16 w/o best -0.1119 best share None gross -0.0152 win 0.398
+SECDIR          FIT   r_lr8  n 926 avg -0.0829 t_day -1.76 w/o best -0.0957 best share None gross -0.0152 win 0.418
+SECDIR          CHECK r_live n 2684 avg -0.0557 t_day -1.99 w/o best -0.0625 best share None gross 0.0209 win 0.413
+SECDIR          CHECK r_lr8  n 2684 avg -0.0246 t_day -0.88 w/o best -0.0313 best share None gross 0.0209 win 0.43
+SECDIR          T2    r_live n 3336 avg -0.0579 t_day -1.97 w/o best -0.0718 best share None gross 0.0339 win 0.408
+SECDIR          T2    r_lr8  n 3336 avg -0.0387 t_day -1.31 w/o best -0.0527 best share None gross 0.0339 win 0.421
+ANTI (control)  FIT   r_live n 933 avg -0.1119 t_day -1.42 w/o best -0.1696 best share None gross -0.0002 win 0.354
+ANTI (control)  FIT   r_lr8  n 933 avg -0.1117 t_day -1.4 w/o best -0.17 best share None gross -0.0002 win 0.358
+ANTI (control)  CHECK r_live n 2689 avg -0.1254 t_day -3.35 w/o best -0.1371 best share None gross -0.0175 win 0.344
+ANTI (control)  CHECK r_lr8  n 2689 avg -0.1131 t_day -3.0 w/o best -0.125 best share None gross -0.0175 win 0.355
+ANTI (control)  T2    r_live n 3335 avg -0.1518 t_day -4.22 w/o best -0.1591 best share None gross -0.0087 win 0.327
+ANTI (control)  T2    r_lr8  n 3335 avg -0.1687 t_day -4.57 w/o best -0.1761 best share None gross -0.0087 win 0.33
+  SECDIR CHECK long: n 1402 avg -0.0495
+  SECDIR CHECK short: n 1282 avg -0.0625
+  SECDIR CHECK S1 leg: n 1843 avg -0.0514
+  SECDIR CHECK S2 leg: n 841 avg -0.0651
+  SECDIR CHECK by ETF: GDX 89.0/-0.266, XLE 178.0/-0.261, XLK 58.0/-0.222, XLRE 137.0/-0.174, XLV 201.0/-0.136, XLI 234.0/-0.113, XLP 206.0/-0.080, XBI 307.0/-0.001, KRE 198.0/+0.002, IGV 377.0/+0.002, XLU 71.0/+0.014, SMH 166.0/+0.020, XLB 197.0/+0.034, XLF 163.0/+0.041, XLY 51.0/+0.055, XLC 51.0/+0.126
+  SECDIR T2 long: n 1669 avg -0.0629
+  SECDIR T2 short: n 1667 avg -0.0529
+  SECDIR T2 S1 leg: n 2485 avg -0.0615
+  SECDIR T2 S2 leg: n 851 avg -0.0473
+  SECDIR T2 by ETF: XLB 134.0/-0.235, XLI 193.0/-0.233, XLV 284.0/-0.230, XLP 166.0/-0.171, XLU 133.0/-0.150, GDX 245.0/-0.101, XBI 290.0/-0.100, XLK 31.0/-0.097, IGV 350.0/-0.068, SMH 355.0/+0.001, KRE 385.0/+0.009, XLF 180.0/+0.046, XLE 236.0/+0.070, XLY 128.0/+0.114, XLRE 159.0/+0.136, XLC 67.0/+0.191
+PAIRED FIT: SECDIR - ANTI +0.0162R per trade (n 922), day-t 1.57
+PAIRED CHECK: SECDIR - ANTI +0.0705R per trade (n 2654), day-t 0.84
+PAIRED T2: SECDIR - ANTI +0.0966R per trade (n 3311), day-t 2.27
+GATES CHECK avg>0 & t>=2.33: False; T2 avg>0 & t>=1.5: False; CHECK w/o best>0 & share<50%: False; paired CHECK >= +0.05 & t>=2: False
+PASS False | configs 1 (lineage 15)
+Educational only - not financial advice.
