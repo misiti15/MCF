@@ -30,7 +30,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ACCOUNTS = [("primary", "Primary", "mcf-data", "promoted setups"), ("testing", "On Deck", "mcf-data-testing", "promotion candidates"),
+ACCOUNTS = [("primary", "Testing H", "mcf-data", "testing area (was Primary)"), ("testing", "Testing G", "mcf-data-testing", "testing area (was On Deck)"),
             ("testing2", "Testing A", "mcf-data-testing2", "testing area"), ("gen", "Setup Generator", "mcf-data-gen", "machine-generated setups"),
             ("graveyard", "Graveyard", "mcf-data-graveyard", "lowest performers"),
             ("livelab", "Testing C", "mcf-data-livelab", "testing area"),                    # owner 2026-11-03; renamed 2026-11-11
@@ -373,7 +373,7 @@ def leaderboard(date: str, gen: bool = False, top: int = 10) -> list[dict]:
         if code in jd:
             ls = (date, jd[code]["trades"], jd[code]["r"], jd[code]["pnl"])
         rows.append(dict(setup=code, name=nm.get("name") or r.get("name") or code,
-                         acct=" + ".join({"primary": "Primary", "testing": "On Deck", "testing2": "Testing A", "gen": "Setup Generator",
+                         acct=" + ".join({"primary": "Testing H", "testing": "Testing G", "testing2": "Testing A", "gen": "Setup Generator",
                                           "graveyard": "Graveyard", "livelab": "Testing C", "explore1": "Testing B", "testingd": "Testing D",
                                           "testinge": "Testing E", "testingf": "Testing F"}.get(x, x) for x in a["accounts"]),
                          best=(reg.get(code) or {}).get("best"), ls_n=ls[1] if ls else None, ls_r=ls[2] if ls else None,

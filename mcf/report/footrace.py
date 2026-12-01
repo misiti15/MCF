@@ -61,7 +61,10 @@ ADMITTED_1120 = ("ETFDISP-late-dip-hidisp-long", "ULT-HV2-shock-snap-etf-long-K"
                  "ULT-14-snap-long", "ULT-14-snap-short", "ULT-13-st7-sharp-long", "ULT-HV1-etf-late-pop-fade-short-X",
                  "ULT-05-withgap-cont-long", "ULT-05-withgap-cont-short", "ULT-09-failed-vwap-reclaim-short",
                  "ULT-07-pm-volatile-dip-long")
-ARENA = ("testing2", "explore1", "livelab", "testingd", "testinge", "testingf", "gen")
+# ARENA-1201 (owner 2026-12-01; from session 2026-12-02): Testing H (primary) and Testing G (testing) are testing accounts
+# too, so the FOOTRACE-EXIT review (rules unchanged) covers them. RETIRE-R3 still exempts Testing H's setups (its "never
+# Primary" clause), pending the owner.
+ARENA = ("primary", "testing", "testing2", "explore1", "livelab", "testingd", "testinge", "testingf", "gen")
 
 # (b) GY-LIFE archive (owner GY-LIFE 2026-11-18; FOOTRACE 2026-11-19: up to 4 a week)
 ARCHIVE_MAX = 4
@@ -425,6 +428,8 @@ def build(trades: pd.DataFrame, reps: dict, asof: date, prev: dict | None = None
         for k, v in (st.get("strategies") or {}).items():
             if isinstance(v, dict) and v.get("enabled"):
                 retire_accts.setdefault(k, []).append(a)
+    # RETIRE-R3's "never a setup enabled in Primary" clause is kept for Testing H (key primary) until the owner says
+    # otherwise (ARENA-1201 follow-up)
     primary = {k for k, v in (_enabled("primary", sessions[0]).get("strategies") or {}).items()
                if isinstance(v, dict) and v.get("enabled")}
     return {"note": "FOOTRACE (owner 2026-11-19): GY foot race plan (read by the Graveyard trade run before the open), "

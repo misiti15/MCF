@@ -9,8 +9,9 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTING = ["testing2", "explore1", "livelab", "testingd", "testinge", "testingf"]
-OTHER = ["default", "testing", "graveyard", "gen"]
+# ARENA-1201 (owner 2026-12-01, from 2026-12-02): Testing H (primary = default.yaml) and Testing G (testing) are testing areas
+TESTING = ["primary", "testing", "testing2", "explore1", "livelab", "testingd", "testinge", "testingf"]
+OTHER = ["graveyard", "gen"]
 ULT_1120 = {   # setup -> account (ledger 2026-11-20-ult1119-testing-admissions, after the BATCH trim)
     "ETFDISP-late-dip-hidisp-long": "testingd",
     "ULT-HV2-shock-snap-etf-long-K": "testingd",
@@ -24,6 +25,9 @@ ULT_1120 = {   # setup -> account (ledger 2026-11-20-ult1119-testing-admissions,
     "ULT-09-failed-vwap-reclaim-short": "explore1",
     "ULT-07-pm-volatile-dip-long": "testing2",   # BATCH trim 2026-11-19: apart from ULT-14 (F)
 }
+# ARENA-MAP 2026-12-02 (ledger 2026-12-02-arena-map): five of them changed testing area
+ULT_1120.update({"ETFDISP-late-dip-hidisp-long": "testing", "ULT-14-snap-long": "primary", "ULT-13-st7-sharp-long": "testing",
+                 "ULT-HV1-etf-late-pop-fade-short-X": "testing", "ULT-05-withgap-cont-long": "primary"})
 SIBLINGS = ("ST7", "NM-ETF-late-dip", "L3-gap-slope", "RW3-", "RW5-", "CWT09-gapdn-vwaploss")
 ETF_LONG = {"ETFDISP-late-dip-hidisp-long", "ULT-22-wb4-wide-etf-long", "ULT-HV2-shock-snap-etf-long-K"}
 # BATCH trim (owner 2026-11-19 "9 with a parent"): the 7 parentless / zero-or-negative variants never start (research files kept)
@@ -31,7 +35,7 @@ REMOVED = ("ULT-19-lrlite-long", "ULT-19-lrlite-short", "ULT-20-evr-ranker-long"
 
 
 def _raw(acct):
-    return yaml.safe_load((ROOT / f"config/account_{acct}.yaml").read_text()) if acct != "default" else \
+    return yaml.safe_load((ROOT / f"config/account_{acct}.yaml").read_text()) if acct not in ("default", "primary") else \
         yaml.safe_load((ROOT / "config/default.yaml").read_text())
 
 
@@ -72,7 +76,7 @@ def test_new_setups_build_under_the_live_loader(monkeypatch, acct):
         assert s.side == (1 if n.endswith(("-long", "-K")) else -1), n
         assert s.params.get("time_stop_min") == 45 and s.refire, n
         assert "spy_fo" in s.context, n
-    if acct == "testingd":
+    if acct == ULT_1120["ETFDISP-late-dip-hidisp-long"]:
         assert built["ETFDISP-late-dip-hidisp-long"].market_daily_cols == ("disp_prev",)
 
 

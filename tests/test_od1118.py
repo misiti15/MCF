@@ -46,7 +46,8 @@ def test_default_config_rot2_and_resources_file_keep_caps_off_today():
     rc = cfg["arena_rotation"]
     assert rc["min_resource_skip_frac"] == 0.05 and rc["never_bench_below_signals"] == 0.5
     res = json.loads((ROOT / rc["resource_file"]).read_text())["accounts"]
-    assert set(rc["accounts"]) <= set(res) and max(v["resource_skip_frac"] for v in res.values()) <= 0.05
+    # ARENA-1201: Testing H / G joined the arena; until the blocked-signal audit writes their rows, no row = no cap there
+    assert set(rc["accounts"]) - {"primary", "testing"} <= set(res) and max(v["resource_skip_frac"] for v in res.values()) <= 0.05
 
 
 def test_gy_archive_20_blocks_disabled_marked_and_exempt_kept():

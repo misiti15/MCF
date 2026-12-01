@@ -55,8 +55,10 @@ def grid(df: pd.DataFrame | None, min_bars: int = 1) -> np.ndarray | None:
     return a
 
 
-def evaluate(spy: np.ndarray, spxl: np.ndarray | None) -> dict:
-    """The frozen rule on one session's grids. Returns the forward.csv fields (without date / frozen)."""
+def evaluate(spy: np.ndarray, spxl: np.ndarray | None, close: int = 960) -> dict:
+    """The frozen rule on one session's grids. Returns the forward.csv fields (without date / frozen). `close` = the
+    exchange close in minutes since midnight ET (mcf.data.bars.close_min): bars at / after it are never used, and a
+    session that closes before the 12:50 exit (none so far: half days close at 13:00) exits at its last bar."""
     row = {k: "" for k in COLS if k not in ("date", "frozen")}
     if spy is None or np.isnan(spy[WE - 1, 3]):
         row.update(setup="", status="pending: SPY bars to 11:20 not yet available")
@@ -80,7 +82,7 @@ def evaluate(spy: np.ndarray, spxl: np.ndarray | None) -> dict:
     ent = spxl[WE - 1, 3]
     udist = max(spy[WE - 1, 3] / wlo - 1, STOP_FLOOR) + STOP_BUF
     stop = ent * (1 - LEV * udist)
-    ex_i = WE - 1 + HOLD
+    ex_i = min(WE - 1 + HOLD, close - 570 - 1)
     row.update(entry=round(float(ent), 4), stop=round(float(stop), 4))
     exit_px, stopped, ex_t = None, False, None
     for i in range(WE, ex_i + 1):
@@ -108,8 +110,23 @@ def fetch(day: str) -> tuple[np.ndarray | None, np.ndarray | None]:
     df = _fetch_bars(["SPY", "SPXL"], f"{day}T13:00:00Z", f"{day}T21:00:00Z", "1Min")
     if df.empty:
         return None, None
-    df = df.set_index("ts")
+    df = cap_day(df.set_index("ts"), day)
     return (grid(df[df.symbol == "SPY"]), grid(df[df.symbol == "SPXL"]))
+
+
+def cap_day(df: pd.DataFrame, day: str, close_for=None) -> pd.DataFrame:
+    """Bars of `day` before its exchange close (mcf.data.bars.cap_at_close; a 13:00 half day drops 13:00-16:00)."""
+    sys.path.insert(0, str(HERE.parents[2]))
+    from mcf.data.bars import cap_at_close, close_min
+    idx = df.index.tz_convert(TZ) if df.index.tz is not None else df.index.tz_localize(TZ)
+    return cap_at_close(df.set_axis(idx), close_for or close_min)
+
+
+def session_bars(day: str, close_for=None) -> int:
+    """Regular-session 1-minute bars of `day`: 390, or 210 on a 13:00 half day."""
+    sys.path.insert(0, str(HERE.parents[2]))
+    from mcf.data.bars import close_min
+    return int((close_for or close_min)(day)) - 570
 
 
 def upsert(row: dict, path: Path = OUT) -> None:
@@ -127,7 +144,8 @@ def upsert(row: dict, path: Path = OUT) -> None:
 
 def run(day: str, path: Path = OUT) -> dict:
     spy, spxl = fetch(day)
-    row = {"date": day, "frozen": FROZEN, **{k: v for k, v in evaluate(spy, spxl).items() if k not in ("date", "frozen")}}
+    row = {"date": day, "frozen": FROZEN, **{k: v for k, v in evaluate(spy, spxl, 570 + session_bars(day)).items()
+                                             if k not in ("date", "frozen")}}
     if spy is None:
         row["status"] = "no bars (holiday or not yet open)"
     upsert(row, path)
@@ -140,15 +158,20 @@ def verify() -> None:
     root = Path(os.environ.get("MCF_ROOT", HERE.parents[2]))
     ref = pd.read_csv(HERE.parents[1] / "morning_low_1116" / "trade_posthoc_1120_X10.csv").set_index("day").R
     bars = {}
+    lock = [pd.Timestamp("2024-11-01", tz=TZ), pd.Timestamp("2025-03-01", tz=TZ)]
     for s in ("SPY", "SPXL"):
-        b = pd.read_parquet(root / "data/cache_hist/1Min" / f"{s}.parquet")
+        b = pd.read_parquet(root / "data/cache_hist/1Min" / f"{s}.parquet",          # the locked block is never read
+                            filters=[[("__index_level_0__", "<", lock[0])], [("__index_level_0__", ">=", lock[1])]])
         b.index = b.index.tz_convert(TZ)
         bars[s] = {str(d): x for d, x in b.groupby(b.index.date)}
     got = {}
     for d, x in bars["SPY"].items():
-        if "2024-11-01" <= d <= "2025-02-28" or len(x[(x.index.hour * 60 + x.index.minute).isin(range(570, 960))]) < 380:
-            continue
-        out = evaluate(grid(x), grid(bars["SPXL"].get(d), 150))
+        x = cap_day(x, d)                                  # half day: bars at / after the 13:00 close dropped
+        full = session_bars(d)
+        if "2024-11-01" <= d <= "2025-02-28" or len(x[(x.index.hour * 60 + x.index.minute) >= 570]) < full - 10:
+            continue                                       # 380 of 390 bars on a regular day, 200 of 210 on a half day
+        sx = bars["SPXL"].get(d)
+        out = evaluate(grid(x), grid(cap_day(sx, d) if sx is not None else None, 150), 570 + full)
         if out["setup"] == "yes":
             got[d] = float(out["R_after_costs"])
     ref = ref[ref.index <= max(bars["SPY"])]

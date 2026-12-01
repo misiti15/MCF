@@ -88,6 +88,13 @@ def freeze_setups(cfg: dict, state_dir: str | Path, now: pd.Timestamp) -> str:
         rot = cfg.get("rotation") or rot
     except Exception as e:     # never fatal: every Graveyard setup plays (today's behaviour)
         print(f"GY foot race skipped: {type(e).__name__}: {e}")
+    try:   # ARENA-1201 TOP30 (owner 2026-12-01): the top-30 setups first in line (setup_order) in every testing account
+        from ..rotation import apply_priority
+
+        apply_priority(cfg, now.date())
+        rot = cfg.get("rotation") or rot
+    except Exception as e:     # never fatal: the configured order stays
+        print(f"top-30 priority skipped: {type(e).__name__}: {e}")
     snap.write_text(json.dumps({**{k: cfg.get(k) for k in SETUP_KEYS}, "rotation": rot}, indent=1, default=str))
     extra = ""
     fb = sum(len(v) for v in (rot.get("family_benched") or {}).values())

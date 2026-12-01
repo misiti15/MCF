@@ -647,6 +647,78 @@ class PaperRunner:
                          + (f"; NOT closed (flatten at 15:55 retries): {left}" if left else ""),
                          key=f"adopted_open:{now.date()}")
 
+    UNOWNED_TRIES = 3
+
+    def _close_unowned_once(self, now: pd.Timestamp):
+        """T1X2 (owner 2026-12-01, "T1X2 = yes"; replaces the manual t1x workflow of 11-09/11-10). account.close_unowned_once
+        {date, after, symbol, qty[, client_order_id]}: on `date` only, at the first poll at/after `after` (ET, default
+        09:35) and before the flatten, ONE DAY market order closes `qty` shares (signed as held: +12 = long -> sell 12) of
+        a position the broker holds and MCF never bought. Checks first, nothing sent when one fails (logged, one alert,
+        not retried): whole non-zero qty; MCF has no lot / pending entry in the symbol; the broker holds exactly `qty`;
+        the client id is not MCF-prefixed (reconcile never takes it for a lot); no open order in the symbol
+        (broker.close_unowned). A broker error is retried at the next polls (UNOWNED_TRIES in all). Nothing journaled
+        (never in setup stats). Inert on every other date; a restart cannot send it twice (fixed client id per day, and
+        the held-quantity check fails once the shares are gone)."""
+        spec = ((self.cfg or {}).get("account") or {}).get("close_unowned_once")
+        if self.dry_run or not isinstance(spec, dict) or str(spec.get("date") or "") != str(now.date()):
+            return
+        st = self.__dict__.setdefault("_unowned", {"tries": 0, "done": False})
+        if st["done"] or now.time() < t(str(spec.get("after") or "09:35")) or now.time() >= self.flatten:
+            return
+        sym = str(spec.get("symbol") or "").upper()
+        coid = str(spec.get("client_order_id") or f"owner-t1x-{sym}-{now:%Y%m%d}")
+        rec = {"symbol": sym, "qty": spec.get("qty"), "at": str(now), "client_order_id": coid}
+
+        def finish(ok: bool, why: str):
+            st["done"] = True
+            rec.update(ok=ok, why=why)
+            self.health["unowned_close"] = rec
+            print(f"UNOWNED CLOSE {sym} {rec['qty']}: {'sent' if ok else 'NOT sent'} ({why})")
+            self._notify("unowned_close", f"T1X2 close of {sym} {rec['qty']} (not MCF's): "
+                         f"{'order sent' if ok else 'NOT sent'} - {why}", key=f"unowned:{sym}:{now.date()}")
+
+        try:
+            q = float(spec.get("qty"))
+        except (TypeError, ValueError):
+            return finish(False, f"qty {spec.get('qty')!r} is not a number")
+        if not sym or q == 0 or q != int(q):
+            return finish(False, "symbol missing or qty not a whole, non-zero number")
+        if coid.startswith(COID_PREFIX):
+            return finish(False, f"client id {coid} carries the MCF prefix {COID_PREFIX}")
+        if self.lots.get(sym) or sym in self.pending or abs(self._expected_qty().get(sym, 0.0)) > 1e-9:
+            return finish(False, f"MCF holds or has a pending lot in {sym}: left alone")
+        st["tries"] += 1
+        try:
+            held = dict(self.broker.positions())
+        except Exception as e:
+            if st["tries"] >= self.UNOWNED_TRIES:
+                return finish(False, f"positions failed ({type(e).__name__}) {st['tries']} times")
+            print(f"unowned close {sym}: positions failed ({type(e).__name__}); retry next poll")
+            return
+        p = held.get(sym)
+        if p is None:
+            return finish(False, f"broker holds no {sym} (already closed?)")
+        bq = float(getattr(p, "qty", 0) or 0)
+        side = str(getattr(getattr(p, "side", None), "value", getattr(p, "side", "")) or "").lower()
+        if side == "short" and bq > 0:
+            bq = -bq
+        rec["broker_qty"] = bq
+        rec["last"] = _num(getattr(p, "current_price", None))
+        if bq != q:
+            return finish(False, f"broker holds {bq:g} {sym}, not the expected {q:g}")
+        try:
+            o = self.broker.close_unowned(sym, int(q), coid)
+        except ValueError as e:
+            return finish(False, str(e))
+        except Exception as e:
+            if st["tries"] >= self.UNOWNED_TRIES:
+                return finish(False, f"order failed {st['tries']} times ({type(e).__name__}: {e})")
+            print(f"unowned close {sym}: order failed ({type(e).__name__}: {e}); retry next poll")
+            return
+        rec["order_id"] = str(getattr(o, "id", "") or "")
+        rec["status"] = str(getattr(getattr(o, "status", None), "value", getattr(o, "status", "")) or "")
+        finish(True, f"DAY market {'sell' if q > 0 else 'buy'} {abs(int(q))}")
+
     def _mcf_symbols(self) -> set[str]:
         return set(self.open_strategy)
 
@@ -1922,6 +1994,7 @@ class PaperRunner:
                 continue
             self._set_session_close(now, clock)
             self._close_adopted_at_open(now)              # KILL-FLAT open: date-scoped, default off
+            self._close_unowned_once(now)                 # T1X2: date-scoped one-shot close of a non-MCF position
             if now.time() >= self.flatten:
                 self.flatten_mcf(retry_until=self._retry_deadline(now))
                 self._shadow_flatten(now)                 # shadow lots close at the same flatten, after the real one

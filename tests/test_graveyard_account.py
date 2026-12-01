@@ -134,9 +134,10 @@ def test_caps_lower_than_testing(monkeypatch):
     # half of Testing 2's 400 slots / 50 per setup at x3.8
     assert a["slots"] == a["max_concurrent_positions"] == 300 and a["buying_power_multiple"] == 1.6
     assert a["max_positions_per_strategy"] == 75
-    assert a["max_trades_per_day"] < t2["max_trades_per_day"]
-    # TSZ1 2026-11-17: Testing A-F moved to 0.125% (ledger 2026-11-16-tsz1-testing-sizing); the Graveyard stays with On Deck
-    assert a["risk_per_trade_pct"] == _cfg(monkeypatch, "testing")["account"]["risk_per_trade_pct"] == 0.25
+    assert a["max_trades_per_day"] <= t2["max_trades_per_day"]          # ARENA-1201 U2: testing accounts 1500 (was 3000)
+    # TSZ1 2026-11-17: Testing A-F moved to 0.125% (ledger 2026-11-16-tsz1-testing-sizing); ARENA-1201 U2 (owner 2026-12-01):
+    # every non-Graveyard account at 0.125%; the Graveyard keeps 0.25% (its own rules)
+    assert a["risk_per_trade_pct"] == 0.25 and _cfg(monkeypatch, "testing")["account"]["risk_per_trade_pct"] == 0.125
     assert a["max_setup_daily_loss_r"] == 2.0 and a["max_daily_loss_r"] == 120
     assert live["block_twin_same_symbol"] is True
     assert live["scale_out_max_per_day"] == 0
@@ -178,7 +179,7 @@ def test_exclusive_switches_off_future_default_setups(monkeypatch, tmp_path):
 def test_moves_switched_off_at_source(monkeypatch):
     t1, t2 = _on(_cfg(monkeypatch, "testing")), _on(_cfg(monkeypatch, "testing2"))
     assert not (MOVED_T1 & t1) and not (MOVED_T2 & t2)
-    assert STAYED_T1 <= t1 | t2
+    assert STAYED_T1 <= t1 | t2 | _on(_cfg(monkeypatch, "primary"))   # ARENA-MAP 2026-12-02: L3-lowdist -> Testing H
     for acct, on in (("testing", t1), ("testing2", t2)):
         order = _cfg(monkeypatch, acct)["live"]["setup_order"]
         assert not ((MOVED_T1 | MOVED_T2) & set(order)), acct

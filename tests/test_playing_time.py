@@ -139,7 +139,7 @@ def test_eod_and_scorecard_carry_playing_time(tmp_path):
     st = _state(tmp_path)
     rep = pt.from_journal(j, run, "2026-10-09", {"account_name": "primary", "account": {"max_concurrent_positions": 160}}, st)
     page = eod.build(j, run, "2026-10-09", None, playing=rep)["html"]
-    assert "Playing time — Primary account" in page and "NARROW" in page and "Educational only" in page
+    assert "Playing time — Testing H account" in page   # ARENA-1201: Primary shown as Testing H and "NARROW" in page and "Educational only" in page
     card = scorecard.build(j.trades(run_id=run), 4, playing_time=rep)
     assert card["playing_time"]["cumulative"]["summary"]["lost_to_other_setups"] == 3
     assert "playing_time" not in scorecard.build(j.trades(run_id=run), 4)

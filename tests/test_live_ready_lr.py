@@ -212,7 +212,8 @@ def test_lr3_primary_halt_and_latch_count_r_after_costs(tmp_path, monkeypatch):
     r.restore(pd.Timestamp(day).date())
     assert r.cost_r_stops and r.risk.state.realized_r == pytest.approx(-2.1)   # raw would be -1.9: not latched
     assert "S1" in r.risk.state.setup_stopped
-    r2, _ = _runner(tmp_path / "t", monkeypatch, account="testing")
+    # ARENA-1201: every non-Graveyard account counts cost R now; the Graveyard keeps raw R
+    r2, _ = _runner(tmp_path / "t", monkeypatch, account="graveyard")
     (tmp_path / "t").mkdir(exist_ok=True)
     _book(r2, rows)
     r2.restore(pd.Timestamp(day).date())
@@ -232,9 +233,9 @@ def test_lr3_primary_halt_counts_open_marks(tmp_path, monkeypatch):
     assert r._open_marks(bars) == pytest.approx((88.0 - 100.0 - 0.01) / 1.0)
     ok, why = r.risk.check(Signal("BBB", "S2", 1, 4, stop=49.0, target=52.0), 50.0)
     assert (ok, why) == (False, "daily loss limit")
-    r2, _ = _runner(tmp_path / "x", monkeypatch, account="testing")
+    r2, _ = _runner(tmp_path / "x", monkeypatch, account="graveyard")   # ARENA-1201: the Graveyard is the raw-R account
     r2.risk.state.realized_r, r2.risk.state.open_r = -8.0, -500.0
-    assert r2.risk.check(Signal("BBB", "S2", 1, 4, stop=49.0, target=52.0), 50.0)[0]   # 120R backstop, realized only
+    assert r2.risk.check(Signal("BBB", "S2", 1, 4, stop=49.0, target=52.0), 50.0)[0]   # realized only
 
 
 # ------------------------------------------------------------------------------------------------ LR4 kill switch

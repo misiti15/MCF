@@ -54,7 +54,7 @@ def test_mtum_glitch_excluded_from_primary_since_and_last5(monkeypatch):
     assert {x["date"] for x in p["adjusted"]} == {"2026-11-05", "2026-11-06"}
     html = dp._last5([p], "2026-11-09")
     assert "11,824" not in html and "367.71" in html
-    assert "Excluded: Primary 11-05: MTUM" in dp._adj_note([p])
+    assert "Excluded: Testing H 11-05: MTUM" in dp._adj_note([p])   # ARENA-1201: Primary shown as Testing H
 
 
 def test_adjustment_table_is_explicit_and_glitch_only():

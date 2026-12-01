@@ -355,7 +355,7 @@ window.MCF_TOTALS = (() => {
 <script>
 (() => {
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/", q = s => document.querySelector(s);
-  const A = [["primary", "Primary", "mcf-data"], ["testing", "On Deck", "mcf-data-testing"], ["testing2", "Testing A", "mcf-data-testing2"],
+  const A = [["primary", "Testing H", "mcf-data"], ["testing", "Testing G", "mcf-data-testing"], ["testing2", "Testing A", "mcf-data-testing2"],
     ["gen", "Generator", "mcf-data-gen"], ["graveyard", "Graveyard", "mcf-data-graveyard"],
     ["explore1", "Testing B", "mcf-data-explore1"], ["livelab", "Testing C", "mcf-data-livelab"],
     // Testing D/E/F (2026-11-11): read when their branches exist; a missing file is skipped
@@ -370,7 +370,7 @@ window.MCF_TOTALS = (() => {
     const nm = id => ((names || {})[id] || {}).name || id;
     // owner 2026-10-28: Graveyard setups never show in red / downward lists; they show in green lists only (green streaks at 3+)
     // owner 2026-10-29: every streak / trend line names the account the setup is in now (assignments.json, today's view)
-    const ACC = { primary: "Primary", testing: "On Deck", testing2: "Testing A", gen: "Generator", graveyard: "Graveyard", livelab: "Testing C", explore1: "Testing B",
+    const ACC = { primary: "Testing H", testing: "Testing G", testing2: "Testing A", gen: "Generator", graveyard: "Graveyard", livelab: "Testing C", explore1: "Testing B",
       testingd: "Testing D", testinge: "Testing E", testingf: "Testing F" };
     const where = id => { const a = (((asg || {}).setups || {})[id] || {}).accounts || []; return a.length ? a.map(x => ACC[x] || x).join(" + ") : "not running"; };
     const gy = id => { const s = ((asg || {}).setups || {})[id] || {}; const a = s.accounts || []; return a.length > 0 && a.every(x => x === "graveyard") && !s.guest; };   // GY-BENCH guests are not Graveyard setups
@@ -387,7 +387,7 @@ window.MCF_TOTALS = (() => {
     {
       const cnt = (i, d) => { const h = (((st[i] || {}).history) || []).find(x => x.date === d); return h ? (h.trades || 0) : 0; };
       const TK = window.MCF_TOTALS.TESTING.map(x => x[0]);
-      const TPD = [["Primary", ["primary"]], ["On Deck", ["testing"]], ["Testing (all)", TK], ["Gen", ["gen"]], ["Grave\u00ADyard", ["graveyard"]]];
+      const TPD = [["Testing H", ["primary"]], ["Testing G", ["testing"]], ["Testing (all)", TK], ["Gen", ["gen"]], ["Grave\u00ADyard", ["graveyard"]]];
       const ix = k => A.findIndex(a => a[0] === k);
       const all = [...new Set(st.flatMap(s => ((s || {}).history || []).filter(h => h.trades).map(h => h.date)))].sort();
       const closed = all.filter(d => !lastClosed || d <= lastClosed).slice(-5).reverse(), open = lastClosed ? all.filter(d => d > lastClosed) : [];
@@ -569,7 +569,7 @@ window.MCF_TOTALS = (() => {
 (() => {
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/", q = s => document.querySelector(s);
   const INBOX = RAW + "claude/intraday-trading-system-witis4/research/owner_inbox/OPEN_ITEMS.md";
-  const A = [["primary", "Primary", "mcf-data", "?"], ["testing", "On Deck", "mcf-data-testing", "?account=testing"], ["testing2", "Testing A", "mcf-data-testing2", "?account=testing2"],
+  const A = [["primary", "Testing H", "mcf-data", "?"], ["testing", "Testing G", "mcf-data-testing", "?account=testing"], ["testing2", "Testing A", "mcf-data-testing2", "?account=testing2"],
     ["gen", "Setup Generator", "mcf-data-gen", "?account=gen"], ["graveyard", "Graveyard", "mcf-data-graveyard", "?account=graveyard"],
     ["explore1", "Testing B", "mcf-data-explore1", "?account=explore1"], ["livelab", "Testing C", "mcf-data-livelab", "?account=livelab"],
     ["testingd", "Testing D", "mcf-data-testingd", "?account=testingd"], ["testinge", "Testing E", "mcf-data-testinge", "?account=testinge"], ["testingf", "Testing F", "mcf-data-testingf", "?account=testingf"]];
@@ -680,13 +680,13 @@ window.MCF = window.MCF || {};
 </style>
 <nav id="acc-all" aria-label="All accounts"></nav>
 <div class="note" id="acc-shown" style="margin:0 0 2px">Account totals shown: Primary, On Deck, Testing (all) — owner 2026-11-11; setup stats cover every account.</div>
-<div class="note" id="acc-rename" style="margin:0 0 8px">Accounts renamed 2026-11-11: Testing 1 → On Deck, Testing 2 → Testing A, Explore 1 → Testing B, Live Lab → Testing C.</div>
+<div class="note" id="acc-rename" style="margin:0 0 8px">Accounts renamed 2026-12-02 (ARENA, owner 2026-12-01): Primary → Testing H, On Deck → Testing G (same Alpaca accounts and history). Earlier, 2026-11-11: Testing 1 → On Deck, Testing 2 → Testing A, Explore 1 → Testing B, Live Lab → Testing C.</div>
 <script>
 (() => {
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/";
   const A = [
-    { k: "primary", name: "Primary", type: "intraday · promoted setups", br: "mcf-data", q: "?" },
-    { k: "testing", name: "On Deck", type: "intraday · promotion candidates", br: "mcf-data-testing", q: "?account=testing" },
+    { k: "primary", name: "Testing H", type: "intraday · testing area (was Primary)", br: "mcf-data", q: "?" },
+    { k: "testing", name: "Testing G", type: "intraday · testing area (was On Deck)", br: "mcf-data-testing", q: "?account=testing" },
     // UNI1 (owner 2026-11-03): asterisk + note while Testing A (testing2) trades a smaller ticker pool (top 500 from 11-04)
     { k: "testing2", name: "Testing A*", type: "intraday · testing area", br: "mcf-data-testing2", q: "?account=testing2", hide: true,
       note: "* smaller ticker pool trial: top 500 from 11-04" },
@@ -837,8 +837,12 @@ window.MCF = window.MCF || {};
     <div class="sub" id="lb-sum">Loading…</div>
     <div class="msg" id="lb-asg" style="margin-top:6px;font-size:13px;padding:6px 10px;border:1px solid var(--axis);border-radius:8px"></div>
     <div class="controls" style="margin:8px 0" id="lb-ctl"></div><div class="sub" id="lb-sorted" style="margin-bottom:6px"></div>
+    <!-- TOP30 log (owner 2026-12-01): SIMULATED what-if of skipped signals, its own file, never in the table, rank or live stats -->
+    <div class="sub" id="lb-missed" style="margin-bottom:6px;font-style:italic"></div>
     <div class="tablewrap" id="lb-tab" style="max-height:max(480px, calc(100vh - 110px));overflow-y:auto"><div class="empty">Loading…</div></div>
-    <div class="note">Rank = average R per trade shrunk toward 0 by trades ÷ (trades + 20), so a few lucky trades do not outrank a long steady record.
+    <div class="note"><b>Rank (owner PILEUP = C20, 2026-12-01)</b>: by default the <b>C20 score</b> = R of the setup's first 20 lots per session (by entry time) ÷ (those lots + 20), so a pile-up day counts only its first 20 lots; the toggle above switches to the every-trade score below. <b>Pile-up day</b> = more than 20 lots and more than 3× the setup's median lots per traded session; <b>Pile-up lot share</b> = its lots on those days; <b>R w/o pile-up days</b> = Total R without them; the <b>piles up</b> tag = 2+ pile-up days or half or more of its lots on them. C20 comes nightly from the live journals (docs/live/c20.json, LR8 R after costs on every lot), so it can differ slightly from the scorecard R columns.
+      <b>Missed (what-if)</b> = SIMULATED: skipped signals of the top-30 setups by C20 replayed on 1-minute bars, R after LIVE-L costs; a separate log (research/missed_top30), never in this table, its rank or any live figure.
+      Every-trade score = average R per trade shrunk toward 0 by trades ÷ (trades + 20), so a few lucky trades do not outrank a long steady record.
       R = the setup's planned risk per trade. Every R on this page is <b>R after costs</b>: the broker P/L less the modelled real-book costs, ÷ the planned risk
       (LR2, from 2026-11-11; until then this table showed raw broker R, about 0.02R per trade higher; from 2026-11-12 new trades use the LR8 cost model). <b>Break-even win rate</b> = the win rate this setup needs to make money, given its own average win and loss size;
       green (+points) means it wins more often than it needs to, red means its winners are too small for its win rate. <b>Avg R</b> is the deciding number for promotion and demotion;
@@ -935,6 +939,51 @@ window.MCF.simBlend = (live, replay, shadow, w) => {   // mirror of mcf/report/s
   }
   q("#sim-show").onchange = ev => { show = ev.target.value; draw(); };
   document.addEventListener("mcf:leaderboard", draw);
+})();
+</script>
+  <!-- Solo vs SPY (owner SOLO-SHADOW 2026-12-01): ONE compact daily card. Each candidate setup as its own account, risk per
+       trade sized so its daily volatility matches SPY's (trailing 20 sessions); nightly from the live journals, never traded.
+       Data: docs/live/solo_spy.json (mcf/report/solo_spy.py). -->
+<style>
+#solo-card table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+#solo-card th, #solo-card td { padding: 3px 6px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+#solo-card th.l, #solo-card td.l { text-align: left; white-space: normal; }
+#solo-card tr.spy td { font-weight: 600; border-bottom: 2px solid var(--axis); }
+#solo-card .sid { display: block; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+#solo-card .up { color: var(--good); } #solo-card .down { color: var(--bad); }
+#solo-card button { font: inherit; font-size: 12px; color: var(--ink-2); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; cursor: pointer; margin-top: 6px; }
+#solo-card td.l { min-width: 150px; max-width: 260px; }
+@media (max-width: 480px) { #solo-card table { font-size: 12px; } #solo-card th, #solo-card td { padding: 3px 3px; } #solo-card .sid { display: none; } }
+</style>
+  <div class="card" id="solo-card" role="region" aria-label="Solo vs SPY"><h2>Solo vs SPY <span id="solo-asof" style="font-weight:400;color:var(--muted);font-size:13px"></span></h2>
+    <div class="why">Each leading setup as its own account, sized to SPY's daily swings: does it beat just holding SPY? Computed nightly, never traded.</div>
+    <div class="tablewrap" id="solo-tab"><div class="empty">Loading…</div></div>
+    <div id="solo-more"></div>
+    <div class="note" id="solo-note" style="font-size:12px">Candidates: the top 10 by C20 plus the 17 leaders that enter the top 25 once pile-up days are left out (research/solo_1130). Risk per trade = SPY's daily volatility ÷ the setup's daily-R volatility over the trailing 20 sessions (capped at 2% of the book per 1R), set before each session. Live lots, R after costs, non-Graveyard accounts. Paper shadow book: no orders. Educational only — not financial advice.</div>
+  </div>
+<script>
+(() => {
+  const q = s => document.querySelector(s);
+  if (!q("#solo-card")) return;
+  const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const p = v => v == null || isNaN(v) ? "–" : (v > 0 ? "+" : "") + (+v).toFixed(1) + "%";
+  const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+  let D = null, NM = {}, all = false;
+  function draw() {
+    if (!D) { q("#solo-tab").innerHTML = '<div class="empty">No Solo vs SPY data yet (docs/live/solo_spy.json, nightly).</div>'; return; }
+    q("#solo-asof").textContent = D.sessions ? `· since ${D.start}, ${D.sessions} session${D.sessions === 1 ? "" : "s"} to ${D.asof}` : `· starts ${D.start}`;
+    const n = D.show_n || 10, B = (D.books || []), rows = all ? B : B.slice(0, n), S = D.spy || {};
+    const cell = (v, x) => `<td class="${cls(v)}"${x ? ` title="${e(x)}"` : ""}>${p(v)}</td>`;
+    const beat = b => b.since_pct == null || S.since_pct == null ? "" : b.since_pct > S.since_pct ? ' <span class="chip" style="color:var(--good);border-color:currentColor">beats SPY</span>' : "";
+    q("#solo-tab").innerHTML = `<table><thead><tr><th>#</th><th class="l">Setup</th><th title="Week to date">WTD</th><th title="Since ${e(D.start)}">Since start</th><th>Worst week</th><th title="Deepest fall from a peak">Drawdown</th><th title="Live trades since start">Trades</th><th title="% of the book risked per 1R for the next session">Risk/R next</th></tr></thead><tbody>` +
+      `<tr class="spy"><td></td><td class="l">SPY (buy and hold)</td>${cell(S.wtd_pct)}${cell(S.since_pct)}${cell(S.worst_week_pct)}${cell(S.max_dd_pct)}<td>–</td><td>–</td></tr>` +
+      rows.map(b => `<tr><td title="C20 rank">${b.c20_rank ?? "–"}</td><td class="l" title="${e(b.setup + " · " + b.group)}">${e((NM[b.setup] || {}).name || b.setup)}${beat(b)}${b.piles_up ? ' <span class="chip" title="Piles up on the leaderboard (2+ pile-up days or half its lots on them)">piles up</span>' : ""}<span class="sid">${e(b.setup)} · ${e(b.group)}</span></td>` +
+        `${cell(b.wtd_pct)}${cell(b.since_pct, `${b.r >= 0 ? "+" : ""}${b.r}R over ${b.sessions || 0} sessions`)}${cell(b.worst_week_pct)}${cell(b.max_dd_pct)}<td>${b.trades ?? 0}</td><td>${b.risk_pct_next == null ? "–" : (+b.risk_pct_next).toFixed(2) + "%"}</td></tr>`).join("") + `</tbody></table>`;
+    q("#solo-more").innerHTML = B.length > n ? `<button type="button" aria-expanded="${all}">${all ? "Show top " + n : "Show all " + B.length}</button>` : "";
+    const btn = q("#solo-more button"); if (btn) btn.onclick = () => { all = !all; draw(); };
+  }
+  const get = u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get("../live/solo_spy.json"), get("../live/setup_names.json")]).then(([d, nm]) => { D = d; NM = nm || {}; draw(); });
 })();
 </script>
   <!-- Generated setups leaderboard (owner 2026-10-19): the Setup Generator account's machine-generated GEN-* setups only.
@@ -1177,7 +1226,7 @@ window.MCF.simBlend = (live, replay, shadow, w) => {   // mirror of mcf/report/s
   }
   ideas();
   // Accounts: code names stay primary / testing / testing2 / explore1 / livelab; shown as On Deck / Testing A / B / C (owner rename 2026-11-11).
-  const ACCOUNTS = { primary: ["Primary", "mcf-data", ""], testing: ["On Deck", "mcf-data-testing", "?account=testing"],
+  const ACCOUNTS = { primary: ["Testing H", "mcf-data", ""], testing: ["Testing G", "mcf-data-testing", "?account=testing"],
                      testing2: ["Testing A", "mcf-data-testing2", "?account=testing2"], gen: ["Setup Generator", "mcf-data-gen", "?account=gen"],
                      graveyard: ["Graveyard", "mcf-data-graveyard", "?account=graveyard"],
                      livelab: ["Testing C", "mcf-data-livelab", "?account=livelab"], explore1: ["Testing B", "mcf-data-explore1", "?account=explore1"],
@@ -1316,7 +1365,7 @@ window.MCF.simBlend = (live, replay, shadow, w) => {   // mirror of mcf/report/s
   document.querySelectorAll("section").forEach(s => { if (s.id !== "lh") s.style.display = "none"; });
   const lh = q("#lh"); lh.style.display = "grid";
   const sw = document.createElement("div"); sw.className = "sub";
-  sw.innerHTML = 'Account: <a href="?">Primary</a> · <a href="?account=testing">On Deck</a> · <a href="?#acc-testingall">Testing (all)</a><span class="owner-hidden"> · <a href="?account=testing2">Testing A</a> · <a href="?account=gen">Setup Generator</a> · <a href="?account=graveyard">Graveyard</a> · <a href="?account=explore1">Testing B</a> · <a href="?account=livelab">Testing C</a> · <a href="?account=testingd">Testing D</a> · <a href="?account=testinge">Testing E</a> · <a href="?account=testingf">Testing F</a></span> · <b>Long-hold (S6)</b>';
+  sw.innerHTML = 'Account: <a href="?">Testing H</a> · <a href="?account=testing">Testing G</a> · <a href="?#acc-testingall">Testing (all)</a><span class="owner-hidden"> · <a href="?account=testing2">Testing A</a> · <a href="?account=gen">Setup Generator</a> · <a href="?account=graveyard">Graveyard</a> · <a href="?account=explore1">Testing B</a> · <a href="?account=livelab">Testing C</a> · <a href="?account=testingd">Testing D</a> · <a href="?account=testinge">Testing E</a> · <a href="?account=testingf">Testing F</a></span> · <b>Long-hold (S6)</b>';
   q("#lh-asof").after(sw);
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/mcf-data-longhold/longhold/";
   const get = async (p, json) => { const r = await fetch(RAW + p + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw r.status; return json ? r.json() : r.text(); };
@@ -1408,7 +1457,7 @@ window.MCF_SHADOW = (() => {
 // falling back to docs/live/leaderboard.json (snapshot) for an account whose nightly scorecard has no leaderboard yet.
 (() => {
   const RAW = "https://raw.githubusercontent.com/misiti15/MCF/";
-  const ACC = { primary: ["Primary", "mcf-data"], testing: ["On Deck", "mcf-data-testing"], testing2: ["Testing A*", "mcf-data-testing2"],   // * UNI1 top-500 pool from 11-04
+  const ACC = { primary: ["Testing H", "mcf-data"], testing: ["Testing G", "mcf-data-testing"], testing2: ["Testing A*", "mcf-data-testing2"],   // * UNI1 top-500 pool from 11-04
                 graveyard: ["Graveyard", "mcf-data-graveyard"], livelab: ["Testing C", "mcf-data-livelab"],
                 explore1: ["Testing B", "mcf-data-explore1"],
                 // Testing D/E/F (2026-11-11): optional; listed in the account filter only once their scorecard exists
@@ -1426,7 +1475,8 @@ window.MCF_SHADOW = (() => {
   const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
   const isGen = c => /^GEN-/.test(String(c || ""));
   let rows = [], when = {}, sortK = "rank", sortD = 1, LS = null, RP = null, RG = null, TD = null, SH = { cards: [], eff: null, sum: null };
-  const st = { acct: "all", show: "live", min: 0 };
+  const st = { acct: "all", show: "live", min: 0, rank: "c20" };   // owner PILEUP = C20 2026-12-01: C20 is the primary view
+  let C20 = null;   // docs/live/c20.json (mcf/report/c20.py, nightly): per-setup C20 score, first 20 lots per setup-day
   const dayOf = {}, lbOf = {};   // per account: latest completed session date, raw leaderboard rows
   function flag(r) {
     if (!r.trades || r.trades < 10) return ["needs trades", ""];
@@ -1449,6 +1499,8 @@ window.MCF_SHADOW = (() => {
     // market conditions (owner 2026-10-22): docs/live/regimes.json {generated, labels, definitions, setups: {setup: {best, worst,
     // by_regime, class, source}}} from the 2-year as-run backtest (research/bdi/regime1022); "—" for setups it could not score
     try { const r = await fetch("../live/regimes.json?t=" + Date.now(), { cache: "no-store" }); RG = r.ok ? await r.json() : null; } catch (_) { RG = null; }
+    try { const r = await fetch("../live/c20.json?t=" + Date.now(), { cache: "no-store" }); C20 = r.ok ? await r.json() : null; } catch (_) { C20 = null; }
+    missed();
     // Shadow / replay band (owner 2026-11-16): per-account shadow scorecards, the effective-session weights (one config file)
     // and the nightly trust check; every column shows "—" until the data exists
     const gj = u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -1534,6 +1586,9 @@ window.MCF_SHADOW = (() => {
       m.score = n ? avg * n / (n + 20) : null;
       // owner 2026-10-25: is the record carried by 1-2 big days? avg R without its single best session + that day's share of total R
       Object.assign(m, bestDay(tr.flatMap(r => r.daily || []), n, totR));
+      Object.assign(m, pileUp(tr.flatMap(r => r.daily || []), n, totR));   // owner PILEUP 2026-12-01
+      const cz = C20 && C20.setups ? C20.setups[sname] : null;
+      m.c20 = cz && cz.c20 != null ? cz.c20 : null; m.c20_n = cz ? cz.c20_n : null; m.c20_r = cz ? cz.c20_r : null; m.c20_lots = cz ? cz.n : null;
       Object.assign(m, clusterR(tr.flatMap(r => r.daily || [])));   // WW-CLUSTER (owner 2026-11-20): w/o top 2 days + day t
       Object.assign(m, sessR(tr.flatMap(r => r.daily || []), totR));   // owner 2026-11-12: last-10 avg R, avg R per session
       Object.assign(m, exMkt(tr));   // BETA1 (owner 2026-11-03): avg R with SPY's same-window move regressed out
@@ -1594,15 +1649,46 @@ window.MCF_SHADOW = (() => {
     // owner 2026-11-16 (hidden rule): a setup can't rank in the top 30 without >= 15 trades AND >= 5 traded sessions;
     // the 30 top spots go to qualified setups by score first, everyone else ranks after them (still by score)
     const TOPN = 30, okTop = r => (r.trades || 0) >= 15 && (r.sessions_traded || 0) >= 5;
-    const byScore = (a, b) => b.score - a.score, cand = all.filter(r => r.score != null && r.live);
-    const q1 = cand.filter(okTop).sort(byScore), rest = cand.filter(r => !okTop(r)).sort(byScore);
-    const ranked = [...q1.slice(0, TOPN), ...[...q1.slice(TOPN), ...rest].sort(byScore)];
-    ranked.forEach((r, i) => { r.rank = i + 1; });
+    // owner PILEUP = C20 2026-12-01: two rankings, same top-30 rule; C20 (first 20 lots per setup-day) is the default view,
+    // the toggle switches back to every trade. A live setup without a C20 figure yet ranks after those with one.
+    const rankBy = (fld, key) => { const by = (a, b) => (b[fld] ?? -Infinity) - (a[fld] ?? -Infinity) || (b.score ?? -Infinity) - (a.score ?? -Infinity);
+      const cand = all.filter(r => r.score != null && r.live);
+      const q1 = cand.filter(okTop).sort(by), rest = cand.filter(r => !okTop(r)).sort(by);
+      [...q1.slice(0, TOPN), ...[...q1.slice(TOPN), ...rest].sort(by)].forEach((r, i) => { r[key] = i + 1; }); };
+    rankBy("score", "rank_all"); rankBy("c20", "rank_c20");
+    setRank(all);
     rows = all;
     window.MCF.lb = { rows: all, LS, RP, dayOf };
     document.dispatchEvent(new CustomEvent("mcf:leaderboard"));
     draw();
   }
+  // TOP30 log (owner 2026-12-01): one clearly labelled SIMULATED figure from docs/live/missed_whatif.json (mcf/report/missed_whatif.py)
+  async function missed() {
+    let M = null;
+    try { const r = await fetch("../live/missed_whatif.json?t=" + Date.now(), { cache: "no-store" }); M = r.ok ? await r.json() : null; } catch (_) { M = null; }
+    const el = q("#lb-missed"); if (!el) return;
+    if (!M || !M.last_session) { el.textContent = "Missed (what-if): SIMULATED log of skipped signals of the top-30 C20 setups starts after the 12-01 close."; return; }
+    const L = M.last_session, S = M.since_start || {}, top = (L.by_bucket || []).slice(0, 3).map(b => `${b.bucket.replace(/_/g, " ")} ${b.signals}`).join(", ");
+    el.innerHTML = `<b>Missed (what-if)</b> <span class="chip" title="${e(M.note || "SIMULATED, not live")}">SIMULATED — not live</span> ${e(M.asof)}: ` +
+      `${L.signals} skipped signals of the top-30 C20 setups, ${L.priced} with a 1-minute replay: <b>${f(L.whatif_r, 1)}R</b> after LIVE-L costs` +
+      (L.avg_r != null ? ` (${f(L.avg_r)}R each)` : "") + (top ? ` · reasons: ${e(top)}` : "") +
+      ` · since ${e(M.start)} (${M.sessions} sessions): ${S.signals ?? 0} signals, ${f(S.whatif_r, 1)}R what-if. Never counted in live trades, R, P/L or rank.`;
+  }
+  // C20 view only when docs/live/c20.json has loaded; otherwise every trade (the sorted line says so)
+  const c20On = list => st.rank === "c20" && !!(C20 && C20.setups) && list.some(r => r.c20 != null);
+  function setRank(list = rows) { const c = c20On(list); list.forEach(r => { r.rank = c ? r.rank_c20 : r.rank_all; }); }
+  // PILEUP (owner 2026-12-01): pile-up day = lots > 20 AND > 3x the setup's median lots per traded day (all accounts merged,
+  // the row's own record); "piles up" = 2+ pile-up days or pile-up lots >= 50% of its lots (mcf/report/c20.py, same rule)
+  const pileUp = (daily, n, totR) => {
+    const by = {}; daily.forEach(([d, c, r]) => { const a = by[d] || (by[d] = [0, 0]); a[0] += +c || 0; a[1] += +r || 0; });
+    const ds = Object.values(by).filter(v => v[0] > 0); if (!ds.length) return { pile_days: null, pile_share: null, r_ex_pile: null, piles_up: false };
+    const lots = ds.map(v => v[0]).sort((a, b) => a - b), k = lots.length, med = k % 2 ? lots[(k - 1) / 2] : (lots[k / 2 - 1] + lots[k / 2]) / 2;
+    const thr = Math.max(20, 3 * med), pile = ds.filter(v => v[0] > 20 && v[0] > thr);
+    const pl = pile.reduce((a, v) => a + v[0], 0), pr = pile.reduce((a, v) => a + v[1], 0);
+    const share = n ? pl / n : null;
+    return { pile_days: pile.length, pile_share: share, pile_r: +pr.toFixed(2), r_ex_pile: +(totR - pr).toFixed(2), pile_med: med,
+      piles_up: pile.length >= 2 || (share != null && share >= 0.5) };
+  };
   // BETA1 (owner 2026-11-03): exact OLS merge of R on SPY's same-window % move from the scorecards' sums
   // (mcf/analytics/market_beta.py); ex-market avg R = intercept = mean R - beta x mean SPY move; >= 5 trades
   const exMkt = tr => { const s = k => tr.reduce((a, r) => a + (+r[k] || 0), 0), n = s("mkt_n");
@@ -1648,6 +1734,7 @@ window.MCF_SHADOW = (() => {
     // owner 2026-11-12: every R column side by side (R after costs, LR2); the Last-session R column stays in its band
     ["total_r", "Total R"], ["avg_r", "Avg R"], ["exbest_r", "Avg R w/o best day"], ["exbest2_r", "Avg R w/o top 2 days"], ["best_share", "Best-day share"], ["recent_avg_r", "Last 4 avg R"],
     ["last10_avg_r", "Last 10 sessions avg R"], ["r_per_session", "Avg R per session"], ["exmkt_r", "Avg R ex-market"],
+    ["c20", "C20 score"], ["pile_days", "Pile-up days"], ["pile_share", "Pile-up lot share"], ["r_ex_pile", "R w/o pile-up days"],   // owner PILEUP = C20 2026-12-01
     ["rp_trades", "Replay trades"], ["rp_sessions", "Replay sessions"], ["rp_win_rate", "Replay win rate"], ["rp_avg_r", "Replay avg R"], ["rp_t", "Replay t"], ["rp_total_r", "Replay total R"],
     // owner 2026-11-16: Shadow / replay band (effective sessions)
     ["sh_live_sess", "Live sessions"], ["sh_sess", "Shadow sessions"], ["sh_rp_sess", "Replay sessions"], ["sh_eff", "Effective sessions"],
@@ -1657,6 +1744,7 @@ window.MCF_SHADOW = (() => {
   const BAND = { ls_trades: "last", ls_r: "last", ls_pnl: "last", td_trades: "today", td_r: "today", trades: "live", sessions_traded: "live", per_session: "live", win_rate: "live", breakeven_wr: "live",
     avg_r: "live", exbest_r: "live", exmkt_r: "live", t_stat: "live", total_r: "live", pnl: "live", profit_factor: "live", recent_avg_r: "live",
     exbest2_r: "live", t_day: "live", best_share: "live", last10_avg_r: "live", r_per_session: "live",
+    c20: "live", pile_days: "live", pile_share: "live", r_ex_pile: "live",
     rp_trades: "replay", rp_sessions: "replay", rp_win_rate: "replay", rp_avg_r: "replay", rp_t: "replay", rp_total_r: "replay",
     sh_live_sess: "shadow", sh_sess: "shadow", sh_rp_sess: "shadow", sh_eff: "shadow", sh_trades: "shadow", sh_avg_r: "shadow", sh_gap: "shadow" };
   // plain-English header tooltips (owner 2026-11-16, Shadow / replay band)
@@ -1666,7 +1754,12 @@ window.MCF_SHADOW = (() => {
     sh_eff: "Effective sessions = 1 × live + weight × shadow + weight × replay. Weight 0.35 when that source matched live 98%+ on held-out days with no optimism, 0.2 at 95-98% or not yet checked, 0 below 95%. On Deck still needs 5+ real live sessions.",
     sh_trades: "Trades the setup made in shadow (no orders), in every account.",
     sh_avg_r: "Average R per shadow trade after costs, minus a safety haircut (measured optimism + 0.02R).",
-    sh_gap: "Shadow R minus live R on the same trades, for setups running both. Positive = shadow looks better than live (too optimistic). Live wins any disagreement." };
+    sh_gap: "Shadow R minus live R on the same trades, for setups running both. Positive = shadow looks better than live (too optimistic). Live wins any disagreement.",
+    // owner PILEUP = C20 2026-12-01
+    c20: "C20 score = R of the first 20 lots per setup-day (by entry time) ÷ (those lots + 20): avg R shrunk like the every-trade score, but a pile-up day counts only its first 20 lots. Default rank basis (toggle above). Nightly from the live journals (docs/live/c20.json), LR8 R after costs on every lot, identical signals once.",
+    pile_days: "Pile-up day = a session with more than 20 lots AND more than 3x the setup's median lots per traded session.",
+    pile_share: "Share of the setup's live lots that came on its pile-up days.",
+    r_ex_pile: "Total R with its pile-up days left out. The 'piles up' tag = 2+ pile-up days, or half or more of its lots on pile-up days." };
   const LEFT = new Set(["name", "acctLabel", "best_reg", "pt", "flag"]);
   const RGRP = new Set(["total_r", "avg_r", "exbest_r", "exbest2_r", "best_share", "recent_avg_r", "last10_avg_r", "r_per_session", "exmkt_r"]);   // owner 2026-11-12
   const bandRow = () => { const out = []; COLS.forEach(([k]) => { const b = BAND[k] || "", p = out[out.length - 1];
@@ -1728,6 +1821,10 @@ window.MCF_SHADOW = (() => {
         avg_r: `<td class="rgrp ${cls(x.avg_r)}">${f(x.avg_r)}</td>`,
         exbest_r: `<td class="rgrp ${cls(x.exbest_r)}" title="${x.best_day ? `Best session ${e(x.best_day)}: ${f(x.best_r, 1)}R` + (x.best_share != null ? ` = ${Math.round(x.best_share * 100)}% of total R` : "") : "One session only"}">${f(x.exbest_r)}${x.best_share != null && x.best_share >= 0.5 ?  ' <span class="chip" style="color:var(--warn,#b45309);border-color:currentColor" title="Half or more of its total R came from one session">1 day</span>' : ""}</td>`,
         exbest2_r: `<td class="rgrp ${cls(x.exbest2_r)}" title="Avg R per trade with its 2 best sessions left out (needs 3+ sessions)">${f(x.exbest2_r)}</td>`,
+        c20: `<td class=" ${cls(x.c20)}" title="${x.c20 == null ? "No C20 figure yet (docs/live/c20.json, nightly)" : e(`${f(x.c20_r, 1)}R over the first ${x.c20_n} of ${x.c20_lots} lots (first 20 per session) ÷ (${x.c20_n} + 20); C20 rank #${x.rank_c20 ?? "–"}, every-trade rank #${x.rank_all ?? "–"}`)}">${f(x.c20, 3)}</td>`,
+        pile_days: `<td class="" title="${x.pile_med != null ? e(`Median ${x.pile_med} lots per traded session; pile-up = more than ${Math.max(20, 3 * x.pile_med)} lots`) : "No traded sessions"}">${x.pile_days ?? "–"}</td>`,
+        pile_share: `<td class="">${x.pile_share == null ? "–" : Math.round(x.pile_share * 100) + "%"}</td>`,
+        r_ex_pile: `<td class=" ${cls(x.r_ex_pile)}" title="${x.pile_days ? e(`Pile-up days: ${x.pile_days}, ${f(x.pile_r, 1)}R of ${f(x.total_r, 1)}R total`) : "No pile-up days: same as Total R"}">${f(x.r_ex_pile, 1)}${x.piles_up ? ' <span class="chip" style="color:var(--warn,#b45309);border-color:currentColor" title="Piles up: 2+ pile-up days, or half or more of its lots on pile-up days">piles up</span>' : ""}</td>`,
         best_share: `<td class="rgrp" title="${x.best_day ? `Best session ${e(x.best_day)}: ${f(x.best_r, 1)}R` : "One session only"}${x.best_share == null && x.best_day ? " (share shown only when total R and the best day are both positive)" : ""}">${x.best_share == null ? "–" : Math.round(x.best_share * 100) + "%"}</td>`,
         recent_avg_r: `<td class="rgrp ${cls(x.recent_avg_r)}">${f(x.recent_avg_r)}</td>`,
         last10_avg_r: `<td class="rgrp ${cls(x.last10_avg_r)}" title="${x.last10_n ? `${x.last10_trades} trades over its last ${x.last10_n} traded session${x.last10_n === 1 ? "" : "s"}` : "No traded sessions"}">${f(x.last10_avg_r)}</td>`,
@@ -1752,15 +1849,18 @@ window.MCF_SHADOW = (() => {
     };
     q("#lb-tab").innerHTML = r.length ? `<table><thead>${bandRow()}<tr class="cols">${th}</tr></thead><tbody>${r.map(td).join("")}</tbody></table>` : `<div class="empty">No setups match.</div>`;
     const lab = (COLS.find(c => c[0] === sortK) || [, "#"])[1];
-    q("#lb-sorted").textContent = `Sorted by ${lab} (${sortD > 0 ? "low to high" : "high to low"}) · tap any column header to re-sort, tap again to flip`;
+    const rb = c20On(rows) ? "C20 (first 20 lots per setup-day)" : st.rank === "c20" ? "every trade (C20 file not available yet)" : "every trade";
+    q("#lb-sorted").textContent = `Sorted by ${lab} (${sortD > 0 ? "low to high" : "high to low"}) · # = rank on ${rb}${C20 && C20.asof ? ", C20 as of " + C20.asof : ""} · tap any column header to re-sort, tap again to flip`;
   }
   q("#lb-tab").addEventListener("click", ev => {
     const h = ev.target.closest("th[data-k]"); if (!h) return;
     const k = h.dataset.k; sortD = sortK === k ? -sortD : (k === "rank" || k === "name" || k === "acctLabel" ? 1 : -1); sortK = k; draw();
   });
-  q("#lb-ctl").innerHTML = `<select id="lb-acct" aria-label="Account"><option value="all">All accounts</option>${Object.entries(ACC).filter(([, a]) => !a[2]).map(([k, [l]]) => `<option value="${k}">${l}</option>`).join("")}</select>
+  q("#lb-ctl").innerHTML = `<select id="lb-rank" aria-label="Rank basis" title="Owner PILEUP = C20 (2026-12-01): first 20 lots per setup-day is the primary view; switch to rank on every trade"><option value="c20">Rank: first 20 lots/day (C20)</option><option value="all">Rank: every trade</option></select>
+    <select id="lb-acct" aria-label="Account"><option value="all">All accounts</option>${Object.entries(ACC).filter(([, a]) => !a[2]).map(([k, [l]]) => `<option value="${k}">${l}</option>`).join("")}</select>
     <select id="lb-show" aria-label="Which setups"><option value="live">Live setups</option><option value="all">Include switched-off setups</option></select>
     <select id="lb-min" aria-label="Minimum trades"><option value="0">Any number of trades</option><option value="1">1+ trades</option><option value="10">10+ trades</option><option value="20">20+ trades</option></select>`;
+  q("#lb-rank").onchange = ev => { st.rank = ev.target.value; setRank(); draw(); };
   q("#lb-acct").onchange = ev => { st.acct = ev.target.value; draw(); };
   q("#lb-show").onchange = ev => { st.show = ev.target.value; draw(); };
   q("#lb-min").onchange = ev => { st.min = +ev.target.value; draw(); };
@@ -2218,7 +2318,7 @@ window.MCF_SHADOW = (() => {
   const pc = v => v == null || isNaN(v) ? "—" : Math.round(v * 100) + "%";
   const money = v => v == null || isNaN(v) ? "—" : (v < 0 ? "-$" : "$") + Math.abs(+v).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
-  const LBL = { primary: "Primary", testing: "On Deck", testing2: "Testing A", gen: "Setup Generator", graveyard: "Graveyard",
+  const LBL = { primary: "Testing H", testing: "Testing G", testing2: "Testing A", gen: "Setup Generator", graveyard: "Graveyard",
     livelab: "Testing C", explore1: "Testing B", testingd: "Testing D", testinge: "Testing E", testingf: "Testing F" };
   const ROWTABLES = ["lb-tab", "lv-score", "gen-tab", "pipe-tab", "pt-tab", "dm-tab", "lv-val"];
   // status.json changes every minute: short-lived cache; the rest (EOD files) once per page load via MCF.get
@@ -2464,7 +2564,7 @@ window.MCF_SHADOW = (() => {
 </style>
 <script>
 (() => {
-  const LBL = { primary: "Primary", testing: "On Deck", testing2: "Testing A", gen: "Setup Generator", graveyard: "Graveyard",
+  const LBL = { primary: "Testing H", testing: "Testing G", testing2: "Testing A", gen: "Setup Generator", graveyard: "Graveyard",
     livelab: "Testing C", explore1: "Testing B", testingd: "Testing D", testinge: "Testing E", testingf: "Testing F" };
   const KEY = "mcf.monitor";
   const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

@@ -21,7 +21,8 @@ def test_ns5_left_primary_and_runs_in_on_deck_only(monkeypatch):
     monkeypatch.delenv("MCF_ACCOUNT", raising=False)
     p = load_config(asof="2026-11-19")
     on = sorted(k for k, v in p["strategies"].items() if v.get("enabled"))
-    assert "NS5-sma50-flush-oversold-long" not in on and len(on) == 4   # ST7-MOVE 2026-11-21: ST7 left Primary too
+    # ST7-MOVE 2026-11-21: ST7 left Primary too; ARENA-MAP 2026-12-02: 12 setups moved into Testing H (was Primary)
+    assert "NS5-sma50-flush-oversold-long" not in on and len(on) == 16
     assert "ST7-rsi50dn-long-pm-t1s1-FD" not in on
     assert "NS5-sma50-flush-oversold-long" not in p["live"]["setup_order"]
     monkeypatch.setenv("MCF_ACCOUNT", "testing")
@@ -33,7 +34,9 @@ def test_baseline_is_the_frozen_epoch0_book_and_primary_only(monkeypatch):
     monkeypatch.delenv("MCF_ACCOUNT", raising=False)
     cfg = load_config(asof="2026-11-19")
     b = cfg["baseline"]
-    assert b["id"] == "BASE1" and b["account"] == "primary" and b["epoch_start"] == "2026-11-19"
+    # ARENA-1201 (owner 2026-12-01): BASE1 off, the epoch counter moved to Epoch 4 from 2026-12-02 (was 1 / 2026-11-19)
+    assert b["id"] == "BASE1" and b["account"] == "primary" and (b["epoch"], b["epoch_start"]) == (4, "2026-12-02")
+    assert b["enabled"] is False
     assert b["setup_order"] == ["NM-ETF-late-dip-di-long", "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
                                 "RW3-gapdn-rsi5pop-flowsell-short-FD", "ST7-rsi50dn-long-pm-t1s1-FD",
                                 "L3-gap-slope-fromopen-FD", "NS5-sma50-flush-oversold-long"]
@@ -45,8 +48,9 @@ def test_baseline_is_the_frozen_epoch0_book_and_primary_only(monkeypatch):
         live = {x: y for x, y in cfg["strategies"][k].items() if x != "enabled" and x not in later}
         assert b["setups"][k] == live, k
         assert not later & set(b["setups"][k]), k
-    names = [s.name for s in SH.baseline_strategies(cfg)]
-    assert names == [f"BASE1:{k}" for k in b["setup_order"]]
+    assert SH.baseline_strategies(cfg) == []                                   # ARENA-1201: BASE1 off
+    names = [s.name for s in SH.baseline_strategies({**cfg, "baseline": {**b, "enabled": True}})]
+    assert names == [f"BASE1:{k}" for k in b["setup_order"]]                    # the frozen book still builds
     monkeypatch.setenv("MCF_ACCOUNT", "testing")
     assert SH.baseline_strategies(load_config(asof="2026-11-19")) == []      # never outside Primary
 

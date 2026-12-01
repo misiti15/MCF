@@ -45,7 +45,7 @@ EXTRA_LABELS = {"tod": "bar close time (HHMM ET)", "atr_d": "daily ATR(14) $", "
 STRUCT_CONSTS = {"SIDE", "GEOM", "LAYERS", "CONDS", "TRIGGER", "FILTERS", "WINDOW", "MIN_ADV", "CONTEXT", "SYMBOLS",
                  "GENERIC"}
 # old and new display names per account key (ledger titles use both)
-ACCOUNT_ALIASES = {"primary": ["Primary"], "testing": ["Testing 1", "On Deck"], "testing2": ["Testing 2", "Testing A"],
+ACCOUNT_ALIASES = {"primary": ["Testing H", "Primary"], "testing": ["Testing G", "Testing 1", "On Deck"], "testing2": ["Testing 2", "Testing A"],
                    "gen": ["Setup Generator", "Gen:"], "graveyard": ["Graveyard"], "explore1": ["Explore 1", "Testing B"],
                    "livelab": ["Live Lab", "Testing C"], "testingd": ["Testing D"], "testinge": ["Testing E"],
                    "testingf": ["Testing F"]}

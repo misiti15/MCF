@@ -14,8 +14,8 @@ from mcf.strategies.base import Signal
 from tests.test_live_ready_lr import CTX, NY, _runner
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ACCTS = ["primary"] + sorted(os.path.basename(p)[len("account_"):-len(".yaml")]
-                             for p in glob.glob(os.path.join(ROOT, "config", "account_*.yaml")))
+ACCTS = ["primary"] + sorted({os.path.basename(p)[len("account_"):-len(".yaml")]
+                              for p in glob.glob(os.path.join(ROOT, "config", "account_*.yaml"))} - {"primary"})
 
 
 def at(s):
@@ -42,11 +42,13 @@ def test_every_switch_defaults_off_in_every_account(acct, monkeypatch):
     cfg = load_config()
     rk = cfg["risk"]
     assert rk["latch_counts_open"] is False
-    for k in ("scaled_halt", "shock_v", "netbeta_shadow"):
+    for k in ("scaled_halt", "netbeta_shadow"):
         assert rk[k]["enabled"] is False, k
     rm = RiskManager(cfg, 100000)
     assert not rm.latch_counts_open and not rm.scaled.enabled
-    assert not S.ShockV(rk["shock_v"], acct).enabled and not S.NetBetaShadow(rk["netbeta_shadow"], acct).enabled
+    assert not S.NetBetaShadow(rk["netbeta_shadow"], acct).enabled
+    # ARENA-1201 HS-SCALE "shock-only" (owner 2026-12-01; from session 2026-12-02): SHOCK-V on in every non-Graveyard account
+    assert S.ShockV(rk["shock_v"], acct).enabled is (acct != "graveyard"), acct
 
 
 def test_default_off_runner_noop(tmp_path, monkeypatch):

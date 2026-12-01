@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "live" / "assignments.json"
 # Display names (owner 2026-11-11 rename; keys unchanged): testing = On Deck (promotion candidates),
 # testing2 / explore1 / livelab = Testing A / B / C, testingd / testinge / testingf = Testing D / E / F (the testing areas).
-ACCOUNTS = {"primary": "Primary", "testing": "On Deck", "testing2": "Testing A", "gen": "Setup Generator"}
+ACCOUNTS = {"primary": "Testing H", "testing": "Testing G", "testing2": "Testing A", "gen": "Setup Generator"}
 if (ROOT / "config" / "account_graveyard.yaml").exists():      # the Graveyard account, once it exists
     ACCOUNTS["graveyard"] = "Graveyard"
 # Testing C (livelab) + Testing B (explore1) (owner 2026-11-03; renamed 2026-11-11), once their overlays exist

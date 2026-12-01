@@ -111,7 +111,8 @@ def window_violations(by_account: dict[str, dict]) -> list[str]:
 # in-session throttle. Order: fewest reps first (docs/live/arena_reps.json: live active days + shadow days, refreshed by
 # `python -m mcf.report.arena_reps`), then a round-robin by session so every member plays even if the reps file is stale.
 # Applied by the live trade command (mcf/cli.py) for the session it trades; load_config() itself is unchanged.
-ARENA_ACCOUNTS = ("testing2", "explore1", "livelab", "testingd", "testinge", "testingf", "gen")
+ARENA_ACCOUNTS = ("primary", "testing", "testing2", "explore1", "livelab", "testingd", "testinge", "testingf", "gen")
+# ARENA-1201 (owner 2026-12-01; from session 2026-12-02): Testing H (primary) and Testing G (testing) joined the arena.
 
 
 def _bdays(a: date, b: date) -> int:
@@ -224,7 +225,13 @@ def family_caps(cfg: dict, asof=None, members_by_account: dict | None = None, ro
         # ROT2: rare / day-gated setups (signals per active day under never_bench_below_signals) are never benched;
         # they keep every session and take no place in the capped pool
         pool = [k for k in pool if k not in rare]
-        play = set(pick(pool, cap, d, start, reps))
+        # ARENA-1201 TOP30 (owner 2026-12-01): top-30 setups (config arena_priority) take the capped seats first; the
+        # remaining seats rotate as before. More top-30 members than seats -> they rotate among themselves.
+        top = [k for k in priority_list(cfg, d) if k in pool]
+        if top and len(top) >= cap:
+            play = set(pick(top, cap, d, start, reps))
+        else:
+            play = set(top) | set(pick([k for k in pool if k not in top], cap - len(top), d, start, reps))
         bench = sorted(k for k in mine if k.startswith(prefix) and not skip.search(k) and k not in play and k not in rare)
         for k in bench:
             cfg["strategies"][k]["enabled"] = False
@@ -233,6 +240,40 @@ def family_caps(cfg: dict, asof=None, members_by_account: dict | None = None, ro
     log = cfg.setdefault("rotation", {"session": d.isoformat(), "benched": [], "away": {}, "guests": {}})
     log["family_benched"] = {f: v["benched"] for f, v in out.items() if v["benched"]}
     return out
+
+
+def priority_list(cfg: dict, asof=None) -> list[str]:
+    """ARENA-1201 TOP30 (owner 2026-12-01): the ranked top-30 setups (config arena_priority.setups, leaderboard C20 rank:
+    first 20 lots per setup-day) when the block is on, the session is on/after `from` and this account is listed; else []."""
+    pc = (cfg or {}).get("arena_priority") or {}
+    if not pc.get("enabled") or cfg.get("account_name", "primary") not in (pc.get("accounts") or ()):
+        return []
+    d = session_date(asof)
+    if pc.get("from") and d < _d(pc["from"]):
+        return []
+    return [str(k) for k in (pc.get("setups") or [])]
+
+
+def apply_priority(cfg: dict, asof=None) -> dict:
+    """ARENA-1201 TOP30 (owner 2026-12-01): put this account's enabled top-30 setups FIRST in live.setup_order (in rank
+    order), so they are first in line when slots, buying power or a symbol's lot cap bind in a poll. Everything else keeps
+    its order behind them. In place, once before the open (session.freeze_setups); logged in cfg['rotation']['priority'].
+    Never benches or throttles anything. Never raises."""
+    try:
+        top = priority_list(cfg, asof)
+        if not top:
+            return {}
+        st = cfg.get("strategies") or {}
+        mine = [k for k in top if isinstance(st.get(k), dict) and st[k].get("enabled")]
+        live = cfg.setdefault("live", {})
+        # setups without a setup_order entry keep running after the listed ones (build_strategies), now behind the top-30
+        live["setup_order"] = mine + [k for k in (live.get("setup_order") or []) if k not in mine]
+        log = cfg.setdefault("rotation", {"session": session_date(asof).isoformat(), "benched": [], "away": {}, "guests": {}})
+        log["priority"] = {"rank": (cfg.get("arena_priority") or {}).get("rank"), "first": mine}
+        return log["priority"]
+    except Exception as e:
+        print(f"top-30 priority skipped: {type(e).__name__}: {e}")
+        return {}
 
 
 def _arena_members(accounts, d: date) -> dict[str, list[str]]:

@@ -54,7 +54,8 @@ WB_1116 = {"NM-ETF-late-dip-di-long-WB1": "explore1", "L3-gap-slope-rsi5hi-FD-WB
            "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4": "explore1",
            "RW3-gapdn-rsi5pop-flowsell-short-FD-WB4": "livelab", "ST7-rsi50dn-long-pm-t1s1-FD-WB1": "livelab",
            "orb20_a-WB3": "livelab"}
-TESTING_AREAS = ("testing2", "explore1", "livelab", "testingd", "testinge", "testingf")
+# ARENA-1201 (owner 2026-12-01): Testing H (primary) and Testing G (testing) are testing areas too
+TESTING_AREAS = ("primary", "testing", "testing2", "explore1", "livelab", "testingd", "testinge", "testingf")
 INACT2 = {"IDX1-qqq100-0955-TQQQ-trail", "IDX1-qqq100-0955-TQQQ-hold", "IDX2-spy075-0945-3x-trail",
           "IDX3-spy075-0955-3x-trail", "IDX5-spy050-0945-3x-trail", "LD4-st4-breadthup-t1s05-long",
           "LD5-st2-breadthup-t05s1-long"}
@@ -110,7 +111,18 @@ ROTB3 = {m.split(":")[0]: tuple(re.findall(r"\((\w+)\)", m.split(";")[0])) for m
 
 
 def _rotb3(want: set, acct: str) -> set:
-    return (want - {k for k, (f, t) in ROTB3.items() if f == acct}) | {k for k, (f, t) in ROTB3.items() if t == acct}
+    want = (want - {k for k, (f, t) in ROTB3.items() if f == acct}) | {k for k, (f, t) in ROTB3.items() if t == acct}
+    return _amap(want, acct)
+
+
+# ARENA-MAP (owner 2026-12-01, from session 2026-12-02): 27 moves between the testing accounts, setup -> (from, to)
+_AMAP = next(json.loads(x) for x in (ROOT / "research/ledger.jsonl").read_text().splitlines()
+             if x.strip() and json.loads(x)["id"] == "2026-12-02-arena-map")
+AMAP = {m.split(":")[0]: tuple(re.findall(r"\((\w+)\)", m)) for m in _AMAP["moves"]}
+
+
+def _amap(want: set, acct: str) -> set:
+    return (want - {k for k, (f, t) in AMAP.items() if f == acct}) | {k for k, (f, t) in AMAP.items() if t == acct}
 
 
 def _rot2(want: set, acct: str) -> set:
@@ -141,9 +153,11 @@ def test_moves_are_moves(monkeypatch):
     for acct in ("testing", "testing2", "graveyard"):
         cfg = _cfg(monkeypatch, acct)
         back = TO_ONDECK - {k for k, (f, t) in ROTB3.items() if f == "testing"} if acct == "testing" else set()   # On Deck from 2026-11-12 (ROT-B3 OD-OUT 11-27)
+        back -= {k for k, (f, t) in AMAP.items() if f == acct}                     # ARENA-MAP 2026-12-02: moved on
         guests = {k for k, v in cfg["strategies"].items() if isinstance(v, dict) and v.get("guest")}   # GY-BENCH 11-18..11-24
         gyh = set(GYH_V1) if acct == "graveyard" else set()                      # GYH V1 2026-11-25: Graveyard floor moves
         gyh |= {k for k, (f, t) in ROTB3.items() if t == acct}                     # ROT-B3 2026-11-25: moves into this account
+        gyh |= {k for k, (f, t) in AMAP.items() if t == acct}                      # ARENA-MAP 2026-12-02: moves into this account
         assert not (_on(cfg) & (MOVED_X1 | MOVED_LL) - back - guests - gyh), acct     # switched off where they came from
         assert not (set(cfg["live"]["setup_order"]) & (MOVED_X1 | MOVED_LL) - back - guests - gyh), acct
         assert back <= _on(cfg), acct

@@ -55,7 +55,7 @@ ACCOUNT_BRANCH = {"primary": "mcf-data", "testing": "mcf-data-testing", "testing
                   "gen": "mcf-data-gen", "graveyard": "mcf-data-graveyard", "explore1": "mcf-data-explore1",
                   "livelab": "mcf-data-livelab", "testingd": "mcf-data-testingd", "testinge": "mcf-data-testinge",
                   "testingf": "mcf-data-testingf"}
-ACCOUNT_TAG = {"primary": "Primary", "testing": "On Deck", "testing2": "Testing A", "gen": "Generator",
+ACCOUNT_TAG = {"primary": "Testing H", "testing": "Testing G", "testing2": "Testing A", "gen": "Generator",
                "graveyard": "Graveyard", "explore1": "Testing B", "livelab": "Testing C", "testingd": "Testing D",
                "testinge": "Testing E", "testingf": "Testing F"}
 # per-setup keys that would carry an account's own sizing / limits into the Team (the Team sizes every trade the same)

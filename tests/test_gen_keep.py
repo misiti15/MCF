@@ -18,8 +18,9 @@ def test_every_generated_setup_is_in_the_gen_account_and_enabled():
     strat = (yaml.safe_load((ROOT / "config/account_gen.yaml").read_text()) or {}).get("strategies") or {}
     missing = sorted(n for n in picked if n not in strat)
     grads = set()
-    for a in ("testing2", "explore1", "livelab", "testingd", "testinge", "testingf"):   # arena A-F (owner 2026-11-12)
-        p = ROOT / f"config/account_{a}.yaml"
+    # arena A-F (owner 2026-11-12) + Testing H / G (ARENA-1201, owner 2026-12-01: default.yaml / account_testing.yaml)
+    for a in ("primary", "testing", "testing2", "explore1", "livelab", "testingd", "testinge", "testingf"):
+        p = ROOT / ("config/default.yaml" if a == "primary" else f"config/account_{a}.yaml")
         if p.exists():
             grads |= {k for k, v in ((yaml.safe_load(p.read_text()) or {}).get("strategies") or {}).items()
                       if k.startswith("GEN-") and (v or {}).get("enabled")}

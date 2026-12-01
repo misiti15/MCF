@@ -66,6 +66,12 @@ DCOLS = ["date", "marks", "recorded", "recomputed", "source_mismatch", "first_co
          "blocked", "blocked_R", "status", "frozen"]
 
 
+def is_half_day(day: str, close_for=None) -> bool:
+    """A session that closes before 16:00 (mcf.data.bars.close_min; 13:00 half days such as 11-27 and 12-24)."""
+    from mcf.data.bars import close_min
+    return int((close_for or close_min)(day)) < 960
+
+
 def beta_sign(sym: str) -> int:
     s = str(sym).upper()
     return -1 if s in INVERSE or s in LONG_VOL else (0 if s in NEUTRAL else 1)
@@ -102,8 +108,9 @@ def recorded_marks(day: str) -> dict[int, str]:
     return {int(r["T"][:2]) * 60 + int(r["T"][3:]): r["w60"] for r in rows if r.get("T")}
 
 
-def pack_bars(day: str, syms: list[str], alpaca: bool = False) -> dict[str, pd.DataFrame]:
-    """symbol -> RTH 1-minute bars (ET index) from the stored day pack (downloaded once into .cache/packs)."""
+def pack_bars(day: str, syms: list[str], alpaca: bool = False, close_for=None) -> dict[str, pd.DataFrame]:
+    """symbol -> RTH 1-minute bars (ET index) from the stored day pack (downloaded once into .cache/packs), capped at
+    the day's exchange close (mcf.data.bars.close_min: 13:00 on a half day; Alpaca prints until 16:00 there)."""
     p = CACHE / "packs" / f"1min-{day}.parquet"
     if not p.exists():
         url = f"https://github.com/misiti15/MCF/releases/download/bars-{day[:7]}/1min-{day}.parquet"
@@ -128,11 +135,18 @@ def pack_bars(day: str, syms: list[str], alpaca: bool = False) -> dict[str, pd.D
         return {}
     if not len(x):
         return {}
+    return to_rth(x, day, close_for)
+
+
+def to_rth(x: pd.DataFrame, day: str, close_for=None) -> dict[str, pd.DataFrame]:
+    """pack rows (symbol, ts UTC, OHLCV) -> symbol -> 1-minute bars 09:30 .. the exchange close (ET index)."""
+    from mcf.data.bars import close_min
+    end = int((close_for or close_min)(day))
     ts = pd.DatetimeIndex(pd.to_datetime(x["ts"], utc=True)).tz_convert(TZ)
     x = x.drop(columns="ts").set_index(ts)
     out = {}
     for s, g in x.groupby("symbol"):
-        g = g[(g.index.hour * 60 + g.index.minute >= 570) & (g.index.hour * 60 + g.index.minute < 960)]
+        g = g[(g.index.hour * 60 + g.index.minute >= 570) & (g.index.hour * 60 + g.index.minute < end)]
         out[str(s)] = g[["open", "high", "low", "close", "volume"]].astype(float).sort_index()
     return out
 
@@ -218,9 +232,10 @@ def run(day: str, alpaca: bool = False, fetch: bool = True) -> dict:
         raise SystemExit("locked block - never read")
     if fetch:
         _fetch_branches(["mcf-data-compass", *BRANCHES.values()])
-    from mcf.report.compass_live import MARKS
+    from mcf.report.compass_live import marks_for
     marks, info = compass_marks(day, alpaca)
-    complete = len(marks) >= len(MARKS)              # all 25 marks 09:45 .. 15:45
+    half = is_half_day(day)
+    complete = all(T in marks for T in marks_for(day))   # all marks before the close (25 regular, 13 on a half day)
     tl = gate_timeline(marks)
     tr = journal_trades(day)
     rows = []
@@ -247,6 +262,8 @@ def run(day: str, alpaca: bool = False, fetch: bool = True) -> dict:
     status = "done" if complete and len(tr) else ("pending: Compass marks incomplete" if not complete else "no trades")
     if complete and len(tr) and tr.exit_time.isna().any():
         status = "partial: open trades (R blank)"
+    if half:                                         # COMPASS-HALF (owner 2026-12-01: skip): logged, never scored
+        status = f"half day: excluded from score ({status})"
     upsert(OUT, COLS, rows, day)
     b = [r for r in rows if r["blocked"] == 1]
     first = next((f"{T // 60:02d}:{T % 60:02d} {w}" for T, w in marks.items() if w in CONFIRMED), "")
@@ -288,6 +305,8 @@ def tstat(x) -> float:
 def score(start: str = FORWARD_FROM, end: str = "9999") -> dict:
     f = pd.read_csv(OUT)
     d = pd.read_csv(DAYS)
+    half = {x for x in set(d.date) | set(f.date) if is_half_day(str(x))}   # COMPASS-HALF: half days never scored
+    f, d = f[~f.date.isin(half)], d[~d.date.isin(half)]
     f = f[(f.date >= start) & (f.date <= end) & f.blocked.isin([0, 1, "0", "1"]) & f.R.notna()].copy()
     f["blocked"] = f.blocked.astype(int)
     f["R"] = f.R.astype(float)

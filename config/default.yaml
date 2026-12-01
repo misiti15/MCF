@@ -13,10 +13,12 @@ account:
   # LR3 (owner yes 2026-11-11, from 2026-11-12): in these accounts the -max_daily_loss_r halt and the per-setup latch
   # count R after costs (pnl_adj / risk, mcf/costs.py), and the account halt also counts the open lots' marks (last bar,
   # less a market-exit cost). Other accounts keep raw realized R (NOTES: Primary first; the Testing 120R backstop may follow).
-  loss_stops_cost_r_accounts: [primary]
-  max_setup_daily_loss_r: 2.0    # owner 2026-10-28 ST-P (from 2026-10-29): a Primary setup takes no new entries for the rest of the
-                                 # day once its net realized R <= -2 (latched). Live only (backtests ignore it); Testing 1/2 + Gen
-                                 # set null in their overlays (owner: off there so it blocks no trades)
+  # ARENA-1201 (owner 2026-12-01, RULE-STOP closed / RULE-HALT -20R; from session 2026-12-02): every non-Graveyard
+  # account runs Primary's live-money loss stops (U2 rulebook), so all of them count cost R + open marks (LR3).
+  loss_stops_cost_r_accounts: [primary, testing, testing2, explore1, livelab, testingd, testinge, testingf, gen]
+  max_setup_daily_loss_r: 2.0    # owner 2026-10-28 ST-P (from 2026-10-29): a setup takes no new entries for the rest of the
+                                 # day once its net realized R <= -2 (latched). Live only (backtests ignore it). ARENA-1201
+                                 # (owner 2026-12-01): on in EVERY non-Graveyard account (closed R after costs), ST-A reversed
   max_trades_per_day: 1000
 
 gates:
@@ -461,6 +463,283 @@ strategies:
     min_adv: 95000000
     window: [950, 1130]
     scale_out_r: null
+  # moved from Testing B (explore1) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged explore1 block
+  CWT05-flush-m05-v5-long:
+    enabled: true
+    type: lab
+    module: research/bdi/cwt/live/CWT05-flush-m05-v5-long.py
+    min_adv: 95000000
+    window: [950, 1500]
+    scale_out_r: null
+    testing2: {batch: cwt-2026-10-12, source: B5-m0.5-v5-Dnone-t05s1-full, fill: false}
+  # moved from Testing F (testingf) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testingf block
+  CWT14-failbrk-pdl-p10-lowvol-long-WB3:
+    enabled: true
+    type: lab
+    module: research/workbench/CWT14-failbrk-pdl-p10-lowvol-long/modules/CWT14-failbrk-pdl-p10-lowvol-long-WB3.py
+    min_adv: 95000000
+    window: [950, 1500]
+    scale_out_r: null
+    live_scale_out: false
+    tags: [workbench, 'parent:CWT14-failbrk-pdl-p10-lowvol-long']
+  # moved from Testing E (testinge) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testinge block
+  GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261021-10-macdh-hi-open-long.py
+    context: [qqq_fo]
+    min_adv: 20000000
+    window: [950, 1030]
+    refire: false
+    scale_out_r: null
+    tags: [generated, gen-2026-10-21]
+    gen:
+      date: '2026-10-21'
+      spec:
+        side: long
+        window: OPEN
+        geom: t1s05
+        min_adv: 20000000.0
+        conds:
+        - [macd_hist, '>=', 0.079]
+        - [qqq_fo, '>', 0.0]
+        - [vwap_side_bars, <=, -7.0]
+      key: 6a7d9134528819d4
+      screen:
+        train: {n: 51, exp_r: 0.1279, t: 1.07, win: 0.49, days: 29}
+        valid: {n: 46, exp_r: 0.0644, t: 0.57, win: 0.435, days: 26}
+        all: {n: 97, exp_r: 0.0978, t: 1.19, win: 0.464, days: 55}
+        per_day: 0.228
+        per_day_valid: 0.24
+        exp_up: 0.1597
+        exp_down: 0.0013
+        exp_flat: 0.1602
+        excess_train: 0.3002
+        excess_valid: 0.1275
+        tier1: false
+        score: 0.32
+        max_overlap: 0.267
+        overlap_with: CWT14-failbrk-orl-p05-long
+        n_tried_in_run: 3000
+  # moved from Testing D (testingd) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testingd block
+  GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261023-01-vwapx-lam-short.py
+    context: [spy_fo]
+    min_adv: 95000000
+    window: [1030, 1200]
+    refire: false
+    scale_out_r: null
+    tags: [generated, gen-2026-10-23]
+    gen:
+      date: '2026-10-23'
+      spec:
+        side: short
+        window: LAM
+        geom: t05s05
+        min_adv: 95000000.0
+        conds:
+        - [spy_fo, '>', 0.5]
+        - [vwapReclaim, ==, 1.0]
+        - [vwap_atr, '>=', 0.33]
+      key: 4b56ead1231c9960
+      screen:
+        train: {n: 653, exp_r: 0.3213, t: 9.94, win: 0.862, days: 17}
+        valid: {n: 103, exp_r: 0.1732, t: 1.52, win: 0.728, days: 20}
+        all: {n: 756, exp_r: 0.3011, t: 6.7, win: 0.844, days: 37}
+        per_day: 1.775
+        per_day_valid: 0.536
+        exp_up: 0.3059
+        exp_down: null
+        exp_flat: 0.0685
+        excess_train: 0.1027
+        excess_valid: 0.1172
+        tier1: true
+        score: 1.77
+        max_overlap: 0.552
+        overlap_with: GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long
+        n_tried_in_run: 3000
+  # moved from Testing B (explore1) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged explore1 block
+  GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261028-05-emadchg-hi-lam-long.py
+    context: [qqq_fo]
+    min_adv: 50000000
+    window: [1030, 1200]
+    refire: false
+    scale_out_r: null
+    tags: [generated, gen-2026-10-28]
+    gen:
+      date: '2026-10-28'
+      spec:
+        side: long
+        window: LAM
+        geom: holdtr
+        min_adv: 50000000.0
+        conds:
+        - [emaDiff_chg3, '>=', 0.093]
+        - [or_low_dist_atr, <=, -0.42]
+        - [qqq_fo, '>', 0.6]
+      key: 07d65345ea1874d2
+      screen:
+        train: {n: 297, exp_r: 0.0074, t: 0.08, win: 0.481, days: 49}
+        valid: {n: 546, exp_r: 0.0168, t: 0.19, win: 0.505, days: 55}
+        all: {n: 843, exp_r: 0.0135, t: 0.2, win: 0.497, days: 104}
+        per_day: 1.979
+        per_day_valid: 2.844
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1626
+        exp_down: -0.2893
+        exp_flat: -0.0646
+        excess_train: 0.094
+        excess_valid: 0.0859
+        tier1: true
+        score: 0.33
+        max_overlap: 0.316
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
+  # moved from Testing F (testingf) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testingf block
+  GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261029-05-beardiv-am-long.py
+    context: [breadth_open]
+    min_adv: 50000000
+    window: [950, 1100]
+    refire: false
+    scale_out_r: null
+    tags: [generated, gen-2026-10-29]
+    gen:
+      date: '2026-10-29'
+      spec:
+        side: long
+        window: AM
+        geom: t05s05
+        min_adv: 50000000.0
+        conds:
+        - [bear_div, ==, 1.0]
+        - [breadth_open, '>', 0.5]
+        - [compress6_atr, <=, 0.091]
+        - [rsi, '>=', 78.0]
+      key: 351f6d29b82e5bae
+      screen:
+        train: {n: 112, exp_r: 0.1898, t: 1.48, win: 0.75, days: 24}
+        valid: {n: 22, exp_r: 0.1658, t: 3.36, win: 0.727, days: 5}
+        all: {n: 134, exp_r: 0.1859, t: 1.71, win: 0.746, days: 29}
+        per_day: 0.315
+        per_day_valid: 0.115
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2865
+        exp_down: null
+        exp_flat: null
+        excess_train: 0.0573
+        excess_valid: 0.2655
+        tier1: false
+        score: 0.73
+        max_overlap: 0.6
+        overlap_with: MF4-h40-open-flowsell-FD
+        n_tried_in_run: 3000
+  # moved from Testing F (testingf) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testingf block
+  GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261029-07-upwick-hi-late-short.py
+    context: [spy_fo]
+    min_adv: 150000000
+    window: [1400, 1500]
+    refire: false
+    scale_out_r: null
+    tags: [generated, gen-2026-10-29]
+    gen:
+      date: '2026-10-29'
+      spec:
+        side: short
+        window: LATE
+        geom: t05s1
+        min_adv: 150000000.0
+        conds:
+        - [day_vs_prev_range, <=, 0.42]
+        - [spy_fo, <, -0.5]
+        - [upper_wick, '>=', 0.59]
+      key: 29cb3f8b0133e677
+      screen:
+        train: {n: 645, exp_r: 0.0106, t: 0.13, win: 0.612, days: 53}
+        valid: {n: 361, exp_r: 0.0066, t: 0.15, win: 0.596, days: 30}
+        all: {n: 1006, exp_r: 0.0092, t: 0.16, win: 0.606, days: 83}
+        per_day: 2.362
+        per_day_valid: 1.88
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.2939
+        exp_down: 0.0538
+        exp_flat: -0.2824
+        excess_train: 0.0261
+        excess_valid: 0.0006
+        tier1: true
+        score: 0.38
+        max_overlap: 0.385
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  # moved from Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testing block
+  L3-gap-slope-lowdist-FD:
+    enabled: true
+    type: lab
+    module: research/bdi/fullday/L3-gap-slope-lowdist-FD.py
+    min_adv: 0
+    window: [950, 1500]
+    prefilter: gap_le:-2.6573517322540283
+    scale_out_r: null
+  # moved from Testing A (testing2) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testing2 block
+  MF2-open-rsimidhi-flowsell-FD-WB3:
+    enabled: true
+    refire: true
+    refire_cooldown: 1
+    type: lab
+    module: research/workbench/MF2-open-rsimidhi-flowsell-FD/modules/MF2-open-rsimidhi-flowsell-FD-WB3.py
+    min_adv: 150000000
+    window: [950, 1500]
+    scale_out_r: null
+    tags: [workbench, 'parent:MF2-open-rsimidhi-flowsell-FD']
+  # moved from Testing B (explore1) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged explore1 block
+  ST3-rsi5up-short-pm-t1s1-FD:
+    enabled: true
+    type: lab
+    module: research/bdi/fullday/ST3-rsi5up-short-pm-t1s1-FD.py
+    min_adv: 95000000
+    window: [950, 1500]
+    scale_out_r: null
+  # moved from Testing E (testinge) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testinge block
+  ULT-05-withgap-cont-long:
+    enabled: true
+    type: lab
+    module: research/ultimate_1119/modules/ULT-05-withgap-continuation.py
+    min_adv: 20000000
+    window: [1015, 1400]
+    context: [spy_fo]
+    refire: true
+    refire_cooldown: 0
+    time_stop_min: 45
+    time_stop_min_r: 99
+    scale_out_r: null
+    tags: [ultimate_1119, tierB, 'parent:the L3-gap-slope family (loose']
+  # moved from Testing F (testingf) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testingf block
+  ULT-14-snap-long:
+    enabled: true
+    type: lab
+    module: research/ultimate_1119/modules/ULT-14.py
+    min_adv: 50000000
+    window: [1400, 1500]
+    context: [spy_fo]
+    refire: true
+    refire_cooldown: 0
+    time_stop_min: 45
+    time_stop_min_r: 99
+    scale_out_r: null
+    tags: [ultimate_1119, tierB, 'parent:WB4 (loose']
 
 discovery:
   # Weekly layered-rule mining (mcf/discovery.py). Output = candidates; nothing trades automatically.
@@ -506,7 +785,9 @@ shadow:
 # PSHADOW 2026-11-22 (owner "shadow proceed"; RESEARCH_RULES 34(a) exception, ledger 2026-11-23-pshadow-l3rsi5hi-rw6): no orders, slots,
 # latch or halt; a Primary-rules shadow record for the two up-and-coming setups while they still trade in their own homes.
 # Every account overlay sets its own shadow_setups (default [] there), so this list applies to Primary only.
-shadow_setups: [L3-gap-slope-rsi5hi-FD, RW6-ns2-up3-short-FD]
+# ARENA-1201 (owner 2026-12-01; from session 2026-12-02): the PSHADOW lane ends - every non-Graveyard account now runs
+# Primary's rules, so a Primary-rules shadow record is no longer needed (was [L3-gap-slope-rsi5hi-FD, RW6-ns2-up3-short-FD]).
+shadow_setups: []
 
 # BASE1 baseline twin (owner C3-EPOCH + BASE1 yes 2026-11-18; research/consultant_p3/RESULTS.md #3, docs/RESEARCH_RULES.md
 # rule 25). The Primary book exactly as it ran in session 2026-11-18 (Epoch 0: TEAM-6 lineup incl. NS5, same blocks, same
@@ -516,11 +797,13 @@ shadow_setups: [L3-gap-slope-rsi5hi-FD, RW6-ns2-up3-short-FD]
 # same-day paired difference of Primary's of_live shadow R vs BASE1's shadow R (python -m mcf.report.epoch). Never edit
 # these blocks to follow Primary; a new baseline (BASE2) is a new owner decision.
 baseline:
-  enabled: true
+  enabled: false   # ARENA-1201 (owner 2026-12-01; from session 2026-12-02): BASE1 / the Friday epoch end with Primary (was true)
   id: BASE1
   account: primary
-  epoch: 1
-  epoch_start: '2026-11-19'
+  # ARENA-1201: a NEW epoch from session 2026-12-02 (owner waived the Friday-only epoch window for it). The counter was
+  # stale at 1 (ledger: Epoch 1 C3-NS5 11-19, Epoch 3 AV50 11-30); Epoch 4 = ARENA U2. Was epoch 1 / epoch_start 2026-11-19.
+  epoch: 4
+  epoch_start: '2026-12-02'
   frozen_from_session: '2026-11-18'
   setup_order: [NM-ETF-late-dip-di-long, RW5-heat30-flowsell-rsi5pop-gapdn-short-FD, RW3-gapdn-rsi5pop-flowsell-short-FD, ST7-rsi50dn-long-pm-t1s1-FD, L3-gap-slope-fromopen-FD, NS5-sma50-flush-oversold-long]
   setups:
@@ -575,7 +858,7 @@ baseline:
 arena_rotation:
   enabled: true
   from: "2026-11-19"
-  accounts: [testing2, explore1, livelab, testingd, testinge, testingf, gen]
+  accounts: [primary, testing, testing2, explore1, livelab, testingd, testinge, testingf, gen]   # ARENA-1201: every testing account (was without primary, testing)
   reps_file: docs/live/arena_reps.json
   caps:
     CWT14: {prefix: "CWT14-", cap: 2, scope: arena}
@@ -587,6 +870,51 @@ arena_rotation:
   min_resource_skip_frac: 0.05
   resource_file: docs/live/arena_resources.json
   never_bench_below_signals: 0.5
+
+# ARENA-1201 TOP30 (owner 2026-12-01: "give the top-30 setups more exposure"; from session 2026-12-02). The top-30 setups
+# on the leaderboard's new primary ranking C20 (first 20 lots per setup-day: R / (lots + 20); research/pileup_1130,
+# research/boardq_1130 part A) are FIRST IN LINE in every testing account: first in live.setup_order (first claim on slots,
+# buying power and a symbol's lot cap in a poll) and first to the seats of a family cap (mcf/rotation.py apply_priority,
+# family_caps; applied once before the open). Nothing is benched or throttled for it. Ranked on live non-Graveyard lots
+# to 2026-11-30 (>= 20 lots, enabled outside the Graveyard): research/arena_1201/top30.py -> top30.json. Re-ranked at the
+# Friday review (a config change, outside market hours).
+arena_priority:
+  enabled: true
+  from: "2026-12-02"
+  rank: C20
+  ranked_asof: "2026-11-30"
+  accounts: [primary, testing, testing2, explore1, livelab, testingd, testinge, testingf, gen]
+  setups:
+    - GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short   # 1: C20 +0.459, 32 lots, gen (11-30)
+    - GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long   # 2: C20 +0.201, 165 lots, testing2 (11-30)
+    - GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short   # 3: C20 +0.191, 158 lots, gen (11-30)
+    - GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short   # 4: C20 +0.180, 27 lots, testingd (11-30)
+    - GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long   # 5: C20 +0.175, 259 lots, gen (11-30)
+    - NM-RWN3-ns3-spyup-early-short   # 6: C20 +0.143, 24 lots, explore1 (11-30)
+    - GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short   # 7: C20 +0.128, 238 lots, testing2 (11-30)
+    - GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short   # 8: C20 +0.125, 295 lots, testingd (11-30)
+    - GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short   # 9: C20 +0.121, 95 lots, gen (11-30)
+    - NM-RWN4-ns2-spyup05-notfri-short   # 10: C20 +0.113, 40 lots, testingd (11-30)
+    - NM-RWN5-ns3-mon-weakrs-short-WB3   # 11: C20 +0.107, 33 lots, testinge (11-30)
+    - GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long   # 12: C20 +0.099, 43 lots, testinge (11-30)
+    - RW5-heat30-flowsell-rsi5pop-gapdn-short-FD   # 13: C20 +0.086, 253 lots, primary (11-30)
+    - RW3-gapdn-rsi5pop-flowsell-short-FD   # 14: C20 +0.079, 252 lots, primary (11-30)
+    - NM-RWR4-ns2-up3-qqqup-slopedn-short   # 15: C20 +0.076, 37 lots, testinge (11-30)
+    - CWT14-failbrk-orl-p10-long-WB5   # 16: C20 +0.073, 201 lots, testingd (11-30)
+    - GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long   # 17: C20 +0.056, 25 lots, gen (11-30)
+    - GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short   # 18: C20 +0.054, 70 lots, testingf (11-30)
+    - RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4   # 19: C20 +0.046, 29 lots, testingd (11-30)
+    - GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long   # 20: C20 +0.046, 26 lots, testinge (11-30)
+    - ULT-05-withgap-cont-long   # 21: C20 +0.044, 504 lots, testinge (11-30)
+    - ULT-05-withgap-cont-short   # 22: C20 +0.044, 111 lots, testinge (11-30)
+    - GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short   # 23: C20 +0.042, 55 lots, testinge (11-30)
+    - GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short   # 24: C20 +0.041, 163 lots, testingf (11-30)
+    - ST3-rsi5up-short-pm-t1s1-FD   # 25: C20 +0.032, 37 lots, explore1 (11-30)
+    - GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long   # 26: C20 +0.022, 25 lots, explore1 (11-30)
+    - L3-gap-slope-fromopen-FD   # 27: C20 +0.021, 465 lots, primary (11-30)
+    - GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long   # 28: C20 +0.012, 20 lots, testing2 (11-30)
+    - CWT09-gapdn-vwaploss-g10-short   # 29: C20 +0.012, 29 lots, testing (11-30)
+    - NM-MF3-qqqdn-gapdn-FD   # 30: C20 +0.009, 86 lots, testing2 (11-30)
 
 research_queue:
   # CAP1 (owner 2026-11-03): research/queue.jsonl running order; at most this many research jobs (matrix legs) a night
@@ -612,14 +940,18 @@ risk:
     cap_per_setup: 8
     sigma_r: null                # std of the lineup's simulated daily closed R (trailing 250 sessions, min 120); null -> cap x N
     n_setups: null               # null = the setups trading live in the account
+  # ARENA-1201 HS-SCALE "shock-only" (owner 2026-12-01; from session 2026-12-02; research/boardq_1130 part C: 17 fires,
+  # blocked lots -731.1R vs +10.6R of winners): SHOCK-V on in every non-Graveyard account at the owner's 16R / 2 min and
+  # 24R / 10 min (each non-Graveyard overlay sets risk.shock_v.enabled true; this neutral base keeps it off). HS-SCALE
+  # stays off, so X is unknown and the floors are the thresholds.
   shock_v:                       # SHOCK-V glitch failsafe (hsscale_1125 Layer 1): no new entries + alert, never a flatten
-    enabled: false
-    accounts: [primary]
+    enabled: false               # base OFF; ARENA-1201 switches it on in each non-Graveyard overlay (risk.shock_v.enabled)
+    accounts: [primary, testing, testing2, explore1, livelab, testingd, testinge, testingf, gen]
     v1_min: 2                    # V1: closed + open R falls >= max(8, 0.5 X) within 2 minutes
-    v1_floor_r: 8
+    v1_floor_r: 16               # ARENA-1201 (was 8: max(8, .5X) at X = 32 gave 16)
     v1_frac_x: 0.5
     v2_min: 10                   # V2: falls >= max(12, 0.75 X) within 10 minutes
-    v2_floor_r: 12
+    v2_floor_r: 24               # ARENA-1201 (was 12: max(12, .75X) at X = 32 gave 24)
     v2_frac_x: 0.75
     confirm_polls: 2
   netbeta_shadow:                # B8 shadow (squeeze_1125 R1-B8): journal tag + status only, never blocks
@@ -642,6 +974,8 @@ live:
   # research/bdi/timeofday/results.csv) first, so subsets are not starved by supersets (swarm W4, 2026-10-10).
   setup_order:
     # TEAM-6 from 2026-11-11 (owner Team yes 2026-11-10; frozen, no rotation, review Fri 11-13 after the close).
+    - CWT14-failbrk-pdl-p10-lowvol-long-WB3   # Workbench copy FIRST (Workbench rule 5); ARENA-MAP from testingf (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - MF2-open-rsimidhi-flowsell-FD-WB3   # Workbench copy FIRST (Workbench rule 5); ARENA-MAP from testing2 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - NM-ETF-late-dip-di-long   # promoted from Live Lab 2026-11-10 (~1.1/session, 14:00-15:00 ETFs: narrowest, so first)
     - RW5-heat30-flowsell-rsi5pop-gapdn-short-FD   # promoted 2026-10-15
     - RW3-gapdn-rsi5pop-flowsell-short-FD   # promoted 2026-10-15
@@ -655,6 +989,16 @@ live:
     - MF5-flowsell-vwapup-rsi5hi
     - heat_fade_short
     - heat_fade_long
+    - CWT05-flush-m05-v5-long   # ARENA-MAP from explore1 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long   # ARENA-MAP from testinge (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short   # ARENA-MAP from testingd (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long   # ARENA-MAP from explore1 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long   # ARENA-MAP from testingf (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short   # ARENA-MAP from testingf (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - L3-gap-slope-lowdist-FD   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - ST3-rsi5up-short-pm-t1s1-FD   # ARENA-MAP from explore1 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - ULT-05-withgap-cont-long   # ARENA-MAP from testinge (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - ULT-14-snap-long   # ARENA-MAP from testingf (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
   # Paper fills anything the price touches. These checks keep paper results close to what a real
   # order book would give, so paper P/L is evidence and not an upper bound.
   no_entry_before: "09:50"       # owner: 9:30-9:50 is too fast for a polling system. Signals there are

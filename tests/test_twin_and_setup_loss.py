@@ -98,13 +98,13 @@ def test_setup_loss_off_when_absent():
 def test_accounts_config(monkeypatch):
     assert load_config()["account"]["max_setup_daily_loss_r"] == 2.0     # owner 2026-10-28 ST-P: Primary from 2026-10-29
     assert load_config()["account"]["max_daily_loss_r"] == 20
-    # owner 2026-10-22 ST-A: per-setup stop off in Testing 1/2 + Gen (as Primary and the backtests); Graveyard keeps it
-    for acct in ("testing", "testing2", "gen"):
+    # ARENA-1201 U2 (owner 2026-12-01, from 2026-12-02; reverses ST-A 2026-10-22): Primary's -2R closed per-setup stop and
+    # -20R halt in every non-Graveyard account
+    for acct in ("primary", "testing", "testing2", "gen"):
         monkeypatch.setenv("MCF_ACCOUNT", acct)
         cfg = load_config()
-        # account halt 120R -> 300R in On Deck / Testing A-F / Gen (owner 2026-11-11, from session 2026-11-12)
-        assert not cfg["account"].get("max_setup_daily_loss_r") and cfg["account"]["max_daily_loss_r"] == 300
-        assert RiskManager(cfg, 100000).setup_loss_limit is None
+        assert cfg["account"]["max_setup_daily_loss_r"] == 2.0 and cfg["account"]["max_daily_loss_r"] == 20
+        assert RiskManager(cfg, 100000).setup_loss_limit == 2.0
     monkeypatch.setenv("MCF_ACCOUNT", "graveyard")
     assert load_config()["account"]["max_setup_daily_loss_r"] == 2.0
     assert load_config()["account"]["max_daily_loss_r"] == 120           # Graveyard halt unchanged (not in the 11-11 list)
@@ -162,6 +162,7 @@ def test_twin_groups_wired_from_testing2_config(monkeypatch):
         "LD-NS1": {"LD1-ns1-breadthup-t05s1-long", "LD7-ns1-idxturn-holdtr-long"},
         "LD-SPXL": {"LD6-spy-dip020atr-breadthturn-spxl-holdtr-long", "LD8-spy-dip030-breadthturn-spxl-holdtr-long"},
         "NS3-T2": {"NS3V1-am-widestop-short", "NS3-failed-vwap-reclaim-short-FD"},   # owner 2026-10-22 (V1)
+        "ST7-T1": {"ST7-rsi50dn-long-pm-t1s1-FD"},   # ARENA-MAP 2026-12-02: the parent moved here; its twins stay elsewhere
     }
     _hold(rm, "SPXL", ("LD6-spy-dip020atr-breadthturn-spxl-holdtr-long", 1))
     assert rm.check(Signal("SPXL", "LD8-spy-dip030-breadthturn-spxl-holdtr-long", 1, 10, stop=53.0), 54.0) \

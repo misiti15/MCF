@@ -28,8 +28,12 @@ def load_config(path: str | Path | None = None, asof=None) -> dict[str, Any]:
     `benched` / `guest` windows) resolved for session `asof` (default $MCF_ASOF, else today in New York)."""
     with open(CONFIG_DIR / "default.yaml") as f:
         cfg = yaml.safe_load(f)
-    acct = os.environ.get("MCF_ACCOUNT", "primary")
-    acct_file = CONFIG_DIR / f"account_{acct}.yaml" if acct != "primary" else None
+    named = os.environ.get("MCF_ACCOUNT")
+    acct = named or "primary"
+    # ARENA-1201 (owner 2026-12-01): Testing H (key `primary`, was "Primary") has its own overlay,
+    # config/account_primary.yaml, read when the account is named (every trade / eod / kill / watchdog job sets
+    # MCF_ACCOUNT). With MCF_ACCOUNT unset, default.yaml alone is the neutral base (tests, research tools).
+    acct_file = CONFIG_DIR / f"account_{acct}.yaml" if named else None
     for extra in (acct_file, CONFIG_DIR / "local.yaml", Path(path) if path else None):
         if extra and extra.exists():
             with open(extra) as f:

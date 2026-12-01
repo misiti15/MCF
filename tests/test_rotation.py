@@ -86,9 +86,17 @@ def test_graveyard_bench_list_and_rules_untouched():
         assert "guest" not in st[k] and "max_stop_cost_r" not in st[k] and "max_setup_daily_loss_r" not in st[k]
 
 
+def _arena_moved() -> set:
+    """ARENA-MAP (owner 2026-12-01, from 2026-12-02): setups whose home moved after their 11-18..11-24 guest window ended;
+    today's configs no longer pair them with the old home, so the historical checks below skip them."""
+    led = [json.loads(x) for x in open(os.path.join(os.path.dirname(__file__), "..", "research", "ledger.jsonl")) if x.strip()]
+    return {m.split(":")[0] for m in next(e for e in led if e["id"] == "2026-12-02-arena-map")["moves"]}
+
+
 def test_guest_pairs_consistent_across_accounts():
     by = A._strategies("2026-11-17")
-    assert R.window_violations(by) == []
+    moved = _arena_moved()
+    assert [v for v in R.window_violations(by) if v.split(":")[0] not in moved] == []
     g = R.guests(by["graveyard"])
     # 20 guests 11-18..11-24; NM-RWR1's guest block became its resident block when it moved to the Graveyard (ROT-B3, 11-27)
     assert len(g) == 19 and all(x["home"] != "graveyard" for x in g.values())
@@ -100,7 +108,7 @@ def test_guest_pairs_consistent_across_accounts():
         for a, v in acc.items():
             for s in v:
                 where.setdefault(s, []).append(a)
-        assert all(len(where.get(k, [])) == 1 for k in g), day   # one home per setup on every date
+        assert all(len(where.get(k, [])) == 1 for k in g if k not in moved), day   # one home per setup on every date
 
 
 def test_window_violation_detected():
