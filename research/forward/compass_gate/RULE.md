@@ -108,3 +108,16 @@ Nightly (after 16:15 ET, preferably after store-bars at about 16:40 ET):
 ET, gate_side and gate_since at entry, last W60 at entry, blocked (1/0; blank = marks incomplete), R. `days.csv` has one row per
 session: mark counts (recorded / recomputed / mismatches), first confirm, gate timeline, blocked count and R, status.
 Day packs are cached in `.cache/packs/` (git-ignored).
+
+## Addendum 2026-12-01: half days excluded (COMPASS-HALF, owner MCF Board 12-01: "skip")
+
+- **Half days are excluded from the compass_gate score.** A session that closes before 16:00 (13:00 half days:
+  2026-11-27, next 2026-12-24) is still logged (forward.csv rows, days.csv status `half day: excluded from score (...)`)
+  but is never counted in `--score` (sessions, trades, blocked R or any pass check). The rule itself (sections 1-5) is
+  unchanged.
+- Data fix (housekeeping, same day): `pack_bars` caps a day's bars at the exchange close
+  (`mcf.data.bars.close_min`; it was a fixed 16:00, so a half day's 13:00-16:00 after-hours prints reached the marks
+  recomputed from the pack), and a session is "complete" when every Compass mark before its close is present
+  (`mcf.report.compass_live.marks_for`: 25 on a regular day, 13 on a half day). Regular days are unchanged.
+- 11-27 (half day) was `pending: Compass marks incomplete` and never counted, so no scored number changes.
+- Tests: `tests/test_forward_halfday.py`.

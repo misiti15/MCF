@@ -135,3 +135,17 @@ follows these rules.
     - **FP-B (one slot):** `L3-gap-slope-lowdist-FD` and `L3-gap-slope-rsi5hi-FD` count as **one slot** in every promotion ranking (candidate lists, Friday review, promotion briefs): daily R correlation 0.75 and both records carried by 2026-11-12 (best-day share 69% / 82% at the time; 79% / 100% after the 11-21 cost correction). The pair is ranked once, on the better-placed member, and the other member is listed under it ("same slot"), so one day's gain is never counted twice. Each keeps its own record, account and playing time; this is not a cap and not a STOP2 cross-setup entry cap.
     - **FP-C (Primary-book replay gate):** a promotion candidate must also pass a **replay under Primary's book rules** — the cap-30 burst brake (`burst_max_entries: 30` in config/default.yaml; the reference harness approximates it as ≤ 30 open lots per setup and ≤ 3 lots per symbol) and the per-setup −2R daily latch — on its live record, costs in (LR8 basis, rule 32): (1) avg R **without its best day** under those rules > 0, and (2) it **beats the random-entry null** (same sessions, same count of entries, ≥ 95th percentile). Report the raw record and the Primary-book record side by side with the engine label (rule 31) and the one-big-day check. Example that fails: RW7 raw +60.1R → +4.4R under Primary's rules (cost-corrected, QA 11-21), w/o best day below 0, worse than random entries (p 0.83). Reference harness: `research/final1121/scripts/promo-pipe/primbook.py` (an existing engine is to be used per rule 31). This adds to C3-BAR2 (rule 23); it never relaxes it.
     - **Correlated pairs in reviews (CORR1, owner yes 2026-11-21, reporting only):** RW3 + RW5 (daily R corr 0.76) and L3-gap-slope-fromopen-FD + L3-gap-slope-rsi5hi-FD (0.74) each count as about one bet in breadth and red-day reviews; W6's "L3-fromopen ~ RW3 0.74" was a labelling bug (real 0.05-0.17; research/crunch/wave2/fresh_tags/RESULTS.md item 6). Not a cap (STOP2).
+
+## Goal stages (owner GOAL-STAGES yes, MCF Board 2026-12-01; exploration DECISIONS.md D11, findings/metrics.md)
+41. **What counts as progress while the per-lot edge is negative.** At Primary's lot correlation (≈ 0.19) and ≈ 38 lots
+    a day, red on no more than 1 day in 20 needs about +0.67R per lot; no live edge is near that, so "green every day"
+    in R is not a bar at this stage. Progress is judged in stages:
+    - **Stage 1 (now):** no day worse than about −20R; a 20-session floor (sum of the last 20 sessions) ≥ −40R; median
+      day > −2R; R per lot trending up (shown with its day-clustered t). "Every day a winning day in some way"
+      (BDI charter) is met at Stage 1 by a day with no −20R loss and at least one measured verdict.
+    - **Stage 2 (once R per lot > +0.05 with day t > 2 over 20 sessions):** green weeks ≥ 3 of 5, then red days
+      ≤ 2.5 a week.
+    - Red days and green weeks are shown but **not judged** while the 20-session R per lot ≤ 0 (judging them would reward
+      variance). Read with the weekly Stage-1 scorecard (`research/forward/stage1/scorecard.py --week`, every Friday,
+      first read 2026-12-04; daily verdict lines in `research/forward/stage1/daily.csv`). Report only: no setup, exit,
+      sizing or config change follows from a stage by itself.
