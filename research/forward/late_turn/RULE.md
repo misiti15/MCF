@@ -40,6 +40,15 @@ Any one missing → retire the rule (logged; no re-tune on the same forward data
 At ~1.6 signals a month, 20 signals take roughly a year. An early look at 10 signals is reported for information
 only and cannot promote or retire the rule.
 
+## Half days (housekeeping fix 2026-12-01)
+
+The rule is unchanged. `shadow.py` now caps a session's bars at its exchange close (`mcf.data.bars.cap_at_close` /
+`close_min`; Alpaca prints until 16:00 on a 13:00 half day), so after-hours prints never enter the grid, and the exit
+can never be later than the last bar before the close (12:50 is before every close so far). `--verify` no longer reads
+the locked block (filtered at read) and checks a full session against the day's own close (380 of 390 bars, 200 of 210
+on a half day) instead of a fixed 380-bar count; it still matches the study (35 signal days, same set, max |R diff|
+5e-05). The next half day is 2026-12-24. Tests: `tests/test_forward_halfday.py`.
+
 ## Running it
 
     python research/forward/late_turn/shadow.py --date YYYY-MM-DD     # after 12:50 ET (or re-run: idempotent)

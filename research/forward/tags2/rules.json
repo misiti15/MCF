@@ -1,0 +1,22 @@
+{
+ "note": "TAGS2 FROZEN 2026-12-01 (owner MCF Board 12-01 'TAGS2 = go'), before any 12-02 data. Journal-only would-skip / record tags: NO order, slot, latch, halt or config change; computed after the close from the journals. Updated for the 12-02 rulebook (-2R closed per-setup stop and -20R halt in every account): SIDE20 and BS30 dropped as made redundant (RULES.md section 3). Thresholds copied from the 11-28 draft (exploration/sandbox/decisions/TAGS2/rules_draft.json, branch explore/2026-11-27) and never edited before the score. Educational only - not financial advice.",
+ "frozen": "2026-12-01",
+ "draft_source": "origin/explore/2026-11-27:exploration/sandbox/decisions/TAGS2/rules_draft.json",
+ "first_session": "2026-12-02",
+ "score_on_or_after": "2026-12-29",
+ "sessions_to_score": 19,
+ "sessions_note": "12-02..12-29 holds 19 sessions (12-25 closed); the owner fixed the score date (12-29), so the score runs once on 12-29 after the close with the sessions present (>= 15 required, else it waits for the next session).",
+ "half_day_note": "2026-12-24 is a half day (13:00 close): reported separately, included in totals",
+ "rules": {
+  "BASKET5X": {"desc": "a setup's 6th and later lots of the session (entry order, per account)", "scope": "all non-Graveyard accounts; Testing H (was Primary) reported separately", "source": "exploration/findings/loss_anatomy.md P1 + reviewer re-scope", "test": "EXCESS over an exposure-matched random cut drawn by whole setup-days (day-block), not saving vs actual"},
+  "GAPU_GD25": {"desc": "gap-down-family short (L3*, RW1/3/5/7*, RW3S*, CWT09-gapdn*) on a day SPY opened >= +0.25% above the prior close (SIP daily open vs prior SIP daily close)", "scope": "all", "source": "exploration/findings/shorts_autopsy.md P1", "test": "same-day random-switch control: the same number of lots skipped at random among the same day's lots of the same accounts (2,000 draws)"},
+  "GAPU_GD50": {"desc": "as GAPU_GD25 at SPY gap >= +0.50%", "scope": "all", "source": "exploration/findings/shorts_autopsy.md P1 / loss_anatomy.md P2", "test": "as GAPU_GD25"},
+  "PLOCK25": {"desc": "lots entered after the account's closed day R >= +0.25 x its expanding daily sd (closed-R sd over the account's live sessions from 2026-10-23, before the day; >= 5 sessions)", "scope": "all", "source": "exploration/findings/outside.md P1", "test": "random skip of the same lot count (same account-day) AND the first-N path control; also report the change in average green-day size"},
+  "LONGF1": {"desc": "long lot with prior-day close > +1% and stop >= 12 spreads (spread from the lot's spreadfloor tag)", "scope": "all", "source": "exploration/findings/long_edge.md P2", "test": "against F5 (stop >= 12 spreads only) on the same days and a within-day random draw of long lots (same count); single stocks and inverse/vol ETFs split; would-skip = long lots that are NOT F1"}
+ },
+ "dropped": {
+  "SIDE20": {"desc": "lots of one side entered after that side's closed day R <= -20R x (account lots/day / Primary lots/day), on top of a simulated -2R per-setup latch", "why": "redundant from 12-02: the simulated latch is now the live rule in every account, and every account's scaled side threshold (1.0-4.7 x -20R) sits at or past the new -20R account halt. Replay 11-02..11-30, 9 non-Graveyard accounts, new rulebook simulated (closed R): 0 lots would be tagged."},
+  "BS30": {"desc": "lots entered after the account's stop count for the day >= 30 x (account lots/day / Primary lots/day), same latch base as SIDE20", "why": "near-redundant from 12-02: 30-140 stops in a day come after the -20R halt except on rare offset days. Same replay: 23 lots in 1 account over 20 sessions (0 elsewhere), too few to ever reach the bar; dropped rather than re-thresholded (a new threshold would be a new, untested config)."}
+ },
+ "score": {"configs": 5, "configs_note": "7 drafted, 2 dropped before any forward data (count 5; lineage counts unchanged otherwise)", "bar_t": "max(2.0, sqrt(2 ln 5) = 1.79) = 2.0 on day-clustered t (exploratory; any pass is a candidate for a pre-registered bench test, never an adoption by itself)", "always_report": "R after costs (journal pnl_adj: live fills + LR8 fees) of tagged lots vs untagged; percentile vs the rule's control (2,000 draws); avg R w/o best day and best-day share; per-setup and per-family better / worse counts (remedy rule); lots per day; the ledger rule changes inside the window; the 12-24 half day separately"}
+}
