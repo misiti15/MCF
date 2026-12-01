@@ -4,7 +4,7 @@
 
 Every setup / strategy idea lives here until it passes the pre-declared gates (see mcf/research/backlog.py) or is parked. Costs are always in; holdouts are scored once; parked ideas stay listed and are re-tested at the biweekly parked review (PARK1, owner 2026-11-03).
 
-Total ideas: 1220 · coded: 176 · parked: 489 · holdout failed: 23 · configurations tried (all lineages): 32920173
+Total ideas: 1221 · coded: 176 · parked: 489 · holdout failed: 23 · configurations tried (all lineages): 32920173
 
 A failed idea is reworked (parameter neighbourhood, swapped indicator lengths, one condition added or removed, paired tweaks) before it is dropped; reworked versions may be scored on the locked holdouts again, with a higher bar for each extra look (t >= 1.0 / 1.5 / 2.0 / 2.5, max 4 per lineage); a pass on a re-look goes to paper as probation and is confirmed or retired on forward data.
 
@@ -684,6 +684,7 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | idea | board-1201-crypto-daily-trend-filter | CRYPTO = swing (owner MCF Board 2026-12-01): a crypto DAILY trend filter only (e.g. the bitcoin / crypto-ETP daily trend as an on/off or side filter), research only | owner MCF Board 2026-12-01 (CRYPTO = swing); exploration DECISIONS.md D12 CRYPTO-SCOPE (park: outside the intraday charter, 15-47 trades, t <= 2.22 vs a 3.82 bar) | – | – | – | – | – | – |
 | idea | nightly-1130-latch-burst-one-loss | Per-setup -2R latch: count the stops of one same-poll burst (>= 10 entries in one 5-min bar) as one loss, capped at -1R, so an index-flush burst does not latch a reversal setup for the day | nightly learning loop 2026-11-30 (Graveyard + Primary journals, run 1, LR8 R after costs; latch what-ifs on SIP 1-min bars, entry next bar open, signal stop / target, flatten 15:55, costs in) | – | – | – | – | – | – |
 | idea | scout-1130-ipo1-new-listing-orb-long | IPO1: new-listing opening-range breakout long - stocks in sessions 3-20 after their IPO, first 5-min close above the 30-min opening range high after 10:00 on rvol >= 2, stop OR low (or 0.25 x ATR5), exit 2R / 15:55 | websearch https://digital.wpi.edu/downloads/jm214q83x (WPI MQP, 30-min ORB on IPOs, via WebSearch summary) ; https://blog.traderspost.io/article/ipo-volatility-automation-trading-mega-ipos ; prompted by the 2026-11 Anthropic IPO and its 2x single-stock ETFs (GraniteShares, Tradr launch announcements) | – | – | – | – | – | – |
+| idea | nightly-1201-burst-brake-index-turn | BRAKE-BURST index-turn exemption: when the burst brake binds on a long burst that starts after SPY/QQQ set its session low and turned (low >= 5 min old, index >= +0.15% off it), allow a larger cap (2x, or the K6 priority picks); mirror for shorts after the session high | nightly loop 2026-12-01 (6c burst-brake what-ifs, GY / Gen) | – | – | – | – | – | – |
 | holdout_failed | obos-levels | Overbought/oversold at PDH/PDL/HOD/round numbers | layered swarm | – | – | – | – | – | – |
 | holdout_failed | trend-pullback | Dips/rips within a trend (3 variants) | layered swarm | – | – | – | – | – | – |
 | holdout_failed | win-geometry | High-win-rate geometry search | layered swarm | – | – | – | – | – | – |
