@@ -16,6 +16,9 @@ Steps
   4. EARLY DECISIONS research/reps2/sprt.py --verdicts-only -> research/reps2/sprt/
   5. GY FOOT RACE   python -m mcf.report.arena_reps, then python -m mcf.report.footrace --asof <day> ->
                     docs/live/arena_reps.json + docs/live/footrace.json (owner FOOTRACE 2026-11-19; commit both)
+  6. C20 BOARD      python -m mcf.report.c20 --day <day> -> docs/live/c20.json (leaderboard C20 rank + pile-up columns),
+                    docs/live/solo_spy.json (Solo vs SPY card), docs/live/missed_whatif.json + research/missed_top30/<day>.csv
+                    (TOP30 "Missed (what-if)", SIMULATED) (owner MCF Board 2026-12-01; commit all)
 Writes research/reps2/nightly/<day>.md (the block) and appends research/reps2/nightly/history.jsonl. Alerts (in the
 block) when the rolling numbers miss the targets. Research only: never edits config, setups or accounts.
 Educational only - not financial advice."""
@@ -196,6 +199,18 @@ def footrace_step(day: str) -> str:
         return f"- ALERT | GY foot race plan not refreshed ({type(e).__name__}: {e})."
 
 
+def c20_step(day: str) -> str:
+    """Step 6 (owner MCF Board 2026-12-01: PILEUP = C20, SOLO-SHADOW, TOP30 log): the leaderboard's C20 file, the Solo vs SPY
+    card and the TOP30 missed-signal what-if log. Report only; never fatal (the files stay as they were)."""
+    try:
+        from mcf.report import c20 as C20
+
+        d = C20.main(["--day", day])
+        return f"- FYI | C20 board (PILEUP): {len(d['setups'])} setups; Solo vs SPY + Missed (what-if) refreshed (docs/live)."
+    except Exception as e:
+        return f"- ALERT | C20 board / Solo vs SPY / Missed (what-if) not refreshed ({type(e).__name__}: {e})."
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--day")
@@ -214,7 +229,7 @@ def main(argv=None):
     fastlane.write(fl, HERE / "fastlane", day)
     sp = sprt.main(["--verdicts-only"])
     txt = block(day, sh, rq, roll, fl, sp)
-    txt = txt.replace("\n\nEducational only", "\n" + footrace_step(day) + "\n\nEducational only", 1)
+    txt = txt.replace("\n\nEducational only", "\n" + footrace_step(day) + "\n" + c20_step(day) + "\n\nEducational only", 1)
     nd = HERE / "nightly"
     nd.mkdir(exist_ok=True)
     (nd / f"{day}.md").write_text(txt)

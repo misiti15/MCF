@@ -36,6 +36,7 @@ IDS = [
     "guild-roles-list", "guild-link",   # added 2026-11-09 (Research Guild)
     "tpd-card", "tpd-body",   # added 2026-11-12 (Total trades per day, all accounts)
     "skill-card", "skill-asof", "skill-body", "skill-rule",   # added 2026-11-18 (LEARN1 Model skill)
+    "lb-rank", "lb-missed", "solo-card", "solo-asof", "solo-tab", "solo-more",   # added 2026-12-01 (MCF Board: C20, Solo vs SPY, TOP30)
 ]
 
 # card / section titles (h2 text; a title may gain extra words, never lose these)
@@ -52,6 +53,7 @@ TITLES = [
     "Research Guild",   # added 2026-11-09
     "Total trades per day (all accounts)",   # added 2026-11-12
     "Model skill (LEARN1)",   # added 2026-11-18
+    "Solo vs SPY",   # added 2026-12-01 (owner SOLO-SHADOW)
 ]
 
 # leaderboard COLS entries [key, header] and how many tables carry each (setup leaderboard + generated leaderboard)
@@ -72,6 +74,9 @@ COLS = Counter({
     '["exp_live", "Expected live /day"]': 1,   # added 2026-10-26 (GX5: realistic live expectation)
     # added 2026-11-12 (R columns grouped; last-10 and per-session avg R)
     '["best_share", "Best-day share"]': 1, '["last10_avg_r", "Last 10 sessions avg R"]': 1, '["r_per_session", "Avg R per session"]': 1,
+    # added 2026-12-01 (owner PILEUP = C20)
+    '["c20", "C20 score"]': 1, '["pile_days", "Pile-up days"]': 1, '["pile_share", "Pile-up lot share"]': 1,
+    '["r_ex_pile", "R w/o pile-up days"]': 1,
 })
 
 # headers of the tables built in JS (table([...]) / head = [...]) and static <th> cells
@@ -121,6 +126,7 @@ SOURCES = [
     "mcf-data-compass/", "compass/latest.json",   # added 2026-11-09 (Market Compass (live))
     "https://raw.githubusercontent.com/misiti15/MCF/mcf-guild/", "summary/latest.json",   # added 2026-11-09 (Research Guild)
     "../live/skill.json",   # added 2026-11-18 (LEARN1 Model skill)
+    "../live/c20.json", "../live/solo_spy.json", "../live/missed_whatif.json",   # added 2026-12-01 (MCF Board)
 ]
 
 
