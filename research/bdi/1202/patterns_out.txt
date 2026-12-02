@@ -1,0 +1,32 @@
+2026-12-02: 434 trades, 287 losers appended to patterns.csv
+account                            testing_a  testing_b  testing_c  testing_d  testing_e  testing_f  testing_g  testing_h
+ltype                                                                                                                    
+gave_back_gains                         -0.5       -0.3       -1.5       -1.4       -0.0       -0.0       -0.4       -0.2
+late_hold                               -3.4       -1.4       -3.6       -6.6       -2.9       -2.3       -2.6       -4.0
+never_worked                            -2.2       -1.0       -3.1       -6.4      -21.0      -15.6       -4.2       -1.1
+small MFE then failed (0.15-0.5R)       -2.1       -3.3       -2.7       -3.3       -1.5       -2.1       -3.4       -3.4
+stopped_then_reversed                   -1.2        0.0        0.0       -1.2        0.0        0.0        0.0        0.0
+wrong_side_after_big_swing              -4.5       -1.5       -6.7      -11.0       -2.3        0.0       -6.1      -15.8
+
+loss type totals: {'gave_back_gains': {'size': 12, 'sum': -4.33}, 'late_hold': {'size': 99, 'sum': -26.84}, 'never_worked': {'size': 63, 'sum': -54.77}, 'small MFE then failed (0.15-0.5R)': {'size': 24, 'sum': -21.89}, 'stopped_then_reversed': {'size': 2, 'sum': -2.41}, 'wrong_side_after_big_swing': {'size': 87, 'sum': -47.93}}
+
+same-symbol stacking (lot = nth entry of the same setup on the symbol today):
+        size     sum   mean
+stack                     
+lot1    354 -63.945 -0.181
+lot2+    80 -18.682 -0.234
+
+leveraged/inverse ETPs by underlying (exposure = market sign of the position):
+                         size   sum
+lev  exposure account              
+GDX  -1       testing_c     1 -0.56
+MU    1       testing_d     1 -0.77
+SOXX -1       testing_b     2  0.27
+              testing_c     1  0.02
+              testing_e     2 -0.46
+              testing_f     1 -0.35
+              testing_g     2  0.28
+      1       testing_d     1 -0.29
+XLK   1       testing_d     1 -0.29
+
+all trades by market exposure sign: {-1: {'size': 352, 'sum': -76.411, 'mean': -0.217}, 1: {'size': 82, 'sum': -6.216, 'mean': -0.076}}
