@@ -20,6 +20,7 @@ if __name__ == "__main__":
     for split in ("CHECK", "T2"):
         df = pd.read_parquet(data / f"{split.lower()}.parquet")
         C.no_locked(df.date.unique())
+        df = df[~df.date.isin(C.HALF)].reset_index(drop=True)
         df = C.add_net(df)
         dtp = C.spy_daytype(split)
         days = np.sort(df.date.unique())

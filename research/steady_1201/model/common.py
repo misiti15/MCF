@@ -14,6 +14,9 @@ KIND = {1: "stop", 2: "target", 0: "market"}
 BR = ["BA", "BB"]; TYPES = ["HGB", "LR"]; QS = [0.005, 0.001]
 MAX_SLOT, MAX_DAY = 2, 20
 LOCK = ("2024-11-01", "2025-02-28")
+# NYSE 13:00 early closes. The caches carry post-13:00 prints on these days, so the "< 350 minutes" half-day rule in
+# build.py did not drop them; they are dropped at scoring (data fix found and applied before any CHECK/T2 score was read).
+HALF = {"2023-07-03", "2023-11-24", "2024-07-03", "2025-07-03", "2025-11-28", "2025-12-24", "2026-11-27"}
 
 
 def no_locked(dates):
