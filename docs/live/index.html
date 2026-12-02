@@ -367,7 +367,7 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
 .dec .dh { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; }
 .dec .dc { font: 600 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 0 7px; border-radius: 6px; border: 1px solid var(--axis); color: var(--ink); }
 .dec .dt { font-weight: 600; overflow-wrap: anywhere; }
-.dec .rec { margin-left: auto; font-size: 12px; font-weight: 600; padding: 0 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.dec .rec { margin-left: auto; font-size: 12px; font-weight: 600; padding: 0 8px; border-radius: 999px; border: 1px solid currentColor; max-width: 100%; overflow-wrap: anywhere; }
 .dec .rec.yes { color: var(--good); } .dec .rec.no { color: var(--bad); } .dec .rec.opt { color: var(--ink-2); }
 .dec .dw { color: var(--ink-2); font-size: 13px; margin-top: 3px; overflow-wrap: anywhere; }
 .dec ul { margin: 5px 0 0; padding-left: 18px; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -1589,6 +1589,7 @@ window.MCF_SHADOW = (() => {
   const money = v => v == null ? "–" : (v < 0 ? "-$" : "$") + (Math.abs(v) >= 10000 ? (Math.abs(v) / 1000).toFixed(1) + "k" : Math.abs(v).toLocaleString(undefined, {maximumFractionDigits: 0}));   // compact $ (owner 2026-10-22)
   const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
   const isGen = c => /^GEN-/.test(String(c || ""));
+  let NM = {};   // setup_names.json: set in load(), read by draw()/td (SR- RESEARCH chip); fix 2026-12-02
   let rows = [], when = {}, sortK = "rank", sortD = 1, LS = null, RP = null, RG = null, TD = null, SH = { cards: [], eff: null, sum: null };
   const st = { acct: "all", show: "live", min: 0, rank: "c20" };   // owner PILEUP = C20 2026-12-01: C20 is the primary view
   let C20 = null;   // docs/live/c20.json (mcf/report/c20.py, nightly): per-setup C20 score, first 20 lots per setup-day
@@ -1606,7 +1607,7 @@ window.MCF_SHADOW = (() => {
     // live assignments straight from the configs (owner 2026-10-20): a promotion / demotion shows at once
     try { const r = await fetch("../live/assignments.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) asg = await r.json(); } catch (_) {}
     window.MCF_LB_ASG = asg;   // leaderboard row tags (td) run outside load(); fix 2026-11-19
-    let NM = {};
+    NM = {};
     try { const r = await fetch("../live/setup_names.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) NM = await r.json(); } catch (_) {}
     // replay results (owner 2026-10-21): docs/live/replay.json {generated, window?, setups: {setup: {trades, sessions,
     // win_rate, avg_r, t, total_r, date?}}}, written by the replay engine; columns show "—" until it has data
