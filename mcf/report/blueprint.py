@@ -457,7 +457,12 @@ def extract(setup_id: str, with_record: bool = True) -> dict:
     S["LIMITS"].append(("Open lots per setup", str(A.get("max_positions_per_strategy")), "max_positions_per_strategy"))
     lat = A.get("max_setup_daily_loss_r")
     S["LIMITS"].append(("Per-setup daily latch", f"stops at {-lat:g}R net" if lat else "off", "max_setup_daily_loss_r"))
-    S["LIMITS"].append(("Account daily stop", f"-{A.get('max_daily_loss_r')}R", "max_daily_loss_r"))
+    dl, sh = A.get("max_daily_loss_r"), (cfg.get("risk") or {}).get("scaled_halt") or {}
+    if dl is None and sh.get("enabled"):      # HALT-SCALE-1202: no fixed halt; backstop at -(floor x N) closed + open R
+        stop_txt = f"off; backstop -{sh.get('floor_per_setup', 2.5):g}R x setups (closed + open)"
+    else:
+        stop_txt = f"-{dl}R" if dl is not None else "off"
+    S["LIMITS"].append(("Account daily stop", stop_txt, "max_daily_loss_r"))
     S["LIMITS"].append(("Lots per symbol", f"{live.get('max_lots_per_symbol', 1)} (same side)", "same_setup_reentry: " + str(live.get("same_setup_reentry"))))
     if blk.get("max_lots_per_symbol") is not None:
         S["LIMITS"].append(("Lots per symbol (this setup)", f"{blk['max_lots_per_symbol']} of its own", "strategies.<id>.max_lots_per_symbol"))

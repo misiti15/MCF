@@ -27,14 +27,28 @@ account:
   buying_power_multiple: 2.0
   max_concurrent_positions: 400   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 200
   max_positions_per_strategy: 100   # TSZ1 owner 2026-11-16 (from session 2026-11-17): testing-account sizing change, R comparable, $ not; was 30 (comment: owner 2026-11-11 after close; from session 2026-11-12 (ODX-4 / REPV-7): generic cap was 10)
-  max_daily_loss_r: 20   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 300)
+  max_daily_loss_r: null   # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03): the fixed -20R account halt is off (was 20, ARENA-1201 U2 12-02 only);
+                           # the catastrophe backstop is risk.scaled_halt below (-2.5R x setups enabled here)
   max_setup_daily_loss_r: 2.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was null)
   max_trades_per_day: 1500
 # ARENA-1201 HS-SCALE "shock-only" (owner 2026-12-01; from session 2026-12-02): SHOCK-V on in this account at 16R / 2 min
 # and 24R / 10 min (thresholds and account list in config/default.yaml risk.shock_v). Never a flatten.
+# HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03): per-setup -2R stop counts closed + open R (LATCH-OPEN; was closed R only) and a
+# catastrophe-only account backstop at closed + open R <= -(2.5R x N), N = setups enabled in this account's config at
+# session start (the runner's lineup after rotation; floor = cap = 2.5 so X = 2.5 x N whatever sigma). Both block new
+# entries only, never flatten. SHOCK-V stays at its 16R / 24R floors (frac_x 0: X is now known but must not move it).
 risk:
+  latch_counts_open: true   # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03) (was false)
+  scaled_halt:
+    enabled: true   # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03) (was false)
+    floor_per_setup: 2.5   # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03)
+    cap_per_setup: 2.5   # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03) (was 8): X = 2.5R x N exactly
+    sigma_r: null
+    n_setups: null   # null = setups enabled here at session start (runner)
   shock_v:
     enabled: true
+    v1_frac_x: 0   # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03): keeps V1 at its 16R floor (was 0.5 x X, unused while X was unknown)
+    v2_frac_x: 0   # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03): keeps V2 at its 24R floor (was 0.75 x X, unused while X was unknown)
 live:
   max_stop_cost_r: 0.15
   block_twin_same_symbol: true   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02): Primary's twin block (PROT-25 concentration cap) (was false)

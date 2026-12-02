@@ -931,11 +931,14 @@ report:
 # Each applies only in the accounts it lists. How to flip: docs/live/FRIDAY_SWITCHES.md (mcf/execution/safety.py).
 risk:
   latch_counts_open: false       # LATCH-OPEN (neveragain_1125 G1-2): per-setup latch on closed + open R (no new entries)
-  latch_counts_open_accounts: [primary]
+  # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03): listed for the 8 testing accounts (Testing A-H); each of
+  # their overlays switches latch_counts_open / scaled_halt on. Gen and the Graveyard are NOT listed (they keep closed-R
+  # latches and their fixed halts); this neutral base keeps both switches off. (was [primary])
+  latch_counts_open_accounts: [primary, testing, testing2, explore1, livelab, testingd, testinge, testingf]
   latch_open_r: null             # closed + open threshold (R); null = the setup's max_setup_daily_loss_r (2). 3 = G1-3
   scaled_halt:                   # HS-SCALE (hsscale_1125 SCALED-K4): no new entries at closed + open R <= -X
-    enabled: false               # X = clip(k x sigma, floor x N, cap x N); the fixed -20R halt stays (earlier fires)
-    accounts: [primary]
+    enabled: false               # X = clip(k x sigma, floor x N, cap x N); floor = cap -> X = floor x N (HALT-SCALE-1202)
+    accounts: [primary, testing, testing2, explore1, livelab, testingd, testinge, testingf]   # HALT-SCALE-1202 (was [primary])
     k: 4
     floor_per_setup: 2.5
     cap_per_setup: 8

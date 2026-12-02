@@ -43,7 +43,7 @@ def test_testing_accounts_resized():
         assert a["slots"] == a["max_concurrent_positions"] == slots, acct
         assert a["risk_per_trade_pct"] == 0.125 and a["max_positions_per_strategy"] == 100, acct
         assert a["min_shares"] == 3 and a["min_shares_notional_pct"] == pct, acct
-        assert a["max_daily_loss_r"] == 20, acct                                       # ARENA-1201 U2: Primary's -20R halt (was 300)
+        assert a["max_daily_loss_r"] is None, acct    # HALT-SCALE-1202 (from 12-03): no fixed halt (was 20, ARENA-1201 U2; 300 before)
         live = yaml.safe_load((ROOT / f"config/account_{acct}.yaml").read_text())["live"]
         assert live["max_stop_cost_r"] == 0.15, acct                                   # cost filter kept
         full = {"starting_equity": 100000, "max_position_notional_pct": 10, **a}

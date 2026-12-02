@@ -100,10 +100,13 @@ def test_accounts_config(monkeypatch):
     assert load_config()["account"]["max_daily_loss_r"] == 20
     # ARENA-1201 U2 (owner 2026-12-01, from 2026-12-02; reverses ST-A 2026-10-22): Primary's -2R closed per-setup stop and
     # -20R halt in every non-Graveyard account
+    # HALT-SCALE-1202 (owner 2026-12-02, from 2026-12-03): the fixed -20R halt is off in Testing A-H (2.5R x N backstop),
+    # Gen keeps it
     for acct in ("primary", "testing", "testing2", "gen"):
         monkeypatch.setenv("MCF_ACCOUNT", acct)
         cfg = load_config()
-        assert cfg["account"]["max_setup_daily_loss_r"] == 2.0 and cfg["account"]["max_daily_loss_r"] == 20
+        assert cfg["account"]["max_setup_daily_loss_r"] == 2.0
+        assert cfg["account"]["max_daily_loss_r"] == (20 if acct == "gen" else None), acct
         assert RiskManager(cfg, 100000).setup_loss_limit == 2.0
     monkeypatch.setenv("MCF_ACCOUNT", "graveyard")
     assert load_config()["account"]["max_setup_daily_loss_r"] == 2.0

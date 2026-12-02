@@ -29,7 +29,8 @@ def test_config_loads_with_400_equal_slots(monkeypatch):   # ARENA-1201 U2 (owne
     assert a["slots"] == 400 and a["max_concurrent_positions"] == 400 and a["max_positions_per_strategy"] == 100
     assert a["buying_power_multiple"] == 2.0 and a["risk_per_trade_pct"] == 0.125   # the U2 size of every testing account
     testing = yaml.safe_load((ROOT / "config/account_testing.yaml").read_text())["account"]
-    assert a["max_daily_loss_r"] == testing["max_daily_loss_r"] == 20            # U2: Primary's -20R halt (was 300)
+    assert a["max_daily_loss_r"] == 20            # U2: Primary's -20R halt (was 300); Gen keeps it (HALT-SCALE-1202)
+    assert testing["max_daily_loss_r"] is None    # HALT-SCALE-1202: Testing A-H use the 2.5R x N backstop instead
     assert a["max_setup_daily_loss_r"] == testing["max_setup_daily_loss_r"] == 2.0
     assert abs(slot_notional({**a, "equity": 100000}) - 100000 * a["buying_power_multiple"] / 400) < 1e-6
     for k in ("slots", "buying_power_multiple", "max_concurrent_positions", "max_positions_per_strategy", "max_daily_loss_r",

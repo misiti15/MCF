@@ -449,7 +449,7 @@ class Backtester:
                 len(open_pos) >= a["max_concurrent_positions"]
                 or sum(p.strategy == tr.strategy for p in open_pos) >= a.get("max_positions_per_strategy", 10**9)
                 or day_n >= a["max_trades_per_day"]
-                or day_r <= -a["max_daily_loss_r"]
+                or (a.get("max_daily_loss_r") is not None and day_r <= -a["max_daily_loss_r"])   # null = no fixed halt
                 or not self._symbol_room(tr, open_pos, caps, acct_lots)
             ):
                 continue
