@@ -53,7 +53,7 @@ def score(name, dtype):
             s = sig[sig.split == sp]
             if len(s) < 5:
                 continue
-            r = {"gross": round(s.gross.mean(), 4), "cost_livel": round(s.c_livel.mean(), 4), "cost_lr8": round(s.c_lr8.mean(), 4),
+            r = {"gross": round(s.gross.mean(), 4), "gross_bps": round(float((s.gross * s.width_bps).mean()), 2), "width_bps": round(float(s.width_bps.median()), 1), "cost_livel": round(s.c_livel.mean(), 4), "cost_lr8": round(s.c_lr8.mean(), 4),
                  "stop_rate": round((s.kind == "stop").mean(), 3), "trades_per_day": round(len(s) / s.date.nunique(), 2)}
             for c in ("livel", "lr8", "lr8s"):
                 r[c] = dstats(s[f"net_{c}"], s.date)
@@ -89,7 +89,7 @@ if __name__ == "__main__":
             for sp in ("EARLY", "T2", "FIT", "CHECK"):
                 if sp in r:
                     x = r[sp]; L = x["livel"]
-                    print(f"  {sp:5s} n={L['n']:5d} tpd={x['trades_per_day']:5.2f} gross={x['gross']:+.3f} costL={x['cost_livel']:.3f} costLR8={x['cost_lr8']:.3f} "
+                    print(f"  {sp:5s} n={L['n']:5d} tpd={x['trades_per_day']:5.2f} gross={x['gross']:+.3f} ({x['gross_bps']:+.2f}bp/w{x['width_bps']:.0f}) costL={x['cost_livel']:.3f} costLR8={x['cost_lr8']:.3f} "
                           f"| LIVE-L r={L['r']:+.3f} t={L.get('t')} gd={L.get('green_day')} gw={L.get('green_week')} pm={L.get('pos_month')} best={L.get('best_share')} "
                           f"| LR8 r={x['lr8']['r']:+.3f} t={x['lr8'].get('t')} gd={x['lr8'].get('green_day')} | LR8+spr r={x['lr8s']['r']:+.3f} t={x['lr8s'].get('t')} "
                           f"| spy-day {x['by_spy_day']} | ctrl p95 {x['ctrl_p95']} pct {x['ctrl_pct']}")
