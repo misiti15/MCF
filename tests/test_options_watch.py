@@ -165,9 +165,9 @@ def test_dedupe_and_cap():
 def test_run_watch_end_to_end_dedupes_caps_and_uses_market_data_only(tmp_path, monkeypatch):
     http = FakeHTTP()
     monkeypatch.setattr(W.D, "http_get", http)
-    out = W.run_watch(tmp_path, cfg(), now_et=NOW, getter=http)
+    out = W.run_watch(tmp_path, cfg(email_enabled=False), now_et=NOW, getter=http)
     assert out["fired"] == ["NVDA"] and out["emailed"] == ["NVDA"]
-    assert out["email_status"] == "paused"                              # report.email_enabled: false is honoured
+    assert out["email_status"] == "paused"          # options switch off: report.email_enabled: false is honoured
     a = json.loads((tmp_path / "alerts" / f"{DAY}.jsonl").read_text())
     assert a["contract"]["symbol"] == D.occ_symbol("NVDA", dt.date(2026, 12, 8), True, 100)
     assert a["side"] == 1 and a["plan"]["stop"] < a["spot"] < a["plan"]["target"]
@@ -276,7 +276,7 @@ def test_run_eod_fills_outcomes_csv(tmp_path, monkeypatch):
         return {"bars": {"NVDA261208C00100000": _bars_json(_path([3.0, 3.5, 4.0], "10:01"))}}
     early = O.run_eod(tmp_path, cfg(), now_et=pd.Timestamp(f"{DAY} 15:00", tz=NY), getter=getter)
     assert early == []                                     # only after 16:00 ET
-    rows = O.run_eod(tmp_path, cfg(), now_et=pd.Timestamp(f"{DAY} 16:20", tz=NY), getter=getter)
+    rows = O.run_eod(tmp_path, cfg(email_enabled=False), now_et=pd.Timestamp(f"{DAY} 16:20", tz=NY), getter=getter)
     assert rows[0]["first_hit"] == "target" and rows[0]["o_last_at_exit"] == pytest.approx(4.0)
     csv = pd.read_csv(tmp_path / "outcomes.csv")
     assert list(csv["id"]) == [f"{DAY}-NVDA"] and (tmp_path / "emails" / f"{DAY}.recap").read_text().strip() == "paused"
@@ -287,3 +287,97 @@ def test_run_eod_fills_outcomes_csv(tmp_path, monkeypatch):
 def test_half_day_time_exit():
     assert W.time_exit("2026-12-24", cfg()).strftime("%H:%M") == "12:30"
     assert W.time_exit(DAY, cfg()).strftime("%H:%M") == "15:30"
+
+
+# ---------------------------------------------------------------- options-only email switch (owner 2026-12-02)
+class FakeSMTP:
+    """Stands in for smtplib.SMTP_SSL: records messages, never touches the network."""
+    sent: list = []
+
+    def __init__(self, *a, **k):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def login(self, user, pwd):
+        pass
+
+    def send_message(self, msg):
+        FakeSMTP.sent.append(msg)
+
+
+@pytest.fixture
+def smtp(monkeypatch):
+    from mcf.report import brief
+    FakeSMTP.sent = []
+    monkeypatch.setattr(brief.smtplib, "SMTP_SSL", FakeSMTP)
+    monkeypatch.setenv("MCF_SMTP_USER", "u@example.com")
+    monkeypatch.setenv("MCF_SMTP_PASSWORD", "x")
+    monkeypatch.setenv("MCF_EMAIL_TO", "to@example.com")
+    return FakeSMTP
+
+
+def _body(msg) -> str:
+    return msg.get_body(preferencelist=("plain",)).get_content()
+
+
+def test_options_switch_is_on_in_the_shipped_config():
+    assert W.load_config()["email_enabled"] is True
+
+
+def test_switch_on_sends_alerts_despite_global_pause_and_keeps_dedupe_and_cap(tmp_path, monkeypatch, smtp):
+    from mcf.report import brief
+    assert brief.emails_paused() is True                                 # the global pause is on (autouse fixture)
+    assert W.email_gate(cfg())[0] is True and W.email_gate(cfg(email_enabled=False))[0] is False
+    monkeypatch.setattr(W.D, "http_get", FakeHTTP())
+    out = W.run_watch(tmp_path, cfg(), now_et=NOW, getter=FakeHTTP())
+    assert out["emailed"] == ["NVDA"] and out["email_status"] == "sent" and len(smtp.sent) == 1
+    body = _body(smtp.sent[0])
+    assert body.startswith(W.DISCLAIMER) and body.rstrip().endswith(W.DISCLAIMER)
+    assert smtp.sent[0]["To"] == "to@example.com"
+    # dedupe: the same name later the same day sends nothing
+    out2 = W.run_watch(tmp_path, cfg(), now_et=NOW + pd.Timedelta(minutes=15), getter=FakeHTTP(75))
+    assert out2["emailed"] == [] and len(smtp.sent) == 1
+    # cap: 3 emails already today -> logged only, nothing sent
+    (tmp_path / "alerts" / f"{DAY}.jsonl").unlink()
+    (tmp_path / "emails" / f"{DAY}.jsonl").write_text('{"n":1}\n{"n":2}\n{"n":3}\n')
+    out3 = W.run_watch(tmp_path, cfg(), now_et=NOW, getter=FakeHTTP())
+    assert out3["emailed"] == [] and out3["logged_only"] == ["NVDA"] and len(smtp.sent) == 1
+
+
+def test_switch_off_sends_nothing(tmp_path, monkeypatch, smtp):
+    monkeypatch.setattr(W.D, "http_get", FakeHTTP())
+    out = W.run_watch(tmp_path, cfg(email_enabled=False), now_et=NOW, getter=FakeHTTP())
+    assert out["email_status"] == "paused" and smtp.sent == []
+    c = cfg()
+    c.pop("email_enabled")                                               # absent = the global pause applies
+    assert W.deliver("s", "t", None, False, c) == "paused" and smtp.sent == []
+
+
+def test_switch_on_sends_eod_recap_despite_global_pause(tmp_path, smtp):
+    (tmp_path / "alerts").mkdir()
+    (tmp_path / "alerts" / f"{DAY}.jsonl").write_text(json.dumps(_alert()) + "\n")
+
+    def getter(path, params):
+        D._check(path)
+        if path == "/v2/stocks/bars":
+            return {"bars": {"NVDA": _bars_json(_path([100, 101, 102.5, 101]))}}
+        return {"bars": {"NVDA261208C00100000": _bars_json(_path([3.0, 3.5, 4.0], "10:01"))}}
+    O.run_eod(tmp_path, cfg(), now_et=pd.Timestamp(f"{DAY} 16:20", tz=NY), getter=getter)
+    assert (tmp_path / "emails" / f"{DAY}.recap").read_text().strip() == "sent" and len(smtp.sent) == 1
+    assert "recap" in smtp.sent[0]["Subject"] and W.DISCLAIMER in _body(smtp.sent[0])
+    O.run_eod(tmp_path, cfg(), now_et=pd.Timestamp(f"{DAY} 16:20", tz=NY), getter=getter)   # one recap per day
+    assert len(smtp.sent) == 1
+
+
+def test_dry_run_says_would_send_and_sends_nothing(tmp_path, capsys, smtp):
+    W.run_watch(tmp_path, cfg(), now_et=NOW, getter=FakeHTTP(), dry_run=True)
+    printed = capsys.readouterr().out
+    assert "email gate: open for the options watch only" in printed and "WOULD SEND" in printed
+    assert smtp.sent == [] and not any(tmp_path.iterdir())
+    W.run_watch(tmp_path, cfg(email_enabled=False), now_et=NOW, getter=FakeHTTP(), dry_run=True)
+    assert "would NOT send (paused)" in capsys.readouterr().out

@@ -18,6 +18,9 @@ Rule: config/options_watch.json (interim rule of 2026-12-02; the research spec r
      max_spread_pct_etf for ETFs; today's or the previous session's contract volume above a minimum).
   4. Dedupe: one alert per name per day; at most alerts.max_emails_per_day emails; names that fire together share
      one email. Names past the cap are still logged (emailed = false) so they can be judged later.
+  5. Email switch: "email_enabled" in config/options_watch.json (owner 2026-12-02: "Turn on the options alert emails
+     only") lets these alert emails and the eod recap send while the global pause (report.email_enabled: false)
+     keeps every other MCF email held. false / absent = the global pause applies (email_gate).
 State (branch mcf-data-options-watch): alerts/<day>.jsonl, emails/<day>.jsonl, scans/<day>.jsonl,
 outcomes/<day>.jsonl, outcomes.csv. Educational only - not financial advice."""
 
@@ -295,14 +298,36 @@ def build_email(alerts: list[dict], day: str, now_et: pd.Timestamp, rule_version
     return subj, text, html
 
 
-def deliver(subj: str, text: str, html: str | None, dry_run: bool) -> str:
-    """Send through mcf.report.brief.send_email (which honours the global email pause). Returns the status."""
+def email_gate(cfg: dict | None) -> tuple[bool, str]:
+    """(open?, why). The global pause (report.email_enabled: false in config/default.yaml, owner 2026-10-27) holds every
+    MCF email; the options watch has its own switch, config/options_watch.json "email_enabled" (owner 2026-12-02: "Turn
+    on the options alert emails only"). True opens the gate for the options-watch alert emails and the eod recap only."""
+    from ..report import brief
+
+    own = (cfg or {}).get("email_enabled") is True
+    if not brief.emails_paused():
+        return True, "open (global email pause off)"
+    if own:
+        return True, ("open for the options watch only (options_watch.json email_enabled: true); the global pause "
+                      "report.email_enabled: false still holds every other MCF email")
+    return False, "paused (report.email_enabled: false and options_watch.json email_enabled is not true)"
+
+
+def deliver(subj: str, text: str, html: str | None, dry_run: bool, cfg: dict | None = None) -> str:
+    """Send through mcf.report.brief.send_email. The global email pause applies unless the options watch's own switch
+    (cfg["email_enabled"]) is true - see email_gate. Returns the status."""
+    cfg = load_config() if cfg is None else cfg
+    gate_open, why = email_gate(cfg)
     if dry_run:
-        print("----- DRY RUN: email not sent -----\nSubject: " + subj + "\n\n" + text + "\n-----------------------------------")
+        smtp = bool(os.environ.get("MCF_SMTP_USER") and os.environ.get("MCF_SMTP_PASSWORD"))
+        verdict = ("WOULD SEND" if gate_open and smtp else
+                   "would NOT send (SMTP secrets not set)" if gate_open else "would NOT send (paused)")
+        print(f"----- DRY RUN: email not sent; email gate {why}; {verdict} -----\nSubject: " + subj + "\n\n" + text
+              + "\n-----------------------------------")
         return "dry_run"
     from ..report import brief
 
-    if brief.emails_paused():
+    if not gate_open:
         print(f"email paused (report.email_enabled: false): not sent - {subj}")
         return "paused"
     if not (os.environ.get("MCF_SMTP_USER") and os.environ.get("MCF_SMTP_PASSWORD")):
@@ -316,11 +341,18 @@ def deliver(subj: str, text: str, html: str | None, dry_run: bool) -> str:
         except Exception:      # noqa: BLE001
             to = ""
     try:
-        brief.send_email(subj, text, html, to)
+        brief.send_email(subj, text, html, to, pause_exempt=True)   # gate checked above (options watch only)
         return "sent"
     except Exception as e:     # noqa: BLE001 - an email must never stop the watch
         print(f"email not sent: {e.__class__.__name__}")
         return f"error:{e.__class__.__name__}"
+
+
+def print_gate(cfg: dict | None) -> None:
+    """One log line per run: is the email gate open, and are the SMTP secrets present (presence only, never values)."""
+    gate_open, why = email_gate(cfg)
+    smtp = bool(os.environ.get("MCF_SMTP_USER") and os.environ.get("MCF_SMTP_PASSWORD"))
+    print(f"options-watch email gate: {why}; SMTP secrets {'present' if smtp else 'missing'}")
 
 
 # ---------------------------------------------------------------- the scan
@@ -418,6 +450,7 @@ def run_watch(state_dir: str | os.PathLike, cfg: dict | None = None, now_et: pd.
     now_et = now_et or pd.Timestamp.now(tz=NY)
     day = str(now_et.date())
     st = Path(state_dir)
+    print_gate(cfg)
     if not force and not in_window(now_et, cfg):
         print(f"{now_et:%F %H:%M} ET: outside the watch window {cfg.get('window_et')} on a market day; nothing to do")
         return {"status": "outside_window"}
@@ -430,7 +463,7 @@ def run_watch(state_dir: str | os.PathLike, cfg: dict | None = None, now_et: pd.
     status = None
     if emailed:
         subj, text, html = build_email(emailed, day, now_et, cfg.get("rule_version", "?"))
-        status = deliver(subj, text, html, dry_run)
+        status = deliver(subj, text, html, dry_run, cfg)
     out = {"status": "ok", "fired": [a["symbol"] for a in fired], "emailed": [a["symbol"] for a in emailed],
            "logged_only": [a["symbol"] for a in logged], "email_status": status, "emails_before": n_sent}
     print(json.dumps(out))

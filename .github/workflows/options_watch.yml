@@ -5,8 +5,9 @@
 # financial advice.
 #
 # Secrets: ALPACA_API_KEY / ALPACA_SECRET_KEY (SIP stock data + OPRA option snapshots / bars);
-#   MCF_SMTP_USER / MCF_SMTP_PASSWORD / MCF_EMAIL_TO (the email; the global pause report.email_enabled: false in
-#   config/default.yaml is honoured - alerts are still logged).
+#   MCF_SMTP_USER / MCF_SMTP_PASSWORD / MCF_EMAIL_TO (the email). config/options_watch.json email_enabled: true
+#   (owner 2026-12-02) sends these alerts + the eod recap even while the global pause report.email_enabled: false in
+#   config/default.yaml holds every other MCF email; false = paused too (alerts are still logged).
 # Rule: config/options_watch.json (interim; swap the file for the research spec, no code change).
 # State: branch mcf-data-options-watch (created if missing): alerts/, emails/, scans/, outcomes/, outcomes.csv.
 #

@@ -9,7 +9,7 @@ Per alert of the day (alerts/<day>.jsonl):
     ask, and the same after half the alert's bid-ask spread on the way out; the option price when the plan's stop /
     target hit.
 Writes outcomes/<day>.jsonl (rewritten: idempotent) and outcomes.csv (every day), and a one-email recap on days with
-alerts (alerts.recap_email; honours the global email pause). Market data GETs only. Unvalidated research watch alert -
+alerts (alerts.recap_email; sent under the options watch's own email switch, see watch.email_gate). Market data GETs only. Unvalidated research watch alert -
 not a trade signal. Educational only - not financial advice."""
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import data as D
-from .watch import DISCLAIMER, NY, _jsonl, deliver, time_exit
+from .watch import DISCLAIMER, NY, _jsonl, deliver, print_gate, time_exit
 
 
 def _after(bars: pd.DataFrame | None, ts: pd.Timestamp) -> pd.DataFrame:
@@ -164,6 +164,7 @@ def write_csv(state_dir: Path) -> Path:
 def run_eod(state_dir, cfg: dict, day: str | None = None, dry_run: bool = False, force: bool = False,
             getter=None, now_et: pd.Timestamp | None = None) -> list[dict]:
     st = Path(state_dir)
+    print_gate(cfg)
     now_et = now_et or pd.Timestamp.now(tz=NY)
     day = day or str(now_et.date())
     if not force and day == str(now_et.date()) and now_et.hour < 16:
@@ -187,7 +188,7 @@ def run_eod(state_dir, cfg: dict, day: str | None = None, dry_run: bool = False,
         text = "\n".join([DISCLAIMER, "", f"What happened after today's options-watch alerts (rule "
                           f"{rows[0].get('rule_version')}; underlying from 1-minute bars, contract from real option "
                           "trades, results vs the alert's ask):", ""] + ["- " + l for l in lines] + ["", DISCLAIMER])
-        status = deliver(subj, text, None, False)
+        status = deliver(subj, text, None, False, cfg)
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text(status + "\n")
     return rows

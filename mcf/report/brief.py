@@ -111,8 +111,11 @@ def emails_paused() -> bool:
         return False
 
 
-def send_email(subject: str, text: str, html_body: str | None, to: str) -> None:
-    if emails_paused():
+def send_email(subject: str, text: str, html_body: str | None, to: str, *, pause_exempt: bool = False) -> None:
+    """pause_exempt=True skips the global pause; only the options watch passes it, and only while its own switch
+    config/options_watch.json email_enabled is true (owner 2026-12-02: "Turn on the options alert emails only").
+    Every other caller leaves it False, so report.email_enabled: false keeps every other email paused."""
+    if emails_paused() and not pause_exempt:
         print(f"email paused (report.email_enabled: false): not sent - {subject}")
         return
     user = os.environ.get("MCF_SMTP_USER")
