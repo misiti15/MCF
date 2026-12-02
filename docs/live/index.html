@@ -135,8 +135,11 @@ td.nmc { width: 230px; min-width: 230px; max-width: 230px; }
 </head><body><main>
 <header><div><h1>MCF Live</h1><div class="sub">Live paper session. Educational only — not financial advice.
 End-of-day reports: <a href="report.html">open</a></div></div></header>
-<!-- At a glance + quick nav (owner 2026-10-21): today's P/L per account, Primary green-day streak, open owner decisions
-     (research/owner_inbox/OPEN_ITEMS.md on the trading branch) and alerts (stale data, flatten failed, ...). Self-contained. -->
+<!-- Primary candidates (owner 2026-12-02, replaces the "At a glance" card, which mixed account dollars, a pre-ARENA Primary
+     streak and alerts): how the top N setups we deem viable for a primary account did by window. Built nightly in Python
+     (mcf/report/primary_candidates.py -> docs/live/primary_candidates.json); the running session is added live from each
+     account's status.json. Alerts + open owner decisions stay as one line; the old account P/L and Testing H streak sit in
+     a closed "Accounts" fold (ids kept). Quick nav below. -->
 <style>
 #qnav { position: sticky; top: 0; z-index: 30; display: flex; gap: 4px; overflow-x: auto; margin: 10px -16px 0; padding: 6px 16px;
   background: color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); scrollbar-width: none; }
@@ -154,6 +157,29 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
 #glance .gn { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; line-height: 1.5; }
 #glance .gn a { color: inherit; }
 #glance .al { color: var(--bad); }
+#glance .pc-ctl { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; margin: 2px 0 8px; }
+#glance .pc-ctl button { font: inherit; font-size: 13px; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--border); background: none; color: var(--ink-2); cursor: pointer; }
+#glance .pc-ctl button.on { color: var(--ink); background: var(--surface); border-color: var(--axis); font-weight: 600; }
+#glance table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+#glance th, #glance td { padding: 4px 7px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); vertical-align: top; }
+#glance th { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+#glance th.l, #glance td.l { text-align: left; }
+#glance td.rn { white-space: normal; min-width: 170px; max-width: 300px; text-align: left; font-size: 12px; color: var(--ink-2); }
+#glance tr.live td { background: color-mix(in srgb, var(--s1) 7%, transparent); }
+#glance .sm { font-size: 11px; color: var(--muted); font-weight: 400; }
+#glance .tag1 { font-size: 10.5px; padding: 0 5px; border-radius: 6px; border: 1px solid var(--bad); color: var(--bad); margin-left: 4px; }
+#glance td.nm { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+#glance h3 { font-size: 13px; margin: 12px 0 4px; color: var(--ink-2); }
+#glance .pc-def, #glance .pc-mem { font-size: 12.5px; color: var(--ink-2); margin: 6px 0 0; overflow-wrap: anywhere; line-height: 1.5; }
+#glance .pc-sys { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+#glance .pc-sys .gv { font-size: 13px; display: inline; }
+#glance details summary { cursor: pointer; font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+#glance .rn-m { display: none; font-size: 11.5px; color: var(--ink-2); font-weight: 400; white-space: normal; margin-top: 2px; }
+@media (max-width: 600px) { #glance table { font-size: 12.5px; } #glance th, #glance td { padding: 3px 4px; } #glance td.nm { max-width: 120px; }
+  #pc-win td:first-child { white-space: normal; min-width: 120px; } #glance .rn-m { display: block; }
+  #pc-win th:nth-child(5), #pc-win td:nth-child(5), #pc-win th:nth-child(8), #pc-win td:nth-child(8),
+  #pc-mem th:nth-child(4), #pc-mem td:nth-child(4), #pc-mem th:nth-child(5), #pc-mem td:nth-child(5), #pc-mem th:nth-child(6), #pc-mem td:nth-child(6),
+  #pc-mem th:nth-child(9), #pc-mem td:nth-child(9) { display: none; } }
 /* card headers (owner 2026-10-21): one-line "what this tells you" + collapse toggle remembered per viewer */
 .card > h2:first-child { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .card .why { font-size: 12px; color: var(--muted); margin: -6px 0 8px; }
@@ -164,12 +190,101 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
 #lb-asg.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
 </style>
 <nav id="qnav" aria-label="Sections"><a href="#dec-card">Decisions</a><a href="#eod-card">End of day</a><a href="#live">Today</a><a href="#lb-card">Setups</a><a href="#pipe-card">Research</a><a href="#acc-all">Accounts</a><a href="#chg-card">System</a></nav>
-<div class="card" id="glance" role="region" aria-label="At a glance" aria-live="polite"><h2>At a glance</h2>
-  <div class="gx"><div><div class="gk">Today's P/L (Alpaca) by account</div><div class="gn" id="gl-pl">loading…</div></div>
-    <div><div class="gk">Primary green-day streak</div><div class="gv" id="gl-streak">…</div><div class="gn" id="gl-streak-n"></div></div>
-    <div><div class="gk">Open decisions for you</div><div class="gv" id="gl-dec">…</div><div class="gn" id="gl-dec-n"></div><div class="gn"><a href="#dec-card">Your decisions ↓</a></div></div>
-    <div><div class="gk">Alerts</div><div class="gv" id="gl-alerts">…</div><div class="gn" id="gl-alerts-n"></div></div></div>
+<div class="card" id="glance" role="region" aria-label="Primary candidates" aria-live="polite"><h2>Primary candidates <span id="pc-asof" class="sm"></span></h2>
+  <div class="why">How the setups we deem potentially viable for a primary account did — the top N on the leaderboard's primary score (C20) — today, this week, this month, since ARENA and all-time.</div>
+  <div class="pc-ctl" role="group" aria-label="Group size"><span>Group:</span><span id="pc-n"></span><span id="pc-chg" class="sm"></span></div>
+  <div class="tablewrap" id="pc-win"><div class="empty" style="padding:10px">Loading…</div></div>
+  <h3 id="pc-mem-h">Members</h3>
+  <div class="tablewrap" id="pc-mem"></div>
+  <div class="pc-def" id="pc-def"></div>
+  <div class="pc-def" id="pc-hist"></div>
+  <div class="pc-sys"><span><span class="gk">Alerts</span> <span class="gv" id="gl-alerts">…</span> <span class="gn" id="gl-alerts-n"></span></span>
+    <span><span class="gk">Open decisions for you</span> <span class="gv" id="gl-dec">…</span> <span class="gn" id="gl-dec-n"></span> <span class="gn"><a href="#dec-card">Your decisions ↓</a></span></span></div>
+  <details id="pc-acct"><summary>Accounts today (Alpaca $) and the Testing H streak</summary>
+    <div class="gx" style="margin-top:6px"><div><div class="gk">Today's P/L (Alpaca) by account</div><div class="gn" id="gl-pl">loading…</div></div>
+    <div><div class="gk">Testing H green-day streak <span class="sm">(Primary until 12-01: sessions before 12-02 ran as Primary)</span></div><div class="gv" id="gl-streak">…</div><div class="gn" id="gl-streak-n"></div></div></div></details>
+  <div class="note">Source: docs/live/primary_candidates.json (nightly after the close, mcf/report/primary_candidates.py) + each account's status.json for the running session. Paper results, R after costs. Educational only — not financial advice.</div>
 </div>
+<script>
+// Primary candidates (owner 2026-12-02). Reads docs/live/primary_candidates.json (nightly, Python) and, while a session newer
+// than the file is running, adds a "live" row from each non-Graveyard account's status.json (closed trades of the members).
+(() => {
+  const q = s => document.querySelector(s), RAW = "https://raw.githubusercontent.com/misiti15/MCF/";
+  const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const f = (v, d = 2) => v == null || isNaN(v) ? "–" : (+v > 0 ? "+" : "") + (+v).toFixed(d);
+  const cl = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+  const md = d => String(d || "").slice(5);
+  // non-Graveyard accounts and their state branches (live overlay only)
+  const BR = [["primary", "mcf-data"], ["testing", "mcf-data-testing"], ["testing2", "mcf-data-testing2"], ["explore1", "mcf-data-explore1"],
+    ["livelab", "mcf-data-livelab"], ["testingd", "mcf-data-testingd"], ["testinge", "mcf-data-testinge"], ["testingf", "mcf-data-testingf"], ["gen", "mcf-data-gen"]];
+  let D = null, N = null, NM = {}, LIVE = null;
+  const etToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const acct = a => `${e(a.label)}${a.former ? ` <span class="sm">(${e(a.former)})</span>` : ""}`;
+  async function live() {   // the running session (newer than the file): closed trades of every member, identical signals once
+    if (!D) return;
+    const st = await Promise.all(BR.map(([, b]) => fetch(RAW + b + "/status.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)));
+    const day = st.reduce((m, s) => s && s.session_date > m ? s.session_date : m, "");
+    if (!day || day <= D.asof) { LIVE = null; return; }
+    const seen = new Set(), rows = [];
+    st.forEach(s => { if (!s || s.session_date !== day) return;
+      (s.closed || []).forEach(c => { const k = `${c.strategy}|${c.symbol}|${c.entry_t}`; if (seen.has(k)) return; seen.add(k); rows.push(c); }); });
+    LIVE = { day, rows, phase: st.some(s => s && s.session_date === day && s.phase === "trading") ? "trading" : "closed" };
+  }
+  function render() {
+    if (!D) return;
+    const g = D.groups[String(N)] || D.groups[String(D.n_default)], W = D.windows, last = D.asof === etToday();
+    q("#pc-asof").textContent = `· through ${last ? "today" : "the last closed session"} ${D.asof} · built ${D.generated}`;
+    q("#pc-n").innerHTML = D.choices.map(n => `<button type="button" data-n="${n}" class="${n === N ? "on" : ""}" aria-pressed="${n === N}">Top ${n}</button>`).join("");
+    q("#pc-n").querySelectorAll("button").forEach(b => b.onclick = () => { N = +b.dataset.n; render(); });
+    const m = (D.membership || {})[String(N)] || {};
+    q("#pc-chg").innerHTML = m.changed ? (m.first_run ? `membership first set ${e(m.changed)} (session ${e(m.session)})`
+      : `membership last changed ${e(m.changed)} (session ${e(m.session)}): ${m.added.length ? "+" + m.added.map(s => e((NM[s] || {}).name || s)).join(", +") : ""}${m.removed.length ? " −" + m.removed.map(s => e((NM[s] || {}).name || s)).join(", −") : ""}`) : "";
+    const lbl = w => w.key === "today" ? (last ? "Today" : `Last session (${md(D.asof)})`) : w.label;
+    const span = w => w.key === "today" ? md(w.end) : w.start > w.end ? `from ${md(w.start)}: no closed session yet` : `${md(w.start)} – ${md(w.end)}`;
+    const row = (w, s, rn, cls = "", name = lbl(w), sub = span(w)) => `<tr class="${cls}"><td class="l"><b>${name}</b><br><span class="sm">${sub}</span>${/class="sm">none</.test(rn) ? "" : `<div class="rn-m">Rule changes: ${rn}</div>`}</td>
+      <td class="${cl(s.r)}">${s.trades ? f(s.r) + "R" : "–"}</td><td>${s.trades || 0}</td><td class="${cl(s.avg_r)}">${f(s.avg_r, 3)}</td>
+      <td class="${cl(s.r_per_setup)}">${f(s.r_per_setup)}</td><td>${s.sessions ? `${s.green} of ${s.sessions}` : "–"}</td>
+      <td class="${cl(s.r_wo_best)}" title="${s.best_day ? e(`best session ${s.best_day}: ${f(s.best_day_r)}R${s.best_share != null ? ", " + Math.round(s.best_share * 100) + "% of the window's R" : ""}`) : ""}">${s.r_wo_best == null ? "–" : `${f(s.r_wo_best)}R <span class="sm">(${f(s.avg_r_wo_best, 3)}/trade)</span>`}${s.one_day ? '<span class="tag1">1 day</span>' : ""}</td>
+      <td class="rn">${rn}</td></tr>`;
+    const notes = k => { const r = (D.rule_notes || {})[k]; return r && r.count ? e(r.text) : '<span class="sm">none</span>'; };
+    let rows = "";
+    if (LIVE) {   // the running session, live (status R; the nightly file replaces it after the close)
+      const set = new Set(g.members), x = LIVE.rows.filter(c => set.has(c.strategy)), r = x.reduce((a, c) => a + (+c.r || 0), 0);
+      const s = { r, trades: x.length, avg_r: x.length ? r / x.length : null, r_per_setup: g.size ? r / g.size : null, sessions: x.length ? 1 : 0, green: r > 0 ? 1 : 0 };
+      rows += row({ key: "live" }, s, notes("next"), "live", `Today ${LIVE.phase === "trading" ? "(live, so far)" : "(closed)"}`,
+        `${md(LIVE.day)} · ${x.length ? new Set(x.map(c => c.strategy)).size + " setups traded" : "no member trade yet"} · status R, final after the nightly run`);
+    }
+    rows += W.map(w => row(w, g.windows[w.key] || {}, notes(w.key))).join("");
+    q("#pc-win").innerHTML = `<table><thead><tr><th class="l">Window</th><th>Group R</th><th>Trades</th><th>Avg R / trade</th><th>R per setup</th>
+      <th>Green sessions</th><th>W/o best day</th><th class="l">Rule changes in window</th></tr></thead><tbody>${rows}</tbody></table>`;
+    const S = D.setups.filter(x => g.members.includes(x.setup));
+    q("#pc-mem-h").textContent = `Members (top ${g.size} of ${D.excluded.eligible} eligible)`;
+    q("#pc-mem").innerHTML = S.length ? `<table><thead><tr><th>#</th><th class="l">Setup</th><th class="l">Account now</th><th>Live trades</th><th>C20</th><th>Avg R</th>
+      <th>Avg R w/o best day</th><th>${last ? "Today" : "Last session"} R</th><th>Week R</th><th>Since ARENA R</th></tr></thead><tbody>${S.map(x => {
+        const nm = (NM[x.setup] || {}).name || x.setup, w = x.windows;
+        return `<tr><td>${x.rank}</td><td class="l nm" title="${e(x.setup)}">${e(nm)}</td><td class="l">${x.accounts.map(acct).join(", ")}</td>
+          <td>${x.trades}</td><td>${f(x.c20, 3)}</td><td class="${cl(x.avg_r)}">${f(x.avg_r, 3)}</td>
+          <td class="${cl(x.exbest_avg_r)}" title="best session ${x.best_share != null ? Math.round(x.best_share * 100) + "% of its total R" : "–"}">${f(x.exbest_avg_r, 3)}${x.one_day ? '<span class="tag1">1 day</span>' : ""}</td>
+          <td class="${cl(w.today.r)}">${w.today.trades ? f(w.today.r) : "–"}</td><td class="${cl(w.week.r)}">${w.week.trades ? f(w.week.r) : "–"}</td>
+          <td class="${cl(w.arena.r)}">${w.arena.trades ? f(w.arena.r) : "–"}</td></tr>`; }).join("")}</tbody></table>`
+      : `<div class="empty" style="padding:10px">No setup meets the rule yet.</div>`;
+    const x = D.excluded;
+    q("#pc-def").innerHTML = `<b>Definition:</b> ${e(D.definition)} Default N = ${D.n_default} (config <code>report.primary_candidates_n</code>). ` +
+      `Not eligible now: ${x.low_rep} live setups with &lt; ${D.min_trades} live trades (low rep), ${x.exbest_not_positive} with avg R w/o best day ≤ 0, ${x.graveyard_origin} Graveyard-origin. ` +
+      `<b>W/o best day</b> = the window's R without its single best session; <b>1 day</b> = that session is half or more of the R. <b>Rule changes</b> = research/ledger.jsonl entries effective inside the window (sizing, stops, filters, moves…).`;
+    q("#pc-hist").innerHTML = `<b>Account names:</b> ${e(D.history_note)}`;
+  }
+  async function load() {
+    const [d, n] = await Promise.all([fetch("../live/primary_candidates.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("../live/setup_names.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)]);
+    if (!d || !d.groups) { q("#pc-win").innerHTML = `<div class="empty" style="padding:10px">primary_candidates.json not built yet (nightly after the close).</div>`; return; }
+    D = d; NM = n || {}; if (N == null) N = d.n_default;
+    render(); await live(); render();
+  }
+  load();
+  setInterval(async () => { await live(); render(); }, 120000);
+})();
+</script>
 <!-- Total trades per day, all accounts (owner 2026-11-12): moved out of the End of day grid into its own full-width card
      near the top. Filled by the End of day script below (status.json history of every account). The old grid block was
      ~277px wide at desktop (auto-fit minmax(260px, 1fr)) while its nowrap table needed ~300px, so the Total column
@@ -397,7 +512,7 @@ window.MCF_TOTALS = (() => {
         t += `<tr${so ? ' class="so"' : ""}><td class="l">${d.slice(5)}${so ? ' <span class="sid">so far</span>' : ""}</td>${c.map(v => `<td>${v}</td>`).join("")}<td class="tot"><b>${c.reduce((a, b) => a + b, 0)}</b></td></tr>`; });
       t += `</tbody></table></div>`;
       const td = A.filter(a => ["testingd", "testinge", "testingf"].includes(a[0]) && !st[ix(a[0])]).map(a => a[1]);
-      if (q("#tpd-body")) q("#tpd-body").innerHTML = days.length ? t + `<div class="sid" style="margin-top:4px">Total = every account: Primary + On Deck + Testing (all) + Gen + Graveyard.
+      if (q("#tpd-body")) q("#tpd-body").innerHTML = days.length ? t + `<div class="sid" style="margin-top:4px">Total = every account: Testing H (Primary until 12-01) + Testing G (On Deck until 12-01) + Testing (all) + Gen + Graveyard.
         Testing (all) = Testing A–F summed${td.length ? ` (no status file yet: ${e(td.join(", "))})` : ""}. Closed trades per session from each account's status file; "so far" = today's session, still open.</div>`
         : `<div class="empty" style="padding:10px">No sessions yet.</div>`;
     }
@@ -679,7 +794,7 @@ window.MCF = window.MCF || {};
 #acc-all .inc { font-size: 11px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
 </style>
 <nav id="acc-all" aria-label="All accounts"></nav>
-<div class="note" id="acc-shown" style="margin:0 0 2px">Account totals shown: Primary, On Deck, Testing (all) — owner 2026-11-11; setup stats cover every account.</div>
+<div class="note" id="acc-shown" style="margin:0 0 2px">Account totals shown: Testing H (Primary until 12-01), Testing G (On Deck until 12-01), Testing (all) — owner 2026-11-11; setup stats cover every account.</div>
 <div class="note" id="acc-rename" style="margin:0 0 8px">Accounts renamed 2026-12-02 (ARENA, owner 2026-12-01): Primary → Testing H, On Deck → Testing G (same Alpaca accounts and history). Earlier, 2026-11-11: Testing 1 → On Deck, Testing 2 → Testing A, Explore 1 → Testing B, Live Lab → Testing C.</div>
 <script>
 (() => {
@@ -809,8 +924,8 @@ window.MCF = window.MCF || {};
   <!-- Owner 2026-11-10: Open MCF positions, Signals today, Closed MCF trades today and Setups and their status are hidden
        for now (class owner-hidden). Tracking is unchanged; remove the class to bring a card back. -->
   <div class="grid2 solo">
-    <div class="card"><h2 id="lv-cmp-h">MCF Primary vs MarcoFlow</h2><div class="tablewrap" id="lv-cmp"><div class="empty">No MCF trades yet.</div></div>
-      <div class="note">The MCF columns are <b>this account only</b> (<span id="lv-cmp-acct">Primary</span>), not all of MCF. Win = trade closed with P/L &gt; 0 for both systems. MarcoFlow = its paper record, clean window 8/28–10/2. "Adj. P/L" adds the extra stop slippage a real order book charges.</div></div>
+    <div class="card"><h2 id="lv-cmp-h">MCF Testing H vs MarcoFlow</h2><div class="tablewrap" id="lv-cmp"><div class="empty">No MCF trades yet.</div></div>
+      <div class="note">The MCF columns are <b>this account only</b> (<span id="lv-cmp-acct">Testing H</span>), not all of MCF. Win = trade closed with P/L &gt; 0 for both systems. MarcoFlow = its paper record, clean window 8/28–10/2. "Adj. P/L" adds the extra stop slippage a real order book charges.</div></div>
     <div class="card owner-hidden"><h2>Open MCF positions</h2><div class="tablewrap" id="lv-pos"><div class="empty">No open positions.</div></div></div>
   </div>
   <div class="grid2 solo">
@@ -826,12 +941,12 @@ window.MCF = window.MCF || {};
       <div class="note">Probation = trading in paper to collect data; it has not passed both locked test periods.</div></div>
   </div>
   <!-- Demoted from Primary (owner 2026-10-12; rule 20). Script at the end of the page. -->
-  <div class="card" id="dm-card"><h2>Demoted from Primary — how they are doing in On Deck</h2>
+  <div class="card" id="dm-card"><h2>Demoted from Primary — how they are doing in Testing G (On Deck until 12-01)</h2>
     <div class="sub" id="dm-sum">Loading…</div>
     <div class="tablewrap" id="dm-tab"><div class="empty">Loading…</div></div>
     <div class="note">Rule 20: a demoted setup stays in Testing for at least 10 sessions; it is not removed without asking you first, with its description and stats.
-      <b>Today</b> = closed trades in On Deck today (an "open" tag counts positions still held). <b>In Testing</b> = since its first Testing session. <b>In Primary</b> = its whole primary record.
-      The <b>full-day twin</b> is the same rule allowed to trade 09:50–15:00; it runs next to the original in On Deck. Paper results. Educational only — not financial advice.</div></div>
+      <b>Today</b> = closed trades in Testing G (On Deck until 12-01) today (an "open" tag counts positions still held). <b>In Testing</b> = since its first Testing session. <b>In Primary</b> = its whole record in the Primary account (now Testing H) before its demotion.
+      The <b>full-day twin</b> is the same rule allowed to trade 09:50–15:00; it runs next to the original in Testing G. Paper results. Educational only — not financial advice.</div></div>
   <!-- Setup leaderboard (owner 2026-10-12): every setup in every account, ranked since start. Script at the end of the page. -->
   <div class="card" id="lb-card"><h2>Setup leaderboard — all accounts, since start</h2>
     <div class="sub" id="lb-sum">Loading…</div>
@@ -850,7 +965,7 @@ window.MCF = window.MCF || {};
       <b>Trades/session</b> = live trades ÷ sessions it traded (how active it is). <b>Avg R w/o best day</b> = avg R with its single best session removed; <b>Avg R ex-market</b> = avg R with SPY's same-window move regressed out (beta removed); the <b>1 day</b> tag = half or more of its total R came from one session (owner 2026-10-25: a record carried by 1-2 big days). <b>Last 4</b> = avg R over the account's last 4 sessions. <b>Last 10 sessions avg R</b> = avg R per trade over the setup's last 10 traded sessions (sessions with 1+ closed trade, all accounts merged); <b>Avg R per session</b> = total R ÷ traded sessions; <b>Best-day share</b> = its best session's share of total R. All R columns sit together (owner 2026-11-12). <b>Playing time</b> = the account's verdict (silent, starved, crowded out, ok).
       <b>Shadow / replay</b> (owner 2026-11-16) = how much evidence a setup has. <b>Live sessions</b> = sessions it ran live (or traded, before shadow mode); <b>Shadow sessions</b> = sessions it ran only in shadow (its rules on the live polls, no orders); <b>Replay sessions</b> = past sessions replayed through the live engine.
       <b>Effective sessions</b> = 1 × live + w × shadow + w × replay, where w = 0.35 when that source matched live ≥ 98% on held-out days with no optimism, 0.2 at 95–98% or not yet calibrated, 0 below 95% (config/effective_sessions.json; owner 2026-11-16). Shadow fills are deliberately harder than paper (owner "fills B": entry 2× the median slip above the quote, targets only when traded through by 2¢ / 0.03%, stops 0.03% worse plus costs).
-      <b>Shadow avg R</b> is after costs and after a haircut (measured optimism + 0.02R). <b>Shadow vs live gap</b> = shadow R minus live R on the same trades (positive = shadow too optimistic). Shadow can move a setup up the testing queue; On Deck still needs 5+ real live sessions, and live wins any disagreement.
+      <b>Shadow avg R</b> is after costs and after a haircut (measured optimism + 0.02R). <b>Shadow vs live gap</b> = shadow R minus live R on the same trades (positive = shadow too optimistic). Shadow can move a setup up the testing queue; a promotion still needs 5+ real live sessions, and live wins any disagreement.
       <b>Sim. trades / sim avg R</b> = SIMULATED: what-if replays of the setup's signals that were not taken (blocked, skipped, shadow), with costs but no fill-realism checks; never counted in live trades, win rate, R, P/L or rank.
       Flags: <b>review</b> = 20+ trades and 0.15R or more below its backtest, or 20+ trades and negative; <b>promising</b> = 20+ trades, positive, at or above its backtest;
       <b>needs trades</b> = fewer than 10. <b>*</b> = long setup from the 2026-10-20 longs research, near-miss, observation only.
@@ -1249,7 +1364,7 @@ window.MCF.simBlend = (live, replay, shadow, w) => {   // mirror of mcf/report/s
     if (!SHOWN.includes(ACCT)) {   // an old link to a hidden account: hide its totals, keep its setup-level cards
       ["#lv-tiles", "#lv-cmp", "#lv-days"].forEach(s => { const el = $l(s); (el.closest(".card") || el).classList.add("owner-hidden"); });
       const n = document.createElement("div"); n.className = "note"; n.id = "lv-totals-hidden";
-      n.textContent = `Account totals for ${ACCOUNTS[ACCT][0]} are not shown (owner 2026-11-11: totals only for Primary, On Deck and Testing (all)). Its setup stats are below and in the setup leaderboard.`;
+      n.textContent = `Account totals for ${ACCOUNTS[ACCT][0]} are not shown (owner 2026-11-11: totals only for Testing H, Testing G and Testing (all)). Its setup stats are below and in the setup leaderboard.`;
       sw.after(n);
     }
     if (ACCT !== "primary") $l("h2.big").textContent = `MCF ${ACCOUNTS[ACCT][0]} account — live paper session`;
@@ -1592,7 +1707,7 @@ window.MCF_SHADOW = (() => {
       Object.assign(m, clusterR(tr.flatMap(r => r.daily || [])));   // WW-CLUSTER (owner 2026-11-20): w/o top 2 days + day t
       Object.assign(m, sessR(tr.flatMap(r => r.daily || []), totR));   // owner 2026-11-12: last-10 avg R, avg R per session
       Object.assign(m, exMkt(tr));   // BETA1 (owner 2026-11-03): avg R with SPY's same-window move regressed out
-      if (pend) m.pending = `On Deck copy switches off tonight; Primary only from ${(asg.pending.effective || "").slice(0, 10)}`;
+      if (pend) m.pending = `Testing G copy switches off tonight; Testing H only from ${(asg.pending.effective || "").slice(0, 10)}`;
       const other = tr.filter(r => r.acct !== acct || !(c || []).includes(r.acct));
       m.statsFrom = other.length ? tr.map(r => `${lbl(r.acct)} ${r.trades}`).join(" + ") : null;
       return m;
@@ -1635,14 +1750,14 @@ window.MCF_SHADOW = (() => {
         r.movedFrom = (a.from || []).map(x => (asg.labels || {})[x] || x).join(", ");
         // owner 2026-10-30: say which session the move fell between, so last-session numbers are never read as the new account's
         r.movedLast = a.last_old_session || null; r.movedFirst = a.first_session || null;
-        r.movedFromShort = (a.from || []).map(x => ({ primary: "P", testing: "OD", testing2: "TA", gen: "Gen", graveyard: "GY", livelab: "TC", explore1: "TB", testingd: "TD", testinge: "TE", testingf: "TF" })[x] || x).join("+"); } });
+        r.movedFromShort = (a.from || []).map(x => ({ primary: "TH", testing: "TG", testing2: "TA", gen: "Gen", graveyard: "GY", livelab: "TC", explore1: "TB", testingd: "TD", testinge: "TE", testingf: "TF" })[x] || x).join("+"); } });
     const lc = asg && asg.last_change;
     if (q("#lb-asg")) q("#lb-asg").innerHTML = asg ? `<b>Assignments current as of ${e(lc ? lc.at : "–")}</b> (last promotion / demotion / move)` +
       (lc && lc.changes ? ": " + lc.changes.map(c => `${e((NM[c.setup] || {}).name || c.setup)} → ${c.to.map(x => (asg.labels || {})[x] || x).join(" + ")}`).join("; ") : "") +
       `. One row per setup: its full record from every account it has traded in; Account = where it is live now. ` +
       `<b>Testing A*</b>: * smaller ticker pool trial: top 500 from 11-04 (UNI1; its records before 11-04 used the full universe).` +
       (asg.pending && asg.pending.setups ? ` <b>Pending tonight (${e(asg.pending.effective || "")}):</b> ` +
-        Object.keys(asg.pending.setups).map(k => e((NM[k] || {}).name || k)).join(", ") + ` → Primary only (On Deck copies off).` : "") : "Assignments file not found: Account column may lag behind recent moves.";
+        Object.keys(asg.pending.setups).map(k => e((NM[k] || {}).name || k)).join(", ") + ` → Testing H only (Testing G copies off).` : "") : "Assignments file not found: Account column may lag behind recent moves.";
     all.forEach(r => { r.all_trades = r.trades; r.gap = r.avg_r == null || r.expected_r == null ? null : r.avg_r - r.expected_r; r.flag = flag(r);
       if (r.breakeven_wr == null && r.win_rate && r.profit_factor) r.breakeven_wr = r.win_rate / (r.win_rate + r.profit_factor * (1 - r.win_rate));
       r.wr_edge = r.win_rate == null || r.breakeven_wr == null ? null : r.win_rate - r.breakeven_wr; });
@@ -1751,7 +1866,7 @@ window.MCF_SHADOW = (() => {
   const TIP = { sh_live_sess: "Sessions the setup ran live with real paper orders (or traded, before shadow mode existed). Each counts 1.",
     sh_sess: "Sessions the setup ran only in shadow: its rules on the live data with no orders. Days it was also live are not counted twice.",
     sh_rp_sess: "Past sessions replayed through the live engine (replay band).",
-    sh_eff: "Effective sessions = 1 × live + weight × shadow + weight × replay. Weight 0.35 when that source matched live 98%+ on held-out days with no optimism, 0.2 at 95-98% or not yet checked, 0 below 95%. On Deck still needs 5+ real live sessions.",
+    sh_eff: "Effective sessions = 1 × live + weight × shadow + weight × replay. Weight 0.35 when that source matched live 98%+ on held-out days with no optimism, 0.2 at 95-98% or not yet checked, 0 below 95%. A promotion still needs 5+ real live sessions.",
     sh_trades: "Trades the setup made in shadow (no orders), in every account.",
     sh_avg_r: "Average R per shadow trade after costs, minus a safety haircut (measured optimism + 0.02R).",
     sh_gap: "Shadow R minus live R on the same trades, for setups running both. Positive = shadow looks better than live (too optimistic). Live wins any disagreement.",
@@ -1794,7 +1909,7 @@ window.MCF_SHADOW = (() => {
         ((((window.MCF_LB_ASG || {}).setups || {})[x.setup] || {}).archived ? ` <span class="chip" title="${e("Archived " + window.MCF_LB_ASG.setups[x.setup].archived.from + " (" + (window.MCF_LB_ASG.setups[x.setup].archived.code || "GY-LIFE") + "): disabled, record frozen and kept, re-testable, never deleted")}">archived</span>` : "") +
         ((((window.MCF_LB_ASG || {}).setups || {})[x.setup] || {}).shadow_lane ? ' <span class="chip" title="Low-rep fast lane: also runs shadow-only (no orders) on the full universe in Testing A; shadow trades are a separate record, never live reps (REPS2-LANE)">shadow lane</span>' : "") +
         (x.all_trades > x.trades ? ` <span class="chip" title="Live trades in all accounts">${x.all_trades} total</span>` : "") +
-        (x.pending ? ` <span class="chip" style="color:var(--warn,#b45309);border-color:currentColor" title="${e(x.pending)}">move tonight → Primary only</span>` : "") +
+        (x.pending ? ` <span class="chip" style="color:var(--warn,#b45309);border-color:currentColor" title="${e(x.pending)}">move tonight → Testing H only</span>` : "") +
         (x.moved ? ` <span class="chip" style="color:var(--s1);border-color:currentColor" title="${x.movedFrom ? "Moved here " + e(x.moved) + " from " + e(x.movedFrom) +
           (x.movedLast ? `. Last traded in ${e(x.movedFrom)} on ${e(x.movedLast)}; first session here ${e(x.movedFirst)}.` : "") : "New setup, added " + e(x.moved)}">` +
           (x.movedFrom && x.movedLast ? `moved from ${e(x.movedFrom)} after ${e(x.movedLast.slice(5))} session`
@@ -1983,9 +2098,9 @@ window.MCF_SHADOW = (() => {
         <td class="l">${rec(tw.n, tw.w, tw.pl, tw.r)}</td>
         <td>${sess.length} of 10</td><td class="l">${verdict}</td></tr>`;
     });
-    q("#dm-tab").innerHTML = `<table><thead><tr><th class="l">Setup</th><th class="l">Today (On Deck)</th><th class="l">In Testing so far</th>
+    q("#dm-tab").innerHTML = `<table><thead><tr><th class="l">Setup</th><th class="l">Today (Testing G)</th><th class="l">In Testing so far</th>
       <th class="l">In Primary (before demotion)</th><th class="l">Full-day twin today</th><th>Testing sessions</th><th class="l">So far</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
-    q("#dm-sum").innerHTML = `${dem.length} setups demoted ${e((dem[0].former_primary || "").replace(/^demoted to Testing /, ""))} · On Deck session ${e(st ? st.session_date : "–")}` +
+    q("#dm-sum").innerHTML = `${dem.length} setups demoted ${e((dem[0].former_primary || "").replace(/^demoted to Testing /, ""))} · Testing G session ${e(st ? st.session_date : "–")}` +
       ` (updated ${e(st ? st.asof_et : "–")}) · today together: ${rec(tot.n, tot.w, tot.pl, null)} · review after 10 Testing sessions (${sess.length} so far)`;
   }
   load();
@@ -2089,7 +2204,7 @@ window.MCF_SHADOW = (() => {
     ["Why signals were skipped", "Which rules blocked signals today."],
     ["Day by day", "One line per session: is this account trending up or down?"],
     ["Setups and their status", "Which setups this account runs and what their backtest expected."],
-    ["Demoted from Primary", "How the setups moved out of Primary are doing in On Deck."],
+    ["Demoted from Primary", "How the setups moved out of Primary (before 12-02) are doing in Testing G (On Deck until 12-01)."],
     ["Setup leaderboard", "Which setups earn their place, all accounts merged. Click a row for its details."],
     ["Generated setups leaderboard", "How the machine-generated setups are doing live. Click a row for details."],
     ["New setup pipeline", "Where each new setup stands: backtest, replay, live."],
@@ -2104,7 +2219,7 @@ window.MCF_SHADOW = (() => {
   try { saved = JSON.parse(localStorage.getItem("mcf.cards") || "{}") || {}; } catch (_) { saved = {}; }
   const save = () => { try { localStorage.setItem("mcf.cards", JSON.stringify(saved)); } catch (_) {} };
   document.querySelectorAll("main .card").forEach(card => {
-    const h = card.querySelector(":scope > h2:first-child"); if (!h || card.id === "glance") return;
+    const h = card.querySelector(":scope > h2:first-child"); if (!h) return;
     const title = h.textContent.replace(/\s+/g, " ").trim(), key = card.id || title.slice(0, 40);
     const w = WHY.find(([k]) => title.includes(k));
     if (w && !card.querySelector(":scope > .why")) h.insertAdjacentHTML("afterend", `<div class="why">${w[1]}</div>`);
@@ -2132,7 +2247,7 @@ window.MCF_SHADOW = (() => {
     "Rank": "Average R per trade, shrunk toward 0 when a setup has few trades.",
     "Setup": "The trading rule. Hover the name for what it does.",
     "Current account": "Where this setup is live now (from the live assignments); the scorecard itself covers the account you are viewing.",
-    "Account": "Which paper account runs it: Primary (promoted), On Deck (promotion candidates), Testing A / B / C (testing areas), Graveyard, Setup Generator. \"On Deck + Testing A (split tickers)\" = split copies.",
+    "Account": "Which paper account runs it now: Testing A-H (testing areas; Testing H was Primary and Testing G was On Deck until 12-01), Graveyard, Setup Generator. \"Testing G + Testing A (split tickers)\" = split copies.",
     "Live trades": "Closed paper trades since the setup started in this account.",
     "Trades": "Closed paper trades.",
     "Trades today": "Trades closed today in this account.",
@@ -2206,7 +2321,7 @@ window.MCF_SHADOW = (() => {
     "silent": "No signals at all yet.", "watch": "Borderline; check again in a few sessions.", "quiet - wait": "Few signals so far; too early to judge.",
     "review": "20+ trades and negative or well below its backtest.", "promising": "20+ trades, positive and at/above its backtest.",
     "needs trades": "Fewer than 10 trades: too early to judge.", "GENERATED": "Machine-generated by the Setup Generator; trades only in the Setup Generator account.",
-    "ex-primary": "Was in the Primary account before being demoted.",
+    "ex-primary": "Was in the Primary account (now Testing H) before being demoted.",
     "*": "* = long setup from the 2026-10-20 longs research, near-miss, observation only.",
     "Last session": "The most recent completed market session. Columns under this band are that one day only, all accounts the setup traded in combined.",
     "Today so far trades": "Trades the setup closed so far in today's open session, all accounts combined (live status files). Blank once the EOD reports land.",
@@ -2464,11 +2579,11 @@ window.MCF_SHADOW = (() => {
         `<text x="${(x + bw / 2).toFixed(1)}" y="${(d.r >= 0 ? y0 - h - 3 : y0 + h + 11).toFixed(1)}" text-anchor="middle">${f(d.r, 1)}</text>` +
         `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 2}" text-anchor="middle">${e(d.d.slice(5))}</text>`; }).join("");
     const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="R per session, last 10 traded sessions"><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--axis)"/>${bars}</svg>`;
-    const rows = last.slice().reverse().map(d => { const w = wins[d.d]; return `<tr><td class="l">${e(d.d.slice(5))}</td><td class="l" title="${e(d.acc.map(k => LBL[k]).join(" + "))}">${e(d.acc.map(k => ({ primary: "P", testing: "OD", testing2: "TA", gen: "Gen", graveyard: "GY", livelab: "TC", explore1: "TB", testingd: "TD", testinge: "TE", testingf: "TF" })[k] || k).join("+"))}</td><td>${d.n}</td>` +
+    const rows = last.slice().reverse().map(d => { const w = wins[d.d]; return `<tr><td class="l">${e(d.d.slice(5))}</td><td class="l" title="${e(d.acc.map(k => LBL[k]).join(" + "))}">${e(d.acc.map(k => ({ primary: d.d < "2026-12-02" ? "P" : "TH", testing: d.d < "2026-12-02" ? "OD" : "TG", testing2: "TA", gen: "Gen", graveyard: "GY", livelab: "TC", explore1: "TB", testingd: "TD", testinge: "TE", testingf: "TF" })[k] || k).join("+"))}</td><td>${d.n}</td>` +
       `<td>${w != null && d.n ? pc(w / d.n) : "—"}</td><td class="${cls(d.r)}">${f(d.r, 2)}</td><td class="${cls(d.r)}">${d.n ? f(d.r / d.n, 2) : "—"}</td><td class="${cls(d.p)}">${money(d.p)}</td></tr>`; }).join("");
     const tr = last.reduce((a, d) => a + d.r, 0), tn = last.reduce((a, d) => a + d.n, 0), g = last.filter(d => d.r > 0).length;
     return svg + `<div class="tablewrap"><table><thead><tr><th class="l">Day</th><th class="l">Acct</th><th>Trd</th><th>Win</th><th>R</th><th>R/trd</th><th>P/L</th></tr></thead><tbody>${rows}</tbody></table></div>` +
-      `<div class="lg">${last.length} sessions: ${g} green in R · ${tn} trades · ${f(tr, 1)}R total · ${tn ? f(tr / tn, 2) : "—"}R per trade. Days it did not trade are skipped. Acct: P Primary · OD On Deck · TA-TF Testing A-F · Gen Generator · GY Graveyard.</div>`;
+      `<div class="lg">${last.length} sessions: ${g} green in R · ${tn} trades · ${f(tr, 1)}R total · ${tn ? f(tr / tn, 2) : "—"}R per trade. Days it did not trade are skipped. Acct: TH Testing H · TG Testing G (before 12-02: P Primary, OD On Deck) · TA-TF Testing A-F · Gen Generator · GY Graveyard.</div>`;
   }
   // the leaderboard's merged row when it has loaded, else the same merge from the scorecards' exact sums
   function merge(rs) {
