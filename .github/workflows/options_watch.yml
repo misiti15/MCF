@@ -1,0 +1,101 @@
+# Options WATCH alerts (owner 2026-12-02): an email when a good intraday option move looks like it is getting ready,
+# so the owner can look at it and later judge whether the move made sense. Spec: docs/OPTIONS_WATCH.md.
+# WATCH ONLY: no orders, no trading keys, no trading endpoints - market-data GETs on data.alpaca.markets
+# (mcf/options/data.py allow-list). Unvalidated research watch alert - not a trade signal. Educational only - not
+# financial advice.
+#
+# Secrets: ALPACA_API_KEY / ALPACA_SECRET_KEY (SIP stock data + OPRA option snapshots / bars);
+#   MCF_SMTP_USER / MCF_SMTP_PASSWORD / MCF_EMAIL_TO (the email; the global pause report.email_enabled: false in
+#   config/default.yaml is honoured - alerts are still logged).
+# Rule: config/options_watch.json (interim; swap the file for the research spec, no code change).
+# State: branch mcf-data-options-watch (created if missing): alerts/, emails/, scans/, outcomes/, outcomes.csv.
+#
+# Schedule: watch every 15 minutes 09:45-12:00 ET; eod once after 16:00 ET (fills in what happened after each alert).
+# Duplicate UTC lines cover EDT and EST; the ET clock inside `python -m mcf.options` decides (runs outside
+# 09:44-12:05 ET on a market day, or eod before 16:00 ET, exit at once).
+name: options-watch
+
+on:
+  schedule:
+    - cron: "45 13,14 * * 1-5"         # 09:45 ET (EDT 13:45 UTC / EST 14:45 UTC)
+    - cron: "0,15,30,45 14-16 * * 1-5" # 10:00-12:45 EDT / 09:00-11:45 EST (out-of-window runs exit at once)
+    - cron: "0 17 * * 1-5"             # 12:00 ET in EST
+    - cron: "20 20,21 * * 1-5"         # eod 16:20 ET (EDT 20:20 UTC / EST 21:20 UTC)
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "watch = one scan now; eod = fill in today's outcomes"
+        type: choice
+        options: [watch, eod]
+        default: watch
+      dry_run:
+        description: "Print the email instead of sending it; write no state"
+        type: boolean
+        default: true
+      ignore_window:
+        description: "Run the scan / fill outside the normal ET window (testing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: options-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STATE_BRANCH: mcf-data-options-watch
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      MCF_SMTP_USER: ${{ secrets.MCF_SMTP_USER }}
+      MCF_SMTP_PASSWORD: ${{ secrets.MCF_SMTP_PASSWORD }}
+      MCF_EMAIL_TO: ${{ secrets.MCF_EMAIL_TO }}
+      CMD: ${{ inputs.command || (github.event.schedule == '20 20,21 * * 1-5' && 'eod' || 'watch') }}
+      DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+      FORCE: ${{ inputs.ignore_window && '--force' || '' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Mode
+        run: |
+          if [ -z "$ALPACA_API_KEY" ] || [ -z "$ALPACA_SECRET_KEY" ]; then echo "::error::ALPACA_API_KEY / ALPACA_SECRET_KEY missing"; exit 1; fi
+          echo "command=$CMD ${DRY:-live-email} ${FORCE} ($(TZ=America/New_York date '+%F %H:%M') ET)"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: pip install -q -e .
+
+      - name: Check out state branch (mcf-data-options-watch)
+        run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 5 --branch "$STATE_BRANCH" "$url" state; then :; else
+            git init -q state && git -C state checkout -q --orphan "$STATE_BRANCH"
+            echo "# MCF options watch state: alerts, emails, scans, outcomes. Written by options_watch.yml. Unvalidated research watch alerts - not trade signals. Educational only - not financial advice." > state/README.md
+            git -C state remote add origin "$url"
+          fi
+
+      - name: Run (market data GETs only, no orders)
+        run: python -m mcf.options "$CMD" --state-dir state $DRY $FORCE
+
+      - name: Save state
+        if: always() && env.DRY == ''
+        run: |
+          [ -d state ] || exit 0
+          cd state && git add -A
+          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
+          git -c user.name=mcf-bot -c user.email=mcf-bot@users.noreply.github.com commit -q -m "options watch $CMD $(TZ=America/New_York date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git push -q origin "HEAD:$STATE_BRANCH" && exit 0
+            git -c user.name=mcf-bot -c user.email=mcf-bot@users.noreply.github.com pull -q --rebase --depth 5 origin "$STATE_BRANCH" || git rebase --abort
+          done
+          echo "::error::push failed"; exit 1

@@ -1,0 +1,52 @@
+{
+  "_doc": "Options WATCH alert rule (mcf/options/watch.py, docs/OPTIONS_WATCH.md). INTERIM rule of 2026-12-02: swap this file for the research spec (same keys) - no code change needed. Emails only, no orders. Unvalidated research watch alert - not a trade signal. Educational only - not financial advice.",
+  "rule_version": "interim-2026-12-02",
+  "window_et": ["09:44", "12:05"],
+  "core": ["SPY", "QQQ", "IWM", "NVDA", "TSLA", "AAPL", "AMZN", "META", "MSFT", "GOOGL", "AMD"],
+  "etfs": ["SPY", "QQQ", "IWM", "DIA", "SMH", "XLK", "XLF", "XLE", "GLD", "TLT"],
+  "inplay": {
+    "enabled": true,
+    "top_n": 6,
+    "universe_file": "data/universe.csv",
+    "min_price": 20,
+    "min_adv_usd": 100000000,
+    "max_universe": 800,
+    "min_abs_gap_pct": 2.0,
+    "min_rvol": 1.5
+  },
+  "signal": {
+    "_doc": "S = mean of clip(z_strength)/3, clip(z_ret)/3, clip(vwap)/3 and orb (+1 / -1 / 0). Fires when |S| >= theta, all four agree with sign(S) and each passes its minimum. z_strength: return since open minus the best-correlated SPDR sector ETF's (stocks), minus SPY's (ETFs), SPY itself uses z_ret; all z in units of sigma30 * sqrt(minutes since open).",
+    "theta": 0.5,
+    "min_abs_z_strength": 0.5,
+    "min_abs_z_ret": 1.0,
+    "min_abs_vwap": 0.5,
+    "clip": 3.0,
+    "max_bar_age_min": 5
+  },
+  "contract": {
+    "delta_min": 0.60,
+    "delta_max": 0.70,
+    "delta_target": 0.65,
+    "dte_min": 3,
+    "dte_max": 14,
+    "allow_0dte": false,
+    "strike_band": 0.08,
+    "max_spread_pct": 5.0,
+    "max_spread_pct_etf": 3.0,
+    "min_volume_today": 50,
+    "min_volume_prev_day": 200,
+    "min_bid": 0.10,
+    "feed": "opra"
+  },
+  "plan": {
+    "stop_atr": 0.5,
+    "target_atr": 1.0,
+    "time_exit": "15:30",
+    "atr_days": 14
+  },
+  "alerts": {
+    "max_emails_per_day": 3,
+    "max_names_per_email": 6,
+    "recap_email": true
+  }
+}
