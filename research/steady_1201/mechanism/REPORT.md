@@ -9,6 +9,8 @@ No secrets were written. The locked block 2024-11-01..2025-02-28 is dropped in `
 - **Clean passes: 0 of 14.** No candidate comes close on both splits.
 - **Closest:** M4 opening-drive (D1.0, 60 m). It is positive on CHECK only (+0.042R, t 0.87). It is negative on T2 (−0.121R, t −3.19).
 
+**Changes to the scripts after the PREREG commit (rules unchanged).** `mech.py`: half days now come from a hard-coded NYSE 13:00 early-close list. The volume test failed because SIP extended-hours bars carry volume. This was found before any score was read. `score.py`: added the gross in bp (a display field).
+
 **Rule-change context.** These are bench simulations under today's cost rules (LIVE-L, LR8 2026 fee rates, 15:55 flatten) over
 the whole window. No live ledger change (sizing, stops, filters, moves) touches these rows. No candidate here runs live.
 
@@ -120,4 +122,4 @@ Read-outs (optimistic where the data allows, honest about size):
 ## Files
 `PREREG.md`, `fetch_bars.py`, `spreads.py` → `spreads_by_symbol.csv`, `costmap.py` → `out/costmap_symbols.csv` /
 `out/costmap_random_draws.csv.gz`, `breakeven.py` → `COSTMAP.md`, `lcz.py` → `lcz_names.txt`, `mech.py` →
-`out/trades_M*.parquet` (both sides per trade), `score.py` → `out/results.json`, `out_score_*.txt`, `misses.py` → `out/misses.md`.
+`out/trades_M*.parquet` (gitignored; regenerate with `mech.py`), `score.py` → `out/results.json`, `out_score_*.txt`, `misses.py` → `out/misses.md`.
