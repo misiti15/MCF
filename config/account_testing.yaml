@@ -15,12 +15,6 @@ account:
   min_shares: 3   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
   risk_per_trade_pct: 0.125   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02)
   slots: 400
-  # T1X2 (owner 2026-12-01, MCF Board "T1X2 = yes"): Testing G (On Deck's Alpaca account) holds SOXX +12 shares MCF never
-  # bought (LR5 unknown_symbol since 11-25; the reversal of the bogus 11-05 SOXX split booking, T1X). Sold ONCE with a DAY
-  # market order at the runner's first poll at/after 09:35 ET on 2026-12-02, the first session under ARENA-1201
-  # (mcf/execution/runner.py _close_unowned_once: checks the broker holds exactly +12 and MCF holds nothing in SOXX; client
-  # id owner-t1x-SOXX-20261202). Date-keyed: inert on every other date; delete the block after it has run.
-  close_unowned_once: {date: "2026-12-02", after: "09:35", symbol: SOXX, qty: 12}
   buying_power_multiple: 2.0   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 3.8)
   max_concurrent_positions: 400
   max_positions_per_strategy: 100   # ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) (was 150)

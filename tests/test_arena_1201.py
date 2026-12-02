@@ -140,10 +140,11 @@ def _t1x2(tmp_path, monkeypatch, held):
     return r, b
 
 
-def test_t1x2_config_is_set_for_testing_g_on_1202_only(monkeypatch):
+def test_t1x2_block_removed_after_it_ran(monkeypatch):
+    # T1X2 done (2026-12-02: order owner-t1x-SOXX-20261202 sent 09:35 ET, Testing G held no SOXX at the 14:19 re-check);
+    # the one-shot block is deleted from account_testing.yaml (ledger 2026-12-03-t1x2-cleanup). No account carries one.
     for acct in ARENA + ["graveyard"]:
-        v = _cfg(monkeypatch, acct)["account"].get("close_unowned_once")
-        assert v == ({"date": "2026-12-02", "after": "09:35", "symbol": "SOXX", "qty": 12} if acct == "testing" else None), acct
+        assert _cfg(monkeypatch, acct)["account"].get("close_unowned_once") is None, acct
 
 
 def test_t1x2_sells_once_after_0935_on_the_date(tmp_path, monkeypatch):
