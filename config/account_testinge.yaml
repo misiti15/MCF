@@ -74,7 +74,6 @@ live:
     - GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short   # 3 traded sessions / 16 trades (live, all accounts, to 11-19) (ROT1 spotlight 11-16..11-19 ended)
     - GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long   # 7 traded sessions / 13 trades (live, all accounts, to 11-19)
     - GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long   # 7 traded sessions / 17 trades (live, all accounts, to 11-19)
-    - NS3-failed-vwap-reclaim-short   # 17 traded sessions / 89 trades (live, all accounts, to 11-19)
     - ULT-05-withgap-cont-short   # NEW 2026-11-20 ultimate_1119 (Tier B); appended last so existing setups keep their priority
 strategies:
   NM-ETF-late-dip-di-long-WB4:
@@ -137,7 +136,7 @@ strategies:
     window: [950, 1500]
     scale_out_r: null
   NS3-failed-vwap-reclaim-short:   # moved from On Deck 2026-11-11 after the close (ONDECK OD-OUT (fails OD-IN)); from session 2026-11-12
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
     former_primary: {demoted: "2026-10-14", first_testing_session: "2026-10-15", review_after_sessions: 10}
   RW3S-gapdn-flowsell-short-FD:   # moved from Testing A 2026-11-11 after the close (D/E/F fill (busy)); from session 2026-11-12
     enabled: false   # moved to Graveyard 2026-11-13 after the close (owner RW3S-GY drop); from session 2026-11-16

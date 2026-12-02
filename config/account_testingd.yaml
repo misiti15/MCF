@@ -72,7 +72,6 @@ live:
     - GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short   # 3 traded sessions / 10 trades (live, all accounts, to 11-19) (ROT1 spotlight 11-16..11-19 ended)
     - GEN-261019-09-EMAdChgge0p15-Since950ATRge0p6-PM-SPYltm0p5-t05s1-short   # 4 traded sessions / 8 trades (live, all accounts, to 11-19) (ROT1 spotlight 11-16..11-19 ended)
     - CWT05-flush-m075-v5-long   # 5 traded sessions / 7 trades (live, all accounts, to 11-19)
-    - GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short   # 9 traded sessions / 182 trades (live, all accounts, to 11-19)
     - NS4-pm-vwap-reclaim-oversold-short   # 16 traded sessions / 52 trades (live, all accounts, to 11-19)
     - CWT14-failbrk-orl-p10-long-WB5   # workbench copy, owner 2026-11-16 "CWT14 WB5 yes": normal priority, last (~58 trades/session isolated)
     - ULT-HV2-shock-snap-etf-long-K   # NEW 2026-11-20 ultimate_1119 (Tier A); appended last so existing setups keep their priority
@@ -976,7 +975,7 @@ strategies:
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3000
   GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short:   # moved from Setup Generator 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, rebalance); from session 2026-11-16
-    enabled: true
+    enabled: false   # moved to Testing G 2026-12-02 after the close (ROT-B4 rebalance + contender spread); from session 2026-12-03
     type: lab
     module: research/generator/modules/GEN-261029-06-emadchg-hi-late-short.py
     context:

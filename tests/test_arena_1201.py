@@ -78,7 +78,12 @@ def test_map_moves_and_assignments_labels(monkeypatch):
     assert len(moves) == 26
     on = {a: {k for k, v in _cfg(monkeypatch, a)["strategies"].items() if isinstance(v, dict) and v.get("enabled")}
           for a in ARENA + ["graveyard"]}
+    led = [json.loads(x) for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()]
+    later = {m.split(":")[0] for e in led if e.get("code") == "ROT-B4" for m in e.get("moves", [])}   # re-homed again 12-03
     for r in moves:
+        if r["setup"] in later:
+            assert r["setup"] not in on[r["from_key"]], r["setup"]
+            continue
         assert r["setup"] in on[r["to_key"]] and r["setup"] not in on[r["from_key"]], r["setup"]
     seen = {}
     for a, ks in on.items():
@@ -88,10 +93,12 @@ def test_map_moves_and_assignments_labels(monkeypatch):
     asg = json.loads((ROOT / "docs/live/assignments.json").read_text())
     assert asg["labels"]["primary"] == "Testing H" and asg["labels"]["testing"] == "Testing G"
     # 26 = the ARENA-MAP moves; SR1202 (2026-12-02 pre-open, 3 new SR- setups) is the latest change list since
-    assert asg["asof_session"] == "2026-12-02" and (len(asg["last_change"]["changes"]) == 26
-                                                    or {c["setup"] for c in asg["last_change"]["changes"]}
-                                                    == {"SR-R10F-inplay-momentum-1100", "SR-R9D-inplay-sectorstrength-1130",
-                                                        "SR-R9F-inplay-momentum-vote"})
+    # ROT-B4 (rotation block 4, from session 2026-12-03) is the latest change list after those
+    assert (asg["asof_session"] == "2026-12-02" and (len(asg["last_change"]["changes"]) == 26
+                                                     or {c["setup"] for c in asg["last_change"]["changes"]}
+                                                     == {"SR-R10F-inplay-momentum-1100", "SR-R9D-inplay-sectorstrength-1130",
+                                                         "SR-R9F-inplay-momentum-vote"})) \
+        or (asg["asof_session"] == "2026-12-03" and {c["setup"] for c in asg["last_change"]["changes"]} == later)
 
 
 def test_top30_first_in_line(monkeypatch):

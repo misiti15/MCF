@@ -105,6 +105,15 @@ MOVED_ROTB3 = {
 MOVED_FR1127 = {
     "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long": "gen",
 }
+# ROT-B4 arena rotation block 4 (2026-12-02, from session 2026-12-03): Graveyard floor (GYH V1) moves, setup -> source
+MOVED_ROTB4 = {
+    "NS3-failed-vwap-reclaim-short": "testinge",
+    "GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short": "livelab",
+    "MF1-945-flowsell-vwapup": "testingf",
+    "L3-gap-slope-rsi5hi-FD": "testing",
+    "RW1-gapdn-bounce-flowsell-short-FD": "testing",
+    "L3-gap-slope-lowdist-FD": "primary",
+}
 # RETIRE-R3 (owner 2026-11-20, applied at the Friday review 2026-11-20, effective 2026-11-23): terminal, block kept
 # (enabled false + retired marker), out of setup_order
 RETIRED = {k for k, v in (yaml.safe_load((ROOT / "config/account_graveyard.yaml").read_text())["strategies"] or {}).items()
@@ -155,7 +164,7 @@ def test_only_its_own_setups_run(monkeypatch):
     own = set(raw) - guests
     rot = cfg["rotation"]
     on = _on(cfg)
-    assert own == MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127)
+    assert own == MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4)
     assert on == (own - set(MOVED_OUT) - ARCHIVED - RETIRED - set(rot["benched"])) | set(rot["guests"])
     assert len(RETIRED) == 14 and not (RETIRED & ARCHIVED)   # 11 (2026-11-20) + 3 (2026-11-27)
     assert len(ARCHIVED) == 36   # GY-ARCHIVE-20 18 (2026-11-19) + GYH V3 18 (2026-11-27)
@@ -179,7 +188,8 @@ def test_exclusive_switches_off_future_default_setups(monkeypatch, tmp_path):
 def test_moves_switched_off_at_source(monkeypatch):
     t1, t2 = _on(_cfg(monkeypatch, "testing")), _on(_cfg(monkeypatch, "testing2"))
     assert not (MOVED_T1 & t1) and not (MOVED_T2 & t2)
-    assert STAYED_T1 <= t1 | t2 | _on(_cfg(monkeypatch, "primary"))   # ARENA-MAP 2026-12-02: L3-lowdist -> Testing H
+    # ARENA-MAP 2026-12-02: L3-lowdist -> Testing H; ROT-B4 2026-12-03: -> Graveyard (floor)
+    assert STAYED_T1 <= t1 | t2 | _on(_cfg(monkeypatch, "primary")) | _on(_cfg(monkeypatch))
     for acct, on in (("testing", t1), ("testing2", t2)):
         order = _cfg(monkeypatch, acct)["live"]["setup_order"]
         assert not ((MOVED_T1 | MOVED_T2) & set(order)), acct
@@ -200,8 +210,12 @@ def test_moves_switched_off_at_source(monkeypatch):
     for k, acct in MOVED_FR1127.items():   # Friday review 11-27: off at home, out of its order, on in the Graveyard
         c = _cfg(monkeypatch, acct)
         assert k not in _on(c) and k not in c["live"]["setup_order"], k
+    for k, acct in MOVED_ROTB4.items():   # ROT-B4: off at home, out of its order, on in the Graveyard
+        c = _cfg(monkeypatch, acct)
+        assert k not in _on(c) and k not in c["live"]["setup_order"], k
     gy_on = _on(_cfg(monkeypatch))
     assert set(MOVED_ROTB3) <= gy_on
+    assert set(MOVED_ROTB4) <= gy_on
     assert set(MOVED_FR1127) <= gy_on
     assert set(MOVED_GYH) <= gy_on and not (ARCHIVED & gy_on)
     assert set(MOVED_FR) - ARCHIVED <= gy_on and not (RETIRED & gy_on)
@@ -256,4 +270,4 @@ def test_dashboard_and_assignments_know_the_graveyard():
     bench = set(A.resting({"graveyard": st}, d.get("asof_session")))
     guests = {k for k, v in st.items() if isinstance(v, dict) and v.get("guest") and v.get("enabled")}
     assert d["labels"]["graveyard"] == "Graveyard" and set(d["accounts"]["graveyard"]) == \
-        ((MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127)) - set(MOVED_OUT) - ARCHIVED - RETIRED - bench) | guests
+        ((MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4)) - set(MOVED_OUT) - ARCHIVED - RETIRED - bench) | guests
