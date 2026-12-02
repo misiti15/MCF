@@ -11,6 +11,10 @@ from common import load, split_of, assert_unlocked
 
 OUT = os.path.dirname(os.path.abspath(__file__)) + "/out"; os.makedirs(OUT, exist_ok=True)
 KSTOP = 3.0
+# NYSE 13:00 early closes 2018-2026 (nyse.com hours-calendars; 2024-26 as mcf/execution/market_calendar.py)
+HALF = {"2018-07-03", "2018-11-23", "2018-12-24", "2019-07-03", "2019-11-29", "2019-12-24", "2020-11-27", "2020-12-24",
+        "2021-11-26", "2022-11-25", "2023-07-03", "2023-11-24", "2024-07-03", "2024-11-29", "2024-12-24", "2025-07-03",
+        "2025-11-28", "2025-12-24", "2026-11-27"}
 
 
 class Sym:
@@ -24,8 +28,8 @@ class Sym:
         self.sym = sym; self.b = b
         self.days = {}
         for d, g in b.groupby("date", sort=True):
-            if g.mn.iloc[-1] < 955 or len(g) < 300 or g.volume[g.mn >= 780].sum() < 0.05 * g.volume.sum():
-                continue                                       # half day (13:00 close; later bars are extended hours)
+            if g.mn.iloc[-1] < 955 or len(g) < 300 or d in HALF:
+                continue                                       # half day (13:00 close; later SIP bars are extended hours)
             self.days[d] = g
         self.dlist = sorted(self.days)
         cl = pd.Series({d: self.days[d].close.iloc[-1] for d in self.dlist})   # 15:59 close
