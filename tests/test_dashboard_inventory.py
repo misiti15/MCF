@@ -28,6 +28,7 @@ IDS = [
     "sd-panel", "sd-back",   # added 2026-10-21 (UI-DRILL)
     "glance", "qnav", "chg-card", "gl-pl", "gl-streak", "gl-dec", "gl-alerts",   # added 2026-10-21 (UI-DASH 4)
     "gen-last-band",   # added 2026-10-22 (Last session band in the Generated card)
+    "pc-asof", "pc-n", "pc-chg", "pc-win", "pc-mem", "pc-mem-h", "pc-def", "pc-hist", "pc-acct",   # added 2026-12-02 (Primary candidates)
     "sd-reg",   # added 2026-10-22 (regime1022: market conditions in the drill-down)
     "dec-card", "dec-list", "dec-done", "dec-done-list", "dec-n",   # added 2026-10-22 (Your decisions card)
     "cmp-card", "cmp-asof", "cmp-label", "cmp-tiles", "cmp-tab",   # added 2026-11-09 (Market Compass (live))
@@ -39,15 +40,16 @@ IDS = [
     "lb-rank", "lb-missed", "solo-card", "solo-asof", "solo-tab", "solo-more",   # added 2026-12-01 (MCF Board: C20, Solo vs SPY, TOP30)
 ]
 
-# card / section titles (h2 text; a title may gain extra words, never lose these)
+# card / section titles (h2 text; a title may gain extra words, never lose these). Owner 2026-12-02 (ARENA labels): titles
+# that named the old Primary / On Deck accounts for TODAY's view now name Testing H / Testing G.
 TITLES = [
-    "MCF Update — live paper session", "Changes for the next session", "MCF Primary vs MarcoFlow", "Open MCF positions",
+    "MCF Update — live paper session", "Changes for the next session", "MCF Testing H vs MarcoFlow", "Open MCF positions",
     "Signals today", "Why signals were skipped", "Closed MCF trades today", "Day by day", "Setups and their status",
-    "Demoted from Primary — how they are doing in On Deck", "Setup leaderboard — all accounts, since start",
+    "Demoted from Primary — how they are doing in Testing G", "Setup leaderboard — all accounts, since start",
     "Generated setups leaderboard — Setup Generator account", "Scorecard (last 4 sessions)", "Playing time per setup",
     "Generator Lab", "Long-hold (S6) — paper account", "Return since start", "Holdings", "Last sessions",
     "New setup pipeline",   # added 2026-10-21
-    "At a glance",          # added 2026-10-21
+    "Primary candidates",   # added 2026-10-21 as "At a glance"; replaced 2026-12-02 (owner: "I'll leave it up to you")
     "Your decisions",       # added 2026-10-22
     "Market Compass (live)",    # added 2026-11-09
     "Research Guild",   # added 2026-11-09
@@ -88,7 +90,7 @@ TABLE_HEADERS = [
     "What changes", "What you should see", "Type", "Effective", "Setup (priority)", "Today sig / taken", "Sessions",
     "Signals / taken / trades", "Taken/day", "Expected/day", "Per week", "Lost to others", "Lost to", "Top skips",
     "Sim. trades / sim avg R (SIMULATED)", "Metric", "Run", "Screened", "New setups", "From scan", "Median screen R",
-    "Best screen R", "Best t", "Today (On Deck)", "In Testing so far", "In Primary (before demotion)",
+    "Best screen R", "Best t", "Today (Testing G)", "In Testing so far", "In Primary (before demotion)",
     "Full-day twin today", "Testing sessions", "So far", "Value", "Weight", "Unrealised P/L", "Equity", "Day", "SPY",
     "EW univ.", "Replay", "Tracking diff.", "Drawdown",
     # added 2026-10-21 (UI-DASH 1: scorecard last session)
@@ -97,7 +99,7 @@ TABLE_HEADERS = [
 STATIC_TH = [
     "Best screen R", "Best t", "Date", "Day", "Drawdown", "EW univ.", "Entry", "Equity", "From scan", "Full-day twin today",
     "In Primary (before demotion)", "In Testing so far", "Median screen R", "Metric", "New setups", "Qty", "Replay",
-    "Run", "SPY", "Screened", "Setup", "So far", "Symbol", "Testing sessions", "Today (On Deck)", "Tracking diff.",
+    "Run", "SPY", "Screened", "Setup", "So far", "Symbol", "Testing sessions", "Today (Testing G)", "Tracking diff.",
     "Unrealised P/L", "Value", "Weight",
 ]
 
@@ -127,6 +129,7 @@ SOURCES = [
     "https://raw.githubusercontent.com/misiti15/MCF/mcf-guild/", "summary/latest.json",   # added 2026-11-09 (Research Guild)
     "../live/skill.json",   # added 2026-11-18 (LEARN1 Model skill)
     "../live/c20.json", "../live/solo_spy.json", "../live/missed_whatif.json",   # added 2026-12-01 (MCF Board)
+    "../live/primary_candidates.json",   # added 2026-12-02 (Primary candidates)
 ]
 
 
@@ -273,7 +276,8 @@ def test_research_guild_card():
 
 def test_account_totals_primary_ondeck_testing_all_only():
     """Owner 2026-11-11: account totals only for Primary, On Deck and one Testing (all) summary; setup stats everywhere."""
-    assert ("Account totals shown: Primary, On Deck, Testing (all) — owner 2026-11-11; setup stats cover every account."
+    assert ("Account totals shown: Testing H (Primary until 12-01), Testing G (On Deck until 12-01), Testing (all) — owner "
+            "2026-11-11; setup stats cover every account."
             in HTML)
     helper = HTML[HTML.index("window.MCF_TOTALS = "):]
     helper = helper[:helper.index("</script>")]

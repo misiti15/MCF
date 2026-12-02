@@ -14,7 +14,8 @@ now outside the Graveyard.
 
     python -m mcf.report.c20 [--day YYYY-MM-DD] [--remote origin] [--no-spy]
       -> docs/live/c20.json, docs/live/solo_spy.json (mcf.report.solo_spy), docs/live/missed_whatif.json +
-         research/missed_top30/<day>.csv (mcf.report.missed_whatif)
+         research/missed_top30/<day>.csv (mcf.report.missed_whatif), docs/live/primary_candidates.json
+         (mcf.report.primary_candidates)
 Run nightly after the close with the mcf-data* branches fetched (research/reps2/nightly.py step 6).
 Educational only - not financial advice."""
 from __future__ import annotations
@@ -192,6 +193,11 @@ def main(argv=None) -> dict:
     if not a.no_spy:
         msg.append(SS.main_from(t, doc, day))
     msg.append(MW.main_from(J["skipped"], J["whatif"], doc, day))
+    try:   # Primary candidates card (owner 2026-12-02), same journals; report only, never fatal here
+        from . import primary_candidates as PC
+        msg.append(PC.main_from(t, day, asg))
+    except Exception as e:
+        msg.append(f"Primary candidates not refreshed ({type(e).__name__}: {e})")
     print("\n".join(msg))
     print(DISCLAIMER)
     return doc
