@@ -1,0 +1,5 @@
+Alpaca SIP quote size units (probed 2026-12-02, GET /v2/stocks/{sym}/quotes, 15:00:00-15:00:05Z):
+  dates 2023-12-14 .. 2025-10-31: AAPL median bs 1-3, MSFT 1-2, F 79-620 (round lots; no value divisible by 100)
+  dates 2025-11-03 .. 2026-03-12: AAPL 100 (all multiples of 100), MSFT 40 / 80 (round lot 40 for $250-$1000 names
+  after the 2025-11-03 round-lot reform), F 4,600-204,600 (shares)
+=> sizes x100 before 2025-11-03, shares from 2025-11-03 (r8lib.SIZE_SWITCH). Trade sizes are shares throughout.
