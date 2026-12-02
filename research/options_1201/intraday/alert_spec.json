@@ -1,0 +1,50 @@
+{
+  "_note": "Educational only - not financial advice. WATCH-only email alert spec from research/options_1201/intraday (2026-12-02). NOT validated: no config passed the pre-registered bar (beat random entry with t >= 2.5 on CHECK and T2). Chosen by the rule fixed in PREREG.md before scoring (highest min(gap t) over the two holdouts, since none had mean > 0 on both). Holdout results after costs: CHECK mean -7.8% of premium per trade (t -3.10), gap vs random -0.1 pts (t -0.04); T2 -2.7% (t -0.67), gap +3.3 pts (t 0.71). Paper / watch only.",
+  "status": "WATCH_UNVALIDATED",
+  "source_config": "F3",
+  "universe": ["SPY", "QQQ", "IWM", "NVDA", "TSLA", "AAPL", "AMZN", "META", "MSFT", "GOOGL", "AMD"],
+  "signal": {
+    "type": "vwap_cross_early",
+    "bars": "1-minute SIP bars of the underlying; decision at minute t uses only bars that closed before t",
+    "vwap": "session VWAP from 09:30, typical price (h+l+c)/3 weighted by volume",
+    "long_when": "last closed 1-min close > VWAP and each of the 4 closes before it < VWAP (VWAP reclaim)",
+    "short_when": "last closed 1-min close < VWAP and each of the 4 closes before it > VWAP (VWAP loss)",
+    "decision_window_et": ["09:35", "09:45"],
+    "first_signal_only_per_name_per_day": true
+  },
+  "contract": {
+    "right": "call for long, put for short",
+    "dte_bucket": "1-2",
+    "expiry_rule": "listed expiry 1 or 2 calendar days out, nearest 1; if none is listed that day, no alert",
+    "abs_delta_target": 0.5,
+    "strike_rule": "listed strike nearest the 0.50-delta strike (ATM IV, no skew); in practice the at-the-money strike",
+    "liquidity_guard": "operational guard, not tested: skip if the live quote spread > 2x the measured median for the name (SPY/QQQ ~1%, IWM/NVDA/TSLA ~2%, other single names 2-6%)"
+  },
+  "entry": {
+    "style": "market (backtest paid the bar VWAP + 2.25x half the measured spread before 10:00)",
+    "window_et": ["09:35", "09:47"],
+    "practice_note": "across all three splits a limit at the last 1-min option bar VWAP, chased at market after 5 minutes, cost 0.6-1.1 points of premium less than market (t 4-11); it did not rescue this config (F2 = F1 with that entry also failed)"
+  },
+  "exit": {
+    "premium_target_pct": 100,
+    "premium_stop_pct": null,
+    "underlying_stop_atr": null,
+    "time_exit_et": "15:50",
+    "rule": "sell when the option's 1-min bar closes at >= 2.0x the entry mid; otherwise sell at 15:50 ET"
+  },
+  "max_alerts_per_day": 3,
+  "max_alerts_per_name_per_day": 1,
+  "alert_cap_rule": "first 3 qualifying signals by time (ties: SPY, QQQ, IWM first); the backtest had no cap and averaged 2.0-2.7 signals a day",
+  "skip_days": ["13:00 early-close sessions"],
+  "alternate_watch_candidate": {
+    "source_config": "F5",
+    "why_listed": "closest to break-even on both holdouts (CHECK +1.0% t 0.39, T2 -0.9% t -0.24; win rate 61-63%; green days 52-53%) but its gap vs random was +3.3 pts (t 1.09) on CHECK and -3.3 pts (t -0.71) on T2; CHECK best day = 47% of its total gain",
+    "signal": "first 1-min close above (long) / below (short) the 09:30-09:45 high / low after being inside it, decision 10:00-10:29 ET",
+    "contract": "0 DTE (same-day expiry; skip names with none listed), |delta| 0.5",
+    "entry": "market, minutes t..t+2",
+    "exit": "sell when the option's 1-min bar closes >= 1.5x entry mid (+50%); otherwise 15:50 ET",
+    "max_alerts_per_day": 3
+  },
+  "costs_assumed": "half the measured spread x1.5 each side (x2.25 on entries before 10:00) + $0.05/contract/side; spreads = median of live snapshots 2026-12-02 11:03/12:00/13:00 ET",
+  "disclaimer": "Educational only - not financial advice."
+}
