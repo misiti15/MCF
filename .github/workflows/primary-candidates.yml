@@ -1,0 +1,52 @@
+# Primary candidates card (owner 2026-12-02): after the close, rebuilds docs/live/primary_candidates.json from every
+# account journal (read-only copies of the mcf-data* state branches) with mcf/report/primary_candidates.py and commits it.
+# REPORT ONLY - no order, setup, exit or trading config is read for trading or written. The dashboard adds the running
+# session live from each account's status.json between runs. Educational only - not financial advice.
+name: primary-candidates
+
+on:
+  schedule:
+    - cron: "55 21 * * 1-5"      # 16:55 ET during EST, 17:55 ET during EDT (after the EOD reports)
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "last closed session YYYY-MM-DD; empty = latest session in the journals"
+        default: ""
+
+permissions:
+  contents: write     # docs/live/primary_candidates.json only
+
+concurrency:
+  group: mcf-primary-candidates
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -e .
+      - name: Account journals (read-only refs)
+        run: |
+          for b in mcf-data mcf-data-testing mcf-data-testing2 mcf-data-explore1 mcf-data-livelab mcf-data-testingd \
+                   mcf-data-testinge mcf-data-testingf mcf-data-gen mcf-data-graveyard; do
+            git fetch -q --depth 1 origin "+$b:refs/remotes/origin/$b" || echo "::warning::$b not fetched"
+          done
+      - name: Build docs/live/primary_candidates.json
+        run: python -m mcf.report.primary_candidates ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
+      - name: Save
+        run: |
+          git config user.name mcf-bot; git config user.email mcf-bot@users.noreply.github.com
+          git add docs/live/primary_candidates.json
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -q -m "primary candidates: nightly card (report only)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && exit 0
+            git rebase --abort 2> /dev/null || true; sleep 10
+          done
+          echo "::warning::not pushed - the next run rebuilds it"
