@@ -1,6 +1,8 @@
 {
   "_doc": "Options WATCH alert rule (mcf/options/watch.py, docs/OPTIONS_WATCH.md). INTERIM rule of 2026-12-02: swap this file for the research spec (same keys) - no code change needed. Emails only, no orders. Unvalidated research watch alert - not a trade signal. Educational only - not financial advice.",
   "rule_version": "interim-2026-12-02",
+  "_email_doc": "Owner 2026-12-02: 'Turn on the options alert emails only'. true = the options-watch alert emails and the eod recap send even while the global pause report.email_enabled: false (config/default.yaml, owner 2026-10-27) holds every other MCF email; false = the global pause applies. Keep this key when swapping in the research spec.",
+  "email_enabled": true,
   "window_et": ["09:44", "12:05"],
   "core": ["SPY", "QQQ", "IWM", "NVDA", "TSLA", "AAPL", "AMZN", "META", "MSFT", "GOOGL", "AMD"],
   "etfs": ["SPY", "QQQ", "IWM", "DIA", "SMH", "XLK", "XLF", "XLE", "GLD", "TLT"],

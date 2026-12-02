@@ -79,9 +79,21 @@ This is a **watch alert only**:
    - At most 3 alert emails per day.
    - Names that fire in the same run share one email (up to 6 names, strongest |S| first).
    - Names past the cap are still logged (`emailed: false`), so they can be judged too.
-6. **Email pause.** Emails go through `mcf.report.brief.send_email`, which honours `report.email_enabled: false` in
-   `config/default.yaml`. While that pause is on, alerts and outcomes are still logged with `email_status: paused`,
-   and nothing is sent.
+6. **Email switch (owner 2026-12-02: "Turn on the options alert emails only").**
+   - `"email_enabled": true` in `config/options_watch.json` turns on the options-watch alert emails and the eod recap
+     (effective session 2026-12-03).
+   - It works even while the global pause `report.email_enabled: false` in `config/default.yaml` (owner 2026-10-27)
+     is on. That pause stays in force for every other MCF email: the EOD report, the brief, the long-hold daily email
+     and the runner alerts are still held.
+   - Only the options watch can pass the pause (`watch.email_gate`, then `brief.send_email(..., pause_exempt=True)`).
+     `tests/test_email_pause.py` fails if any other sender does.
+   - With `email_enabled: false` (or the key missing), the global pause applies again. Alerts and outcomes are then
+     still logged with `email_status: paused`, and nothing is sent.
+   - The 3-emails-per-day cap, the one-alert-per-name dedupe, the one recap per day and the disclaimer are unchanged.
+   - Every run logs one line: `options-watch email gate: open for the options watch only ...; SMTP secrets present`.
+     A dry run (`--dry-run`, the workflow_dispatch default) also prints `WOULD SEND` or `would NOT send` above the
+     email text.
+   - Keep the `email_enabled` key when swapping in the research spec.
 
 ## Outcomes (eod)
 
@@ -99,7 +111,7 @@ For every alert of the day, the eod job records:
   - the option price when the plan's stop or target hit.
 
 The rows go to `outcomes/<day>.jsonl` and to the cumulative `outcomes.csv`. On days with alerts, one recap email is
-sent (`alerts.recap_email`), subject to the same pause.
+sent (`alerts.recap_email`), under the same options-watch email switch (item 6).
 
 ## Swapping in the research spec
 
