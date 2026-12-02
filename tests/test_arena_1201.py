@@ -83,7 +83,11 @@ def test_map_moves_and_assignments_labels(monkeypatch):
             seen[k] = a
     asg = json.loads((ROOT / "docs/live/assignments.json").read_text())
     assert asg["labels"]["primary"] == "Testing H" and asg["labels"]["testing"] == "Testing G"
-    assert asg["asof_session"] == "2026-12-02" and len(asg["last_change"]["changes"]) == 26
+    # 26 = the ARENA-MAP moves; SR1202 (2026-12-02 pre-open, 3 new SR- setups) is the latest change list since
+    assert asg["asof_session"] == "2026-12-02" and (len(asg["last_change"]["changes"]) == 26
+                                                    or {c["setup"] for c in asg["last_change"]["changes"]}
+                                                    == {"SR-R10F-inplay-momentum-1100", "SR-R9D-inplay-sectorstrength-1130",
+                                                        "SR-R9F-inplay-momentum-vote"})
 
 
 def test_top30_first_in_line(monkeypatch):

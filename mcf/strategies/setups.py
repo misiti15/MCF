@@ -644,6 +644,9 @@ REGISTRY[IndexDipBounce.name] = IndexDipBounce
 from .beginner_setups import BEGINNER_REGISTRY  # noqa: E402  beginner_1120 (owner BEG-ORB / BEG-GNG 2026-11-20)
 
 REGISTRY.update(BEGINNER_REGISTRY)
+from .steady_research import SR_REGISTRY  # noqa: E402  steady_1201 research near-misses (owner 2026-12-02, SR- setups)
+
+REGISTRY.update(SR_REGISTRY)
 
 
 def _build_one(name: str, params: dict, cfg: dict, top_n: int) -> Strategy | None:

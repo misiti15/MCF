@@ -1786,6 +1786,8 @@ window.MCF_SHADOW = (() => {
     const th = COLS.map(([k, h]) => `<th class="${LEFT.has(k) ? "l" : ""}${BAND[k] ? " bd-" + BAND[k] : ""}${RGRP.has(k) ? " rgrp" : ""}${k === "total_r" ? " rg0" : k === "exmkt_r" ? " rg9" : ""}${sortK === k ? " sorted" : ""}" data-k="${k}"${TIP[k] ? ` title="${e(TIP[k])}"` : ""}>${h}${sortK === k ? (sortD > 0 ? " ▲" : " ▼") : ""}</th>`).join("");
     const td = x => {
       const chips = (x.former_primary ? ' <span class="chip" title="Was in the primary account">ex-primary</span>' : "") +
+        // owner 2026-12-02: SR- setups are research-sourced near-misses (setup_names.json tag / source), labelled wherever they show
+        ((NM[x.setup] || {}).tag === "RESEARCH" ? ` <span class="chip" style="color:var(--warn,#b45309);border-color:currentColor" title="${e("research-sourced: " + ((NM[x.setup] || {}).source || "research") + " - near-miss that did NOT pass the research bar; owner-directed live paper test")}">RESEARCH</span>` : "") +
         (x.split ? ` <span class="chip" title="${e(Object.entries(x.split).map(([k, v]) => `${(ACC[k] || [k])[0]}: ticker half ${v.part} of ${v.of}`).join("; "))}">split copies</span>` : "") +
         (!x.live ? ' <span class="chip" title="Not enabled in this account now; past trades only">off</span>' : "") +
         // GY-ARCHIVE-20 / REPS2-LANE (owner 2026-11-18): one short tag each from assignments.json, no new column

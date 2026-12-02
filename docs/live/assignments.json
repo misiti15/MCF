@@ -137,6 +137,7 @@
    "NM-RWR3-ns3-qqqup-early-short",
    "RW3-gapdn-rsi5pop-flowsell-short-FD-WB4",
    "RW6-ns2-up3-short-FD",
+   "SR-R9D-inplay-sectorstrength-1130",
    "ST5-pdbrkup-short-mid-t05s1-FD",
    "ST6-volspikeup-short-mid-t1s1-FD",
    "ULT-22-wb4-wide-etf-long",
@@ -158,6 +159,7 @@
    "NM1-cwt09-g10-vwaploss-short",
    "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230",
    "RW6G1-ns2-up3-vwap2sd-short",
+   "SR-R10F-inplay-momentum-1100",
    "ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD",
    "ST8-volspikedn-long-pm-t1s1-FD",
    "ULT-09-failed-vwap-reclaim-short"
@@ -180,6 +182,7 @@
    "NS4-pm-vwap-reclaim-oversold-short",
    "RW1-gapdn-bounce-flowsell-short-FD-WB3",
    "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4",
+   "SR-R9F-inplay-momentum-vote",
    "ULT-HV2-shock-snap-etf-long-K"
   ],
   "testinge": [
@@ -2768,6 +2771,27 @@
    "since": "2026-11-16 22:21 ET",
    "from": null
   },
+  "SR-R10F-inplay-momentum-1100": {
+   "accounts": [
+    "explore1"
+   ],
+   "since": "2026-12-02 08:06 ET",
+   "from": null
+  },
+  "SR-R9D-inplay-sectorstrength-1130": {
+   "accounts": [
+    "livelab"
+   ],
+   "since": "2026-12-02 08:06 ET",
+   "from": null
+  },
+  "SR-R9F-inplay-momentum-vote": {
+   "accounts": [
+    "testingd"
+   ],
+   "since": "2026-12-02 08:06 ET",
+   "from": null
+  },
   "ST1-ordn-long-pm-t05s1-FD": {
    "accounts": [
     "graveyard"
@@ -3071,240 +3095,27 @@
   }
  },
  "last_change": {
-  "at": "2026-12-01 16:05 ET",
+  "at": "2026-12-02 08:06 ET",
   "changes": [
    {
-    "setup": "CWT04-backside-vwaptest-a25-short",
-    "from": [
-     "testingd"
-    ],
+    "setup": "SR-R10F-inplay-momentum-1100",
+    "from": [],
     "to": [
-     "testing"
-    ]
-   },
-   {
-    "setup": "CWT05-flush-m05-v5-long",
-    "from": [
      "explore1"
-    ],
-    "to": [
-     "primary"
     ]
    },
    {
-    "setup": "CWT09-gapdn-bounce-g10-lowerhalf-short",
-    "from": [
-     "testing"
-    ],
+    "setup": "SR-R9D-inplay-sectorstrength-1130",
+    "from": [],
     "to": [
-     "testing2"
-    ]
-   },
-   {
-    "setup": "CWT14-failbrk-pdl-p10-lowvol-long-WB3",
-    "from": [
-     "testingf"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "ETFDISP-late-dip-hidisp-long",
-    "from": [
-     "testingd"
-    ],
-    "to": [
-     "testing"
-    ]
-   },
-   {
-    "setup": "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long",
-    "from": [
-     "testing2"
-    ],
-    "to": [
-     "testing"
-    ]
-   },
-   {
-    "setup": "GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long",
-    "from": [
-     "testinge"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short",
-    "from": [
-     "testingd"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "from": [
-     "testingd"
-    ],
-    "to": [
-     "testingf"
-    ]
-   },
-   {
-    "setup": "GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short",
-    "from": [
-     "testinge"
-    ],
-    "to": [
-     "testing"
-    ]
-   },
-   {
-    "setup": "GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short",
-    "from": [
-     "explore1"
-    ],
-    "to": [
-     "testing"
-    ]
-   },
-   {
-    "setup": "GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long",
-    "from": [
-     "explore1"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long",
-    "from": [
-     "testingf"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
-    "from": [
-     "testingf"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "IDX2-spy075-0945-3x-trail",
-    "from": [
-     "testingd"
-    ],
-    "to": [
-     "testing"
-    ]
-   },
-   {
-    "setup": "L3-gap-slope-fromopen-FD-RQa-1230",
-    "from": [
-     "testingf"
-    ],
-    "to": [
-     "testingd"
-    ]
-   },
-   {
-    "setup": "L3-gap-slope-lowdist-FD",
-    "from": [
-     "testing"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "MF2-open-rsimidhi-flowsell-FD-WB3",
-    "from": [
-     "testing2"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "NM-RWN5-ns3-mon-weakrs-short-WB3",
-    "from": [
-     "testinge"
-    ],
-    "to": [
-     "testing"
-    ]
-   },
-   {
-    "setup": "ST3-rsi5up-short-pm-t1s1-FD",
-    "from": [
-     "explore1"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "ST7-rsi50dn-long-pm-t1s1-FD",
-    "from": [
-     "testing"
-    ],
-    "to": [
-     "testing2"
-    ]
-   },
-   {
-    "setup": "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
-    "from": [
      "livelab"
-    ],
-    "to": [
-     "testing"
     ]
    },
    {
-    "setup": "ULT-05-withgap-cont-long",
-    "from": [
-     "testinge"
-    ],
+    "setup": "SR-R9F-inplay-momentum-vote",
+    "from": [],
     "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "ULT-13-st7-sharp-long",
-    "from": [
-     "testing2"
-    ],
-    "to": [
-     "testing"
-    ]
-   },
-   {
-    "setup": "ULT-14-snap-long",
-    "from": [
-     "testingf"
-    ],
-    "to": [
-     "primary"
-    ]
-   },
-   {
-    "setup": "ULT-HV1-etf-late-pop-fade-short-X",
-    "from": [
-     "testing2"
-    ],
-    "to": [
-     "testing"
+     "testingd"
     ]
    }
   ]

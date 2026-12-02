@@ -96,6 +96,8 @@ GYH_V1 = {k: a for k, a in FR_OUT.items() if k in ("CWT13-vwapstretch-z075-long"
 from tests.test_ult1119_deploy import ULT_1120  # noqa: E402  ultimate_1119 admissions, effective 2026-11-20
 from tests.test_beg1120_deploy import BEG_1123  # noqa: E402  beginner_1120 admissions, effective 2026-11-23
 from tests.test_remedyq_1120 import COPIES as RQ_1123  # noqa: E402  Remedy-Q (a) copies, effective 2026-11-23
+# SR- research near-misses (owner-directed 2026-12-02; ledger 2026-12-02-sr-steady1201-live-test)
+SR_1202 = {"SR-R10F-inplay-momentum-1100": "explore1", "SR-R9D-inplay-sectorstrength-1130": "livelab"}
 # ROT block 2 (2026-11-19, from session 2026-11-20): arena moves, setup -> (from key, to key)
 _KEY = {"Testing A": "testing2", "Testing B": "explore1", "Testing C": "livelab", "Testing D": "testingd", "Testing E": "testinge",
         "Testing F": "testingf", "Setup Generator": "gen"}
@@ -146,6 +148,7 @@ def test_moves_are_moves(monkeypatch):
         want = want | {k for k, a in BEG_1123.items() if a == acct}
         want = want | {k for k, (_, a) in RQ_1123.items() if a == acct}
         want = _rotb3(want - set(FR_OUT), acct)
+        want = want | {k for k, a in SR_1202.items() if a == acct}
         cfg = _cfg(monkeypatch, acct)
         assert _on(cfg) == want, acct
         assert sorted(cfg["live"]["setup_order"]) == sorted(want), acct      # every setup has a priority
@@ -195,7 +198,7 @@ def test_assignments_and_ledger():
     d = json.loads((ROOT / "docs/live/assignments.json").read_text())
     for acct, base in (("explore1", EXPLORE1), ("livelab", LIVELAB)):
         assert {k for k, a in BEG_1123.items() if a == acct} <= set(d["accounts"][acct]), acct
-        assert set(d["accounts"][acct]) - set(BEG_1123) - set(RQ_1123) == _rotb3(_rot2((base | {k for k, a in FROM_GY.items() if a == acct}
+        assert set(d["accounts"][acct]) - set(BEG_1123) - set(RQ_1123) - set(SR_1202) == _rotb3(_rot2((base | {k for k, a in FROM_GY.items() if a == acct}
                                              | {k for k, a in FROM_GEN.items() if a == acct}
                                              | {k for k, a in WB_1116.items() if a == acct}) - set(C3_OUT)
                                             | {k for k, a in C3_IN.items() if a == acct}

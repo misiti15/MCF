@@ -62,6 +62,7 @@ live:
     - NS4-pm-vwap-reclaim-oversold-short   # 16 traded sessions / 52 trades (live, all accounts, to 11-19)
     - CWT14-failbrk-orl-p10-long-WB5   # workbench copy, owner 2026-11-16 "CWT14 WB5 yes": normal priority, last (~58 trades/session isolated)
     - ULT-HV2-shock-snap-etf-long-K   # NEW 2026-11-20 ultimate_1119 (Tier A); appended last so existing setups keep their priority
+    - SR-R9F-inplay-momentum-vote   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 9 R9F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
 strategies:
   RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB3:
     # Workbench copy of RW5-heat30-flowsell-rsi5pop-gapdn-short-FD (Primary), Mechanic 2026-11-16: + skip when SPY is up > +0.20% since 09:50 + stop cost <= 0.15R + window from 10:15;
@@ -1423,4 +1424,21 @@ strategies:
     scale_out_r: null
     remedy_q: (a) no new entries after 12:30 ET; parent L3-gap-slope-fromopen-FD (Primary)
     tags: [remedy_q, Remedy-Q, workbench, 'parent:L3-gap-slope-fromopen-FD']
+  SR-R9F-inplay-momentum-vote:
+    # SOURCED FROM RESEARCH (steady_1201, round 9 R9F): near-miss that did NOT pass the research bar (strict 0/7, SOLID 0/5 on CHECK
+    # and T2); owner-directed live paper test (Phillip 2026-12-02 ~07:50 ET: "put in the top 3 setups that came from research
+    # and clearly label them ... Put those 3 into testing arenas now"). New setup, 0 live reps; no MCF parent.
+    # Rule: top 20 names by |gap|; decisions every 15 minutes 10:30..13:30; the first one where all 6 votes (gap, VWAP side,
+    # OR break, RS vs SPY, RS vs sector, EMA20 vs EMA60) agree; that side; market entry; hold to 15:55; hard stop sigma30 x
+    # sqrt(minutes to 15:55); one trade per name a day.
+    # Backtest (research, real NBBO fills, costs in; R in research units w = 2 sigma30 sqrt(H)):
+    #   CHECK n 2,347: LIVE-L -0.046R (t -2.84), P11-hi -0.033R (t -2.03); green days 37 % / 39 %; avg R w/o best day -0.051 / -0.038
+    #   T2    n 3,463: LIVE-L -0.033R (t -3.52), P11-hi -0.027R (t -2.89); green days 44 % / 45 %; avg R w/o best day -0.035 / -0.029
+    # Configurations tried: round 9 7,170; cumulative steady_1201 about 3,133,615. Port differences (universe, sector ETF by today's
+    # 1-minute returns, beta 1, 0.5-unit hard stop -> 1 MCF R = 0.5 research R unit): mcf/strategies/steady_research.py docstring
+    # and ledger 2026-12-02-sr-steady1201-live-test. Placed in Testing D: the busiest of the three (~7 trades/session) goes to a full-universe testing account with no in-play ORB / gap-and-go setup (Testing F holds BEG-ORB on the same kind of names; Testing A has a top-N universe cap and runs lab setups only).
+    enabled: true
+    class: sr_r9f
+    scale_out_r: null
+    tags: [steady_1201, RESEARCH, "research near-miss (did not pass)", "owner-directed 2026-12-02"]
 shadow_setups: []
