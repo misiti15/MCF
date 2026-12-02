@@ -98,7 +98,7 @@ locked block 2024-11-01..2025-02-28 is dropped in the loader and asserted absent
 | Area | Files |
 |---|---|
 | Data and inputs | `ncommon.py`, `mats.py`, `build_daily.py`, `univ.py` → `out/universe_monthly.csv`, `fetch_tail.py`, `prep.py` |
-| Event tables | `gen_events.py` (family E, gitignored), `gen_fixed.py` (family X) |
+| Event tables | `gen_events.py` (family E), `gen_fixed.py` (family X) |
 | Library | `evlib.py` (costs, netting, statistics) |
 | FIT scans and searches | `scan1-7.py`, `search.py`, `search2.py` → `out/search*_count_*.json`, `out/search2_top_*.csv` |
 | Scoring | `score.py` → `out/results.json`, `misses.py` → `out/misses.md` |
