@@ -136,6 +136,12 @@ live:
     - GEN-261019-07-VolRatioge2-UpWickge0p59-DayRngVsPrevge1p5-LATE-SPYgt0p5-t05s1-long   # moved in 2026-11-25 (ROT-B3 FOOTRACE-EXIT + Graveyard floor; to 11-25: 48 tr, 4/28 traded/active days, -9.4R, avg -0.196, w/o best day -0.441); appended last
     - GEN-261019-06-VWAPxUp-EMAdiffge0p29-PM-SPYgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 FOOTRACE-EXIT; to 11-25: 36 tr, 5/28 traded/active days, -9.2R, avg -0.257, w/o best day -0.280); appended last
     - GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long   # moved in 2026-11-27 (FOOTRACE-EXIT; to 11-27: 129 tr, 21 active days, -11.8R, avg -0.092, w/o best day -0.456, day t -1.71); appended last
+    - NS3-failed-vwap-reclaim-short   # moved in 2026-12-02 (ROT-B4 Graveyard floor; to 12-02: 166 tr, 21/39 traded/active days, -30.7R, avg -0.185, shrunk -0.165, w/o best day -0.295, last-5 -0.133); appended last
+    - GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short   # moved in 2026-12-02 (ROT-B4 Graveyard floor; GEN, owner pre-consent 2026-11-25; to 12-02: 52 tr, 14/29 traded/active days, -21.5R, avg -0.414, shrunk -0.299, w/o best day -0.469, last-5 -0.461); appended last
+    - MF1-945-flowsell-vwapup   # moved in 2026-12-02 (ROT-B4 Graveyard floor; to 12-02: 43 tr, 22/39 traded/active days, -11.4R, avg -0.266, shrunk -0.182, w/o best day -0.407, last-5 -0.140); appended last
+    - L3-gap-slope-rsi5hi-FD   # moved in 2026-12-02 (ROT-B4 Graveyard floor; to 12-02: 551 tr, 31/37 traded/active days, -208.8R, avg -0.379, shrunk -0.366, w/o best day -0.433, last-5 -0.674); appended last
+    - RW1-gapdn-bounce-flowsell-short-FD   # moved in 2026-12-02 (ROT-B4 Graveyard floor; to 12-02: 349 tr, 36/37 traded/active days, -37.8R, avg -0.108, shrunk -0.103, w/o best day -0.142, last-5 -0.534); appended last
+    - L3-gap-slope-lowdist-FD   # moved in 2026-12-02 (ROT-B4 Graveyard floor; to 12-02: 316 tr, 25/37 traded/active days, -124.1R, avg -0.393, shrunk -0.369, w/o best day -0.501, last-5 -0.718); appended last
 strategies:
   # ---- from Testing 2 (there since 2026-10-20, moved from Testing 1)
   heat_fade_long:   # ex-primary "Midday Gap-Up Dip Buy" (default.yaml block, enabled here)
@@ -3677,5 +3683,150 @@ strategies:
         max_overlap: 0.292
         overlap_with: GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short
         n_tried_in_run: 3000
+  NS3-failed-vwap-reclaim-short:   # moved from Testing E 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
+    enabled: true   # ROT-B4 Graveyard floor: block copied unchanged from Testing E (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 166 tr, 21 traded / 39 active days, -30.7R, avg -0.185, shrunk -0.165, w/o best day -0.295 (best-day share n/a), w/o top 2 -0.383, day t -1.51, last-5 -0.133; 12-02 alone +0.0R
+    type: lab
+    module: research/owner1008/NS3-failed-vwap-reclaim-short.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1130
+    scale_out_r: null
+    former_primary:
+      demoted: '2026-10-14'
+      first_testing_session: '2026-10-15'
+      review_after_sessions: 10
+    tags:
+    - graveyard
+    - moved from Testing E 2026-12-02 (ROT-B4 Graveyard floor)
+  GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short:   # moved from Testing C 2026-12-02 after the close (ROT-B4 Graveyard floor; GEN, owner pre-consent 2026-11-25); from session 2026-12-03
+    enabled: true   # ROT-B4 Graveyard floor; GEN, owner pre-consent 2026-11-25: block copied unchanged from Testing C (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 52 tr, 14 traded / 29 active days, -21.5R, avg -0.414, shrunk -0.299, w/o best day -0.469 (best-day share n/a), w/o top 2 -0.513, day t +0.08, last-5 -0.461; 12-02 alone -1.3R
+    type: lab
+    module: research/generator/modules/GEN-261022-04-rsi2-lo-open-short.py
+    context:
+    - breadth
+    min_adv: 20000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing C 2026-12-02 (ROT-B4 Graveyard floor)
+    - generated
+    - gen-2026-10-22
+    gen:
+      date: '2026-10-22'
+      spec:
+        side: short
+        window: OPEN
+        geom: t1s1
+        min_adv: 20000000.0
+        conds:
+        - - breadth
+          - <
+          - 0.5
+        - - eff6
+          - '>='
+          - 0.83
+        - - rsi2
+          - <=
+          - 0.0
+        - - sma20_dist_pct
+          - '>='
+          - 0.59
+      key: 787a058bd729465c
+      screen:
+        train:
+          n: 447
+          exp_r: 0.0824
+          t: 0.39
+          win: 0.591
+          days: 102
+        valid:
+          n: 458
+          exp_r: 0.0164
+          t: 0.17
+          win: 0.544
+          days: 93
+        all:
+          n: 905
+          exp_r: 0.049
+          t: 0.41
+          win: 0.567
+          days: 195
+        per_day: 2.124
+        per_day_valid: 2.385
+        exp_up: -0.5432
+        exp_down: 0.1878
+        exp_flat: 0.1378
+        excess_train: 0.0454
+        excess_valid: 0.0615
+        tier1: true
+        score: 0.42
+        max_overlap: 0.3
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  MF1-945-flowsell-vwapup:   # moved from Testing F 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
+    enabled: true   # ROT-B4 Graveyard floor: block copied unchanged from Testing F (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 43 tr, 22 traded / 39 active days, -11.4R, avg -0.266, shrunk -0.182, w/o best day -0.407 (best-day share n/a), w/o top 2 -0.466, day t -0.03, last-5 -0.140; 12-02 alone +0.0R
+    type: lab
+    module: research/primitives/marcoflow/MF-945-flowsell-vwapup.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1030
+    scale_out_r: null
+    former_primary:
+      demoted: '2026-10-25'
+      first_testing_session: '2026-10-26'
+      review_after_sessions: 10
+    tags:
+    - graveyard
+    - moved from Testing F 2026-12-02 (ROT-B4 Graveyard floor)
+  L3-gap-slope-rsi5hi-FD:   # moved from Testing G 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
+    enabled: true   # ROT-B4 Graveyard floor: block copied unchanged from Testing G (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 551 tr, 31 traded / 37 active days, -208.8R, avg -0.379, shrunk -0.366, w/o best day -0.433 (best-day share n/a), w/o top 2 -0.464, day t -1.61, last-5 -0.674; 12-02 alone -5.8R
+    refire: true
+    refire_cooldown: 6
+    type: lab
+    module: research/bdi/fullday/L3-gap-slope-rsi5hi-FD.py
+    min_adv: 0
+    window:
+    - 950
+    - 1500
+    prefilter: gap_le:-2.6573517322540283
+    scale_out_r: null
+    former_primary:
+      demoted: '2026-11-10'
+      first_testing_session: '2026-11-11'
+      review_after_sessions: 10
+    tags:
+    - graveyard
+    - moved from Testing G 2026-12-02 (ROT-B4 Graveyard floor)
+  RW1-gapdn-bounce-flowsell-short-FD:   # moved from Testing G 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
+    enabled: true   # ROT-B4 Graveyard floor: block copied unchanged from Testing G (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 349 tr, 36 traded / 37 active days, -37.8R, avg -0.108, shrunk -0.103, w/o best day -0.142 (best-day share n/a), w/o top 2 -0.163, day t -0.58, last-5 -0.534; 12-02 alone -6.1R
+    type: lab
+    module: research/bdi/fullday/RW1-gapdn-bounce-flowsell-short-FD.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing G 2026-12-02 (ROT-B4 Graveyard floor)
+  L3-gap-slope-lowdist-FD:   # moved from Testing H 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
+    enabled: true   # ROT-B4 Graveyard floor: block copied unchanged from Testing H (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 316 tr, 25 traded / 37 active days, -124.1R, avg -0.393, shrunk -0.369, w/o best day -0.501 (best-day share n/a), w/o top 2 -0.555, day t -0.82, last-5 -0.718; 12-02 alone +0.1R
+    type: lab
+    module: research/bdi/fullday/L3-gap-slope-lowdist-FD.py
+    min_adv: 0
+    window:
+    - 950
+    - 1500
+    prefilter: gap_le:-2.6573517322540283
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing H 2026-12-02 (ROT-B4 Graveyard floor)
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []

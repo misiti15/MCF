@@ -123,8 +123,15 @@ _AMAP = next(json.loads(x) for x in (ROOT / "research/ledger.jsonl").read_text()
 AMAP = {m.split(":")[0]: tuple(re.findall(r"\((\w+)\)", m)) for m in _AMAP["moves"]}
 
 
+# ROT-B4 arena rotation block 4 (2026-12-02, from session 2026-12-03): setup -> (from key, to key)
+_ROTB4 = next(json.loads(x) for x in (ROOT / "research/ledger.jsonl").read_text().splitlines()
+              if x.strip() and json.loads(x)["id"] == "2026-12-03-rot-b4")
+ROTB4 = {m.split(":")[0]: tuple(re.findall(r"\((\w+)\)", m.split(";")[0])) for m in _ROTB4["moves"]}
+
+
 def _amap(want: set, acct: str) -> set:
-    return (want - {k for k, (f, t) in AMAP.items() if f == acct}) | {k for k, (f, t) in AMAP.items() if t == acct}
+    want = (want - {k for k, (f, t) in AMAP.items() if f == acct}) | {k for k, (f, t) in AMAP.items() if t == acct}
+    return (want - {k for k, (f, t) in ROTB4.items() if f == acct}) | {k for k, (f, t) in ROTB4.items() if t == acct}
 
 
 def _rot2(want: set, acct: str) -> set:
@@ -157,10 +164,12 @@ def test_moves_are_moves(monkeypatch):
         cfg = _cfg(monkeypatch, acct)
         back = TO_ONDECK - {k for k, (f, t) in ROTB3.items() if f == "testing"} if acct == "testing" else set()   # On Deck from 2026-11-12 (ROT-B3 OD-OUT 11-27)
         back -= {k for k, (f, t) in AMAP.items() if f == acct}                     # ARENA-MAP 2026-12-02: moved on
+        back -= {k for k, (f, t) in ROTB4.items() if f == acct}                    # ROT-B4 2026-12-03: moved on
         guests = {k for k, v in cfg["strategies"].items() if isinstance(v, dict) and v.get("guest")}   # GY-BENCH 11-18..11-24
         gyh = set(GYH_V1) if acct == "graveyard" else set()                      # GYH V1 2026-11-25: Graveyard floor moves
         gyh |= {k for k, (f, t) in ROTB3.items() if t == acct}                     # ROT-B3 2026-11-25: moves into this account
         gyh |= {k for k, (f, t) in AMAP.items() if t == acct}                      # ARENA-MAP 2026-12-02: moves into this account
+        gyh |= {k for k, (f, t) in ROTB4.items() if t == acct}                     # ROT-B4 2026-12-03: moves into this account
         assert not (_on(cfg) & (MOVED_X1 | MOVED_LL) - back - guests - gyh), acct     # switched off where they came from
         assert not (set(cfg["live"]["setup_order"]) & (MOVED_X1 | MOVED_LL) - back - guests - gyh), acct
         assert back <= _on(cfg), acct

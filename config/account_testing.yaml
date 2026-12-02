@@ -63,9 +63,7 @@ live:
     - CWT09-gapdn-vwaploss-g10-short   # 9 traded sessions to 11-11
     - NM-HL-T75-pm-long   # 11 traded sessions to 11-11
     - NS1-rsidip-rsi5pop-long   # 11 traded sessions to 11-11
-    - L3-gap-slope-rsi5hi-FD   # 18 traded sessions to 11-11
     - orb20_a   # 18 traded sessions to 11-11
-    - RW1-gapdn-bounce-flowsell-short-FD   # 22 traded sessions to 11-11
     - NS5-sma50-flush-oversold-long   # from Primary 2026-11-18 (C3-NS5); 17 traded sessions in Primary
     - CWT04-backside-vwaptest-a25-short   # ARENA-MAP from testingd (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - ETFDISP-late-dip-hidisp-long   # ARENA-MAP from testingd (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
@@ -75,6 +73,8 @@ live:
     - IDX2-spy075-0945-3x-trail   # ARENA-MAP from testingd (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - ULT-13-st7-sharp-long   # ARENA-MAP from testing2 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - ULT-HV1-etf-late-pop-fade-short-X   # ARENA-MAP from testing2 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short   # moved in 2026-12-02 (ROT-B4 rebalance + contender spread; to 12-02: 295 tr, 12/24 traded/active days, +32.6R, avg +0.111, shrunk +0.104, w/o best day +0.042, last-5 +0.223); appended last
+    - GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long   # moved in 2026-12-02 (ROT-B4 rebalance; to 12-02: 169 tr, 13/28 traded/active days, +55.3R, avg +0.327, shrunk +0.293, w/o best day -0.294, last-5 +0.664); appended last
 strategies:
   # ---- Index open-dip bounce V1: QQQ down >= 1.0% from the open by 09:55 (owner 2026-10-15, research/bdi/idxdip1015). Long only.
   IDX1-qqq100-0955-TQQQ-trail:
@@ -341,7 +341,7 @@ strategies:
   L3-gap-slope-rsi5hi-FD:
     refire: true             # owner 2026-10-14 option B (research/bdi/refire1014)
     refire_cooldown: 6
-    enabled: true   # from Primary 2026-11-10 (owner Team yes 2026-11-10, TEAM-6; from session 2026-11-11) (Primary from 2026-10-30; was Testing 2)
+    enabled: false   # moved to Graveyard 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
     former_primary: {demoted: "2026-11-10", first_testing_session: "2026-11-11", review_after_sessions: 10}
     type: lab
     module: research/bdi/fullday/L3-gap-slope-rsi5hi-FD.py
@@ -491,7 +491,7 @@ strategies:
     scale_out_r: null
   # from RW1-gapdn-bounce-flowsell-short (testing; source window 950-1100); ~17.54/day full-day [timeofday results.csv full, exp -0.046R]
   RW1-gapdn-bounce-flowsell-short-FD:   # moved from Testing A 2026-11-11 after the close (ONDECK OD-IN); from session 2026-11-12
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
     type: lab
     module: research/bdi/fullday/RW1-gapdn-bounce-flowsell-short-FD.py
     min_adv: 95000000
@@ -867,4 +867,137 @@ strategies:
     time_stop_min_r: 99
     scale_out_r: null
     tags: [ultimate_1119, tierB, 'parent:NM-ETF-late-dip / WB4 (mirror, short']
+  GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short:   # moved from Testing D 2026-12-02 after the close (ROT-B4 rebalance + contender spread); from session 2026-12-03
+    enabled: true   # ROT-B4 rebalance + contender spread: block copied unchanged from Testing D (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 295 tr, 12 traded / 24 active days, +32.6R, avg +0.111, shrunk +0.104, w/o best day +0.042 (best-day share 67%), w/o top 2 +0.007, day t +1.23, last-5 +0.223; 12-02 alone +0.0R
+    type: lab
+    module: research/generator/modules/GEN-261029-06-emadchg-hi-late-short.py
+    context:
+    - qqq_fo
+    min_adv: 20000000
+    window:
+    - 1400
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-10-29
+    gen:
+      date: '2026-10-29'
+      spec:
+        side: short
+        window: LATE
+        geom: t1s1
+        min_adv: 20000000.0
+        conds:
+        - - day_vs_prev_range
+          - <=
+          - 0.61
+        - - emaDiff_chg3
+          - '>='
+          - 0.092
+        - - qqq_fo
+          - <
+          - -0.3
+      key: 9495d66391e91b79
+      screen:
+        train:
+          n: 3811
+          exp_r: 0.0469
+          t: 0.43
+          win: 0.522
+          days: 91
+        valid:
+          n: 2792
+          exp_r: 0.0516
+          t: 0.96
+          win: 0.549
+          days: 82
+        all:
+          n: 6603
+          exp_r: 0.0489
+          t: 0.73
+          win: 0.533
+          days: 173
+        per_day: 15.5
+        per_day_valid: 14.542
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.2383
+        exp_down: 0.1246
+        exp_flat: -0.0605
+        excess_train: 0.0078
+        excess_valid: 0.0363
+        tier1: true
+        score: 0.68
+        max_overlap: 0.537
+        overlap_with: GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short
+        n_tried_in_run: 3000
+  GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long:   # moved from Testing A 2026-12-02 after the close (ROT-B4 rebalance); from session 2026-12-03
+    enabled: true   # ROT-B4 rebalance: block copied unchanged from Testing A (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 169 tr, 13 traded / 28 active days, +55.3R, avg +0.327, shrunk +0.293, w/o best day -0.294 (best-day share 164%), w/o top 2 -0.332, day t -0.53, last-5 +0.664; 12-02 alone +0.0R
+    type: lab
+    module: research/generator/modules/GEN-261023-07-rsislope-hi-lunch-long.py
+    context:
+    - breadth
+    min_adv: 95000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-10-23
+    gen:
+      date: '2026-10-23'
+      spec:
+        side: long
+        window: LUNCH
+        geom: hold
+        min_adv: 95000000.0
+        conds:
+        - - bar_range_atr
+          - '>='
+          - 0.087
+        - - breadth
+          - '>'
+          - 0.7
+        - - rsiSlope
+          - '>='
+          - 9.1
+        - - vwap_cross_n
+          - '>='
+          - 8.0
+      key: 6a5b141929e30c5b
+      screen:
+        train:
+          n: 3238
+          exp_r: 0.2468
+          t: 0.73
+          win: 0.469
+          days: 102
+        valid:
+          n: 2179
+          exp_r: 0.0367
+          t: 0.17
+          win: 0.449
+          days: 62
+        all:
+          n: 5417
+          exp_r: 0.1623
+          t: 0.74
+          win: 0.461
+          days: 164
+        per_day: 12.716
+        per_day_valid: 11.349
+        exp_up: 0.3239
+        exp_down: -0.6562
+        exp_flat: -0.4066
+        excess_train: 0.0489
+        excess_valid: 0.0203
+        tier1: true
+        score: 0.42
+        max_overlap: 0.574
+        overlap_with: 4b56ead1231c9960
+        n_tried_in_run: 3000
 shadow_setups: []
