@@ -206,17 +206,25 @@ say(f"Deflated Sharpe: best daily SR {sr:.3f} ({rows[ib]['combo']}, side {rows[i
 # family stats
 fam_rows = []
 top = log[log.eligible].sort_values("t", ascending=False).head(200)
+if len(top) == 0:   # no eligible combo: descriptive fallback (post-hoc), top 200 by FIT t among >= 3 trades/session
+    top = log[(log.tpd >= 3) & (log.n >= 30)].sort_values("t", ascending=False).head(200)
 for c in COND:
     has = log.conds.str.split("|").apply(lambda z: c in z)
     fam_rows.append({"cond": c, "family": L.FAMILY[c], "n_combos": int(has.sum()),
                      "mean_t_with": float(log.t[has].mean()), "mean_t_without": float(log.t[~has].mean()),
-                     "share_top200_elig": float(top.conds.str.split("|").apply(lambda z: c in z).mean()) if len(top) else np.nan,
+                     "share_top200": float(top.conds.str.split("|").apply(lambda z: c in z).mean()) if len(top) else np.nan,
                      "share_all": float(has.mean())})
-fam = pd.DataFrame(fam_rows).sort_values("share_top200_elig", ascending=False)
+fam = pd.DataFrame(fam_rows).sort_values("share_top200", ascending=False)
 fam.to_csv(OUT + "/condition_importance.csv", index=False)
 say(fam.round(3).to_string(index=False))
 say("by side: eligible", log.groupby("side").eligible.sum().to_dict(), "median t", log.groupby("side").t.median().round(2).to_dict(),
     "share t>0", log.groupby("side").t.apply(lambda z: float((z > 0).mean())).round(3).to_dict())
+hf = log[(log.tpd >= 3) & (log.n >= 30)]
+say("combos with >= 3 trades/session:", len(hf), "max green-day rate", round(float(hf.green.max()), 3) if len(hf) else None,
+    "| combos with green >= 55%:", int((log.green >= 0.55).sum()), "max tpd among them",
+    round(float(log.tpd[log.green >= 0.55].max()), 2) if (log.green >= 0.55).any() else None)
+say("share of configs with FIT avg R > 0:", round(float((log.avg > 0).mean()), 3), "| with t >= 2:", int((log.t >= 2).sum()),
+    "| t >= 3:", int((log.t >= 3).sum()))
 say("t distribution over all configs:", log.t.describe().round(3).to_dict())
 json.dump({"configs": NCONF, "eligible": n_elig, "fit_sessions": ND, "Tmax": Tmax, "p_rc": p_rc, "p_spa": p_spa,
            "dsr": dsr, "best_sr": sr, "sr0": sr0, "finalists": len(F)}, open(OUT + "/search_summary.json", "w"), indent=1)

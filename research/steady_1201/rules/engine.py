@@ -32,5 +32,7 @@ def stats(S, N):
     m = S.sum() / n
     e = S - m * N
     se = np.sqrt((e ** 2).sum()) / n
-    return dict(n=int(n), avg=float(m), t=float(m / se) if se > 0 else np.nan, tpd=float(n / len(S)),
+    # numerical guard (bug fix after run 1): with trades on a single day e == 0 up to rounding and t exploded to 1e16
+    ok = (N > 0).sum() >= 2 and se > 1e-9 * max(1.0, abs(m))
+    return dict(n=int(n), avg=float(m), t=float(m / se) if ok else np.nan, tpd=float(n / len(S)),
                 green=float((S > 0).mean()))
