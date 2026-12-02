@@ -55,7 +55,7 @@ def test_overlay_sizing_and_own_setups_only(monkeypatch, acct):
     # ARENA-1201 U2 (owner 2026-12-01): -2R closed per-setup stop and -20R halt in every non-Graveyard account
     assert a["max_positions_per_strategy"] == 100 and a["max_setup_daily_loss_r"] == 2.0
     t1 = _cfg(monkeypatch, "testing")["account"]
-    assert a["max_daily_loss_r"] == t1["max_daily_loss_r"] == 20                   # was the 300R backstop
+    assert a["max_daily_loss_r"] is t1["max_daily_loss_r"] is None                 # HALT-SCALE-1202 (was 20; 300 before)
     assert a["risk_per_trade_pct"] == 0.125 == t1["risk_per_trade_pct"]            # one size in every testing account
     own = {k for k, v in raw["strategies"].items() if v.get("enabled")}         # moved-out blocks stay listed, switched off
     assert sorted(live["setup_order"]) == sorted(own) and live["scale_out_max_per_day"] == 0 and live["block_twin_same_symbol"] is True   # ARENA-1201 U2: twin block on (Primary's)

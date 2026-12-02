@@ -27,14 +27,18 @@ def _cfg(monkeypatch, acct, asof="2026-12-02"):
 @pytest.mark.parametrize("acct", ARENA)
 def test_one_rulebook_in_every_non_graveyard_account(monkeypatch, acct):
     c = _cfg(monkeypatch, acct)
-    assert {k: c["account"].get(k) for k in U2_ACCOUNT} == U2_ACCOUNT, acct
+    want = {**U2_ACCOUNT, **({} if acct == "gen" else {"max_daily_loss_r": None})}   # HALT-SCALE-1202: no -20R in A-H
+    assert {k: c["account"].get(k) for k in U2_ACCOUNT} == want, acct
     assert {k: c["live"].get(k) for k in U2_LIVE} == U2_LIVE, acct
     assert S.cost_basis(c), acct                                   # LR3: cost-R stops + open marks in the halt
     sv = S.ShockV(c["risk"]["shock_v"], acct)
     assert sv.enabled and sv.thresholds(None) == (16.0, 24.0) and sv.v1_min == 2 and sv.v2_min == 10, acct
     assert S.gate_cost_basis(c, "SHOCK-V", sv.enabled) == (True, None)
-    assert not S.latch_open_on(c)                                  # RULE-STOP "closed": no open-R latch
-    assert not S.ScaledHalt(c["risk"]["scaled_halt"], acct).enabled   # shock-only
+    # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03): Testing A-H latch on closed + open R and use the 2.5R x N
+    # backstop instead of the -20R halt; Gen keeps ARENA's closed latch, -20R halt and shock-only (tests/test_halt_scale_1202.py)
+    hs = acct != "gen"
+    assert S.latch_open_on(c) is hs
+    assert S.ScaledHalt(c["risk"]["scaled_halt"], acct).enabled is hs
     assert c["live"]["burst_max_entries"] == 30 and c["live"]["max_spread_bps"] == 30   # kept as they are
 
 

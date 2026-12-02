@@ -224,10 +224,11 @@ class RiskManager:
             return False, s.halt_reason or "halted"
         if ref_price < self.min_price:
             return False, "price below minimum"
-        if s.realized_r + (s.open_r if self.include_open else 0.0) <= -self.a["max_daily_loss_r"]:
+        lim = self.a.get("max_daily_loss_r")       # null = no fixed account halt (HALT-SCALE-1202: risk.scaled_halt instead)
+        if lim is not None and s.realized_r + (s.open_r if self.include_open else 0.0) <= -float(lim):
             s.halted = True
             return False, "daily loss limit"
-        if self.scaled.enabled and self.scaled_check():        # HS-SCALE (off by default): the earlier of the two fires
+        if self.scaled.enabled and self.scaled_check():        # HS-SCALE (off by default; HALT-SCALE-1202: Testing A-H)
             return False, "scaled loss limit"
         if self.setup_loss_limit is not None or self.setup_loss_limits:
             self.latch_setup_losses()

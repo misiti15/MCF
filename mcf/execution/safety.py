@@ -3,7 +3,8 @@
 None of these ever flattens or closes a lot: each one only blocks NEW entries (or, B8, only logs what it would block).
   LATCH-OPEN  risk.latch_counts_open      per-setup latch counts closed + marked-to-market open R (neveragain_1125 G1-2)
   HS-SCALE    risk.scaled_halt            account no-new-entries halt at closed + open R <= -X,
-                                          X = clip(k x sigma, floor x N, cap x N) (hsscale_1125 SCALED-K4)
+                                          X = clip(k x sigma, floor x N, cap x N) (hsscale_1125 SCALED-K4);
+                                          floor = cap -> X = floor x N (HALT-SCALE-1202: 2.5R x N in Testing A-H)
   SHOCK-V     risk.shock_v                glitch failsafe: closed + open R falls fast -> no new entries + alert (hsscale_1125)
   B8 shadow   risk.netbeta_shadow         net beta-weighted open R per 1% SPY past the budget -> journal tag only
                                           (squeeze_1125 R1-B8)
@@ -91,6 +92,8 @@ class ScaledHalt:
         if self.n <= 0:
             return None, "no setups (N=0)"
         lo, hi = self.floor * self.n, self.cap * self.n
+        if self.floor == self.cap:                   # HALT-SCALE-1202: floor = cap -> a fixed R per setup (sigma unused)
+            return lo, "fixed: floor x N"
         if self.sigma is None:
             return hi, "sigma missing: cap x N"
         return min(max(self.k * self.sigma, lo), hi), "k x sigma clipped"

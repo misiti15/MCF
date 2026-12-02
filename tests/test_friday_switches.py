@@ -18,6 +18,9 @@ ACCTS = ["primary"] + sorted({os.path.basename(p)[len("account_"):-len(".yaml")]
                               for p in glob.glob(os.path.join(ROOT, "config", "account_*.yaml"))} - {"primary"})
 
 
+HALT_SCALE_ACCTS = {"primary", "testing", "testing2", "explore1", "livelab", "testingd", "testinge", "testingf"}
+
+
 def at(s):
     return pd.Timestamp(s, tz=NY)
 
@@ -41,11 +44,14 @@ def test_every_switch_defaults_off_in_every_account(acct, monkeypatch):
     monkeypatch.setenv("MCF_ACCOUNT", acct)
     cfg = load_config()
     rk = cfg["risk"]
-    assert rk["latch_counts_open"] is False
-    for k in ("scaled_halt", "netbeta_shadow"):
-        assert rk[k]["enabled"] is False, k
+    # HALT-SCALE-1202 (owner 2026-12-02; from session 2026-12-03): LATCH-OPEN and the 2.5R x N backstop are ON in the 8
+    # testing accounts (Testing A-H); Gen and the Graveyard keep them off (tests/test_halt_scale_1202.py)
+    on = acct in HALT_SCALE_ACCTS
+    assert rk["latch_counts_open"] is on
+    assert rk["scaled_halt"]["enabled"] is on
+    assert rk["netbeta_shadow"]["enabled"] is False
     rm = RiskManager(cfg, 100000)
-    assert not rm.latch_counts_open and not rm.scaled.enabled
+    assert rm.latch_counts_open is on and rm.scaled.enabled is on
     assert not S.NetBetaShadow(rk["netbeta_shadow"], acct).enabled
     # ARENA-1201 HS-SCALE "shock-only" (owner 2026-12-01; from session 2026-12-02): SHOCK-V on in every non-Graveyard account
     assert S.ShockV(rk["shock_v"], acct).enabled is (acct != "graveyard"), acct
@@ -87,7 +93,7 @@ def test_latch_open_minus_3r_and_other_accounts():
     assert rm.check(_sig(), 50.0) == (True, "ok")         # -2.5 > -3
     rm.state.open_r_by_strategy = {"S1": -2.0}
     assert rm.check(_sig(), 50.0)[1] == "setup daily loss limit (open)"
-    other = _rm({"latch_counts_open": True}, account="testing")   # accounts list = [primary]
+    other = _rm({"latch_counts_open": True}, account="gen")   # HALT-SCALE-1202: list = Testing A-H, not Gen / Graveyard
     assert not other.latch_counts_open
 
 
