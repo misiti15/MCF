@@ -1202,3 +1202,25 @@ GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long:
   side: long
   what: "Buy on the first 5-minute bar closing 13:00-15:00 ET where QQQ's move since its open (%) is above 0.3; closed above the OR high earlier today, now back below = 1; close - session VWAP in daily ATRs >= 0.25 (stocks with 20-day average dollar volume >= $20M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
   generated: "2026-11-25"
+# SR- = sourced from steady_1201 research (near-misses that did NOT pass; owner-directed live paper test 2026-12-02).
+SR-R10F-inplay-momentum-1100:
+  name: 'Research: In-Play Momentum Leader at 11:00 (R10F)'
+  side: both
+  what: 'Sourced from steady_1201 research round 10 (near-miss, did NOT pass the research bar; owner-directed live paper test 2026-12-02). Top 10 stocks by opening gap; at 11:00 the one whose return vs its sector, return since open, VWAP distance and opening-range break all rank strongest the same way (score >= 0.7); market entry, hold to 15:55, hard stop 0.5 research R unit. Backtest R per trade (research R unit, costs in): CHECK -0.021 LIVE-L / -0.008 P11-hi (254 trades); T2 -0.053 LIVE-L / -0.047 P11-hi (391 trades). Green days: CHECK 41% / 43%, T2 42% / 42%.'
+  account: explore1
+  tag: RESEARCH
+  source: steady_1201 research round 10 (R10F)
+SR-R9D-inplay-sectorstrength-1130:
+  name: 'Research: In-Play Sector-Strength Momentum at 11:30 (R9D)'
+  side: both
+  what: 'Sourced from steady_1201 research round 9 (near-miss, did NOT pass the research bar; owner-directed live paper test 2026-12-02). Top 20 stocks by opening gap; at 11:30 the 5 strongest / weakest vs their sector ETF, kept only when 5+ of 6 momentum votes agree; trade that way, hold to 15:55, hard stop 0.5 research R unit. Backtest R per trade (research R unit, costs in): CHECK -0.036 LIVE-L / -0.027 P11-hi (1,180 trades); T2 -0.042 LIVE-L / -0.041 P11-hi (1,876 trades). Green days: CHECK 41% / 42%, T2 42% / 41%.'
+  account: livelab
+  tag: RESEARCH
+  source: steady_1201 research round 9 (R9D)
+SR-R9F-inplay-momentum-vote:
+  name: 'Research: In-Play 6-Vote Momentum (R9F)'
+  side: both
+  what: 'Sourced from steady_1201 research round 9 (near-miss, did NOT pass the research bar; owner-directed live paper test 2026-12-02). Top 20 stocks by opening gap; 10:30-13:30 every 15 minutes, enter the first time all 6 votes agree (gap, VWAP side, opening-range break, vs SPY, vs sector, EMA trend); hold to 15:55, hard stop 0.5 research R unit. Backtest R per trade (research R unit, costs in): CHECK -0.046 LIVE-L / -0.033 P11-hi (2,347 trades); T2 -0.033 LIVE-L / -0.027 P11-hi (3,463 trades). Green days: CHECK 37% / 39%, T2 44% / 45%.'
+  account: testingd
+  tag: RESEARCH
+  source: steady_1201 research round 9 (R9F)

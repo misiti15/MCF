@@ -4,7 +4,7 @@
 
 Every setup / strategy idea lives here until it passes the pre-declared gates (see mcf/research/backlog.py) or is parked. Costs are always in; holdouts are scored once; parked ideas stay listed and are re-tested at the biweekly parked review (PARK1, owner 2026-11-03).
 
-Total ideas: 1220 · coded: 176 · parked: 489 · holdout failed: 23 · configurations tried (all lineages): 32920173
+Total ideas: 1223 · coded: 176 · parked: 489 · holdout failed: 23 · configurations tried (all lineages): 32986429
 
 A failed idea is reworked (parameter neighbourhood, swapped indicator lengths, one condition added or removed, paired tweaks) before it is dropped; reworked versions may be scored on the locked holdouts again, with a higher bar for each extra look (t >= 1.0 / 1.5 / 2.0 / 2.5, max 4 per lineage); a pass on a re-look goes to paper as probation and is confirmed or retired on forward data.
 
@@ -17,6 +17,9 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | live | live-heat_fade_long | Heat-score fade long 11:05-13:30 | heat study | – | – | – | – | – | – |
 | live | live-exhaustion_short | Afternoon exhaustion short (volume_flip_1) | layered swarm | – | – | – | – | – | – |
 | live | live-intraday_momentum | Intraday momentum | initial build | – | – | – | – | – | – |
+| live | sr1202-r10f | SR-R10F-inplay-momentum-1100: steady_1201 round 10 R10F near-miss, owner-directed live paper test (explore1) | research/steady_1201 round 10 (PREREG.md, REPORT.md; round 11 re-score) | – | – | – | – | – | – |
+| live | sr1202-r9d | SR-R9D-inplay-sectorstrength-1130: steady_1201 round 9 R9D near-miss, owner-directed live paper test (livelab) | research/steady_1201 round 9 (PREREG.md, REPORT.md; round 11 re-score) | – | – | – | – | – | – |
+| live | sr1202-r9f | SR-R9F-inplay-momentum-vote: steady_1201 round 9 R9F near-miss, owner-directed live paper test (testingd) | research/steady_1201 round 9 (PREREG.md, REPORT.md; round 11 re-score) | – | – | – | – | – | – |
 | probation | L3-gap-slope-lowdist | L3-gapV1+sma20slopepctD10+distlodatrV19-short-W4-t1s1 | primitives/escalation/layering swarm 2026-10-07 | – | – | – | – | – | – |
 | probation | L3-gap-slope-fromopen | L3-gapV1+sma20slopepctD10+fromOpenV20-short-W4-t1s1 | primitives/escalation/layering swarm 2026-10-07 | – | – | – | – | – | – |
 | probation | L3-gap-slope-rsi5hi | L3-gapV1+sma20slopepctV20+rsi5hi-short-W4-t05s1 | primitives/escalation/layering swarm 2026-10-07 | – | – | – | – | – | – |

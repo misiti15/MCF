@@ -69,6 +69,7 @@ live:
     - GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short   # moved in 2026-11-19 (arena rotation ROT block 2, spotlight 2026-11-20..11-25; setup-count rebalance (D/E take the spotlight)); appended last so existing setups keep their priority
     - BEG-GNG-gap-and-go-long   # NEW 2026-11-23 beginner_1120 (owner BEG-GNG yes; meets top-10 standard, 1 day); appended last so existing setups keep their priority
     - RW6G1-ns2-up3-vwap2sd-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 11 tr, 6/34 traded/active days, +0.5R, avg +0.045, w/o best day -0.125); appended last
+    - SR-R10F-inplay-momentum-1100   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 10 R10F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
 strategies:
   NM-ETF-late-dip-di-long-WB1:
     # Workbench copy of NM-ETF-late-dip-di-long (Primary), Mechanic 2026-11-16: + ret12 >= +0.5% (dip inside an up-hour);
@@ -1149,5 +1150,22 @@ strategies:
     - 950
     - 1500
     scale_out_r: null
+  SR-R10F-inplay-momentum-1100:
+    # SOURCED FROM RESEARCH (steady_1201, round 10 R10F): near-miss that did NOT pass the research bar (strict 0/7, SOLID 0/5 on CHECK
+    # and T2); owner-directed live paper test (Phillip 2026-12-02 ~07:50 ET: "put in the top 3 setups that came from research
+    # and clearly label them ... Put those 3 into testing arenas now"). New setup, 0 live reps; no MCF parent.
+    # Rule (R10F = R10B's market-entry twin): top 10 names by |gap|; at 11:00 rank score S = mean centred rank of z_rs, z_ret,
+    # VWAP distance, ORB among them; |S| >= 0.7 and all four agree; the 1 name with the largest |S|; market entry; hold to 15:55;
+    # hard stop sigma30 x sqrt(minutes to 15:55) (research ST = 0.5 research R unit).
+    # Backtest (research, real NBBO fills, costs in; R in research units w = 2 sigma30 sqrt(H)):
+    #   CHECK n 254: LIVE-L -0.021R (t -0.86), P11-hi -0.008R (t -0.31); green days 41 % / 43 %; avg R w/o best day -0.027 / -0.014
+    #   T2    n 391: LIVE-L -0.053R (t -2.62), P11-hi -0.047R (t -2.30); green days 42 % / 42 %; avg R w/o best day -0.056 / -0.050
+    # Configurations tried: round 10 51,916; cumulative steady_1201 about 3,133,615. Port differences (universe, sector ETF by today's
+    # 1-minute returns, beta 1, 0.5-unit hard stop -> 1 MCF R = 0.5 research R unit): mcf/strategies/steady_research.py docstring
+    # and ledger 2026-12-02-sr-steady1201-live-test. Placed in Explore 1 (Testing B): low-rep home (CLAUDE.md, < 20 live trades), the rarest of the three (~0.9 trades/session).
+    enabled: true
+    class: sr_r10f
+    scale_out_r: null
+    tags: [steady_1201, RESEARCH, "research near-miss (did not pass)", "owner-directed 2026-12-02"]
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []

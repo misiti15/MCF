@@ -75,6 +75,9 @@ class DayContext:
     # daily priors of index symbols a setup reads as pre-open context (symbol -> object with prev_high / prev_low /
     # atr, e.g. mcf.data.priors.Prior; lab `context: [spy_prng]`, owner 2026-10-30 PDL-1a). None when no setup asks.
     index_priors: dict | None = field(default=None, repr=False)
+    # cross-sectional state of the poll / session shared by all its contexts (mcf.strategies.steady_research._Day: the
+    # day's |gap| ranking and per-decision feature tables of the SR- setups); set by rank_contexts, None elsewhere
+    universe: Any = field(default=None, repr=False)
     _cache: dict = field(default_factory=dict, repr=False)
 
     @property

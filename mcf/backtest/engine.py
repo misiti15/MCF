@@ -345,6 +345,10 @@ def rank_contexts(ctxs: list) -> None:
         arr = np.array(vals, dtype=float)
         for rank, i in enumerate(np.argsort(-np.nan_to_num(arr, nan=-1)), 1):
             setattr(ctxs[i], attr, rank if not np.isnan(arr[i]) else None)
+    # SR- setups (owner 2026-12-02, steady_1201 research): every context sees the poll's / session's other names
+    from ..strategies.steady_research import attach_day
+
+    attach_day(ctxs)
 
 
 class Backtester:
