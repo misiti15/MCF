@@ -1,0 +1,39 @@
+sessions by type: {'flat': 6, 'gap-down': 7, 'gap-up': 9}
+          days  movers  move_atr  early_share  stock_gap_with_move  fromOpen_with_move  rvol_med  atr_pct_med  blackout  capture
+dt                                                                                                                              
+flat         6   300.0      1.54         0.60                 0.59                0.41      1.29         3.24      0.39     0.04
+gap-down     7   350.0      1.39         0.53                 0.48                0.35      1.51         3.94      0.44     0.06
+gap-up       9   450.0      1.22         0.70                 0.54                0.39      1.26         3.76      0.34     0.05
+
+by type x side:
+                    n  move_atr  early  gap_with  fo_with  rvol_med  |gap|_med  capture
+dt       side                                                                          
+flat     long   150.0      1.51   0.66      0.51     0.49      1.30       1.25     0.03
+         short  150.0      1.57   0.55      0.67     0.33      1.29       0.77     0.05
+gap-down long   175.0      1.40   0.53      0.44     0.42      1.47       1.47     0.06
+         short  175.0      1.38   0.53      0.53     0.29      1.55       1.56     0.06
+gap-up   long   225.0      1.22   0.66      0.66     0.38      1.32       1.54     0.04
+         short  225.0      1.22   0.75      0.41     0.40      1.24       1.17     0.06
+
+gap-up sessions: ['2026-11-02', '2026-11-04', '2026-11-09', '2026-11-11', '2026-11-19', '2026-11-23', '2026-11-27', '2026-11-30', '2026-12-01'] SPY o->c: {'2026-11-02': np.float64(-0.97), '2026-11-04': np.float64(0.5), '2026-11-09': np.float64(1.45), '2026-11-11': np.float64(0.4), '2026-11-19': np.float64(-2.93), '2026-11-23': np.float64(-0.28), '2026-11-27': np.float64(0.34), '2026-11-30': np.float64(0.15), '2026-12-01': np.float64(0.48)}
+
+gap-up longs, stock gap buckets (move in ATR, n):
+               size  mean
+gap                      
+(-50.0, -1.5]    32  1.22
+(-1.5, 0.0]      41  1.16
+(0.0, 1.5]       71  1.13
+(1.5, 4.0]       43  1.38
+(4.0, 50.0]      35  1.30
+
+gap-up shorts, stock gap buckets:
+               size  mean
+gap                      
+(-50.0, -1.5]    37  1.22
+(-1.5, 0.0]      52  1.10
+(0.0, 1.5]       87  1.18
+(1.5, 4.0]       30  1.31
+(4.0, 50.0]      16  1.50
+
+gap-up miss reasons: {'blackout': 154, 'no setup signalled': 129, 'traded outside the move': 79, 'skipped': 39, 'wrong side only': 28, 'caught': 21}
+Educational only - not financial advice.

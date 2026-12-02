@@ -4,7 +4,7 @@
 
 Every setup / strategy idea lives here until it passes the pre-declared gates (see mcf/research/backlog.py) or is parked. Costs are always in; holdouts are scored once; parked ideas stay listed and are re-tested at the biweekly parked review (PARK1, owner 2026-11-03).
 
-Total ideas: 1228 · coded: 176 · parked: 491 · holdout failed: 23 · configurations tried (all lineages): 32920178
+Total ideas: 1229 · coded: 176 · parked: 491 · holdout failed: 23 · configurations tried (all lineages): 32920179
 
 A failed idea is reworked (parameter neighbourhood, swapped indicator lengths, one condition added or removed, paired tweaks) before it is dropped; reworked versions may be scored on the locked holdouts again, with a higher bar for each extra look (t >= 1.0 / 1.5 / 2.0 / 2.5, max 4 per lineage); a pass on a re-look goes to paper as probation and is confirmed or retired on forward data.
 
@@ -409,6 +409,7 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | testing | testing-RW2-exhaustion-noon-adv150-short-FD | testing account setup RW2-exhaustion-noon-adv150-short-FD (monitoring entry) | config/account_testing.yaml | – | – | – | – | – | – |
 | testing | testing-RW3-gapdn-rsi5pop-flowsell-short-FD | testing account setup RW3-gapdn-rsi5pop-flowsell-short-FD (monitoring entry) | config/account_testing.yaml | – | – | – | – | – | – |
 | testing | testing-RW7-gapdn-bounce-early-short-FD | testing account setup RW7-gapdn-bounce-early-short-FD (monitoring entry) | config/account_testing.yaml | – | – | – | – | – | – |
+| testing | mech-1202-gux-gapup-gapholder-vwap-reclaim-long | GUX-1202 (C3-MECH, COVERAGE + CAPTURE gap-up days): on SPY gap-up opens (>= +0.30%), buy liquid names that gapped up +1.5..+8% at their first VWAP reclaim 09:55-11:00 while the gap is at least half held and SPY >= -0.10% from its open, t1s1 | BDI daily 2026-12-02 (queue mech-gapup-movehunt, priority 1: descriptive Move Hunt over the 9 gap-up sessions in moves.csv, research/bdi/1202/gapup_mh_out.txt; COVERAGE: the Primary-candidates group is weakest on gap-up opens, cand_daytype_out.txt) | – | – | – | – | – | – |
 | idea | t4-rel-strength | Relative strength vs SPY with market/VWAP filters | r/RealDayTrading method (snippets) | – | – | – | – | – | – |
 | idea | reddit-baseline-links | Owner's two r/ai_trading links | owner | – | – | – | – | – | – |
 | idea | one-per-underlying | One position per underlying index (QQQ/QQQM/QLD...) | owner discussion | – | – | – | – | – | – |
