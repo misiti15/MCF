@@ -1,0 +1,10 @@
+[
+ {"id": "F1", "src": "VWAP", "win": "W1", "style": "MKT",  "dte_b": "1-2", "dl": 0.5, "rule": "U50_50", "label": "VWAP cross 09:35-09:45, 1-2 DTE 0.5d, market, underlying stop/target 0.5/0.5 ATR else 15:50"},
+ {"id": "F2", "src": "VWAP", "win": "W1", "style": "LMTC", "dte_b": "1-2", "dl": 0.5, "rule": "U50_50", "label": "F1 with limit at bar VWAP, chase at market after 5 min"},
+ {"id": "F3", "src": "VWAP", "win": "W1", "style": "MKT",  "dte_b": "1-2", "dl": 0.5, "rule": "G100",   "label": "F1 with premium target +100% else 15:50"},
+ {"id": "F4", "src": "VWAP", "win": "W1", "style": "MKT",  "dte_b": "0",   "dl": 0.5, "rule": "U50_50", "label": "F1 with 0 DTE"},
+ {"id": "F5", "src": "ORB",  "win": "W2", "style": "MKT",  "dte_b": "0",   "dl": 0.5, "rule": "G50",    "label": "15-min opening-range break 10:00-10:30, 0 DTE 0.5d, market, premium target +50% else 15:50"},
+ {"id": "F6", "src": "MOM",  "win": "W2", "style": "MKT",  "dte_b": "0",   "dl": 0.5, "rule": "P30G50", "label": "R10F-style in-play momentum 10:00-10:30, 0 DTE 0.5d, market, premium -30%/+50% else 15:50"},
+ {"id": "F7", "src": "VWAP", "win": "W3", "style": "LMTC", "dte_b": "1-2", "dl": 0.5, "rule": "P50G50", "label": "VWAP cross 10:30-12:00, 1-2 DTE 0.5d, limit+chase, premium -50%/+50% else 15:50"},
+ {"id": "F8", "src": "VWAP", "win": "W1", "style": "MKT",  "dte_b": "1-2", "dl": 0.5, "rule": "T1550",  "label": "F1 held to 15:50 (exit baseline)"}
+]
