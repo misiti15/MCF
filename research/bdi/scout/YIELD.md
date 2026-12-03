@@ -16,6 +16,7 @@ One row per run. "Tested" / "qualified" count ideas from that run that were back
 | 2026-11-30 | 10 of 14 tried (Monday retry: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages all failed again; Reddit awaits REDDIT-YES; 3 Quantocracy-linked article hosts blocked) | ~192 + 7 web searches | 2 | 1 | 0 | GOLDFIX1 fail 0/4 (+2 controls, 6 configs); IPO1 idea (needs IPO calendar data) |
 | 2026-12-01 | 9 of 10 tried (not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES; arXiv export API 403, first failure) | ~175 + 8 web searches | 5 | 1 | 0 | RANGEX1 fail 0/4 (4 configs); RANGEX2 post-hoc, NIGHT1 (Nasdaq 23/5), TAXLOSS1, UNCMOM1 ideas |
 | 2026-12-02 | 10 of 10 tried (not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES; arXiv recovered; www3.nd.edu one-off paper host blocked) | ~167 + 7 web searches | 2 | 1 | 0 | ROTLAG1 fail 0/4 (4 configs); EARNAH1 idea (needs C3-EARN calendar + after-hours bars) |
+| 2026-12-03 | 5 of 5 tried (light scan; not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES) | ~111 + 0 web searches | 1 | 0 | 0 | light run — test step skipped (disk ~1.1 GB free, git cleanup blocked); WASH1 idea |
 
 **Evaluation 2026-11-20:** 2 runs logged; 3 new testable ideas, 0 qualified. The scale-back rule (last 10 runs: < 3 new testable ideas AND none qualified) cannot trigger yet (needs 10 runs) and the idea count is already at 3. No decision.
 
@@ -34,3 +35,5 @@ One row per run. "Tested" / "qualified" count ideas from that run that were back
 **Evaluation 2026-12-01:** 9 runs logged; 22 new testable ideas, 0 qualified. The scale-back rule (last 10 runs: < 3 new testable ideas AND none qualified) needs 10 runs and the idea count is already 22. No decision.
 
 **Evaluation 2026-12-02:** 10 runs logged (the full window): 24 new testable ideas, 0 qualified. The scale-back rule (last 10 runs: < 3 new testable ideas AND none qualified) does not trigger: the idea count (24) is far above 3, although none has qualified. No decision.
+
+**Evaluation 2026-12-03:** last 10 runs (11-20 .. 12-03): 24 new testable ideas, 0 qualified. The scale-back rule (< 3 new testable ideas AND none qualified) does not trigger. No decision.
