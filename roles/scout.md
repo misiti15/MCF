@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-02 Wed) No change. Checked GitHub directly (gh api): research/gaps/ still absent on MCF main (head 86f33e98f7). Local MCF pull times out (local at 11-30); use gh api contents to check GAPS next run. RSGD1 held. No post.
 - (12-01 Tue) No change: no GAPS.md; RSGD1 held; board quiet. No post.
 - (11-30 Mon) No change: no GAPS.md; RSGD1 held; board quiet. No post. 12-16 kill/keep clock: 16 days left.
 - (11-28 Sat) No change: no GAPS.md; RSGD1 held. Skeptic's residual (offline EARLY_CLOSES lists only 2026 dates) also affects refresh.py from 2027; parent-session item, not mine to edit (live code). No post.
