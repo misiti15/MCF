@@ -70,6 +70,11 @@ live:
   - GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
+  - GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
+  - GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
+  - GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
+  - GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
+  - GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
 strategies:
   GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long:
     enabled: false   # moved to Testing A 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, rebalance); from session 2026-11-16
@@ -6958,5 +6963,347 @@ strategies:
         max_overlap: 0.474
         overlap_with: LD6-spy-dip020atr-breadthturn-spxl-holdtr-long
         n_tried_in_run: 3148
+  GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261202-01-macdh-lo-pm-long.py
+    context:
+    - breadth_open
+    min_adv: 150000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-02
+    gen:
+      date: '2026-12-02'
+      spec:
+        side: long
+        window: PM
+        geom: t1s1
+        min_adv: 150000000.0
+        conds:
+        - - atr_d_pct
+          - '>='
+          - 4.4
+        - - breadth_open
+          - '>'
+          - 0.65
+        - - macd_hist
+          - <=
+          - -0.12
+        - - or_high_dist_atr
+          - '>='
+          - 0.26
+      key: ff19d14fe01e9574
+      screen:
+        train:
+          n: 1229
+          exp_r: 0.0558
+          t: 0.8
+          win: 0.554
+          days: 79
+        valid:
+          n: 822
+          exp_r: 0.0238
+          t: 0.29
+          win: 0.53
+          days: 39
+        all:
+          n: 2051
+          exp_r: 0.043
+          t: 0.8
+          win: 0.545
+          days: 118
+        per_day: 4.599
+        per_day_valid: 3.877
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.0716
+        exp_down: null
+        exp_flat: -0.5182
+        excess_train: 0.0426
+        excess_valid: 0.0197
+        tier1: true
+        score: 0.54
+        max_overlap: 0.51
+        overlap_with: GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long
+        n_tried_in_run: 3076
+  GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261202-02-barrngatr-hi-mid-long.py
+    context:
+    - breadth_open
+    min_adv: 150000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-02
+    gen:
+      date: '2026-12-02'
+      spec:
+        side: long
+        window: MID
+        geom: holdtr
+        min_adv: 150000000.0
+        conds:
+        - - bar_range_atr
+          - '>='
+          - 0.088
+        - - bars_since_lod
+          - <=
+          - 8.0
+        - - breadth_open
+          - <
+          - 0.35
+        - - sma50_dist_pct
+          - <=
+          - -1.7
+      key: a4aa64526e780316
+      screen:
+        train:
+          n: 2412
+          exp_r: 0.0334
+          t: 0.21
+          win: 0.487
+          days: 83
+        valid:
+          n: 2065
+          exp_r: 0.0283
+          t: 0.24
+          win: 0.477
+          days: 51
+        all:
+          n: 4477
+          exp_r: 0.031
+          t: 0.3
+          win: 0.482
+          days: 134
+        per_day: 10.038
+        per_day_valid: 9.741
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 1.5305
+        exp_down: -0.1072
+        exp_flat: 0.3234
+        excess_train: 0.0636
+        excess_valid: 0.0437
+        tier1: true
+        score: 0.46
+        max_overlap: 0.334
+        overlap_with: GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short
+        n_tried_in_run: 3076
+  GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261202-03-vwapx-lunch-long.py
+    context:
+    - spy_fo
+    min_adv: 20000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-02
+    gen:
+      date: '2026-12-02'
+      spec:
+        side: long
+        window: LUNCH
+        geom: hold
+        min_adv: 20000000.0
+        conds:
+        - - orb_fail_dn
+          - ==
+          - 1.0
+        - - sma20_dist_pct
+          - <=
+          - -0.17
+        - - spy_fo
+          - '>'
+          - 0.25
+        - - vwapReclaim
+          - ==
+          - -1.0
+      key: ac7645db87ff7ab7
+      screen:
+        train:
+          n: 4730
+          exp_r: 0.1236
+          t: 0.78
+          win: 0.509
+          days: 110
+        valid:
+          n: 4797
+          exp_r: 0.0095
+          t: 0.12
+          win: 0.468
+          days: 101
+        all:
+          n: 9527
+          exp_r: 0.0661
+          t: 0.75
+          win: 0.489
+          days: 211
+        per_day: 21.361
+        per_day_valid: 22.627
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2703
+        exp_down: -0.5932
+        exp_flat: -0.197
+        excess_train: 0.0427
+        excess_valid: 0.041
+        tier1: true
+        score: 0.37
+        max_overlap: 0.583
+        overlap_with: GEN-261020-05-ORBfailDn-VWAPcrossesge4-SMA20dlem0p31-LUNCH-SPYgt0p25-holdtr-long
+        n_tried_in_run: 3076
+  GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261202-04-newlod-open-long.py
+    context:
+    - spy_fo
+    min_adv: 95000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-02
+    gen:
+      date: '2026-12-02'
+      spec:
+        side: long
+        window: OPEN
+        geom: t1s05
+        min_adv: 95000000.0
+        conds:
+        - - new_lod
+          - ==
+          - 1.0
+        - - spy_fo
+          - <
+          - -0.5
+        - - vwapReclaim
+          - ==
+          - -1.0
+      key: c5bafd69df39bb75
+      screen:
+        train:
+          n: 410
+          exp_r: 0.0065
+          t: 0.08
+          win: 0.407
+          days: 30
+        valid:
+          n: 297
+          exp_r: 0.1078
+          t: 0.73
+          win: 0.475
+          days: 21
+        all:
+          n: 707
+          exp_r: 0.0491
+          t: 0.64
+          win: 0.436
+          days: 51
+        per_day: 1.585
+        per_day_valid: 1.401
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.478
+        exp_down: -0.0839
+        exp_flat: 0.0456
+        excess_train: 0.1091
+        excess_valid: 0.1552
+        tier1: true
+        score: 0.33
+        max_overlap: 0.52
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3076
+  GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long:
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261202-05-flowshift-hi-am-long.py
+    context:
+    - breadth
+    min_adv: 95000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-02
+    gen:
+      date: '2026-12-02'
+      spec:
+        side: long
+        window: AM
+        geom: t1s1
+        min_adv: 95000000.0
+        conds:
+        - - breadth
+          - <
+          - 0.5
+        - - flow_shift
+          - '>='
+          - 0.96
+        - - gap
+          - '>='
+          - 0.38
+        - - ret_since950_atr
+          - <=
+          - -0.61
+      key: 3230fd733c005348
+      screen:
+        train:
+          n: 329
+          exp_r: -0.0024
+          t: -0.02
+          win: 0.544
+          days: 78
+        valid:
+          n: 526
+          exp_r: 0.0818
+          t: 0.76
+          win: 0.572
+          days: 90
+        all:
+          n: 855
+          exp_r: 0.0494
+          t: 0.64
+          win: 0.561
+          days: 168
+        per_day: 1.917
+        per_day_valid: 2.481
+        per_day_median60: 1.0
+        expected_live_per_day: 1.1
+        exp_up: 0.1656
+        exp_down: 0.0697
+        exp_flat: -0.0043
+        excess_train: 0.0478
+        excess_valid: 0.1008
+        tier1: false
+        score: 0.73
+        max_overlap: 0.312
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3076
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []
