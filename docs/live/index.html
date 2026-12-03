@@ -924,8 +924,10 @@ window.MCF = window.MCF || {};
   <!-- Owner 2026-11-10: Open MCF positions, Signals today, Closed MCF trades today and Setups and their status are hidden
        for now (class owner-hidden). Tracking is unchanged; remove the class to bring a card back. -->
   <div class="grid2 solo">
-    <div class="card"><h2 id="lv-cmp-h">MCF Testing H vs MarcoFlow</h2><div class="tablewrap" id="lv-cmp"><div class="empty">No MCF trades yet.</div></div>
-      <div class="note">The MCF columns are <b>this account only</b> (<span id="lv-cmp-acct">Testing H</span>), not all of MCF. Win = trade closed with P/L &gt; 0 for both systems. MarcoFlow = its paper record, clean window 8/28–10/2. "Adj. P/L" adds the extra stop slippage a real order book charges.</div></div>
+    <!-- Owner 2026-12-03: replaces "MCF Testing H vs MarcoFlow" and absorbs "Day by day" (now hidden): MCF's progress week by
+         week since the move from MarcoFlow, all non-Graveyard accounts (docs/live/primary_candidates.json "progress"). -->
+    <div class="card"><h2 id="lv-cmp-h">Progress since MarcoFlow</h2><div class="sub" id="lv-prog-sum"></div><span id="lv-cmp-acct" hidden></span><div class="tablewrap" id="lv-cmp"><div class="empty">Loading…</div></div>
+      <div class="note">One row per week since MCF took over from MarcoFlow (first session 10-06), every account except the Graveyard, closed paper trades, R after costs. <b>Top 10 picked beforehand</b> = the Primary-candidates rule applied with only the trades before that week (≥ 20 trades, positive avg R without the best day, ranked by C20), so there is no hindsight. <b>Proven</b> = setups passing that rule at the start of the week; <b>Positive</b> = setups with ≥ 5 trades that week that finished above 0R. MarcoFlow = its paper record, clean window 8/28–10/2 (dollars only, so no R). Rule changes inside the window: see “Changes for the next session” and the research ledger (ARENA rules from 12-02, HALT-SCALE from 12-03). Educational only — not financial advice.</div></div>
     <div class="card owner-hidden"><h2>Open MCF positions</h2><div class="tablewrap" id="lv-pos"><div class="empty">No open positions.</div></div></div>
   </div>
   <div class="grid2 solo">
@@ -935,7 +937,7 @@ window.MCF = window.MCF || {};
       <div class="owner-hidden"><h2 style="margin-top:14px">Closed MCF trades today</h2><div class="tablewrap" id="lv-closed"><div class="empty">No closed trades yet.</div></div></div></div>
   </div>
   <div class="grid2 solo">
-    <div class="card"><h2>Day by day</h2><div class="tablewrap" id="lv-days"><div class="empty">No completed sessions yet.</div></div>
+    <div class="card owner-hidden"><h2>Day by day</h2><div class="tablewrap" id="lv-days"><div class="empty">No completed sessions yet.</div></div>
       <div class="note">One row per session from the journal (paper). Change = today vs the previous session.</div></div>
     <div class="card owner-hidden"><h2>Setups and their status</h2><div class="tablewrap" id="lv-val"><div class="empty">–</div></div>
       <div class="note">Probation = trading in paper to collect data; it has not passed both locked test periods.</div></div>
@@ -1215,20 +1217,8 @@ window.MCF.simBlend = (live, replay, shadow, w) => {   // mirror of mcf/report/s
     ];
     $l("#lv-tiles").innerHTML = tiles.map(([k, v, n]) => `<div class="tile"><div class="k">${k}</div><div class="v">${e(v)}</div><div class="n">${e(n)}</div></div>`).join("");
 
-    const m = s.marcoflow || {}, all = s.since_start || {};
-    const row = (k, a, b, c) => `<tr><td class="l">${k}</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
-    $l("#lv-cmp").innerHTML = `<table class="cmp"><thead><tr><th class="l">Metric</th><th>${ACCOUNTS[ACCT][0]} today</th><th>${ACCOUNTS[ACCT][0]} since start</th><th>MarcoFlow</th></tr></thead><tbody>${[
-      row("Trades", t.trades ?? 0, all.trades ?? 0, `${m.trades ?? "–"} (${m.trades_per_day ?? "–"}/day)`),
-      row("Win rate", pc(t.win_rate), pc(all.win_rate), pc(m.win_rate)),
-      row("P/L (Alpaca)", `<span class="${cls(alp(t))}">${money(alp(t))}</span>`, `<span class="${cls(all.alpaca_pnl_trading ?? all.alpaca_pnl ?? all.pnl)}">${money(all.alpaca_pnl_trading ?? all.alpaca_pnl ?? all.pnl)}</span>`, `<span class="${cls(m.total_pnl)}">${money(m.total_pnl)}</span>`),
-      row("Adj. (incl. modelled stop slippage)", money(t.pnl_adj), money(all.pnl_adj), "–"),
-      row("Avg P/L per trade", money(t.avg_pnl), money(all.avg_pnl), money(m.avg_pnl)),
-      row("Profit factor", t.profit_factor ?? "–", all.profit_factor ?? "–", m.profit_factor ?? "–"),
-      row("Stop-loss exits", pc(t.stop_exit_share), pc(all.stop_exit_share), pc(m.stop_loss_exit_share)),
-      row("Entry slippage vs signal", t.avg_entry_slip_bps == null ? "–" : `${t.avg_entry_slip_bps} bps`, all.avg_entry_slip_bps == null ? "–" : `${all.avg_entry_slip_bps} bps`, m.avg_entry_slip_pct == null ? "–" : `${Math.round(m.avg_entry_slip_pct * -100)} bps`),
-      row("Green days", s.history?.length ? pc(s.history.filter(d => d.pnl > 0).length / s.history.length) : "–", "", pc(m.green_day_rate)),
-    ].join("")}</tbody></table>`;
-
+    window.MCF_MF = s.marcoflow || {};     // owner 2026-12-03: MarcoFlow reference row of "Progress since MarcoFlow"
+    if (window.MCF_PROG_RENDER) window.MCF_PROG_RENDER();
 
     const hist = s.history || [];
     $l("#lv-days").innerHTML = hist.length ? table(["Date", "Trades", "Win rate", "P/L (Alpaca)", "Adj. (incl. modelled costs)", "Avg R after costs", "PF", "Change"],
@@ -1362,15 +1352,12 @@ window.MCF.simBlend = (live, replay, shadow, w) => {   // mirror of mcf/report/s
       Object.entries(ACCOUNTS).filter(([k]) => !SHOWN.includes(k)).map(x => `<span class="owner-hidden"> · ${lnk(x)}</span>`).join("");
     $l("#lv-asof").after(sw);
     if (!SHOWN.includes(ACCT)) {   // an old link to a hidden account: hide its totals, keep its setup-level cards
-      ["#lv-tiles", "#lv-cmp", "#lv-days"].forEach(s => { const el = $l(s); (el.closest(".card") || el).classList.add("owner-hidden"); });
+      ["#lv-tiles", "#lv-days"].forEach(s => { const el = $l(s); (el.closest(".card") || el).classList.add("owner-hidden"); });
       const n = document.createElement("div"); n.className = "note"; n.id = "lv-totals-hidden";
       n.textContent = `Account totals for ${ACCOUNTS[ACCT][0]} are not shown (owner 2026-11-11: totals only for Testing H, Testing G and Testing (all)). Its setup stats are below and in the setup leaderboard.`;
       sw.after(n);
     }
     if (ACCT !== "primary") $l("h2.big").textContent = `MCF ${ACCOUNTS[ACCT][0]} account — live paper session`;
-    // owner 2026-10-21: the comparison is this account's record only, so name the account in the card
-    $l("#lv-cmp-h").textContent = `MCF ${ACCOUNTS[ACCT][0]} vs MarcoFlow`;
-    $l("#lv-cmp-acct").textContent = ACCOUNTS[ACCT][0];
   }
   async function poll(path, fn, where) {
     try {
@@ -2194,16 +2181,49 @@ window.MCF_SHADOW = (() => {
 })();
 </script>
 <script>
+// Progress since MarcoFlow (owner 2026-12-03): weekly rows from docs/live/primary_candidates.json "progress" (nightly,
+// mcf/report/primary_candidates.py) + the MarcoFlow reference from status.json (window.MCF_MF, set by the account view).
+(() => {
+  const q = s => document.querySelector(s);
+  const e = v => String(v ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const pc = v => v == null ? "–" : Math.round(v * 100) + "%";
+  const rr = (v, d = 1) => v == null ? "–" : (v > 0 ? "+" : "") + Number(v).toFixed(d) + "R";
+  const cl = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+  let P = null;
+  function render() {
+    const el = q("#lv-cmp");
+    if (!el) return;
+    if (!P || !P.length) { el.innerHTML = `<div class="empty">Weekly progress is built nightly after the close.</div>`; return; }
+    const md = w => { const d = new Date(w + "T12:00:00"); return `${d.getMonth() + 1}/${d.getDate()}`; };
+    const rows = P.slice().reverse().map(w => {
+      const t = w.top || {};
+      return `<tr><td class="l">Week of ${md(w.week)}${w.sessions < 5 ? ` <span class="sm">(${w.sessions} sessions)</span>` : ""}</td>` +
+        `<td>${w.proven_at_start ?? "–"}</td><td>${w.setups_positive ?? "–"} of ${w.setups ?? "–"}</td>` +
+        `<td class="${cl(t.r)}">${t.size ? `${rr(t.r)} <span class="sm">(${t.trades} tr, ${t.green_sessions}/${t.sessions} green days)</span>` : "–"}</td>` +
+        `<td class="${cl(w.avg_r)}">${rr(w.avg_r, 3)}</td><td>${pc(w.win_rate)}</td><td>${w.green_sessions}/${w.sessions}</td></tr>`;
+    });
+    const m = window.MCF_MF || {};
+    rows.push(`<tr class="sm"><td class="l">MarcoFlow (8/28–10/2)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>${pc(m.win_rate)}</td><td>${pc(m.green_day_rate)} of days</td></tr>`);
+    el.innerHTML = `<table class="cmp"><thead><tr><th class="l">Week</th><th>Proven setups</th><th>Positive setups</th><th>Top 10 picked beforehand</th><th>All setups avg R</th><th>Win rate</th><th>Green days</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+    const f = P[0], l = P[P.length - 1];
+    q("#lv-prog-sum").textContent = `Proven setups: ${f.proven_at_start} at the start → ${l.proven_at_start} now · positive setups last week: ${(P[P.length - 2] || l).setups_positive}`;
+  }
+  window.MCF_PROG_RENDER = render;
+  fetch("../live/primary_candidates.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null)
+    .then(d => { P = (d && d.progress) || []; render(); }).catch(() => render());
+})();
+</script>
+<script>
 // Card headers (owner 2026-10-21): one line on what each card tells you, and a Hide / Show toggle on every card whose
 // state is remembered per viewer (browser storage; the page works the same without it). Nothing is removed.
 (() => {
   const WHY = [
     ["Changes for the next session", "What changes in trading from the next session, and what you should see."],
-    ["vs MarcoFlow", "Is this account doing better or worse than the old system's paper record?"],
+    ["Progress since MarcoFlow", "Week by week since the move from MarcoFlow: is MCF finding and keeping setups that work?"],
     ["Open MCF positions", "What this account holds right now and how it is doing."],
     ["Signals today", "Every signal today and whether it was traded, skipped or shadowed."],
     ["Why signals were skipped", "Which rules blocked signals today."],
-    ["Day by day", "One line per session: is this account trending up or down?"],
+    ["Day by day", "Hidden (owner 2026-12-03): the weekly rows of Progress since MarcoFlow replace it."],
     ["Setups and their status", "Which setups this account runs and what their backtest expected."],
     ["Demoted from Primary", "How the setups moved out of Primary (before 12-02) are doing in Testing G (On Deck until 12-01)."],
     ["Setup leaderboard", "Which setups earn their place, all accounts merged. Click a row for its details."],
