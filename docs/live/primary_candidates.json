@@ -1,0 +1,1917 @@
+{
+ "title": "Primary candidates",
+ "definition": "The top N setups by the leaderboard's primary score (C20 = R of the first 20 lots per setup-day ÷ (those lots + 20)) among setups live now outside the Graveyard, not Graveyard-origin, with ≥ 20 live trades and a positive avg R without their best day. Closed live lots of every non-Graveyard account, R after costs (LR8), identical signals once. Each window applies today's members to the whole window.",
+ "n_default": 10,
+ "choices": [
+  5,
+  8,
+  10,
+  12
+ ],
+ "min_trades": 20,
+ "arena": "2026-12-02",
+ "asof": "2026-12-03",
+ "generated": "2026-12-03 16:50 ET",
+ "first_session": "2026-10-06",
+ "lots": 25872,
+ "windows": [
+  {
+   "key": "today",
+   "label": "Today",
+   "start": "2026-12-03",
+   "end": "2026-12-03"
+  },
+  {
+   "key": "week",
+   "label": "This week",
+   "start": "2026-11-30",
+   "end": "2026-12-03"
+  },
+  {
+   "key": "month",
+   "label": "This month",
+   "start": "2026-12-01",
+   "end": "2026-12-03"
+  },
+  {
+   "key": "arena",
+   "label": "Since ARENA (12-02)",
+   "start": "2026-12-02",
+   "end": "2026-12-03"
+  },
+  {
+   "key": "all",
+   "label": "All-time live",
+   "start": "2026-10-06",
+   "end": "2026-12-03"
+  }
+ ],
+ "rule_notes": {
+  "today": {
+   "count": 4,
+   "dates": [
+    {
+     "date": "2026-12-03",
+     "codes": [
+      "OPT-EMAIL",
+      "HALT-SCALE-1202",
+      "ROT-B4",
+      "Setup Generator weekly batch 2026-12-02"
+     ],
+     "titles": [
+      "Options watch emails on (options only): config/options_watch.json email_enabled: true lets the options-watch alert emails and the eod recap send while the global pause report.email_enabled: false (own",
+      "HALT-SCALE-1202: in the 8 testing accounts (Testing A-H) the fixed -20R account halt is removed, the per-setup -2R daily stop counts closed + open R (LATCH-OPEN), and a catastrophe-only backstop block",
+      "Testing-arena rotation block 4 (ROT3 re-score, from session 2026-12-03): re-score on data to 12-02; 6 arena setups to the Graveyard (Graveyard floor, GYH V1), 2 rebalance / contender-spread moves into",
+      "Setup Generator weekly batch 2026-12-02: 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+     ]
+    }
+   ],
+   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02"
+  },
+  "week": {
+   "count": 12,
+   "dates": [
+    {
+     "date": "2026-12-03",
+     "codes": [
+      "OPT-EMAIL",
+      "HALT-SCALE-1202",
+      "ROT-B4",
+      "Setup Generator weekly batch 2026-12-02"
+     ],
+     "titles": [
+      "Options watch emails on (options only): config/options_watch.json email_enabled: true lets the options-watch alert emails and the eod recap send while the global pause report.email_enabled: false (own",
+      "HALT-SCALE-1202: in the 8 testing accounts (Testing A-H) the fixed -20R account halt is removed, the per-setup -2R daily stop counts closed + open R (LATCH-OPEN), and a catastrophe-only backstop block",
+      "Testing-arena rotation block 4 (ROT3 re-score, from session 2026-12-03): re-score on data to 12-02; 6 arena setups to the Graveyard (Graveyard floor, GYH V1), 2 rebalance / contender-spread moves into",
+      "Setup Generator weekly batch 2026-12-02: 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "codes": [
+      "ARENA-U2",
+      "HS-SCALE-SHOCK",
+      "ARENA-MAP",
+      "TOP30",
+      "T1X2",
+      "SR1202"
+     ],
+     "titles": [
+      "ARENA-U2: one rulebook based on Primary's live-money rules in every non-Graveyard account - 1R = 0.125% of equity (uniform size, TSZ1), 400 slots x BP 2.0, min 3 shares, 100 open lots per setup, -2R p",
+      "HS-SCALE shock-only: SHOCK-V on in every non-Graveyard account - no new entries for the session (alert, never a flatten) after the account's closed + open R falls >= 16R in 2 min or >= 24R in 10 min o",
+      "ARENA-MAP: 26 setups change testing account to split conflicts (copies, family long/short, corr >= 0.75, shared symbol-days >= 25%) and even out the accounts (H 16, G 17, A 19, B-F 18, Gen 24); low-re",
+      "TOP30: the top-30 setups on the leaderboard's new primary ranking C20 (first 20 lots per setup-day, R / (lots + 20)) are first in line in every testing account - first in live.setup_order (slots, buyi",
+      "T1X2: Testing G (On Deck's Alpaca account) sells the 12 SOXX shares MCF never bought, once, with a DAY market order at the runner's first poll at/after 09:35 ET on 2026-12-02 (date-keyed one-shot acco",
+      "SR- research setups: the 3 best steady_1201 near-misses (R10F, R9D, R9F; did NOT pass the research bar) start a live paper test in the testing arenas, labelled 'Research: ' / SR- / RESEARCH tag (owner"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "codes": [
+      "ETF-STOP50",
+      "Friday review 2026-11-27"
+     ],
+     "titles": [
+      "ETF-STOP50 / AV50: NM-ETF-late-dip-di-long (Primary only) burst lots use half the stop distance when SPY is below its session VWAP; shares and R stay on the original stop (exit change, Friday 11-27 af",
+      "Friday review 2026-11-27 (after the half-day close): FOOTRACE-EXIT moves 1 arena setup to the Graveyard (GEN-261029-01 from the Setup Generator); RETIRE-R3 retires 3 Graveyard setups (terminal, blocks"
+     ]
+    }
+   ],
+   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02; 12-02: ARENA-U2, HS-SCALE-SHOCK, ARENA-MAP, TOP30 +2; 11-30: ETF-STOP50, Friday review 2026-11-27"
+  },
+  "month": {
+   "count": 10,
+   "dates": [
+    {
+     "date": "2026-12-03",
+     "codes": [
+      "OPT-EMAIL",
+      "HALT-SCALE-1202",
+      "ROT-B4",
+      "Setup Generator weekly batch 2026-12-02"
+     ],
+     "titles": [
+      "Options watch emails on (options only): config/options_watch.json email_enabled: true lets the options-watch alert emails and the eod recap send while the global pause report.email_enabled: false (own",
+      "HALT-SCALE-1202: in the 8 testing accounts (Testing A-H) the fixed -20R account halt is removed, the per-setup -2R daily stop counts closed + open R (LATCH-OPEN), and a catastrophe-only backstop block",
+      "Testing-arena rotation block 4 (ROT3 re-score, from session 2026-12-03): re-score on data to 12-02; 6 arena setups to the Graveyard (Graveyard floor, GYH V1), 2 rebalance / contender-spread moves into",
+      "Setup Generator weekly batch 2026-12-02: 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "codes": [
+      "ARENA-U2",
+      "HS-SCALE-SHOCK",
+      "ARENA-MAP",
+      "TOP30",
+      "T1X2",
+      "SR1202"
+     ],
+     "titles": [
+      "ARENA-U2: one rulebook based on Primary's live-money rules in every non-Graveyard account - 1R = 0.125% of equity (uniform size, TSZ1), 400 slots x BP 2.0, min 3 shares, 100 open lots per setup, -2R p",
+      "HS-SCALE shock-only: SHOCK-V on in every non-Graveyard account - no new entries for the session (alert, never a flatten) after the account's closed + open R falls >= 16R in 2 min or >= 24R in 10 min o",
+      "ARENA-MAP: 26 setups change testing account to split conflicts (copies, family long/short, corr >= 0.75, shared symbol-days >= 25%) and even out the accounts (H 16, G 17, A 19, B-F 18, Gen 24); low-re",
+      "TOP30: the top-30 setups on the leaderboard's new primary ranking C20 (first 20 lots per setup-day, R / (lots + 20)) are first in line in every testing account - first in live.setup_order (slots, buyi",
+      "T1X2: Testing G (On Deck's Alpaca account) sells the 12 SOXX shares MCF never bought, once, with a DAY market order at the runner's first poll at/after 09:35 ET on 2026-12-02 (date-keyed one-shot acco",
+      "SR- research setups: the 3 best steady_1201 near-misses (R10F, R9D, R9F; did NOT pass the research bar) start a live paper test in the testing arenas, labelled 'Research: ' / SR- / RESEARCH tag (owner"
+     ]
+    }
+   ],
+   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02; 12-02: ARENA-U2, HS-SCALE-SHOCK, ARENA-MAP, TOP30 +2"
+  },
+  "arena": {
+   "count": 10,
+   "dates": [
+    {
+     "date": "2026-12-03",
+     "codes": [
+      "OPT-EMAIL",
+      "HALT-SCALE-1202",
+      "ROT-B4",
+      "Setup Generator weekly batch 2026-12-02"
+     ],
+     "titles": [
+      "Options watch emails on (options only): config/options_watch.json email_enabled: true lets the options-watch alert emails and the eod recap send while the global pause report.email_enabled: false (own",
+      "HALT-SCALE-1202: in the 8 testing accounts (Testing A-H) the fixed -20R account halt is removed, the per-setup -2R daily stop counts closed + open R (LATCH-OPEN), and a catastrophe-only backstop block",
+      "Testing-arena rotation block 4 (ROT3 re-score, from session 2026-12-03): re-score on data to 12-02; 6 arena setups to the Graveyard (Graveyard floor, GYH V1), 2 rebalance / contender-spread moves into",
+      "Setup Generator weekly batch 2026-12-02: 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "codes": [
+      "ARENA-U2",
+      "HS-SCALE-SHOCK",
+      "ARENA-MAP",
+      "TOP30",
+      "T1X2",
+      "SR1202"
+     ],
+     "titles": [
+      "ARENA-U2: one rulebook based on Primary's live-money rules in every non-Graveyard account - 1R = 0.125% of equity (uniform size, TSZ1), 400 slots x BP 2.0, min 3 shares, 100 open lots per setup, -2R p",
+      "HS-SCALE shock-only: SHOCK-V on in every non-Graveyard account - no new entries for the session (alert, never a flatten) after the account's closed + open R falls >= 16R in 2 min or >= 24R in 10 min o",
+      "ARENA-MAP: 26 setups change testing account to split conflicts (copies, family long/short, corr >= 0.75, shared symbol-days >= 25%) and even out the accounts (H 16, G 17, A 19, B-F 18, Gen 24); low-re",
+      "TOP30: the top-30 setups on the leaderboard's new primary ranking C20 (first 20 lots per setup-day, R / (lots + 20)) are first in line in every testing account - first in live.setup_order (slots, buyi",
+      "T1X2: Testing G (On Deck's Alpaca account) sells the 12 SOXX shares MCF never bought, once, with a DAY market order at the runner's first poll at/after 09:35 ET on 2026-12-02 (date-keyed one-shot acco",
+      "SR- research setups: the 3 best steady_1201 near-misses (R10F, R9D, R9F; did NOT pass the research bar) start a live paper test in the testing arenas, labelled 'Research: ' / SR- / RESEARCH tag (owner"
+     ]
+    }
+   ],
+   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02; 12-02: ARENA-U2, HS-SCALE-SHOCK, ARENA-MAP, TOP30 +2"
+  },
+  "all": {
+   "count": 166,
+   "dates": [
+    {
+     "date": "2026-12-03",
+     "codes": [
+      "OPT-EMAIL",
+      "HALT-SCALE-1202",
+      "ROT-B4",
+      "Setup Generator weekly batch 2026-12-02"
+     ],
+     "titles": [
+      "Options watch emails on (options only): config/options_watch.json email_enabled: true lets the options-watch alert emails and the eod recap send while the global pause report.email_enabled: false (own",
+      "HALT-SCALE-1202: in the 8 testing accounts (Testing A-H) the fixed -20R account halt is removed, the per-setup -2R daily stop counts closed + open R (LATCH-OPEN), and a catastrophe-only backstop block",
+      "Testing-arena rotation block 4 (ROT3 re-score, from session 2026-12-03): re-score on data to 12-02; 6 arena setups to the Graveyard (Graveyard floor, GYH V1), 2 rebalance / contender-spread moves into",
+      "Setup Generator weekly batch 2026-12-02: 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "codes": [
+      "ARENA-U2",
+      "HS-SCALE-SHOCK",
+      "ARENA-MAP",
+      "TOP30",
+      "T1X2",
+      "SR1202"
+     ],
+     "titles": [
+      "ARENA-U2: one rulebook based on Primary's live-money rules in every non-Graveyard account - 1R = 0.125% of equity (uniform size, TSZ1), 400 slots x BP 2.0, min 3 shares, 100 open lots per setup, -2R p",
+      "HS-SCALE shock-only: SHOCK-V on in every non-Graveyard account - no new entries for the session (alert, never a flatten) after the account's closed + open R falls >= 16R in 2 min or >= 24R in 10 min o",
+      "ARENA-MAP: 26 setups change testing account to split conflicts (copies, family long/short, corr >= 0.75, shared symbol-days >= 25%) and even out the accounts (H 16, G 17, A 19, B-F 18, Gen 24); low-re",
+      "TOP30: the top-30 setups on the leaderboard's new primary ranking C20 (first 20 lots per setup-day, R / (lots + 20)) are first in line in every testing account - first in live.setup_order (slots, buyi",
+      "T1X2: Testing G (On Deck's Alpaca account) sells the 12 SOXX shares MCF never bought, once, with a DAY market order at the runner's first poll at/after 09:35 ET on 2026-12-02 (date-keyed one-shot acco",
+      "SR- research setups: the 3 best steady_1201 near-misses (R10F, R9D, R9F; did NOT pass the research bar) start a live paper test in the testing arenas, labelled 'Research: ' / SR- / RESEARCH tag (owner"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "codes": [
+      "ETF-STOP50",
+      "Friday review 2026-11-27"
+     ],
+     "titles": [
+      "ETF-STOP50 / AV50: NM-ETF-late-dip-di-long (Primary only) burst lots use half the stop distance when SPY is below its session VWAP; shares and R stay on the original stop (exit change, Friday 11-27 af",
+      "Friday review 2026-11-27 (after the half-day close): FOOTRACE-EXIT moves 1 arena setup to the Graveyard (GEN-261029-01 from the Setup Generator); RETIRE-R3 retires 3 Graveyard setups (terminal, blocks"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "codes": [
+      "GYH V1+V3",
+      "Setup Generator",
+      "ROT-B3"
+     ],
+     "titles": [
+      "GYH V1+V3 (owner 2026-11-25): 9 arena setups at the Graveyard floor move to the Graveyard (incl. GEN-261019-04 from the Setup Generator, owner rule-20 consent); 18 Graveyard setups archived (enabled f",
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Testing-arena rotation block 3 (ROT3, from session 2026-11-27): re-score on data to 11-25; 8 arena setups to the Graveyard (FOOTRACE-EXIT / Graveyard floor), 3 On Deck OD-OUT exits, 7 rebalance / cont"
+     ]
+    },
+    {
+     "date": "2026-11-23",
+     "codes": [
+      "beginner_1120",
+      "BRAKE-BURST",
+      "BRAKE-WATCHDOG",
+      "Remedy-Q",
+      "Friday review 2026-11-20",
+      "QA-1121 M2",
+      "ST7-MOVE"
+     ],
+     "titles": [
+      "beginner_1120: BEG-ORB (BEG-01 ORB-15 in play, stop at far side of OR15) to Testing F and BEG-GNG (BEG-03 gap-and-go, long, as written; `1 day`) to Testing B under the testing-admission rule",
+      "BRAKE-BURST: runaway-entry brake in every account - at most 30 new entries per setup in any rolling 10 minutes; further signals skipped 'burst brake' until the window clears",
+      "BRAKE-WATCHDOG: watchdog.yml default MCF_WATCHDOG_MODE 'act' for ALL accounts (was Primary act / others dry); input and repo variable still override; same schedule (no extra runs)",
+      "Remedy-Q (a): Testing copies of the Primary trio with no new entries after 12:30 ET (L3-fromopen -> Testing F, RW3 -> Testing A, RW5 -> Testing B); parents unchanged; (b) and (c) not confirmed, no aft",
+      "Friday review 2026-11-20 (after the close): FOOTRACE-EXIT moves 12 arena setups to the Graveyard; RETIRE-R3 retires 12 setups (11 Graveyard, 1 Testing F; terminal, blocks kept); GY-LIFE archive pick 0",
+      "QA-1121 M2: trade jobs start watchdog.yml about every 10 min 09:35-16:06 ET (GitHub cron fired 0 times 11-16..11-19)",
+      "ST7-MOVE: ST7-rsi50dn-long-pm-t1s1-FD Primary -> On Deck (unchanged); QA-EXIT2: CWT05-flush-m05-v3-long (Testing F) and GEN-261027-06 (Testing C) -> Graveyard (move)"
+     ]
+    },
+    {
+     "date": "2026-11-20",
+     "codes": [
+      "ultimate_1119",
+      "BATCH trim",
+      "GY-FOOTRACE",
+      "Testing-arena rotation block 2"
+     ],
+     "titles": [
+      "ultimate_1119: ETFDISP (owner decision) + 8 variants with a parent (11 entries) added to Testing A-F under the testing-admission rule (BATCH trim 2026-11-19: 7 parentless variants removed before the s",
+      "BATCH trim: of the ultimate_1119 admissions keep only the 9 with a parent (11 entries); remove ULT-19 L/S, ULT-20 L/S, ULT-21, ULT-25 L/S, ULT-16 L/S, ULT-01, ULT-26 L/S before their first session",
+      "GY-FOOTRACE: Graveyard foot race - 15 leaders by the shrunk live score play every session (first in setup_order); the rest rotate by whole sessions to <= ~85% of slots, >= 1 session in 3; Friday GY-LI",
+      "Testing-arena rotation block 2 (sessions 2026-11-20..11-25): ROT1 spotlight ended and re-scored (LR8); 15 least-traded arena setups spotlighted (5 in place in D / E / Gen + 10 moved into D / E), 4 reb"
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "codes": [
+      "C3-NS5",
+      "C3-EXIT100",
+      "C3-ROT",
+      "C3-WB5",
+      "GY-ARCHIVE-20 with the owner's exception",
+      "DQ-P4",
+      "U9-TGT",
+      "U9-ETB"
+     ],
+     "titles": [
+      "C3-NS5: Big Loser Flush Buy (NS5-sma50-flush-oversold-long) Primary -> On Deck (move; Primary runs 5 setups; Epoch 1)",
+      "C3-EXIT100: 20 arena setups with >= 100 live trades, >= 15 live sessions, avg R <= -0.05 and avg R w/o best day <= 0 moved to the Graveyard (covers W7-DRAIN) (move)",
+      "C3-ROT: reps in active days (no arena verdicts before 15 active days and 30 trades), per-session family caps (2 CWT14 arena-wide, 6 GEN per arena account; benched, logged), shadow-day rep column, tria",
+      "C3-WB5: five pre-registered Workbench tunes split-checked on later sessions; one passes and deploys (L3-gap-slope-rsi5hi-FD-WB5, refire off, Testing C)",
+      "GY-ARCHIVE-20 with the owner's exception: 18 Graveyard residents archived (enabled false + archived marker, record kept, re-testable, never deleted); 2 exempt as high-volume big-day-cluster setups (Ma",
+      "DQ-P4: open marks (status open_r, poll mtm) and the Primary -20R halt's open-lot term use the entry FILL once the reconcile has seen it, not the signal reference price",
+      "U9-TGT: skip an entry whose fill-side quote is already at/through the target or whose exit-side quote is at/through the stop (live.skip_passed_at_quote); every skip logs u9_skip + quote side for the r",
+      "U9-ETB: one bulk shortable/ETB list per session (refreshed every 60 min) + one ETB skip journal row per setup/symbol/day (shorts.borrow_prefetch, borrow_refresh_min 60)"
+     ]
+    },
+    {
+     "date": "2026-11-18",
+     "codes": [
+      "Record live quotes",
+      "GY-BENCH",
+      "GY-BENCH guests"
+     ],
+     "titles": [
+      "Record live quotes: every journaled decision (taken, skipped with reason, shadow-before-open) writes the quote it used (bid, ask, bid/ask size, quote time, decision time, spread bps) to state branch q",
+      "GY-BENCH: 18 Graveyard setups with > 150 Graveyard trades benched for 5 sessions (2026-11-18..11-24), back by themselves 2026-11-25; date-scoped bench mechanism added (mcf/rotation.py)",
+      "GY-BENCH guests: 20 setups (4 never-traded Setup Generator setups + 16 lowest-exposure testing-arena setups) trade in the Graveyard 2026-11-18..11-24 only, switched off at home meanwhile, home again 2"
+     ]
+    },
+    {
+     "date": "2026-11-17",
+     "codes": [
+      "Workbench copy L3-gap-slope-fromopen-FD…",
+      "Workbench copy CWT14-failbrk-orl-p10-lo…",
+      "testing-account sizing change — R compa…",
+      "Workbench copy MF2-open-rsimidhi-flowse…",
+      "Workbench copy RW6G1-ns2-up3-vwap2sd-sh…",
+      "Workbench copy NM-ETF-late-dip-di-long-…",
+      "Workbench copy L3-gap-slope-rsi5hi-FD-W…",
+      "Workbench copy GEN-261023-09-ORBfailDn-…",
+      "Workbench copy RW3-gapdn-rsi5pop-flowse…",
+      "Workbench copy ST7-rsi50dn-long-pm-t1s1…",
+      "Workbench copy orb20_a-WB3 added to Tes…",
+      "Workbench copy RW5-heat30-flowsell-rsi5…",
+      "Workbench copy RW1-gapdn-bounce-flowsel…",
+      "Workbench copy GEN-261027-01-MACDhge0p1…",
+      "Workbench copy RW7-gapdn-bounce-early-s…",
+      "Workbench copy NM-RWN5-ns3-mon-weakrs-s…",
+      "Workbench copy GEN-261026-03-NewLOD-Flo…",
+      "Workbench copy L3-gap-slope-lowdist-FD-…",
+      "Workbench copy CWT14-failbrk-pdl-p10-lo…",
+      "Workbench copy CWT09-gapdn-vwaploss-g10…",
+      "Live Lab",
+      "Testing D"
+     ],
+     "titles": [
+      "Workbench copy L3-gap-slope-fromopen-FD-WB4 added to Testing A, first in setup_order (Mechanic RERUN pass; replaces planned WB3)",
+      "Workbench copy CWT14-failbrk-orl-p10-long-WB5 added to Testing D at normal priority (last in setup_order; Mechanic rerun pass; replaces the unapplied WB4 plan)",
+      "testing-account sizing change — R comparable, $ not (TSZ1: Testing A-F half-size lots, 2x slots, per-setup cap 100, 3-share floor)",
+      "Workbench copy MF2-open-rsimidhi-flowsell-FD-WB3 added to Testing A, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy RW6G1-ns2-up3-vwap2sd-short-FD-WB3 added to Testing A, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy NM-ETF-late-dip-di-long-WB1 added to Testing B, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy L3-gap-slope-rsi5hi-FD-WB4 added to Testing B, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4 added to Testing B, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy RW3-gapdn-rsi5pop-flowsell-short-FD-WB3 added to Testing C, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy ST7-rsi50dn-long-pm-t1s1-FD-WB1 added to Testing C, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy orb20_a-WB3 added to Testing C, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB3 added to Testing D, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy RW1-gapdn-bounce-flowsell-short-FD-WB3 added to Testing D, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5 added to Testing D, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy RW7-gapdn-bounce-early-short-FD-WB3 added to Testing E, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy NM-RWN5-ns3-mon-weakrs-short-WB3 added to Testing E, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1 added to Testing E, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy L3-gap-slope-lowdist-FD-WB4 added to Testing F, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy CWT14-failbrk-pdl-p10-lowvol-long-WB3 added to Testing F, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Workbench copy CWT09-gapdn-vwaploss-g10-short-WB4 added to Testing F, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)",
+      "Live Lab: RW3-gapdn-rsi5pop-flowsell-short-FD-WB4 replaces WB3 in the same setup_order slot (WB3 off; promotion = move): SPY-up skip gate swapped for no entries after 12:00 while SPY > +0.15% above it",
+      "Testing D: RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4 replaces WB3 in the same setup_order slot (WB3 off; promotion = move): WB3 + spy_exit_pct 0.40",
+      "Workbench copy NM-ETF-late-dip-di-long-WB4 added to Testing E, first in setup_order (owner WB ETFDIP-4 yes, pre-open)"
+     ]
+    },
+    {
+     "date": "2026-11-16",
+     "codes": [
+      "On Deck -> Testing F",
+      "Testing E -> Graveyard",
+      "Testing-arena rotation block 1"
+     ],
+     "titles": [
+      "On Deck -> Testing F: RW7-gapdn-bounce-early-short-FD (owner demote; Graveyard review after 3 sessions) (move)",
+      "Testing E -> Graveyard: RW3S-gapdn-flowsell-short-FD (owner RW3S-GY drop) (move)",
+      "Testing-arena rotation block 1 (ROT1, sessions 2026-11-16..11-19): spotlight 15 least-traded setups in Testing D / E, arena rebalanced (65 Gen setups to Testing A-F) (move)"
+     ]
+    },
+    {
+     "date": "2026-11-13",
+     "codes": [
+      "Graveyard -> testing arena"
+     ],
+     "titles": [
+      "Graveyard -> testing arena: RW6-ns2-up3-short-FD to Testing C (livelab), ST4-emadn-long-am-t1s05-FD to Testing B (explore1) (move)"
+     ]
+    },
+    {
+     "date": "2026-11-12",
+     "codes": [
+      "LR1",
+      "LR3",
+      "LR5",
+      "LR7",
+      "On Deck build",
+      "ODX-1",
+      "GEN-GRAD",
+      "Testing A",
+      "Generic per-setup cap 10 -> 30 open lot…",
+      "Gen",
+      "Graveyard",
+      "Account daily halt 120R -> 300R in On D…",
+      "Testing D / E / F filled"
+     ],
+     "titles": [
+      "LR1: flatten at min(15:55, calendar close - 5 min) on every account (half days 11-27 / 12-24 flatten 12:55)",
+      "LR3: Primary's -20R account halt and -2R per-setup latch count R after costs; the account halt also counts open lots' marks (less a market-exit cost)",
+      "LR5: broker position vs journal lot check every poll on all accounts; a persistent mismatch is flagged (health.position_mismatch), blocks new entries in that symbol and alerts; never auto-closed",
+      "LR7: closing flatten retries every 20 s until close - 1 min, then an extended-hours close, alerts on failure; watchdog in act for Primary until calendar close + 5 min (also acts on flatten_failed / ex",
+      "On Deck build (ONDECK): OD-IN / OD-OUT rules; 14 setups in On Deck (11 qualifiers - MF4 base + OD-FILL CWT05-m05-v5 + OD-P20 MF2-FD / MF4-FD / L3-rsi5hi-FD); 7 out to Testing E / F; MF5 and exhaustion",
+      "ODX-1: split-tape short gate OFF in On Deck (testing) (config)",
+      "GEN-GRAD: 5 Setup Generator setups graduate to Testing D / E / F (rule: >= 4 traded sessions, >= 10 trades, shrunk avg R > 0, avg R w/o best day >= -0.10; live run_id=1, R after costs) (move)",
+      "Testing A (testing2) trades the full universe again: UNI1 top-500 pool removed (REPV #2) (config)",
+      "Generic per-setup cap 10 -> 30 open lots in Testing B / C / D / E / F (ODX-4 / REPV #7) (config)",
+      "Gen: buying_power_multiple 3.8 -> 1.8, slots 200 -> 300 (REPV-1); per-setup cap 48 -> 150 (REPV #5) (config)",
+      "Graveyard: buying_power_multiple 3.8 -> 1.6, slots 200 -> 300 (REPV-11); per-setup cap 25 -> 75 (REPV-12); -2R latch kept (config)",
+      "Account daily halt 120R -> 300R in On Deck, Testing A-F and Gen (REPV #9); Primary keeps 20R; Graveyard keeps 120R (config)",
+      "Testing D / E / F filled (10 setups each) and the testing areas rebalanced: A 11 / B 11 / C 11 / D 10 / E 10 / F 10, by side and family, twins apart (move)"
+     ]
+    },
+    {
+     "date": "2026-11-11",
+     "codes": [
+      "Owner EXPO1109 revert",
+      "Owner TEAM yes"
+     ],
+     "titles": [
+      "Owner EXPO1109 revert: the 5 GEN setups temporarily moved on 11-09 go back to Gen after the 11-10 close (Testing 1: 3 longs, Testing 2: 2 shorts -> Gen) (move)",
+      "Owner TEAM yes: Primary runs TEAM-6 from 2026-11-11 to 2026-11-13, frozen (no rotation): NM-ETF-late-dip-di-long Live Lab -> Primary; MF2-FD, MF4-FD, L3-rsi5hi-FD Primary -> Testing 1; MF4 base, NS1 P"
+     ]
+    },
+    {
+     "date": "2026-11-09",
+     "codes": [
+      "Owner EXPO1109"
+     ],
+     "titles": [
+      "Owner EXPO1109: TEMPORARY moves for the 11-09/11-10 exposure window - 5 GEN setups held back by Gen's halt / per-setup cap move Gen -> Testing 1 (3 longs) / Testing 2 (2 shorts); back to Gen after the"
+     ]
+    },
+    {
+     "date": "2026-11-05",
+     "codes": [
+      "Owner ROLL1"
+     ],
+     "titles": [
+      "Owner ROLL1: Explore 1 + Live Lab go live 2026-11-05 as low-rep homes; 42 setups with < 20 live trades move there (21 each) from Testing 1 (12) and Testing 2 (30) (move)"
+     ]
+    },
+    {
+     "date": "2026-11-04",
+     "codes": [
+      "Owner DM-N3",
+      "Owner UNI1"
+     ],
+     "titles": [
+      "Owner DM-N3: NS5-sma50-flush-oversold-long-FD (T1+T2 split), ST4-emadn-long-am-t1s05-FD (T1), RW6G1-ns2-up3-vwap2sd-short-FD (T1) -> Graveyard (move)",
+      "Owner UNI1: Testing 2 trades only a top-500 pool (20d ADV >= $95M, ranked by ADV x ATR%) from the 11-04 session"
+     ]
+    },
+    {
+     "date": "2026-11-03",
+     "codes": [
+      "Owner DM-MF",
+      "Owner SO-1A",
+      "Owner RW3S"
+     ],
+     "titles": [
+      "Owner DM-MF: MF3-open-flowsell-rsi5hi-FD (Testing 1) and MF5-flowsell-vwapup-rsi5hi-FD (Testing 2) -> Graveyard (move)",
+      "Owner SO-1A: the PDL-1a R2A legs (Testing 2) scale out outside the account's 2/day scale-out cap",
+      "Owner RW3S: add RW3S-gapdn-flowsell-short-FD (RW3-FD without RSI(5) > 80) to Testing 2 as observation for 5 live sessions"
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "codes": [
+      "opt-in, no change for other setups: lab context column spy_prng (SPY prior-day range / ATR from SPY's daily prior, DayContext.index_priors; loaded only when a setup asks for it); lab GEOM 'S' module stop/target prices (research/bdi/cwt/live/pdl1a_lib.py)",
+      "Owner DM-NS3"
+     ],
+     "titles": [
+      "Owner exception PDL-1a: regime-day R2A (Failed Prior-Day-Low Break, SPY-range regime) into Testing 2 as two legs CWT14-failbrk-pdl-p05-R2A-long / -short - below the BAR90 bar, forward observation, not",
+      "Owner DM-NS3: NS3-failed-vwap-reclaim-short-FD (Testing 2) and RW4-ns3-adv150-short-FD (Testing 1 + 2 split copies) -> Graveyard (move)"
+     ]
+    },
+    {
+     "date": "2026-10-30",
+     "codes": [
+      "Owner CF",
+      "Owner D1/D2",
+      "Owner"
+     ],
+     "titles": [
+      "Owner CF: Testing 1/2 skip entries whose stop-exit round-trip cost > 0.15R (forward test of p3_1029 A3)",
+      "Owner D1/D2: CWT14-failbrk-pdl-p05-long (Testing 1) and CWT14-failbrk-pdl-p05-lowvol-long (Testing 2) -> Graveyard (move); D3 no: CWT14-failbrk-pdl-p10-long stays in Testing 2",
+      "Owner: promote L3-gap-slope-rsi5hi-FD (Gap-Down Rebound Overbought Short (all day)) Testing 2 -> Primary (move)",
+      "Owner: re-promote L3-gap-slope-fromopen-FD (Gap-Down Recovery Fade, all day) Testing 1 -> Primary (move)"
+     ]
+    },
+    {
+     "date": "2026-10-29",
+     "codes": [
+      "Owner ST-P",
+      "Owner",
+      "Owner K4-2",
+      "Setup Generator"
+     ],
+     "titles": [
+      "Owner ST-P: per-setup daily stop at -2R (latched) in Primary only",
+      "Owner: Setup Generator paused after tonight's run (final run 2026-10-28 for the 10-29 session)",
+      "Owner K4-2: CWT12-coil-k4-long (Coil Under the High (4 bars)) Testing 2 -> Graveyard (move)",
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+     ]
+    },
+    {
+     "date": "2026-10-28",
+     "codes": [
+      "Owner rotation 2026-10-27",
+      "Setup Generator",
+      "Owner"
+     ],
+     "titles": [
+      "Owner rotation 2026-10-27: CWT14-failbrk-pdl-p10-lowvol-long (Failed Prior-Day-Low Break Long (0.1 ATR, low volume)) Primary -> Testing 2 (move)",
+      "Owner rotation 2026-10-27: NS4-pm-vwap-reclaim-oversold-short (Afternoon VWAP Reclaim Fade (window version)) Primary -> Testing 2 (move)",
+      "Owner rotation 2026-10-27: MF2-open-rsimidhi-flowsell (Early Sellers, Mid-High RSI (window version)) Primary -> Testing 2 (move)",
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Owner: Primary position size ~$5,000 (slots 160 -> 61, max concurrent 160 -> 61, per-setup 100 -> 30)",
+      "Owner: Primary position size ~$4,000 instead of ~$5,000 (slots 61 -> 77, max concurrent 61 -> 77; per-setup stays 30)"
+     ]
+    },
+    {
+     "date": "2026-10-27",
+     "codes": [
+      "Owner GX1",
+      "Setup Generator",
+      "Owner D3",
+      "Owner Z05"
+     ],
+     "titles": [
+      "Owner GX1: lab setups are evaluated on the 5-minute clock (completed bucket), not when the 1-minute bar count is a multiple of 5 - all accounts",
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Owner D3: CWT12-coil-k6-long (Coil Under the High (6 bars)) Testing 1 -> Graveyard (move); 4-bar version stays in Testing 2",
+      "Owner Z05: demote CWT13-vwapstretch-z05-long (Stretched Below VWAP Bounce) Primary -> Testing 2 (move)"
+     ]
+    },
+    {
+     "date": "2026-10-26",
+     "codes": [
+      "Owner 2026-10-23",
+      "Setup Generator",
+      "Owner MF1-D",
+      "Owner D2",
+      "Owner",
+      "Owner GX2"
+     ],
+     "titles": [
+      "Owner 2026-10-23: pod1022 observation setup GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long added to the Setup Generator account",
+      "Owner 2026-10-23: pod1022 observation setup GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long added to the Setup Generator account",
+      "Owner 2026-10-23: pod1022 observation setup GEN-POD1022-03-wt-bull-flag-bailout-S-long added to the Setup Generator account",
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Owner MF1-D: demote MF1-945-flowsell-vwapup (Early Sellers Above VWAP) Primary -> Testing 1 (move)",
+      "Owner D2: CWT09-gapdn-vwaploss-g5-short Testing 2 -> Graveyard (move)",
+      "Owner: promote CWT13-vwapstretch-z05-long (Stretched Below VWAP Bounce) Testing 2 -> Primary (move)",
+      "Owner: promote ST7-rsi50dn-long-pm-t1s1-FD (RSI Collapse Dip Buy, all day) Testing 1 -> Primary (move)",
+      "Owner GX2: Setup Generator account caps 80 -> 200 slots / concurrent positions, 16 -> 48 per setup"
+     ]
+    },
+    {
+     "date": "2026-10-23",
+     "codes": [
+      "Owner S1",
+      "Owner V1",
+      "Owner P0",
+      "Setup Generator",
+      "Owner D1",
+      "Owner LL-LATCH",
+      "Owner ST-A"
+     ],
+     "titles": [
+      "Owner S1: add ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD (RSI Collapse Dip Buy, Nasdaq-below-VWAP only (all day)) to Testing 1 as a NEW setup; parent ST7-rsi50dn-long-pm-t1s1-FD keeps running; new lab con",
+      "Owner V1: add NS3V1-am-widestop-short (Big Loser VWAP Reclaim Fade, Morning, Wide Stop) to Testing 2 as a NEW setup before NS3-FD; twin_group NS3-T2 on NS3V1 and NS3-failed-vwap-reclaim-short-FD",
+      "Owner P0: CWT14-failbrk-pdh-p10-short Testing 1 -> Graveyard (move)",
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Owner D1: CWT13-vwapstretch-z05-short Testing 2 -> Graveyard (move)",
+      "Owner LL-LATCH: the per-setup daily loss stop (max_setup_daily_loss_r) latches for the day once reached",
+      "Owner ST-A: per-setup daily loss stop off in Testing 1, Testing 2 and the Setup Generator (Graveyard keeps -2R; Primary unchanged, never had one)"
+     ]
+    },
+    {
+     "date": "2026-10-22",
+     "codes": [
+      "Setup Generator"
+     ],
+     "titles": [
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+     ]
+    },
+    {
+     "date": "2026-10-21",
+     "codes": [
+      "Owner rule",
+      "New Graveyard paper account",
+      "Move 12 setups to the Graveyard account",
+      "Setup Generator",
+      "Testing 2",
+      "Optional per-setup twin_group",
+      "Move the four CWT14-failbrk-orl longs"
+     ],
+     "titles": [
+      "Owner rule: a promotion is a move - promoted setups no longer keep a Testing 1 copy (RW5-FD, RW3-FD, MF2-FD, MF4-FD, NS3-FD, MF3-FD now Primary only)",
+      "New Graveyard paper account (MCF_ACCOUNT=graveyard, orders mgy-, state branch mcf-data-graveyard): lowest performers keep paper-trading with lower caps; Testing 2 stays Testing 2",
+      "Move 12 setups to the Graveyard account: LIQ-orl-sweep-open15-s25-long, RW2-exhaustion-noon-adv150-short-FD, heat_fade_long (from Testing 2); RW6-ns2-up3-short-FD, NS2-sma50break-overbought-short-FD, ",
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Testing 2: LD1-ns1-breadthup-t05s1-long (longs1020 near-miss B5-NS1-BRDUP-t05s1) as an observation-only lab setup",
+      "Testing 2: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long (longs1020 near-miss A-QQQ-abs015-brd-t05s1) as an observation-only lab setup",
+      "Testing 2: LD3-st2-idxturn-t05s1-long (longs1020 near-miss B5-ST2-IDXTURN-t05s1) as an observation-only lab setup",
+      "Testing 2: LD4-st4-breadthup-t1s05-long (longs1020 near-miss B5-ST4-BRDUP-t1s05) as an observation-only lab setup",
+      "Testing 2: LD5-st2-breadthup-t05s1-long (longs1020 near-miss B5-ST2-BRDUP-t05s1) as an observation-only lab setup",
+      "Testing 2: LD6-spy-dip020atr-breadthturn-spxl-holdtr-long (longs1020 near-miss A-SPY-rel020-brd-holdtr) as an observation-only lab setup",
+      "Testing 2: LD7-ns1-idxturn-holdtr-long (longs1020 near-miss B5-NS1-IDXTURN-holdtr) as an observation-only lab setup",
+      "Testing 2: LD8-spy-dip030-breadthturn-spxl-holdtr-long (longs1020 near-miss A-SPY-abs030-brd-holdtr) as an observation-only lab setup",
+      "Testing 2: NM-MF3-qqqdn-gapdn-FD (mf3swarm1020 near-miss M1, \"Early Sellers into a Pop (index down, no gap up)\") as an observation-only lab setup",
+      "Optional per-setup twin_group: the twin-exposure cap (live.block_twin_same_symbol) treats setups of one group as twins",
+      "Move the four CWT14-failbrk-orl longs (p05, p05-lowvol, p10, p10-lowvol) from Testing 2 to the Graveyard"
+     ]
+    },
+    {
+     "date": "2026-10-20",
+     "codes": [
+      "Setup Generator",
+      "Live scale-out fixed",
+      "Promote MF2-FD, MF4-FD, NS3-FD from Tes…",
+      "Demote MF3-open-flowsell-rsi5hi",
+      "Move LIQ-orl-sweep-open15-s25-long, RW2…",
+      "Risk"
+     ],
+     "titles": [
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Live scale-out fixed (owner SO1): cancel the lot's legs, bank the scaled shares, protect the rest with an OCO/stop at breakeven; Testing 2 capped at 2 scale-outs per day while it is checked",
+      "Promote MF2-FD, MF4-FD, NS3-FD from Testing 1 to Primary (they keep running in Testing 1)",
+      "Demote MF3-open-flowsell-rsi5hi (original, windowed) and MF5-flowsell-vwapup-rsi5hi from Primary to Testing 1 (rule 20, former_primary)",
+      "Move LIQ-orl-sweep-open15-s25-long, RW2-exhaustion-noon-adv150-short-FD and heat_fade_long (ex-primary) from Testing 1 to Testing 2 (Graveyard)",
+      "Risk: no lot on a symbol held by the setup's twin (X / X-FD, 'twin held'); per-setup daily loss limit -2R net ('setup daily loss limit') in Testing 1/2 and gen, account backstop 60 -> 120R there"
+     ]
+    },
+    {
+     "date": "2026-10-19",
+     "codes": [
+      "Setup Generator paper account",
+      "Setup Generator"
+     ],
+     "titles": [
+      "Setup Generator paper account (gen: prefix mcg-, branch mcf-data-gen, 80 slots) + BDI Setup Generator (mcf/research/generator)",
+      "Setup Generator: 10 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "codes": [
+      "S6 long-hold drop 2"
+     ],
+     "titles": [
+      "S6 long-hold drop 2: weekly schedule (Friday-evening plan, Monday open-auction orders, 09:45 fill check and one retry), daily mark with tracking vs backtest replay, alerts, weekly report, dashboard ca"
+     ]
+    },
+    {
+     "date": "2026-10-12",
+     "codes": [
+      "Live/backtest parity",
+      "Owner-directed",
+      "Setup priority",
+      "Research scoring",
+      "EOD report",
+      "Public-data fetch workflow",
+      "Demote 5 setups from primary to Testing",
+      "S6 long-hold paper account",
+      "Testing 2 paper account",
+      "Testing 2 drop 2"
+     ],
+     "titles": [
+      "Live/backtest parity: carry 60 prior 5-min bars (was 40) so the 5-min SMA50 exists from the first decision bar",
+      "Owner-directed: Testing account runs full-day (09:50-15:00) versions of all 32 lab/heat setups; windowed originals off there",
+      "Setup priority: narrowest setups first when several fire on one symbol (both accounts)",
+      "Research scoring: time-of-day entry costs (3.8x <09:35, 2.1x <09:50, 1.4x <10:30, 1.0x after)",
+      "EOD report: Adj R net of SPY per setup and the market's share of the day's P/L (report only)",
+      "Public-data fetch workflow (FINRA short volume, CBOE vol indices, Fama-French, FRED, Nasdaq earnings) on GitHub Actions",
+      "Demote 5 setups from primary to Testing: Morning Bounce Fade, Midday Gap-Up Dip Buy, Afternoon Blow-off Short, 20-Minute ORB, Index Last-Half-Hour Momentum",
+      "S6 long-hold paper account (own account, prefix mcl-, branch mcf-data-longhold): initial 20-stock portfolio from the 2026-10-09 weekly signal, bought with market-on-close orders today",
+      "Testing 2 paper account (prefix mt2-, branch mcf-data-testing2): first 19 Chat with Traders setups (owner-directed forward test; none passed the research gates)",
+      "Testing 2 drop 2: 4 A7 gap-down bounce shorts (LabStrategy opt-in structural exit GEOM 'S') + 7 B3 failed-breakout fills; 30 CWT setups total"
+     ]
+    },
+    {
+     "date": "2026-10-09",
+     "codes": [
+      "Rule 19",
+      "Owner-directed"
+     ],
+     "titles": [
+      "Rule 19: two-year history, new locked block 2024-11-01..2025-02-28 (seed 20261008), regime / walk-forward / try-count gates",
+      "Owner-directed: add RW6 + VWAP band guard (RW6G1) to the primary account (probation)",
+      "Owner-directed (mid-session): Testing account gets 15 setups at a lowered bar (ST1-ST8, RW1-RW7); primary untouched"
+     ]
+    },
+    {
+     "date": "2026-10-08",
+     "codes": [
+      "Owner-directed"
+     ],
+     "titles": [
+      "Owner-directed: add MarcoFlow top-5 stacks and 5 new metric setups to the primary account (probation)"
+     ]
+    },
+    {
+     "date": "2026-10-07",
+     "codes": [
+      "All five live setups kept in paper as P…"
+     ],
+     "titles": [
+      "All five live setups kept in paper as PROBATION after failing the Apr-Jun holdout (owner decision)"
+     ]
+    },
+    {
+     "date": "2026-10-06",
+     "codes": [
+      "Setup screen",
+      "Heat-score study",
+      "160 slots, 3.2x buying power, 100 per s…",
+      "Layered swarm"
+     ],
+     "titles": [
+      "Setup screen: ORB-5 and noise-band off; orb20_a on",
+      "Heat-score study: heat_fade_short and heat_fade_long on (paper)",
+      "160 slots, 3.2x buying power, 100 per setup",
+      "Layered swarm: exhaustion_short on (paper)"
+     ]
+    }
+   ],
+   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02; +33 earlier dates (145 changes)"
+  },
+  "next": {
+   "count": 0,
+   "dates": [],
+   "text": ""
+  }
+ },
+ "groups": {
+  "5": {
+   "members": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "NM-RWN3-ns3-spyup-early-short"
+   ],
+   "size": 5,
+   "windows": {
+    "today": {
+     "r": 0.23,
+     "trades": 1,
+     "avg_r": 0.232,
+     "r_per_setup": 0.05,
+     "setups_traded": 1,
+     "sessions": 1,
+     "green": 1,
+     "best_day": "2026-12-03",
+     "best_day_r": 0.23,
+     "best_share": 1.0,
+     "r_wo_best": null,
+     "avg_r_wo_best": null,
+     "one_day": false
+    },
+    "week": {
+     "r": 7.34,
+     "trades": 18,
+     "avg_r": 0.408,
+     "r_per_setup": 1.47,
+     "setups_traded": 3,
+     "sessions": 3,
+     "green": 3,
+     "best_day": "2026-12-02",
+     "best_day_r": 6.6,
+     "best_share": 0.899,
+     "r_wo_best": 0.74,
+     "avg_r_wo_best": 0.062,
+     "one_day": true
+    },
+    "month": {
+     "r": 7.34,
+     "trades": 18,
+     "avg_r": 0.408,
+     "r_per_setup": 1.47,
+     "setups_traded": 3,
+     "sessions": 3,
+     "green": 3,
+     "best_day": "2026-12-02",
+     "best_day_r": 6.6,
+     "best_share": 0.899,
+     "r_wo_best": 0.74,
+     "avg_r_wo_best": 0.062,
+     "one_day": true
+    },
+    "arena": {
+     "r": 6.83,
+     "trades": 7,
+     "avg_r": 0.976,
+     "r_per_setup": 1.37,
+     "setups_traded": 2,
+     "sessions": 2,
+     "green": 2,
+     "best_day": "2026-12-02",
+     "best_day_r": 6.6,
+     "best_share": 0.966,
+     "r_wo_best": 0.23,
+     "avg_r_wo_best": 0.232,
+     "one_day": true
+    },
+    "all": {
+     "r": 126.88,
+     "trades": 397,
+     "avg_r": 0.32,
+     "r_per_setup": 25.38,
+     "setups_traded": 5,
+     "sessions": 24,
+     "green": 14,
+     "best_day": "2026-11-13",
+     "best_day_r": 74.26,
+     "best_share": 0.585,
+     "r_wo_best": 52.62,
+     "avg_r_wo_best": 0.165,
+     "one_day": true
+    }
+   }
+  },
+  "8": {
+   "members": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "CWT09-gapdn-vwaploss-g10-short",
+    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+   ],
+   "size": 8,
+   "windows": {
+    "today": {
+     "r": 7.07,
+     "trades": 7,
+     "avg_r": 1.01,
+     "r_per_setup": 0.88,
+     "setups_traded": 2,
+     "sessions": 1,
+     "green": 1,
+     "best_day": "2026-12-03",
+     "best_day_r": 7.07,
+     "best_share": 1.0,
+     "r_wo_best": null,
+     "avg_r_wo_best": null,
+     "one_day": false
+    },
+    "week": {
+     "r": 14.18,
+     "trades": 24,
+     "avg_r": 0.591,
+     "r_per_setup": 1.77,
+     "setups_traded": 4,
+     "sessions": 3,
+     "green": 3,
+     "best_day": "2026-12-03",
+     "best_day_r": 7.07,
+     "best_share": 0.499,
+     "r_wo_best": 7.11,
+     "avg_r_wo_best": 0.418,
+     "one_day": false
+    },
+    "month": {
+     "r": 14.18,
+     "trades": 24,
+     "avg_r": 0.591,
+     "r_per_setup": 1.77,
+     "setups_traded": 4,
+     "sessions": 3,
+     "green": 3,
+     "best_day": "2026-12-03",
+     "best_day_r": 7.07,
+     "best_share": 0.499,
+     "r_wo_best": 7.11,
+     "avg_r_wo_best": 0.418,
+     "one_day": false
+    },
+    "arena": {
+     "r": 13.67,
+     "trades": 13,
+     "avg_r": 1.052,
+     "r_per_setup": 1.71,
+     "setups_traded": 3,
+     "sessions": 2,
+     "green": 2,
+     "best_day": "2026-12-03",
+     "best_day_r": 7.07,
+     "best_share": 0.517,
+     "r_wo_best": 6.6,
+     "avg_r_wo_best": 1.1,
+     "one_day": true
+    },
+    "all": {
+     "r": 265.83,
+     "trades": 965,
+     "avg_r": 0.275,
+     "r_per_setup": 33.23,
+     "setups_traded": 8,
+     "sessions": 27,
+     "green": 20,
+     "best_day": "2026-11-20",
+     "best_day_r": 113.64,
+     "best_share": 0.427,
+     "r_wo_best": 152.19,
+     "avg_r_wo_best": 0.182,
+     "one_day": false
+    }
+   }
+  },
+  "10": {
+   "members": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "CWT09-gapdn-vwaploss-g10-short",
+    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+    "CWT14-failbrk-orl-p10-long-WB5"
+   ],
+   "size": 10,
+   "windows": {
+    "today": {
+     "r": 11.99,
+     "trades": 41,
+     "avg_r": 0.293,
+     "r_per_setup": 1.2,
+     "setups_traded": 4,
+     "sessions": 1,
+     "green": 1,
+     "best_day": "2026-12-03",
+     "best_day_r": 11.99,
+     "best_share": 1.0,
+     "r_wo_best": null,
+     "avg_r_wo_best": null,
+     "one_day": false
+    },
+    "week": {
+     "r": 30.95,
+     "trades": 146,
+     "avg_r": 0.212,
+     "r_per_setup": 3.09,
+     "setups_traded": 6,
+     "sessions": 4,
+     "green": 3,
+     "best_day": "2026-12-03",
+     "best_day_r": 11.99,
+     "best_share": 0.388,
+     "r_wo_best": 18.95,
+     "avg_r_wo_best": 0.181,
+     "one_day": false
+    },
+    "month": {
+     "r": 23.57,
+     "trades": 93,
+     "avg_r": 0.253,
+     "r_per_setup": 2.36,
+     "setups_traded": 6,
+     "sessions": 3,
+     "green": 2,
+     "best_day": "2026-12-03",
+     "best_day_r": 11.99,
+     "best_share": 0.509,
+     "r_wo_best": 11.57,
+     "avg_r_wo_best": 0.223,
+     "one_day": true
+    },
+    "arena": {
+     "r": 23.58,
+     "trades": 60,
+     "avg_r": 0.393,
+     "r_per_setup": 2.36,
+     "setups_traded": 5,
+     "sessions": 2,
+     "green": 2,
+     "best_day": "2026-12-03",
+     "best_day_r": 11.99,
+     "best_share": 0.509,
+     "r_wo_best": 11.59,
+     "avg_r_wo_best": 0.61,
+     "one_day": true
+    },
+    "all": {
+     "r": 295.23,
+     "trades": 1260,
+     "avg_r": 0.234,
+     "r_per_setup": 29.52,
+     "setups_traded": 10,
+     "sessions": 29,
+     "green": 21,
+     "best_day": "2026-11-20",
+     "best_day_r": 113.83,
+     "best_share": 0.386,
+     "r_wo_best": 181.39,
+     "avg_r_wo_best": 0.161,
+     "one_day": false
+    }
+   }
+  },
+  "12": {
+   "members": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "CWT09-gapdn-vwaploss-g10-short",
+    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+    "CWT14-failbrk-orl-p10-long-WB5",
+    "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+    "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long"
+   ],
+   "size": 12,
+   "windows": {
+    "today": {
+     "r": 11.99,
+     "trades": 41,
+     "avg_r": 0.293,
+     "r_per_setup": 1.0,
+     "setups_traded": 4,
+     "sessions": 1,
+     "green": 1,
+     "best_day": "2026-12-03",
+     "best_day_r": 11.99,
+     "best_share": 1.0,
+     "r_wo_best": null,
+     "avg_r_wo_best": null,
+     "one_day": false
+    },
+    "week": {
+     "r": 30.95,
+     "trades": 146,
+     "avg_r": 0.212,
+     "r_per_setup": 2.58,
+     "setups_traded": 6,
+     "sessions": 4,
+     "green": 3,
+     "best_day": "2026-12-03",
+     "best_day_r": 11.99,
+     "best_share": 0.388,
+     "r_wo_best": 18.95,
+     "avg_r_wo_best": 0.181,
+     "one_day": false
+    },
+    "month": {
+     "r": 23.57,
+     "trades": 93,
+     "avg_r": 0.253,
+     "r_per_setup": 1.96,
+     "setups_traded": 6,
+     "sessions": 3,
+     "green": 2,
+     "best_day": "2026-12-03",
+     "best_day_r": 11.99,
+     "best_share": 0.509,
+     "r_wo_best": 11.57,
+     "avg_r_wo_best": 0.223,
+     "one_day": true
+    },
+    "arena": {
+     "r": 23.58,
+     "trades": 60,
+     "avg_r": 0.393,
+     "r_per_setup": 1.96,
+     "setups_traded": 5,
+     "sessions": 2,
+     "green": 2,
+     "best_day": "2026-12-03",
+     "best_day_r": 11.99,
+     "best_share": 0.509,
+     "r_wo_best": 11.59,
+     "avg_r_wo_best": 0.61,
+     "one_day": true
+    },
+    "all": {
+     "r": 302.24,
+     "trades": 1356,
+     "avg_r": 0.223,
+     "r_per_setup": 25.19,
+     "setups_traded": 12,
+     "sessions": 30,
+     "green": 22,
+     "best_day": "2026-11-20",
+     "best_day_r": 117.36,
+     "best_share": 0.388,
+     "r_wo_best": 184.88,
+     "avg_r_wo_best": 0.153,
+     "one_day": false
+    }
+   }
+  }
+ },
+ "membership": {
+  "5": {
+   "members": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "NM-RWN3-ns3-spyup-early-short"
+   ],
+   "changed": "2026-12-02 17:18 ET",
+   "session": "2026-12-02",
+   "added": [
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short"
+   ],
+   "removed": [
+    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short"
+   ],
+   "first_run": false
+  },
+  "8": {
+   "members": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "CWT09-gapdn-vwaploss-g10-short",
+    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+   ],
+   "changed": "2026-12-03 16:16 ET",
+   "session": "2026-12-03",
+   "added": [
+    "CWT09-gapdn-vwaploss-g10-short"
+   ],
+   "removed": [
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+   ],
+   "first_run": false
+  },
+  "10": {
+   "members": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "CWT09-gapdn-vwaploss-g10-short",
+    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+    "CWT14-failbrk-orl-p10-long-WB5"
+   ],
+   "changed": "2026-12-03 16:16 ET",
+   "session": "2026-12-03",
+   "added": [
+    "CWT09-gapdn-vwaploss-g10-short"
+   ],
+   "removed": [
+    "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short"
+   ],
+   "first_run": false
+  },
+  "12": {
+   "members": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "CWT09-gapdn-vwaploss-g10-short",
+    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+    "CWT14-failbrk-orl-p10-long-WB5",
+    "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+    "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long"
+   ],
+   "changed": "2026-12-03 16:16 ET",
+   "session": "2026-12-03",
+   "added": [
+    "CWT09-gapdn-vwaploss-g10-short"
+   ],
+   "removed": [
+    "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short"
+   ],
+   "first_run": false
+  }
+ },
+ "setups": [
+  {
+   "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+   "rank": 1,
+   "accounts": [
+    {
+     "key": "gen",
+     "label": "Setup Generator"
+    }
+   ],
+   "trades": 32,
+   "sessions": 10,
+   "total_r": 23.86,
+   "avg_r": 0.746,
+   "c20": 0.459,
+   "exbest_avg_r": 0.286,
+   "best_share": 0.641,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "month": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "arena": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "all": {
+     "r": 23.86,
+     "trades": 32
+    }
+   }
+  },
+  {
+   "setup": "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+   "rank": 2,
+   "accounts": [
+    {
+     "key": "testingf",
+     "label": "Testing F"
+    }
+   ],
+   "trades": 37,
+   "sessions": 9,
+   "total_r": 11.46,
+   "avg_r": 0.31,
+   "c20": 0.201,
+   "exbest_avg_r": 0.185,
+   "best_share": 0.516,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 3.01,
+     "trades": 10
+    },
+    "month": {
+     "r": 3.01,
+     "trades": 10
+    },
+    "arena": {
+     "r": 3.12,
+     "trades": 2
+    },
+    "all": {
+     "r": 11.46,
+     "trades": 37
+    }
+   }
+  },
+  {
+   "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+   "rank": 3,
+   "accounts": [
+    {
+     "key": "gen",
+     "label": "Setup Generator"
+    }
+   ],
+   "trades": 259,
+   "sessions": 12,
+   "total_r": 75.95,
+   "avg_r": 0.293,
+   "c20": 0.175,
+   "exbest_avg_r": 0.018,
+   "best_share": 0.956,
+   "one_day": true,
+   "piles_up": true,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "month": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "arena": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "all": {
+     "r": 75.95,
+     "trades": 259
+    }
+   }
+  },
+  {
+   "setup": "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+   "rank": 4,
+   "accounts": [
+    {
+     "key": "testinge",
+     "label": "Testing E"
+    }
+   ],
+   "trades": 43,
+   "sessions": 10,
+   "total_r": 9.35,
+   "avg_r": 0.217,
+   "c20": 0.142,
+   "exbest_avg_r": 0.221,
+   "best_share": 0.552,
+   "one_day": true,
+   "piles_up": true,
+   "windows": {
+    "today": {
+     "r": 0.23,
+     "trades": 1
+    },
+    "week": {
+     "r": 4.38,
+     "trades": 6
+    },
+    "month": {
+     "r": 4.38,
+     "trades": 6
+    },
+    "arena": {
+     "r": 3.72,
+     "trades": 5
+    },
+    "all": {
+     "r": 9.35,
+     "trades": 43
+    }
+   }
+  },
+  {
+   "setup": "NM-RWN3-ns3-spyup-early-short",
+   "rank": 5,
+   "accounts": [
+    {
+     "key": "explore1",
+     "label": "Testing B"
+    }
+   ],
+   "trades": 26,
+   "sessions": 9,
+   "total_r": 6.24,
+   "avg_r": 0.24,
+   "c20": 0.136,
+   "exbest_avg_r": 0.021,
+   "best_share": 0.933,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": -0.04,
+     "trades": 2
+    },
+    "month": {
+     "r": -0.04,
+     "trades": 2
+    },
+    "arena": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "all": {
+     "r": 6.24,
+     "trades": 26
+    }
+   }
+  },
+  {
+   "setup": "CWT09-gapdn-vwaploss-g10-short",
+   "rank": 6,
+   "accounts": [
+    {
+     "key": "testing",
+     "label": "Testing G",
+     "former": "On Deck until 12-01"
+    }
+   ],
+   "trades": 35,
+   "sessions": 17,
+   "total_r": 7.42,
+   "avg_r": 0.212,
+   "c20": 0.135,
+   "exbest_avg_r": 0.02,
+   "best_share": 0.922,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 6.84,
+     "trades": 6
+    },
+    "week": {
+     "r": 6.84,
+     "trades": 6
+    },
+    "month": {
+     "r": 6.84,
+     "trades": 6
+    },
+    "arena": {
+     "r": 6.84,
+     "trades": 6
+    },
+    "all": {
+     "r": 7.42,
+     "trades": 35
+    }
+   }
+  },
+  {
+   "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+   "rank": 7,
+   "accounts": [
+    {
+     "key": "testing2",
+     "label": "Testing A"
+    }
+   ],
+   "trades": 238,
+   "sessions": 8,
+   "total_r": 98.9,
+   "avg_r": 0.416,
+   "c20": 0.128,
+   "exbest_avg_r": 0.029,
+   "best_share": 0.954,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "month": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "arena": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "all": {
+     "r": 98.9,
+     "trades": 238
+    }
+   }
+  },
+  {
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "rank": 8,
+   "accounts": [
+    {
+     "key": "testing",
+     "label": "Testing G",
+     "former": "On Deck until 12-01"
+    }
+   ],
+   "trades": 295,
+   "sessions": 12,
+   "total_r": 32.63,
+   "avg_r": 0.111,
+   "c20": 0.125,
+   "exbest_avg_r": 0.042,
+   "best_share": 0.673,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "month": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "arena": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "all": {
+     "r": 32.63,
+     "trades": 295
+    }
+   }
+  },
+  {
+   "setup": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+   "rank": 9,
+   "accounts": [
+    {
+     "key": "gen",
+     "label": "Setup Generator"
+    }
+   ],
+   "trades": 39,
+   "sessions": 5,
+   "total_r": 5.31,
+   "avg_r": 0.136,
+   "c20": 0.112,
+   "exbest_avg_r": 0.044,
+   "best_share": 0.717,
+   "one_day": true,
+   "piles_up": true,
+   "windows": {
+    "today": {
+     "r": 0.09,
+     "trades": 9
+    },
+    "week": {
+     "r": 3.89,
+     "trades": 14
+    },
+    "month": {
+     "r": 3.89,
+     "trades": 14
+    },
+    "arena": {
+     "r": 3.89,
+     "trades": 14
+    },
+    "all": {
+     "r": 5.31,
+     "trades": 39
+    }
+   }
+  },
+  {
+   "setup": "CWT14-failbrk-orl-p10-long-WB5",
+   "rank": 10,
+   "accounts": [
+    {
+     "key": "testingd",
+     "label": "Testing D"
+    }
+   ],
+   "trades": 256,
+   "sessions": 11,
+   "total_r": 24.09,
+   "avg_r": 0.094,
+   "c20": 0.086,
+   "exbest_avg_r": 0.084,
+   "best_share": 0.353,
+   "one_day": false,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 4.84,
+     "trades": 25
+    },
+    "week": {
+     "r": 12.87,
+     "trades": 108
+    },
+    "month": {
+     "r": 5.5,
+     "trades": 55
+    },
+    "arena": {
+     "r": 6.02,
+     "trades": 33
+    },
+    "all": {
+     "r": 24.09,
+     "trades": 256
+    }
+   }
+  },
+  {
+   "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+   "rank": 11,
+   "accounts": [
+    {
+     "key": "primary",
+     "label": "Testing H",
+     "former": "Primary until 12-01"
+    }
+   ],
+   "trades": 70,
+   "sessions": 7,
+   "total_r": 4.9,
+   "avg_r": 0.07,
+   "c20": 0.054,
+   "exbest_avg_r": 0.007,
+   "best_share": 0.915,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "month": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "arena": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "all": {
+     "r": 4.9,
+     "trades": 70
+    }
+   }
+  },
+  {
+   "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+   "rank": 12,
+   "accounts": [
+    {
+     "key": "testinge",
+     "label": "Testing E"
+    }
+   ],
+   "trades": 26,
+   "sessions": 9,
+   "total_r": 2.11,
+   "avg_r": 0.081,
+   "c20": 0.046,
+   "exbest_avg_r": 0.023,
+   "best_share": 0.75,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "month": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "arena": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "all": {
+     "r": 2.11,
+     "trades": 26
+    }
+   }
+  }
+ ],
+ "excluded": {
+  "graveyard_origin": 1,
+  "low_rep": 63,
+  "exbest_not_positive": 78,
+  "eligible": 14
+ },
+ "progress": [
+  {
+   "week": "2026-10-05",
+   "sessions": 4,
+   "trades": 215,
+   "win_rate": 0.405,
+   "r": -41.3,
+   "avg_r": -0.192,
+   "green_sessions": 0,
+   "setups": 11,
+   "setups_positive": 2,
+   "proven_at_start": 0,
+   "top": {
+    "size": 0,
+    "trades": 0,
+    "r": 0.0,
+    "avg_r": null,
+    "win_rate": null,
+    "green_sessions": 0,
+    "sessions": 0
+   }
+  },
+  {
+   "week": "2026-10-12",
+   "sessions": 5,
+   "trades": 3860,
+   "win_rate": 0.515,
+   "r": -818.9,
+   "avg_r": -0.212,
+   "green_sessions": 0,
+   "setups": 60,
+   "setups_positive": 15,
+   "proven_at_start": 0,
+   "top": {
+    "size": 0,
+    "trades": 0,
+    "r": 0.0,
+    "avg_r": null,
+    "win_rate": null,
+    "green_sessions": 0,
+    "sessions": 0
+   }
+  },
+  {
+   "week": "2026-10-19",
+   "sessions": 5,
+   "trades": 2378,
+   "win_rate": 0.564,
+   "r": -131.9,
+   "avg_r": -0.055,
+   "green_sessions": 3,
+   "setups": 66,
+   "setups_positive": 25,
+   "proven_at_start": 3,
+   "top": {
+    "size": 3,
+    "trades": 150,
+    "r": 17.9,
+    "avg_r": 0.119,
+    "win_rate": 0.62,
+    "green_sessions": 2,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-10-26",
+   "sessions": 5,
+   "trades": 2436,
+   "win_rate": 0.493,
+   "r": -494.8,
+   "avg_r": -0.203,
+   "green_sessions": 0,
+   "setups": 79,
+   "setups_positive": 22,
+   "proven_at_start": 4,
+   "top": {
+    "size": 4,
+    "trades": 55,
+    "r": -2.6,
+    "avg_r": -0.048,
+    "win_rate": 0.564,
+    "green_sessions": 3,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-11-02",
+   "sessions": 5,
+   "trades": 2870,
+   "win_rate": 0.45,
+   "r": -609.4,
+   "avg_r": -0.212,
+   "green_sessions": 0,
+   "setups": 94,
+   "setups_positive": 30,
+   "proven_at_start": 6,
+   "top": {
+    "size": 6,
+    "trades": 153,
+    "r": -14.4,
+    "avg_r": -0.094,
+    "win_rate": 0.458,
+    "green_sessions": 2,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-11-09",
+   "sessions": 5,
+   "trades": 3056,
+   "win_rate": 0.501,
+   "r": -260.5,
+   "avg_r": -0.085,
+   "green_sessions": 2,
+   "setups": 92,
+   "setups_positive": 35,
+   "proven_at_start": 7,
+   "top": {
+    "size": 7,
+    "trades": 231,
+    "r": -18.9,
+    "avg_r": -0.082,
+    "win_rate": 0.481,
+    "green_sessions": 1,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-11-16",
+   "sessions": 5,
+   "trades": 4671,
+   "win_rate": 0.494,
+   "r": -481.1,
+   "avg_r": -0.103,
+   "green_sessions": 1,
+   "setups": 107,
+   "setups_positive": 50,
+   "proven_at_start": 8,
+   "top": {
+    "size": 8,
+    "trades": 241,
+    "r": -2.5,
+    "avg_r": -0.011,
+    "win_rate": 0.56,
+    "green_sessions": 2,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-11-23",
+   "sessions": 4,
+   "trades": 4613,
+   "win_rate": 0.357,
+   "r": -1351.6,
+   "avg_r": -0.293,
+   "green_sessions": 1,
+   "setups": 97,
+   "setups_positive": 34,
+   "proven_at_start": 12,
+   "top": {
+    "size": 10,
+    "trades": 474,
+    "r": -239.4,
+    "avg_r": -0.505,
+    "win_rate": 0.236,
+    "green_sessions": 1,
+    "sessions": 4
+   }
+  },
+  {
+   "week": "2026-11-30",
+   "sessions": 4,
+   "trades": 1773,
+   "win_rate": 0.461,
+   "r": -165.3,
+   "avg_r": -0.093,
+   "green_sessions": 1,
+   "setups": 68,
+   "setups_positive": 26,
+   "proven_at_start": 15,
+   "top": {
+    "size": 10,
+    "trades": 160,
+    "r": 5.9,
+    "avg_r": 0.037,
+    "win_rate": 0.7,
+    "green_sessions": 3,
+    "sessions": 4
+   }
+  }
+ ],
+ "history_note": "Before 2026-12-02 Testing H was the Primary account and Testing G was On Deck (same Alpaca accounts and journals): lots before 12-02 in those accounts ran under the old names and rules.",
+ "disclaimer": "Educational only — not financial advice."
+}
