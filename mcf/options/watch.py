@@ -16,9 +16,11 @@ Rule: config/options_watch.json (interim rule of 2026-12-02; the research spec r
   3. Contract: calls for long, puts for short; |delta| delta_min..delta_max (closest to delta_target), DTE
      dte_min..dte_max (no 0 DTE by default); liquidity gate on today's live snapshot (spread <= max_spread_pct of mid,
      max_spread_pct_etf for ETFs; today's or the previous session's contract volume above a minimum).
-  4. Dedupe: one alert per name per day; at most alerts.max_emails_per_day emails; names that fire together share
+  4. Earnings (owner 2026-12-03): no stock with an earnings report in the next 5 trading days, nor within 2
+     trading days after one (config "earnings"; ETFs exempt; no calendar = no stock alerts).
+  5. Dedupe: one alert per name per day; at most alerts.max_emails_per_day emails; names that fire together share
      one email. Names past the cap are still logged (emailed = false) so they can be judged later.
-  5. Email switch: "email_enabled" in config/options_watch.json (owner 2026-12-02: "Turn on the options alert emails
+  6. Email switch: "email_enabled" in config/options_watch.json (owner 2026-12-02: "Turn on the options alert emails
      only") lets these alert emails and the eod recap send while the global pause (report.email_enabled: false)
      keeps every other MCF email held. false / absent = the global pause applies (email_gate).
 State (branch mcf-data-options-watch): alerts/<day>.jsonl, emails/<day>.jsonl, scans/<day>.jsonl,
@@ -375,8 +377,36 @@ def daily_priors(daily: pd.DataFrame | None, day: str, n: int = 14) -> tuple[flo
     return float(d["close"].iloc[-1]), float(tr.tail(n).mean())
 
 
-def scan(cfg: dict, now_et: pd.Timestamp, getter=None, chain_fn=None, inplay=None) -> tuple[list[dict], list[dict]]:
-    """One pass: (fired alerts with a contract, diagnostics for every candidate). No state, no email."""
+def earnings_excluded(cfg: dict, day: date, symbols: list[str], get=None, log=print) -> dict[str, str]:
+    """Owner 2026-12-03: no alert on a stock with an earnings report in the next `next_days` trading days, or within
+    `after_days` trading days after one (report day = day 0; allowed again on report day + after_days).
+    {SYM: why} for blocked names. ETFs have no earnings. If the forward calendar is unavailable every stock is blocked
+    (fail closed). Source: mcf.data.earnings (public Nasdaq calendar, Alpaca news fallback)."""
+    e = cfg.get("earnings") or {}
+    stocks = sorted(set(symbols) - set(cfg.get("etfs", [])) - {SPY})
+    if not e.get("enabled", True) or not stocks:
+        return {}
+    from ..data.earnings import blackout
+
+    nxt, aft = int(e.get("next_days", 5)), int(e.get("after_days", 2))
+    d = pd.Timestamp(day)
+    lo = (d - pd.offsets.BDay(max(aft - 1, 0))).date()
+    hi = (d + pd.offsets.BDay(nxt)).date()
+    res = blackout(day, stocks, max(nxt, aft), state_dir=None, get=get, log=log)
+    out = {}
+    for s, dates in (res.get("symbols") or {}).items():
+        hit = sorted(x for x in dates if lo <= date.fromisoformat(x) <= hi)
+        if hit:
+            out[s] = f"earnings {hit[0]}"
+    if not res.get("complete"):
+        out.update({s: "earnings calendar unavailable" for s in stocks if s not in out})
+    return out
+
+
+def scan(cfg: dict, now_et: pd.Timestamp, getter=None, chain_fn=None, inplay=None,
+         earnings=None) -> tuple[list[dict], list[dict]]:
+    """One pass: (fired alerts with a contract, diagnostics for every candidate). No state, no email.
+    `earnings`: {SYM: why} to skip (default: earnings_excluded, owner rule 2026-12-03)."""
     from ..strategies.steady_research import SECTOR_ETFS, features
 
     day = str(now_et.date())
@@ -394,7 +424,16 @@ def scan(cfg: dict, now_et: pd.Timestamp, getter=None, chain_fn=None, inplay=Non
     sc = cfg.get("signal") or {}
     fired, diag = [], []
     chain_fn = chain_fn or D.chain_snapshot
+    if earnings is None:
+        try:
+            earnings = earnings_excluded(cfg, now_et.date(), cands)
+        except Exception as e:      # noqa: BLE001 - fail closed: no stock alerts without a calendar
+            print(f"earnings check failed ({e.__class__.__name__}); stocks skipped")
+            earnings = {s: "earnings check failed" for s in cands if s not in set(cfg.get("etfs", [])) | {SPY}}
     for s in cands:
+        if s in earnings:
+            diag.append({"symbol": s, "fail": earnings[s]})
+            continue
         b = bars.get(s)
         pc, atr = daily_priors(daily.get(s), day, int((cfg.get("plan") or {}).get("atr_days", 14)))
         row = {"symbol": s}

@@ -16,6 +16,12 @@
     "min_abs_gap_pct": 2.0,
     "min_rvol": 1.5
   },
+  "earnings": {
+    "_doc": "Owner 2026-12-03: no alert on a stock with an earnings report in the next next_days trading days, or until after_days trading days after one (report day + after_days is the first allowed day). ETFs exempt. Calendar unavailable = no stock alerts (fail closed).",
+    "enabled": true,
+    "next_days": 5,
+    "after_days": 2
+  },
   "signal": {
     "_doc": "S = mean of clip(z_strength)/3, clip(z_ret)/3, clip(vwap)/3 and orb (+1 / -1 / 0). Fires when |S| >= theta, all four agree with sign(S) and each passes its minimum. z_strength: return since open minus the best-correlated SPDR sector ETF's (stocks), minus SPY's (ETFs), SPY itself uses z_ret; all z in units of sigma30 * sqrt(minutes since open).",
     "theta": 0.5,

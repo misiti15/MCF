@@ -15,6 +15,8 @@ from mcf.options import data as D
 from mcf.options import outcomes as O
 from mcf.options import watch as W
 
+EARNINGS_EXCLUDED = W.earnings_excluded                      # the real one (the autouse fixture stubs it)
+
 NY = "America/New_York"
 DAY = "2026-12-01"                       # a Tuesday
 NOW = pd.Timestamp(f"{DAY} 10:30:20", tz=NY)
@@ -27,6 +29,7 @@ def _paused(monkeypatch):
     monkeypatch.setattr(brief, "emails_paused", lambda: True)
     monkeypatch.delenv("MCF_SMTP_USER", raising=False)
     monkeypatch.delenv("MCF_SMTP_PASSWORD", raising=False)
+    monkeypatch.setattr(W, "earnings_excluded", lambda *a, **k: {})   # no calendar calls in tests
 
 
 def cfg(**over):
@@ -381,3 +384,39 @@ def test_dry_run_says_would_send_and_sends_nothing(tmp_path, capsys, smtp):
     assert smtp.sent == [] and not any(tmp_path.iterdir())
     W.run_watch(tmp_path, cfg(email_enabled=False), now_et=NOW, getter=FakeHTTP(), dry_run=True)
     assert "would NOT send (paused)" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- earnings window (owner 2026-12-03)
+def _cal(rows):
+    """Fake Nasdaq calendar: {iso date: [symbols]}."""
+    def get(url):
+        d = url.rsplit("=", 1)[1]
+        return {"data": {"rows": [{"symbol": s} for s in rows.get(d, [])]}}
+    return get
+
+
+def test_earnings_window_next5_and_after2():
+    c = cfg()
+    day = dt.date(2026, 12, 1)                                   # Tuesday
+    rows = {"2026-12-08": ["AAA"],                               # +5 trading days: blocked
+            "2026-12-09": ["BBB"],                               # +6: allowed
+            "2026-11-30": ["CCC"],                               # yesterday: blocked (needs 2 days after)
+            "2026-11-27": ["DDD"],                               # 2 trading days ago: allowed
+            "2026-12-01": ["EEE"],                               # today: blocked
+            "2026-12-02": ["SPY"]}                               # ETFs exempt
+    out = EARNINGS_EXCLUDED(c, day, ["AAA", "BBB", "CCC", "DDD", "EEE", "SPY"], get=_cal(rows), log=lambda *_: None)
+    assert set(out) == {"AAA", "CCC", "EEE"}
+
+
+def test_earnings_calendar_down_blocks_stocks_not_etfs(monkeypatch):
+    from mcf.data import earnings as E
+    monkeypatch.setattr(E, "_alpaca_news", lambda *a, **k: {})
+    def down(url):
+        raise RuntimeError("down")
+    out = EARNINGS_EXCLUDED(cfg(), dt.date(2026, 12, 1), ["NVDA", "SPY"], get=down, log=lambda *_: None)
+    assert out == {"NVDA": "earnings calendar unavailable"}
+
+
+def test_scan_skips_earnings_names(tmp_path):
+    fired, diag = W.scan(cfg(), NOW, getter=FakeHTTP(), inplay=[], earnings={"NVDA": "earnings 2026-12-03"})
+    assert not fired and {"symbol": "NVDA", "fail": "earnings 2026-12-03"} in diag
