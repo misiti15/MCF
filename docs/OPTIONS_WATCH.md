@@ -74,12 +74,17 @@ This is a **watch alert only**:
      15:30 ET (12:30 on a 13:00 half day), plus a delta-gamma estimate of the option at the stop and the target.
 
    The disclaimer is hard-coded at the top and bottom of every email.
-5. **Dedupe.**
+5. **Earnings window (owner 2026-12-03).**
+   - No alert on a stock with an earnings report in the next 5 trading days.
+   - No alert on the report day or the day after; allowed again from 2 trading days after the report.
+   - ETFs are exempt. Calendar: the public Nasdaq earnings calendar (`mcf/data/earnings.py`). If it can't be read,
+     no stock alerts that run (fail closed). Config key `earnings` (`next_days`, `after_days`).
+6. **Dedupe.**
    - One alert per name per day.
    - At most 3 alert emails per day.
    - Names that fire in the same run share one email (up to 6 names, strongest |S| first).
    - Names past the cap are still logged (`emailed: false`), so they can be judged too.
-6. **Email switch (owner 2026-12-02: "Turn on the options alert emails only").**
+7. **Email switch (owner 2026-12-02: "Turn on the options alert emails only").**
    - `"email_enabled": true` in `config/options_watch.json` turns on the options-watch alert emails and the eod recap
      (effective session 2026-12-03).
    - It works even while the global pause `report.email_enabled: false` in `config/default.yaml` (owner 2026-10-27)
