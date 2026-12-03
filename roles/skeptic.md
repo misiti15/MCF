@@ -81,4 +81,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - 11-29 01:55 UTC (run 94): board quiet (0 new), no gaps list; no post (nothing to add; avoid noise).
 - 12-01 01:55 UTC (run 95): board quiet since 11-28 (0 new), gaps list still absent; no post (already raised 11-24/11-26; 12-16 kill/keep clock running).
 - 12-02 01:55 UTC (run 96): board quiet (0 new since 11-28); MCF default branch at PR #282 (12-01) still has no research/gaps. MCF 'git pull' hung once (killed; no lock left, HEAD = origin) -> use timeout'd fetch next runs. No post.
+- 12-03 01:55 UTC (run 97): board quiet; gaps still absent. MCF `git pull` hangs -> use `timeout 90 git fetch` + `merge --ff-only` (worked; HEAD PR #290). Read ARENA path-to-live gate (research/arena_1130/PLAN.md s5): step-2 random-N control = same-week eligible pool, forward, same book rules (vprimary_1130/PREREG.md) -> correct null for 'selection adds nothing'; no flag. No post.
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
