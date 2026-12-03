@@ -11,7 +11,7 @@
  "min_trades": 20,
  "arena": "2026-12-02",
  "asof": "2026-12-02",
- "generated": "2026-12-02 17:18 ET",
+ "generated": "2026-12-03 12:27 ET",
  "first_session": "2026-10-06",
  "lots": 25327,
  "windows": [
@@ -703,21 +703,25 @@
    "text": "12-02: ARENA-U2, HS-SCALE-SHOCK, ARENA-MAP, TOP30 +2; +32 earlier dates (139 changes)"
   },
   "next": {
-   "count": 2,
+   "count": 4,
    "dates": [
     {
      "date": "2026-12-03",
      "codes": [
       "OPT-EMAIL",
-      "HALT-SCALE-1202"
+      "HALT-SCALE-1202",
+      "ROT-B4",
+      "Setup Generator weekly batch 2026-12-02"
      ],
      "titles": [
       "Options watch emails on (options only): config/options_watch.json email_enabled: true lets the options-watch alert emails and the eod recap send while the global pause report.email_enabled: false (own",
-      "HALT-SCALE-1202: in the 8 testing accounts (Testing A-H) the fixed -20R account halt is removed, the per-setup -2R daily stop counts closed + open R (LATCH-OPEN), and a catastrophe-only backstop block"
+      "HALT-SCALE-1202: in the 8 testing accounts (Testing A-H) the fixed -20R account halt is removed, the per-setup -2R daily stop counts closed + open R (LATCH-OPEN), and a catastrophe-only backstop block",
+      "Testing-arena rotation block 4 (ROT3 re-score, from session 2026-12-03): re-score on data to 12-02; 6 arena setups to the Graveyard (Graveyard floor, GYH V1), 2 rebalance / contender-spread moves into",
+      "Setup Generator weekly batch 2026-12-02: 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
      ]
     }
    ],
-   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202"
+   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02"
   }
  },
  "groups": {
@@ -1483,8 +1487,9 @@
    "rank": 8,
    "accounts": [
     {
-     "key": "testingd",
-     "label": "Testing D"
+     "key": "testing",
+     "label": "Testing G",
+     "former": "On Deck until 12-01"
     }
    ],
    "trades": 295,
@@ -1688,9 +1693,200 @@
  "excluded": {
   "graveyard_origin": 1,
   "low_rep": 64,
-  "exbest_not_positive": 81,
+  "exbest_not_positive": 75,
   "eligible": 13
  },
+ "progress": [
+  {
+   "week": "2026-10-05",
+   "sessions": 4,
+   "trades": 215,
+   "win_rate": 0.405,
+   "r": -41.3,
+   "avg_r": -0.192,
+   "green_sessions": 0,
+   "setups": 11,
+   "setups_positive": 2,
+   "proven_at_start": 0,
+   "top": {
+    "size": 0,
+    "trades": 0,
+    "r": 0.0,
+    "avg_r": null,
+    "win_rate": null,
+    "green_sessions": 0,
+    "sessions": 0
+   }
+  },
+  {
+   "week": "2026-10-12",
+   "sessions": 5,
+   "trades": 3860,
+   "win_rate": 0.515,
+   "r": -818.9,
+   "avg_r": -0.212,
+   "green_sessions": 0,
+   "setups": 60,
+   "setups_positive": 15,
+   "proven_at_start": 0,
+   "top": {
+    "size": 0,
+    "trades": 0,
+    "r": 0.0,
+    "avg_r": null,
+    "win_rate": null,
+    "green_sessions": 0,
+    "sessions": 0
+   }
+  },
+  {
+   "week": "2026-10-19",
+   "sessions": 5,
+   "trades": 2378,
+   "win_rate": 0.564,
+   "r": -131.9,
+   "avg_r": -0.055,
+   "green_sessions": 3,
+   "setups": 66,
+   "setups_positive": 25,
+   "proven_at_start": 3,
+   "top": {
+    "size": 3,
+    "trades": 150,
+    "r": 17.9,
+    "avg_r": 0.119,
+    "win_rate": 0.62,
+    "green_sessions": 2,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-10-26",
+   "sessions": 5,
+   "trades": 2436,
+   "win_rate": 0.493,
+   "r": -494.8,
+   "avg_r": -0.203,
+   "green_sessions": 0,
+   "setups": 79,
+   "setups_positive": 22,
+   "proven_at_start": 4,
+   "top": {
+    "size": 4,
+    "trades": 55,
+    "r": -2.6,
+    "avg_r": -0.048,
+    "win_rate": 0.564,
+    "green_sessions": 3,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-11-02",
+   "sessions": 5,
+   "trades": 2870,
+   "win_rate": 0.45,
+   "r": -609.4,
+   "avg_r": -0.212,
+   "green_sessions": 0,
+   "setups": 94,
+   "setups_positive": 30,
+   "proven_at_start": 6,
+   "top": {
+    "size": 6,
+    "trades": 153,
+    "r": -14.4,
+    "avg_r": -0.094,
+    "win_rate": 0.458,
+    "green_sessions": 2,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-11-09",
+   "sessions": 5,
+   "trades": 3056,
+   "win_rate": 0.501,
+   "r": -260.5,
+   "avg_r": -0.085,
+   "green_sessions": 2,
+   "setups": 92,
+   "setups_positive": 35,
+   "proven_at_start": 7,
+   "top": {
+    "size": 7,
+    "trades": 231,
+    "r": -18.9,
+    "avg_r": -0.082,
+    "win_rate": 0.481,
+    "green_sessions": 1,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-11-16",
+   "sessions": 5,
+   "trades": 4671,
+   "win_rate": 0.494,
+   "r": -481.1,
+   "avg_r": -0.103,
+   "green_sessions": 1,
+   "setups": 107,
+   "setups_positive": 50,
+   "proven_at_start": 8,
+   "top": {
+    "size": 8,
+    "trades": 241,
+    "r": -2.5,
+    "avg_r": -0.011,
+    "win_rate": 0.56,
+    "green_sessions": 2,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-11-23",
+   "sessions": 4,
+   "trades": 4613,
+   "win_rate": 0.357,
+   "r": -1351.6,
+   "avg_r": -0.293,
+   "green_sessions": 1,
+   "setups": 97,
+   "setups_positive": 34,
+   "proven_at_start": 12,
+   "top": {
+    "size": 10,
+    "trades": 474,
+    "r": -239.4,
+    "avg_r": -0.505,
+    "win_rate": 0.236,
+    "green_sessions": 1,
+    "sessions": 4
+   }
+  },
+  {
+   "week": "2026-11-30",
+   "sessions": 3,
+   "trades": 1228,
+   "win_rate": 0.421,
+   "r": -188.6,
+   "avg_r": -0.154,
+   "green_sessions": 0,
+   "setups": 49,
+   "setups_positive": 13,
+   "proven_at_start": 15,
+   "top": {
+    "size": 10,
+    "trades": 122,
+    "r": 3.7,
+    "avg_r": 0.031,
+    "win_rate": 0.689,
+    "green_sessions": 2,
+    "sessions": 3
+   }
+  }
+ ],
  "history_note": "Before 2026-12-02 Testing H was the Primary account and Testing G was On Deck (same Alpaca accounts and journals): lots before 12-02 in those accounts ran under the old names and rules.",
  "disclaimer": "Educational only — not financial advice."
 }

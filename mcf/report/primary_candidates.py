@@ -223,6 +223,40 @@ def _label(accts: list[str]) -> list[dict]:
     return [{"key": a, "label": LABELS.get(a, a), **({"former": FORMER[a]} if a in FORMER else {})} for a in accts]
 
 
+def progress(lots: pd.DataFrame, min_lots: int = 5, n: int = N_DEFAULT) -> list[dict]:
+    """Owner 2026-12-03 ("progress since the transition from MarcoFlow"): one row per week (Monday start) of every
+    closed live lot outside the Graveyard, all setups that traded that week (no hindsight selection): sessions, trades,
+    win rate, total / avg R after costs, green sessions (summed R > 0) and how many setups with >= `min_lots` lots that
+    week finished positive, plus the walk-forward top N: the candidates picked from the lots BEFORE that week only (>= MIN_TRADES
+    lots, avg R without the best day > 0, ranked by C20; the live / Graveyard-origin filters are today's and are not
+    applied back in time) and their R that week. Paper results, R after costs."""
+    if not len(lots):
+        return []
+    x = lots.assign(week=(pd.to_datetime(lots["date"]) - pd.to_timedelta(pd.to_datetime(lots["date"]).dt.weekday, unit="D"))
+                    .dt.strftime("%Y-%m-%d"))
+    out = []
+    for wk, g in x.groupby("week", sort=True):
+        day = g.groupby("date")["r"].sum()
+        st = g.groupby("setup")["r"].agg(["size", "sum"])
+        st = st[st["size"] >= min_lots]
+        prior = lots[lots["date"] < wk].reset_index(drop=True)
+        b = per_setup(prior) if len(prior) else pd.DataFrame()
+        el = (b[(b["n"] >= MIN_TRADES) & (b["exbest_avg_r"] > 0)].sort_values(["c20", "n"], ascending=[False, False],
+                                                                                 kind="mergesort") if len(b) else b)
+        top = list(el.index[:n]) if len(el) else []
+        tw = g[g["setup"].isin(top)]
+        tday = tw.groupby("date")["r"].sum()
+        out.append({"week": wk, "sessions": int(len(day)), "trades": int(len(g)), "win_rate": _r((g["r"] > 0).mean()),
+                    "r": _r(g["r"].sum(), 1), "avg_r": _r(g["r"].mean()), "green_sessions": int((day > 0).sum()),
+                    "setups": int(len(st)), "setups_positive": int((st["sum"] > 0).sum()),
+                    "proven_at_start": int(len(el)),
+                    "top": {"size": len(top), "trades": int(len(tw)), "r": _r(tw["r"].sum(), 1) if len(tw) else 0.0,
+                            "avg_r": _r(tw["r"].mean()) if len(tw) else None,
+                            "win_rate": _r((tw["r"] > 0).mean()) if len(tw) else None,
+                            "green_sessions": int((tday > 0).sum()), "sessions": int(len(tday))}})
+    return out
+
+
 def build(trades: pd.DataFrame, assign: dict | None, day: str, ledger: list[dict] | None = None,
           prev: dict | None = None, n_default: int = N_DEFAULT, now: str | None = None) -> dict:
     lots = C20.lots_frame(trades)
@@ -278,7 +312,7 @@ def build(trades: pd.DataFrame, assign: dict | None, day: str, ledger: list[dict
         "n_default": int(n_default), "choices": ns, "min_trades": MIN_TRADES, "arena": ARENA,
         "asof": day, "generated": now, "first_session": first, "lots": int(len(lots)),
         "windows": wins, "rule_notes": notes, "groups": groups, "membership": membership, "setups": rows,
-        "excluded": excl,
+        "excluded": excl, "progress": progress(lots, n=int(n_default)),
         "history_note": "Before 2026-12-02 Testing H was the Primary account and Testing G was On Deck (same Alpaca "
                         "accounts and journals): lots before 12-02 in those accounts ran under the old names and rules.",
         "disclaimer": DISCLAIMER}

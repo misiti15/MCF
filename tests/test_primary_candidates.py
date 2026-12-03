@@ -142,3 +142,24 @@ def test_dashboard_card_and_arena_labels():
     # the committed file carries every toggle choice
     d = json.loads((ROOT / "docs" / "live" / "primary_candidates.json").read_text())
     assert {str(n) for n in d["choices"]} <= set(d["groups"]) and "Educational only" in d["disclaimer"]
+
+
+def test_progress_weekly_rows_and_walk_forward_top():
+    """Owner 2026-12-03 Progress since MarcoFlow: weekly rows; the top N uses only lots before the week (no hindsight)."""
+    import pandas as pd
+    from mcf.report import primary_candidates as P
+    rows = []
+    for i, d in enumerate(pd.bdate_range("2026-11-02", "2026-11-13")):
+        for k in range(4):                                                         # 20 "good" lots in week 1
+            rows.append({"setup": "good", "date": d.strftime("%Y-%m-%d"), "ord": f"{k}", "r": 0.5 if k else -0.2, "account": "testing"})
+            if k < 3:
+                rows.append({"setup": "late", "date": d.strftime("%Y-%m-%d"), "ord": f"{k}", "r": 0.3, "account": "testing"})
+    lots = pd.DataFrame(rows)
+    lots = lots[~((lots.setup == "late") & (lots.date < "2026-11-09"))].reset_index(drop=True)
+    out = P.progress(lots, n=10)
+    assert [w["week"] for w in out] == ["2026-11-02", "2026-11-09"]
+    assert out[0]["proven_at_start"] == 0 and out[0]["top"]["size"] == 0
+    w2 = out[1]
+    assert w2["proven_at_start"] == 1 and w2["top"]["size"] == 1                 # "late" had no history before 11-09
+    assert w2["top"]["trades"] == 20 and w2["trades"] == 35
+    assert w2["setups"] == 2 and w2["setups_positive"] == 2 and w2["green_sessions"] == 5

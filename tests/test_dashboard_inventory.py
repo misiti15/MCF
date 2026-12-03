@@ -13,6 +13,8 @@ from pathlib import Path
 
 HTML = (Path(__file__).resolve().parents[1] / "docs/live/index.html").read_text()
 
+# Owner 2026-12-03: "MCF Testing H vs MarcoFlow" (its "Metric" table) became "Progress since MarcoFlow"; "Day by day" is
+# hidden (owner-hidden) and its weekly view lives in that card.
 # every element id (cards, tables, controls). Owner 2026-11-12: the Claude's Team (shadow) card was deleted on the owner's
 # instruction (all Team activity stopped); its ids, title and data source are no longer pinned here.
 IDS = [
@@ -43,7 +45,8 @@ IDS = [
 # card / section titles (h2 text; a title may gain extra words, never lose these). Owner 2026-12-02 (ARENA labels): titles
 # that named the old Primary / On Deck accounts for TODAY's view now name Testing H / Testing G.
 TITLES = [
-    "MCF Update — live paper session", "Changes for the next session", "MCF Testing H vs MarcoFlow", "Open MCF positions",
+    "MCF Update — live paper session", "Changes for the next session", "Progress since MarcoFlow",   # owner 2026-12-03: replaces "MCF Testing H vs MarcoFlow"
+    "Open MCF positions",
     "Signals today", "Why signals were skipped", "Closed MCF trades today", "Day by day", "Setups and their status",
     "Demoted from Primary — how they are doing in Testing G", "Setup leaderboard — all accounts, since start",
     "Generated setups leaderboard — Setup Generator account", "Scorecard (last 4 sessions)", "Playing time per setup",
@@ -89,7 +92,7 @@ TABLE_HEADERS = [
     "Found: n / success / exp R", "Checked: n / success / exp R", "Idea", "In one line", "Why look at it",
     "What changes", "What you should see", "Type", "Effective", "Setup (priority)", "Today sig / taken", "Sessions",
     "Signals / taken / trades", "Taken/day", "Expected/day", "Per week", "Lost to others", "Lost to", "Top skips",
-    "Sim. trades / sim avg R (SIMULATED)", "Metric", "Run", "Screened", "New setups", "From scan", "Median screen R",
+    "Sim. trades / sim avg R (SIMULATED)", "Run", "Screened", "New setups", "From scan", "Median screen R",
     "Best screen R", "Best t", "Today (Testing G)", "In Testing so far", "In Primary (before demotion)",
     "Full-day twin today", "Testing sessions", "So far", "Value", "Weight", "Unrealised P/L", "Equity", "Day", "SPY",
     "EW univ.", "Replay", "Tracking diff.", "Drawdown",
@@ -98,7 +101,7 @@ TABLE_HEADERS = [
 ]
 STATIC_TH = [
     "Best screen R", "Best t", "Date", "Day", "Drawdown", "EW univ.", "Entry", "Equity", "From scan", "Full-day twin today",
-    "In Primary (before demotion)", "In Testing so far", "Median screen R", "Metric", "New setups", "Qty", "Replay",
+    "In Primary (before demotion)", "In Testing so far", "Median screen R", "New setups", "Qty", "Replay",
     "Run", "SPY", "Screened", "Setup", "So far", "Symbol", "Testing sessions", "Today (Testing G)", "Tracking diff.",
     "Unrealised P/L", "Value", "Weight",
 ]
