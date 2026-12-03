@@ -98,7 +98,10 @@ def test_map_moves_and_assignments_labels(monkeypatch):
                                                      or {c["setup"] for c in asg["last_change"]["changes"]}
                                                      == {"SR-R10F-inplay-momentum-1100", "SR-R9D-inplay-sectorstrength-1130",
                                                          "SR-R9F-inplay-momentum-vote"})) \
-        or (asg["asof_session"] == "2026-12-03" and {c["setup"] for c in asg["last_change"]["changes"]} == later)
+        or (asg["asof_session"] == "2026-12-03" and {c["setup"] for c in asg["last_change"]["changes"]} == later) \
+        or (asg["asof_session"] >= "2026-12-03" and asg["last_change"]["changes"]    # a later weekly GEN batch (GEN2)
+            and all(c["setup"].startswith("GEN-") and c["from"] == [] and c["to"] == ["gen"]
+                    for c in asg["last_change"]["changes"]))
 
 
 def test_top30_first_in_line(monkeypatch):
