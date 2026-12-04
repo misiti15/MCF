@@ -138,6 +138,12 @@ def _rot2(want: set, acct: str) -> set:
     return (want - {k for k, (f, t) in ROT2.items() if f == acct}) | {k for k, (f, t) in ROT2.items() if t == acct}
 
 
+# Daily seat fills (owner 2026-12-04; ledger code SEATFILL-*, from session 2026-12-07): new setup -> account key
+SEATFILL = {pl.split(" -> ")[0]: re.findall(r"\((\w+)\)", pl.split(" -> ")[1])[0]
+            for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
+            for e in [json.loads(x)] if str(e.get("code", "")).startswith("SEATFILL-") for pl in e.get("placements", [])}
+
+
 def _on(cfg):
     return {k for k, v in cfg["strategies"].items() if isinstance(v, dict) and v.get("enabled")}
 
@@ -156,6 +162,7 @@ def test_moves_are_moves(monkeypatch):
         want = want | {k for k, (_, a) in RQ_1123.items() if a == acct}
         want = _rotb3(want - set(FR_OUT), acct)
         want = want | {k for k, a in SR_1202.items() if a == acct}
+        want = want | {k for k, a in SEATFILL.items() if a == acct}
         cfg = _cfg(monkeypatch, acct)
         assert _on(cfg) == want, acct
         assert sorted(cfg["live"]["setup_order"]) == sorted(want), acct      # every setup has a priority
@@ -207,7 +214,7 @@ def test_assignments_and_ledger():
     d = json.loads((ROOT / "docs/live/assignments.json").read_text())
     for acct, base in (("explore1", EXPLORE1), ("livelab", LIVELAB)):
         assert {k for k, a in BEG_1123.items() if a == acct} <= set(d["accounts"][acct]), acct
-        assert set(d["accounts"][acct]) - set(BEG_1123) - set(RQ_1123) - set(SR_1202) == _rotb3(_rot2((base | {k for k, a in FROM_GY.items() if a == acct}
+        assert set(d["accounts"][acct]) - set(BEG_1123) - set(RQ_1123) - set(SR_1202) - set(SEATFILL) == _rotb3(_rot2((base | {k for k, a in FROM_GY.items() if a == acct}
                                              | {k for k, a in FROM_GEN.items() if a == acct}
                                              | {k for k, a in WB_1116.items() if a == acct}) - set(C3_OUT)
                                             | {k for k, a in C3_IN.items() if a == acct}
