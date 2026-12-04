@@ -16,8 +16,10 @@ worst day by more than 0.02R / 10%; < 10 CHECK trades = no evidence = FAIL. Tier
 leg. Final pass for any placed copy = paired shadow A/B (C3-WB rule 4).
 
 **Totals.** Configurations scored: **18** (wave 1: 15, wave 2: 2, wave 3: 1; one more withdrawn before scoring, see PREREG_W1). Diagnosis
-inspected ~55 bar features per parent on ~24 losers-vs-winners runs (FIT-half sessions only; no CHECK or 2Y number was computed in those). **PASS: 3** — Tier A 1
-(GEN-261023-02-WB3, from the generic LATE1430-L test), Tier B 2 (GEN-261022-07-WB3, GEN-261027-01-WB9). 15 FAIL.
+inspected ~55 bar features per parent on ~24 losers-vs-winners runs (FIT-half sessions only; no CHECK or 2Y number was computed in those). **Rule passes: 3** — Tier A 1
+(GEN-261023-02-WB3, from the generic LATE1430-L test), Tier B 2 (GEN-261022-07-WB3, GEN-261027-01-WB9). 15 FAIL. **Seat-worthy: 0** — after the consultant's skeptic review (research/consultant_p4_1204/RESULTS.md W4) all 3 are 'rule pass, not seat-worthy' (stubs carry `seat_worthy: false`).
+
+**Seat-worthy bar (coordinator, 12-04 evening; applied to everything from wave 4 on):** profitable after costs on BOTH legs, positive w/o best day, CHECK not overlapping the evidence that motivated the change, and not just a filtered subset that repeats the parent's bet. 'Meets parent' alone is on the rule-26 list.
 
 **Rule-change context (research/ledger.jsonl) inside the live window 10-09..12-04:** LR8 + Testing D/E/F (11-12), TSZ1 / SPY-exit / WB copies
 (11-17), GY-BENCH (11-18), C3 reforms (11-19), stop rounding + footrace exit (11-20), brake-burst / ww-protect (11-23), ETF stop50 (11-30), ARENA
@@ -81,14 +83,14 @@ U2 -2R latch + 100 lots, SHOCK-V (12-02), HALT-SCALE (12-03). The replay applies
 
 ## 2. What it means (plain words)
 
-**The 3 passes (seat fill can place them; twins apart; research stubs + modules written, module parity 3 / 3 OK on 2026-09):**
+**The 3 rule passes — NOT seat-worthy (do not place; stubs + modules kept for the record, `seat_worthy: false`, module parity 3 / 3 OK on 2026-09):**
 - **`GEN-261023-02-…-hold-long-WB3` — Tier A** (no new long entries after 14:30; parent Setup Generator). CHECK +0.513 vs +0.468 (35 tr; w/o best day
   equal +0.130), 2Y +0.190 vs +0.163 (821 tr; w/o best +0.110 vs +0.094; worst day equal). **Flags:** it came from a generic test where only 1 of 10
   setups passed, so on its own it is close to chance level; its CHECK leg (all sessions after 11-20) overlaps the live evidence that motivated the test
-  (consultant skeptic point), so **judge it on the 2Y leg** (+0.027 per trade, 15% fewer trades). Parent live record is small (47 trades, +0.020).
+  (consultant skeptic point), so **judge it on the 2Y leg** (+0.027 per trade, 15% fewer trades). Consultant review: the 146 dropped 2Y trades averaged ~+0.01R, 2Y total R 156.2 vs 157.7 - it is the parent minus break-even trades, the same bet. Not seat-worthy; a paired journal-only shadow is the only sensible next step.
 - **`GEN-261022-07-…-short-WB3` — Tier B** (WB1's "gap up only" + day range so far <= 0.8 ATR). CHECK -0.112 vs parent -0.473 (and vs WB1 -0.192);
-  2Y +0.025 vs +0.033 (meets at 95%: by the tolerance). Still loses on CHECK (19 trades). If placed, it REPLACES WB1 (same symbols: never both).
-- **`GEN-261027-01-…-long-WB9` — Tier B** (LATE1430-L). Better than parent on both legs, still losing on both (CHECK -0.091, 2Y -0.013).
+  2Y +0.025 vs +0.033 (meets at 95%: by the tolerance). Still loses on CHECK (19 trades) and on 2Y w/o best day. Not seat-worthy.
+- **`GEN-261027-01-…-long-WB9` — Tier B** (LATE1430-L). Better than parent on both legs, still losing on both (CHECK -0.091, 2Y -0.013). Not seat-worthy.
 
 **The generic late-entry remedy (LATE1430-L, consultant item 2).** Same change (window end 14:30) on all 10 long parents. 2Y: 6 improve
 (+0.017..+0.066 per trade: GEN-261028-04 +0.066, GEN-261023-02 +0.027, GEN-261026-02 +0.027, GEN-261027-01 +0.026, GEN-261125-10 +0.019, NM-ETF
@@ -99,6 +101,8 @@ effect** (consultant agrees). The CHECK split at 11-20 is in results.json (`chec
 
 **Near-contenders (path-to-live, priority 1).**
 - GEN-261021-01 BearDiv short and NM1-cwt09-g10-vwaploss-short: clean (w/o best day > 0, best-day share < 50%); their only gap is ACTIVE DAYS.
+  Correction (consultant): the PM's bench (research/pyramid_1124/round4_1204, LIVE-L costs) has BearDiv T2 +0.050 (t 0.5) and the NM1 seed T2
+  -0.253 (t -2.53; variants -0.19..-0.30), so their live records are not backed by the 2-year history - 'clean live' is not 'only reps missing'.
   Not tuned. Wave 3 tested the only frequency lever that adds active days for BearDiv (window to 14:00): **it adds 7 trades in two years** (383 ->
   390) - the conditions, not the window, make it rare. Keep both playing every session; time is the only fix.
 - GEN-261029-06 target 1R -> 0.5R: FAIL (CHECK avg +0.248 vs +0.303) — but it lifts CHECK w/o best day +0.181 -> +0.290 (less one-day
@@ -121,7 +125,7 @@ record is carried by 3 Graveyard days: any copy needs the owner's yes under GY-L
 -0.143). GEN-261022-01, GEN-261027-03: no mechanism in FIT (one-day FIT records). NS2-*: losing with 100+ live trades -> no copies (C3-WB).
 
 ## 3. What I would run next
-1. Paired shadow A/B for GEN-261023-02-WB3 beside its parent (40+ paired trades / 5+ sessions) before any reliance on it.
+1. Optional: paired journal-only shadow for GEN-261023-02-WB3 beside its parent (40+ paired trades / 5+ sessions) - low expected value (same bet).
 2. Owner question: GEN-261020-09 breadth / timing gate (guardrail list) — the strongest loser pattern found tonight on a proven setup.
 3. Owner question: per-setup cluster / open-lot cap (with the consultant's per-setup better / worse numbers).
 4. Re-run CHECK when 12-04 and next week's sessions are on disk (one more week doubles most CHECK legs).

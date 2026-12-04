@@ -7,6 +7,14 @@ for w in ("w1/cards_w1.json", "w2/cards_w2.json", "w3/cards_w3.json"):
     C.update(json.load(open(N + w)))
 LS = json.load(open(N + "w1/late_split.json"))
 TA = json.load(open(N + "tierA_cards.json"))
+def seat(v):
+    c, y = v["legs"]["CHECK"]["copy"], v["legs"]["2Y"]["copy"]
+    ok = v["verdict"] == "PASS" and all((x.get("avg") or -1) > 0 and (x.get("wo") or -1) > 0 for x in (c, y)) and v.get("wave") != "W1-LATE1430L"
+    return ok
+for k, v in C.items():
+    v["seat_worthy"] = seat(v)
+    if v["verdict"] == "PASS" and not v["seat_worthy"]:
+        v["seat_note"] = "rule pass, not seat-worthy (coordinator bar 12-04: profitable + positive w/o best day on both legs, CHECK not overlapping the motivating evidence, not a filtered subset of the parent's bet; consultant review W4)"
 for k, v in C.items():
     if k in LS: v["check_split_1120"] = LS[k]
 json.dump(dict(round="WB-NIGHT-1204", configs_scored=len(C), copies=C, prior_tier_a_recards=TA,
