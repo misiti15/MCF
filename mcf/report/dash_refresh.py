@@ -11,6 +11,8 @@ or written.
          docs/live/vetted_book.json    (mcf.report.vetted_book: Vetted book weekly forward scorecard)
          docs/live/new_setups.json     (mcf.report.new_setups: "New this week" on the leaderboard)
          docs/live/decisions.json      (copied from the research branch, where the nightly brief keeps it)
+         docs/live/footrace.json       (copied from the research branch when newer: the Graveyard foot-race plan the
+                                        session reads before the open; the nightly writes it there - FR-PLAN-SYNC)
 Each part runs on its own: one failing never stops the others (the run prints a warning and the file stays as it was).
 Run by .github/workflows/primary-candidates.yml after the close. Educational only - not financial advice."""
 from __future__ import annotations
@@ -116,6 +118,7 @@ def main(argv=None) -> int:
     run("vetted_book.json", lambda: VB.main_from(t, day))
     run("new_setups.json", lambda: NS.main_from(t, asg, day))
     run("decisions.json", lambda: sync_decisions(a.remote, a.research_branch))
+    run("footrace.json", lambda: copy_if_newer("footrace.json", a.remote, a.research_branch))
     print("\n".join(msg))
     print(DISCLAIMER)
     return 1 if failed and not doc else 0
