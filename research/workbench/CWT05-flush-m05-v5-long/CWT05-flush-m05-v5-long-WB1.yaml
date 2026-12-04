@@ -1,0 +1,27 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent CWT05-flush-m05-v5-long; WB-TOP30-1204 copy: gap against the trade (short: gap up; long: gap down). Educational only - not financial advice.
+strategies:
+  CWT05-flush-m05-v5-long-WB1:
+    enabled: false
+    type: lab
+    module: research/workbench/CWT05-flush-m05-v5-long/modules/CWT05-flush-m05-v5-long-WB1.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    testing2:
+      batch: cwt-2026-10-12
+      source: B5-m0.5-v5-Dnone-t05s1-full
+      fill: false
+    tags:
+    - workbench
+    - parent:CWT05-flush-m05-v5-long
+    workbench:
+      parent: CWT05-flush-m05-v5-long
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: gap <= 0.0'
+      date: '2026-12-04'
+      display_name: "Panic Flush Reversal (5x volume) \u2014 WB1: gap against the\
+        \ trade (short: gap up; long: gap down)"

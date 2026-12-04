@@ -1,0 +1,27 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent L3-gap-slope-rsi5hi-FD; one change: r_atr_frac 0.25 -> 0.2. Educational only - not financial advice.
+strategies:
+  L3-gap-slope-rsi5hi-FD-WB7:
+    enabled: false
+    refire: true
+    refire_cooldown: 6
+    type: lab
+    module: research/workbench/L3-gap-slope-rsi5hi-FD/modules/L3-gap-slope-rsi5hi-FD-WB7.py
+    min_adv: 0
+    window:
+    - 950
+    - 1500
+    prefilter: gap_le:-2.6573517322540283
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:L3-gap-slope-rsi5hi-FD
+    r_atr_frac: 0.2
+    workbench:
+      parent: L3-gap-slope-rsi5hi-FD
+      round: WB-TOP30-1204
+      parts:
+      - r_atr_frac 0.25 -> 0.2
+      date: '2026-12-04'
+      display_name: "Gap-Down Rebound Overbought Short (all day) \u2014 WB7: R unit\
+        \ 0.25 -> 0.20 x daily ATR (stop and target x0.8)"

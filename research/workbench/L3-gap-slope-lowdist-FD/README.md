@@ -10,3 +10,6 @@ Teardown variants of `L3-gap-slope-lowdist-FD`: each changes ONE part and is a b
 - 2026-11-16 `L3-gap-slope-lowdist-FD-WB4`: `cond.dist_lod_atr` 0.7816761255264282 -> 0.82 - Mechanic combo R08 = WB1 + WB2 + WB3 (dist_lod > 0.82 AND rsi5 >= 50 AND max hold 75 min; rsi5 layer and time stop set by hand). Status: PASS, recommended for Testing F (pending after close; RESULTS.md).
 
 All 54 configurations tried (incl. failures): RESULTS.md. Educational only — not financial advice.
+- 2026-12-04 `L3-gap-slope-lowdist-FD-WB5`: stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR). Status: research only; scored in WB-TOP30-1204.
+- 2026-12-04 `L3-gap-slope-lowdist-FD-WB6`: SPY from open against the trade (short: SPY >= 0; long: SPY <= 0). Status: research only; scored in WB-TOP30-1204.
+- 2026-12-04 `L3-gap-slope-lowdist-FD-WB7`: stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR) + SPY from open against the trade (short: SPY >= 0; long: SPY <= 0). Status: research only; scored in WB-TOP30-1204.

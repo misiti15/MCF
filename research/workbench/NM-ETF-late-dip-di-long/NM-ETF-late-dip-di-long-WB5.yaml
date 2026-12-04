@@ -1,0 +1,33 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent NM-ETF-late-dip-di-long; WB-TOP30-1204 copy: SPY from open against the trade (short: SPY >= 0; long: SPY <= 0). Educational only - not financial advice.
+strategies:
+  NM-ETF-late-dip-di-long-WB5:
+    enabled: false
+    type: lab
+    module: research/workbench/NM-ETF-late-dip-di-long/modules/NM-ETF-late-dip-di-long-WB5.py
+    symbols: module
+    min_adv: 95000000
+    window:
+    - 1400
+    - 1500
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:NM-ETF-late-dip-di-long
+    burst_tight_stop:
+      enabled: true
+      stop_frac: 0.5
+      burst_k: 4
+      burst_window_min: 10
+      index_gate: spy_below_vwap
+      spy_max_stale_min: 3
+    context:
+    - spy_fo
+    workbench:
+      parent: NM-ETF-late-dip-di-long
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: spy_fo <= 0.0'
+      date: '2026-12-04'
+      display_name: "Late-Day ETF Dip Buy (near-miss) \u2014 WB5: SPY from open against\
+        \ the trade (short: SPY >= 0; long: SPY <= 0)"

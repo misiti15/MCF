@@ -1,0 +1,27 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent RW3-gapdn-rsi5pop-flowsell-short-FD-WB4; WB-TOP30-1204 copy: entry on the trade side of VWAP (short below VWAP; long above). Educational only - not financial advice.
+strategies:
+  RW3-gapdn-rsi5pop-flowsell-short-FD-WB4-WB2:
+    enabled: false
+    type: lab
+    module: research/workbench/RW3-gapdn-rsi5pop-flowsell-short-FD-WB4/modules/RW3-gapdn-rsi5pop-flowsell-short-FD-WB4-WB2.py
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1500
+    context:
+    - spy_fo
+    scale_out_r: null
+    spy_exit_pct: 0.3
+    tags:
+    - workbench
+    - parent:RW3-gapdn-rsi5pop-flowsell-short-FD-WB4
+    workbench:
+      parent: RW3-gapdn-rsi5pop-flowsell-short-FD-WB4
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: vwap_atr < 0.0'
+      date: '2026-12-04'
+      display_name: "Gap-Down Pop Fade, Heavy Selling (all day) \u2014 WB4: up-day\
+        \ entry cut + SPY exit 0.30% \u2014 WB2: entry on the trade side of VWAP (short\
+        \ below VWAP; long above)"

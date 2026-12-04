@@ -1,0 +1,27 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent L3-gap-slope-rsi5hi-FD; one change: geom 't05s1' -> 't05s05'. Educational only - not financial advice.
+strategies:
+  L3-gap-slope-rsi5hi-FD-WB6:
+    enabled: false
+    refire: true
+    refire_cooldown: 6
+    type: lab
+    module: research/workbench/L3-gap-slope-rsi5hi-FD/modules/L3-gap-slope-rsi5hi-FD-WB6.py
+    min_adv: 0
+    window:
+    - 950
+    - 1500
+    prefilter: gap_le:-2.6573517322540283
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:L3-gap-slope-rsi5hi-FD
+    geom: t05s05
+    workbench:
+      parent: L3-gap-slope-rsi5hi-FD
+      round: WB-TOP30-1204
+      parts:
+      - geom t05s1 -> t05s05
+      date: '2026-12-04'
+      display_name: "Gap-Down Rebound Overbought Short (all day) \u2014 WB6: exit\
+        \ geometry t05s1 -> t05s05 (0.5R target / 0.5R stop)"

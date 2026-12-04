@@ -1,0 +1,32 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long; one change: spy_exit_pct None -> 0.3. Educational only - not financial advice.
+strategies:
+  GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long-WB3:
+    enabled: false
+    type: lab
+    module: research/workbench/GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long/modules/GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long-WB3.py
+    context:
+    - breadth
+    min_adv: 95000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long
+    spy_exit_pct: 0.3
+    workbench:
+      parent: GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long
+      round: WB-TOP30-1204
+      parts:
+      - time_stop_min -> 30
+      - time_stop_min_r -> 0.5
+      - spy_exit_pct -> 0.3
+      date: '2026-12-04'
+      display_name: "Generated: Lunch Choppy RSI Turn Buy \u2014 WB3: no-progress\
+        \ exit: out at entry + 30 min unless it has reached +0.5R + SPY exit: out\
+        \ when SPY moves 0.3% against the lot"
+    time_stop_min: 30
+    time_stop_min_r: 0.5

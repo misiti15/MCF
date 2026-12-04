@@ -1,0 +1,23 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent NS1-rsidip-rsi5pop-long; WB-TOP30-1204 copy: daily ATR <= 4% of price (skip the wildest names). Educational only - not financial advice.
+strategies:
+  NS1-rsidip-rsi5pop-long-WB2:
+    enabled: false
+    type: lab
+    module: research/workbench/NS1-rsidip-rsi5pop-long/modules/NS1-rsidip-rsi5pop-long-WB2.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1130
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:NS1-rsidip-rsi5pop-long
+    workbench:
+      parent: NS1-rsidip-rsi5pop-long
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: atr_d_pct <= 4.0'
+      date: '2026-12-04'
+      display_name: "Big Gainer Dip-and-Pop \u2014 WB2: daily ATR <= 4% of price (skip\
+        \ the wildest names)"

@@ -1,0 +1,29 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent ST6-volspikeup-short-mid-t1s1-FD; one change: window [950, 1500] -> [1020, 1500]. Educational only - not financial advice.
+strategies:
+  ST6-volspikeup-short-mid-t1s1-FD-WB3:
+    enabled: false
+    refire: true
+    refire_cooldown: 1
+    type: lab
+    module: research/workbench/ST6-volspikeup-short-mid-t1s1-FD/modules/ST6-volspikeup-short-mid-t1s1-FD-WB3.py
+    min_adv: 95000000
+    window:
+    - 1020
+    - 1500
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:ST6-volspikeup-short-mid-t1s1-FD
+    workbench:
+      parent: ST6-volspikeup-short-mid-t1s1-FD
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: spy_fo <= 0.0'
+      - window -> 1020-1500
+      date: '2026-12-04'
+      display_name: "Gap-Up Faller Volume Spike Short (all day) \u2014 WB3: SPY from\
+        \ open on the trade's side (short: SPY <= 0; long: SPY >= 0) + window starts\
+        \ 30 min later (1020)"
+    context:
+    - spy_fo

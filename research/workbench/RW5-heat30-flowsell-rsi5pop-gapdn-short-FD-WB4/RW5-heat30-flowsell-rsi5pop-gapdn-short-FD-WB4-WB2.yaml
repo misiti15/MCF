@@ -1,0 +1,27 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4; one change: geom 't1s1' -> 't1s05'. Educational only - not financial advice.
+strategies:
+  RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4-WB2:
+    enabled: false
+    type: lab
+    module: research/workbench/RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4/modules/RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4-WB2.py
+    min_adv: 95000000
+    window:
+    - 1015
+    - 1500
+    context:
+    - spy_fo
+    scale_out_r: null
+    spy_exit_pct: 0.4
+    tags:
+    - workbench
+    - parent:RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4
+    geom: t1s05
+    workbench:
+      parent: RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4
+      round: WB-TOP30-1204
+      parts:
+      - geom t1s1 -> t1s05
+      date: '2026-12-04'
+      display_name: "Gap-Down Pop Fade (all day) \u2014 WB4: WB3 + SPY exit 0.40%\
+        \ \u2014 WB2: exit geometry t1s1 -> t1s05 (1R target / 0.5R stop)"

@@ -1,0 +1,27 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent RW7-gapdn-bounce-early-short-FD-WB3; one change: r_atr_frac 0.25 -> 0.3125. Educational only - not financial advice.
+strategies:
+  RW7-gapdn-bounce-early-short-FD-WB3-WB2:
+    enabled: false
+    type: lab
+    module: research/workbench/RW7-gapdn-bounce-early-short-FD-WB3/modules/RW7-gapdn-bounce-early-short-FD-WB3-WB2.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1300
+    context:
+    - spy_fo
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:RW7-gapdn-bounce-early-short-FD-WB3
+    r_atr_frac: 0.3125
+    workbench:
+      parent: RW7-gapdn-bounce-early-short-FD-WB3
+      round: WB-TOP30-1204
+      parts:
+      - r_atr_frac 0.25 -> 0.3125
+      date: '2026-12-04'
+      display_name: "Gap-Down Early Bounce Short (all day) \u2014 WB3: SPY-after-09:50\
+        \ gates + gap < -0.5% + end 13:00 \u2014 WB2: R unit 0.25 -> 0.3125 x daily\
+        \ ATR (stop and target x1.25)"

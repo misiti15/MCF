@@ -11,3 +11,5 @@ Teardown variants of `GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr
 - 2026-11-17 results: WB1..WB4 all PASS vs the parent on the replay (17 sessions 10-23..11-16) and the 2-year backtest (RESULTS.md); WB4 recommended for Testing 1, first in setup_order, pending after close (NOT applied). 151 configurations counted. Only 10 live trades in 1 session: the verdict rests on the 2-year backtest.
 
 Educational only — not financial advice.
+- 2026-12-04 `GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB5`: `refire` False -> True - WB-TOP30-1204: refire on, 30-min cooldown (6 bars) - parent avg R > 0. Status: research only; next: backtest.
+- 2026-12-04 `GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB6`: `r_atr_frac` 0.25 -> 0.3125 - WB-TOP30-1204: R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25). Status: research only; next: backtest.

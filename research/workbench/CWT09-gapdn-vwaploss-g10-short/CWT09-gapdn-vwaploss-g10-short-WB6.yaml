@@ -1,0 +1,30 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent CWT09-gapdn-vwaploss-g10-short; WB-TOP30-1204 copy: add a 1R trail once +1R (trail_r 1, trail_after_r 1). Educational only - not financial advice.
+strategies:
+  CWT09-gapdn-vwaploss-g10-short-WB6:
+    enabled: false
+    type: lab
+    module: research/workbench/CWT09-gapdn-vwaploss-g10-short/modules/CWT09-gapdn-vwaploss-g10-short-WB6.py
+    min_adv: 1000000
+    window:
+    - 1030
+    - 1500
+    scale_out_r: null
+    testing2:
+      batch: cwt-2026-10-12
+      source: A7 gap<=-10 E=out T1 S guest
+      fill: false
+    tags:
+    - workbench
+    - parent:CWT09-gapdn-vwaploss-g10-short
+    trail_r: 1.0
+    trail_after_r: 1.0
+    workbench:
+      parent: CWT09-gapdn-vwaploss-g10-short
+      round: WB-TOP30-1204
+      parts:
+      - trail_r -> 1.0
+      - trail_after_r -> 1.0
+      date: '2026-12-04'
+      display_name: "Gap-Down VWAP Loss Short (10% gap) \u2014 WB6: add a 1R trail\
+        \ once +1R (trail_r 1, trail_after_r 1)"

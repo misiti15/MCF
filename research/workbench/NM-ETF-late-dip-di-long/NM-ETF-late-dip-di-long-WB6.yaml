@@ -1,0 +1,31 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent NM-ETF-late-dip-di-long; one change: min_adv 95000000 -> 190000000.0. Educational only - not financial advice.
+strategies:
+  NM-ETF-late-dip-di-long-WB6:
+    enabled: false
+    type: lab
+    module: research/workbench/NM-ETF-late-dip-di-long/modules/NM-ETF-late-dip-di-long-WB6.py
+    symbols: module
+    min_adv: 190000000.0
+    window:
+    - 1400
+    - 1500
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:NM-ETF-late-dip-di-long
+    burst_tight_stop:
+      enabled: true
+      stop_frac: 0.5
+      burst_k: 4
+      burst_window_min: 10
+      index_gate: spy_below_vwap
+      spy_max_stale_min: 3
+    workbench:
+      parent: NM-ETF-late-dip-di-long
+      round: WB-TOP30-1204
+      parts:
+      - min_adv 9.5e+07 -> 1.9e+08
+      date: '2026-12-04'
+      display_name: "Late-Day ETF Dip Buy (near-miss) \u2014 WB6: liquidity floor\
+        \ (min_adv) -> 190M"

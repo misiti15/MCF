@@ -1,0 +1,25 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent RW5-heat30-flowsell-rsi5pop-gapdn-short-FD; WB-TOP30-1204 copy: SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0). Educational only - not financial advice.
+strategies:
+  RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB6:
+    enabled: false
+    type: lab
+    module: research/workbench/RW5-heat30-flowsell-rsi5pop-gapdn-short-FD/modules/RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB6.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:RW5-heat30-flowsell-rsi5pop-gapdn-short-FD
+    context:
+    - spy_fo
+    workbench:
+      parent: RW5-heat30-flowsell-rsi5pop-gapdn-short-FD
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: spy_fo <= 0.0'
+      date: '2026-12-04'
+      display_name: "Gap-Down Pop Fade (all day) \u2014 WB6: SPY from open on the\
+        \ trade's side (short: SPY <= 0; long: SPY >= 0)"

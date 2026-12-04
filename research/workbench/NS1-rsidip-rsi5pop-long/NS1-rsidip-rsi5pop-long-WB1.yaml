@@ -1,0 +1,23 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent NS1-rsidip-rsi5pop-long; WB-TOP30-1204 copy: entry on the trade side of VWAP (short below VWAP; long above). Educational only - not financial advice.
+strategies:
+  NS1-rsidip-rsi5pop-long-WB1:
+    enabled: false
+    type: lab
+    module: research/workbench/NS1-rsidip-rsi5pop-long/modules/NS1-rsidip-rsi5pop-long-WB1.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1130
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:NS1-rsidip-rsi5pop-long
+    workbench:
+      parent: NS1-rsidip-rsi5pop-long
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: vwap_atr > 0.0'
+      date: '2026-12-04'
+      display_name: "Big Gainer Dip-and-Pop \u2014 WB1: entry on the trade side of\
+        \ VWAP (short below VWAP; long above)"

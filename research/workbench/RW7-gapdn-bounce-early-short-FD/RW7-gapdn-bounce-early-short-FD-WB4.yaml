@@ -1,0 +1,24 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent RW7-gapdn-bounce-early-short-FD; one change: geom 't1s1' -> 't1s05'. Educational only - not financial advice.
+strategies:
+  RW7-gapdn-bounce-early-short-FD-WB4:
+    enabled: false
+    type: lab
+    module: research/workbench/RW7-gapdn-bounce-early-short-FD/modules/RW7-gapdn-bounce-early-short-FD-WB4.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    geom: t1s05
+    tags:
+    - workbench
+    - parent:RW7-gapdn-bounce-early-short-FD
+    workbench:
+      parent: RW7-gapdn-bounce-early-short-FD
+      round: WB-TOP30-1204
+      parts:
+      - geom t1s1 -> t1s05
+      date: '2026-12-04'
+      display_name: "Gap-Down Early Bounce Short (all day) \u2014 WB4: exit geometry\
+        \ t1s1 -> t1s05 (1R target / 0.5R stop)"

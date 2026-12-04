@@ -1,0 +1,27 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent L3-gap-slope-rsi5hi-FD-WB4; one change: window [950, 1500] -> [950, 1430]. Educational only - not financial advice.
+strategies:
+  L3-gap-slope-rsi5hi-FD-WB4-WB1:
+    enabled: false
+    refire: true
+    refire_cooldown: 6
+    type: lab
+    module: research/workbench/L3-gap-slope-rsi5hi-FD-WB4/modules/L3-gap-slope-rsi5hi-FD-WB4-WB1.py
+    min_adv: 0
+    window:
+    - 950
+    - 1430
+    prefilter: gap_le:-2.6573517322540283
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:L3-gap-slope-rsi5hi-FD-WB4
+    workbench:
+      parent: L3-gap-slope-rsi5hi-FD-WB4
+      round: WB-TOP30-1204
+      parts:
+      - window -> 950-1430
+      date: '2026-12-04'
+      display_name: "Gap-Down Rebound Overbought Short (all day) \u2014 WB4: no thin-R\
+        \ names, RSI(5) \u2264 90, slope \u2264 1.0 \u2014 WB1: window ends 30 min\
+        \ earlier (1430)"

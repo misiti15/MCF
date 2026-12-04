@@ -12,3 +12,6 @@ All 13 configurations tried (incl. 9 failures/not shortlisted): RESULTS.md. Educ
 - 2026-11-16 `L3-gap-slope-fromopen-FD-WB4`: `window` [950, 1500] -> [950, 1300] - Mechanic RERUN: WB3 + max hold 75 min (time_stop_min 75, time_stop_min_r 99); module gap, prefilter and time stop set by hand. Status: PASS, recommended (RESULTS.md, RERUN section); supersedes WB3.
 
 RERUN 2026-11-16 (supervisor standard): 46 more configurations (round 1-6, `code/decl2.py`), all in RESULTS.md. Educational only — not financial advice.
+- 2026-12-04 `L3-gap-slope-fromopen-FD-WB5`: day range so far <= 1.2 daily ATR. Status: research only; scored in WB-TOP30-1204.
+- 2026-12-04 `L3-gap-slope-fromopen-FD-WB6`: SPY from open against the trade (short: SPY >= 0; long: SPY <= 0). Status: research only; scored in WB-TOP30-1204.
+- 2026-12-04 `L3-gap-slope-fromopen-FD-WB7`: day range so far <= 1.2 daily ATR + SPY from open against the trade (short: SPY >= 0; long: SPY <= 0). Status: research only; scored in WB-TOP30-1204.

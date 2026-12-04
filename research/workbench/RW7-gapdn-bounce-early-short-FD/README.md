@@ -10,3 +10,5 @@ Teardown copies of `RW7-gapdn-bounce-early-short-FD` (Testing F). Each copy is a
 Files: DIAGNOSIS.md (every part P1..P27, 5 worst + 5 best live trades, all-trades analysis), RESULTS.md (all 65 configurations, side by side, deploy plan), variants.jsonl, modules/, *.yaml stubs (no account loads them), code/ (bench reused from the RW5 / L3 Workbench jobs), results_all.csv, extras.csv, component_analysis.txt, PNGs (engine, worst1-5, best1-5), RW7-gapdn-bounce-early-short-FD.md (blueprint).
 
 Educational only — not financial advice.
+- 2026-12-04 `RW7-gapdn-bounce-early-short-FD-WB4`: `geom` 't1s1' -> 't1s05' - WB-TOP30-1204: exit geometry t1s1 -> t1s05 (1R target / 0.5R stop). Status: research only; next: backtest.
+- 2026-12-04 `RW7-gapdn-bounce-early-short-FD-WB5`: SPY from open against the trade (short: SPY >= 0; long: SPY <= 0). Status: research only; scored in WB-TOP30-1204.

@@ -1,0 +1,27 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent CWT12-flag-s1-long; WB-TOP30-1204 copy: gap against the trade (short: gap up; long: gap down). Educational only - not financial advice.
+strategies:
+  CWT12-flag-s1-long-WB2:
+    enabled: false
+    type: lab
+    module: research/workbench/CWT12-flag-s1-long/modules/CWT12-flag-s1-long-WB2.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    testing2:
+      batch: cwt-2026-10-12
+      source: B4-partb-k1-t05s1-full
+      fill: false
+    tags:
+    - workbench
+    - parent:CWT12-flag-s1-long
+    workbench:
+      parent: CWT12-flag-s1-long
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: gap <= 0.0'
+      date: '2026-12-04'
+      display_name: "Spike-Pullback Flag Breakout \u2014 WB2: gap against the trade\
+        \ (short: gap up; long: gap down)"

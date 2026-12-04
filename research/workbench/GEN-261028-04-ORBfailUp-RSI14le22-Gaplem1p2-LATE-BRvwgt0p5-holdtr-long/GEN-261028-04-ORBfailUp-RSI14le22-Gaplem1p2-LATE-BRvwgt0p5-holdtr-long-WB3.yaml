@@ -1,0 +1,31 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long; one change: cond.rsi 22.0 -> 17.6. Educational only - not financial advice.
+strategies:
+  GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3:
+    enabled: false
+    type: lab
+    module: research/workbench/GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long/modules/GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 1400
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long
+    workbench:
+      parent: GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long
+      round: WB-TOP30-1204
+      parts:
+      - time_stop_min -> 30
+      - time_stop_min_r -> 0.5
+      - rsi <= 22 -> 17.6
+      date: '2026-12-04'
+      display_name: "Generated: Late Gap-Down Oversold Buy \u2014 WB3: no-progress\
+        \ exit: out at entry + 30 min unless it has reached +0.5R + tighten rsi <=\
+        \ 22 -> 17.6 (20%)"
+    time_stop_min: 30
+    time_stop_min_r: 0.5

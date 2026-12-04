@@ -1,0 +1,24 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent RW3-gapdn-rsi5pop-flowsell-short-FD; one change: window [950, 1500] -> [950, 1330]. Educational only - not financial advice.
+strategies:
+  RW3-gapdn-rsi5pop-flowsell-short-FD-WB7:
+    enabled: false
+    type: lab
+    module: research/workbench/RW3-gapdn-rsi5pop-flowsell-short-FD/modules/RW3-gapdn-rsi5pop-flowsell-short-FD-WB7.py
+    min_adv: 190000000.0
+    window:
+    - 950
+    - 1330
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:RW3-gapdn-rsi5pop-flowsell-short-FD
+    workbench:
+      parent: RW3-gapdn-rsi5pop-flowsell-short-FD
+      round: WB-TOP30-1204
+      parts:
+      - window -> 950-1330
+      - min_adv 9.5e+07 -> 1.9e+08
+      date: '2026-12-04'
+      display_name: "Gap-Down Pop Fade, Heavy Selling (all day) \u2014 WB7: window\
+        \ ends 90 min earlier (1330) + liquidity floor (min_adv) -> 190M"
