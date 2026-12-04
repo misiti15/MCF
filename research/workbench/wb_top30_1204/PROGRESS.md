@@ -31,3 +31,7 @@ Then: module parity (verify.py) for all 131 copies, CHECK + 2Y scoring (score.py
 - 2026-12-04 14:26 ET: rebuild done (bars 1226/1226, frames, context, head rows, raw hits 27 months); scoring started ~13:38 ET.
   Interim (results_partial.json, not final): 20 of 55 parents with copies scored, 46 copies, 2 PASS so far
   (GEN-261021-04-...-WB2, RW5-heat30-...-WB6). Module parity so far 98 OK / 0 mismatch.
+- 2026-12-04 15:11 ET: DONE. Module parity 131 / 131 OK (116 round + 15 comeback copies). Scoring CHECK (through 2026-12-03)
+  + 2Y for every pre-registered copy: round 116 copies -> 22 PASS (results.json); comebacks 15 copies -> 3 PASS (results_gy.json).
+  RESULTS.md (sections 1-5, with honesty flags on passes), per-parent DIAGNOSIS_1204.md + BLUEPRINT_1204.md, variants.jsonl verdicts,
+  131 PARTS_CATALOGUE evidence rows. Pre-registrations unchanged (sha256 re-checked).

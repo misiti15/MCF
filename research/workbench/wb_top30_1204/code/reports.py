@@ -26,6 +26,26 @@ def leg(s):
     return f"{s['n']} / {f3(s['avg'])} / {f3(s['wo'])} / {f3(s['worst'])}" if s["n"] else "0 / – / – / –"
 
 
+def flags(e, cid):
+    """honesty flags on a PASS: where it only 'meets' by tolerance, thin CHECK evidence, one-day CHECK records."""
+    out = []
+    for leg in ("CHECK", "2Y"):
+        a, b = e["legs"][leg]["PARENT"], e["legs"][leg][cid]
+        if b["avg"] is not None and a["avg"] is not None and b["avg"] < a["avg"]:
+            out.append(f"{leg} avg below parent ({b['avg']:+.3f} vs {a['avg']:+.3f}; meets by the 0.01R / 95% tolerance)")
+        if b["avg"] == a["avg"] and b["n"] == a["n"]:
+            out.append(f"{leg} identical to parent (the change never bit there)")
+        pd_ = b.get("paired") or {}
+        if pd_.get("t") is not None and pd_["t"] <= -1.5:
+            out.append(f"{leg} day-paired diff negative (t {pd_['t']})")
+    ck = e["legs"]["CHECK"][cid]
+    if ck["days"] <= 3:
+        out.append(f"thin CHECK: {ck['n']} trades on {ck['days']} sessions")
+    if ck.get("best_share") is not None and ck["best_share"] >= 0.5:
+        out.append(f"CHECK best day = {ck['best_share']:.0%} of its R")
+    return out
+
+
 def fam(c):
     k = c["pid"]
     if "+" in k:
@@ -61,9 +81,9 @@ for p, c, a, b, a2, b2, v in allc:
     d = F.setdefault(k, dict(n=0, ck_up=0, ck_dn=0, ck_d=[], y_up=0, y_dn=0, y_d=[], passes=0))
     d["n"] += 1; d["passes"] += v == "PASS"
     if a["n"] and b["n"]:
-        dd = b["avg"] - a["avg"]; d["ck_d"].append(dd); d["ck_up" if dd > 0 else "ck_dn"] += 1
+        dd = b["avg"] - a["avg"]; d["ck_d"].append(dd); d["ck_up" if dd > 0 else ("ck_dn" if dd < 0 else "ck_eq")] = d.get("ck_up" if dd > 0 else ("ck_dn" if dd < 0 else "ck_eq"), 0) + 1
     if a2["n"] and b2["n"]:
-        dd = b2["avg"] - a2["avg"]; d["y_d"].append(dd); d["y_up" if dd > 0 else "y_dn"] += 1
+        dd = b2["avg"] - a2["avg"]; d["y_d"].append(dd); d["y_up" if dd > 0 else ("y_dn" if dd < 0 else "y_eq")] = d.get("y_up" if dd > 0 else ("y_dn" if dd < 0 else "y_eq"), 0) + 1
 tot_cfg = sum(v["n_configs"] for v in S.values())
 ncop = len(allc)
 L = [ED, "", "# WB-TOP30-1204 — Workbench round on every setup that entered the top 30 in the last two weeks", "",
@@ -112,7 +132,8 @@ if not passes:
     L.append("No copy passed both legs.")
 for p, c in passes:
     t = trades_desc(p)
-    L.append(f"- **`{c['id']}`** ({c['display_name']}). Parent account **{U.account[p]}** (twins apart: not there). "
+    fl = flags(RES[p], c["id"])
+    L.append(f"- **`{c['id']}`** ({c['display_name']}). {'**Clean pass.**' if not fl else '**Flags: ' + '; '.join(fl) + '.**'} Parent account **{U.account[p]}** (twins apart: not there). "
              f"Trades {t['side']}, window {t['window']}, min_adv {t['min_adv']:,.0f}, {t['symbols']}; most-traded live symbols "
              f"{t['top_live_symbols']}. Config stub `{c['config']}`, module `{c['module']}`.")
 L += ["", "## 4. Previously barred parents (run on the owner's 12-04 instruction; same pass rule)", ""]
@@ -162,7 +183,8 @@ if GYP.exists() and GYR.exists():
                 gy_passes.append((p, c))
     for p, c in gy_passes:
         x = tx[tx.strategy == p]; b = json.load(open(SP / "blocks_live.json"))[p]["block"]
-        L.append(f"- PASS **`{c['id']}`**: parent now in the Graveyard -> place in a Testing A-H account. Trades "
+        fl = flags(RSg[p], c["id"])
+        L.append(f"- PASS **`{c['id']}`** ({'clean' if not fl else 'flags: ' + '; '.join(fl)}): parent now in the Graveyard -> place in a Testing A-H account. Trades "
                  f"{'long' if x.side.mean() > 0 else 'short'}, window {b.get('window')}, most-traded live symbols "
                  f"{', '.join(x.symbol.value_counts().head(8).index)}. Config stub `{c['config']}`, module `{c['module']}`.")
 L += ["", "Files: PREREG.md (+ sha256), prereg.json, screen.json (every FIT-screen configuration), results.json, parity.csv, "
