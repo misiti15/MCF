@@ -158,7 +158,7 @@ if GYP.exists() and GYR.exists():
             if v == "PASS":
                 gy_passes.append((p, c))
     for p, c in gy_passes:
-        x = tx[tx.strategy == p]; b = json.load(open(SP / "blocks_gy.json"))[p]["block"]
+        x = tx[tx.strategy == p]; b = json.load(open(SP / "blocks_live.json"))[p]["block"]
         L.append(f"- PASS **`{c['id']}`**: parent now in the Graveyard -> place in a Testing A-H account. Trades "
                  f"{'long' if x.side.mean() > 0 else 'short'}, window {b.get('window')}, most-traded live symbols "
                  f"{', '.join(x.symbol.value_counts().head(8).index)}. Config stub `{c['config']}`, module `{c['module']}`.")

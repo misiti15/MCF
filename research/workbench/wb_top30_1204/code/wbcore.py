@@ -10,7 +10,7 @@ ROOT = Path.cwd()
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "research/ultimate_1119/top10"))
 import bench10 as B  # noqa
 from mcf.research.arena.indicators import compute, INDICATORS  # noqa
-SP = Path(os.environ.get("WBT", "/tmp/claude-0/-home-user/9c6fc50d-b94d-5471-ba1f-4c82eb058810/scratchpad/wbt"))
+SP = Path(os.environ.get("WBT", str(Path(__file__).resolve().parents[1])))
 LIVE_FIRST = "2026-10-09"
 B.GEOMS.update({"hold": (float("nan"), 1.0), "holdtr": (float("nan"), 1.0)})
 GENERIC = ['fromOpen_atr', 'from_pc_atr', 'gap_atr', 'ret3_atr', 'ret_since950_atr', 'ret1', 'ret3', 'ret6', 'ret12', 'rsi5',

@@ -15,7 +15,7 @@ LIVE_FIRST = W.LIVE_FIRST
 ETB = pd.read_parquet(W.ROOT / "research/ultimate_1119/top10/etb_rate.parquet").rate
 M1NEW = SP / "m1new"
 INV = {x["setup"]: x for x in W.inventory()}
-NEWCUT = "2026-11-05"
+NEWCUT = "9999-12-31"  # 1204 rebuild: one cache (2024-09-16..2026-12-03) serves every session
 # testing-account book as live now (ARENA-1201 U2, from session 2026-12-02): 100 lots per setup, <= 3 per symbol,
 # stop-cost filter 0.15R, per-setup daily latch at -2R realized
 RULES = dict(cap=100, latch=-2.0, cf=0.15, symcap=3)

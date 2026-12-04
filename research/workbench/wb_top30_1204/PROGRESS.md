@@ -11,3 +11,16 @@ Educational only — not financial advice
 - Pending: CHECK + 2Y scoring of all copies, module parity of the 116 round copies, RESULTS.md, catalogue evidence rows.
 
 CHECK ends 2026-12-03 (the last session on disk); 12-04 is not added (disk headroom ~0.5 GB; one more session would not change a verdict's footing).
+
+## 2026-12-04 ~12:50 ET — container replaced; rebuild (pre-registrations unchanged)
+Everything local was lost (data, frames, raw hits, partial scores; no verdict had been written). Rebuild in a fresh scratchpad:
+- 1-minute bars: research/history2y/download.py unchanged (only its 10-09 stop time lifted), GET-only Alpaca SIP, lab universe
+  (research/lab_symbols.txt), 2024-09-16..2026-12-03 in ONE cache (the old run used the 10-08 cache + a separate 11-05.. fetch).
+- Frames + context: research/history2y/build_frames.py --context (same build; covers 2026-11/12 directly, so build_new /
+  sigraw_new are no longer needed: evalx NEWCUT moved past the data).
+- CWT head rows: headtail.parquet rebuilt with research/bdi/cwt/test_b/prep.one (the original source) for every month.
+- ETB rate (short filter >= 90%): the old etb_rate.parquet was a scratch file; rebuilt from the mcf-data-borrow records
+  (share of recorded mornings shortable + easy-to-borrow, 5 files 11-04..12-03). Same file for parent and copy.
+- Parent blocks: trunk 55accc7dfd config merged per account (MCF_ASOF 2026-12-04) -> blocks_live.json (58 parents).
+- pandas pinned < 3 (2.3.3) as the project range allows.
+Then: module parity (verify.py) for all 131 copies, CHECK + 2Y scoring (score.py, resumable per parent, 2 workers).
