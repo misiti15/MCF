@@ -933,6 +933,17 @@ window.MCF = window.MCF || {};
       <h3 id="lv-sim-h" style="font-size:13px;margin:14px 0 4px">$100,000 account test</h3><div class="sub" id="lv-sim-sum"></div>
       <div class="tablewrap" id="lv-sim"><div class="empty">Loading…</div></div>
       <div class="note" id="lv-sim-note"></div></div>
+    <!-- Owner 2026-12-04: MCF's progress valued by how many setups meet the winning standards (four levels, judged
+         with the trades up to each day only), the Monday-pick forward check and the gap to SPY at equal risk
+         (primary_candidates.json "winning", mcf/report/winning_setups.py). -->
+    <div class="card"><h2>Winning setups</h2><div class="sub" id="lv-win-sum"></div>
+      <div class="tablewrap" id="lv-win"><div class="empty">Loading…</div></div>
+      <h3 style="font-size:13px;margin:14px 0 4px">Day by day (last 10 sessions)</h3>
+      <div class="tablewrap" id="lv-win-day"></div>
+      <h3 style="font-size:13px;margin:14px 0 4px">Versus SPY at the same risk</h3><div class="sub" id="lv-win-spy"></div>
+      <h3 style="font-size:13px;margin:14px 0 4px">Today's Contenders and what they still miss</h3>
+      <div class="tablewrap" id="lv-win-list"></div>
+      <div class="note" id="lv-win-note"></div></div>
     <div class="card owner-hidden"><h2>Open MCF positions</h2><div class="tablewrap" id="lv-pos"><div class="empty">No open positions.</div></div></div>
   </div>
   <div class="grid2 solo">
@@ -2234,10 +2245,38 @@ window.MCF_SHADOW = (() => {
     q("#lv-sim-sum").textContent = `${usd(S.equity || 100000)} from ${md(S.start)} to ${md(S.end)} · books that could really have been traded, at 1% risk, end at ${best.map(usd).join(" / ")}`;
     q("#lv-sim-note").textContent = (S.note || "") + " Educational only — not financial advice.";
   }
-  window.MCF_PROG_RENDER = () => { render(); renderSim(); };
+  let W = null;
+  function renderWin() {
+    const el = q("#lv-win");
+    if (!el) return;
+    if (!W || !W.weekly) { el.innerHTML = `<div class="empty">Winning setups are counted nightly after the close.</div>`; return; }
+    const md = w => { const d = new Date(w + "T12:00:00"); return `${d.getMonth() + 1}/${d.getDate()}`; };
+    const pct = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+    const fw = f => f && f.picked ? `<span class="${cl(f.r)}">${rr(f.r)}</span> <span class="sm">(${f.positive} of ${f.traded} traded positive)</span>` : "–";
+    const n = W.now || {};
+    q("#lv-win-sum").textContent = `Now: ${n.primary ?? 0} Primary-grade · ${n.winning ?? 0} Winning · ${n.contender ?? 0} Contenders · ${n.rated ?? 0} Rated (of ${W.live_setups ?? "–"} setups with live trades), as of ${md(W.asof)}`;
+    el.innerHTML = `<table class="cmp"><thead><tr><th class="l">Week</th><th>Rated</th><th>Contenders</th><th>Winning</th><th>Primary-grade</th><th>Contenders picked Monday: R that week</th><th>Winning picked Monday: R that week</th></tr></thead><tbody>` +
+      W.weekly.slice().reverse().map(w => `<tr><td class="l">Week of ${md(w.week)}${w.sessions < 5 ? ` <span class="sm">(${w.sessions} sessions)</span>` : ""}</td>` +
+        `<td>${w.counts.rated}</td><td>${w.counts.contender}</td><td><b>${w.counts.winning}</b></td><td><b>${w.counts.primary}</b></td>` +
+        `<td>${fw(w.forward.contender)}</td><td>${fw(w.forward.winning)}</td></tr>`).join("") + `</tbody></table>`;
+    const dd = (W.daily || []).slice(-10).reverse();
+    q("#lv-win-day").innerHTML = `<table class="cmp"><thead><tr><th class="l">Session</th><th>Rated</th><th>Contenders</th><th>Winning</th><th>Primary-grade</th></tr></thead><tbody>` +
+      dd.map(d => `<tr><td class="l">${md(d.date)}</td><td>${d.rated}</td><td>${d.contender}</td><td><b>${d.winning}</b></td><td><b>${d.primary}</b></td></tr>`).join("") + `</tbody></table>`;
+    const v = W.vs_spy;
+    q("#lv-win-spy").innerHTML = v ? `${md(v.start)}–${md(v.end)}, ${v.sessions} sessions: Contenders picked each Monday, sized to SPY's daily swings (avg ${v.avg_risk_pct}% of the account per R) <b class="${cl(v.book.ret_pct)}">${pct(v.book.ret_pct)}</b> (worst drop ${pct(v.book.max_dd_pct)}) · SPY with 100% of the account <b class="${cl(v.spy.ret_pct)}">${pct(v.spy.ret_pct)}</b> (worst drop ${pct(v.spy.max_dd_pct)})` : "Needs SPY prices; built nightly.";
+    const lab = { primary: "Primary-grade", winning: "Winning", contender: "Contender" };
+    const C = W.contenders || [];
+    q("#lv-win-list").innerHTML = C.length ? `<table class="cmp"><thead><tr><th class="l">Setup</th><th>Level</th><th>Trades</th><th>Sessions</th><th>Total R</th><th>Avg R w/o best day</th><th>Best day share</th><th>Green sessions</th><th>Last 10 sessions</th><th class="l">Still misses</th></tr></thead><tbody>` +
+      C.map(c => `<tr><td class="l">${e(c.setup)}</td><td>${c.level === "contender" ? lab[c.level] : `<span class="chip">${lab[c.level]}</span>`}</td><td>${c.trades}</td><td>${c.sessions}</td>` +
+        `<td class="${cl(c.total_r)}">${rr(c.total_r)}</td><td class="${cl(c.exbest_avg_r)}">${rr(c.exbest_avg_r, 3)}</td><td>${pc(c.best_share)}${c.best_share >= 0.5 ? ' <span class="chip">1 day</span>' : ""}</td>` +
+        `<td>${pc(c.green_rate)}</td><td class="${cl(c.last10_r)}">${rr(c.last10_r)}</td><td class="l sm">${e((c.misses || []).join(" · ") || "—")}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">No Contenders today.</div>`;
+    const D = W.definition || {};
+    q("#lv-win-note").textContent = `Rated: ${D.rated}. Contender: ${D.contender}. Winning: ${D.winning}. Primary-grade: ${D.primary}. ${W.note || ""} Rule changes inside the window: ARENA rules from 12-02, HALT-SCALE from 12-03 (research ledger).`;
+  }
+  window.MCF_PROG_RENDER = () => { render(); renderSim(); renderWin(); };
   fetch("../live/primary_candidates.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null)
-    .then(d => { P = (d && d.progress) || []; S = (d && d.account_sim) || null; render(); renderSim(); })
-    .catch(() => { render(); renderSim(); });
+    .then(d => { P = (d && d.progress) || []; S = (d && d.account_sim) || null; W = (d && d.winning) || null; render(); renderSim(); renderWin(); })
+    .catch(() => { render(); renderSim(); renderWin(); });
 })();
 </script>
 <script>
@@ -2247,6 +2286,7 @@ window.MCF_SHADOW = (() => {
   const WHY = [
     ["Changes for the next session", "What changes in trading from the next session, and what you should see."],
     ["Progress since MarcoFlow", "Week by week since the move from MarcoFlow: is MCF finding and keeping setups that work?"],
+    ["Winning setups", "MCF's progress: how many setups meet the winning standards, how Monday's picks then did, and the gap to SPY."],
     ["Open MCF positions", "What this account holds right now and how it is doing."],
     ["Signals today", "Every signal today and whether it was traded, skipped or shadowed."],
     ["Why signals were skipped", "Which rules blocked signals today."],

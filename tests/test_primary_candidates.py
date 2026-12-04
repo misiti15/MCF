@@ -209,3 +209,55 @@ def test_account_sim_buying_power_shrinks_concurrent_trades():
     assert day1["taken"] == 4 and day1["skipped"] == 1                            # 4 x $100k fills 4x buying power
     assert day1["final"] == 104_000
     assert a["spy"] is None
+
+
+# ------------------------------------------------------------------- Winning setups (owner 2026-12-04, four levels)
+from mcf.report import winning_setups as WS  # noqa: E402
+
+
+def _lots(spec):
+    return pd.DataFrame([{"setup": s, "date": d, "r": r} for (s, d), rs in spec.items() for r in rs])
+
+
+def test_winning_levels_one_big_day_and_green_rate():
+    days = [f"2026-11-{d:02d}" for d in range(2, 14)]           # 12 sessions
+    spec = {}
+    spec.update({("steady", d): [0.2, 0.1] for d in days})       # every session green, no big day -> Primary-grade
+    spec.update({("bigday", d): [0.02, 0.0] for d in days[1:]})    # one huge day carries it -> Contender only
+    spec[("bigday", days[0])] = [10.0, 0.0]
+    spec.update({("loser", d): [-0.1, -0.1] for d in days})      # Rated only
+    spec.update({("thin", d): [1.0] for d in days[:5]})           # 5 trades -> not Rated
+    lv = WS.levels(WS.setup_stats(_lots(spec)))
+    assert lv.loc["steady"].tolist() == [True, True, True, True]
+    assert lv.loc["bigday"].tolist() == [True, True, False, False]
+    assert lv.loc["loser"].tolist() == [True, False, False, False]
+    assert not lv.loc["thin", "rated"]
+    b = WS.setup_stats(_lots(spec))
+    assert any(m.startswith("1 day") for m in WS.misses(b.loc["bigday"]))
+
+
+def test_winning_levels_use_only_trades_up_to_each_day_and_forward_check():
+    w1 = [f"2026-11-{d:02d}" for d in (2, 3, 4, 5, 6, 9, 10, 11, 12, 13)]   # two weeks before the test week
+    test_week = ["2026-11-16", "2026-11-17"]
+    spec = {("a", d): [0.3, 0.2] for d in w1}
+    spec.update({("a", d): [-1.0, -1.0] for d in test_week})               # a Primary-grade setup that then loses
+    lots = _lots(spec)
+    doc = WS.build(lots)
+    last = doc["weekly"][-1]
+    assert last["forward"]["primary"] == {"picked": 1, "traded": 1, "positive": 0, "trades": 4, "r": -4.0}
+    before = [d for d in doc["daily"] if d["date"] == "2026-11-13"][0]
+    assert before["primary"] == 1 and doc["daily"][0]["rated"] == 0        # 2 trades on day one: not Rated yet
+
+
+def test_winning_vs_spy_same_sessions_and_capped_risk():
+    days = pd.bdate_range("2026-10-01", periods=30).strftime("%Y-%m-%d")
+    book = pd.Series([1.0 if i % 2 else -0.5 for i in range(30)], index=days)
+    spy = pd.Series([100 * (1.001 ** i) for i in range(30)], index=pd.to_datetime(days))
+    v = WS.vs_spy(book, spy)
+    assert v["sessions"] == 30 - 1 - WS.VOL_MIN and v["avg_risk_pct"] <= WS.MAX_RISK * 100
+    assert v["spy"]["ret_pct"] > 0 and v["book"]["ret_pct"] is not None
+
+
+def test_winning_card_wired():
+    assert 'id="lv-win"' in HTML and "renderWin" in HTML and "Primary-grade" in HTML
+    assert "winning" in json.loads((ROOT / "docs" / "live" / "primary_candidates.json").read_text())
