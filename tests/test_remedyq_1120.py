@@ -19,7 +19,7 @@ TESTING = ["testing2", "explore1", "livelab", "testingd", "testinge", "testingf"
 OTHER = ["default", "testing", "graveyard", "gen"]
 CUT = 1230
 COPIES = {  # copy -> (parent, account)
-    "L3-gap-slope-fromopen-FD-RQa-1230": ("L3-gap-slope-fromopen-FD", "testingd"),   # ARENA-MAP 2026-12-02: F -> D
+    "L3-gap-slope-fromopen-FD-RQa-1230": ("L3-gap-slope-fromopen-FD", "graveyard"),   # ARENA-MAP 2026-12-02: F -> D; L3-COPIES 2026-12-04: D -> Graveyard
     "RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230": ("RW3-gapdn-rsi5pop-flowsell-short-FD", "testing2"),
     "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230": ("RW5-heat30-flowsell-rsi5pop-gapdn-short-FD", "explore1"),
 }
@@ -44,9 +44,11 @@ def test_parents_unchanged_in_primary():
 def test_each_copy_is_the_parent_with_only_the_window_cut():
     prim = _raw("default")["strategies"]
     for n, (parent, acct) in COPIES.items():
-        homes = [a for a in TESTING if n in _on(_raw(a))]
+        homes = [a for a in TESTING + ["graveyard"] if n in _on(_raw(a))]
         assert homes == [acct], (n, homes)
         for a in OTHER:
+            if a == acct:
+                continue
             assert n not in (_raw(a).get("strategies") or {}), (n, a)
         c, p = _raw(acct)["strategies"][n], prim[parent]
         assert c["window"] == [950, CUT]
@@ -57,12 +59,14 @@ def test_each_copy_is_the_parent_with_only_the_window_cut():
         order = _raw(acct)["live"]["setup_order"]
         # Workbench rule 5: copies at the top (ARENA-MAP 2026-12-02 put the L3 copy in Testing D, whose first slot is RW5-WB4)
         top = next(i for i, k in enumerate(order) if not re.search(r"-(WB\d+|RQa-\d+)$", k))
-        assert order.index(n) < top, (acct, order[:3])
+        assert acct == "graveyard" or order.index(n) < top, (acct, order[:3])
 
 
 def test_copies_apart_from_parent_and_its_other_copies():
     assert len({a for _, a in COPIES.values()}) == 3
     for n, (parent, acct) in COPIES.items():
+        if acct == "graveyard":   # L3-COPIES 2026-12-04: twins-apart is a testing-arena rule; Graveyard = revival watch
+            continue
         others = {k for k in _on(_raw(acct)) if k != n and (k == parent or k.startswith(parent + "-"))}
         assert not others, (n, acct, others)
 

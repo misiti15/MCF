@@ -59,7 +59,6 @@ live:
   setup_order:
     # ROT block 2 2026-11-19 (from session 2026-11-20, spotlight 11-20..11-25): Workbench copies first (Workbench rule 5), then the 2026-11-20 spotlight (fewest traded sessions, then trades), then the rest by the same order; ROT1 spotlight (11-16..11-19) ended
     - RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4   # replaces WB3 (owner "SPYEXIT build yes" 2026-11-16; same slot; WB3 off)
-    - L3-gap-slope-fromopen-FD-RQa-1230   # Remedy-Q copy with the copies at the top (Workbench rule 5; RW5-WB4 keeps the first slot); ARENA-MAP from testingf (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - RW1-gapdn-bounce-flowsell-short-FD-WB3   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - NM-RWN4-ns2-spyup05-notfri-short   # SPOTLIGHT 2026-11-20..11-25, 2 traded sessions / 40 trades (live, all accounts, to 11-19)
@@ -1426,7 +1425,7 @@ strategies:
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
   # moved from Testing F (testingf) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testingf block
   L3-gap-slope-fromopen-FD-RQa-1230:
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-04 after the close (owner L3-COPIES yes 2026-12-04); from session 2026-12-07
     refire: true
     refire_cooldown: 1
     type: lab

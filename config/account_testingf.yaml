@@ -58,7 +58,6 @@ live:
   # Priority: narrowest (fewest expected trades/session) first, as in the other testing areas.
   setup_order:
     # ROT1 2026-11-15 (from session 2026-11-16): fewest traded sessions first, then fewest trades (live, all accounts, to 11-13)
-    - L3-gap-slope-lowdist-FD-WB4   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - CWT09-gapdn-vwaploss-g10-short-WB4   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - IDX3-spy075-0955-3x-trail   # 0 traded sessions / 0 trades
     - LD5-st2-breadthup-t05s1-long   # 0 traded sessions / 0 trades
@@ -79,7 +78,7 @@ strategies:
   L3-gap-slope-lowdist-FD-WB4:
     # Workbench copy of L3-gap-slope-lowdist-FD (On Deck), Mechanic 2026-11-16: dist from low > 0.82 ATR + rsi5 >= 50 + every lot closed 75 min after entry;
     # research/workbench/L3-gap-slope-lowdist-FD/RESULTS.md. owner 2026-11-16 ~22:05 ET "Yes to all 15 WB copies"; effective session 2026-11-17; parent unchanged.
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-04 after the close (owner L3-COPIES yes 2026-12-04); from session 2026-12-07
     type: lab
     module: research/workbench/L3-gap-slope-lowdist-FD/modules/L3-gap-slope-lowdist-FD-WB4.py
     min_adv: 0
