@@ -139,7 +139,7 @@ def read_journals(remote: str = "origin", since: str | None = None) -> dict[str,
             f.write(raw)
             f.flush()
             con = sqlite3.connect(f.name)
-            x = pd.read_sql("SELECT strategy, symbol, side, date, entry_time, entry, stop, target, exit, exit_reason, meta, "
+            x = pd.read_sql("SELECT strategy, symbol, side, date, entry_time, exit_time, entry, stop, target, exit, exit_reason, meta, "
                             "shares, pnl, pnl_adj, r_multiple FROM trades WHERE run_id=1 AND exit_time IS NOT NULL", con)
             d0 = since or "0000"
             w = pd.read_sql("SELECT t.strategy, t.symbol, t.side, t.date, t.signal_time, t.entry_time, t.entry, t.stop, "

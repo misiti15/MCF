@@ -163,3 +163,49 @@ def test_progress_weekly_rows_and_walk_forward_top():
     assert w2["proven_at_start"] == 1 and w2["top"]["size"] == 1                 # "late" had no history before 11-09
     assert w2["top"]["trades"] == 20 and w2["trades"] == 35
     assert w2["setups"] == 2 and w2["setups_positive"] == 2 and w2["green_sessions"] == 5
+
+
+def test_account_sim_walk_forward_books_and_buying_power():
+    """Owner 2026-12-04 $100,000 account test: tradeable books use walk-forward picks only, hindsight is flagged, risk
+    compounds on the start-of-day balance and open positions are capped at SIM_BP x the balance."""
+    rows = []
+    for d in pd.bdate_range("2026-11-02", "2026-11-13"):
+        ds = d.strftime("%Y-%m-%d")
+        for k in range(4):
+            rows.append({"account": "testing", "strategy": "good", "symbol": f"G{k}", "date": ds,
+                         "entry_time": f"{ds} 14:{10 + k}", "exit_time": f"{ds} 14:{11 + k}",
+                         "entry": 100.0, "stop": 99.0, "r": 0.5 if k else -0.2})
+            rows.append({"account": "testing", "strategy": "late", "symbol": f"L{k}", "date": ds,
+                         "entry_time": f"{ds} 15:{10 + k}", "exit_time": f"{ds} 15:{11 + k}",
+                         "entry": 100.0, "stop": 99.0, "r": 1.0})
+    t = pd.DataFrame(rows)
+    t = t[~((t.strategy == "late") & (t.date < "2026-11-09"))].reset_index(drop=True)
+    gy = t.iloc[:1].assign(account="graveyard", strategy="ghost", r=50.0)
+    lots = PC.C20.lots_frame(t)
+    spy = pd.Series([100.0, 101.0, 99.0, 102.0], index=["2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13"])
+    a = PC.account_sim(pd.concat([t, gy], ignore_index=True), lots, "2026-11-13", ["good", "late"], spy)
+    assert a["start"] == "2026-11-09"                                             # first week with a walk-forward pick
+    b = {x["key"]: x for x in a["books"]}
+    assert b["top10"]["tradeable"] and not b["hindsight10"]["tradeable"]
+    assert b["top10"]["trades"] == 20                                             # "late" had no history before 11-09
+    assert b["all"]["trades"] == 40 and b["hindsight10"]["trades"] == 40          # Graveyard "ghost" never counts
+    one = b["top10"]["by_risk"]["1"]                                              # 5 days x (+1.3R) at 1% compounding
+    assert one["final"] == round(100_000 * 1.013 ** 5) and one["max_dd_pct"] == 0.0 and one["skipped"] == 0
+    # 1% risk on a $1 stop of a $100 stock = $100k notional; 4x buying power fits all 4 one-at-a-time trades, but
+    # 2% risk ($200k each) still fits one at a time - and a 5th concurrent trade would not
+    assert b["top10"]["by_risk"]["2"]["taken"] == 20
+    assert a["spy"]["final"] == round(100_000 * 102 / 100) and a["spy"]["max_dd_pct"] == round((99 / 101 - 1) * 100, 1)
+    assert 'id="lv-sim"' in HTML and "hindsight — not a result" in HTML
+
+
+def test_account_sim_buying_power_shrinks_concurrent_trades():
+    rows = [{"account": "testing", "strategy": "good", "symbol": f"S{i}", "date": d.strftime("%Y-%m-%d"),
+             "entry_time": f"{d:%Y-%m-%d} 14:30", "exit_time": f"{d:%Y-%m-%d} 15:30", "entry": 100.0, "stop": 99.0,
+             "r": 1.0} for d in pd.bdate_range("2026-11-02", "2026-11-10") for i in range(5)]
+    t = pd.DataFrame(rows)
+    a = PC.account_sim(t, PC.C20.lots_frame(t), "2026-11-10", ["good"])
+    day1 = PC._sim_book(t[t.date == "2026-11-09"].assign(
+        et=pd.Timestamp("2026-11-09 14:30"), xt=pd.Timestamp("2026-11-09 15:30"), rps=1.0), 1.0)
+    assert day1["taken"] == 4 and day1["skipped"] == 1                            # 4 x $100k fills 4x buying power
+    assert day1["final"] == 104_000
+    assert a["spy"] is None
