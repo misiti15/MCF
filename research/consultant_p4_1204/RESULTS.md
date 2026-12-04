@@ -282,3 +282,51 @@ is not proposed for any change before the owner's yes.
 - Execution: entry slip ≈ 0 on paper; stop slip within the model.
 - Flattens, mismatches and data staleness: clean for 10 sessions.
 - Costs: the LR8 basis is close to measured.
+
+---
+
+## W4. Skeptic review
+
+### Pyramid PM round 4 (research/pyramid_1124/round4_1204/, commit 122f5f3f42)
+Source: `out/wave1_results.json`, `out/wave2_results.json` and `out/wave3_out.txt`. The PM's harness blocks report
+.md files, so the tier table below is rebuilt by me from those outputs.
+
+**Process.** 25 configs: 16 in wave 1, 6 in W2, 3 in W3 SQZ2. The 16 wave-1 configs were pre-registered and the PREREG
+pushed before scoring (sha256 on file). The locked block was not read; T2 was rebuilt tonight with GET-only bars. LIVE-L
+is the verdict cost basis, with LR8 and gross shown. The ETB filter uses today's list applied backward, a stated
+survivorship caveat.
+
+**Result: 0 TIER A, 0 TIER B, 0 finalists.** I confirm it from the outputs.
+
+| Lane | Best config | FIT avg / w/o best day | CHECK avg / w/o best day | T2 avg / w/o best day / day t | Verdict |
+|---|---|---|---|---|---|
+| B BearDiv (seed B1) | B1 | −0.023 / −0.094 | +0.001 / −0.024 | +0.050 / +0.018 / 0.5 | FAIL. **The live record (+0.314, 27 tr) is not confirmed** |
+| B BearDiv mirror long (B4/B5) | — | −0.125 | −0.113..−0.147 | −0.04..−0.11 | FAIL, clearly negative |
+| B NM1 (seed B6) | B6 | +0.173 / +0.135 | +0.061 / +0.017 | **−0.253 / −0.283 / −2.53** | FAIL. **T2 strongly negative**; NM1 variants B7-B9 −0.19..−0.30 on T2 |
+| D SQZFLIP | D1-D3 | −0.35..−0.53 | −0.18..−0.27 | −0.86..−0.98 | FAIL. Book worst days not helped |
+| W3 SQZ2 | S1 | +0.160 (9 days) | +0.222 / −0.089 (9 days, best day 126%) | −0.161 (1 day) | FAIL. One-day records |
+| A' vol-ETP gate | A1 / A2 | gate random pct 6-46 on CHECK / T2 | | | FAIL |
+| W2 exit variants of BearDiv (post-hoc design, T2 fixed as the deciding window before T2 existed) | W2 | +0.025 / −0.024 | +0.038 / +0.004 | +0.163 / +0.130 / 1.54, best day 24% | Lead only. Fails the pre-registered finalist gate |
+
+**Skeptic findings.**
+1. **Both live "near-gate" leads named in the 12-04 check-in fail their bench.** BearDiv is about 0 out of sample. The
+   NM1 mechanism loses on T2 at t −2.5 to −3.5. They stay in testing only to gather reps; neither should be called a
+   near-contender. The 12-04 check-in line "nearest steady one: NM1…" should be read with this.
+2. **The W2 lead is weak.**
+   - It is 1 clean window out of 3, the best of 6 post-hoc exit variants of the same seed, and t 1.54 is far below the
+     lineage bar of ~4.3.
+   - It qualifies at most as "debatable / derived from <parent>" under the 11-19 admission rule. The parent's live
+     record is avg > 0 and w/o best day > 0 on 27 trades, but its bench is ~0.
+   - It is not a priority for a seat.
+3. **Cost-basis gap, important for live funds.**
+   - LIVE-L costs about 2× LR8 on this lane: 0.162 vs 0.073R per trade. Target fills cost 0.156 against 0.045R (not
+     filled at the touch), and $100+ names have volatility-scaled floors.
+   - Paper journals on LR8 would read such setups about 0.09R per trade better than LIVE-L would.
+   - For path-to-live step 4 (LIVE-L benches), every contender's live LR8 record should be re-read on LIVE-L. I add
+     that to the Monday plan.
+4. Engine caveat: these are 5-minute label-engine results (R = 0.25 × daily ATR, first touch on 5-minute bars), not
+   the 1-minute live exits. The PM is re-checking W1/W2 on 1-minute exits. The FAIL verdicts are large enough that the
+   engine choice does not change them.
+
+**Verdict on the PM's work: sound and honestly reported.** It is a clean null on 25 configs. Cumulative count
+≈ 11,887 (PM).
