@@ -189,7 +189,7 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
 .card.collapsed { padding-bottom: 6px; }
 #lb-asg.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
 </style>
-<nav id="qnav" aria-label="Sections"><a href="#dec-card">Decisions</a><a href="#eod-card">End of day</a><a href="#live">Today</a><a href="#lb-card">Setups</a><a href="#pipe-card">Research</a><a href="#acc-all">Accounts</a><a href="#chg-card">System</a></nav>
+<nav id="qnav" aria-label="Sections"><a href="#dec-card">Decisions</a><a href="#eod-card">End of day</a><a href="#live">Today</a><a href="#lb-card">Setups</a><a href="#vb-card">Vetted book</a><a href="#pipe-card">Research</a><a href="#acc-all">Accounts</a><a href="#chg-card">System</a></nav>
 <div class="card" id="glance" role="region" aria-label="Primary candidates" aria-live="polite"><h2>Primary candidates <span id="pc-asof" class="sm"></span></h2>
   <div class="why">How the setups we deem potentially viable for a primary account did — the top N on the leaderboard's primary score (C20) — today, this week, this month, since ARENA and all-time.</div>
   <div class="pc-ctl" role="group" aria-label="Group size"><span>Group:</span><span id="pc-n"></span><span id="pc-chg" class="sm"></span></div>
@@ -965,10 +965,25 @@ window.MCF = window.MCF || {};
     <div class="note">Rule 20: a demoted setup stays in Testing for at least 10 sessions; it is not removed without asking you first, with its description and stats.
       <b>Today</b> = closed trades in Testing G (On Deck until 12-01) today (an "open" tag counts positions still held). <b>In Testing</b> = since its first Testing session. <b>In Primary</b> = its whole record in the Primary account (now Testing H) before its demotion.
       The <b>full-day twin</b> is the same rule allowed to trade 09:50–15:00; it runs next to the original in Testing G. Paper results. Educational only — not financial advice.</div></div>
+  <!-- Vetted book (owner 2026-12-04: "very highly vetted and tested setups are still proving good results, and an accumulation
+       of those setups in an account can otherwise succeed ... I don't want to create a new primary account"). A REPORT, not an
+       account: docs/live/vetted_book.json (mcf/report/vetted_book.py, refreshed daily by primary-candidates.yml). -->
+  <div class="card" id="vb-card"><h2>Vetted book — weekly forward check</h2>
+    <div class="sub" id="vb-sum">Loading…</div>
+    <div id="vb-chart" style="margin:8px 0"></div>
+    <div class="tablewrap" id="vb-tab"><div class="empty">Loading…</div></div>
+    <div class="note" id="vb-note">Every Monday the setups that pass the vetted bar on their <b>Live</b> record up to the Friday before are frozen as a group; the chart shows how that group did together the following week, as one book.
+      <b>30/15</b> = at least 30 trades and 15 traded sessions (the testing-arena standard); <b>20/8</b> = a looser list, at least 20 trades and 8 sessions. Both also need total R above 0 and avg R without the best day above 0.
+      Only trades from before each Monday decide who is in, so there is no hindsight. Every account except the Graveyard, R after costs (LR8), identical signals counted once.
+      <b>First 20 R</b> = the same book counting only each setup's first 20 trades per session (pile-up days capped). This is a scorecard, not an account: no orders, nothing changes.
+      Rule changes inside each week are listed under the table rows (research ledger; the −2R per-setup stop and ARENA rules apply from 12-02, HALT-SCALE from 12-03). Educational only — not financial advice.</div></div>
   <!-- Setup leaderboard (owner 2026-10-12): every setup in every account, ranked since start. Script at the end of the page. -->
   <div class="card" id="lb-card"><h2>Setup leaderboard — all accounts, since start</h2>
     <div class="sub" id="lb-sum">Loading…</div>
     <div class="msg" id="lb-asg" style="margin-top:6px;font-size:13px;padding:6px 10px;border:1px solid var(--axis);border-radius:8px"></div>
+    <!-- New this week (owner 2026-12-04: "I'm having to hunt and dig for the new setups"): docs/live/new_setups.json
+         (mcf/report/new_setups.py, refreshed daily by primary-candidates.yml). Script after the leaderboard script. -->
+    <div id="lb-new" style="margin-top:10px"></div>
     <div class="controls" style="margin:8px 0" id="lb-ctl"></div><div class="sub" id="lb-sorted" style="margin-bottom:6px"></div>
     <!-- TOP30 log (owner 2026-12-01): SIMULATED what-if of skipped signals, its own file, never in the table, rank or live stats -->
     <div class="sub" id="lb-missed" style="margin-bottom:6px;font-style:italic"></div>
@@ -1595,6 +1610,8 @@ window.MCF_SHADOW = (() => {
   let NM = {};   // setup_names.json: set in load(), read by draw()/td (SR- RESEARCH chip); fix 2026-12-02
   let rows = [], when = {}, sortK = "rank", sortD = 1, LS = null, RP = null, RG = null, TD = null, SH = { cards: [], eff: null, sum: null };
   const st = { acct: "all", show: "live", min: 0, rank: "c20" };   // owner PILEUP = C20 2026-12-01: C20 is the primary view
+  // owner 2026-12-04: the chosen rank basis (C20 / every trade = the classic view) is remembered in this browser
+  try { const v = localStorage.getItem("mcf.lb.rank"); if (v === "c20" || v === "all") st.rank = v; } catch (_) {}
   let C20 = null;   // docs/live/c20.json (mcf/report/c20.py, nightly): per-setup C20 score, first 20 lots per setup-day
   const dayOf = {}, lbOf = {};   // per account: latest completed session date, raw leaderboard rows
   function flag(r) {
@@ -1708,6 +1725,10 @@ window.MCF_SHADOW = (() => {
       Object.assign(m, pileUp(tr.flatMap(r => r.daily || []), n, totR));   // owner PILEUP 2026-12-01
       const cz = C20 && C20.setups ? C20.setups[sname] : null;
       m.c20 = cz && cz.c20 != null ? cz.c20 : null; m.c20_n = cz ? cz.c20_n : null; m.c20_r = cz ? cz.c20_r : null; m.c20_lots = cz ? cz.n : null;
+      // owner 2026-12-04: a traded setup not in the C20 file yet (newer than its last nightly) ranks on its every-trade
+      // score (C20 = the same shrink with each session capped at 20 lots, so the two match until a pile-up day) and gets a "new" tag
+      m.c20_new = m.c20 == null && m.score != null && !!(C20 && C20.setups);
+      m.c20_rk = m.c20 != null ? m.c20 : m.score;
       Object.assign(m, clusterR(tr.flatMap(r => r.daily || [])));   // WW-CLUSTER (owner 2026-11-20): w/o top 2 days + day t
       Object.assign(m, sessR(tr.flatMap(r => r.daily || []), totR));   // owner 2026-11-12: last-10 avg R, avg R per session
       Object.assign(m, exMkt(tr));   // BETA1 (owner 2026-11-03): avg R with SPY's same-window move regressed out
@@ -1769,12 +1790,12 @@ window.MCF_SHADOW = (() => {
     // the 30 top spots go to qualified setups by score first, everyone else ranks after them (still by score)
     const TOPN = 30, okTop = r => (r.trades || 0) >= 15 && (r.sessions_traded || 0) >= 5;
     // owner PILEUP = C20 2026-12-01: two rankings, same top-30 rule; C20 (first 20 lots per setup-day) is the default view,
-    // the toggle switches back to every trade. A live setup without a C20 figure yet ranks after those with one.
+    // the toggle switches back to every trade. A live setup without a C20 figure yet ranks on its every-trade score ("new" tag).
     const rankBy = (fld, key) => { const by = (a, b) => (b[fld] ?? -Infinity) - (a[fld] ?? -Infinity) || (b.score ?? -Infinity) - (a.score ?? -Infinity);
       const cand = all.filter(r => r.score != null && r.live);
       const q1 = cand.filter(okTop).sort(by), rest = cand.filter(r => !okTop(r)).sort(by);
       [...q1.slice(0, TOPN), ...[...q1.slice(TOPN), ...rest].sort(by)].forEach((r, i) => { r[key] = i + 1; }); };
-    rankBy("score", "rank_all"); rankBy("c20", "rank_c20");
+    rankBy("score", "rank_all"); rankBy("c20_rk", "rank_c20");
     setRank(all);
     rows = all;
     window.MCF.lb = { rows: all, LS, RP, dayOf };
@@ -1794,7 +1815,7 @@ window.MCF_SHADOW = (() => {
       ` · since ${e(M.start)} (${M.sessions} sessions): ${S.signals ?? 0} signals, ${f(S.whatif_r, 1)}R what-if. Never counted in live trades, R, P/L or rank.`;
   }
   // C20 view only when docs/live/c20.json has loaded; otherwise every trade (the sorted line says so)
-  const c20On = list => st.rank === "c20" && !!(C20 && C20.setups) && list.some(r => r.c20 != null);
+  const c20On = list => st.rank === "c20" && !!(C20 && C20.setups) && list.some(r => r.c20 != null);   // C20 # falls back to the every-trade score per row ("new")
   function setRank(list = rows) { const c = c20On(list); list.forEach(r => { r.rank = c ? r.rank_c20 : r.rank_all; }); }
   // PILEUP (owner 2026-12-01): pile-up day = lots > 20 AND > 3x the setup's median lots per traded day (all accounts merged,
   // the row's own record); "piles up" = 2+ pile-up days or pile-up lots >= 50% of its lots (mcf/report/c20.py, same rule)
@@ -1845,7 +1866,7 @@ window.MCF_SHADOW = (() => {
     return { exbest_r: n - bn > 0 ? +((totR - br) / (n - bn)).toFixed(3) : null, best_day: bd, best_r: br,
       best_share: totR > 0 && br > 0 ? Math.min(9.99, br / totR) : null };
   };
-  const COLS = [["rank", "#"], ["name", "Setup"], ["acctLabel", "Account"], ["best_reg", "Best conditions"],
+  const COLS = [["rank", "#"], ["rank_c20", "C20 #"], ["rank_all", "Classic #"], ["name", "Setup"], ["acctLabel", "Account"], ["best_reg", "Best conditions"],
     ["ls_trades", "Last-session trades"], ["ls_r", "Last-session R"], ["ls_pnl", "Last-session P/L"],
     ["td_trades", "Today so far trades"], ["td_r", "Today so far R"],   // owner question 2026-11-12: intraday, from status.json
     ["trades", "Live trades"], ["sessions_traded", "Sessions"], ["per_session", "Trades/session"],   // owner 2026-10-25
@@ -1867,7 +1888,10 @@ window.MCF_SHADOW = (() => {
     rp_trades: "replay", rp_sessions: "replay", rp_win_rate: "replay", rp_avg_r: "replay", rp_t: "replay", rp_total_r: "replay",
     sh_live_sess: "shadow", sh_sess: "shadow", sh_rp_sess: "shadow", sh_eff: "shadow", sh_trades: "shadow", sh_avg_r: "shadow", sh_gap: "shadow" };
   // plain-English header tooltips (owner 2026-11-16, Shadow / replay band)
-  const TIP = { sh_live_sess: "Sessions the setup ran live with real paper orders (or traded, before shadow mode existed). Each counts 1.",
+  const TIP = { rank: "Rank on the basis chosen above (C20 by default, or every trade)",
+    rank_c20: "Rank on the C20 score (first 20 lots per setup-day). A setup not in the nightly C20 file yet ranks on its every-trade score and shows a 'new' tag.",
+    rank_all: "Classic rank: the every-trade score (avg R × trades ÷ (trades + 20)), the leaderboard's view before 12-01. Same top-30 rule (15+ trades and 5+ sessions).",
+    sh_live_sess: "Sessions the setup ran live with real paper orders (or traded, before shadow mode existed). Each counts 1.",
     sh_sess: "Sessions the setup ran only in shadow: its rules on the live data with no orders. Days it was also live are not counted twice.",
     sh_rp_sess: "Past sessions replayed through the live engine (replay band).",
     sh_eff: "Effective sessions = 1 × live + weight × shadow + weight × replay. Weight 0.35 when that source matched live 98%+ on held-out days with no optimism, 0.2 at 95-98% or not yet checked, 0 below 95%. A promotion still needs 5+ real live sessions.",
@@ -1924,6 +1948,8 @@ window.MCF_SHADOW = (() => {
       // owner 2026-11-12: one cell per column key, emitted in COLS order (so the column order lives in COLS only)
       const C = {
         rank: `<td>${x.rank ?? "–"}</td>`,
+        rank_c20: `<td title="${x.c20_new ? "Not in the nightly C20 file yet: ranked on its every-trade score" : "C20 rank"}">${x.rank_c20 ?? "–"}${x.c20_new ? ' <span class="chip" style="color:var(--s1);border-color:currentColor">new</span>' : ""}</td>`,
+        rank_all: `<td title="Classic rank: every-trade score">${x.rank_all ?? "–"}</td>`,
         name: `<td class="l nmc" title="${e(x.name)} · ${e(x.setup)}"><span class="nm">${e(x.name)}</span>${chips}<span class="sid">${e(x.setup)}</span></td>`,
         acctLabel: `<td class="l">${e(x.acctLabel)}${x.statsFrom ? `<div style="font-size:11px;color:var(--muted)" title="Trades in each account that make up this full record">record: ${e(x.statsFrom)}</div>` : ""}</td>`,
         best_reg: `<td class="l">${x.rg ? `<span class="chip rg-${e(x.rg.best)}" title="${e(`Best: ${x.rg.best} · worst: ${x.rg.worst} · ${x.rg.class} (${x.rg.source}) · ${(RG && RG.hindsight) || "hindsight (known at close)"}` + (x.rg.regx ? `\nREGX reliability: ${x.rg.regx.verdict} (${x.rg.regx.reason})` : "\nREGX reliability: not rated") + Object.entries(x.rg.by_regime || {}).map(([k, v]) => `\n${k}: ${v.trades} trades, ${f(v.avg_r, 3)}R`).join(""))}">${e(x.rg.best)}</span><span class="hs" title="hindsight (known at close): SPY's open-to-close move is only known after the session, so this is never an entry filter">hindsight</span>${x.rg.regx ? `<span class="rx rx-${e(x.rg.regx.verdict)}" title="${e(`REGX reliability of this rating: ${x.rg.regx.verdict} - ${x.rg.regx.reason}`)}">${e(x.rg.regx.verdict)}</span>` : ""}` : "—"}</td>`,
@@ -1942,7 +1968,7 @@ window.MCF_SHADOW = (() => {
         avg_r: `<td class="rgrp ${cls(x.avg_r)}">${f(x.avg_r)}</td>`,
         exbest_r: `<td class="rgrp ${cls(x.exbest_r)}" title="${x.best_day ? `Best session ${e(x.best_day)}: ${f(x.best_r, 1)}R` + (x.best_share != null ? ` = ${Math.round(x.best_share * 100)}% of total R` : "") : "One session only"}">${f(x.exbest_r)}${x.best_share != null && x.best_share >= 0.5 ?  ' <span class="chip" style="color:var(--warn,#b45309);border-color:currentColor" title="Half or more of its total R came from one session">1 day</span>' : ""}</td>`,
         exbest2_r: `<td class="rgrp ${cls(x.exbest2_r)}" title="Avg R per trade with its 2 best sessions left out (needs 3+ sessions)">${f(x.exbest2_r)}</td>`,
-        c20: `<td class=" ${cls(x.c20)}" title="${x.c20 == null ? "No C20 figure yet (docs/live/c20.json, nightly)" : e(`${f(x.c20_r, 1)}R over the first ${x.c20_n} of ${x.c20_lots} lots (first 20 per session) ÷ (${x.c20_n} + 20); C20 rank #${x.rank_c20 ?? "–"}, every-trade rank #${x.rank_all ?? "–"}`)}">${f(x.c20, 3)}</td>`,
+        c20: `<td class=" ${cls(x.c20)}" title="${x.c20 == null ? "No C20 figure yet (docs/live/c20.json, nightly): ranked on its every-trade score until the next refresh" : e(`${f(x.c20_r, 1)}R over the first ${x.c20_n} of ${x.c20_lots} lots (first 20 per session) ÷ (${x.c20_n} + 20); C20 rank #${x.rank_c20 ?? "–"}, every-trade rank #${x.rank_all ?? "–"}`)}">${f(x.c20, 3)}</td>`,
         pile_days: `<td class="" title="${x.pile_med != null ? e(`Median ${x.pile_med} lots per traded session; pile-up = more than ${Math.max(20, 3 * x.pile_med)} lots`) : "No traded sessions"}">${x.pile_days ?? "–"}</td>`,
         pile_share: `<td class="">${x.pile_share == null ? "–" : Math.round(x.pile_share * 100) + "%"}</td>`,
         r_ex_pile: `<td class=" ${cls(x.r_ex_pile)}" title="${x.pile_days ? e(`Pile-up days: ${x.pile_days}, ${f(x.pile_r, 1)}R of ${f(x.total_r, 1)}R total`) : "No pile-up days: same as Total R"}">${f(x.r_ex_pile, 1)}${x.piles_up ? ' <span class="chip" style="color:var(--warn,#b45309);border-color:currentColor" title="Piles up: 2+ pile-up days, or half or more of its lots on pile-up days">piles up</span>' : ""}</td>`,
@@ -1975,13 +2001,14 @@ window.MCF_SHADOW = (() => {
   }
   q("#lb-tab").addEventListener("click", ev => {
     const h = ev.target.closest("th[data-k]"); if (!h) return;
-    const k = h.dataset.k; sortD = sortK === k ? -sortD : (k === "rank" || k === "name" || k === "acctLabel" ? 1 : -1); sortK = k; draw();
+    const k = h.dataset.k; sortD = sortK === k ? -sortD : (/^rank/.test(k) || k === "name" || k === "acctLabel" ? 1 : -1); sortK = k; draw();
   });
   q("#lb-ctl").innerHTML = `<select id="lb-rank" aria-label="Rank basis" title="Owner PILEUP = C20 (2026-12-01): first 20 lots per setup-day is the primary view; switch to rank on every trade"><option value="c20">Rank: first 20 lots/day (C20)</option><option value="all">Rank: every trade</option></select>
     <select id="lb-acct" aria-label="Account"><option value="all">All accounts</option>${Object.entries(ACC).filter(([, a]) => !a[2]).map(([k, [l]]) => `<option value="${k}">${l}</option>`).join("")}</select>
     <select id="lb-show" aria-label="Which setups"><option value="live">Live setups</option><option value="all">Include switched-off setups</option></select>
     <select id="lb-min" aria-label="Minimum trades"><option value="0">Any number of trades</option><option value="1">1+ trades</option><option value="10">10+ trades</option><option value="20">20+ trades</option></select>`;
-  q("#lb-rank").onchange = ev => { st.rank = ev.target.value; setRank(); draw(); };
+  q("#lb-rank").value = st.rank;
+  q("#lb-rank").onchange = ev => { st.rank = ev.target.value; try { localStorage.setItem("mcf.lb.rank", st.rank); } catch (_) {} setRank(); draw(); };
   q("#lb-acct").onchange = ev => { st.acct = ev.target.value; draw(); };
   q("#lb-show").onchange = ev => { st.show = ev.target.value; draw(); };
   q("#lb-min").onchange = ev => { st.min = +ev.target.value; draw(); };
@@ -1990,6 +2017,69 @@ window.MCF_SHADOW = (() => {
   // Setup lab: say how fresh the weekly scan is
   fetch(RAW + "mcf-data/discovery/latest.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null)
     .then(d => { if (d && d.generated) q("#lab-when").textContent = `· last scan ${d.generated}, next Saturday`; }).catch(() => {});
+})();
+</script>
+<script>
+// New this week (owner 2026-12-04) + Vetted book (owner 2026-12-04). Self-contained; report files only. Educational only.
+(() => {
+  const q = s => document.querySelector(s);
+  const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const f = (v, d = 1) => v == null || isNaN(v) ? "–" : (v > 0 ? "+" : "") + (+v).toFixed(d);
+  const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+  const get = u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  async function newWeek() {
+    const el = q("#lb-new"); if (!el) return;
+    const d = await get("../live/new_setups.json");
+    if (!d) { el.innerHTML = ""; return; }
+    const S = d.setups || [], M = d.moved || [];
+    const acc = r => (r.accounts || []).map(a => e(a.label)).join(" + ");
+    el.innerHTML = `<h3 style="font-size:14px;margin:0 0 4px">New this week <span style="font-weight:400;color:var(--muted);font-size:12px">· first Live trade (or added) since ${e((d.since || "").slice(5))} · as of ${e(d.asof || "–")} · Live, R after costs</span></h3>` +
+      (S.length ? `<div class="tablewrap"><table><thead><tr><th class="l">Setup</th><th class="l">Account</th><th>Added</th><th>First Live trade</th><th>Live trades</th><th>Sessions</th><th>Total R</th><th>Avg R</th></tr></thead><tbody>` +
+        S.map(r => `<tr><td class="l nmc" title="${e(r.name)} · ${e(r.setup)}"><span class="nm">${e(r.name)}</span> <span class="chip" style="color:var(--s1);border-color:currentColor">new</span><span class="sid">${e(r.setup)}</span></td>` +
+          `<td class="l">${acc(r)}</td><td>${e((r.added || "–").slice(5))}</td><td>${e(r.first_live ? r.first_live.slice(5) : "not yet")}</td>` +
+          `<td>${r.trades}</td><td>${r.sessions}</td><td class="${cls(r.total_r)}">${r.trades ? f(r.total_r) : "–"}</td><td class="${cls(r.avg_r)}">${f(r.avg_r, 2)}</td></tr>`).join("") +
+        `</tbody></table></div>` : `<div class="sub">No new setups in the last ${d.window_days || 7} days.</div>`) +
+      (M.length ? `<details style="margin-top:4px;font-size:12px"><summary>${M.length} setups changed account this week (not new)</summary>` +
+        M.map(m => `${e(m.name)} <span class="sid" style="display:inline">${e(m.setup)}</span>: ${e(m.from.join(" + "))} → ${e(m.to.join(" + "))} (${e(m.since.slice(5))})`).join("<br>") + `</details>` : "") +
+      `<div class="sub" style="font-size:11px;margin-top:2px">A few trades prove nothing. Educational only — not financial advice.</div>`;
+  }
+  async function vetted() {
+    if (!q("#vb-card")) return;
+    const d = await get("../live/vetted_book.json");
+    if (!d || !d.bars) { q("#vb-sum").textContent = "No Vetted book data yet (docs/live/vetted_book.json, refreshed after each close)."; q("#vb-tab").innerHTML = ""; return; }
+    const keys = Object.keys(d.bars), main = d.default_bar || keys[0];
+    const col = { [main]: "var(--s1)" }; keys.filter(k => k !== main).forEach(k => { col[k] = "var(--muted)"; });
+    const weeks = [...new Set(keys.flatMap(k => d.bars[k].weeks.map(w => w.week)))].sort();
+    const W = 640, H = 220, pad = 34, top = 18, bot = 30, gw = (W - pad) / Math.max(1, weeks.length), bw = Math.min(26, gw / (keys.length + 1));
+    const vals = keys.flatMap(k => d.bars[k].weeks.map(w => w.week_r || 0)).concat([0]);
+    const mx = Math.max(...vals), mn = Math.min(...vals), rng = (mx - mn) || 1, y = v => top + (mx - v) / rng * (H - top - bot), y0 = y(0);
+    let bars = "";
+    weeks.forEach((wk, i) => {
+      keys.forEach((k, j) => { const w = d.bars[k].weeks.find(x => x.week === wk); if (!w) return;
+        const v = w.week_r || 0, x = pad + i * gw + (gw - keys.length * bw) / 2 + j * bw, yy = Math.min(y(v), y0), h = Math.max(1, Math.abs(y(v) - y0));
+        bars += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${(bw - 3).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${col[k]}"${w.complete ? "" : ' fill-opacity="0.45"'}><title>${e(`${k} book, week of ${wk}${w.complete ? "" : " (so far)"}: ${f(w.week_r)}R, ${w.n_setups} setups, ${w.trades} trades`)}</title></rect>` +
+          `<text x="${(x + (bw - 3) / 2).toFixed(1)}" y="${(v >= 0 ? yy - 3 : yy + h + 10).toFixed(1)}" font-size="9" text-anchor="middle" fill="var(--ink-2)">${f(v, 0)}</text>`; });
+      bars += `<text x="${(pad + i * gw + gw / 2).toFixed(1)}" y="${H - 10}" font-size="10" text-anchor="middle" fill="var(--muted)">${e(wk.slice(5))}</text>`;
+    });
+    q("#vb-chart").innerHTML = `<div style="font-size:12px;color:var(--ink-2);margin-bottom:2px">Week R of the frozen group (Live, R after costs) · ` +
+      keys.map(k => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${col[k]};vertical-align:middle"></span> ${e(k)} book`).join(" &nbsp; ") + ` · faded = this week so far</div>` +
+      `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto" role="img" aria-label="Vetted book week R per week, 30/15 and 20/8 books">` +
+      `<line x1="${pad}" x2="${W}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--axis)"/>` +
+      `<text x="${pad - 4}" y="${(y0 + 3).toFixed(1)}" font-size="9" text-anchor="end" fill="var(--muted)">0R</text>${bars}</svg>`;
+    const sm = d.bars[main].summary || {}, last = d.bars[main].weeks.slice(-1)[0];
+    q("#vb-sum").innerHTML = `<b>${e(main)} book:</b> ${sm.weeks || 0} full weeks, ${f(sm.total_r)}R in all (${sm.green_weeks || 0} green week${sm.green_weeks === 1 ? "" : "s"}; ${f(sm.total_r_exbest_day)}R without its best day; day t ${sm.t_day ?? "–"})` +
+      (last ? ` · <b>week of ${e(last.week.slice(5))}${last.complete ? "" : " so far"}:</b> ${last.n_setups} setups, ${f(last.week_r)}R` : "") +
+      ` · Live, as of ${e(d.asof)} · first week with a vetted setup: ${e(((d.bars[main].weeks[0] || {}).week || "none yet"))}`;
+    const rows = weeks.slice().reverse().flatMap(wk => keys.map(k => { const w = d.bars[k].weeks.find(x => x.week === wk); if (!w) return "";
+      const mem = (w.members || []).map(m => `${m.setup}: ${f(m.week_r)}R / ${m.week_trades} trades (before: ${m.prior_trades} trades, ${m.prior_sessions} sessions, avg ${f(m.prior_avg_r, 3)}R)`).join("\n");
+      return `<tr><td class="l">${e(wk.slice(5))}${w.complete ? "" : ' <span class="chip">so far</span>'}</td><td class="l" style="color:${col[k]}"><b>${e(k)}</b></td>` +
+        `<td title="${e(mem)}" style="text-decoration:underline dotted">${w.n_setups}</td><td>${w.trades}</td><td class="${cls(w.week_r)}"><b>${f(w.week_r)}</b></td><td class="${cls(w.week_r_exbest)}">${f(w.week_r_exbest)}</td>` +
+        `<td>${w.green_days} of ${w.sessions}</td><td class="${cls(w.worst_day)}">${f(w.worst_day)}</td><td>${w.t_day ?? "–"}</td><td class="${cls(w.week_r_first20)}">${f(w.week_r_first20)}</td>` +
+        `<td class="l" style="font-size:11px;color:var(--muted)">${e(w.rule_changes || "")}</td></tr>`; })).join("");
+    q("#vb-tab").innerHTML = `<table><thead><tr><th class="l">Week of</th><th class="l">Book</th><th title="Hover a number to see the setups">Setups</th><th>Trades</th><th>Week R</th><th>Week R w/o best day</th><th>Green days</th><th>Worst day</th><th title="t of the daily book R">Day t</th><th title="Each setup's first 20 trades per session only">First 20 R</th><th class="l">Rule changes that week</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  newWeek(); vetted();
+  setInterval(() => { newWeek(); vetted(); }, 600000);
 })();
 </script>
 <script>
