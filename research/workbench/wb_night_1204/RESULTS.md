@@ -130,6 +130,20 @@ record is carried by 3 Graveyard days: any copy needs the owner's yes under GY-L
 3. Owner question: per-setup cluster / open-lot cap (with the consultant's per-setup better / worse numbers).
 4. Re-run CHECK when 12-04 and next week's sessions are on disk (one more week doubles most CHECK legs).
 
+## 4. Wave 4 (diagnosis only, nothing pre-registered) and the parents that already clear both replay legs
+
+**Wave 4 diagnosis** (raw hits built for 4 more parents, FIT-half live trades vs the seat-worthy bar): GEN-261022-05 (FIT 55 trades -0.38R;
+crash-day dependence, non-monotone terciles), GEN-261027-10 (63, -0.42R; every gap tercile negative), RW6-ns2-up3-short-FD (74 over 17 sessions,
+-0.37R; losers short into a rising QQQ since 09:50, +0.54% vs +0.01%, but even the best tercile is -0.10R), NM-RWN5-ns3-mon-weakrs-short (8
+FIT trades). No change could plausibly make any of them profitable on both legs, so none was pre-registered (no grid hunting, C3-MECH).
+
+**Parents that are ALREADY profitable with positive w/o-best-day on both replay legs (no tune needed; same pipeline, CHECK / 2Y avg, w/o best):**
+GEN-261021-04 (+1.019 / +0.005; +0.043 / +0.009), NM-RWN3-ns3-spyup-early-short (+0.315 / +0.114; +0.072 / +0.037), GEN-261023-02 (+0.468 /
++0.130; +0.163 / +0.094), GEN-261028-05 (+0.642 / +0.120; +0.113 / +0.056), GEN-261019-02 (+0.085 / +0.018; +0.047 / +0.030). Their LIVE records
+(LR8, to 12-04) are all carried by one day (w/o best day -0.008 / +0.021 / -0.068 / -0.095 / -0.034) and the replay matches only 28-85% of their
+live symbol-days (wb_top30_1204 parity.csv), so this is a watch list for the arena's playing time, not a promotion list. Also near: GEN-261022-01
+(GY; replay CHECK +0.484, 2Y +0.239 / +0.078, but CHECK w/o best -0.086 and live +0.021 with a -63.6R pile-up day).
+
 
 ### Prior Tier A copies (wb_top30_1204) re-carded with the robustness columns (no new configuration)
 
