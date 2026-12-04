@@ -10,10 +10,11 @@ Data source: 2-year screen (quick screen on the open history, costs in, first qu
 | 2 | 20261206 | 3000 | 1958 | 12 | 5 | 3 / 2 | 18 | 8.98 |
 | 3 | 20261207 | 3000 | 2010 | 12 | 5 | 3 / 2 | 18 | 9.31 |
 | 4 | 20261208 | 3000 | 2004 | 19 | 5 | 3 / 2 | 18 | 9.02 |
+| 5 | 20261209 | 3000 | 1970 | 20 | 5 | 2 / 3 | 18 | 9.57 |
 
-Totals: 4 batches, 12000 configurations scored, 55 tier-1 (counted per batch), 20 picks: 11 long / 9 short (45% short; aim ~60/40 short/long), 20 positive on both train and valid.
+Totals: 5 batches, 15000 configurations scored, 75 tier-1 (counted per batch), 25 picks: 13 long / 12 short (48% short; aim ~60/40 short/long), 25 positive on both train and valid.
 
-Stop reason: in progress (after batch 4)
+Stop reason: batch 5 has a pick with max overlap 0.6 >= 0.60
 
 ## Picks
 
@@ -39,6 +40,11 @@ Stop reason: in progress (after batch 4)
 | 4 | GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short | short | AM | t1s1 | 273 | 0.08 | 426 | 0.0565 | yes | 0.78 | 0.0 | 0.4 | LD6-spy-dip020atr-breadthturn-spxl-holdtr-long |
 | 4 | GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short | short | MID | t1s1 | 2334 | 0.0521 | 2634 | 0.0486 | yes | 0.73 | 0.0 | 0.356 | LD2-qqq-dip015-breadthturn-tqqq-t05s1-long |
 | 4 | GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long | long | LAM | holdtr | 1441 | 0.0689 | 2005 | 0.1107 | yes | 0.73 | 1.1 | 0.21 | LD8-spy-dip030-breadthturn-spxl-holdtr-long |
+| 5 | GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long | long | LATE | t05s1 | 2405 | 0.0728 | 1945 | 0.0453 | yes | 1.21 | 0.0 | 0.575 | GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long |
+| 5 | GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long | long | LUNCH | hold | 730 | 0.0255 | 1108 | 0.0625 | yes | 0.6 | 0.0 | 0.153 | GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long |
+| 5 | GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short | short | PM | t1s1 | 1508 | 0.2235 | 776 | 0.1229 | yes | 1.45 | 0.0 | 0.298 | LD2-qqq-dip015-breadthturn-tqqq-t05s1-long |
+| 5 | GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short | short | LAM | t05s1 | 1712 | 0.0402 | 2899 | 0.0105 | yes | 1.11 | 0.0 | 0.489 | LD8-spy-dip030-breadthturn-spxl-holdtr-long |
+| 5 | GEN-261205-25-BarRngATRge0p088-ORBfailUp-DayRngVsPrevle0p41-LAM-SPYltm0p5-hold-short | short | LAM | hold | 1095 | 0.4917 | 650 | 0.133 | yes | 0.81 | 0.0 | 0.6 | LD6-spy-dip020atr-breadthturn-spxl-holdtr-long |
 
 Overlap not checked (non-lab setups, same list every batch): BEG-GNG-gap-and-go-long, BEG-ORB-orb15-inplay-stopOR, IDX1-qqq100-0955-TQQQ-hold, IDX1-qqq100-0955-TQQQ-trail, IDX2-spy075-0945-3x-trail, IDX3-spy075-0955-3x-trail, IDX5-spy050-0945-3x-trail, MF2-open-rsimidhi-flowsell, MF3-open-flowsell-rsi5hi, MF4-h40-open-flowsell, NS1-rsidip-rsi5pop-long, NS4-pm-vwap-reclaim-oversold-short, NS5-sma50-flush-oversold-long, SR-R10F-inplay-momentum-1100, SR-R9D-inplay-sectorstrength-1130, SR-R9F-inplay-momentum-vote, orb20_a, orb20_a-WB3
 

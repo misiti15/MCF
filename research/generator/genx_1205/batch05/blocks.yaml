@@ -1,0 +1,339 @@
+GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long:
+  enabled: true
+  type: lab
+  module: research/generator/modules/GEN-261205-21-rsi7-lo-late-long.py
+  context:
+  - breadth_open
+  min_adv: 150000000
+  window:
+  - 1400
+  - 1500
+  refire: false
+  scale_out_r: null
+  tags:
+  - generated
+  - gen-2026-12-05
+  gen:
+    date: '2026-12-05'
+    spec:
+      side: long
+      window: LATE
+      geom: t05s1
+      min_adv: 150000000.0
+      conds:
+      - - breadth_open
+        - '>'
+        - 0.65
+      - - rsi7
+        - <=
+        - 30.0
+      - - sma50_dist_pct
+        - '>='
+        - 0.6
+    key: b685d67d7a7474ed
+    screen:
+      train:
+        n: 2405
+        exp_r: 0.0728
+        t: 1.2
+        win: 0.677
+        days: 75
+      valid:
+        n: 1945
+        exp_r: 0.0453
+        t: 0.96
+        win: 0.622
+        days: 43
+      all:
+        n: 4350
+        exp_r: 0.0605
+        t: 1.48
+        win: 0.652
+        days: 118
+      per_day: 9.335
+      per_day_valid: 8.384
+      per_day_median60: 0.0
+      expected_live_per_day: 0.0
+      exp_up: 0.0665
+      exp_down: null
+      exp_flat: -0.2502
+      excess_train: 0.0261
+      excess_valid: 0.0356
+      tier1: true
+      score: 1.21
+      max_overlap: 0.575
+      overlap_with: GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long
+      n_tried_in_run: 3000
+GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long:
+  enabled: true
+  type: lab
+  module: research/generator/modules/GEN-261205-22-ret15matr-lo-lunch-long.py
+  context:
+  - spy_fo
+  min_adv: 50000000
+  window:
+  - 1130
+  - 1400
+  refire: false
+  scale_out_r: null
+  tags:
+  - generated
+  - gen-2026-12-05
+  gen:
+    date: '2026-12-05'
+    spec:
+      side: long
+      window: LUNCH
+      geom: hold
+      min_adv: 50000000.0
+      conds:
+      - - bars_since_hod
+        - '>='
+        - 44.0
+      - - ret3_atr
+        - <=
+        - -0.068
+      - - spy_fo
+        - '>'
+        - 0.5
+    key: 27f43b1e82675a89
+    screen:
+      train:
+        n: 730
+        exp_r: 0.0255
+        t: 0.35
+        win: 0.519
+        days: 50
+      valid:
+        n: 1108
+        exp_r: 0.0625
+        t: 0.75
+        win: 0.538
+        days: 58
+      all:
+        n: 1838
+        exp_r: 0.0478
+        t: 0.81
+        win: 0.53
+        days: 108
+      per_day: 3.944
+      per_day_valid: 4.776
+      per_day_median60: 0.0
+      expected_live_per_day: 0.0
+      exp_up: 0.1054
+      exp_down: -0.5562
+      exp_flat: -0.1699
+      excess_train: 0.0341
+      excess_valid: 0.0671
+      tier1: true
+      score: 0.6
+      max_overlap: 0.153
+      overlap_with: GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long
+      n_tried_in_run: 3000
+GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short:
+  enabled: true
+  type: lab
+  module: research/generator/modules/GEN-261205-23-rsi5-hi-pm-short.py
+  context:
+  - breadth_open
+  min_adv: 95000000
+  window:
+  - 1300
+  - 1500
+  refire: false
+  scale_out_r: null
+  tags:
+  - generated
+  - gen-2026-12-05
+  gen:
+    date: '2026-12-05'
+    spec:
+      side: short
+      window: PM
+      geom: t1s1
+      min_adv: 95000000.0
+      conds:
+      - - bar_range_atr
+        - '>='
+        - 0.14
+      - - breadth_open
+        - <
+        - 0.35
+      - - day_vs_prev_range
+        - '>='
+        - 1.2
+      - - rsi5
+        - '>='
+        - 88.0
+    key: 46d669dff0e98325
+    screen:
+      train:
+        n: 1508
+        exp_r: 0.2235
+        t: 1.7
+        win: 0.649
+        days: 71
+      valid:
+        n: 776
+        exp_r: 0.1229
+        t: 1.2
+        win: 0.603
+        days: 46
+      all:
+        n: 2284
+        exp_r: 0.1893
+        t: 1.93
+        win: 0.634
+        days: 117
+      per_day: 4.901
+      per_day_valid: 3.345
+      per_day_median60: 0.0
+      expected_live_per_day: 0.0
+      exp_up: null
+      exp_down: 0.1958
+      exp_flat: -0.0106
+      excess_train: 0.0642
+      excess_valid: 0.1006
+      tier1: true
+      score: 1.45
+      max_overlap: 0.298
+      overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+      n_tried_in_run: 3000
+GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short:
+  enabled: true
+  type: lab
+  module: research/generator/modules/GEN-261205-24-rangeexp-hi-lam-short.py
+  context:
+  - qqq_fo
+  min_adv: 95000000
+  window:
+  - 1030
+  - 1200
+  refire: false
+  scale_out_r: null
+  tags:
+  - generated
+  - gen-2026-12-05
+  gen:
+    date: '2026-12-05'
+    spec:
+      side: short
+      window: LAM
+      geom: t05s1
+      min_adv: 95000000.0
+      conds:
+      - - emaDiff
+        - '>='
+        - 0.29
+      - - emaDiff_chg3
+        - '>='
+        - 0.15
+      - - qqq_fo
+        - '>'
+        - 0.6
+      - - range_exp
+        - '>='
+        - 1.1
+    key: 18d7c36551887c1b
+    screen:
+      train:
+        n: 1712
+        exp_r: 0.0402
+        t: 0.8
+        win: 0.711
+        days: 62
+      valid:
+        n: 2899
+        exp_r: 0.0105
+        t: 0.36
+        win: 0.686
+        days: 75
+      all:
+        n: 4611
+        exp_r: 0.0215
+        t: 0.81
+        win: 0.696
+        days: 137
+      per_day: 9.895
+      per_day_valid: 12.496
+      per_day_median60: 0.0
+      expected_live_per_day: 0.0
+      exp_up: 0.0122
+      exp_down: 0.1855
+      exp_flat: -0.0411
+      excess_train: 0.0701
+      excess_valid: 0.0649
+      tier1: true
+      score: 1.11
+      max_overlap: 0.489
+      overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+      n_tried_in_run: 3000
+GEN-261205-25-BarRngATRge0p088-ORBfailUp-DayRngVsPrevle0p41-LAM-SPYltm0p5-hold-short:
+  enabled: true
+  type: lab
+  module: research/generator/modules/GEN-261205-25-barrngatr-hi-lam-short.py
+  context:
+  - spy_fo
+  min_adv: 95000000
+  window:
+  - 1030
+  - 1200
+  refire: false
+  scale_out_r: null
+  tags:
+  - generated
+  - gen-2026-12-05
+  gen:
+    date: '2026-12-05'
+    spec:
+      side: short
+      window: LAM
+      geom: hold
+      min_adv: 95000000.0
+      conds:
+      - - bar_range_atr
+        - '>='
+        - 0.088
+      - - day_vs_prev_range
+        - <=
+        - 0.41
+      - - orb_fail_up
+        - ==
+        - 1.0
+      - - spy_fo
+        - <
+        - -0.5
+    key: 0f9c06350b1152d2
+    screen:
+      train:
+        n: 1095
+        exp_r: 0.4917
+        t: 0.72
+        win: 0.44
+        days: 52
+      valid:
+        n: 650
+        exp_r: 0.133
+        t: 0.56
+        win: 0.415
+        days: 49
+      all:
+        n: 1745
+        exp_r: 0.3581
+        t: 0.8
+        win: 0.431
+        days: 101
+      per_day: 3.745
+      per_day_valid: 2.802
+      per_day_median60: 0.0
+      expected_live_per_day: 0.0
+      exp_up: -0.9108
+      exp_down: 0.8886
+      exp_flat: -0.6016
+      excess_train: 0.0749
+      excess_valid: 0.0515
+      tier1: true
+      score: 0.81
+      max_overlap: 0.6
+      overlap_with: LD6-spy-dip020atr-breadthturn-spxl-holdtr-long
+      n_tried_in_run: 3000

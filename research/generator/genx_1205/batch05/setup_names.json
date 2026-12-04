@@ -1,0 +1,62 @@
+{
+ "GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long": {
+  "name": "Generated: RSI7le30 LATE long (BRopgt0p65, t05s1)",
+  "side": "long",
+  "what": "Buy on the first 5-minute bar closing 14:00-15:00 ET where the share of stocks above their open is above 0.65; RSI(7) on in-day 5-min closes <= 30; close vs 5-min SMA50 % (frame column) >= 0.6 (stocks with 20-day average dollar volume >= $150M). Exit target +0.5R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-05",
+  "screen": {
+   "train_exp_r": 0.0728,
+   "valid_exp_r": 0.0453,
+   "per_day": 9.335,
+   "expected_live_per_day": 0.0
+  }
+ },
+ "GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long": {
+  "name": "Generated: Ret15mATRlem0p068 LUNCH long (SPYgt0p5, hold)",
+  "side": "long",
+  "what": "Buy on the first 5-minute bar closing 11:30-14:00 ET where SPY's move since its open (%) is above 0.5; 15-min change in daily ATRs <= -0.068; bars since the last new high of day (from 09:50) >= 44 (stocks with 20-day average dollar volume >= $50M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-05",
+  "screen": {
+   "train_exp_r": 0.0255,
+   "valid_exp_r": 0.0625,
+   "per_day": 3.944,
+   "expected_live_per_day": 0.0
+  }
+ },
+ "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short": {
+  "name": "Generated: RSI5ge88, BarRngATRge0p14 PM short (BRoplt0p35, t1s1)",
+  "side": "short",
+  "what": "Short on the first 5-minute bar closing 13:00-15:00 ET where the share of stocks above their open is below 0.35; RSI(5) (frame column) >= 88; bar high-low in daily ATRs >= 0.14; today's range so far / prior day's range >= 1.2 (stocks with 20-day average dollar volume >= $95M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-05",
+  "screen": {
+   "train_exp_r": 0.2235,
+   "valid_exp_r": 0.1229,
+   "per_day": 4.901,
+   "expected_live_per_day": 0.0
+  }
+ },
+ "GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short": {
+  "name": "Generated: RangeExpge1p1, EMAdChgge0p15 LAM short (QQQgt0p6, t05s1)",
+  "side": "short",
+  "what": "Short on the first 5-minute bar closing 10:30-12:00 ET where QQQ's move since its open (%) is above 0.6; bar range / mean range of the prior 6 bars >= 1.1; emaDiff change over 3 bars >= 0.15; EMA9 vs EMA21 % (frame column) >= 0.29 (stocks with 20-day average dollar volume >= $95M). Exit target +0.5R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-05",
+  "screen": {
+   "train_exp_r": 0.0402,
+   "valid_exp_r": 0.0105,
+   "per_day": 9.895,
+   "expected_live_per_day": 0.0
+  }
+ },
+ "GEN-261205-25-BarRngATRge0p088-ORBfailUp-DayRngVsPrevle0p41-LAM-SPYltm0p5-hold-short": {
+  "name": "Generated: BarRngATRge0p088, ORBfailUp LAM short (SPYltm0p5, hold)",
+  "side": "short",
+  "what": "Short on the first 5-minute bar closing 10:30-12:00 ET where SPY's move since its open (%) is below -0.5; bar high-low in daily ATRs >= 0.088; closed above the OR high earlier today, now back below = 1; today's range so far / prior day's range <= 0.41 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-05",
+  "screen": {
+   "train_exp_r": 0.4917,
+   "valid_exp_r": 0.133,
+   "per_day": 3.745,
+   "expected_live_per_day": 0.0
+  }
+ }
+}
