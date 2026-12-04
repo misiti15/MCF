@@ -223,6 +223,15 @@ def _label(accts: list[str]) -> list[dict]:
     return [{"key": a, "label": LABELS.get(a, a), **({"former": FORMER[a]} if a in FORMER else {})} for a in accts]
 
 
+def _wf_proven(lots: pd.DataFrame, wk: str) -> pd.DataFrame:
+    """Walk-forward: setups proven from the lots BEFORE week `wk` only (>= MIN_TRADES lots, avg R without the best day
+    > 0), ranked by C20 then lots - what a Monday-morning pick could have known."""
+    prior = lots[lots["date"] < wk].reset_index(drop=True)
+    b = per_setup(prior) if len(prior) else pd.DataFrame()
+    return (b[(b["n"] >= MIN_TRADES) & (b["exbest_avg_r"] > 0)].sort_values(["c20", "n"], ascending=[False, False],
+                                                                            kind="mergesort") if len(b) else b)
+
+
 def progress(lots: pd.DataFrame, min_lots: int = 5, n: int = N_DEFAULT) -> list[dict]:
     """Owner 2026-12-03 ("progress since the transition from MarcoFlow"): one row per week (Monday start) of every
     closed live lot outside the Graveyard, all setups that traded that week (no hindsight selection): sessions, trades,
@@ -239,10 +248,7 @@ def progress(lots: pd.DataFrame, min_lots: int = 5, n: int = N_DEFAULT) -> list[
         day = g.groupby("date")["r"].sum()
         st = g.groupby("setup")["r"].agg(["size", "sum"])
         st = st[st["size"] >= min_lots]
-        prior = lots[lots["date"] < wk].reset_index(drop=True)
-        b = per_setup(prior) if len(prior) else pd.DataFrame()
-        el = (b[(b["n"] >= MIN_TRADES) & (b["exbest_avg_r"] > 0)].sort_values(["c20", "n"], ascending=[False, False],
-                                                                                 kind="mergesort") if len(b) else b)
+        el = _wf_proven(lots, wk)
         top = list(el.index[:n]) if len(el) else []
         tw = g[g["setup"].isin(top)]
         tday = tw.groupby("date")["r"].sum()
@@ -257,8 +263,112 @@ def progress(lots: pd.DataFrame, min_lots: int = 5, n: int = N_DEFAULT) -> list[
     return out
 
 
+# ------------------------------------------------------------------------------------------- $100k account test
+SIM_EQUITY = 100_000.0
+SIM_RISKS = (0.5, 1.0, 2.0)           # % of the account risked per trade (1R), owner 2026-12-04: "aggressive amounts"
+SIM_BP = 4.0                           # intraday buying power = 4x the start-of-day balance (pattern-day-trader margin)
+
+
+def _week(dates: pd.Series) -> pd.Series:
+    d = pd.to_datetime(dates)
+    return (d - pd.to_timedelta(d.dt.weekday, unit="D")).dt.strftime("%Y-%m-%d")
+
+
+def _sim_book(tr: pd.DataFrame, risk_pct: float) -> dict:
+    """One $100k account trading `tr` (entry/exit times, entry, stop, r after costs): each trade risks risk_pct of the
+    start-of-day balance; trades enter in time order while the open positions fit in SIM_BP x that balance - a trade
+    that only partly fits is shrunk, one that fits < 10% is skipped. Balance compounds day to day."""
+    eq, days, taken, skipped = SIM_EQUITY, [], 0, 0
+    for day, g in tr.groupby("date", sort=True):
+        sod = eq
+        bp, risk = SIM_BP * sod, risk_pct / 100.0 * sod
+        rows = list(g[["et", "xt", "entry", "rps", "r"]].itertuples(index=False))
+        ev = sorted([(r.et, 1, i) for i, r in enumerate(rows)] + [(r.xt, 0, i) for i, r in enumerate(rows)],
+                    key=lambda e: (e[0], e[1]))
+        held, used, pnl = {}, 0.0, 0.0
+        for _, kind, i in ev:
+            r = rows[i]
+            if kind == 1:
+                want = risk / r.rps * r.entry
+                room = bp - used
+                if room <= 0.1 * want:
+                    skipped += 1
+                    continue
+                fr = min(1.0, room / want)
+                held[i] = want * fr
+                used += want * fr
+                pnl += r.r * risk * fr
+                taken += 1
+            elif i in held:
+                used -= held.pop(i)
+        eq += pnl
+        days.append((day, pnl, eq))
+    if not days:
+        return {}
+    df = pd.DataFrame(days, columns=["date", "pnl", "eq"])
+    peak = np.maximum(df["eq"].cummax(), SIM_EQUITY)
+    wk = df.assign(week=_week(df["date"])).groupby("week")["eq"].last()
+    return {"final": int(round(eq)), "ret_pct": _r((eq / SIM_EQUITY - 1) * 100, 1),
+            "max_dd_pct": _r(((df["eq"] - peak) / peak).min() * 100, 1), "worst_day": int(round(df["pnl"].min())),
+            "green_sessions": int((df["pnl"] > 0).sum()), "sessions": int(len(df)), "taken": taken, "skipped": skipped,
+            "weekly": [{"week": k, "eq": int(round(v))} for k, v in wk.items()]}
+
+
+def account_sim(trades: pd.DataFrame, lots: pd.DataFrame, day: str, hindsight: list[str],
+                spy_close: pd.Series | None = None) -> dict | None:
+    """Owner 2026-12-04: what a real $100,000 account would have done, at aggressive risk per trade, with books that
+    could have been traded (every live setup; the top 10 / top 5 picked each Monday from earlier trades only) kept apart
+    from the hindsight book (today's top 10 applied back - shown only to measure how much picking after the fact
+    flatters the numbers). Live journals outside the Graveyard, R after costs. Paper results."""
+    need = {"strategy", "date", "entry_time", "exit_time", "entry", "stop", "r", "account"}
+    if trades is None or not len(trades) or not need <= set(trades.columns) or not len(lots):
+        return None
+    t = trades[(trades["account"].astype(str) != GRAVEYARD) & (trades["date"].astype(str).str[:10] <= day)].copy()
+    t["date"] = t["date"].astype(str).str[:10]
+    t["et"] = pd.to_datetime(t["entry_time"].astype(str).str[:19], errors="coerce")
+    t["xt"] = pd.to_datetime(t["exit_time"].astype(str).str[:19], errors="coerce")
+    t["rps"] = (t["entry"].astype(float) - t["stop"].astype(float)).abs()
+    t = t[t["et"].notna() & t["xt"].notna() & (t["rps"] > 0) & t["r"].notna()]
+    t["week"] = _week(t["date"])
+    picks = {}
+    for wk in sorted(t["week"].unique()):
+        el = _wf_proven(lots, wk)
+        if len(el):
+            picks[wk] = list(el.index)
+    if not picks:
+        return None
+    start = min(picks)
+    t = t[t["week"] >= start]
+    pick = lambda n: t[[s in picks.get(w, [])[:n] for s, w in zip(t["strategy"], t["week"])]]
+    books = [("all", "Every live setup (A–H + Gen)", True, t),
+             ("top10", "Top 10, picked each Monday", True, pick(10)),
+             ("top5", "Top 5, picked each Monday", True, pick(5)),
+             ("hindsight10", "Today's top 10 applied back (hindsight)", False, t[t["strategy"].isin(hindsight[:10])])]
+    out = []
+    for key, label, real, tr in books:
+        out.append({"key": key, "label": label, "tradeable": real, "trades": int(len(tr)),
+                    "r": _r(tr["r"].sum(), 1), "by_risk": {f"{k:g}": _sim_book(tr, k) for k in SIM_RISKS}})
+    spy = None
+    if spy_close is not None and len(spy_close):
+        c = pd.Series(spy_close.values, index=[str(x)[:10] for x in spy_close.index], dtype=float).sort_index()
+        before, upto = c[c.index < start], c[c.index <= day]
+        if len(before) and len(upto):
+            path = upto[upto.index >= start] / before.iloc[-1]
+            peak = np.maximum(path.cummax(), 1.0)
+            spy = {"final": int(round(SIM_EQUITY * path.iloc[-1])), "ret_pct": _r((path.iloc[-1] - 1) * 100, 1),
+                   "max_dd_pct": _r(((path - peak) / peak).min() * 100, 1)}
+    return {"start": start, "end": day, "equity": int(SIM_EQUITY), "risks": list(SIM_RISKS), "bp_mult": SIM_BP,
+            "books": out, "spy": spy,
+            "note": (f"${int(SIM_EQUITY):,} start; each trade risks the stated % of the start-of-day balance (1R) and "
+                     f"the balance compounds; open positions capped at {SIM_BP:g}x the balance (intraday margin), so "
+                     f"trades that don't fit are shrunk or skipped in time order. Live paper trades, R after costs. "
+                     f"Only the rows marked tradeable could have been run with real money; the hindsight row uses "
+                     f"today's list and shows how much picking after the fact flatters results.")}
+
+
 def build(trades: pd.DataFrame, assign: dict | None, day: str, ledger: list[dict] | None = None,
-          prev: dict | None = None, n_default: int = N_DEFAULT, now: str | None = None) -> dict:
+          prev: dict | None = None, n_default: int = N_DEFAULT, now: str | None = None,
+          spy_close: pd.Series | None = None) -> dict:
     lots = C20.lots_frame(trades)
     lots = lots[lots["account"] != GRAVEYARD].reset_index(drop=True) if len(lots) else lots
     lots = lots[lots["date"] <= day] if len(lots) else lots
@@ -313,6 +423,7 @@ def build(trades: pd.DataFrame, assign: dict | None, day: str, ledger: list[dict
         "asof": day, "generated": now, "first_session": first, "lots": int(len(lots)),
         "windows": wins, "rule_notes": notes, "groups": groups, "membership": membership, "setups": rows,
         "excluded": excl, "progress": progress(lots, n=int(n_default)),
+        "account_sim": account_sim(trades, lots, day, members(el, 10), spy_close),
         "history_note": "Before 2026-12-02 Testing H was the Primary account and Testing G was On Deck (same Alpaca "
                         "accounts and journals): lots before 12-02 in those accounts ran under the old names and rules.",
         "disclaimer": DISCLAIMER}
@@ -324,7 +435,13 @@ def main_from(trades: pd.DataFrame, day: str, assign: dict | None = None) -> str
         prev = json.loads(OUT.read_text())
     except (OSError, ValueError):
         prev = None
-    doc = build(trades, assign if assign is not None else C20._load_assign(), day, prev=prev, n_default=config_n())
+    try:
+        from .solo_spy import spy_closes
+        spy = spy_closes(day, lookback_days=150)
+    except Exception:           # no market data: the $100k test shows without the SPY row
+        spy = None
+    doc = build(trades, assign if assign is not None else C20._load_assign(), day, prev=prev, n_default=config_n(),
+                spy_close=spy)
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     g = doc["groups"][str(doc["n_default"])]
     t = g["windows"]["today"]
