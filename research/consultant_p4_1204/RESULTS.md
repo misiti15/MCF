@@ -22,7 +22,7 @@ result was seen.
 
 These matter most for the pile-up and stop numbers below.
 
-**Configurations tried tonight (consultant): 44** (W3b 1 and the C10 / first-10 walk-forward 6 were added after the list below).
+**Configurations tried tonight (consultant): 45** (W3b 1, the C10 / first-10 walk-forward 6 and the GEN exit-type check 1 were added after the list below).
 - W1: 8 pre-registered + 2 baselines.
 - Persistence study: 15, post-hoc.
 - Step-1 check: 1.
@@ -180,7 +180,7 @@ honest date for live money is about **mid-to-late March 2027**, and only if cont
 | Poll coverage | 12-02: Testing A 76% and Graveyard 78% of Testing H's polls (gaps 5.7 / 5.4 min at handovers, OPS-HANDOVER). 11-25: one 5.8-min gap (A). | Minor; handover gaps recur |
 | Data staleness | data_stale null at every hourly check. | OK |
 | Cost model (paper) | Entry fills vs decision ask/bid since 11-20 (11,170 lots): median 0.000R, mean −0.0001R (paper fills at the touch). Stop exits (3,643): median slip 0.037R (5.3 bps) against the LR8 allowance of max(2¢, 4 bps) ≈ 0.048R; booked LR8 cost 0.034R/lot. | OK for paper. **Unknown for real money**: paper fills at the quote with no queue or impact, so step 4's first trade confirmations must re-measure it. |
-| −2R per-setup stop | It stops new entries as designed: a simulation of the closed-R latch matches live since 12-02 within 10 lots. It does **not** bound a setup's day loss when many lots are open at once. Since 12-02, 44 of 200 setup-days ended below −2R, losing **−131.3R beyond −2R** (the whole arena lost −79R). Since LATCH-OPEN (12-03): 27 of 139, −67.3R beyond. Worst: RW7-FD-WB3 (Testing E) −18.2R on 32 lots 12-02; RW7-FD (Testing F) −17.3R 12-02 and −15.6R 12-03 (11 lots opened 10:45-10:51, none closed before 10:56). | **Design gap** (W3 leak 1) |
+| −2R per-setup stop | It stops new entries as designed: a simulation of the closed-R latch matches live since 12-02 within 10 lots. It does **not** bound a setup's day loss when many lots are open at once. Since 12-02, 44 of 200 setup-days ended below −2R, losing **−131.3R beyond −2R** (the whole arena lost −79R). Since LATCH-OPEN (12-03): 27 of 139, −67.3R beyond. Worst: RW7-FD-WB3 (Testing E) −18.2R on 32 lots 12-02; RW7-FD (Testing F) −17.3R 12-02 and −15.6R 12-03. Journal check of 12-03 Testing F: LATCH-OPEN fired as coded at the 10:55 poll and blocked the next 87 signals (to 15:00). By then the 10:45 poll alone had submitted 8 lots and the 10:50 poll 5 more, each about 1R at risk and none closed before 10:56. | **Design gap: the latch is poll-to-poll, so it cannot see a burst inside one poll** (W3 leak 1) |
 | HALT-SCALE backstop / SHOCK-V | Neither fired 12-03 or 12-04. Testing E's −20R halt fired 12-02 (before HALT-SCALE). No test of the backstop under stress yet. | Untested |
 | Burst brake | Caps at 30 then pauses as designed: GEN-261125-05, 12-03, 30 entries 10:35-10:37, then none until 11:00. A rolling count by entry minute can show up to 45 in 10 min across two windows. | OK |
 
