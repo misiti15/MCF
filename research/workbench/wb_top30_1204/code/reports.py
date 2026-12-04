@@ -6,7 +6,9 @@ import numpy as np, pandas as pd
 SP = Path(sys.argv[1]).resolve(); WT = Path(sys.argv[2]).resolve(); RES = json.load(open(sys.argv[3]))
 R = WT / "research/workbench/wb_top30_1204"
 PR = json.load(open(SP / "prereg.json")); S = json.load(open(SP / "screen.json")); split = json.load(open(SP / "split.json"))
-U = pd.DataFrame({"account": {p: v["account"] for p, v in json.load(open(SP / "blocks_live.json")).items()}})
+NAMES = {"primary": "Testing H", "testing": "Testing G", "testing2": "Testing A", "explore1": "Testing B", "livelab": "Testing C",
+         "testingd": "Testing D", "testinge": "Testing E", "testingf": "Testing F", "gen": "Setup Generator", "graveyard": "Graveyard"}
+U = pd.DataFrame({"account": {p: f"{NAMES.get(v['account'], v['account'])} ({v['account']})" for p, v in json.load(open(SP / "blocks_live.json")).items()}})
 order = list(PR)  # priority order (prereg.json keeps the round order)
 blocks = json.load(open(SP / "blocks_live.json"))
 tx = pd.read_pickle(SP / "tx.pkl")
@@ -70,7 +72,8 @@ L = [ED, "", "# WB-TOP30-1204 — Workbench round on every setup that entered th
      f"**Configurations tried: {tot_cfg}** in the FIT screen (each scored copy is one of them; no new configuration was tried "
      f"after the pre-registration). **Passes: {len(passes)} of {ncop}.**", "",
      "**How it was tested.** One pipeline for parent and copy: each parent's live module + live YAML block (live trunk config), "
-     "lab frames (research/history2y; 2026-11-05..12-03 built from GET-only Alpaca SIP 1-minute bars with the same build), raw "
+     "lab frames (research/history2y build_frames over one GET-only Alpaca SIP 1-minute cache 2024-09-16..2026-12-03, rebuilt "
+     "12-04 after the container was replaced; CWT head rows from prep.one; ETB share from the mcf-data-borrow records), raw "
      "qualifying bars -> first-hit / refire chain -> 1-minute exit walk (solo_1130 walk_ext rules, vectorised, parity 532/532) -> "
      "LR8-basis costs + short borrow -> the testing book as live since 12-02 (100 lots / setup, <= 3 per symbol, stop-cost filter "
      "0.15R, -2R per-setup daily latch, shorts ETB, price >= $5). FIT = first ceil(D/2) live traded sessions (choice only); "

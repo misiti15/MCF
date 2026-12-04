@@ -28,3 +28,6 @@ Then: module parity (verify.py) for all 131 copies, CHECK + 2Y scoring (score.py
   research/history2y/data (frames 2024-10, 2025-03..2026-12-03 + context + daily.parquet; locked/ kept separate as before;
   built 13:05-13:27 ET from bars downloaded 12:51-13:05 ET), research/bdi/cwt/test_b/data/headtail.parquet + rvol12.parquet
   (prep.one via headtail_wrapper, 13:27 ET), research/bdi/earnings/data/earnings_yf.parquet (origin/research-data, 12:59 ET).
+- 2026-12-04 14:26 ET: rebuild done (bars 1226/1226, frames, context, head rows, raw hits 27 months); scoring started ~13:38 ET.
+  Interim (results_partial.json, not final): 20 of 55 parents with copies scored, 46 copies, 2 PASS so far
+  (GEN-261021-04-...-WB2, RW5-heat30-...-WB6). Module parity so far 98 OK / 0 mismatch.
