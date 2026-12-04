@@ -52,7 +52,7 @@ jobs:
           git config user.name mcf-bot; git config user.email mcf-bot@users.noreply.github.com
           git add docs/live/primary_candidates.json
           git add docs/live/c20.json docs/live/missed_whatif.json docs/live/solo_spy.json docs/live/vetted_book.json \
-                  docs/live/new_setups.json docs/live/decisions.json 2> /dev/null || true
+                  docs/live/new_setups.json docs/live/decisions.json docs/live/footrace.json 2> /dev/null || true
           git diff --cached --quiet && { echo "no change"; exit 0; }
           git commit -q -m "primary candidates + dashboard data: nightly refresh (report only)"
           for i in 1 2 3; do
