@@ -38,6 +38,9 @@ def flags(e, cid):
         pd_ = b.get("paired") or {}
         if pd_.get("t") is not None and pd_["t"] <= -1.5:
             out.append(f"{leg} day-paired diff negative (t {pd_['t']})")
+    neg = [leg for leg in ("CHECK", "2Y") if (e["legs"][leg][cid]["avg"] or 0) <= 0]
+    if neg:
+        out.insert(0, "copy still loses after costs on " + " and ".join(f"{leg} ({e['legs'][leg][cid]['avg']:+.3f})" for leg in neg) + ": better than its parent, not yet profitable")
     ck = e["legs"]["CHECK"][cid]
     if ck["days"] <= 3:
         out.append(f"thin CHECK: {ck['n']} trades on {ck['days']} sessions")
@@ -127,7 +130,11 @@ L += ["", "## 2. Totals", "",
       "| Family | copies | CHECK improved / worse | CHECK mean Δ | 2Y improved / worse | 2Y mean Δ | passes |", "|---|---|---|---|---|---|---|"]
 for k, d in sorted(F.items()):
     L.append(f"| {k} | {d['n']} | {d['ck_up']} / {d['ck_dn']} | {np.mean(d['ck_d']) if d['ck_d'] else 0:+.3f} | {d['y_up']} / {d['y_dn']} | {np.mean(d['y_d']) if d['y_d'] else 0:+.3f} | {d['passes']} |")
-L += ["", "## 3. Passes — where they can go", ""]
+L += ["", "## 3. Passes — where they can go", "",
+      "A PASS means the copy meets or beats its parent on both legs under the pre-registered rule; it does not mean the copy is "
+      "profitable. Each pass carries flags: copies whose avg R after costs is still <= 0 on a leg, passes that only 'meet' by the "
+      "0.01R / 95% tolerance, thin CHECK records (<= 3 sessions) and CHECK records carried by one day. The paired shadow A/B "
+      "remains the final pass.", ""]
 if not passes:
     L.append("No copy passed both legs.")
 for p, c in passes:
