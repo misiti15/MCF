@@ -72,3 +72,26 @@ for p in sys.argv[1:] or list(split):
     d["fit_losers_mfe"] = dict(n=len(mf), ge05=int(sum(m >= 0.5 for m in mf)), ge1=int(sum(m >= 1.0 for m in mf)))
     json.dump(d, open(out / f"{p}.json", "w"), indent=1, default=str)
     print(p[:44], len(x), d["fit_losers_mfe"], flush=True)
+
+# Comeback teardown (GY-REVIEW 1204): per-day table + what the best day shared vs the losing days.
+if __name__ == "__main__" and len(sys.argv) > 1:
+    for p in sys.argv[1:]:
+        if not split[p].get("comeback"):
+            continue
+        x = tx[(tx.strategy == p)].copy()
+        et = pd.to_datetime(x.entry_time, utc=True).dt.tz_convert(E.B.TZ)
+        x["hour"] = et.dt.hour + et.dt.minute / 60
+        day = x.groupby("date").agg(n=("r", "size"), R=("r", "sum"), avg=("r", "mean"), win=("r", lambda v: (v > 0).mean()),
+                                    first_h=("hour", "min"), med_h=("hour", "median"), syms=("symbol", "nunique")).round(3)
+        day["spy_close_fo"] = day.index.map(spy_close).astype(float).round(3)
+        o = ctx[ctx.tod == 950].groupby("date")[["spy_fo", "qqq_fo", "breadth"]].first().round(3)
+        day = day.join(o.add_suffix("_0950"), how="left")
+        best = day.R.idxmax()
+        los = day[day.R < 0]
+        d = json.load(open(out / f"{p}.json"))
+        d["days"] = day.reset_index().to_dict("records")
+        d["best_day"] = best
+        d["best_vs_losing"] = {c: [float(day.loc[best, c]) if day.loc[best, c] == day.loc[best, c] else None,
+                                   float(los[c].mean()) if len(los) else None] for c in day.columns}
+        json.dump(d, open(out / f"{p}.json", "w"), indent=1, default=str)
+        print(p[:40], "best", best, round(float(day.loc[best, "R"]), 1), "losing days", len(los), "of", len(day))

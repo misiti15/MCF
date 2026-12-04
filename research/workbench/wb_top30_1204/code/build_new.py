@@ -14,6 +14,7 @@ from research.history2y.build_frames import daily_table  # noqa
 WBT = Path(os.environ["WBT"]); OUT = WBT / "frames_new"
 CACHE = Path("/home/user/MCF/data/cache_hist/1Min"); TZ = "America/New_York"
 KEEP = sys.argv[1] if len(sys.argv) > 1 else "2026-11-05"
+KEEP_TO = os.environ.get("KEEP_TO", "9999")  # exclusive; lets the build run in disk-sized slices
 
 
 def load(sym):
@@ -51,7 +52,7 @@ def chunk(args):
         x = x[[c for c in x.columns if not c.startswith(("win_", "r_long", "r_short"))]]
         x = x.merge(dd[["date", "adv20"]], on="date", how="left")
         x["adv20"] = x["adv20"].astype("float32")
-        x = x[x["date"].astype(str) >= KEEP]
+        x = x[(x["date"].astype(str) >= KEEP) & (x["date"].astype(str) < KEEP_TO)]
         fr.append(x)
     if not fr:
         return k, 0
@@ -73,6 +74,8 @@ if __name__ == "__main__":
     with Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 2) as p:
         for k, r in p.imap_unordered(chunk, jobs):
             n += r; print(k, r, n, round(time.time() - t0), flush=True)
+    if os.environ.get("NO_CTX"):
+        sys.exit(0)  # slices reuse the full-month context already on disk (ctx_new_month=*.parquet)
     from mcf.strategies.lab_context import CONTEXT_COLS, context_from_frames
     for mdir in sorted(OUT.glob("month=*")):
         df = pads.dataset(str(mdir), format="parquet").to_table(columns=["symbol", "date", "tod", "fromOpen", "vwapDistPct"]).to_pandas()

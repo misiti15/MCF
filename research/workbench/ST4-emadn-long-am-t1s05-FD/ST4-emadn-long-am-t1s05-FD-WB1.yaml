@@ -1,0 +1,26 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent ST4-emadn-long-am-t1s05-FD; WB-TOP30-1204 copy: SPY from open against the trade (short: SPY >= 0; long: SPY <= 0). Educational only - not financial advice.
+strategies:
+  ST4-emadn-long-am-t1s05-FD-WB1:
+    enabled: false
+    type: lab
+    module: research/workbench/ST4-emadn-long-am-t1s05-FD/modules/ST4-emadn-long-am-t1s05-FD-WB1.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    live_scale_out: false
+    tags:
+    - workbench
+    - parent:ST4-emadn-long-am-t1s05-FD
+    context:
+    - spy_fo
+    workbench:
+      parent: ST4-emadn-long-am-t1s05-FD
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: spy_fo <= 0.0'
+      date: '2026-12-04'
+      display_name: "EMA Cross-Down Dip Buy (all day) \u2014 WB1: SPY from open against\
+        \ the trade (short: SPY >= 0; long: SPY <= 0)"

@@ -37,6 +37,10 @@ def inventory(extra: dict | None = None):
     """parents (blocks_live.json) + optional extra setups {id: block} (copies with their own module)."""
     bl = json.load(open(SP / "blocks_live.json"))
     items = [(s, v["block"]) for s, v in bl.items()] + list((extra or {}).items())
+    only = os.environ.get("WB_ONLY")
+    if only:
+        keep = set(json.load(open(only)))
+        items = [(s, b) for s, b in items if s in keep]
     out = []
     for name, p in items:
         m = load_mod(name, p["module"])

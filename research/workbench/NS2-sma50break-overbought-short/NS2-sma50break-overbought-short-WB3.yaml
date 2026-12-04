@@ -1,0 +1,24 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent NS2-sma50break-overbought-short; one change: min_adv 95000000 -> 190000000.0. Educational only - not financial advice.
+strategies:
+  NS2-sma50break-overbought-short-WB3:
+    enabled: false
+    type: lab
+    module: research/workbench/NS2-sma50break-overbought-short/modules/NS2-sma50break-overbought-short-WB3.py
+    min_adv: 190000000.0
+    window:
+    - 950
+    - 1130
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:NS2-sma50break-overbought-short
+    workbench:
+      parent: NS2-sma50break-overbought-short
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: dow not_in [0]'
+      - min_adv 9.5e+07 -> 1.9e+08
+      date: '2026-12-04'
+      display_name: "Big Gainer Average Reclaim Fade \u2014 WB3: no Monday entries\
+        \ + liquidity floor (min_adv) -> 190M"

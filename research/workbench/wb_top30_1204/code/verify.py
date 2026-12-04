@@ -13,7 +13,8 @@ f = f[[c for c in f.columns if not c.startswith(("win_", "r_long", "r_short"))]]
 f["symbol"] = f["symbol"].astype(str); f["date"] = f["date"].astype(str)
 f = f.sort_values(["symbol", "date", "tod"], kind="mergesort").reset_index(drop=True)
 fx = W.B.with_head(f, W.B.head_rows_t1(month, f))
-H = pd.read_parquet(W.SP / "raw" / f"raw_{month}.parquet"); H["setup"] = H.setup.astype(str)
+H = pd.concat([pd.read_parquet(q) for q in (W.SP / "raw" / f"raw_{month}.parquet", W.SP / "raw_gy" / f"raw_{month}.parquet") if q.exists()], ignore_index=True)
+H["setup"] = H.setup.astype(str)
 E.set_ctx950()
 bad = 0; n = 0
 for p, r in PR.items():

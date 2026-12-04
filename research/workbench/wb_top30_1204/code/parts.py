@@ -5,7 +5,7 @@ parents; Supervisor standard). Each part is one spec delta for evalx.build. Educ
 import re
 
 
-def menu(st, conds, proven, live_avg):
+def menu(st, conds, proven, live_avg, comeback=False):
     """st: inventory row; conds: module CONDS [(name, op, value)]; returns [(pid, family, text, delta)]."""
     P = []
     g, s = st["geom"], st["side"]
@@ -67,6 +67,10 @@ def menu(st, conds, proven, live_avg):
           ("G-atr-lo", "G", "daily ATR <= 4% of price (skip the wildest names)", {"gates": [("atr_d_pct", "<=", 4.0)]}),
           ("G-atr-hi", "G", "daily ATR >= 2% of price (skip the slow names)", {"gates": [("atr_d_pct", ">=", 2.0)]}),
           ("G-range-lo", "G", "day range so far <= 1.2 daily ATR", {"gates": [("day_range_atr", "<=", 1.2)]})]
+    if comeback:   # GY-REVIEW 1204 addendum (pre-registered before scoring): market-state gates from the comeback teardown
+        P += [("G-spy-strong", "G", "SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)", {"gates": [("spy_fo", "<=" if s < 0 else ">=", -0.3 if s < 0 else 0.3)]}),
+              ("G-spy-noadverse", "G", "skip strongly adverse tape: SPY from open not >= 0.3% against the trade", {"gates": [("spy_fo", "<" if s < 0 else ">", 0.3 if s < 0 else -0.3)]}),
+              ("G-breadth-with", "G", "breadth on the trade's side (long: >= 0.5; short: <= 0.5)", {"gates": [("breadth", "<=" if s < 0 else ">=", 0.5)]})]
     for nm, op, v in conds:
         if not isinstance(v, (int, float)) or op not in ("<=", "<", ">=", ">"):
             continue

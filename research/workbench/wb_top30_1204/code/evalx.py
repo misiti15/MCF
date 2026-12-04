@@ -2,7 +2,7 @@
 book (cap 100, <= 3 lots/symbol, stop-cost filter 0.15, shorts ETB >= 90%, price >= $5) -> stats. Parent and copy go
 through the identical pipeline. Educational only - not financial advice."""
 from __future__ import annotations
-import glob, json, math, os, sys
+import glob, os, json, math, os, sys
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -21,7 +21,7 @@ NEWCUT = "2026-11-05"
 RULES = dict(cap=100, latch=-2.0, cf=0.15, symcap=3)
 
 
-def load_hits(dirs=("raw", "rawnew")):
+def load_hits(dirs=("raw", "rawnew", "raw_gy", "rawnew_gy")):
     fs = [p for d in dirs for p in sorted(glob.glob(str(SP / d / "raw_*.parquet")))]
     h = pd.concat([pd.read_parquet(p) for p in fs], ignore_index=True)
     h["setup"] = h["setup"].astype(str)
@@ -153,11 +153,15 @@ def _wjob(args):
     return T.index.to_numpy(), px, kd, xt
 
 
-def walk_all(T, workers=3):
-    """T: concatenated trades of many variants (unique index). Adds px, kind, xt."""
+WCOLS = ["date", "tod", "side", "entry", "stop", "tgt", "trail_trig", "trail_dist", "tstop", "tstop_r", "spy_exit"]
+
+
+def walk_all(T, workers=None):
+    """T: concatenated trades of many variants (unique index). Adds px, kind, xt. Only the walk columns go to workers."""
+    workers = workers or int(os.environ.get("WB_WORKERS", "2"))
     T = T.copy()
     T["px"] = np.nan; T["kind"] = -1; T["xt"] = -1
-    jobs = [(s, g) for s, g in T.groupby("symbol")]
+    jobs = [(s, g[WCOLS]) for s, g in T.groupby("symbol")]
     jobs.sort(key=lambda j: -len(j[1]))
     with Pool(workers) as p:
         for ix, px, kd, xt in p.imap_unordered(_wjob, jobs):

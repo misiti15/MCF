@@ -27,8 +27,13 @@ def main(prereg, out):
     E.set_ctx950()
     H = E.load_hits()
     last = H.date.max()
-    T = []
+    sd = SP / "scored"; sd.mkdir(exist_ok=True)
+    parts = []
     for p, r in PR.items():
+        fp = sd / f"{p}.parquet"
+        if fp.exists():
+            parts.append(pd.read_parquet(fp)); continue
+        T = []
         h = H[H.setup == p]
         legs = {"CHECK": h[(h.date > r["fit_last"]) & (h.date >= E.LIVE_FIRST)], "2Y": h[h.date < E.LIVE_FIRST]}
         specs = {"PARENT": {"parent": p}}
@@ -39,11 +44,12 @@ def main(prereg, out):
                 t = E.build(hh, sp)
                 if len(t):
                     T.append(t.assign(var=f"{p}||{k}||{leg}"))
-    T = pd.concat(T, ignore_index=True)
-    print("trades to walk", len(T), flush=True)
-    T = E.walk_all(T)
-    S = E.scored(T)
-    S.to_parquet(SP / "scored_trades.parquet")
+        T = pd.concat(T, ignore_index=True)
+        print(p[:44], "trades to walk", len(T), flush=True)
+        S1 = E.scored(E.walk_all(T, workers=int(__import__("os").environ.get("WB_WORKERS", "2"))))
+        keep = [c for c in ("var", "setup", "symbol", "date", "tod", "side", "entry", "stop", "px", "kind", "xt", "r") if c in S1.columns]
+        S1 = S1[keep]; S1.to_parquet(fp); parts.append(S1); del T
+    S = pd.concat(parts, ignore_index=True)
     res = {}
     for p, r in PR.items():
         e = {"fit_last": r["fit_last"], "check_last": last, "legs": {}}

@@ -187,7 +187,7 @@ def main(screen, prereg, wt):
                     src = WB._splice(src, c["span"], WB._lit(new, old))
                 else:
                     clauses.append(clause_code(key, old, new)); layers.append(t)
-                    if key in ("spy_fo", "qqq_fo"):
+                    if key in ("spy_fo", "qqq_fo", "breadth", "breadth_open"):
                         ctx = list(blk.get("context") or [])
                         if key not in ctx:
                             blk["context"] = ctx + [key]

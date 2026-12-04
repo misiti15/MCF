@@ -7,7 +7,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import wbcore as W
 B = W.B
 WBT = W.SP
-out = WBT / "rawnew"; out.mkdir(exist_ok=True)
+out = Path(os.environ.get("RAWOUT", WBT / "rawnew")); out.mkdir(exist_ok=True)
+TAG = os.environ.get("TAG", "")  # slice tag (comeback parents built in disk-sized slices)
 inv = W.inventory()
 mods = {st["setup"]: W.load_mod(st["setup"], st["module"]) for st in inv}
 heads = []
@@ -26,5 +27,5 @@ for mdir in sorted((WBT / "frames_new").glob("month=*")):
     fx = B.with_head(f, H[H.date.isin(set(f.date))])
     o = W.raw_hits(f, fx, inv, mods)
     m = mdir.name.split("=")[1]
-    o.to_parquet(out / f"raw_{m}n.parquet", compression="zstd")
+    o.to_parquet(out / f"raw_{m}n{TAG}.parquet", compression="zstd")
     print(m, len(o), o.date.min(), o.date.max(), flush=True)

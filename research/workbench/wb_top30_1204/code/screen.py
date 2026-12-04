@@ -68,7 +68,7 @@ def run(parents, out):
         fitd = [d for d in S if sp["first"] <= d <= sp["fit_last"]]
         h = H[(H.setup == p) & H.date.isin(fitd)]
         proven = sp["proven"]; la = sp["live_all"]["avg"]
-        menu = parts.menu(st, conds_of(st), proven, la)
+        menu = parts.menu(st, conds_of(st), proven, la, comeback=bool(sp.get("comeback")))
         specs = {"PARENT": {"parent": p}}
         for pid, fam, txt, d in menu:
             specs[pid] = merge({"parent": p}, d)
@@ -91,7 +91,9 @@ def run(parents, out):
             rows.append(dict(pid=pid, fam=fam, txt=txt, delta=d, stats=c, ok=bool(ok), score=round(sc, 4)))
         rows.sort(key=lambda r: -r["score"])
         pick, used = [], set()
-        for r in rows:
+        # comebacks (owner GY-REVIEW 1204: "prefer gate copies"): qualifying G parts are taken before E parts
+        order_ = sorted(rows, key=lambda r: (r["fam"] != "G", -r["score"])) if sp.get("comeback") else rows
+        for r in order_:
             if r["ok"] and keyof(r["pid"]) not in used:
                 pick.append(r); used.add(keyof(r["pid"]))
             if len(pick) == 2:
