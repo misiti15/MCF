@@ -191,7 +191,7 @@ def test_missed_log_keeps_skipped_top30_signals_apart_from_live(tmp_path):
 def test_missed_whatif_never_feeds_live_figures():
     """The log lives in its own files; nothing that builds live results reads them."""
     for p in list((ROOT / "mcf").rglob("*.py")):
-        if p.name in ("missed_whatif.py", "c20.py"):
+        if p.name in ("missed_whatif.py", "c20.py", "dash_refresh.py"):   # dash_refresh only re-runs the log's own writer
             continue
         txt = p.read_text()
         assert "missed_top30" not in txt and "missed_whatif" not in txt, p
@@ -202,7 +202,9 @@ def test_missed_whatif_never_feeds_live_figures():
 def test_leaderboard_defaults_to_c20_with_every_trade_toggle():
     assert 'const st = { acct: "all", show: "live", min: 0, rank: "c20" }' in HTML
     assert '<option value="c20">Rank: first 20 lots/day (C20)</option><option value="all">Rank: every trade</option>' in HTML
-    assert 'rankBy("score", "rank_all"); rankBy("c20", "rank_c20");' in HTML
+    # owner 2026-12-04: a setup missing from c20.json ranks on its every-trade score ("new" tag), never silently last
+    assert 'rankBy("score", "rank_all"); rankBy("c20_rk", "rank_c20");' in HTML and "m.c20_rk = m.c20 != null ? m.c20 : m.score;" in HTML
+    assert '["rank_c20", "C20 #"], ["rank_all", "Classic #"]' in HTML   # classic view back (owner 2026-12-04)
     assert '["exbest_r", "Avg R w/o best day"]' in HTML and ">1 day</span>" in HTML   # owner 2026-10-25 column kept
     assert ">piles up</span>" in HTML and "../live/c20.json" in HTML
 

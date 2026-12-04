@@ -1,5 +1,6 @@
 # Primary candidates card (owner 2026-12-02): after the close, rebuilds docs/live/primary_candidates.json from every
-# account journal (read-only copies of the mcf-data* state branches) with mcf/report/primary_candidates.py and commits it.
+# account journal (read-only copies of the mcf-data* state branches) with mcf/report/primary_candidates.py and commits it,
+# then refreshes the other dashboard data files (mcf/report/dash_refresh.py, owner 2026-12-04) in the same commit.
 # REPORT ONLY - no order, setup, exit or trading config is read for trading or written. The dashboard adds the running
 # session live from each account's status.json between runs. Educational only - not financial advice.
 name: primary-candidates
@@ -14,7 +15,7 @@ on:
         default: ""
 
 permissions:
-  contents: write     # docs/live/primary_candidates.json only
+  contents: write     # docs/live/ report files only (primary_candidates, c20, missed_whatif, solo_spy, vetted_book, new_setups, decisions)
 
 concurrency:
   group: mcf-primary-candidates
@@ -39,12 +40,21 @@ jobs:
           done
       - name: Build docs/live/primary_candidates.json
         run: python -m mcf.report.primary_candidates ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
+      # Dashboard data refresh (owner 2026-12-04): the leaderboard's C20 rank, the Missed (what-if) line, Solo vs SPY,
+      # the Vetted book scorecard, New this week and the decisions card were written only to the research branch by the
+      # nightly, so the dashboard (served from this branch) showed them days late. REPORT ONLY; never fatal.
+      - name: Research branch (read-only ref, decisions / Solo vs SPY copies)
+        run: git fetch -q --depth 1 origin "+claude/charming-mccarthy-i3rhhr:refs/remotes/origin/claude/charming-mccarthy-i3rhhr" || echo "::warning::research branch not fetched"
+      - name: Refresh dashboard data (C20, missed what-if, Solo vs SPY, Vetted book, New this week, decisions)
+        run: python -m mcf.report.dash_refresh --no-spy ${{ inputs.day && format('--day {0}', inputs.day) || '' }} || echo "::warning::dashboard refresh failed - files left as they were"
       - name: Save
         run: |
           git config user.name mcf-bot; git config user.email mcf-bot@users.noreply.github.com
           git add docs/live/primary_candidates.json
+          git add docs/live/c20.json docs/live/missed_whatif.json docs/live/solo_spy.json docs/live/vetted_book.json \
+                  docs/live/new_setups.json docs/live/decisions.json 2> /dev/null || true
           git diff --cached --quiet && { echo "no change"; exit 0; }
-          git commit -q -m "primary candidates: nightly card (report only)"
+          git commit -q -m "primary candidates + dashboard data: nightly refresh (report only)"
           for i in 1 2 3; do
             git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && exit 0
             git rebase --abort 2> /dev/null || true; sleep 10
