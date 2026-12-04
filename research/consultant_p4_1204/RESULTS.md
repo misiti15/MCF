@@ -163,6 +163,21 @@ honest date for live money is about **mid-to-late March 2027**, and only if cont
 | 3 Real rehearsal | Full Primary size and rules in one paper account, ≥ 15 sessions: R/day > 0, w/o best day > 0, ≥ 3/4 green weeks, max DD < 20R, ≤ 1 halt, live − VP replay within ±0.03R/lot | Testing H (old Primary) last 20 sessions: Stage-1 card 20-session floor **−134.6R**; week of 11-30 −17.8R. ARENA 3 days (identical-signal basis): −10.0 / +11.2 / −13.0R. | **FAIL** | ~02-12 |
 | 4 Live funds | Rehearsal bar held 20 sessions; each member's 2-year bench positive on CHECK and T2 (LIVE-L costs); locked block scored once; owner's yes | — | **NOT REACHED** | ~03-12 at the soonest |
 
+**Live record and bench disagree.** The cross-check uses the 2-year bench already run tonight for 52 top-30 parents
+(research/workbench/wb_top30_1204/results.json; replay engine, LR8-basis costs, locked block not read):
+- **The one setup nearest step 1 on its live record fails step 4's bench.** CWT14-failbrk-orl-p10-long-WB5 is −0.029R
+  per trade on 15,511 bench trades (−445.6R, w/o best day −0.031). It belongs to the CWT14 family (−1,235R live in
+  Part 3).
+- Parents with a robust bench (2Y avg > 0, w/o best day > 0, best day < 50%):
+  - GEN-261023-06 +0.199, GEN-261023-02 +0.163, GEN-261019-02 +0.047.
+  - NM-ETF-late-dip-di-long +0.151 (day t 2.43).
+  - NM-RWN5-WB3 +0.302, on 123 trades only.
+  - **None of them has a robust live record yet.** NM-ETF's CHECK is −0.254 on 37 trades.
+  - The GEN setups were mined by the generator on the same 2-year history, so for them a positive 2Y bench is
+    in-sample. It is weak evidence; the T2 block (2023-24) would be the real test.
+- **Today no setup has both a clean live record and a positive out-of-sample bench.** That, more than the calendar, is
+  why live funds are far away.
+
 **The fastest legitimate path.** There is no shortcut that keeps the gate honest.
 1. Let the arena build regime-clean reps under one rulebook. Consistency over churn: no rule changes to the ARENA
    accounts mid-sample unless a fault forces one.
@@ -330,3 +345,39 @@ survivorship caveat.
 
 **Verdict on the PM's work: sound and honestly reported.** It is a clean null on 25 configs. Cumulative count
 ≈ 11,887 (PM).
+
+### Mechanic — Workbench night (research/workbench/wb_night_1204/)
+Source: `RESULTS.md`, `cards.csv`, `results.json`, PREREG_W1-W3 (sha256 on file).
+
+**Process.** 18 copies scored, 1 more withdrawn before scoring, all pushed before scoring. The diagnosis used only
+FIT-half live trades. 2Y = 2024-10-01..2026-10-08 with the locked block never read. Parent and copy run through the same
+replay with the 12-02 book. Module parity 3/3. Rule-change context is listed. The process is sound.
+
+**Result: 3 PASS by the Workbench rule (Tier A 1, Tier B 2), 15 FAIL.** My skeptic verdict on each pass follows.
+
+| Copy | Mechanic | Consultant (skeptic) | Why |
+|---|---|---|---|
+| GEN-261023-02-…-hold-long-WB3 (no long entries after 14:30) | Tier A | **PASS on paper, little value. Do not give it a seat beside its parent.** | 2Y +0.190 vs +0.163 (821 vs 967 trades), w/o best day +0.110 vs +0.094, day t 1.63 vs 1.63. The 146 dropped trades averaged ≈ +0.01R, so 2Y total R is the same (156.2 vs 157.7R): the copy is the parent minus break-even trades. CHECK is 4 sessions, all after 11-20 (overlaps the evidence that motivated it), w/o top-2 days −0.122, best day 87%. It is 1 pass of 10 in a generic test whose family effect is ~0 (2Y 6 better / 4 worse, mean +0.010; CHECK disagrees on 6 of 10), so it is close to chance. Beside the parent it would double the same bet on ~85% of signals. If the owner wants it, the Mechanic's own next step is right: a paired shadow A/B (40+ trades, 5+ sessions), journal-only. |
+| GEN-261022-07-…-short-WB3 | Tier B | **No seat** | Negative on CHECK (−0.112 on 19 tr, 6 days). 2Y w/o best day −0.009 (parent −0.004), best day > 100%. It passes only through the "meets parent within 0.01R" tolerance, and "replay / 2-year 'meets parent' as a pass" is on the rule-26 guardrail list. Small losing parent (80 live, −11.7R in Testing F). |
+| GEN-261027-01-…-long-WB9 | Tier B | **No seat** | Negative on both legs (CHECK −0.091, 2Y −0.013, w/o best day −0.042). "Better than a losing parent" does not add a setup that is expected to make money. C3-WB: refire only on setups with avg R > 0. |
+
+**Other findings checked.**
+1. **LATE1430-L (my leak 3) is correctly rejected as a general remedy.** I agree: a weak-setup mix, not a time effect.
+2. **Lower targets on late fades fail:** 0.5R and 0.4R, 2 configs. GEN-261029-06's CHECK w/o best day rose
+   (+0.181 → +0.290) while its avg fell. That is not a pass.
+3. **Correction to the Mechanic's "near-contenders" paragraph.** It calls GEN-261021-01 BearDiv and
+   NM1-cwt09-g10-vwaploss-short "clean, the only gap is active days". The PM's bench says otherwise:
+   - BearDiv: LIVE-L T2 +0.050 (t 0.5), CHECK +0.001.
+   - NM1 seed: T2 −0.253 (t −2.53), variants −0.19..−0.30.
+   - Their live records are too short (27 and 13 trades) to outweigh that. Keep them playing for reps, but they are not
+     near-contenders. The only setup within one bar of step 1 on its live record is CWT14-failbrk-orl-p10-long-WB5
+     (W2).
+4. **The GY copies failed.** The GY-LIFE label is applied correctly.
+5. **The guardrail items are flagged, not tested.** GEN-261020-09 breadth / window gate (gate on a proven setup;
+   best-day share 95%) and the cluster cap. That is correct handling.
+
+**Verdict on the Mechanic's work: sound and honestly reported.** No copy should take a seat on Monday on this
+evidence. The seat fill's rule (a) "Workbench copies that passed" would place WB3, WB3 and WB9 automatically, so it
+should be told about this review (Monday plan item 5).
+
+Educational only — not financial advice.

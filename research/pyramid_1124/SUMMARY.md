@@ -27,3 +27,9 @@ On the data we have, no rule-based intraday long beats our top 10 after costs in
 - N (300-draw generator search with honest fitness): 0 of 300 pass; "SPY ≥ open at entry" does not stop gated longs losing on down-closing days; non-gap-down shorts show no edge.
 - C (live-calibrated costs): corrects round 2 G — overall the research cost model is ~0.042R per trade too LENIENT (too harsh only on $5–20 names). No verdict improves; 5 drop to FAIL. Survivor: NM-ETF + "SPY ≥ open" gate (check +0.117, 2023-24 −0.056, 0.33 trades/session).
 - Running tally: ~400 pre-registered candidates across rounds 1-3 (+35 in ultimate_1119); 0 reach the ultimate bar. Missing piece: a market gate that predicts the CLOSE (needs breadth data for 2023-24), or Primary's shorts + 2 gated longs as a hedge test.
+
+## Round 4 (2026-12-04/05 overnight) — round4_1204/REPORT.md
+- 25 pre-registered configs (lanes: live-seeded BearDiv/NM1, SQZFLIP/SQZ2 squeeze longs, UVXY gate, wider-stop re-walks); 0 TIER A / B. Lineage ~460 configs; 0 reach the ultimate bar.
+- NM1 (the "nearest steady" live short) flips to −0.25R on unseen 2023-24 (t −2.5..−3.5). Squeeze longs help only on 1-2 extreme days. No long config positive outside one-day records.
+- Lead (rule FAIL, admission-eligible as "debatable / derived from GEN-261021-01"): W2 BearDiv weak-tape short with 0.5-ATR stop held to close — T2 +0.163R (t 1.54), w/o best day +0.130, best day 24%; FIT w/o best day −0.024. Stub in round4_1204/deploy/.
+- Cost note: LIVE-L ≈ 2× LR8 on target-heavy, $100+ setups (~0.09R/trade), so LR8 paper journals flatter such setups.

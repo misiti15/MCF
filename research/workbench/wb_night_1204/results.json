@@ -1,0 +1,2190 @@
+{
+ "round": "WB-NIGHT-1204",
+ "configs_scored": 18,
+ "copies": {
+  "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short-WB2": {
+   "parent": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "built_on": null,
+   "wave": "W1-near",
+   "change": "target 1.0R -> 0.5R (stop 1R unchanged)",
+   "spec": {
+    "parent": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "geom": "t05s1"
+   },
+   "mechanism": "FIT-half live (6 sessions, 69 matched trades): 63 of 69 exit at the flatten; winners' MFE median 0.48R, losers' 0.10R. A late (14:00-15:00) fade rarely travels 1R before the close, so the 1R target is almost never reached and gains drift back by the flatten; a 0.5R target banks the typical move. Exit-only (proven parent: C3-WB rule 1).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 152,
+      "days": 6,
+      "avg": 0.3034,
+      "wo": 0.181,
+      "wo2": 0.2162,
+      "best_share": 0.5408,
+      "day_t": 1.8888,
+      "worst": -0.9958,
+      "total": 46.1138,
+      "win": 0.7171
+     },
+     "copy": {
+      "n": 152,
+      "days": 6,
+      "avg": 0.2482,
+      "wo": 0.2904,
+      "wo2": 0.1931,
+      "best_share": 0.4534,
+      "day_t": 2.0259,
+      "worst": -1.286,
+      "total": 37.7248,
+      "win": 0.7763
+     },
+     "verdict": "FAIL avgR worst-day"
+    },
+    "2Y": {
+     "parent": {
+      "n": 4422,
+      "days": 171,
+      "avg": -0.0155,
+      "wo": -0.039,
+      "wo2": -0.0534,
+      "best_share": null,
+      "day_t": -0.3643,
+      "worst": -77.0018,
+      "total": -68.4504,
+      "win": 0.4934
+     },
+     "copy": {
+      "n": 4686,
+      "days": 171,
+      "avg": -0.023,
+      "wo": -0.0348,
+      "wo2": -0.0452,
+      "best_share": null,
+      "day_t": -0.7064,
+      "worst": -77.1293,
+      "total": -107.8169,
+      "win": 0.5847
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR worst-day; 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false
+  },
+  "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB7": {
+   "parent": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
+   "built_on": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB6",
+   "wave": "W1-tierB",
+   "change": "WB6 (SPY from open <= 0) + QQQ from open > -1.0%",
+   "spec": {
+    "parent": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
+    "gates": [
+     [
+      "spy_fo",
+      "<=",
+      0.0
+     ],
+     [
+      "qqq_fo",
+      ">",
+      -1.0
+     ]
+    ]
+   },
+   "mechanism": "Builds on Tier B copy WB6 (CHECK -0.024 / 2Y -0.001). FIT-half live trades that pass WB6's gate (61): losers sit on washed-out index days (QQQ from open median -1.14% vs winners -0.54%): fading a gap-down pop when the index is already down >1% runs into afternoon short covering. Second change only; 2 changes vs parent.",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 116,
+      "days": 18,
+      "avg": -0.179,
+      "wo": -0.2439,
+      "wo2": -0.2963,
+      "best_share": null,
+      "day_t": -1.3227,
+      "worst": -8.0295,
+      "total": -20.767,
+      "win": 0.3879
+     },
+     "copy": {
+      "n": 35,
+      "days": 7,
+      "avg": -0.2787,
+      "wo": -0.3947,
+      "wo2": -0.5446,
+      "best_share": null,
+      "day_t": -1.0323,
+      "worst": -7.9425,
+      "total": -9.7538,
+      "win": 0.3429
+     },
+     "verdict": "FAIL avgR w/o-best"
+    },
+    "2Y": {
+     "parent": {
+      "n": 3373,
+      "days": 415,
+      "avg": -0.0581,
+      "wo": -0.0653,
+      "wo2": -0.0696,
+      "best_share": null,
+      "day_t": -2.253,
+      "worst": -16.4438,
+      "total": -196.0722,
+      "win": 0.4904
+     },
+     "copy": {
+      "n": 1336,
+      "days": 227,
+      "avg": 0.0187,
+      "wo": 0.0069,
+      "wo2": -0.0002,
+      "best_share": 0.6343,
+      "day_t": 0.518,
+      "worst": -10.2416,
+      "total": 25.0026,
+      "win": 0.5307
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR w/o-best; 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false
+  },
+  "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short-WB3": {
+   "parent": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short",
+   "built_on": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short-WB1",
+   "wave": "W1-tierB",
+   "change": "WB1 (gap up only) + day range so far <= 0.8 daily ATR",
+   "spec": {
+    "parent": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short",
+    "gates": [
+     [
+      "gap",
+      ">=",
+      0.0
+     ],
+     [
+      "day_range_atr",
+      "<=",
+      0.8
+     ]
+    ]
+   },
+   "mechanism": "Builds on Tier B copy WB1 (CHECK -0.192). FIT-half live (12 matched trades, thin): losers had used 0.91 daily ATR of range by entry vs 0.55 for winners - a morning breakdown short after the day's range is mostly spent has little room left (catalogue G:range, 2Y 3 of 4 improved). Small losing parent (80 live): WB1's gate + this one = the one threshold step + the WB1 gate (2 changes vs parent).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 41,
+      "days": 8,
+      "avg": -0.4726,
+      "wo": -0.4887,
+      "wo2": -0.4738,
+      "best_share": null,
+      "day_t": -3.9239,
+      "worst": -5.5658,
+      "total": -19.3764,
+      "win": 0.3171
+     },
+     "copy": {
+      "n": 19,
+      "days": 6,
+      "avg": -0.112,
+      "wo": -0.214,
+      "wo2": -0.5502,
+      "best_share": null,
+      "day_t": -0.8158,
+      "worst": -1.2056,
+      "total": -2.1277,
+      "win": 0.4737
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 2209,
+      "days": 225,
+      "avg": 0.0328,
+      "wo": -0.0043,
+      "wo2": -0.0237,
+      "best_share": 1.1251,
+      "day_t": 0.5367,
+      "worst": -26.5609,
+      "total": 72.4974,
+      "win": 0.5351
+     },
+     "copy": {
+      "n": 893,
+      "days": 180,
+      "avg": 0.0248,
+      "wo": -0.0088,
+      "wo2": -0.0338,
+      "best_share": 1.3417,
+      "day_t": 0.3228,
+      "worst": -25.4757,
+      "total": 22.1463,
+      "win": 0.5286
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "PASS",
+   "tier": "B",
+   "seat_worthy": false,
+   "seat_note": "rule pass, not seat-worthy (coordinator bar 12-04: profitable + positive w/o best day on both legs, CHECK not overlapping the motivating evidence, not a filtered subset of the parent's bet; consultant review W4)"
+  },
+  "GEN-261028-07-Z12ge1p6-Eff6le0p034-MID-SPYltm0p25-hold-short-WB4": {
+   "parent": "GEN-261028-07-Z12ge1p6-Eff6le0p034-MID-SPYltm0p25-hold-short",
+   "built_on": "GEN-261028-07-Z12ge1p6-Eff6le0p034-MID-SPYltm0p25-hold-short-WB2",
+   "wave": "W1-tierB",
+   "change": "WB2 (R unit x1.25) + breadth < 0.5",
+   "spec": {
+    "parent": "GEN-261028-07-Z12ge1p6-Eff6le0p034-MID-SPYltm0p25-hold-short",
+    "r_frac": 0.3125,
+    "gates": [
+     [
+      "breadth",
+      "<",
+      0.5
+     ]
+    ]
+   },
+   "mechanism": "Builds on Tier B copy WB2 (both legs negative). FIT-half live (10 matched): losers came with breadth 0.60 (most names up) vs 0.36 for winners - fading a midday spike while the broad tape is lifting fights the tide. Small losing parent (46 live): one gate step + WB2's exit change.",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 28,
+      "days": 5,
+      "avg": -0.5947,
+      "wo": -0.7814,
+      "wo2": -0.7722,
+      "best_share": null,
+      "day_t": -1.0581,
+      "worst": -15.0974,
+      "total": -16.6521,
+      "win": 0.2143
+     },
+     "copy": {
+      "n": 11,
+      "days": 3,
+      "avg": -0.0712,
+      "wo": -0.4128,
+      "wo2": -0.4506,
+      "best_share": null,
+      "day_t": -0.1563,
+      "worst": -2.7036,
+      "total": -0.7828,
+      "win": 0.4545
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 367,
+      "days": 115,
+      "avg": -0.0341,
+      "wo": -0.0788,
+      "wo2": -0.1128,
+      "best_share": null,
+      "day_t": -0.3615,
+      "worst": -10.7816,
+      "total": -12.5294,
+      "win": 0.4332
+     },
+     "copy": {
+      "n": 328,
+      "days": 112,
+      "avg": -0.077,
+      "wo": -0.1134,
+      "wo2": -0.1412,
+      "best_share": null,
+      "day_t": -1.0098,
+      "worst": -10.6194,
+      "total": -25.2527,
+      "win": 0.4482
+     },
+     "verdict": "FAIL avgR w/o-best"
+    }
+   },
+   "verdict": "FAIL (check: PASS; 2y: FAIL avgR w/o-best)",
+   "tier": null,
+   "seat_worthy": false
+  },
+  "GEN-261022-08-EMAdChglem0p094-Flow3ge1-RVolDayle0p59-AM-SPYgt0p25-holdtr-short-WB4": {
+   "parent": "GEN-261022-08-EMAdChglem0p094-Flow3ge1-RVolDayle0p59-AM-SPYgt0p25-holdtr-short",
+   "built_on": null,
+   "wave": "W1-GY",
+   "change": "QQQ from open < +1.0%",
+   "spec": {
+    "parent": "GEN-261022-08-EMAdChglem0p094-Flow3ge1-RVolDayle0p59-AM-SPYgt0p25-holdtr-short",
+    "gates": [
+     [
+      "qqq_fo",
+      "<",
+      1.0
+     ]
+    ]
+   },
+   "mechanism": "Graveyard promise parent. FIT-half live (53 matched): losers had QQQ from open median +1.35% vs +0.26% for winners - shorting weak names on an up day works until the index rips; a strong QQQ tape lifts them into the stop. Gate copy (GY-REVIEW: prefer gate copies).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 28,
+      "days": 7,
+      "avg": 0.6789,
+      "wo": 0.583,
+      "wo2": 0.5606,
+      "best_share": 0.4786,
+      "day_t": 2.4353,
+      "worst": 0.5864,
+      "total": 19.0081,
+      "win": 0.8571
+     },
+     "copy": {
+      "n": 26,
+      "days": 7,
+      "avg": 0.6301,
+      "wo": 0.4856,
+      "wo2": 0.41,
+      "best_share": 0.5554,
+      "day_t": 1.8725,
+      "worst": -0.9967,
+      "total": 16.3813,
+      "win": 0.8462
+     },
+     "verdict": "FAIL avgR w/o-best worst-day"
+    },
+    "2Y": {
+     "parent": {
+      "n": 1053,
+      "days": 135,
+      "avg": 0.0203,
+      "wo": -0.064,
+      "wo2": -0.1185,
+      "best_share": 3.9427,
+      "day_t": 0.1658,
+      "worst": -41.065,
+      "total": 21.3849,
+      "win": 0.5005
+     },
+     "copy": {
+      "n": 931,
+      "days": 128,
+      "avg": 0.054,
+      "wo": -0.0395,
+      "wo2": -0.0998,
+      "best_share": 1.6776,
+      "day_t": 0.402,
+      "worst": -33.2938,
+      "total": 50.2601,
+      "win": 0.5134
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR w/o-best worst-day; 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false
+  },
+  "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long-WB3": {
+   "parent": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+    "window": [
+     1300,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 37,
+      "days": 4,
+      "avg": 0.4682,
+      "wo": 0.1298,
+      "wo2": -0.1216,
+      "best_share": 0.8651,
+      "day_t": 1.1655,
+      "worst": -1.2917,
+      "total": 17.3249,
+      "win": 0.5405
+     },
+     "copy": {
+      "n": 35,
+      "days": 4,
+      "avg": 0.5132,
+      "wo": 0.1298,
+      "wo2": -0.1216,
+      "best_share": 0.8699,
+      "day_t": 1.1607,
+      "worst": -1.2917,
+      "total": 17.9613,
+      "win": 0.5714
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 967,
+      "days": 118,
+      "avg": 0.1631,
+      "wo": 0.0942,
+      "wo2": 0.0526,
+      "best_share": 0.4478,
+      "day_t": 1.6266,
+      "worst": -9.0083,
+      "total": 157.757,
+      "win": 0.544
+     },
+     "copy": {
+      "n": 821,
+      "days": 111,
+      "avg": 0.1902,
+      "wo": 0.1097,
+      "wo2": 0.0596,
+      "best_share": 0.4525,
+      "day_t": 1.6305,
+      "worst": -9.0083,
+      "total": 156.1326,
+      "win": 0.5445
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "PASS",
+   "tier": "A",
+   "seat_worthy": false,
+   "seat_note": "rule pass, not seat-worthy (coordinator bar 12-04: profitable + positive w/o best day on both legs, CHECK not overlapping the motivating evidence, not a filtered subset of the parent's bet; consultant review W4)",
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 0
+     },
+     "copy": {
+      "n": 0
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 37,
+      "days": 4,
+      "avg": 0.4682,
+      "wo": 0.1298,
+      "wo2": -0.1216,
+      "best_share": 0.8651,
+      "day_t": 1.1655,
+      "worst": -1.2917,
+      "total": 17.3249,
+      "win": 0.5405
+     },
+     "copy": {
+      "n": 35,
+      "days": 4,
+      "avg": 0.5132,
+      "wo": 0.1298,
+      "wo2": -0.1216,
+      "best_share": 0.8699,
+      "day_t": 1.1607,
+      "worst": -1.2917,
+      "total": 17.9613,
+      "win": 0.5714
+     }
+    }
+   }
+  },
+  "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long-WB2": {
+   "parent": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+    "window": [
+     1300,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 18,
+      "days": 4,
+      "avg": 0.0845,
+      "wo": 0.0176,
+      "wo2": -0.0495,
+      "best_share": 0.8262,
+      "day_t": 0.9521,
+      "worst": -0.3117,
+      "total": 1.5203,
+      "win": 0.7222
+     },
+     "copy": {
+      "n": 16,
+      "days": 4,
+      "avg": 0.0675,
+      "wo": 0.0158,
+      "wo2": -0.0579,
+      "best_share": 0.7954,
+      "day_t": 0.7944,
+      "worst": -0.3252,
+      "total": 1.0794,
+      "win": 0.6875
+     },
+     "verdict": "FAIL avgR"
+    },
+    "2Y": {
+     "parent": {
+      "n": 535,
+      "days": 152,
+      "avg": 0.0465,
+      "wo": 0.0298,
+      "wo2": 0.0191,
+      "best_share": 0.388,
+      "day_t": 1.1415,
+      "worst": -7.9547,
+      "total": 24.8558,
+      "win": 0.6654
+     },
+     "copy": {
+      "n": 407,
+      "days": 137,
+      "avg": 0.012,
+      "wo": 0.0005,
+      "wo2": -0.009,
+      "best_share": 0.9623,
+      "day_t": 0.2694,
+      "worst": -7.9547,
+      "total": 4.8688,
+      "win": 0.6388
+     },
+     "verdict": "FAIL avgR w/o-best"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR; 2y: FAIL avgR w/o-best)",
+   "tier": null,
+   "seat_worthy": false,
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 6,
+      "days": 2,
+      "avg": 0.3523,
+      "wo": 0.2859,
+      "wo2": null,
+      "best_share": 0.5942,
+      "day_t": null,
+      "worst": 0.8578,
+      "total": 2.1138,
+      "win": 0.8333
+     },
+     "copy": {
+      "n": 5,
+      "days": 2,
+      "avg": 0.3433,
+      "wo": 0.2859,
+      "wo2": null,
+      "best_share": 0.5002,
+      "day_t": null,
+      "worst": 0.8578,
+      "total": 1.7164,
+      "win": 0.8
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 12,
+      "days": 2,
+      "avg": -0.0495,
+      "wo": -0.0623,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -0.3117,
+      "total": -0.5935,
+      "win": 0.6667
+     },
+     "copy": {
+      "n": 11,
+      "days": 2,
+      "avg": -0.0579,
+      "wo": -0.0542,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -0.3252,
+      "total": -0.6369,
+      "win": 0.6364
+     }
+    }
+   }
+  },
+  "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB4": {
+   "parent": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long",
+    "window": [
+     1400,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 38,
+      "days": 6,
+      "avg": 0.0507,
+      "wo": -0.164,
+      "wo2": -0.341,
+      "best_share": 2.6192,
+      "day_t": 0.2481,
+      "worst": -4.3862,
+      "total": 1.9249,
+      "win": 0.5263
+     },
+     "copy": {
+      "n": 26,
+      "days": 4,
+      "avg": -0.01,
+      "wo": -0.3831,
+      "wo2": -0.3981,
+      "best_share": null,
+      "day_t": -0.039,
+      "worst": -3.7275,
+      "total": -0.2596,
+      "win": 0.5385
+     },
+     "verdict": "FAIL avgR w/o-best"
+    },
+    "2Y": {
+     "parent": {
+      "n": 718,
+      "days": 178,
+      "avg": 0.026,
+      "wo": -0.0514,
+      "wo2": -0.0893,
+      "best_share": 2.9063,
+      "day_t": 0.2706,
+      "worst": -24.1512,
+      "total": 18.656,
+      "win": 0.5251
+     },
+     "copy": {
+      "n": 481,
+      "days": 133,
+      "avg": 0.0918,
+      "wo": -0.0221,
+      "wo2": -0.0788,
+      "best_share": 1.2275,
+      "day_t": 0.6939,
+      "worst": -13.6918,
+      "total": 44.1689,
+      "win": 0.5468
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR w/o-best; 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false,
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 0
+     },
+     "copy": {
+      "n": 0
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 38,
+      "days": 6,
+      "avg": 0.0507,
+      "wo": -0.164,
+      "wo2": -0.341,
+      "best_share": 2.6192,
+      "day_t": 0.2481,
+      "worst": -4.3862,
+      "total": 1.9249,
+      "win": 0.5263
+     },
+     "copy": {
+      "n": 26,
+      "days": 4,
+      "avg": -0.01,
+      "wo": -0.3831,
+      "wo2": -0.3981,
+      "best_share": null,
+      "day_t": -0.039,
+      "worst": -3.7275,
+      "total": -0.2596,
+      "win": 0.5385
+     }
+    }
+   }
+  },
+  "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long-WB4": {
+   "parent": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+    "window": [
+     1300,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 16,
+      "days": 2,
+      "avg": 0.5348,
+      "wo": 0.4111,
+      "wo2": null,
+      "best_share": 0.8078,
+      "day_t": null,
+      "worst": 1.6444,
+      "total": 8.556,
+      "win": 0.875
+     },
+     "copy": {
+      "n": 10,
+      "days": 2,
+      "avg": 0.437,
+      "wo": 0.3494,
+      "wo2": null,
+      "best_share": 0.92,
+      "day_t": null,
+      "worst": 0.3494,
+      "total": 4.3697,
+      "win": 0.9
+     },
+     "verdict": "FAIL avgR w/o-best worst-day"
+    },
+    "2Y": {
+     "parent": {
+      "n": 2506,
+      "days": 197,
+      "avg": 0.014,
+      "wo": -0.0054,
+      "wo2": -0.0259,
+      "best_share": 1.3694,
+      "day_t": 0.2941,
+      "worst": -39.2397,
+      "total": 35.0377,
+      "win": 0.5108
+     },
+     "copy": {
+      "n": 2165,
+      "days": 189,
+      "avg": 0.0334,
+      "wo": 0.0118,
+      "wo2": -0.0116,
+      "best_share": 0.6635,
+      "day_t": 0.6441,
+      "worst": -39.2397,
+      "total": 72.2706,
+      "win": 0.5229
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR w/o-best worst-day; 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false,
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 0
+     },
+     "copy": {
+      "n": 0
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 16,
+      "days": 2,
+      "avg": 0.5348,
+      "wo": 0.4111,
+      "wo2": null,
+      "best_share": 0.8078,
+      "day_t": null,
+      "worst": 1.6444,
+      "total": 8.556,
+      "win": 0.875
+     },
+     "copy": {
+      "n": 10,
+      "days": 2,
+      "avg": 0.437,
+      "wo": 0.3494,
+      "wo2": null,
+      "best_share": 0.92,
+      "day_t": null,
+      "worst": 0.3494,
+      "total": 4.3697,
+      "win": 0.9
+     }
+    }
+   }
+  },
+  "NM-ETF-late-dip-di-long-WB7": {
+   "parent": "NM-ETF-late-dip-di-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "NM-ETF-late-dip-di-long",
+    "window": [
+     1400,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 37,
+      "days": 11,
+      "avg": -0.2543,
+      "wo": -0.353,
+      "wo2": -0.4086,
+      "best_share": null,
+      "day_t": -0.7607,
+      "worst": -11.8805,
+      "total": -9.4086,
+      "win": 0.4054
+     },
+     "copy": {
+      "n": 29,
+      "days": 8,
+      "avg": -0.328,
+      "wo": -0.4198,
+      "wo2": -0.4948,
+      "best_share": null,
+      "day_t": -0.772,
+      "worst": -11.8805,
+      "total": -9.5106,
+      "win": 0.3793
+     },
+     "verdict": "FAIL avgR w/o-best"
+    },
+    "2Y": {
+     "parent": {
+      "n": 458,
+      "days": 153,
+      "avg": 0.1509,
+      "wo": 0.1141,
+      "wo2": 0.0992,
+      "best_share": 0.3263,
+      "day_t": 2.4265,
+      "worst": -6.4782,
+      "total": 69.099,
+      "win": 0.7227
+     },
+     "copy": {
+      "n": 281,
+      "days": 103,
+      "avg": 0.1678,
+      "wo": 0.1031,
+      "wo2": 0.0826,
+      "best_share": 0.4904,
+      "day_t": 1.7277,
+      "worst": -5.0388,
+      "total": 47.1412,
+      "win": 0.7473
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR w/o-best; 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false,
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 12,
+      "days": 5,
+      "avg": 0.0115,
+      "wo": -0.0823,
+      "wo2": -0.1464,
+      "best_share": 6.9647,
+      "day_t": 0.0806,
+      "worst": -1.0721,
+      "total": 0.1379,
+      "win": 0.5
+     },
+     "copy": {
+      "n": 8,
+      "days": 3,
+      "avg": 0.0894,
+      "wo": -0.041,
+      "wo2": -0.0447,
+      "best_share": 1.3438,
+      "day_t": 0.6597,
+      "worst": -0.1341,
+      "total": 0.7149,
+      "win": 0.625
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 25,
+      "days": 6,
+      "avg": -0.3819,
+      "wo": -0.5717,
+      "wo2": -0.6875,
+      "best_share": null,
+      "day_t": -0.7655,
+      "worst": -11.8805,
+      "total": -9.5466,
+      "win": 0.36
+     },
+     "copy": {
+      "n": 21,
+      "days": 5,
+      "avg": -0.4869,
+      "wo": -0.6461,
+      "wo2": -0.7356,
+      "best_share": null,
+      "day_t": -0.8273,
+      "worst": -11.8805,
+      "total": -10.2255,
+      "win": 0.2857
+     }
+    }
+   }
+  },
+  "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB9": {
+   "parent": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long",
+    "window": [
+     1400,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 36,
+      "days": 8,
+      "avg": -0.1181,
+      "wo": -0.1948,
+      "wo2": -0.2181,
+      "best_share": null,
+      "day_t": -1.0137,
+      "worst": -2.8079,
+      "total": -4.2533,
+      "win": 0.5556
+     },
+     "copy": {
+      "n": 30,
+      "days": 8,
+      "avg": -0.0909,
+      "wo": -0.2034,
+      "wo2": -0.3514,
+      "best_share": null,
+      "day_t": -0.554,
+      "worst": -2.6083,
+      "total": -2.7265,
+      "win": 0.6
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 3245,
+      "days": 270,
+      "avg": -0.039,
+      "wo": -0.0564,
+      "wo2": -0.073,
+      "best_share": null,
+      "day_t": -0.8718,
+      "worst": -66.3185,
+      "total": -126.4432,
+      "win": 0.6129
+     },
+     "copy": {
+      "n": 2012,
+      "days": 241,
+      "avg": -0.0128,
+      "wo": -0.0418,
+      "wo2": -0.0683,
+      "best_share": null,
+      "day_t": -0.2037,
+      "worst": -66.3185,
+      "total": -25.7185,
+      "win": 0.6466
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "PASS",
+   "tier": "B",
+   "seat_worthy": false,
+   "seat_note": "rule pass, not seat-worthy (coordinator bar 12-04: profitable + positive w/o best day on both legs, CHECK not overlapping the motivating evidence, not a filtered subset of the parent's bet; consultant review W4)",
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 0
+     },
+     "copy": {
+      "n": 0
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 36,
+      "days": 8,
+      "avg": -0.1181,
+      "wo": -0.1948,
+      "wo2": -0.2181,
+      "best_share": null,
+      "day_t": -1.0137,
+      "worst": -2.8079,
+      "total": -4.2533,
+      "win": 0.5556
+     },
+     "copy": {
+      "n": 30,
+      "days": 8,
+      "avg": -0.0909,
+      "wo": -0.2034,
+      "wo2": -0.3514,
+      "best_share": null,
+      "day_t": -0.554,
+      "worst": -2.6083,
+      "total": -2.7265,
+      "win": 0.6
+     }
+    }
+   }
+  },
+  "CWT05-flush-m05-v5-long-WB3": {
+   "parent": "CWT05-flush-m05-v5-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "CWT05-flush-m05-v5-long",
+    "window": [
+     950,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 22,
+      "days": 9,
+      "avg": 0.073,
+      "wo": 0.009,
+      "wo2": -0.0466,
+      "best_share": 0.8933,
+      "day_t": 0.4591,
+      "worst": -2.2536,
+      "total": 1.6052,
+      "win": 0.6818
+     },
+     "copy": {
+      "n": 19,
+      "days": 9,
+      "avg": 0.1765,
+      "wo": 0.12,
+      "wo2": 0.0683,
+      "best_share": 0.4276,
+      "day_t": 1.256,
+      "worst": -1.1492,
+      "total": 3.3536,
+      "win": 0.7368
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 817,
+      "days": 301,
+      "avg": -0.0697,
+      "wo": -0.0792,
+      "wo2": -0.0835,
+      "best_share": null,
+      "day_t": -1.8682,
+      "worst": -12.8906,
+      "total": -56.9236,
+      "win": 0.6401
+     },
+     "copy": {
+      "n": 739,
+      "days": 285,
+      "avg": -0.0834,
+      "wo": -0.0944,
+      "wo2": -0.0993,
+      "best_share": null,
+      "day_t": -2.055,
+      "worst": -12.8906,
+      "total": -61.6377,
+      "win": 0.6319
+     },
+     "verdict": "FAIL avgR"
+    }
+   },
+   "verdict": "FAIL (check: PASS; 2y: FAIL avgR)",
+   "tier": null,
+   "seat_worthy": false,
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 8,
+      "days": 3,
+      "avg": 0.1022,
+      "wo": -0.1232,
+      "wo2": -1.0395,
+      "best_share": 1.7532,
+      "day_t": 0.3797,
+      "worst": -1.0395,
+      "total": 0.8179,
+      "win": 0.75
+     },
+     "copy": {
+      "n": 8,
+      "days": 3,
+      "avg": 0.1022,
+      "wo": -0.1232,
+      "wo2": -1.0395,
+      "best_share": 1.7532,
+      "day_t": 0.3797,
+      "worst": -1.0395,
+      "total": 0.8179,
+      "win": 0.75
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 14,
+      "days": 6,
+      "avg": 0.0562,
+      "wo": -0.0147,
+      "wo2": -0.11,
+      "best_share": 1.2244,
+      "day_t": 0.2584,
+      "worst": -2.2536,
+      "total": 0.7873,
+      "win": 0.6429
+     },
+     "copy": {
+      "n": 11,
+      "days": 6,
+      "avg": 0.2305,
+      "wo": 0.1746,
+      "wo2": 0.0926,
+      "best_share": 0.3802,
+      "day_t": 1.2942,
+      "worst": -1.1492,
+      "total": 2.5357,
+      "win": 0.7273
+     }
+    }
+   }
+  },
+  "CWT12-flag-s1-long-WB3": {
+   "parent": "CWT12-flag-s1-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "CWT12-flag-s1-long",
+    "window": [
+     950,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 21,
+      "days": 13,
+      "avg": -0.1724,
+      "wo": -0.3306,
+      "wo2": -0.3889,
+      "best_share": null,
+      "day_t": -1.085,
+      "worst": -1.4252,
+      "total": -3.6206,
+      "win": 0.5238
+     },
+     "copy": {
+      "n": 17,
+      "days": 11,
+      "avg": -0.1448,
+      "wo": -0.3455,
+      "wo2": -0.4281,
+      "best_share": null,
+      "day_t": -0.8328,
+      "worst": -1.1819,
+      "total": -2.461,
+      "win": 0.5882
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 1016,
+      "days": 313,
+      "avg": -0.0571,
+      "wo": -0.0658,
+      "wo2": -0.0728,
+      "best_share": null,
+      "day_t": -2.2417,
+      "worst": -6.2954,
+      "total": -58.0069,
+      "win": 0.6476
+     },
+     "copy": {
+      "n": 923,
+      "days": 304,
+      "avg": -0.0742,
+      "wo": -0.0819,
+      "wo2": -0.0855,
+      "best_share": null,
+      "day_t": -2.9438,
+      "worst": -6.2954,
+      "total": -68.4594,
+      "win": 0.6414
+     },
+     "verdict": "FAIL avgR"
+    }
+   },
+   "verdict": "FAIL (check: PASS; 2y: FAIL avgR)",
+   "tier": null,
+   "seat_worthy": false,
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 7,
+      "days": 6,
+      "avg": -0.0986,
+      "wo": -0.1952,
+      "wo2": -0.3295,
+      "best_share": null,
+      "day_t": -0.3076,
+      "worst": -1.4252,
+      "total": -0.6899,
+      "win": 0.5714
+     },
+     "copy": {
+      "n": 5,
+      "days": 5,
+      "avg": 0.1471,
+      "wo": 0.0636,
+      "wo2": -0.0741,
+      "best_share": 0.6542,
+      "day_t": 0.4505,
+      "worst": -1.1587,
+      "total": 0.7353,
+      "win": 0.8
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 14,
+      "days": 7,
+      "avg": -0.2093,
+      "wo": -0.5337,
+      "wo2": -0.6793,
+      "best_share": null,
+      "day_t": -1.1276,
+      "worst": -1.321,
+      "total": -2.9307,
+      "win": 0.5
+     },
+     "copy": {
+      "n": 12,
+      "days": 6,
+      "avg": -0.2664,
+      "wo": -0.7559,
+      "wo2": -0.9944,
+      "best_share": null,
+      "day_t": -1.3682,
+      "worst": -1.1819,
+      "total": -3.1963,
+      "win": 0.5
+     }
+    }
+   }
+  },
+  "GEN-261026-02-VolRatioge2-SMA20dlem0p58-BarsSinceLODle1-LATE-BRoplt0p35-t1s1-long-WB4": {
+   "parent": "GEN-261026-02-VolRatioge2-SMA20dlem0p58-BarsSinceLODle1-LATE-BRoplt0p35-t1s1-long",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "GEN-261026-02-VolRatioge2-SMA20dlem0p58-BarsSinceLODle1-LATE-BRoplt0p35-t1s1-long",
+    "window": [
+     1400,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 16,
+      "days": 2,
+      "avg": -0.5423,
+      "wo": -0.8528,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -7.6756,
+      "total": -8.6767,
+      "win": 0.25
+     },
+     "copy": {
+      "n": 12,
+      "days": 2,
+      "avg": -0.8009,
+      "wo": -0.8528,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -7.6756,
+      "total": -9.6112,
+      "win": 0.0833
+     },
+     "verdict": "FAIL avgR"
+    },
+    "2Y": {
+     "parent": {
+      "n": 854,
+      "days": 93,
+      "avg": 0.036,
+      "wo": 0.0103,
+      "wo2": -0.0075,
+      "best_share": 0.737,
+      "day_t": 0.6128,
+      "worst": -21.0352,
+      "total": 30.7379,
+      "win": 0.5492
+     },
+     "copy": {
+      "n": 485,
+      "days": 78,
+      "avg": 0.0625,
+      "wo": 0.0185,
+      "wo2": -0.0012,
+      "best_share": 0.747,
+      "day_t": 0.7714,
+      "worst": -21.0352,
+      "total": 30.3234,
+      "win": 0.5649
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR; 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false,
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 7,
+      "days": 1,
+      "avg": -0.143,
+      "wo": null,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -1.0011,
+      "total": -1.0011,
+      "win": 0.5714
+     },
+     "copy": {
+      "n": 3,
+      "days": 1,
+      "avg": -0.6452,
+      "wo": null,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -1.9356,
+      "total": -1.9356,
+      "win": 0.3333
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 9,
+      "days": 1,
+      "avg": -0.8528,
+      "wo": null,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -7.6756,
+      "total": -7.6756,
+      "win": 0.0
+     },
+     "copy": {
+      "n": 9,
+      "days": 1,
+      "avg": -0.8528,
+      "wo": null,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -7.6756,
+      "total": -7.6756,
+      "win": 0.0
+     }
+    }
+   }
+  },
+  "ST4-emadn-long-am-t1s05-FD-WB3": {
+   "parent": "ST4-emadn-long-am-t1s05-FD",
+   "built_on": null,
+   "wave": "W1-LATE1430L",
+   "change": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+   "spec": {
+    "parent": "ST4-emadn-long-am-t1s05-FD",
+    "window": [
+     950,
+     1430
+    ]
+   },
+   "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 55,
+      "days": 13,
+      "avg": -0.0289,
+      "wo": -0.1228,
+      "wo2": -0.2183,
+      "best_share": null,
+      "day_t": -0.0939,
+      "worst": -14.5365,
+      "total": -1.5889,
+      "win": 0.4364
+     },
+     "copy": {
+      "n": 55,
+      "days": 13,
+      "avg": -0.0289,
+      "wo": -0.1228,
+      "wo2": -0.2183,
+      "best_share": null,
+      "day_t": -0.0939,
+      "worst": -14.5365,
+      "total": -1.5889,
+      "win": 0.4364
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 762,
+      "days": 293,
+      "avg": 0.1347,
+      "wo": 0.0871,
+      "wo2": 0.0639,
+      "best_share": 0.3748,
+      "day_t": 1.6657,
+      "worst": -6.4478,
+      "total": 102.627,
+      "win": 0.4567
+     },
+     "copy": {
+      "n": 644,
+      "days": 270,
+      "avg": 0.117,
+      "wo": 0.0688,
+      "wo2": 0.041,
+      "best_share": 0.4321,
+      "day_t": 1.3438,
+      "worst": -6.4478,
+      "total": 75.3471,
+      "win": 0.4348
+     },
+     "verdict": "FAIL avgR"
+    }
+   },
+   "verdict": "FAIL (check: PASS; 2y: FAIL avgR)",
+   "tier": null,
+   "seat_worthy": false,
+   "check_split_1120": {
+    "CHECK_pre1120": {
+     "parent": {
+      "n": 29,
+      "days": 5,
+      "avg": 0.2574,
+      "wo": 0.1117,
+      "wo2": 0.0067,
+      "best_share": 0.626,
+      "day_t": 1.3064,
+      "worst": -2.2668,
+      "total": 7.4633,
+      "win": 0.6207
+     },
+     "copy": {
+      "n": 29,
+      "days": 5,
+      "avg": 0.2574,
+      "wo": 0.1117,
+      "wo2": 0.0067,
+      "best_share": 0.626,
+      "day_t": 1.3064,
+      "worst": -2.2668,
+      "total": 7.4633,
+      "win": 0.6207
+     }
+    },
+    "CHECK_from1120": {
+     "parent": {
+      "n": 26,
+      "days": 8,
+      "avg": -0.3482,
+      "wo": -0.441,
+      "wo2": -0.541,
+      "best_share": null,
+      "day_t": -0.5746,
+      "worst": -14.5365,
+      "total": -9.0522,
+      "win": 0.2308
+     },
+     "copy": {
+      "n": 26,
+      "days": 8,
+      "avg": -0.3482,
+      "wo": -0.441,
+      "wo2": -0.541,
+      "best_share": null,
+      "day_t": -0.5746,
+      "worst": -14.5365,
+      "total": -9.0522,
+      "win": 0.2308
+     }
+    }
+   }
+  },
+  "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short-WB2": {
+   "parent": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+   "built_on": null,
+   "wave": "W2-near",
+   "change": "target 0.5R -> 0.4R (stop 1R unchanged)",
+   "spec": {
+    "parent": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+    "tgt_scale": 0.8
+   },
+   "mechanism": "FIT-half live (4 sessions, 39 matched): 29 of 39 exit at the flatten (avg -0.10R), 10 at the 0.5R target; winners' MFE median 0.43R, losers' 0.17R. Same mechanism as W1 GEN-261029-06-WB2 (a late-window short fade travels less than its target before the close): target set at the winners' median MFE rounded down to 0.05R. Exit-only (proven parent).",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 31,
+      "days": 3,
+      "avg": 0.3457,
+      "wo": 0.2269,
+      "wo2": 0.1454,
+      "best_share": 0.6612,
+      "day_t": 2.0191,
+      "worst": 1.4544,
+      "total": 10.7153,
+      "win": 0.871
+     },
+     "copy": {
+      "n": 31,
+      "days": 3,
+      "avg": 0.2813,
+      "wo": 0.196,
+      "wo2": 0.0954,
+      "best_share": 0.6404,
+      "day_t": 2.0986,
+      "worst": 0.9544,
+      "total": 8.7208,
+      "win": 0.871
+     },
+     "verdict": "FAIL avgR w/o-best worst-day"
+    },
+    "2Y": {
+     "parent": {
+      "n": 955,
+      "days": 86,
+      "avg": 0.0018,
+      "wo": -0.0582,
+      "wo2": -0.0688,
+      "best_share": 28.964,
+      "day_t": 0.0303,
+      "worst": -7.6269,
+      "total": 1.7252,
+      "win": 0.5916
+     },
+     "copy": {
+      "n": 955,
+      "days": 86,
+      "avg": -0.0192,
+      "wo": -0.0689,
+      "wo2": -0.0775,
+      "best_share": null,
+      "day_t": -0.3975,
+      "worst": -7.8269,
+      "total": -18.3285,
+      "win": 0.6209
+     },
+     "verdict": "FAIL avgR"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR w/o-best worst-day; 2y: FAIL avgR)",
+   "tier": null,
+   "seat_worthy": false
+  },
+  "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB3": {
+   "parent": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long",
+   "built_on": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
+   "wave": "W2-GY",
+   "change": "WB1 (QQQ from open > +0.5%) + QQQ from open <= +1.0%",
+   "spec": {
+    "parent": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long",
+    "gates": [
+     [
+      "qqq_fo",
+      ">",
+      0.5
+     ],
+     [
+      "qqq_fo",
+      "<=",
+      1.0
+     ]
+    ]
+   },
+   "mechanism": "Builds on Tier A copy WB1 (CHECK w/o best day -0.136: one-day carried). FIT-half live trades that pass WB1 (30, but only 3 sessions: thin): losers came with QQQ from open +1.26% vs winners +0.70% (top tercile ~0R) - a late-morning dip buy on an index already up > 1% buys into a stretched tape that tends to fade into lunch. Graveyard parent: GY-LIFE label 'needs owner yes' unless clean on both legs.",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 127,
+      "days": 5,
+      "avg": 0.1953,
+      "wo": -0.1248,
+      "wo2": -0.1226,
+      "best_share": 1.2616,
+      "day_t": 0.75,
+      "worst": -4.0018,
+      "total": 24.797,
+      "win": 0.5118
+     },
+     "copy": {
+      "n": 28,
+      "days": 1,
+      "avg": -0.1427,
+      "wo": null,
+      "wo2": null,
+      "best_share": null,
+      "day_t": null,
+      "worst": -3.9944,
+      "total": -3.9944,
+      "win": 0.4643
+     },
+     "verdict": "FAIL avgR"
+    },
+    "2Y": {
+     "parent": {
+      "n": 5631,
+      "days": 197,
+      "avg": 0.161,
+      "wo": 0.0294,
+      "wo2": -0.016,
+      "best_share": 0.8205,
+      "day_t": 1.1087,
+      "worst": -44.6365,
+      "total": 906.3541,
+      "win": 0.4724
+     },
+     "copy": {
+      "n": 2745,
+      "days": 121,
+      "avg": 0.2814,
+      "wo": 0.0161,
+      "wo2": -0.067,
+      "best_share": 0.945,
+      "day_t": 1.0015,
+      "worst": -33.6049,
+      "total": 772.4048,
+      "win": 0.467
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL avgR; 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false
+  },
+  "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short-WB1": {
+   "parent": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+   "built_on": null,
+   "wave": "W3-reps",
+   "change": "window 10:30-12:00 -> 10:30-14:00 (frequency: more active days)",
+   "spec": {
+    "parent": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+    "window": [
+     1030,
+     1400
+    ]
+   },
+   "mechanism": "Proven parent (live 27 trades to 12-03 / 37 to 12-04, avg R w/o best day +0.32, best-day share 35%); its only gap to the Contender bar is reps = ACTIVE DAYS (8 of 15; rule 26: trade counts are not reps, so refire would not help). The signal (bearish RSI divergence at a new high of day, quiet volume, SPY down > 0.25%) is a midday-exhaustion mechanism with nothing specific to 12:00: the 10:30-12:00 slot is the Generator's LAM template, not a mechanism boundary. Extending to 14:00 keeps >= 115 min for the 1R target before the 15:55 flatten. Frequency change only (C3-WB rule 1). If it passes, the reps argument favours MODIFY IN PLACE (ODPREP option: too few reps to split) - an owner / seat decision.",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 8,
+      "days": 2,
+      "avg": 0.1785,
+      "wo": -0.281,
+      "wo2": null,
+      "best_share": 1.9839,
+      "day_t": null,
+      "worst": -1.405,
+      "total": 1.428,
+      "win": 0.625
+     },
+     "copy": {
+      "n": 8,
+      "days": 2,
+      "avg": 0.1785,
+      "wo": -0.281,
+      "wo2": null,
+      "best_share": 1.9839,
+      "day_t": null,
+      "worst": -1.405,
+      "total": 1.428,
+      "win": 0.625
+     },
+     "verdict": "FAIL (only 8 trades: no evidence)"
+    },
+    "2Y": {
+     "parent": {
+      "n": 383,
+      "days": 102,
+      "avg": 0.0763,
+      "wo": 0.0525,
+      "wo2": 0.0274,
+      "best_share": 0.337,
+      "day_t": 1.2155,
+      "worst": -6.3815,
+      "total": 29.232,
+      "win": 0.564
+     },
+     "copy": {
+      "n": 390,
+      "days": 104,
+      "avg": 0.0765,
+      "wo": 0.0531,
+      "wo2": 0.0285,
+      "best_share": 0.3303,
+      "day_t": 1.2292,
+      "worst": -6.3815,
+      "total": 29.8234,
+      "win": 0.5641
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "FAIL (check: FAIL (only 8 trades: no evidence); 2y: PASS)",
+   "tier": null,
+   "seat_worthy": false
+  }
+ },
+ "prior_tier_a_recards": {
+  "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2": {
+   "parent": "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short",
+   "built_on": null,
+   "wave": null,
+   "change": "window ends 30 min earlier (1130)",
+   "spec": {
+    "parent": "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short",
+    "window": [
+     1030,
+     1130
+    ]
+   },
+   "mechanism": "(wb_top30_1204 FIT screen)",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 37,
+      "days": 4,
+      "avg": 1.0191,
+      "wo": 0.005,
+      "wo2": -0.782,
+      "best_share": 0.9967,
+      "day_t": 0.9846,
+      "worst": -4.445,
+      "total": 37.7061,
+      "win": 0.6216
+     },
+     "copy": {
+      "n": 36,
+      "days": 4,
+      "avg": 1.0667,
+      "wo": 0.0341,
+      "wo2": -0.7997,
+      "best_share": 0.9787,
+      "day_t": 1.0114,
+      "worst": -3.7515,
+      "total": 38.3996,
+      "win": 0.6389
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 454,
+      "days": 77,
+      "avg": 0.0432,
+      "wo": 0.0088,
+      "wo2": -0.0232,
+      "best_share": 0.8059,
+      "day_t": 0.3865,
+      "worst": -24.8652,
+      "total": 19.5996,
+      "win": 0.4097
+     },
+     "copy": {
+      "n": 393,
+      "days": 75,
+      "avg": 0.0421,
+      "wo": 0.007,
+      "wo2": -0.027,
+      "best_share": 0.8352,
+      "day_t": 0.3533,
+      "worst": -24.8652,
+      "total": 16.5417,
+      "win": 0.3995
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "PASS",
+   "tier": "A"
+  },
+  "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3": {
+   "parent": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long",
+   "built_on": null,
+   "wave": null,
+   "change": "no-progress exit: out at entry + 30 min unless it has reached +0.5R + tighten rsi <= 22 -> 17.6 (20%)",
+   "spec": {
+    "parent": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long",
+    "tstop": 30,
+    "tstop_r": 0.5,
+    "gates": [
+     [
+      "rsi",
+      "<=",
+      17.6
+     ]
+    ]
+   },
+   "mechanism": "(wb_top30_1204 FIT screen)",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 38,
+      "days": 6,
+      "avg": 0.0507,
+      "wo": -0.164,
+      "wo2": -0.341,
+      "best_share": 2.6192,
+      "day_t": 0.2481,
+      "worst": -4.3862,
+      "total": 1.9249,
+      "win": 0.5263
+     },
+     "copy": {
+      "n": 25,
+      "days": 5,
+      "avg": 0.0968,
+      "wo": 0.0139,
+      "wo2": -0.1203,
+      "best_share": 0.9309,
+      "day_t": 0.7987,
+      "worst": -1.2461,
+      "total": 2.4196,
+      "win": 0.52
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 718,
+      "days": 178,
+      "avg": 0.026,
+      "wo": -0.0514,
+      "wo2": -0.0893,
+      "best_share": 2.9063,
+      "day_t": 0.2706,
+      "worst": -24.1512,
+      "total": 18.656,
+      "win": 0.5251
+     },
+     "copy": {
+      "n": 394,
+      "days": 135,
+      "avg": 0.0193,
+      "wo": -0.0263,
+      "wo2": -0.0665,
+      "best_share": 2.323,
+      "day_t": 0.2946,
+      "worst": -6.9517,
+      "total": 7.586,
+      "win": 0.4873
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "PASS",
+   "tier": "A"
+  },
+  "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1": {
+   "parent": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long",
+   "built_on": null,
+   "wave": null,
+   "change": "tighten qqq_fo > 0.3 -> 0.5 (0.20)",
+   "spec": {
+    "parent": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long",
+    "gates": [
+     [
+      "qqq_fo",
+      ">",
+      0.5
+     ]
+    ]
+   },
+   "mechanism": "(wb_top30_1204 FIT screen)",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 127,
+      "days": 5,
+      "avg": 0.1953,
+      "wo": -0.1248,
+      "wo2": -0.1226,
+      "best_share": 1.2616,
+      "day_t": 0.75,
+      "worst": -4.0018,
+      "total": 24.797,
+      "win": 0.5118
+     },
+     "copy": {
+      "n": 115,
+      "days": 3,
+      "avg": 0.2247,
+      "wo": -0.1362,
+      "wo2": -0.138,
+      "best_share": 1.2108,
+      "day_t": 0.7582,
+      "worst": -4.0018,
+      "total": 25.8379,
+      "win": 0.5217
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 5631,
+      "days": 197,
+      "avg": 0.161,
+      "wo": 0.0294,
+      "wo2": -0.016,
+      "best_share": 0.8205,
+      "day_t": 1.1087,
+      "worst": -44.6365,
+      "total": 906.3541,
+      "win": 0.4724
+     },
+     "copy": {
+      "n": 3604,
+      "days": 136,
+      "avg": 0.246,
+      "wo": 0.0505,
+      "wo2": -0.0106,
+      "best_share": 0.8005,
+      "day_t": 1.1657,
+      "worst": -33.6049,
+      "total": 886.4466,
+      "win": 0.4825
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "PASS",
+   "tier": "A"
+  },
+  "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1": {
+   "parent": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long",
+   "built_on": null,
+   "wave": null,
+   "change": "window starts 30 min later (1100)",
+   "spec": {
+    "parent": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long",
+    "window": [
+     1100,
+     1200
+    ]
+   },
+   "mechanism": "(wb_top30_1204 FIT screen)",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 47,
+      "days": 3,
+      "avg": 0.0445,
+      "wo": -0.3226,
+      "wo2": -0.3392,
+      "best_share": 5.9409,
+      "day_t": 0.1051,
+      "worst": -10.516,
+      "total": 2.0892,
+      "win": 0.4681
+     },
+     "copy": {
+      "n": 38,
+      "days": 3,
+      "avg": 0.112,
+      "wo": -0.2835,
+      "wo2": -0.3042,
+      "best_share": 2.599,
+      "day_t": 0.2702,
+      "worst": -6.9972,
+      "total": 4.2548,
+      "win": 0.4737
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 851,
+      "days": 83,
+      "avg": 0.1228,
+      "wo": 0.0184,
+      "wo2": -0.0189,
+      "best_share": 0.8545,
+      "day_t": 1.0091,
+      "worst": -11.0796,
+      "total": 104.538,
+      "win": 0.4548
+     },
+     "copy": {
+      "n": 682,
+      "days": 77,
+      "avg": 0.2114,
+      "wo": 0.0605,
+      "wo2": 0.0322,
+      "best_share": 0.7192,
+      "day_t": 1.2868,
+      "worst": -9.0693,
+      "total": 144.1663,
+      "win": 0.5015
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "PASS",
+   "tier": "A"
+  },
+  "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2": {
+   "parent": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long",
+   "built_on": null,
+   "wave": null,
+   "change": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+   "spec": {
+    "parent": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long",
+    "gates": [
+     [
+      "fromOpen_atr",
+      "<=",
+      -0.5
+     ]
+    ]
+   },
+   "mechanism": "(wb_top30_1204 FIT screen)",
+   "legs": {
+    "CHECK": {
+     "parent": {
+      "n": 47,
+      "days": 3,
+      "avg": 0.0445,
+      "wo": -0.3226,
+      "wo2": -0.3392,
+      "best_share": 5.9409,
+      "day_t": 0.1051,
+      "worst": -10.516,
+      "total": 2.0892,
+      "win": 0.4681
+     },
+     "copy": {
+      "n": 11,
+      "days": 2,
+      "avg": 0.2697,
+      "wo": 0.1128,
+      "wo2": null,
+      "best_share": 0.6957,
+      "day_t": null,
+      "worst": 0.9026,
+      "total": 2.9663,
+      "win": 0.6364
+     },
+     "verdict": "PASS"
+    },
+    "2Y": {
+     "parent": {
+      "n": 851,
+      "days": 83,
+      "avg": 0.1228,
+      "wo": 0.0184,
+      "wo2": -0.0189,
+      "best_share": 0.8545,
+      "day_t": 1.0091,
+      "worst": -11.0796,
+      "total": 104.538,
+      "win": 0.4548
+     },
+     "copy": {
+      "n": 429,
+      "days": 76,
+      "avg": 0.1276,
+      "wo": 0.0714,
+      "wo2": 0.0393,
+      "best_share": 0.4694,
+      "day_t": 1.3726,
+      "worst": -6.4789,
+      "total": 54.738,
+      "win": 0.4522
+     },
+     "verdict": "PASS"
+    }
+   },
+   "verdict": "PASS",
+   "tier": "A"
+  }
+ },
+ "note": "cards: n / avg R / avg R w/o best day (wo) / w/o top-2 days (wo2) / best-day share / day t / worst day / total, after costs (LR8 + borrow), testing book as live since 12-02. Educational only - not financial advice."
+}
