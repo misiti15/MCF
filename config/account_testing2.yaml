@@ -69,10 +69,8 @@ live:
     - GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long   # 3 traded sessions / 18 trades
     - GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short   # 4 traded sessions / 75 trades
     - GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short   # 5 traded sessions / 10 trades
-    - GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long   # 5 traded sessions / 14 trades
     - GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short   # 6 traded sessions / 15 trades
     - NM-MF3-qqqdn-gapdn-FD   # 7 traded sessions / 35 trades
-    - MF4-h40-open-flowsell   # 8 traded sessions / 25 trades
     - NS3V1-am-widestop-short   # 9 traded sessions / 56 trades
     - NM-AR-AM-gapdown-capitulation-long   # 12 traded sessions / 64 trades
     - ULT-07-pm-volatile-dip-long   # NEW 2026-11-20 ultimate_1119 (Tier B); moved from Testing F 2026-11-19 BATCH trim, siblings apart from ULT-14; appended last so existing setups keep their priority
@@ -426,7 +424,7 @@ strategies:
     twin_group: NS3-T2
     tags: [observation, ns3var1022]
   MF4-h40-open-flowsell:   # from Primary 2026-11-10 (owner Team yes 2026-11-10, TEAM-6; from session 2026-11-11); kept apart from its FD twin (Testing 1)
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-04 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-07
     former_primary: {demoted: "2026-11-10", first_testing_session: "2026-11-11", review_after_sessions: 10}
   # ---- MF5-flowsell-vwapup-rsi5hi: moved here by the allocator 2026-10-20 (mcf/research/allocate.py)
   MF5-flowsell-vwapup-rsi5hi:
@@ -1506,7 +1504,7 @@ strategies:
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3000
   GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long:   # moved from Setup Generator 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, rebalance); from session 2026-11-16
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-04 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-07
     type: lab
     module: research/generator/modules/GEN-261029-04-ret15m-hi-lunch-long.py
     context:

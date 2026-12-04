@@ -65,7 +65,6 @@ live:
     - CWT04-backside-lh-a25-short   # 0 traded sessions / 0 trades (live, all accounts, to 11-19) (ROT1 spotlight 11-16..11-19 ended)
     - IDX5-spy050-0945-3x-trail   # 0 traded sessions / 0 trades (live, all accounts, to 11-19)
     - GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long   # 1 traded sessions / 1 trades (live, all accounts, to 11-19) (ROT1 spotlight 11-16..11-19 ended)
-    - GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long   # 1 traded sessions / 1 trades (live, all accounts, to 11-19) (ROT1 spotlight 11-16..11-19 ended)
     - LD8-spy-dip030-breadthturn-spxl-holdtr-long   # 1 traded sessions / 1 trades (live, all accounts, to 11-19)
     - GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long   # 1 traded sessions / 4 trades (live, all accounts, to 11-19) (ROT1 spotlight 11-16..11-19 ended)
     - GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short   # 1 traded sessions / 10 trades (live, all accounts, to 11-19) (ROT1 spotlight 11-16..11-19 ended)
@@ -759,8 +758,8 @@ strategies:
         overlap_with: CWT14-failbrk-pdh-p05-lowvol-short
         n_tried_in_run: 3000
   GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long:   # moved from Setup Generator 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, spotlight); from session 2026-11-16
-    enabled: true
-    benched: {from: "2026-11-18", until: "2026-11-24", away: graveyard, reason: "GY-BENCH guest in the Graveyard; back here 2026-11-25"}
+    enabled: false   # moved to Graveyard 2026-12-04 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-07
+    # GY-BENCH 2026-11-18..11-24 (away in the Graveyard as a guest) ended; its Graveyard guest block became its resident block (Friday review 12-04)
     type: lab
     module: research/generator/modules/GEN-261023-05-newlod-pm-long.py
     context:

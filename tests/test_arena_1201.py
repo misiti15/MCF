@@ -82,6 +82,8 @@ def test_map_moves_and_assignments_labels(monkeypatch):
     later = {m.split(":")[0] for e in led if e.get("code") == "ROT-B4" for m in e.get("moves", [])}   # re-homed again 12-03
     l3 = {m.split(":")[0] for e in led if e.get("code") == "L3-COPIES" for m in e.get("moves", [])}   # to the Graveyard 12-04
     later |= l3
+    fri1204 = {m.split(":")[0] for e in led if e.get("code") == "FRIDAY-1204"
+               for m in e.get("moves", []) + e.get("retired", [])}   # Friday review 12-04 (from 12-07)
     for r in moves:
         if r["setup"] in later:
             assert r["setup"] not in on[r["from_key"]], r["setup"]
@@ -102,6 +104,7 @@ def test_map_moves_and_assignments_labels(monkeypatch):
                                                          "SR-R9F-inplay-momentum-vote"})) \
         or (asg["asof_session"] == "2026-12-03" and {c["setup"] for c in asg["last_change"]["changes"]} == later) \
         or (asg["asof_session"] >= "2026-12-07" and l3 <= {c["setup"] for c in asg["last_change"]["changes"]}) \
+        or (asg["asof_session"] >= "2026-12-07" and {c["setup"] for c in asg["last_change"]["changes"]} <= fri1204) \
         or (asg["asof_session"] >= "2026-12-03" and asg["last_change"]["changes"]    # a later weekly GEN batch (GEN2)
             and all(c["setup"].startswith("GEN-") and c["from"] == [] and c["to"] == ["gen"]
                     for c in asg["last_change"]["changes"]))
