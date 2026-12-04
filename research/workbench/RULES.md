@@ -32,3 +32,6 @@ Owner: "while I don't want to lengthen our entire process too much, I do want to
 4. **Pass on check:** the copy meets or exceeds the parent's avg R after costs on the check sessions (meets = within 0.01R or >= 95%), and is not worse on avg R w/o best day or worst day by more than 0.02R / 10%. Then a testing copy (twins apart). **Final pass = paired shadow A/B**: 40+ paired shadow trades over 5+ sessions, copy vs parent on the same polls.
 5. **No automatic -FD copies** (-294R over 14 pairs). **Refire only on setups with avg R > 0.**
 6. CWT12 / CWT14 are closed to new variants. Gates on proven setups are on the guardrail list (rule 26).
+
+## Graveyard review (owner GY-REVIEW 2026-12-04)
+Graveyard setups with promise go to the Workbench and copies go to testing; archiving needs the full check in GY_REVIEW.md and the owner's yes.
