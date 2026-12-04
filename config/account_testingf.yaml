@@ -63,7 +63,6 @@ live:
     - LD5-st2-breadthup-t05s1-long   # 0 traded sessions / 0 trades
     - GEN-261021-05-RSIslopelem14-ORHdistge0p42-LAM-BRvwlt0p3-t1s05-long   # 2 traded sessions / 10 trades
     - NM-AMS-N1-quiet-morning-short   # 3 traded sessions / 3 trades
-    - GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long   # 4 traded sessions / 7 trades
     - GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long   # 4 traded sessions / 11 trades
     - GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short   # 5 traded sessions / 11 trades
     - GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short   # 6 traded sessions / 14 trades
@@ -392,7 +391,7 @@ strategies:
         overlap_with: f84a6d32714130b2
         n_tried_in_run: 3000
   GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long:   # moved from Setup Generator 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, rebalance); from session 2026-11-16
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-04 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-07
     type: lab
     module: research/generator/modules/GEN-261020-06-vwapx-mid-long.py
     context:
