@@ -1249,3 +1249,28 @@ GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-lon
   side: long
   what: "Buy on the first 5-minute bar closing 09:50-11:00 ET where the share of stocks above their VWAP is below 0.5; flow3 - flow9prev >= 0.96; change since the 09:50 close in daily ATRs <= -0.61; open vs prior close % (frame column) >= 0.38 (stocks with 20-day average dollar volume >= $95M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
   generated: "2026-12-02"
+GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long:
+  name: "Generated: UpWickge0p44 LAM long (BRoplt0p35, hold)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 10:30-12:00 ET where the share of stocks above their open is below 0.35; upper wick share of the bar (frame column) >= 0.44; prior-day high - close in ATRs (frame column) <= -0.11; close - opening-range low in daily ATRs <= -0.065 (stocks with 20-day average dollar volume >= $50M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-04"
+GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long:
+  name: "Generated: VWAPxUp LAM long (BRopgt0p5, holdtr)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 10:30-12:00 ET where the share of stocks above their open is above 0.5; VWAP reclaim/loss over 3 bars (frame column) = 1; close - prior close in daily ATRs <= -0.96 (stocks with 20-day average dollar volume >= $150M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-04"
+GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long:
+  name: "Generated: MACDhge0p079, RSI5le25 PM long (SPYgt0p5, hold)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 13:00-15:00 ET where SPY's move since its open (%) is above 0.5; macdPct minus its in-day EMA9 (histogram) >= 0.079; RSI(5) (frame column) <= 25; today's range so far / prior day's range <= 0.61 (stocks with 20-day average dollar volume >= $150M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-04"
+GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long:
+  name: "Generated: Z12ge1p6 LATE long (SPYltm0p25, t05s05)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 14:00-15:00 ET where SPY's move since its open (%) is below -0.25; z-score of close vs its in-day 12-bar mean/std >= 1.6; EMA9 vs EMA21 % (frame column) >= 0.16; change since the 09:50 close in daily ATRs <= -0.61 (stocks with 20-day average dollar volume >= $20M). Exit target +0.5R / stop 0.5R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-04"
+GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long:
+  name: "Generated: ORBfailUp, VWAPxUp MID long (SPYgt0p25, hold)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 11:00-13:00 ET where SPY's move since its open (%) is above 0.25; closed above the OR high earlier today, now back below = 1; VWAP reclaim/loss over 3 bars (frame column) = 1; SMA20 slope over 5 bars % (frame column) <= -0.081 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-04"
