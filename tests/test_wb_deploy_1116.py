@@ -35,7 +35,7 @@ COPIES = {   # copy -> (account, parent); RW3 / RW5 WB3 replaced by their WB4 (o
     "NM-RWN5-ns3-mon-weakrs-short-WB3": ("testinge", "NM-RWN5-ns3-mon-weakrs-short"),
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1":
         ("testinge", "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short"),
-    "L3-gap-slope-lowdist-FD-WB4": ("testingf", "L3-gap-slope-lowdist-FD"),
+    "L3-gap-slope-lowdist-FD-WB4": ("graveyard", "L3-gap-slope-lowdist-FD"),   # L3-COPIES 2026-12-04: F -> Graveyard
     "CWT14-failbrk-pdl-p10-lowvol-long-WB3": ("testingf", "CWT14-failbrk-pdl-p10-lowvol-long"),
     "CWT09-gapdn-vwaploss-g10-short-WB4": ("testingf", "CWT09-gapdn-vwaploss-g10-short"),
     "NM-ETF-late-dip-di-long-WB4": ("testinge", "NM-ETF-late-dip-di-long"),   # owner 2026-11-17 "WB ETFDIP-4 yes"
@@ -57,7 +57,9 @@ def test_each_copy_in_one_testing_account_not_beside_parent():
     for copy, (acct, parent) in COPIES.items():
         homes = [a for a, c in cfgs.items() if _on((c.get("strategies") or {}).get(copy))]
         assert homes == [acct], (copy, homes)
-        assert not _on(cfgs[acct]["strategies"].get(parent)), (copy, "beside its parent")
+        # twins-apart is a testing-arena rule; the Graveyard (revival watch) holds parent L3-gap-slope-lowdist-FD
+        # (ROT-B4) and its WB4 copy (L3-COPIES 2026-12-04) side by side
+        assert acct == "graveyard" or not _on(cfgs[acct]["strategies"].get(parent)), (copy, "beside its parent")
         assert copy in cfgs[acct]["live"]["setup_order"], copy
         assert "workbench" in cfgs[acct]["strategies"][copy].get("tags", []), copy
 

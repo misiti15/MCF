@@ -65,7 +65,6 @@ live:
   setup_order:
     # ROT1 2026-11-15 (from session 2026-11-16): fewest traded sessions first, then fewest trades (live, all accounts, to 11-13)
     - RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230   # Remedy-Q copy (WW-REMEDY-Q (a), owner 2026-11-20): FIRST (Workbench rule 5: copies at the top)
-    - L3-gap-slope-fromopen-FD-WB4   # workbench copy, owner 2026-11-16 "L3 WB4 yes": FIRST
     - RW6G1-ns2-up3-vwap2sd-short-FD-WB3   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long   # 3 traded sessions / 18 trades
     - GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short   # 4 traded sessions / 75 trades
@@ -119,7 +118,7 @@ strategies:
     # Owner approval 2026-11-16 ("L3 WB4 yes"; WB3 not deployed). Effective session 2026-11-17.
     refire: true
     refire_cooldown: 1
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-04 after the close (owner L3-COPIES yes 2026-12-04); from session 2026-12-07
     type: lab
     module: research/workbench/L3-gap-slope-fromopen-FD/modules/L3-gap-slope-fromopen-FD-WB4.py
     min_adv: 0

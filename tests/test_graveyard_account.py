@@ -114,6 +114,12 @@ MOVED_ROTB4 = {
     "RW1-gapdn-bounce-flowsell-short-FD": "testing",
     "L3-gap-slope-lowdist-FD": "primary",
 }
+# L3-COPIES (owner yes 2026-12-04, after the close; from session 2026-12-07; ledger 2026-12-07-l3-copies-gy)
+MOVED_L3C = {
+    "L3-gap-slope-fromopen-FD-WB4": "testing2",
+    "L3-gap-slope-fromopen-FD-RQa-1230": "testingd",
+    "L3-gap-slope-lowdist-FD-WB4": "testingf",
+}
 # RETIRE-R3 (owner 2026-11-20, applied at the Friday review 2026-11-20, effective 2026-11-23): terminal, block kept
 # (enabled false + retired marker), out of setup_order
 RETIRED = {k for k, v in (yaml.safe_load((ROOT / "config/account_graveyard.yaml").read_text())["strategies"] or {}).items()
@@ -164,7 +170,7 @@ def test_only_its_own_setups_run(monkeypatch):
     own = set(raw) - guests
     rot = cfg["rotation"]
     on = _on(cfg)
-    assert own == MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4)
+    assert own == MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4) | set(MOVED_L3C)
     assert on == (own - set(MOVED_OUT) - ARCHIVED - RETIRED - set(rot["benched"])) | set(rot["guests"])
     assert len(RETIRED) == 14 and not (RETIRED & ARCHIVED)   # 11 (2026-11-20) + 3 (2026-11-27)
     assert len(ARCHIVED) == 36   # GY-ARCHIVE-20 18 (2026-11-19) + GYH V3 18 (2026-11-27)
@@ -213,7 +219,11 @@ def test_moves_switched_off_at_source(monkeypatch):
     for k, acct in MOVED_ROTB4.items():   # ROT-B4: off at home, out of its order, on in the Graveyard
         c = _cfg(monkeypatch, acct)
         assert k not in _on(c) and k not in c["live"]["setup_order"], k
+    for k, acct in MOVED_L3C.items():   # L3-COPIES: off at home, out of its order, on in the Graveyard
+        c = _cfg(monkeypatch, acct)
+        assert k not in _on(c) and k not in c["live"]["setup_order"], k
     gy_on = _on(_cfg(monkeypatch))
+    assert set(MOVED_L3C) <= gy_on
     assert set(MOVED_ROTB3) <= gy_on
     assert set(MOVED_ROTB4) <= gy_on
     assert set(MOVED_FR1127) <= gy_on
@@ -270,4 +280,4 @@ def test_dashboard_and_assignments_know_the_graveyard():
     bench = set(A.resting({"graveyard": st}, d.get("asof_session")))
     guests = {k for k, v in st.items() if isinstance(v, dict) and v.get("guest") and v.get("enabled")}
     assert d["labels"]["graveyard"] == "Graveyard" and set(d["accounts"]["graveyard"]) == \
-        ((MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4)) - set(MOVED_OUT) - ARCHIVED - RETIRED - bench) | guests
+        ((MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4) | set(MOVED_L3C)) - set(MOVED_OUT) - ARCHIVED - RETIRED - bench) | guests

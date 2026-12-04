@@ -80,6 +80,8 @@ def test_map_moves_and_assignments_labels(monkeypatch):
           for a in ARENA + ["graveyard"]}
     led = [json.loads(x) for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()]
     later = {m.split(":")[0] for e in led if e.get("code") == "ROT-B4" for m in e.get("moves", [])}   # re-homed again 12-03
+    l3 = {m.split(":")[0] for e in led if e.get("code") == "L3-COPIES" for m in e.get("moves", [])}   # to the Graveyard 12-04
+    later |= l3
     for r in moves:
         if r["setup"] in later:
             assert r["setup"] not in on[r["from_key"]], r["setup"]
@@ -99,6 +101,7 @@ def test_map_moves_and_assignments_labels(monkeypatch):
                                                      == {"SR-R10F-inplay-momentum-1100", "SR-R9D-inplay-sectorstrength-1130",
                                                          "SR-R9F-inplay-momentum-vote"})) \
         or (asg["asof_session"] == "2026-12-03" and {c["setup"] for c in asg["last_change"]["changes"]} == later) \
+        or (asg["asof_session"] >= "2026-12-07" and l3 <= {c["setup"] for c in asg["last_change"]["changes"]}) \
         or (asg["asof_session"] >= "2026-12-03" and asg["last_change"]["changes"]    # a later weekly GEN batch (GEN2)
             and all(c["setup"].startswith("GEN-") and c["from"] == [] and c["to"] == ["gen"]
                     for c in asg["last_change"]["changes"]))
