@@ -69,6 +69,9 @@ live:
     - NM-ETF-late-dip-di-long-WB1   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - L3-gap-slope-rsi5hi-FD-WB4   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
+    - GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2   # workbench copy SEATFILL-1204 (WB-TOP30-1204 Tier A; Workbench rule 5: with the copies at the top)
+    - GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1   # workbench copy SEATFILL-1204 (WB-TOP30-1204 Tier A; Workbench rule 5: with the copies at the top)
+    - GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2   # workbench copy SEATFILL-1204 (WB-TOP30-1204 Tier A; Workbench rule 5: with the copies at the top)
     - IDX1-qqq100-0955-TQQQ-hold   # 0 traded sessions / 0 trades
     - LD3-st2-idxturn-t05s1-long   # 0 traded sessions / 0 trades
     - LD1-ns1-breadthup-t05s1-long   # 2 traded sessions / 2 trades
@@ -84,7 +87,180 @@ live:
     - BEG-GNG-gap-and-go-long   # NEW 2026-11-23 beginner_1120 (owner BEG-GNG yes; meets top-10 standard, 1 day); appended last so existing setups keep their priority
     - RW6G1-ns2-up3-vwap2sd-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 11 tr, 6/34 traded/active days, +0.5R, avg +0.045, w/o best day -0.125); appended last
     - SR-R10F-inplay-momentum-1100   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 10 R10F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
+    - GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short-PYR4W2   # NEW SEATFILL-1204 debatable / derived from GEN-261021-01 (Pyramid R4 W2); appended last so existing setups keep their priority
+    - GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short   # NEW SEATFILL-1204 GENX-FILL generator pick; appended last so existing setups keep their priority
 strategies:
+  GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2:
+    # SEATFILL-1204 (owner 2026-12-04 seat fill; from session 2026-12-07): Workbench copy of GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short (Setup Generator), WB-TOP30-1204 Tier A (meets/beats parent, positive on CHECK and 2Y);
+    # research/workbench/wb_top30_1204/RESULTS.md. Block copied unchanged from the stub (only enabled false -> true); parent unchanged; twins apart.
+    enabled: true
+    type: lab
+    module: research/workbench/GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short/modules/GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2.py
+    context:
+    - qqq_fo
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1130
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short
+    workbench:
+      parent: GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short
+      round: WB-TOP30-1204
+      parts:
+      - window -> 1030-1130
+      date: '2026-12-04'
+      display_name: "Generated: Late-AM New-High Short (QQQ down) \u2014 WB2: window\
+        \ ends 30 min earlier (1130)"
+  GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1:
+    # SEATFILL-1204 (owner 2026-12-04 seat fill; from session 2026-12-07): Workbench copy of GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long (Graveyard), WB-TOP30-1204 Tier A (meets/beats parent, positive on CHECK and 2Y);
+    # research/workbench/wb_top30_1204/RESULTS.md. Block copied unchanged from the stub (only enabled false -> true); parent unchanged; twins apart.
+    enabled: true
+    type: lab
+    module: research/workbench/GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long/modules/GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1.py
+    context:
+    - qqq_fo
+    min_adv: 20000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long
+    workbench:
+      parent: GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long
+      round: WB-TOP30-1204
+      parts:
+      - qqq_fo > 0.3 -> 0.5
+      date: '2026-12-04'
+      display_name: "Generated: Late-AM Failed-Breakout Buy \u2014 WB1: tighten qqq_fo\
+        \ > 0.3 -> 0.5 (0.20)"
+  GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2:
+    # SEATFILL-1204 (owner 2026-12-04 seat fill; from session 2026-12-07): Workbench copy of GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long (Graveyard), WB-TOP30-1204 Tier A (meets/beats parent, positive on CHECK and 2Y);
+    # research/workbench/wb_top30_1204/RESULTS.md. Block copied unchanged from the stub (only enabled false -> true); parent unchanged; twins apart.
+    enabled: true
+    type: lab
+    module: research/workbench/GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long/modules/GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py
+    context:
+    - spy_fo
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long
+    workbench:
+      parent: GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long
+      round: WB-TOP30-1204
+      parts:
+      - 'new layer: fromOpen_atr <= -0.5'
+      date: '2026-12-04'
+      display_name: "Generated: Late-AM New-Low Buy (SPY up) \u2014 WB2: stretched\
+        \ from the open into the entry (short: up >= 0.5 ATR from open; long: down\
+        \ >= 0.5 ATR)"
+  GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short-PYR4W2:
+    # SEATFILL-1204 (owner 2026-12-04 seat fill; from session 2026-12-07): Testing admission (owner 2026-11-19) "debatable / derived from GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short" (parent Testing E);
+    # Project Pyramid round 4 W2 (research/pyramid_1124/round4_1204/REPORT.md); block copied unchanged from the stub (enabled false -> true); parent unchanged; twins apart.
+    enabled: true
+    type: lab
+    module: research/pyramid_1124/round4_1204/deploy/modules/GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short-PYR4W2.py
+    context:
+    - spy_fo
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    r_atr_frac: 0.5
+    geom: hold
+    tags:
+    - pyramid-r4
+    - debatable
+    - "parent:GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short"
+    pyramid:
+      round: PYR-R4-1204
+      config: W2
+      label: "debatable / derived from GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short"
+      parts:
+      - r_atr_frac 0.25 -> 0.5
+      - geom t1s1 -> hold
+      display_name: "BearDiv Weak-Tape Short (wide stop, hold to close) - Pyramid R4 copy"
+  GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short:
+    # SEATFILL-1204 (owner 2026-12-04 seat fill; from session 2026-12-07): GENX-FILL (owner 2026-12-04, one-time) generator pick, research/generator/genx_1205 batch03; short (GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261205-13-emadchg-hi-lunch-short.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: short
+        window: LUNCH
+        geom: t05s1
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.6
+        - - emaDiff_chg3
+          - '>='
+          - 0.05
+        - - rsi
+          - <=
+          - 22.0
+      key: 053fb1d08a3f5c00
+      screen:
+        train:
+          n: 456
+          exp_r: 0.0199
+          t: 0.49
+          win: 0.678
+          days: 112
+        valid:
+          n: 647
+          exp_r: 0.0216
+          t: 0.6
+          win: 0.686
+          days: 108
+        all:
+          n: 1103
+          exp_r: 0.0209
+          t: 0.77
+          win: 0.683
+          days: 220
+        per_day: 2.367
+        per_day_valid: 2.789
+        per_day_median60: 1.0
+        expected_live_per_day: 1.1
+        exp_up: 0.0467
+        exp_down: 0.0757
+        exp_flat: -0.0584
+        excess_train: 0.0906
+        excess_valid: 0.0937
+        tier1: true
+        score: 1.24
+        max_overlap: 0.5
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
   NM-ETF-late-dip-di-long-WB1:
     # Workbench copy of NM-ETF-late-dip-di-long (Primary), Mechanic 2026-11-16: + ret12 >= +0.5% (dip inside an up-hour);
     # research/workbench/NM-ETF-late-dip-di-long/RESULTS.md. owner 2026-11-16 ~22:05 ET "Yes to all 15 WB copies"; effective session 2026-11-17; parent unchanged.

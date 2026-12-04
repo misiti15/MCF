@@ -84,6 +84,8 @@ def test_map_moves_and_assignments_labels(monkeypatch):
     later |= l3
     fri1204 = {m.split(":")[0] for e in led if e.get("code") == "FRIDAY-1204"
                for m in e.get("moves", []) + e.get("retired", [])}   # Friday review 12-04 (from 12-07)
+    seatfill = {p.split(" -> ")[0] for e in led if str(e.get("code", "")).startswith("SEATFILL-")
+                for p in e.get("placements", [])}   # daily seat fills (owner 2026-12-04), from 12-07
     for r in moves:
         if r["setup"] in later:
             assert r["setup"] not in on[r["from_key"]], r["setup"]
@@ -105,6 +107,9 @@ def test_map_moves_and_assignments_labels(monkeypatch):
         or (asg["asof_session"] == "2026-12-03" and {c["setup"] for c in asg["last_change"]["changes"]} == later) \
         or (asg["asof_session"] >= "2026-12-07" and l3 <= {c["setup"] for c in asg["last_change"]["changes"]}) \
         or (asg["asof_session"] >= "2026-12-07" and {c["setup"] for c in asg["last_change"]["changes"]} <= fri1204) \
+        or (asg["asof_session"] >= "2026-12-07" and asg["last_change"]["changes"]    # a seat fill (SEATFILL-*): new setups or Gen graduates
+            and {c["setup"] for c in asg["last_change"]["changes"]} <= seatfill
+            and all(c["from"] in ([], ["gen"]) for c in asg["last_change"]["changes"])) \
         or (asg["asof_session"] >= "2026-12-03" and asg["last_change"]["changes"]    # a later weekly GEN batch (GEN2)
             and all(c["setup"].startswith("GEN-") and c["from"] == [] and c["to"] == ["gen"]
                     for c in asg["last_change"]["changes"]))

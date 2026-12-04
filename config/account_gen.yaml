@@ -51,7 +51,6 @@ live:
   - GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long   # SPOTLIGHT 2026-11-20..11-25 in place (Gen = least-populated arena account; 5 traded sessions / 11 trades (live, all accounts, to 11-19))
   - GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long
   - GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long
-  - GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short
   - GEN-POD1022-03-wt-bull-flag-bailout-S-long
   - GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short
   - GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long
@@ -3044,7 +3043,7 @@ strategies:
         overlap_with: CWT13-vwapstretch-z05-long
         n_tried_in_run: 3000
   GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short:
-    enabled: true
+    enabled: false   # moved to Testing E 2026-12-04 after the close (Gen graduate, SEATFILL-1204); from session 2026-12-07
     type: lab
     module: research/generator/modules/GEN-261023-06-rsi7-lo-lam-short.py
     context:
@@ -7651,6 +7650,207 @@ strategies:
         score: 0.11
         max_overlap: 0.224
         overlap_with: GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long
+        n_tried_in_run: 3000
+  GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short:
+    enabled: false   # GENX-FILL pick placed directly in Testing B (SEATFILL-1204, owner GENX-FILL 2026-12-04; from session 2026-12-07); listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261205-13-emadchg-hi-lunch-short.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: short
+        window: LUNCH
+        geom: t05s1
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.6
+        - - emaDiff_chg3
+          - '>='
+          - 0.05
+        - - rsi
+          - <=
+          - 22.0
+      key: 053fb1d08a3f5c00
+      screen:
+        train:
+          n: 456
+          exp_r: 0.0199
+          t: 0.49
+          win: 0.678
+          days: 112
+        valid:
+          n: 647
+          exp_r: 0.0216
+          t: 0.6
+          win: 0.686
+          days: 108
+        all:
+          n: 1103
+          exp_r: 0.0209
+          t: 0.77
+          win: 0.683
+          days: 220
+        per_day: 2.367
+        per_day_valid: 2.789
+        per_day_median60: 1.0
+        expected_live_per_day: 1.1
+        exp_up: 0.0467
+        exp_down: 0.0757
+        exp_flat: -0.0584
+        excess_train: 0.0906
+        excess_valid: 0.0937
+        tier1: true
+        score: 1.24
+        max_overlap: 0.5
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short:
+    enabled: false   # GENX-FILL pick placed directly in Testing E (SEATFILL-1204, owner GENX-FILL 2026-12-04; from session 2026-12-07); listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261205-23-rsi5-hi-pm-short.py
+    context:
+    - breadth_open
+    min_adv: 95000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: short
+        window: PM
+        geom: t1s1
+        min_adv: 95000000.0
+        conds:
+        - - bar_range_atr
+          - '>='
+          - 0.14
+        - - breadth_open
+          - <
+          - 0.35
+        - - day_vs_prev_range
+          - '>='
+          - 1.2
+        - - rsi5
+          - '>='
+          - 88.0
+      key: 46d669dff0e98325
+      screen:
+        train:
+          n: 1508
+          exp_r: 0.2235
+          t: 1.7
+          win: 0.649
+          days: 71
+        valid:
+          n: 776
+          exp_r: 0.1229
+          t: 1.2
+          win: 0.603
+          days: 46
+        all:
+          n: 2284
+          exp_r: 0.1893
+          t: 1.93
+          win: 0.634
+          days: 117
+        per_day: 4.901
+        per_day_valid: 3.345
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: null
+        exp_down: 0.1958
+        exp_flat: -0.0106
+        excess_train: 0.0642
+        excess_valid: 0.1006
+        tier1: true
+        score: 1.45
+        max_overlap: 0.298
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short:
+    enabled: false   # GENX-FILL pick placed directly in Testing E (SEATFILL-1204, owner GENX-FILL 2026-12-04; from session 2026-12-07); listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261205-03-beardiv-open-short.py
+    context:
+    - breadth
+    min_adv: 20000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: short
+        window: OPEN
+        geom: hold
+        min_adv: 20000000.0
+        conds:
+        - - bear_div
+          - ==
+          - 1.0
+        - - breadth
+          - <
+          - 0.3
+        - - ret3
+          - '>='
+          - 0.54
+      key: 725b25e4f777c4f0
+      screen:
+        train:
+          n: 604
+          exp_r: 0.0701
+          t: 0.43
+          win: 0.401
+          days: 54
+        valid:
+          n: 685
+          exp_r: 0.1094
+          t: 0.86
+          win: 0.419
+          days: 51
+        all:
+          n: 1289
+          exp_r: 0.091
+          t: 0.9
+          win: 0.41
+          days: 105
+        per_day: 2.766
+        per_day_valid: 2.953
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.5693
+        exp_down: 0.0828
+        exp_flat: -0.1292
+        excess_train: 0.03
+        excess_valid: 0.0871
+        tier1: true
+        score: 1.18
+        max_overlap: 0.35
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
         n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []
