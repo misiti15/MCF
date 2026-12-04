@@ -381,3 +381,23 @@ evidence. The seat fill's rule (a) "Workbench copies that passed" would place WB
 should be told about this review (Monday plan item 5).
 
 Educational only — not financial advice.
+
+### Addendum, 12-05: out-of-sample T2 bench of the 5 bench-positive live setups (Pyramid R5, lane T)
+Pre-registered in research/pyramid_1124/round5_1205/PREREG.md (commit c0a3f549f8) before any score. Engine: the
+WB-TOP30 pipeline, unchanged; it reproduces the 2Y LR8 numbers exactly. T2 = 2023-01-03..2024-09-13, with a 472-name
+rebuild using GET-only bars. Figures are T2 avg R per trade on LIVE-L (LR8 in brackets).
+
+| Setup | T2 n | T2 avg | Verdict |
+|---|---|---|---|
+| GEN-261023-06 (short) | 40 | −0.463 (−0.404), day t −1.78 | FAIL |
+| GEN-261023-02 (hold long) | 233 | +0.038 (+0.079); w/o best day −0.035, best day 188% | FAIL (one-day carried; breadth input from 472 names) |
+| GEN-261019-02 (long) | 106 | −0.160 (−0.103), t −2.32 | FAIL |
+| NM-ETF-late-dip-di-long | 239 (100 of 124 ETFs) | −0.103 (−0.028), gross ≈ 0, t −1.61 | FAIL |
+| NM-RWN5-WB3 (Mondays only) | 18 | −0.128 | FAIL (low power) |
+
+**Reading.**
+- The positive 2-year records of the GEN setups were in-sample, and they do not carry to 2023-24.
+- 0 of 5 hold. The readiness conclusion stands, now stronger:
+  - **No setup has both a clean live record and a positive out-of-sample bench.**
+  - Step 4 of the path to live is the binding constraint, not the calendar.
+- Monday-plan item 7 is answered: no current candidate would pass the step-4 bench.
