@@ -104,6 +104,7 @@ and every decision the owner answers is set to `answered` with the date and the 
 | LONG-SURVIVORS | REPORTS 5b: forward record of GEN-261020-09 and CWT14-failbrk-orl-p10-long-WB5 (research/forward/long_survivors/RULE.md) - one report | Claude | research/forward/long_survivors | after the 2026-12-28 close | scheduled (MCF Board 12-01) |
 | STAGE1-WEEKLY | REPORTS 5c / GOAL-STAGES: daily Stage-1 verdict line; weekly card on Fridays (`python research/forward/stage1/scorecard.py --week <date>`) | Claude | Friday routine | every Friday from 2026-12-04 | scheduled (MCF Board 12-01) |
 | TP1-B8-LOCKIN | TP1 guard shadow, B8 net-beta cap shadow and HOUSE-MONEY lock-in log (research/forward/tp1_guard, b8_netbeta, lockin): ONE score each | Claude | research/forward | at >= 20 sessions from 2026-12-02 (~2026-12-30) | scheduled (MCF Board 12-01) |
+| FR-PLAN-SYNC | GY foot race plan sync: the Graveyard trade run reads docs/live/footrace.json from the code branch. It went stale (11-30 plan), so 12-04 ran without a plan. The Friday review PR #299 (12-04) carries a plan for 12-07..12-09, so the code-branch copy needs a refresh at least every 3 sessions (next by the 12-09 close) | nightly loop | step 1d | 2026-12-09 | open |
 
 ## Closed
 

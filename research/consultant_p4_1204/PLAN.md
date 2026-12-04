@@ -33,3 +33,7 @@ items (rule 26) flagged with the prior result, not pursued without the owner.
 ## W4. Skeptic review of the Mechanic (research/workbench/wb_night_1204/) and Pyramid PM (round4_1204) at ~04:30 ET.
 
 ## W5. MONDAY_PLAN.md: ranked changes, owner-yes vs housekeeping.
+
+## Added 12-04 ~18:45 ET, before running it (post-hoc to W3 leak 1, 1 configuration)
+W3b: open-risk budget B = 4 applied ONLY to setups whose pile-up days (c20 definition) are net negative (`pile_r` < 0) on
+the non-GY Live record before that day (walk-forward); all others unchanged. Same windows and per-setup report as W3.
