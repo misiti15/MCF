@@ -1,0 +1,27 @@
+# GENX-FILL 2026-12-05 - Setup Generator one-time fill (owner GENX-FILL / GENX-MIX 2026-12-04)
+
+Each batch: `python -m mcf.research.generator run --date 2026-12-05 --n 5 --min-long 2 --apply --seed S --workers 2 --screen-workers 3` on origin/claude/intraday-trading-system-witis4 @ 55accc7d, default grammar / screen / ranking / pick rules (no re-tune, no filter). Batches chain in one worktree: batch k sees batches 1..k-1 in the registry and as prior GEN setups for overlap and family avoidance; ids continue GEN-261205-NN. Only the new strategy blocks, modules, run json, registry lines and setup_names entries are kept here (the full account_gen.yaml rewrite was discarded). Nothing is placed in any account by this run.
+
+Data source: 2-year screen (quick screen on the open history, costs in, first qualifying bar per symbol-day; train <= 2025-12, valid 2026-01..2026-10-07; locked block never read). NOT a tested edge. Educational only - not financial advice.
+
+| batch | seed | configs scored | rankable | tier-1 | picks | long / short | overlap not checked | peak PSS GB |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 20261205 | 3000 | 1934 | 12 | 5 | 2 / 3 | 18 | 8.55 |
+
+Totals: 1 batches, 3000 configurations scored, 12 tier-1 (counted per batch), 5 picks: 2 long / 3 short (60% short; aim ~60/40 short/long), 5 positive on both train and valid.
+
+Stop reason: in progress (after batch 1)
+
+## Picks
+
+| batch | id | side | window | geometry | train n | train exp R | valid n | valid exp R | tier1 | score | expected live/day | max overlap | overlap with |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long | long | MID | hold | 881 | 0.767 | 1222 | 0.0357 | yes | 0.62 | 0.55 | 0.278 | GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long |
+| 1 | GEN-261205-02-ORBfailUp-OPEN-SPYgt0p5-hold-long | long | OPEN | hold | 2187 | 0.2276 | 2378 | 0.0267 | yes | 0.5 | 0.0 | 0.467 | GEN-261021-07-VWAPxUp-ORBfailUp-AM-SPYgt0p5-hold-long |
+| 1 | GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short | short | OPEN | hold | 604 | 0.0701 | 685 | 0.1094 | yes | 1.18 | 0.0 | 0.35 | LD8-spy-dip030-breadthturn-spxl-holdtr-long |
+| 1 | GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short | short | LAM | holdtr | 1618 | 0.116 | 1609 | 0.1218 | yes | 1.1 | 0.0 | 0.432 | LD2-qqq-dip015-breadthturn-tqqq-t05s1-long |
+| 1 | GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short | short | LUNCH | hold | 950 | 0.1404 | 494 | 0.2412 | yes | 0.74 | 0.0 | 0.225 | LD2-qqq-dip015-breadthturn-tqqq-t05s1-long |
+
+Overlap not checked (non-lab setups, same list every batch): BEG-GNG-gap-and-go-long, BEG-ORB-orb15-inplay-stopOR, IDX1-qqq100-0955-TQQQ-hold, IDX1-qqq100-0955-TQQQ-trail, IDX2-spy075-0945-3x-trail, IDX3-spy075-0955-3x-trail, IDX5-spy050-0945-3x-trail, MF2-open-rsimidhi-flowsell, MF3-open-flowsell-rsi5hi, MF4-h40-open-flowsell, NS1-rsidip-rsi5pop-long, NS4-pm-vwap-reclaim-oversold-short, NS5-sma50-flush-oversold-long, SR-R10F-inplay-momentum-1100, SR-R9D-inplay-sectorstrength-1130, SR-R9F-inplay-momentum-vote, orb20_a, orb20_a-WB3
+
+Educational only - not financial advice.
