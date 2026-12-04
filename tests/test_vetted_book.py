@@ -107,3 +107,40 @@ def test_decision_links_point_to_research_branch(tmp_path):
     out = DR.fix_links(cards, "br", root=tmp_path)
     assert out[0]["link"] == DR.REPO_URL + "br/research/only_on_research.md"
     assert out[1]["link"] == "https://x" and out[2]["link"] == "README.md"
+
+
+# ---------------------------------------------------------------------- path-to-live contender bar (Virtual Primary book)
+def _contender_lots(extra=()):
+    """C: 16 regime-clean sessions x 4 lots, steady small wins with one red lot a day -> passes step 1 by 12-28.
+    D: same reps but one big day carries it (best-day share >= 50%) -> fails. E: a pre-ARENA record only -> never counts."""
+    days = pd.bdate_range("2026-12-02", periods=16).strftime("%Y-%m-%d")
+    rows = []
+    for k, d in enumerate(days):
+        rows += [("C", d, 0.9, "testing2", f"C{k}a", 1), ("C", d, 0.7, "testing2", f"C{k}b", 2),
+                 ("C", d, 0.5, "testing2", f"C{k}c", 3), ("C", d, -0.5 - 0.05 * (k % 3), "testing2", f"C{k}d", 4)]
+        big = 30.0 if k == 0 else -0.05
+        rows += [("D", d, big, "testinge", f"D{k}a", 5)] + [("D", d, 0.01, "testinge", f"D{k}{j}", 6 + j) for j in range(3)]
+    rows += [("E", d, 1.0, "testingd", f"E{k}", 9) for k, d in enumerate(pd.bdate_range("2026-10-01", periods=20).strftime("%Y-%m-%d"))]
+    return _lots(rows + list(extra))
+
+
+def test_contender_bar_regime_clean_and_one_day_check():
+    lots = _contender_lots()
+    assert VB.contender_picks(lots, "2026-12-21") == []                       # 13 sessions so far: below the 15-session bar
+    assert VB.contender_picks(lots, "2026-12-28") == ["C"]                    # 16 sessions, 64 trades: C passes, D is a 1-day record
+    tb = VB.contender_table(lots, "2026-12-28")
+    assert "E" not in tb.index                                                # pre-ARENA lots never count
+    assert tb.at["D", "best_share"] >= 0.5 and not tb.at["D", "passes"]
+    assert tb.at["C", "day_t"] >= 1.5 and tb.at["C", "shrunk"] > 0
+
+
+def test_contender_bar_in_build_and_control():
+    lots = _contender_lots([("C", "2026-12-28", 0.5, "testing2", "Cx", 1), ("D", "2026-12-28", -0.2, "testinge", "Dx", 2)])
+    doc = VB.build(lots, "2026-12-28", now="t")
+    c = doc["bars"][VB.CONTENDER]
+    assert c["kind"] == VB.CONTENDER and c["since"] == VB.ARENA
+    assert [w["week"] for w in c["weeks"]] == ["2026-12-28"]                  # weeks before the first contender are skipped
+    w = c["weeks"][0]
+    assert [m["setup"] for m in w["members"]] == ["C"] and w["week_r"] == 0.5
+    assert w["control"]["pool"] == 2 and 0 <= w["control"]["pctile"] <= 100
+    assert set(doc["bars"]) == {"30/15", "20/8", VB.CONTENDER}

@@ -33,6 +33,14 @@ DISCLAIMER = "Educational only — not financial advice."
 GRAVEYARD = "graveyard"
 BARS = {"30/15": {"trades": 30, "sessions": 15}, "20/8": {"trades": 20, "sessions": 8}}
 DEFAULT_BAR = "30/15"
+# Path-to-live step 1 + 2 (research/arena_1130/PLAN.md section 5, adopted with ARENA 2026-12-01): the "Contender" bar is
+# scored on the regime-clean record only (lots from ARENA on), and its weekly frozen group is the Virtual Primary book.
+ARENA = "2026-12-02"
+CONTENDER = "contender"
+CONTENDER_BAR = {"kind": CONTENDER, "trades": 60, "sessions": 15, "since": ARENA}
+SHRINK_N, SHRINK_PRIOR = 150, -0.10       # C3-BAR2 shrunk estimate n/(n+150)*avg + 150/(n+150)*(-0.10)
+PILE_MIN, PILE_MULT = 20, 3.0             # c20 pile-up day: lots > 20 and > 3 x the setup's median lots per day
+CONTROL_DRAWS, CONTROL_SEED = 200, 1130   # random-N control books (step 2: >= 95th percentile)
 
 
 def _r(v, nd=2):
@@ -94,6 +102,61 @@ def picks(lots: pd.DataFrame, monday: str, min_trades: int, min_sessions: int) -
     return list(ok.sort_values(["avg_r", "n"], ascending=[False, False], kind="mergesort").index)
 
 
+def contender_table(lots: pd.DataFrame, monday: str, since: str = ARENA) -> pd.DataFrame:
+    """Step-1 bar columns per setup on the regime-clean Live lots dated in [since, monday): n, sessions, avg_r,
+    exbest_avg_r, best_share, c10, r_ex_pile, shrunk, day_t and `passes` (every bar met). R under the -2R latch is the
+    live R itself from ARENA on (the per-setup stop runs in every scored account), so it is not re-simulated."""
+    x = lots[(lots["date"] >= since) & (lots["date"] < monday)]
+    if not len(x):
+        return pd.DataFrame(columns=["n", "sessions", "avg_r", "exbest_avg_r", "best_share", "c10", "r_ex_pile", "shrunk",
+                                     "day_t", "passes"])
+    x = x.sort_values(["setup", "date", "entry_time"], kind="mergesort")
+    b = record(x)
+    d = x.groupby(["setup", "date"])["r"].agg(["size", "sum"]).reset_index()
+    best = d.loc[d.groupby("setup")["sum"].idxmax()].set_index("setup")["sum"]
+    b["best_share"] = (best.reindex(b.index) / b["total_r"]).where(b["total_r"] > 0)
+    first10 = x[x.groupby(["setup", "date"]).cumcount() < 10].groupby("setup")["r"].agg(["size", "mean"])
+    b["c10"] = (first10["mean"] * first10["size"] / (first10["size"] + 20)).reindex(b.index)
+    med = d.groupby("setup")["size"].transform("median")
+    pile = (d["size"] > PILE_MIN) & (d["size"] > PILE_MULT * med)
+    b["r_ex_pile"] = d[~pile].groupby("setup")["sum"].sum().reindex(b.index).fillna(0.0)
+    b["shrunk"] = b["n"] / (b["n"] + SHRINK_N) * b["avg_r"] + SHRINK_N / (b["n"] + SHRINK_N) * SHRINK_PRIOR
+    g = d.groupby("setup")["sum"]
+    sd = g.std(ddof=1)
+    b["day_t"] = (g.mean() / (sd / np.sqrt(g.size()))).where((g.size() >= 3) & (sd > 0)).reindex(b.index)
+    bar = CONTENDER_BAR
+    b["passes"] = ((b["n"] >= bar["trades"]) & (b["sessions"] >= bar["sessions"]) & (b["avg_r"] > 0)
+                   & (b["exbest_avg_r"] > 0) & (b["best_share"] < 0.5) & (b["c10"] > 0) & (b["r_ex_pile"] > 0)
+                   & (b["shrunk"] > 0) & (b["day_t"] >= 1.5)).fillna(False).astype(bool)
+    return b
+
+
+def contender_picks(lots: pd.DataFrame, monday: str, since: str = ARENA) -> list[str]:
+    """Contenders frozen for the week of `monday`: every step-1 bar met on regime-clean lots before it; best shrunk first."""
+    b = contender_table(lots, monday, since)
+    if not len(b):
+        return []
+    ok = b[b["passes"]]
+    return list(ok.sort_values(["shrunk", "n"], ascending=[False, False], kind="mergesort").index)
+
+
+def random_control(lots: pd.DataFrame, monday: str, n: int, book_r: float, asof: str | None = None,
+                   since: str = ARENA, draws: int = CONTROL_DRAWS, seed: int = CONTROL_SEED) -> dict | None:
+    """Step-2 control: `draws` random books of `n` setups drawn from the setups that traded regime-clean before
+    `monday`, scored the same week; the book's percentile among them (fixed seed, reproducible)."""
+    pool = sorted(lots[(lots["date"] >= since) & (lots["date"] < monday)]["setup"].unique())
+    if n <= 0 or len(pool) < n:
+        return None
+    end = (pd.Timestamp(monday) + pd.Timedelta(days=6)).strftime("%Y-%m-%d")
+    if asof:
+        end = min(end, asof)
+    wk = lots[(lots["date"] >= monday) & (lots["date"] <= end)].groupby("setup")["r"].sum()
+    rng = np.random.default_rng(seed)
+    vals = np.array([wk.reindex(rng.choice(pool, size=n, replace=False)).fillna(0.0).sum() for _ in range(draws)])
+    return {"draws": int(draws), "pool": len(pool), "median_r": _r(float(np.median(vals))),
+            "p95_r": _r(float(np.percentile(vals, 95))), "pctile": _r(float((vals < book_r).mean() * 100), 1)}
+
+
 def score_week(lots: pd.DataFrame, members: list[str], monday: str, asof: str | None = None) -> dict:
     """The frozen group's Live lots in the week starting `monday` (through Sunday, capped at `asof`) as one book."""
     end = (pd.Timestamp(monday) + pd.Timedelta(days=6)).strftime("%Y-%m-%d")
@@ -131,7 +194,7 @@ def mondays(first: str, last: str) -> list[str]:
 def build(lots: pd.DataFrame, asof: str, ledger: list[dict] | None = None, now: str | None = None,
           bars: dict | None = None) -> dict:
     """docs/live/vetted_book.json from prepared lots (prepare()); weeks from the first Live week to `asof`'s week."""
-    bars = bars or BARS
+    bars = bars or {**BARS, CONTENDER: CONTENDER_BAR}
     lots = lots[lots["date"] <= asof] if len(lots) else lots
     weeks = mondays(str(lots["date"].min()), asof) if len(lots) else []
     try:
@@ -141,8 +204,11 @@ def build(lots: pd.DataFrame, asof: str, ledger: list[dict] | None = None, now: 
     out_bars = {}
     for key, b in bars.items():
         rows = []
+        is_c = b.get("kind") == CONTENDER
         for m in weeks:
-            mem = picks(lots, m, b["trades"], b["sessions"])
+            if is_c and m < b["since"]:
+                continue                                       # the contender record starts at ARENA
+            mem = contender_picks(lots, m, b["since"]) if is_c else picks(lots, m, b["trades"], b["sessions"])
             if not mem:
                 continue                                       # nothing vetted yet at that Monday
             prior = record(lots[lots["date"] < m]).reindex(mem)
@@ -157,6 +223,8 @@ def build(lots: pd.DataFrame, asof: str, ledger: list[dict] | None = None, now: 
                                 "week_trades": int(per.at[s, "size"]) if per is not None and s in per.index else 0,
                                 "week_r": _r(per.at[s, "sum"]) if per is not None and s in per.index else 0.0}
                                for s in mem]}
+            if is_c:
+                row["control"] = random_control(lots, m, len(mem), float(sc["week_r"] or 0.0), asof, b["since"])
             if rule_notes and ledger is not None:
                 row["rule_changes"] = rule_notes(ledger, m, fri, max_dates=3)["text"]
             rows.append(row)
@@ -173,12 +241,31 @@ def build(lots: pd.DataFrame, asof: str, ledger: list[dict] | None = None, now: 
             bi = int(np.argmax(all_days))
             cum["total_r_exbest_day"] = _r(all_days.sum() - all_days[bi])
         out_bars[key] = {"min_trades": b["trades"], "min_sessions": b["sessions"], "weeks": rows, "summary": cum}
+        if is_c:
+            nxt = mondays(asof, asof)[-1] if asof else None
+            nxt = (pd.Timestamp(nxt) + pd.Timedelta(days=7)).strftime("%Y-%m-%d") if nxt else None
+            tb = contender_table(lots, nxt, b["since"]) if nxt else pd.DataFrame()
+            near = tb.sort_values("shrunk", ascending=False).head(5) if len(tb) else tb
+            out_bars[key].update({
+                "kind": CONTENDER, "since": b["since"],
+                "rule": ("Path to live step 1 (research/arena_1130/PLAN.md section 5) on Live lots from ARENA (2026-12-02) "
+                         "on only: >= 15 traded sessions, >= 60 trades, avg R > 0, avg R w/o best day > 0, best-day share "
+                         "< 50%, C10 > 0, R w/o pile-up days > 0, C3-BAR2 shrunk estimate > 0, day t >= 1.5. The weekly "
+                         "frozen group is the step-2 Virtual Primary book; `control` = its percentile among random books "
+                         "of the same size (step 2 needs >= 95th)."),
+                "next_week": nxt, "contenders_now": int(tb["passes"].sum()) if len(tb) else 0,
+                "nearest": [{"setup": s2, "trades": int(r2["n"]), "sessions": int(r2["sessions"]), "avg_r": _r(r2["avg_r"], 3),
+                             "exbest_avg_r": _r(r2["exbest_avg_r"], 3), "best_share": _r(r2["best_share"], 2),
+                             "shrunk": _r(r2["shrunk"], 3), "day_t": _r(r2["day_t"], 2), "passes": bool(r2["passes"])}
+                            for s2, r2 in near.iterrows()]})
     now = now or pd.Timestamp.now(tz="America/New_York").strftime("%Y-%m-%d %H:%M ET")
     return {"title": "Vetted book",
             "source": "Live",
             "definition": ("Each Monday the setups passing the vetted bar on their Live record before that Monday are "
                            "frozen (bar 30/15: >= 30 trades and >= 15 traded sessions; bar 20/8: >= 20 trades and >= 8 "
-                           "sessions; both with total R > 0 and avg R without the best day > 0), then their Live trades "
+                           "sessions; both with total R > 0 and avg R without the best day > 0; bar contender: the "
+                           "path-to-live step-1 bar on the regime-clean record from ARENA 2026-12-02 = the Virtual "
+                           "Primary book), then their Live trades "
                            "that week are scored as one book. Every account except the Graveyard, LR8 R after costs, "
                            "identical signals once. A report, not an account: no orders, nothing changes."),
             "default_bar": DEFAULT_BAR, "asof": asof, "generated": now, "lots": int(len(lots)),
