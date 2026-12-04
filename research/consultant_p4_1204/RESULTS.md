@@ -22,7 +22,7 @@ result was seen.
 
 These matter most for the pile-up and stop numbers below.
 
-**Configurations tried tonight (consultant): 37.**
+**Configurations tried tonight (consultant): 44** (W3b 1 and the C10 / first-10 walk-forward 6 were added after the list below).
 - W1: 8 pre-registered + 2 baselines.
 - Persistence study: 15, post-hoc.
 - Step-1 check: 1.
@@ -103,6 +103,19 @@ setup's next-week avg R per lot (rank correlation):
 | 20/8 | 6 | −365.3 | 0 of 6 | −1.45 | — |
 
 Both books stay negative without the 11-23 week.
+
+**C10 ranking and the governed-cap view (post-hoc, 6 configs).** Each rule is scored two ways: as traded, and on only
+the first 10 lots per setup-day (the uniform governing cap from PILEUP-1130, the vetted book's "first 20 R" idea).
+| Rule | As traded R (avg) | First-10 R (avg) | First-10 w/o 11-25 | First-10 worst day |
+|---|---|---|---|---|
+| R0 (C20) | −291.6 (−0.219) | −109.5 (−0.152) | −80.0 (−0.117) | −29.5 |
+| R4 (C10 rank) | −266.0 (−0.218) | −106.9 (−0.155) | −81.6 (−0.124) | −28.7 |
+| R5 (C10 rank, no w/o-best filter) | −337.1 (−0.211) | −135.6 (−0.147) | −111.6 (−0.128) | −35.0 |
+
+- The cap removes the catastrophic days: worst day −199 → −29.5R. The 30/15 vetted book's first-20 R is −150R against
+  −322R as traded.
+- Per lot it stays negative (−0.12 to −0.16R). The rank change does nothing.
+- So pile-ups explain the size of the losses, not their sign.
 
 **Why selection on the past live record does not carry forward** (plain words):
 1. **The field is losing.**
@@ -206,6 +219,24 @@ normal −2R latch is kept. Configs: B = 2 / 4 / 6, plus a plain open-lot cap of
 - **Owner question, not applied.** A narrower variant worth one pre-registered test, if the owner wants it: the budget
   only for setups whose own pile-up days are net negative on records before the day (walk-forward, C20 `pile_r` < 0).
   That spares the pile-up winners.
+
+**W3b, the targeted variant (registered in PLAN.md before it ran; 1 config).** Budget B = 4 only for setups whose
+pile-up days were net negative on their record before that day (walk-forward; 39-59 setups flagged per day).
+| Window | ΔR | Lots cut | Setups better (R) | Setups worse (R) | Largest worsening | Worst day before → after | Median day before → after |
+|---|---|---|---|---|---|---|---|
+| ARENA 12-02..04 | **+43.2** | 251 | 12 (+70.6) | 7 (−27.3) | −7.8 (GEN-261021-04) | −87.6 → −37.9 | −14.8 → −26.5 (3 days only) |
+| 11-20..12-04 w/o 11-25 | **+118.0** | 1,343 | 23 (+222.3) | 21 (−104.3) | −17.4 | −125.3 → −93.6 | −35.5 → −30.2 |
+| 11-20..12-04 | +1,006.5 | 2,857 | 31 (+1,248.7) | 20 (−242.1) | −77.0 | −1,202.4 → −313.9 | −50.5 → −34.0 |
+
+**Reading.**
+- Far more targeted than the blanket budget: it cuts 3× fewer lots and spares the pile-up winners. GEN-261125-05 and
+  GEN-261022-05 are untouched.
+- Losses for the setups made worse are small, at most −17.4R without 11-25.
+- Caveat: since ARENA, RW7 alone is +50.1R of the +43.2R, and 21 of 44 changed setups were worse without 11-25. Part of
+  it is "RW7 should not pile up" (leak 2).
+
+**Status: owner question (guarded: caps).** Candidate for one testing-arena field test or a journal-only shadow first. It
+is not proposed for any change before the owner's yes.
 
 ### Leak 2: RW7 family (gap-down bounce early short)
 - Since 11-20: 456 lots, **−127.2R**. Since ARENA: RW7-FD −38.1R / 61 lots, RW7-FD-WB3 −22.2R / 41 lots; both live
