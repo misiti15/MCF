@@ -33,6 +33,7 @@ import numpy as np
 import pandas as pd
 
 from . import c20 as C20
+from . import winning_setups as WS
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "live" / "primary_candidates.json"
@@ -424,6 +425,7 @@ def build(trades: pd.DataFrame, assign: dict | None, day: str, ledger: list[dict
         "windows": wins, "rule_notes": notes, "groups": groups, "membership": membership, "setups": rows,
         "excluded": excl, "progress": progress(lots, n=int(n_default)),
         "account_sim": account_sim(trades, lots, day, members(el, 10), spy_close),
+        "winning": WS.build(lots, spy_close),
         "history_note": "Before 2026-12-02 Testing H was the Primary account and Testing G was On Deck (same Alpaca "
                         "accounts and journals): lots before 12-02 in those accounts ran under the old names and rules.",
         "disclaimer": DISCLAIMER}
