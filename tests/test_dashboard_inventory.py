@@ -40,6 +40,7 @@ IDS = [
     "tpd-card", "tpd-body",   # added 2026-11-12 (Total trades per day, all accounts)
     "skill-card", "skill-asof", "skill-body", "skill-rule",   # added 2026-11-18 (LEARN1 Model skill)
     "lb-rank", "lb-missed", "solo-card", "solo-asof", "solo-tab", "solo-more",   # added 2026-12-01 (MCF Board: C20, Solo vs SPY, TOP30)
+    "lb-new", "vb-card", "vb-sum", "vb-chart", "vb-tab", "vb-note",   # added 2026-12-04 (New this week, Vetted book)
 ]
 
 # card / section titles (h2 text; a title may gain extra words, never lose these). Owner 2026-12-02 (ARENA labels): titles
@@ -59,6 +60,7 @@ TITLES = [
     "Total trades per day (all accounts)",   # added 2026-11-12
     "Model skill (LEARN1)",   # added 2026-11-18
     "Solo vs SPY",   # added 2026-12-01 (owner SOLO-SHADOW)
+    "Vetted book — weekly forward check",   # added 2026-12-04
 ]
 
 # leaderboard COLS entries [key, header] and how many tables carry each (setup leaderboard + generated leaderboard)
@@ -82,6 +84,7 @@ COLS = Counter({
     # added 2026-12-01 (owner PILEUP = C20)
     '["c20", "C20 score"]': 1, '["pile_days", "Pile-up days"]': 1, '["pile_share", "Pile-up lot share"]': 1,
     '["r_ex_pile", "R w/o pile-up days"]': 1,
+    '["rank_c20", "C20 #"]': 1, '["rank_all", "Classic #"]': 1,   # added 2026-12-04 (classic view back)
 })
 
 # headers of the tables built in JS (table([...]) / head = [...]) and static <th> cells
@@ -133,6 +136,7 @@ SOURCES = [
     "../live/skill.json",   # added 2026-11-18 (LEARN1 Model skill)
     "../live/c20.json", "../live/solo_spy.json", "../live/missed_whatif.json",   # added 2026-12-01 (MCF Board)
     "../live/primary_candidates.json",   # added 2026-12-02 (Primary candidates)
+    "../live/new_setups.json", "../live/vetted_book.json",   # added 2026-12-04 (New this week, Vetted book)
 ]
 
 
@@ -217,7 +221,9 @@ def test_usability_strip_nav_and_collapse():
     assert 'try { localStorage.setItem("mcf.cards"' in HTML
     # + the monitor marks (owner 2026-10-27): this-browser marks until Claude adds them to docs/live/monitor.json
     assert 'try { return JSON.parse(localStorage.getItem(KEY)' in HTML and 'try { localStorage.setItem(KEY' in HTML
-    assert HTML.count("localStorage") == 4
+    # + the leaderboard's rank basis (owner 2026-12-04: the classic every-trade view is remembered in this browser)
+    assert 'try { const v = localStorage.getItem("mcf.lb.rank")' in HTML and 'try { localStorage.setItem("mcf.lb.rank"' in HTML
+    assert HTML.count("localStorage") == 6
     assert 'class="why"' in HTML and ".card.collapsed" in HTML
 
 
