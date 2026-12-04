@@ -1,0 +1,322 @@
+{
+ "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short": {
+  "fit_last": "2026-11-16",
+  "proven": true,
+  "copies": [
+   {
+    "id": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short-WB2",
+    "text": "target 1.0R -> 0.5R (stop 1R unchanged)",
+    "mechanism": "FIT-half live (6 sessions, 69 matched trades): 63 of 69 exit at the flatten; winners' MFE median 0.48R, losers' 0.10R. A late (14:00-15:00) fade rarely travels 1R before the close, so the 1R target is almost never reached and gains drift back by the flatten; a 0.5R target banks the typical move. Exit-only (proven parent: C3-WB rule 1).",
+    "spec": {
+     "parent": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "geom": "t05s1"
+    },
+    "wave": "W1-near",
+    "built_on": null
+   }
+  ]
+ },
+ "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD": {
+  "fit_last": "2026-11-06",
+  "proven": false,
+  "copies": [
+   {
+    "id": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB7",
+    "text": "WB6 (SPY from open <= 0) + QQQ from open > -1.0%",
+    "mechanism": "Builds on Tier B copy WB6 (CHECK -0.024 / 2Y -0.001). FIT-half live trades that pass WB6's gate (61): losers sit on washed-out index days (QQQ from open median -1.14% vs winners -0.54%): fading a gap-down pop when the index is already down >1% runs into afternoon short covering. Second change only; 2 changes vs parent.",
+    "spec": {
+     "parent": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ],
+      [
+       "qqq_fo",
+       ">",
+       -1.0
+      ]
+     ]
+    },
+    "wave": "W1-tierB",
+    "built_on": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB6"
+   }
+  ]
+ },
+ "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short": {
+  "fit_last": "2026-11-06",
+  "proven": false,
+  "copies": [
+   {
+    "id": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short-WB3",
+    "text": "WB1 (gap up only) + day range so far <= 0.8 daily ATR",
+    "mechanism": "Builds on Tier B copy WB1 (CHECK -0.192). FIT-half live (12 matched trades, thin): losers had used 0.91 daily ATR of range by entry vs 0.55 for winners - a morning breakdown short after the day's range is mostly spent has little room left (catalogue G:range, 2Y 3 of 4 improved). Small losing parent (80 live): WB1's gate + this one = the one threshold step + the WB1 gate (2 changes vs parent).",
+    "spec": {
+     "parent": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short",
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ],
+      [
+       "day_range_atr",
+       "<=",
+       0.8
+      ]
+     ]
+    },
+    "wave": "W1-tierB",
+    "built_on": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short-WB1"
+   }
+  ]
+ },
+ "GEN-261028-07-Z12ge1p6-Eff6le0p034-MID-SPYltm0p25-hold-short": {
+  "fit_last": "2026-11-17",
+  "proven": false,
+  "copies": [
+   {
+    "id": "GEN-261028-07-Z12ge1p6-Eff6le0p034-MID-SPYltm0p25-hold-short-WB4",
+    "text": "WB2 (R unit x1.25) + breadth < 0.5",
+    "mechanism": "Builds on Tier B copy WB2 (both legs negative). FIT-half live (10 matched): losers came with breadth 0.60 (most names up) vs 0.36 for winners - fading a midday spike while the broad tape is lifting fights the tide. Small losing parent (46 live): one gate step + WB2's exit change.",
+    "spec": {
+     "parent": "GEN-261028-07-Z12ge1p6-Eff6le0p034-MID-SPYltm0p25-hold-short",
+     "r_frac": 0.3125,
+     "gates": [
+      [
+       "breadth",
+       "<",
+       0.5
+      ]
+     ]
+    },
+    "wave": "W1-tierB",
+    "built_on": "GEN-261028-07-Z12ge1p6-Eff6le0p034-MID-SPYltm0p25-hold-short-WB2"
+   }
+  ]
+ },
+ "GEN-261022-08-EMAdChglem0p094-Flow3ge1-RVolDayle0p59-AM-SPYgt0p25-holdtr-short": {
+  "fit_last": "2026-11-10",
+  "proven": false,
+  "copies": [
+   {
+    "id": "GEN-261022-08-EMAdChglem0p094-Flow3ge1-RVolDayle0p59-AM-SPYgt0p25-holdtr-short-WB4",
+    "text": "QQQ from open < +1.0%",
+    "mechanism": "Graveyard promise parent. FIT-half live (53 matched): losers had QQQ from open median +1.35% vs +0.26% for winners - shorting weak names on an up day works until the index rips; a strong QQQ tape lifts them into the stop. Gate copy (GY-REVIEW: prefer gate copies).",
+    "spec": {
+     "parent": "GEN-261022-08-EMAdChglem0p094-Flow3ge1-RVolDayle0p59-AM-SPYgt0p25-holdtr-short",
+     "gates": [
+      [
+       "qqq_fo",
+       "<",
+       1.0
+      ]
+     ]
+    },
+    "wave": "W1-GY",
+    "built_on": null
+   }
+  ]
+ },
+ "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long": {
+  "fit_last": "2026-11-24",
+  "proven": false,
+  "copies": [
+   {
+    "id": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long-WB3",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+     "window": [
+      1300,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long": {
+  "fit_last": "2026-11-16",
+  "proven": true,
+  "copies": [
+   {
+    "id": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long-WB2",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+     "window": [
+      1300,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long": {
+  "fit_last": "2026-11-13",
+  "proven": false,
+  "copies": [
+   {
+    "id": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB4",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long",
+     "window": [
+      1400,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long": {
+  "fit_last": "2026-12-01",
+  "proven": false,
+  "copies": [
+   {
+    "id": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long-WB4",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+     "window": [
+      1300,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "NM-ETF-late-dip-di-long": {
+  "fit_last": "2026-11-12",
+  "proven": false,
+  "copies": [
+   {
+    "id": "NM-ETF-late-dip-di-long-WB7",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "NM-ETF-late-dip-di-long",
+     "window": [
+      1400,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long": {
+  "fit_last": "2026-11-18",
+  "proven": false,
+  "copies": [
+   {
+    "id": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB9",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long",
+     "window": [
+      1400,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "CWT05-flush-m05-v5-long": {
+  "fit_last": "2026-11-13",
+  "proven": false,
+  "copies": [
+   {
+    "id": "CWT05-flush-m05-v5-long-WB3",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "CWT05-flush-m05-v5-long",
+     "window": [
+      950,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "CWT12-flag-s1-long": {
+  "fit_last": "2026-11-06",
+  "proven": false,
+  "copies": [
+   {
+    "id": "CWT12-flag-s1-long-WB3",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "CWT12-flag-s1-long",
+     "window": [
+      950,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "GEN-261026-02-VolRatioge2-SMA20dlem0p58-BarsSinceLODle1-LATE-BRoplt0p35-t1s1-long": {
+  "fit_last": "2026-11-17",
+  "proven": false,
+  "copies": [
+   {
+    "id": "GEN-261026-02-VolRatioge2-SMA20dlem0p58-BarsSinceLODle1-LATE-BRoplt0p35-t1s1-long-WB4",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "GEN-261026-02-VolRatioge2-SMA20dlem0p58-BarsSinceLODle1-LATE-BRoplt0p35-t1s1-long",
+     "window": [
+      1400,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ },
+ "ST4-emadn-long-am-t1s05-FD": {
+  "fit_last": "2026-11-11",
+  "proven": false,
+  "copies": [
+   {
+    "id": "ST4-emadn-long-am-t1s05-FD-WB3",
+    "text": "LATE1430-L: no new long entries after 14:30 ET (window end -> 1430)",
+    "mechanism": "Generic timing remedy (not fitted to a setup): live LONG entries 14:30-15:00 since 11-20 lost -0.49R/lot (182 lots, -88.8R; consultant). Mechanism claimed: late longs are held to the 15:55 flatten through end-of-day selling with too little time to reach a target. Same change for every long parent; per-setup effect reported (Remedies rule). Not deployable for CWT12 (closed to new variants).",
+    "spec": {
+     "parent": "ST4-emadn-long-am-t1s05-FD",
+     "window": [
+      950,
+      1430
+     ]
+    },
+    "wave": "W1-LATE1430L",
+    "built_on": null
+   }
+  ]
+ }
+}
