@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import evalx as E
 SP = E.SP
 split = json.load(open(SP / "split.json"))
-tx = pd.read_pickle(SP.parent / "acct100k/tx.pkl")
+tx = pd.read_pickle(SP / "tx.pkl")  # journals run_id 1, all accounts, LR8 R, 10-09..12-03 (rebuilt 1204)
 out = SP / "diag"; out.mkdir(exist_ok=True)
 ctx = pd.concat([pd.read_parquet(p) for p in sorted((E.B.DATA / "context").glob("month=2026-1*.parquet"))] +
                 [pd.read_parquet(p) for p in sorted(SP.glob("ctx_new_month=*.parquet"))], ignore_index=True)

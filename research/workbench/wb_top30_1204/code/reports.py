@@ -6,10 +6,10 @@ import numpy as np, pandas as pd
 SP = Path(sys.argv[1]).resolve(); WT = Path(sys.argv[2]).resolve(); RES = json.load(open(sys.argv[3]))
 R = WT / "research/workbench/wb_top30_1204"
 PR = json.load(open(SP / "prereg.json")); S = json.load(open(SP / "screen.json")); split = json.load(open(SP / "split.json"))
-U = pd.read_csv(SP.parent / "wbx/top30_union.csv").set_index("setup")
-order = (SP / "order.txt").read_text().split()
+U = pd.DataFrame({"account": {p: v["account"] for p, v in json.load(open(SP / "blocks_live.json")).items()}})
+order = list(PR)  # priority order (prereg.json keeps the round order)
 blocks = json.load(open(SP / "blocks_live.json"))
-tx = pd.read_pickle(SP.parent / "acct100k/tx.pkl")
+tx = pd.read_pickle(SP / "tx.pkl")
 par = pd.read_csv(SP / "parity.csv")
 EXIT100 = [p for p in order if split[p]["live_all"]["n"] >= 100 and split[p]["live_all"]["avg"] < 0]
 CWT1214 = [p for p in order if p.startswith(("CWT12", "CWT14"))]

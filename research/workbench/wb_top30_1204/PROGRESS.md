@@ -24,3 +24,7 @@ Everything local was lost (data, frames, raw hits, partial scores; no verdict ha
 - Parent blocks: trunk 55accc7dfd config merged per account (MCF_ASOF 2026-12-04) -> blocks_live.json (58 parents).
 - pandas pinned < 3 (2.3.3) as the project range allows.
 Then: module parity (verify.py) for all 131 copies, CHECK + 2Y scoring (score.py, resumable per parent, 2 workers).
+- 2026-12-04 13:28 ET (coordinator GENX-FILL request): shared, git-ignored inputs in place in /home/user/MCF (never committed) —
+  research/history2y/data (frames 2024-10, 2025-03..2026-12-03 + context + daily.parquet; locked/ kept separate as before;
+  built 13:05-13:27 ET from bars downloaded 12:51-13:05 ET), research/bdi/cwt/test_b/data/headtail.parquet + rvol12.parquet
+  (prep.one via headtail_wrapper, 13:27 ET), research/bdi/earnings/data/earnings_yf.parquet (origin/research-data, 12:59 ET).
