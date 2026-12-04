@@ -7,7 +7,7 @@ sys.path.insert(0, WBT + "/code")
 pre = sys.argv[1]; spec = json.loads(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].startswith("{") else {}
 ALL = "--all" in sys.argv
 t = pd.read_pickle("/tmp/claude-0/s/804116598332/scratchpad/n1204/tx1204.pkl")
-split = json.load(open(WBT + "/split.json"))
+split = json.load(open("/tmp/claude-0/s/804116598332/scratchpad/n1204/sp/split.json"))
 g = t[t.setup.str.startswith(pre)].copy(); p = g.setup.value_counts().index[0]; g = g[g.setup == p]
 fl = split[p]["fit_last"]
 if not ALL:
@@ -15,7 +15,8 @@ if not ALL:
 et = pd.to_datetime(g.entry_time, utc=True).dt.tz_convert("America/New_York")
 m = et.dt.hour * 60 + et.dt.minute
 g["tod5"] = ((m // 5) * 5).map(lambda x: (x // 60) * 100 + x % 60)
-fs = sorted(glob.glob(WBT + "/raw/raw_2026-1*.parquet"))
+SPD = "/tmp/claude-0/s/804116598332/scratchpad/n1204/sp"
+fs = sorted(f for d in ("raw", "rawnew", "raw_gy") for f in glob.glob(f"{SPD}/{d}/raw_2026-1*.parquet"))
 H = pd.concat([pd.read_parquet(f) for f in fs]); H["setup"] = H.setup.astype(str); H = H[H.setup == p]
 # a live entry at minute m comes from the 5-min bar closing at or just before m
 H = H.sort_values("tod")
