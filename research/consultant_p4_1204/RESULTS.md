@@ -163,6 +163,21 @@ honest date for live money is about **mid-to-late March 2027**, and only if cont
 | 3 Real rehearsal | Full Primary size and rules in one paper account, ≥ 15 sessions: R/day > 0, w/o best day > 0, ≥ 3/4 green weeks, max DD < 20R, ≤ 1 halt, live − VP replay within ±0.03R/lot | Testing H (old Primary) last 20 sessions: Stage-1 card 20-session floor **−134.6R**; week of 11-30 −17.8R. ARENA 3 days (identical-signal basis): −10.0 / +11.2 / −13.0R. | **FAIL** | ~02-12 |
 | 4 Live funds | Rehearsal bar held 20 sessions; each member's 2-year bench positive on CHECK and T2 (LIVE-L costs); locked block scored once; owner's yes | — | **NOT REACHED** | ~03-12 at the soonest |
 
+**Live record and bench disagree.** The cross-check uses the 2-year bench already run tonight for 52 top-30 parents
+(research/workbench/wb_top30_1204/results.json; replay engine, LR8-basis costs, locked block not read):
+- **The one setup nearest step 1 on its live record fails step 4's bench.** CWT14-failbrk-orl-p10-long-WB5 is −0.029R
+  per trade on 15,511 bench trades (−445.6R, w/o best day −0.031). It belongs to the CWT14 family (−1,235R live in
+  Part 3).
+- Parents with a robust bench (2Y avg > 0, w/o best day > 0, best day < 50%):
+  - GEN-261023-06 +0.199, GEN-261023-02 +0.163, GEN-261019-02 +0.047.
+  - NM-ETF-late-dip-di-long +0.151 (day t 2.43).
+  - NM-RWN5-WB3 +0.302, on 123 trades only.
+  - **None of them has a robust live record yet.** NM-ETF's CHECK is −0.254 on 37 trades.
+  - The GEN setups were mined by the generator on the same 2-year history, so for them a positive 2Y bench is
+    in-sample. It is weak evidence; the T2 block (2023-24) would be the real test.
+- **Today no setup has both a clean live record and a positive out-of-sample bench.** That, more than the calendar, is
+  why live funds are far away.
+
 **The fastest legitimate path.** There is no shortcut that keeps the gate honest.
 1. Let the arena build regime-clean reps under one rulebook. Consistency over churn: no rule changes to the ARENA
    accounts mid-sample unless a fault forces one.
