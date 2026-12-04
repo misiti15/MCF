@@ -1,0 +1,19 @@
+{
+ "test": "INDEX 1204 - Primary as a rotating index of setups (owner 'INDEX test yes', 2026-12-04)",
+ "registered": "2026-12-04, before any variant was scored",
+ "data": "closed live lots 2026-10-06..2026-12-03, every account except the Graveyard, LR8 R after costs, identical signals once (lots1204.pkl / acct100k tx.pkl)",
+ "no_hindsight": "every review uses only lots dated BEFORE the review Monday; forward R = the basket's lots in the weeks until the next review",
+ "window": "common start = first Monday on which the walk-forward baseline (_wf_proven) has any setup; every book scored on the same sessions",
+ "grid": {
+  "level": ["contender", "winning_nofill", "winning_fill (Winning first, then Contenders to fill N)"],
+  "N": [5, 10, 15],
+  "rank": ["c20", "exbest_avg_r (avg R without best day)"],
+  "buffer": ["none", "enter rank <= ceil(N/2), stay while in pool and rank <= 2N"],
+  "rebalance": ["weekly", "every 2 weeks"],
+  "weighting": ["equal risk per trade", "per-setup daily cap: no new entry once that setup's closed R that day <= -2R (tested on weekly rebalance + C20 rank only)"]
+ },
+ "n_configs": "72 equal-risk + 18 capped = 90 index configs; baselines: every live setup, walk-forward top 5 / top 10 (C20, >=20 trades, exbest>0, weekly), SPY 100%, SPY at matched risk (vs_spy per book)",
+ "ranking_of_variants": "by total R after costs over the full window; the without-11-25 result shown next to every row and never used to pick",
+ "metrics": ["weeks", "trades", "total R", "avg R/trade", "avg R w/o best day", "green weeks", "worst week", "turnover per rebalance", "basket fill", "$100k at 0.5% / 1% (_sim_book, 4x BP)", "vs SPY at matched risk (winning_setups.vs_spy)", "all of it without 2026-11-25"],
+ "disclaimer": "Educational only — not financial advice."
+}
