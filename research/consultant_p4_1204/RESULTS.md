@@ -128,8 +128,126 @@ Both books stay negative without the 11-23 week.
   per-lot, top 10 lost −0.12 vs −0.19R/lot the next week).
 - Recommendation for the candidate card:
   - Keep R0 as the display rule (no churn).
-  - Add a **walk-forward line**: "picked from records through the prior day: R / avg / median day since 10-27". The
-    owner then sees the honest number next to the hindsight number. Housekeeping, reporting only.
+  - The card already has a weekly walk-forward block (`progress[].top`: picked from lots before each Monday). Week of
+    11-30: −2.6R over 251 trades, 3 of 5 green; week of 11-23: −239.4R.
+  - Lead the card's text with that walk-forward number next to the hindsight windows, so a positive hindsight number
+    is never read as the group's track record. Housekeeping, reporting only.
   - Do not adopt R1/R2 as the group rule: they empty the group.
 
 Code: `code/` (load.py builds the lot table; wf.py, persist.py). Outputs: `out/wf_days.csv`, `out/persist.csv`.
+
+---
+
+## W2. Live-funds readiness audit (gate = research/arena_1130/PLAN.md section 5)
+
+**Verdict: MCF is not ready for live funds and cannot be by Monday.** Step 1 of 4 has 0 setups passing. The earliest
+honest date for live money is about **mid-to-late March 2027**, and only if contenders appear on schedule.
+
+| Gate step | Bar | Where MCF stands (12-04) | Status | Earliest date |
+|---|---|---|---|---|
+| 1 Contender | ≥ 15 active days, ≥ 60 trades on the regime-clean (ARENA) record; avg R > 0; w/o best day > 0; best-day share < 50%; C10 > 0; R w/o pile-ups > 0; R under −2R latch > 0; shrunk > 0; day t ≥ 1.5; no FOOTRACE-EXIT | ARENA record = 3 sessions (max 3 active days for any setup). On the full live record (10-06..12-04, not regime-clean), 258 setups: 45 have ≥ 15 days; 34 also have ≥ 60 trades; 4 also have avg R > 0; **0** also have w/o best day > 0. Nearest: CWT14-failbrk-orl-p10-long-WB5 (286 tr, 12 days, avg +0.073, w/o best day +0.058, best day 41%, shrunk +0.014, day t 1.62), short only on days. | **FAIL (0 pass)** | Close of **12-22** (15th clean session) at the soonest |
+| 2 Virtual Primary book | 4 consecutive frozen weeks: R/day > 0, w/o best day > 0, best-day share < 50%, ≥ 3/4 green weeks, ≥ 95th pct of random-N control | Not built before tonight. The nearest proxy, vetted_book.json (30/15 and 20/8 bars, full record), was green in 1 of 4 and 0 of 6 weeks (−322R / −365R, day t −1.30 / −1.45). Shipped tonight: the "contender" bar (PR #300) = this book, with the control. | **NOT STARTED (no contenders)** | Weeks of 12-28, 01-04, 01-11, 01-18 → **~01-22** |
+| 3 Real rehearsal | Full Primary size and rules in one paper account, ≥ 15 sessions: R/day > 0, w/o best day > 0, ≥ 3/4 green weeks, max DD < 20R, ≤ 1 halt, live − VP replay within ±0.03R/lot | Testing H (old Primary) last 20 sessions: Stage-1 card 20-session floor **−134.6R**; week of 11-30 −17.8R. ARENA 3 days (identical-signal basis): −10.0 / +11.2 / −13.0R. | **FAIL** | ~02-12 |
+| 4 Live funds | Rehearsal bar held 20 sessions; each member's 2-year bench positive on CHECK and T2 (LIVE-L costs); locked block scored once; owner's yes | — | **NOT REACHED** | ~03-12 at the soonest |
+
+**The fastest legitimate path.** There is no shortcut that keeps the gate honest.
+1. Let the arena build regime-clean reps under one rulebook. Consistency over churn: no rule changes to the ARENA
+   accounts mid-sample unless a fault forces one.
+2. Make sure the step-2 book starts counting the first week a contender exists. Done tonight in PR #300, report only.
+3. Pre-run each likely contender's 2-year bench (CHECK + T2, LIVE-L costs) now, so step 4 is not the bottleneck.
+4. Fix operations (below) now, because steps 3-4 allow ≤ 1 halt and need a clean execution record.
+
+### Operational readiness, last 10 sessions (11-20..12-04)
+
+| Area | Finding | Live-funds grade |
+|---|---|---|
+| Session start | **2 late starts in the last 3 sessions.** 12-03: trade.yml started 09:59 ET through session-guard (GitHub cron silent from 21:21 ET 12-02 to ~11:00 ET 12-03); first entry 10:05 instead of 09:50 in every account; coverage 96.3% (99.3% without the outage). 12-04: started 09:43 ET **by the owner by hand**. The 08:40 / 09:05 / 09:35 Claude start guards fired (wake delivered) but their prompts call the retired `mcp__github__*` tools, so they cannot dispatch. Two gh-api tasks added 12-04 (09:21 start, hourly catch-up) are the working fallback; both fire into one long-lived session and wait if a turn is running. | **NOT READY**: a live account cannot depend on an owner's manual start |
+| GitHub cron reliability | Scheduled runs fire far less often than configured. Since 11-20: watchdog 0-2 scheduled runs/day against ~54 configured; it runs only through ~45 dispatches/day since 11-30, and had **no runs at all 11-20..11-27**. Trade cron runs land at 04:10, 06:14 and 22:02 ET. The session survives through handover dispatches (`mcf/execution/handover.py`). | Needs an external scheduler of record |
+| Flatten / phantom / mismatch | None in 10 sessions: hourly glitch checks show flatten_failed empty, 0 mismatches. Half-day 11-27 flatten clean. | OK |
+| Poll coverage | 12-02: Testing A 76% and Graveyard 78% of Testing H's polls (gaps 5.7 / 5.4 min at handovers, OPS-HANDOVER). 11-25: one 5.8-min gap (A). | Minor; handover gaps recur |
+| Data staleness | data_stale null at every hourly check. | OK |
+| Cost model (paper) | Entry fills vs decision ask/bid since 11-20 (11,170 lots): median 0.000R, mean −0.0001R (paper fills at the touch). Stop exits (3,643): median slip 0.037R (5.3 bps) against the LR8 allowance of max(2¢, 4 bps) ≈ 0.048R; booked LR8 cost 0.034R/lot. | OK for paper. **Unknown for real money**: paper fills at the quote with no queue or impact, so step 4's first trade confirmations must re-measure it. |
+| −2R per-setup stop | It stops new entries as designed: a simulation of the closed-R latch matches live since 12-02 within 10 lots. It does **not** bound a setup's day loss when many lots are open at once. Since 12-02, 44 of 200 setup-days ended below −2R, losing **−131.3R beyond −2R** (the whole arena lost −79R). Since LATCH-OPEN (12-03): 27 of 139, −67.3R beyond. Worst: RW7-FD-WB3 (Testing E) −18.2R on 32 lots 12-02; RW7-FD (Testing F) −17.3R 12-02 and −15.6R 12-03 (11 lots opened 10:45-10:51, none closed before 10:56). | **Design gap** (W3 leak 1) |
+| HALT-SCALE backstop / SHOCK-V | Neither fired 12-03 or 12-04. Testing E's −20R halt fired 12-02 (before HALT-SCALE). No test of the backstop under stress yet. | Untested |
+| Burst brake | Caps at 30 then pauses as designed: GEN-261125-05, 12-03, 30 entries 10:35-10:37, then none until 11:00. A rolling count by entry minute can show up to 45 in 10 min across two windows. | OK |
+
+---
+
+## W3. Top leaks by category, with remedies (Remedies rule: targeted, effect per setup)
+
+Data: non-Graveyard Live lots, LR8 R after costs. Windows: 11-20..12-04 (10 sessions), the same without 11-25, and
+ARENA 12-02..12-04 (3 sessions, small).
+
+### Leak 1: simultaneous-lot pile-ups overshoot the −2R per-setup stop (the biggest leak under today's rules)
+**Size.** Since ARENA, setup-days below −2R lost **−131.3R beyond the −2R line**, more than the arena's whole −79.0R.
+- The stop counts closed R (from 12-03, open R too). A setup that opens 6-12 lots of the same bet within minutes still
+  loses about 1R per lot when the move turns. Each lot is open before any closes.
+- Same mechanism: 11-25 (L3, pre-latch), RW7 on 12-02 / 12-03, GEN-261026-07 on 12-04 (9 shorts in 6 minutes).
+
+**Remedy tested: an "open-risk budget" per setup-day.** A new lot is taken only if closed R − open lots − 1 ≥ −B; the
+normal −2R latch is kept. Configs: B = 2 / 4 / 6, plus a plain open-lot cap of 3 / 5 / 8 / 12.
+
+| Window | Rule | ΔR | Lots cut | Setups better (R) | Setups worse (R) | Largest single worsening | Worst day before → after |
+|---|---|---|---|---|---|---|---|
+| ARENA 12-02..04 | B4 | **+30.0** | 753 | 28 (+127.4) | 26 (−97.4) | −31.2 (GEN-261125-05) | −87.6 → −20.3 |
+| ARENA | B2 | +41.5 | 1,002 | 41 (+164.3) | 33 (−122.8) | −31.3 | −87.6 → −19.2 |
+| ARENA | open-lot cap 5 | +29.3 | 649 | 22 (+111.7) | 23 (−82.4) | −32.4 | −87.6 → −21.8 |
+| 11-20..12-04 w/o 11-25 | B4 | +169.2 | 3,575 | 57 (+628.5) | 49 (−459.3) | −118.6 (GEN-261022-05) | −125.3 → −50.5 |
+| 11-20..12-04 w/o 11-25 | open-lot cap 5 | +138.4 | 3,139 | 52 (+563.6) | 41 (−425.2) | −117.4 | −125.3 → −49.5 |
+
+**Verdict: PARTIAL.**
+- Net positive in every window. Worst days are cut by 60-75%, and median days improve (−35.5 → −20.3R without 11-25).
+- It fails the "not so broad it hurts many" test: about 45% of changed setups get worse. It trades pile-up winners
+  (GEN-261022-05 +122R, GEN-261026-07, GEN-261125-05 +32.6R on 12-03) for pile-up losers (RW7, GEN-261027-06,
+  GEN-261019-04).
+- **Guardrail (rule 26, STOP2 / P8):** caps are on the "ask first" list. Prior results:
+  - Part 3 P8, research/consultant_p3/RESULTS.md: daily caps cut R 50-100%.
+  - PILEUP-1130, research/pileup_1130/REPORT.md: C10 scoring never worse than per-lot; no weighting predicts well.
+- **Owner question, not applied.** A narrower variant worth one pre-registered test, if the owner wants it: the budget
+  only for setups whose own pile-up days are net negative on records before the day (walk-forward, C20 `pile_r` < 0).
+  That spares the pile-up winners.
+
+### Leak 2: RW7 family (gap-down bounce early short)
+- Since 11-20: 456 lots, **−127.2R**. Since ARENA: RW7-FD −38.1R / 61 lots, RW7-FD-WB3 −22.2R / 41 lots; both live
+  (Testing F, Testing E).
+- Record 1,155 trades, w/o best day −0.117R, day t −0.94. FOOTRACE-EXIT (t ≤ −1.5) will not remove it on its own.
+- Remedy = the open decision RW7-REEVAL (card since 12-02). Effect: both RW7 setups only. Removing both since ARENA
+  = +60.2R; no other setup changes, apart from freed slots.
+- This is a Friday-review item. It is not a new rule.
+
+### Leak 3: time of day (late longs)
+- Long entries 14:30-15:00 ET since 11-20 without 11-25: 180 lots, −87.8R (−0.49R/lot). Longs 13:00-14:30: −0.20R/lot.
+- The Mechanic's check (wb_night_1204) shows it is a **weak-setup mix, not a time effect**:
+  - The biggest contributors lose at every hour: GEN-261026-02 −0.84R/lot before 14:30; CWT13-vwapstretch −1.11;
+    GEN-261022-06 −1.18.
+  - The long parents in the top 30 are mixed at 14:30+.
+- Remedy: none new. FOOTRACE-EXIT / RETIRE-R3 already cover those setups. A time cutoff would be broad and is not
+  supported.
+
+### Leak 4: day type (SPY), hindsight labels, descriptive only
+10-27..12-04, 28 sessions:
+| Day type | Side | Lots | R | R/lot |
+|---|---|---|---|---|
+| Bear | longs | 3,223 | −1,040.4 | −0.323 |
+| Bear | shorts | — | — | +0.081 |
+| Bull | shorts | 2,961 | −1,700.3 | −0.574 |
+| Bull (w/o 11-25) | shorts | — | — | −0.303 |
+| Quiet | shorts | — | — | −0.268 |
+| Quiet | longs | — | — | −0.107 |
+
+- Hindsight labels cannot be traded.
+- The decision-time version is the Compass gate (journal-only, frozen RULE.md): 9 scored sessions, 2,862 blocked lots,
+  −753.9R; 6 sessions left to the 15-session score.
+- Remedy: none new. Let the frozen forward test finish (consistency over churn). Day-type switches are also on the
+  guardrail list.
+
+### Leak 5: side and account
+- Shorts −0.254R/lot against longs −0.109 since 11-20. Since ARENA: shorts −0.116, longs +0.025.
+- Since ARENA by account: Testing E −38.1R, F −31.5R, A −24.5R; Gen +40.8R.
+- These are setup-mix effects. There is no account-level remedy. The −131R pile-up overshoot (leak 1) is the common
+  thread in E and F (RW7).
+
+### What is NOT leaking
+- Execution: entry slip ≈ 0 on paper; stop slip within the model.
+- Flattens, mismatches and data staleness: clean for 10 sessions.
+- Costs: the LR8 basis is close to measured.
