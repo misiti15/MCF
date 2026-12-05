@@ -1,0 +1,466 @@
+{
+ "GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long": {
+  "role": "promise",
+  "fit_last": "2026-11-09",
+  "proven": false,
+  "parent_fit": {
+   "n": 24,
+   "days": 4,
+   "avg": -0.2298,
+   "total": -5.52,
+   "wo": -0.4373,
+   "worst": -5.96,
+   "win": 0.417,
+   "best_share": null
+  },
+  "n_configs": 36,
+  "combo_screened": true,
+  "combo_kept": false,
+  "copies": [
+   {
+    "id": "GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long-WB1",
+    "pid": "G-atr_d_pct-20%",
+    "text": "tighten atr_d_pct >= 3.6 -> 4.32 (20%)",
+    "spec": {
+     "parent": "GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long",
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       4.32
+      ]
+     ]
+    },
+    "fit": {
+     "n": 18,
+     "days": 4,
+     "avg": 0.0557,
+     "total": 1.0,
+     "wo": -0.1286,
+     "worst": -2.17,
+     "win": 0.556,
+     "best_share": 2.92
+    },
+    "parts": [
+     "G-atr_d_pct-20%"
+    ],
+    "display_name": "Generated: Opening VWAP Cross-Up Buy \u2014 WB1: tighten atr_d_pct >= 3.6 -> 4.32 (20%)"
+   },
+   {
+    "id": "GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long-WB2",
+    "pid": "G-breadth-0.10",
+    "text": "tighten breadth > 0.7 -> 0.8 (0.10)",
+    "spec": {
+     "parent": "GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long",
+     "gates": [
+      [
+       "breadth",
+       ">",
+       0.7999999999999999
+      ]
+     ]
+    },
+    "fit": {
+     "n": 12,
+     "days": 2,
+     "avg": 0.1143,
+     "total": 1.37,
+     "wo": -0.3123,
+     "worst": -2.5,
+     "win": 0.583,
+     "best_share": 2.82
+    },
+    "parts": [
+     "G-breadth-0.10"
+    ],
+    "display_name": "Generated: Opening VWAP Cross-Up Buy \u2014 WB2: tighten breadth > 0.7 -> 0.8 (0.10)"
+   }
+  ],
+  "name": "Generated: Opening VWAP Cross-Up Buy"
+ },
+ "MF1-945-flowsell-vwapup": {
+  "role": "promise",
+  "fit_last": "2026-10-29",
+  "proven": false,
+  "parent_fit": {
+   "n": 18,
+   "days": 9,
+   "avg": 0.0397,
+   "total": 0.71,
+   "wo": -0.1978,
+   "worst": -3.59,
+   "win": 0.389,
+   "best_share": 5.43
+  },
+  "n_configs": 30,
+  "combo_screened": true,
+  "combo_kept": false,
+  "copies": [
+   {
+    "id": "MF1-945-flowsell-vwapup-WB1",
+    "pid": "G-notfri",
+    "text": "no Friday entries",
+    "spec": {
+     "parent": "MF1-945-flowsell-vwapup",
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "fit": {
+     "n": 13,
+     "days": 7,
+     "avg": 0.2769,
+     "total": 3.6,
+     "wo": -0.0253,
+     "worst": -2.15,
+     "win": 0.462,
+     "best_share": 1.08
+    },
+    "parts": [
+     "G-notfri"
+    ],
+    "display_name": "Early Sellers Above VWAP (09:50-10:30) \u2014 WB1: no Friday entries"
+   },
+   {
+    "id": "MF1-945-flowsell-vwapup-WB2",
+    "pid": "G-atr-hi",
+    "text": "daily ATR >= 2% of price (skip the slow names)",
+    "spec": {
+     "parent": "MF1-945-flowsell-vwapup",
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 16,
+     "days": 9,
+     "avg": 0.1968,
+     "total": 3.15,
+     "wo": -0.0521,
+     "worst": -2.35,
+     "win": 0.438,
+     "best_share": 1.23
+    },
+    "parts": [
+     "G-atr-hi"
+    ],
+    "display_name": "Early Sellers Above VWAP (09:50-10:30) \u2014 WB2: daily ATR >= 2% of price (skip the slow names)"
+   }
+  ],
+  "name": "Early Sellers Above VWAP (09:50-10:30)"
+ },
+ "GEN-261020-07-RSIslopege19-LowWickge0p33-ATRdge4p4-AM-BRvwgt0p7-hold-long": {
+  "role": "archive",
+  "fit_last": "2026-11-09",
+  "proven": false,
+  "parent_fit": {
+   "n": 239,
+   "days": 7,
+   "avg": -0.4289,
+   "total": -102.5,
+   "wo": -0.689,
+   "worst": -57.0,
+   "win": 0.243,
+   "best_share": null
+  },
+  "n_configs": 38,
+  "combo_screened": true,
+  "combo_kept": false,
+  "copies": [
+   {
+    "id": "GEN-261020-07-RSIslopege19-LowWickge0p33-ATRdge4p4-AM-BRvwgt0p7-hold-long-WB1",
+    "pid": "G-spy-strong",
+    "text": "SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)",
+    "spec": {
+     "parent": "GEN-261020-07-RSIslopege19-LowWickge0p33-ATRdge4p4-AM-BRvwgt0p7-hold-long",
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.3
+      ]
+     ]
+    },
+    "fit": {
+     "n": 162,
+     "days": 6,
+     "avg": -0.2713,
+     "total": -43.95,
+     "wo": -0.6416,
+     "worst": -40.29,
+     "win": 0.309,
+     "best_share": null
+    },
+    "parts": [
+     "G-spy-strong"
+    ],
+    "display_name": "Generated: Morning RSI-Slope Buy \u2014 WB1: SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)"
+   },
+   {
+    "id": "GEN-261020-07-RSIslopege19-LowWickge0p33-ATRdge4p4-AM-BRvwgt0p7-hold-long-WB2",
+    "pid": "G-qqq-with",
+    "text": "QQQ from open on the trade's side",
+    "spec": {
+     "parent": "GEN-261020-07-RSIslopege19-LowWickge0p33-ATRdge4p4-AM-BRvwgt0p7-hold-long",
+     "gates": [
+      [
+       "qqq_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 169,
+     "days": 6,
+     "avg": -0.2864,
+     "total": -48.4,
+     "wo": -0.6414,
+     "worst": -41.4,
+     "win": 0.302,
+     "best_share": null
+    },
+    "parts": [
+     "G-qqq-with"
+    ],
+    "display_name": "Generated: Morning RSI-Slope Buy \u2014 WB2: QQQ from open on the trade's side"
+   }
+  ],
+  "name": "Generated: Morning RSI-Slope Buy"
+ },
+ "CWT14-failbrk-orl-p05-long": {
+  "role": "archive",
+  "fit_last": "2026-11-03",
+  "proven": false,
+  "parent_fit": {
+   "n": 2108,
+   "days": 17,
+   "avg": -0.0422,
+   "total": -89.04,
+   "wo": -0.0666,
+   "worst": -45.78,
+   "win": 0.653,
+   "best_share": null
+  },
+  "n_configs": 33,
+  "combo_screened": true,
+  "combo_kept": false,
+  "copies": [
+   {
+    "id": "CWT14-failbrk-orl-p05-long-WB1",
+    "pid": "G-gapdir-with",
+    "text": "gap on the trade's side (short: gap down; long: gap up)",
+    "spec": {
+     "parent": "CWT14-failbrk-orl-p05-long",
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 1349,
+     "days": 17,
+     "avg": 0.0201,
+     "total": 27.13,
+     "wo": -0.0094,
+     "worst": -17.94,
+     "win": 0.692,
+     "best_share": 1.41
+    },
+    "parts": [
+     "G-gapdir-with"
+    ],
+    "display_name": "Failed Opening-Range-Low Break Long (0.05 ATR) \u2014 WB1: gap on the trade's side (short: gap down; long: gap up)"
+   },
+   {
+    "id": "CWT14-failbrk-orl-p05-long-WB2",
+    "pid": "E-geom-t1s1",
+    "text": "exit geometry t05s1 -> t1s1 (1R target / 1R stop)",
+    "spec": {
+     "parent": "CWT14-failbrk-orl-p05-long",
+     "geom": "t1s1"
+    },
+    "fit": {
+     "n": 1678,
+     "days": 17,
+     "avg": 0.016,
+     "total": 26.93,
+     "wo": -0.01,
+     "worst": -26.56,
+     "win": 0.532,
+     "best_share": 1.54
+    },
+    "parts": [
+     "E-geom-t1s1"
+    ],
+    "display_name": "Failed Opening-Range-Low Break Long (0.05 ATR) \u2014 WB2: exit geometry t05s1 -> t1s1 (1R target / 1R stop)"
+   }
+  ],
+  "name": "Failed Opening-Range-Low Break Long (0.05 ATR)"
+ },
+ "heat_fade_short-FD": {
+  "role": "archive",
+  "fit_last": "2026-11-02",
+  "proven": false,
+  "parent_fit": {
+   "n": 1198,
+   "days": 16,
+   "avg": -0.0446,
+   "total": -53.49,
+   "wo": -0.1011,
+   "worst": -25.72,
+   "win": 0.49,
+   "best_share": null
+  },
+  "n_configs": 33,
+  "combo_screened": true,
+  "combo_kept": false,
+  "copies": [
+   {
+    "id": "heat_fade_short-FD-WB1",
+    "pid": "G-adv2x",
+    "text": "liquidity floor (min_adv) -> 250M",
+    "spec": {
+     "parent": "heat_fade_short-FD",
+     "min_adv": 250000000.0
+    },
+    "fit": {
+     "n": 979,
+     "days": 16,
+     "avg": 0.0207,
+     "total": 20.26,
+     "wo": -0.027,
+     "worst": -24.54,
+     "win": 0.521,
+     "best_share": 2.21
+    },
+    "parts": [
+     "G-adv2x"
+    ],
+    "display_name": "Morning Bounce Fade (all day) \u2014 WB1: liquidity floor (min_adv) -> 250M"
+   },
+   {
+    "id": "heat_fade_short-FD-WB2",
+    "pid": "G-gapdir-with",
+    "text": "gap on the trade's side (short: gap down; long: gap up)",
+    "spec": {
+     "parent": "heat_fade_short-FD",
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 576,
+     "days": 16,
+     "avg": 0.0227,
+     "total": 13.05,
+     "wo": -0.0435,
+     "worst": -13.54,
+     "win": 0.524,
+     "best_share": 2.77
+    },
+    "parts": [
+     "G-gapdir-with"
+    ],
+    "display_name": "Morning Bounce Fade (all day) \u2014 WB2: gap on the trade's side (short: gap down; long: gap up)"
+   }
+  ],
+  "name": "Morning Bounce Fade (all day)"
+ },
+ "CWT14-failbrk-pdl-p05-R2A-short": {
+  "role": "archive",
+  "fit_last": "2026-11-19",
+  "proven": false,
+  "parent_fit": {
+   "n": 551,
+   "days": 6,
+   "avg": 0.0242,
+   "total": 13.34,
+   "wo": -0.0215,
+   "worst": -5.16,
+   "win": 0.742,
+   "best_share": 1.59
+  },
+  "n_configs": 29,
+  "combo_screened": true,
+  "combo_kept": false,
+  "copies": [
+   {
+    "id": "CWT14-failbrk-pdl-p05-R2A-short-WB1",
+    "pid": "G-spy-strong",
+    "text": "SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)",
+    "spec": {
+     "parent": "CWT14-failbrk-pdl-p05-R2A-short",
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       -0.3
+      ]
+     ]
+    },
+    "fit": {
+     "n": 284,
+     "days": 2,
+     "avg": 0.0518,
+     "total": 14.72,
+     "wo": -0.0169,
+     "worst": -2.2,
+     "win": 0.761,
+     "best_share": 1.15
+    },
+    "parts": [
+     "G-spy-strong"
+    ],
+    "display_name": "Failed Prior-Day-Low Break Short (SPY-range regime) \u2014 WB1: SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)"
+   },
+   {
+    "id": "CWT14-failbrk-pdl-p05-R2A-short-WB2",
+    "pid": "G-spy-with",
+    "text": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "spec": {
+     "parent": "CWT14-failbrk-pdl-p05-R2A-short",
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 319,
+     "days": 3,
+     "avg": 0.0518,
+     "total": 16.54,
+     "wo": -0.0204,
+     "worst": -2.2,
+     "win": 0.768,
+     "best_share": 1.18
+    },
+    "parts": [
+     "G-spy-with"
+    ],
+    "display_name": "Failed Prior-Day-Low Break Short (SPY-range regime) \u2014 WB2: SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)"
+   }
+  ],
+  "name": "Failed Prior-Day-Low Break Short (SPY-range regime)"
+ }
+}
