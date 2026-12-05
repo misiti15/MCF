@@ -1,0 +1,29 @@
+P1 TRAIL-LATCH on live journals 2026-11-12..2026-12-04 (run 1, LR8 basis, 9 accounts, no Graveyard); 13009 trades, 214 setups, 16 sessions
+
+P1a (peak >= 3.0R, fall 2R): fired on 8 setup-days, removed 75 lots = 0.6% of all lots
+  effect total +4.7R | half 1 (to 11-24) +3.0 | half 2 (11-25..12-04) +1.7 | w/o best day +1.2 (best day 2026-11-12 +3.5)
+  vs random same-day removal of the same count: random mean +5.0R; median setup-day percentile 0.63
+  setups better 3 (+7.5R) / worse 3 (-2.8R, worst -2.2R RW7-gapdn-bounce-early-short-FD)
+  this week only (11-30..12-04): +2.1R on 2 setup-days
+  by account: Testing A +2.5, Testing C +2.3, Testing D +2.6, Testing E -0.4, Testing F -2.2, Testing H -0.2
+
+P1b (peak >= 2.0R, fall half the peak): fired on 15 setup-days, removed 189 lots = 1.5% of all lots
+  effect total -8.0R | half 1 (to 11-24) -14.8 | half 2 (11-25..12-04) +6.8 | w/o best day -15.6 (best day 2026-11-25 +7.5)
+  vs random same-day removal of the same count: random mean -2.6R; median setup-day percentile 0.36
+  setups better 5 (+14.3R) / worse 4 (-22.3R, worst -18.7R RW7-gapdn-bounce-early-short-FD)
+  this week only (11-30..12-04): -0.8R on 4 setup-days
+  by account: Testing A +1.0, Testing C +10.2, Testing D +1.7, Testing E -0.5, Testing F -21.1, Testing H +0.8
+
+Existing rules, week 11-30..12-04, corrected what-if of the signals they blocked (unfillable dropped, first per name-day, spread + 0.05R haircut; positive = the rule cost R, negative = it saved R):
+  Setup Generator  latch -2R  raw  116 sig    +4.7R -> corrected  110    +1.5R (closed-only latch 11-30..12-02 +0.0R; closed+open 12-03..12-04 +1.5R)
+  Testing A        latch -2R  raw  168 sig   +66.9R -> corrected   47    +2.4R (closed-only latch 11-30..12-02 -2.6R; closed+open 12-03..12-04 +5.0R)
+  Testing B        latch -2R  raw    2 sig    +2.0R -> corrected    2    +1.9R (closed-only latch 11-30..12-02 +0.0R; closed+open 12-03..12-04 +1.9R)
+  Testing C        latch -2R  raw   85 sig   +36.5R -> corrected   80   +29.7R (closed-only latch 11-30..12-02 +0.0R; closed+open 12-03..12-04 +29.7R)
+  Testing D        latch -2R  raw  170 sig   +56.1R -> corrected   74    +0.4R (closed-only latch 11-30..12-02 +0.0R; closed+open 12-03..12-04 +0.4R)
+  Testing E        latch -2R  raw  104 sig   +14.0R -> corrected   89    +8.6R (closed-only latch 11-30..12-02 +0.8R; closed+open 12-03..12-04 +7.8R)
+  Testing F        latch -2R  raw  155 sig   -14.4R -> corrected  155   -22.2R (closed-only latch 11-30..12-02 +0.8R; closed+open 12-03..12-04 -23.0R)
+  Testing G        latch -2R  raw    7 sig    +1.0R -> corrected    7    +0.7R (closed-only latch 11-30..12-02 +0.7R; closed+open 12-03..12-04 +0.0R)
+  Testing H        latch -2R  raw  208 sig   +75.9R -> corrected   70    +5.1R (closed-only latch 11-30..12-02 +1.5R; closed+open 12-03..12-04 +3.6R)
+  twin cap rows this week: 0
+
+Educational only - not financial advice.
