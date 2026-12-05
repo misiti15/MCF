@@ -401,3 +401,36 @@ rebuild using GET-only bars. Figures are T2 avg R per trade on LIVE-L (LR8 in br
   - **No setup has both a clean live record and a positive out-of-sample bench.**
   - Step 4 of the path to live is the binding constraint, not the calendar.
 - Monday-plan item 7 is answered: no current candidate would pass the step-4 bench.
+
+### Addendum 2, 12-05: whole WB-TOP30 roster on two clean windows (Pyramid R5, lane 6)
+Pre-registered in PREREG_ADD2 and pushed before scoring. The pipeline and testing book were the same as
+in lane T, and LIVE-L decides. Two clean windows:
+- **T2:** 2023-01..2024-09.
+- **T3:** 2021-01..2022-12. This is a new GET-only rebuild that no earlier round has seen.
+
+Output: research/pyramid_1124/round5_1205/out/lane6_roster.json.
+
+| Measure | Result |
+|---|---|
+| Positive on both windows | **0 of 58** |
+| Positive on T2 / T3 | 5 and 8 of 58 (on the LR8 cost basis: 14 and 17) |
+| Mean avg R per trade | T2 −0.133, T3 −0.091 |
+| Best setup, both windows pooled | GEN-261026-02, +0.017 (t 0.18) |
+
+**Why: there is no edge before costs, so the costs are not the main problem.**
+- Out of sample, gross R is about zero in every price bucket and every stop-width quintile (+0.00 to +0.04R).
+- LIVE-L costs on the same trades are 0.08 to 0.18R.
+- On T1, which is in-sample for the GEN setups, gross R is +0.09 to +0.19R.
+- Lane 2 tried a 2× wider stop with hold to the close on 12 parents:
+  - Cost in R fell about 35%.
+  - Gross R fell about 50%.
+  - The edges come early in the trade, so holding longer does not help.
+- BearDiv W2 fails T3: −0.265 per trade, t −2.77. It is not seated.
+
+**Consultant review.**
+- The plan was registered before scoring, the locked block was not read, and 58 configurations were counted.
+- The outcome is 0 finalists. The result agrees with lane T.
+- For path-to-live step 4: with T3 added, no current roster setup has a positive out-of-sample bench.
+- **The next research should look for new sources of edge (new mechanisms), not cheaper execution.**
+
+Educational only — not financial advice.
