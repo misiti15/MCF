@@ -18,7 +18,7 @@ sys.path.insert(0, str(REPO))
 from mcf.research.generator.spec import CONTEXT, WINDOWS, Spec, setup_name, what  # noqa: E402
 
 N_CAND, N_FINAL, OVL = 60, 40, 0.60
-TSTAR = 4.03   # combined N = 20,128 (PREREG_ADD3)
+TSTAR = 4.04   # combined N = 20,128 (PREREG_ADD3; 4.0397)
 TAG = os.environ.get("RM_TAG", "RM1205")
 SESS = {"T3": 503, "T2": 427}
 
