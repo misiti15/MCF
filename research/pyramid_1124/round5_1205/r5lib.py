@@ -14,6 +14,7 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent
 WBT = Path(os.environ.setdefault("WBT", "/tmp/claude-0/s/804116598332/scratchpad/wbt"))
 T2 = Path(os.environ.get("R5_T2", "/tmp/claude-0/s/804116598332/scratchpad/t2r5"))
+T3 = Path(os.environ.get("R5_T3", "/tmp/claude-0/s/804116598332/scratchpad/t3r5"))  # addendum 1: 2021-01-04..2022-12-30
 sys.path.insert(0, str(HERE.parents[1] / "workbench/wb_top30_1204/code"))
 sys.path.insert(0, str(HERE.parent / "round4_1204"))
 import wbcore as W  # noqa: E402
@@ -36,13 +37,13 @@ def add_extra(blocks: dict):
 
 def split_of(d):
     d = pd.Series(np.asarray(d).astype(str))
-    return np.select([(d >= "2023-01-03") & (d <= "2024-09-13"), (d >= "2024-10-01") & (d <= "2024-10-31"),
+    return np.select([(d >= "2021-01-04") & (d <= "2022-12-30"), (d >= "2023-01-03") & (d <= "2024-09-13"), (d >= "2024-10-01") & (d <= "2024-10-31"),
                       (d >= "2025-03-01") & (d <= "2025-09-30"), (d >= "2025-10-01") & (d <= "2026-10-08"),
-                      (d >= "2026-10-09") & (d <= "2026-12-03")], ["T2", "FIT", "FIT", "CHECK", "LIVE"], "OUT")
+                      (d >= "2026-10-09") & (d <= "2026-12-03")], ["T3", "T2", "FIT", "FIT", "CHECK", "LIVE"], "OUT")
 
 
 def use_cache(which):
-    B.CACHE = T1CACHE if which == "T1" else T2 / "cache/1Min"
+    B.CACHE = {"T1": T1CACHE, "T2": T2 / "cache/1Min", "T3": T3 / "cache/1Min"}[which]
 
 
 def costs(a):
@@ -82,7 +83,9 @@ def raw_month(month, setups, data, head=None):
     f = lib.load_month(month, context=True)
     f = f[[c for c in f.columns if not c.startswith(("win_", "r_long", "r_short"))]]
     f["symbol"] = f["symbol"].astype(str); f["date"] = f["date"].astype(str)
-    if month <= "2024-09":
+    if month <= "2022-12":
+        f = f[(f.date >= "2021-01-04") & (f.date <= "2022-12-30")]
+    elif month <= "2024-09":
         f = f[(f.date >= "2023-01-03") & (f.date <= "2024-09-13")]
     f = f.sort_values(["symbol", "date", "tod"], kind="mergesort").reset_index(drop=True)
     B.no_locked(f["date"].unique())
@@ -116,7 +119,7 @@ def card(books, var, sessions=None):
     """per window stats for one var: LIVE-L verdict book + LR8 + gross means."""
     bl, b8 = books[var]["L"], books[var]["8"]
     out = {}
-    for w in ("T2", "FIT", "CHECK", "LIVE"):
+    for w in ("T3", "T2", "FIT", "CHECK", "LIVE"):
         x = bl[split_of(bl.date) == w]; y = b8[split_of(b8.date) == w]
         if not len(x) and not len(y):
             continue

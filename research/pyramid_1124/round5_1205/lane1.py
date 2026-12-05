@@ -22,7 +22,9 @@ SETUPS = list(EXTRA)
 def spy_regime():
     """date -> True when SPY's prior-session close <= SMA20 of the prior 20 daily closes (no dip-buy regime)."""
     parts = []
-    for p in (R.T1DATA / "daily.parquet", R.T2 / "data/daily.parquet"):
+    for p in (R.T1DATA / "daily.parquet", R.T2 / "data/daily.parquet", R.T3 / "data/daily.parquet"):
+        if not p.exists():
+            continue
         d = pd.read_parquet(p, columns=["symbol", "date", "close"])
         parts.append(d[d.symbol.astype(str) == "SPY"])
     d = pd.concat(parts); d["date"] = d.date.astype(str)
@@ -44,8 +46,9 @@ if __name__ == "__main__":
             ms = [m for m in lib.months() if m not in lib.LOCKED_MONTHS]
             data, head = R.T1DATA, None
         else:
-            ms = sorted(p.name.split("=", 1)[1] for p in (R.T2 / "data/frames").glob("month=*"))
-            data, head = R.T2 / "data", R.T2 / "head.parquet"
+            TT = R.T2 if win == "T2" else R.T3
+            ms = sorted(p.name.split("=", 1)[1] for p in (TT / "data/frames").glob("month=*"))
+            data, head = TT / "data", TT / "head.parquet"
         for m in ms:
             p = out / f"bdraw_{m}.parquet"
             if p.exists():
@@ -63,7 +66,11 @@ if __name__ == "__main__":
                  "W1": {"parent": PAR, "r_frac": 0.5}, "W2": {"parent": PAR, "r_frac": 0.5, "geom": "hold"}}
         reg = spy_regime()
         books = {}
-        for leg, sel in (("T1", H.date >= "2024-10-01"), ("T2", H.date <= "2024-09-13")):
+        legs = [("T1", H.date >= "2024-10-01"), ("T2", (H.date >= "2023-01-03") & (H.date <= "2024-09-13")),
+                ("T3", H.date <= "2022-12-30")]
+        for leg, sel in legs:
+            if not sel.any():
+                continue
             T = []
             for k, sp in specs.items():
                 t = R.E.build(H[sel & (H.setup == sp["parent"])], sp)
