@@ -1,4 +1,4 @@
-# Pyramid Round 6 — interim STATUS (2026-12-05 ~03:10 ET)
+# Pyramid Round 6 — interim STATUS (2026-12-05 ~03:55 ET; first version 03:10 ET)
 Educational only — not financial advice. Research only (no config / ledger / assignments / accounts / orders).
 Locked block 2024-11-01..2025-02-28 never read (frames by month, 1-minute walk and rv/personality tables through the
 pyarrow locked filter, daily tables through `r6lib.read_daily`). Disclosure: once, in a smoke test at ~01:20 ET, the
@@ -27,3 +27,10 @@ reversal, index momentum, idiosyncratic reversion, turn-of-month, 120-day breako
 over-extension, news gaps vs sector, pre-holiday, intraday personality, OR compression, trend-day persistence) show
 ~0 gross edge out of the mining window. The only cross-window positive GROSS is the over-extension short (X1a/X1b
 gross +0.17..+0.19 on T2) and it dies on LIVE-L costs and in 2025. Work continues to 05:15 ET.
+
+## Update 03:55 ET
+- Census closed at 73 configs (ADD-E pre-holiday, ADD-F intraday personality, ADD-G OR compression / trend-day added
+  after the 03:10 note: all T3 gross <= +0.06, no finalist). **BENCH PASS still 0 of 73; no deploy stub.**
+- REPORT.md drafted (finalist cards, every T3 line, families, data gaps, next steps).
+- Running: a registered DIAGNOSTIC (PREREG_DIAG.md, no selection) of all 73 configs on 2024-26 split by names in vs
+  outside the ~470-name bench list, to see whether the wider universe carries more gross edge.
