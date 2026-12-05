@@ -142,6 +142,10 @@ def _rot2(want: set, acct: str) -> set:
 SEATFILL = {pl.split(" -> ")[0]: re.findall(r"\((\w+)\)", pl.split(" -> ")[1])[0]
             for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
             for e in [json.loads(x)] if str(e.get("code", "")).startswith("SEATFILL-") for pl in e.get("placements", [])}
+# ... minus setups a SEATFILL-*-FIX entry switched off again before trading (e.g. SEATFILL-1204-FIX, PYR4W2)
+SEATFILL = {k: a for k, a in SEATFILL.items()
+            if k not in {r.split(" (")[0] for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
+                         for e in [json.loads(x)] if str(e.get("code", "")).startswith("SEATFILL-") for r in e.get("removed", [])}}
 
 
 def _on(cfg):

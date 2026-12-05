@@ -87,7 +87,6 @@ live:
     - BEG-GNG-gap-and-go-long   # NEW 2026-11-23 beginner_1120 (owner BEG-GNG yes; meets top-10 standard, 1 day); appended last so existing setups keep their priority
     - RW6G1-ns2-up3-vwap2sd-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 11 tr, 6/34 traded/active days, +0.5R, avg +0.045, w/o best day -0.125); appended last
     - SR-R10F-inplay-momentum-1100   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 10 R10F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
-    - GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short-PYR4W2   # NEW SEATFILL-1204 debatable / derived from GEN-261021-01 (Pyramid R4 W2); appended last so existing setups keep their priority
     - GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short   # NEW SEATFILL-1204 GENX-FILL generator pick; appended last so existing setups keep their priority
 strategies:
   GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2:
@@ -169,7 +168,7 @@ strategies:
   GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short-PYR4W2:
     # SEATFILL-1204 (owner 2026-12-04 seat fill; from session 2026-12-07): Testing admission (owner 2026-11-19) "debatable / derived from GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short" (parent Testing E);
     # Project Pyramid round 4 W2 (research/pyramid_1124/round4_1204/REPORT.md); block copied unchanged from the stub (enabled false -> true); parent unchanged; twins apart.
-    enabled: true
+    enabled: false   # SEATFILL-1204-FIX (2026-12-05, before its first session 12-07): failed the pre-registered clean T3 window 2021-01..2022-12 (research/pyramid_1124/round5_1205/PREREG_ADD1.md): n 76, avg -0.265R LIVE-L (-0.197 LR8), w/o best day -0.304, day t -2.77 = the admission rule's "really bad" bar; block kept for re-testing (never traded, not a Graveyard move)
     type: lab
     module: research/pyramid_1124/round4_1204/deploy/modules/GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short-PYR4W2.py
     context:
