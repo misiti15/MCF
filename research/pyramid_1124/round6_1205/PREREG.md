@@ -27,6 +27,8 @@ Census helper columns (point-in-time; added to each month's frame before raw hit
   frozen (used unchanged for T2; for names absent from T3 the map is computed on FIT daily bars only). ETFs themselves
   are not mapped. sec_ret3 = mapped ETF's 15-minute return (%) at the same bar; sec_fo = its fromOpen (%).
 - fp10 = from_pc_atr of the symbol at the 10:00 bar of the same day (known from 10:00 on; used only at bars >= 10:00).
+- rv10 / rv15 = the symbol's RTH volume 09:30-10:00 (rv10) / 09:30-15:00 (rv15) today divided by the mean of the same
+  quantity over the prior 20 sessions (from the 1-minute cache; rv10 used only at bars >= 10:00, rv15 only at 15:00).
 - bo_seen = a 5-min bar after 10:00 already made a new high of day with volumeRatio >= 2 earlier this day (bd_seen: new low).
 
 ## 3. The census: 10 NEW mechanism families, 29 configs (all counted)
@@ -49,23 +51,23 @@ no hedge promotions, no gates on proven setups, no caps.
 | C2 VWB-S05 | same | short | 11:00-14:30 | adv20>=$1.5B, abs(spy_fo)<=0.4, vwap_atr>=+0.5 | t1s1 |
 | C3 VWB-L08 | wider band | long | 11:00-14:30 | adv20>=$1.5B, abs(spy_fo)<=0.4, vwap_atr<=-0.8 | t1s1 |
 | C4 VWB-S08 | wider band | short | 11:00-14:30 | adv20>=$1.5B, abs(spy_fo)<=0.4, vwap_atr>=+0.8 | t1s1 |
-| D1 LHM-L | last-hour momentum into the close (closing-imbalance / trend-follower flow) | long | 15:00 | fromOpen_atr>=1.0, day_pos>=0.85, rvol_day>=1.5 | hold (flat 15:55) |
-| D2 LHM-S | same, down | short | 15:00 | fromOpen_atr<=-1.0, day_pos<=0.15, rvol_day>=1.5 | hold |
+| D1 LHM-L | last-hour momentum into the close (closing-imbalance / trend-follower flow) | long | 15:00 | fromOpen_atr>=1.0, day_pos>=0.85, rv15>=1.5 | hold (flat 15:55) |
+| D2 LHM-S | same, down | short | 15:00 | fromOpen_atr<=-1.0, day_pos<=0.15, rv15>=1.5 | hold |
 | D3 FHP-L | first-half-hour predicts last hour (Gao-Han-Li-Zhou, stock level) | long | 15:00 | fp10>=1.0, from_pc_atr>=1.0 | hold |
 | D4 FHP-S | same, down | short | 15:00 | fp10<=-1.0, from_pc_atr<=-1.0 | hold |
 | E1 LETF-L | leveraged-ETF rebalance flow on big index days | long | 15:00 | ETF list*, spy_fo>=+1.0, own fromOpen>=+0.8 | hold |
 | E2 LETF-S | same, down | short | 15:00 | ETF list*, spy_fo<=-1.0, own fromOpen<=-0.8 | hold |
-| F1 GAPCAT-L | gap continuation with catalyst proxy (quiet day-1, big gap, extreme rvol) | long | 10:00-10:45 | gap_atr>=1.0, pd_range_atr<=1.0, abs(pd_ret_atr)<=0.7, rvol_day>=3, new_hod, vwap_atr>0 | holdtr |
+| F1 GAPCAT-L | gap continuation with catalyst proxy (quiet day-1, big gap, extreme rvol) | long | 10:00-10:45 | gap_atr>=1.0, pd_range_atr<=1.0, abs(pd_ret_atr)<=0.7, rv10>=3, new_hod, vwap_atr>0 | holdtr |
 | G1 SHK-FADE-S | 5-min shock bar (halt / limit-move proxy) overreaction, up | short | 10:15-14:30 | bar_range_atr>=0.6, volumeRatio>=4, ret1>0 | t1s1, ts 60 |
 | G2 SHK-FADE-L | same, down shock | long | 10:15-14:30 | bar_range_atr>=0.6, volumeRatio>=4, ret1<0 | t1s1, ts 60 |
 | G3 SHK-CONT-L | shock continuation, up | long | 10:15-14:30 | bar_range_atr>=0.6, volumeRatio>=4, ret1>0 | t1s1, ts 60 |
 | G4 SHK-CONT-S | shock continuation, down | short | 10:15-14:30 | bar_range_atr>=0.6, volumeRatio>=4, ret1<0 | t1s1, ts 60 |
-| H1 NR7-L | volatility compression (prior-day NR7) breakout over PDH | long | 10:30-14:30 | nr7, dist_pdh_atr>=0, volumeRatio>=1.5 | holdtr |
-| H2 NR7-S | same, under PDL | short | 10:30-14:30 | nr7, dist_pdl_atr<=0, volumeRatio>=1.5 | holdtr |
+| H1 NR7-L | volatility compression (prior-day NR7) breakout over PDH | long | 10:30-14:30 | nr7, dist_pdh_atr<=0 (close above PDH), volumeRatio>=1.5 | holdtr |
+| H2 NR7-S | same, under PDL | short | 10:30-14:30 | nr7, dist_pdl_atr<=0 (close below PDL), volumeRatio>=1.5 | holdtr |
 | I1 GFILL-S | mega-cap small gap-up fill | short | 10:00-10:30 | adv20>=$1.5B, 0.2<=gap_atr<=0.8, fromOpen<0, vwap_atr<0 | t1s1, ts 120 |
 | I2 GFILL-L | mega-cap small gap-down fill | long | 10:00-10:30 | adv20>=$1.5B, -0.8<=gap_atr<=-0.2, fromOpen>0, vwap_atr>0 | t1s1, ts 120 |
-| J1 FPB-L | first pullback to VWAP after a post-10:00 volume breakout | long | 10:30-13:30 | bo_seen, 0<=vwap_atr<=0.3, dist_hod_atr<=-0.4 | t1s1 |
-| J2 FPB-S | first bounce to VWAP after a post-10:00 volume breakdown | short | 10:30-13:30 | bd_seen, -0.3<=vwap_atr<=0, dist_lod_atr>=0.4 | t1s1 |
+| J1 FPB-L | first pullback to VWAP after a post-10:00 volume breakout | long | 10:30-13:30 | bo_seen, 0<=vwap_atr<=0.3, dist_hod_atr>=0.4 (>= 0.4 ATR under HOD) | t1s1 |
+| J2 FPB-S | first bounce to VWAP after a post-10:00 volume breakdown | short | 10:30-13:30 | bd_seen, -0.3<=vwap_atr<=0, dist_lod_atr>=0.4 (>= 0.4 ATR over LOD) | t1s1 |
 *E ETF list: SPY QQQ IWM DIA MDY XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC SMH SOXX XBI KRE IGV ITB XRT XME XOP (unlevered only).
 All configs: min_adv $20M (C, I: $1.5B), first qualifying bar per symbol-day, no refire. "holdtr" = stop 1R, 1R trail
 once +1R, flat 15:55; "hold" = stop 1R, no target, flat 15:55; t1s1 = target 1R / stop 1R.
@@ -83,3 +85,9 @@ once +1R, flat 15:55; "hold" = stop 1R, no target, flat 15:55; t1s1 = target 1R 
 - Every config's T3 line is reported (finalist or not); configs tried = 29 + refinements.
 - A BENCH PASS gets a deploy stub (module + settings block in the existing lab format) under round6_1205/deploy/,
   labelled for the Sunday 18:07 seat fill (testing admission rule applies there; nothing is placed here).
+
+## 5. Errata before any scoring (01:35 ET, same night; no result seen)
+Unit / sign check of the lab indicators on a 2025 frame (no outcome columns read): `rvol_day` is the mean bar
+volumeRatio since 09:50 (99th pct 1.1 at 15:00), not a day relative volume, so D1/D2 use rv15 >= 1.5 and F1 uses
+rv10 >= 3 (volume-based, defined in section 2). `dist_pdh_atr` = PDH - close (H1 breakout = <= 0); `dist_hod_atr`
+>= 0 is the distance under HOD (J1 = >= 0.4). Conditions otherwise unchanged; still 29 configs.
