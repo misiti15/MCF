@@ -47,3 +47,30 @@ different and whether a condition can keep it.
   CWT14-failbrk-orl-p05-long (−131R / 1,584), GEN-261029-03 (−27.9R / 150, 0% green sessions), CWT14-failbrk-pdl-p05-R2A-short
   (−16.2R / 163), RW6G1-ns2-up3-vwap2sd-short-FD (−7.3R / 68), GEN-261020-07 (−7.0R / 72), GEN-261027-02 (−7.0R / 23).
 - **Still learning:** the rest, including 8 setups with no Graveyard trades yet.
+
+## Weekly review, 2026-12-05 (gy_review_1205.csv; Graveyard lots through Fri 12-04; roster as of session 12-07, 43 setups)
+Graveyard-period record only (closed live lots in the Graveyard account, LR8 R after costs, identical signals once); levels from
+mcf/report/winning_setups.py. Graveyard stats are reported plainly, never as reasons to be excited. Workbench detail:
+gy_review_1205/ (PREREG.md pushed before scoring, RESULTS.md).
+- **Counts: Promise 9, Still learning 30, Archive candidate 4.**
+- **Promise (9).** Already on the Workbench (1204 comeback round or 11-16): GEN-261029-01 (+37.2R / 139, best day 96%),
+  GEN-261022-08 (+36.6R / 28, 98%), GEN-261022-01 (+29.7R / 246, best day 273% of the total), GEN-261027-03 (+14.6R / 25, 100%),
+  NS2-sma50break-overbought-short (+8.8R / 81, Contender now), ST4-emadn-long-am-t1s05-FD (+1.1R / 34, Contender on 12-03),
+  RW6G1-ns2-up3-vwap2sd-short-FD (-7.3R / 68; Contender in the Graveyard 11-12..11-24, so Promise by the test; its WB3 copy
+  has run in Testing A since 11-17). **New this week, through the Workbench:** GEN-261019-01 Opening VWAP Cross-Up Buy (+6.7R / 11,
+  one session) and MF1-945-flowsell-vwapup (+3.1R / 5, last 5 sessions > +3R).
+- **Workbench (pre-registered, 199 configurations, 12 copies):** 2 copies meet the Workbench pass rule (MF1-WB1 no Friday entries;
+  CWT14-orl-p05-WB1 gap up only), **0 pass the T3/T2 deploy bar** (MF1-WB1 T3 -0.391 / T2 -0.206; CWT14-orl-WB1 -0.162 / -0.148,
+  LIVE-L). Nothing deployed; no PR.
+- **Archive candidates (owner decision, one at a time; nothing archived):**
+
+| Setup | Graveyard record (n / R / avg w/o best day / last 10) | Before the Graveyard (n / R / avg w/o best day) | Parent 2-year (n / avg / w/o best) | Parent T3 / T2 (LIVE-L avg) | Copies tried (step 3) | Step-3 result |
+|---|---|---|---|---|---|---|
+| heat_fade_short-FD | 694 / -181.7R / -0.324 / -108.4R | 352 / -43.7R / -0.198 | 36,070 / -0.048 / -0.052 (lab wrapper) | -0.159 / -0.180 | WB1 min_adv 250M; WB2 gap down only | no pass on CHECK; archive-ready, but it is a GY-ARCHIVE-20 Compass exemption (owner) |
+| CWT14-failbrk-orl-p05-long | 1,737 / -183.9R / -0.125 / -87.4R | 363 / -76.9R / -0.233 | 44,402 / -0.078 / -0.080 | -0.151 / -0.152 | WB1 gap up only; WB2 t1s1 exits | WB1 meets the Workbench rule, fails T3/T2 (-0.162 / -0.148); Compass exemption (owner) |
+| CWT14-failbrk-pdl-p05-R2A-short | 193 / -13.6R / -0.099 / -13.6R | 267 / -2.3R / -0.060 | 11,291 / -0.003 / -0.005 | -0.102 / -0.106 | WB1 SPY <= -0.3% from open; WB2 SPY <= 0 | no pass on CHECK; archive-ready |
+| GEN-261020-07 Morning RSI-Slope Buy | 72 / -7.0R / -0.325 / -7.0R | 129 / -45.6R / -0.531 | 3,115 / +0.039 / -0.038 | -0.156 / +0.001 | WB1 SPY >= +0.3%; WB2 QQQ up from open | no pass; **parent 2-year is positive, so the step-3 archive condition is not met** (hold) |
+
+- **Changes from 12-04:** GEN-261029-03 (150 trades, 4 sessions) and GEN-261027-02 (23 trades, 4 sessions) are Still learning
+  (the archive test needs >= 5 sessions); RW6G1 is Promise (Contender in the Graveyard 11-12..11-24). Still learning includes 6
+  setups with no Graveyard trades yet and ST1-ordn-long-pm-t05s1-FD (misses the archive test only on last 10 sessions +0.4R).
