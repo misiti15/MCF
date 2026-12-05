@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-04 Fri) No change: research/gaps/ still 404; RSGD1 held. Skeptic flagged hindsight top-N on the primary-candidates card (parent item). No post.
 - (12-03 Thu) No change: research/gaps/ still 404 on MCF main (gh api); RSGD1 held; board quiet. No post.
 - (12-02 Wed) No change. Checked GitHub directly (gh api): research/gaps/ still absent on MCF main (head 86f33e98f7). Local MCF pull times out (local at 11-30); use gh api contents to check GAPS next run. RSGD1 held. No post.
 - (12-01 Tue) No change: no GAPS.md; RSGD1 held; board quiet. No post.
