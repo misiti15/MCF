@@ -1,10 +1,10 @@
 {
  "title": "Vetted book",
  "source": "Live",
- "definition": "Each Monday the setups passing the vetted bar on their Live record before that Monday are frozen (bar 30/15: >= 30 trades and >= 15 traded sessions; bar 20/8: >= 20 trades and >= 8 sessions; both with total R > 0 and avg R without the best day > 0), then their Live trades that week are scored as one book. Every account except the Graveyard, LR8 R after costs, identical signals once. A report, not an account: no orders, nothing changes.",
+ "definition": "Each Monday the setups passing the vetted bar on their Live record before that Monday are frozen (bar 30/15: >= 30 trades and >= 15 traded sessions; bar 20/8: >= 20 trades and >= 8 sessions; both with total R > 0 and avg R without the best day > 0; bar contender: the path-to-live step-1 bar on the regime-clean record from ARENA 2026-12-02 = the Virtual Primary book), then their Live trades that week are scored as one book. Every account except the Graveyard, LR8 R after costs, identical signals once. A report, not an account: no orders, nothing changes.",
  "default_bar": "30/15",
  "asof": "2026-12-04",
- "generated": "2026-12-04 17:20 ET",
+ "generated": "2026-12-04 22:13 ET",
  "lots": 26254,
  "first_session": "2026-10-06",
  "bars": {
@@ -979,6 +979,83 @@
     "t_day": -1.45,
     "total_r_exbest_day": -405.23
    }
+  },
+  "contender": {
+   "min_trades": 60,
+   "min_sessions": 15,
+   "weeks": [],
+   "summary": {
+    "weeks": 0,
+    "total_r": null,
+    "green_weeks": 0,
+    "avg_week_r": null,
+    "sessions": 0,
+    "green_days": 0,
+    "total_r_incl_current": null,
+    "t_day": null
+   },
+   "kind": "contender",
+   "since": "2026-12-02",
+   "rule": "Path to live step 1 (research/arena_1130/PLAN.md section 5) on Live lots from ARENA (2026-12-02) on only: >= 15 traded sessions, >= 60 trades, avg R > 0, avg R w/o best day > 0, best-day share < 50%, C10 > 0, R w/o pile-up days > 0, C3-BAR2 shrunk estimate > 0, day t >= 1.5. The weekly frozen group is the step-2 Virtual Primary book; `control` = its percentile among random books of the same size (step 2 needs >= 95th).",
+   "next_week": "2026-12-07",
+   "contenders_now": 0,
+   "nearest": [
+    {
+     "setup": "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long",
+     "trades": 90,
+     "sessions": 1,
+     "avg_r": 0.362,
+     "exbest_avg_r": null,
+     "best_share": 1.0,
+     "shrunk": 0.073,
+     "day_t": null,
+     "passes": false
+    },
+    {
+     "setup": "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short",
+     "trades": 10,
+     "sessions": 1,
+     "avg_r": 1.391,
+     "exbest_avg_r": null,
+     "best_share": 1.0,
+     "shrunk": -0.007,
+     "day_t": null,
+     "passes": false
+    },
+    {
+     "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+     "trades": 15,
+     "sessions": 2,
+     "avg_r": 0.673,
+     "exbest_avg_r": 0.519,
+     "best_share": 0.85,
+     "shrunk": -0.03,
+     "day_t": null,
+     "passes": false
+    },
+    {
+     "setup": "L3-gap-slope-rsi5hi-FD-WB4",
+     "trades": 43,
+     "sessions": 3,
+     "avg_r": 0.187,
+     "exbest_avg_r": -0.223,
+     "best_share": 1.44,
+     "shrunk": -0.036,
+     "day_t": 0.57,
+     "passes": false
+    },
+    {
+     "setup": "ULT-05-withgap-cont-long",
+     "trades": 46,
+     "sessions": 3,
+     "avg_r": 0.131,
+     "exbest_avg_r": -0.053,
+     "best_share": 1.15,
+     "shrunk": -0.046,
+     "day_t": 0.81,
+     "passes": false
+    }
+   ]
   }
  },
  "disclaimer": "Educational only — not financial advice."
