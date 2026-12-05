@@ -33,3 +33,10 @@ On the data we have, no rule-based intraday long beats our top 10 after costs in
 - NM1 (the "nearest steady" live short) flips to −0.25R on unseen 2023-24 (t −2.5..−3.5). Squeeze longs help only on 1-2 extreme days. No long config positive outside one-day records.
 - Lead (rule FAIL, admission-eligible as "debatable / derived from GEN-261021-01"): W2 BearDiv weak-tape short with 0.5-ATR stop held to close — T2 +0.163R (t 1.54), w/o best day +0.130, best day 24%; FIT w/o best day −0.024. Stub in round4_1204/deploy/.
 - Cost note: LIVE-L ≈ 2× LR8 on target-heavy, $100+ setups (~0.09R/trade), so LR8 paper journals flatter such setups.
+
+## Round 5 (2026-12-04/05 overnight) — round5_1205/REPORT.md
+- 76 pre-registered configs; 0 TIER A / B. New clean window T3 (2021-22) built.
+- W2 BearDiv fails T3 (−0.265R, t −2.77); pulled before trading (PR #303).
+- All 58 WB-TOP30 setups as-is on T2 + T3: 0 positive on both; avg −0.133 / −0.091R after LIVE-L. Out-of-sample gross edge ≈ 0, so cost engineering can't help.
+- Standing TIER B list is effectively void out of sample (4 of 5 re-tested fail; B3 not run).
+- Direction: new mechanisms, mined on one clean window and checked on the other.
