@@ -34,3 +34,7 @@ gross +0.17..+0.19 on T2) and it dies on LIVE-L costs and in 2025. Work continue
 - REPORT.md drafted (finalist cards, every T3 line, families, data gaps, next steps).
 - Running: a registered DIAGNOSTIC (PREREG_DIAG.md, no selection) of all 73 configs on 2024-26 split by names in vs
   outside the ~470-name bench list, to see whether the wider universe carries more gross edge.
+
+## Final (04:05 ET)
+Diagnostic done: names outside the bench list show no more gross edge (median +0.002 vs +0.014). Final: 73 configs,
+0 BENCH PASS, no deploy stub. See REPORT.md.

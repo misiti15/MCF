@@ -13,9 +13,10 @@ Locked block 2024-11-01..2025-02-28 never read (see "Data hygiene"). LIVE-L cost
 - Only cross-window positive GROSS edge: the morning **over-extension short** (stock >= 2-2.5 daily ATRs above its open
   by 10:00-12:00, short, hold to 15:55): gross +0.63 / +0.19 / +0.19 on T3 / T2 / CHECK, but -0.31 in FIT (2025) and
   LIVE-L costs take ~0.15-0.18R a trade. A lead for the backlog, not a pass (and not admissible: no promising parent).
-- Same answer as round 5, now for NEW mechanisms: on this ~470-name liquid universe, simple intraday conditional rules
-  show ~0 gross edge out of the mining window. The likely missing ingredient is the universe (mid / small caps,
-  catalysts) or data we do not have (auction imbalance, pre-market volume, point-in-time borrow).
+- Same answer as round 5, now for NEW mechanisms: simple intraday conditional rules show ~0 gross edge out of the
+  mining window. The universe diagnostic (all 73 on 2024-26) finds NO extra gross edge in the ~700 names outside the
+  bench list (median gross +0.002 vs +0.014 inside), so widening to the 1,182-name lab universe is not the fix; true
+  small caps (3,000+) and data we lack (auction imbalance, pre-market volume, point-in-time borrow) remain untested.
 
 ## Windows, engine
 | Window | Dates | Sessions | Universe | Role |
@@ -178,6 +179,13 @@ Green-day % and median day R are shown as information only (never used to select
 - Data gaps (not testable point-in-time): short squeezes on high-borrow names (only 2026 borrow snapshots); ORB filtered
   by pre-market volume (no extended-hours bars; W used 09:30-09:50 relative volume instead); auction imbalance (no feed).
 
+## Universe diagnostic (PREREG_DIAG.md; map only, nothing selected)
+All 73 configs on 2024-26 FIT+CHECK (1,182 names), split by names in / outside the T2/T3 list: median gross +0.025
+overall, +0.014 inside, +0.002 outside; 9 configs >= +0.15 gross overall. Several LONG calendar / index configs that
+failed T3 are positive here (T1 TOM-IX gross +0.295 / LIVE-L +0.085; Z2 PREHOL-MEGA +0.209 / +0.099; T2 TOM-MEGA +0.130 /
++0.014): 2024-26 bull-tape effects that were absent in 2021-22 — not evidence (they failed the mining window) and not
+selected. out/diag_universe.json.
+
 ## Configs tried and multiple testing
 73 configs this round (pre-registered; all reported above). Lineage ~609 configs (round 5: ~536). No new config reached
 pooled day t 2.0 on clean data (best pooled: X1b +0.98). With 73 shots, a few T3 "finalists" at gross >= 0.15 are what
@@ -193,8 +201,8 @@ noise alone produces; T2 removed all 7.
 - Survivorship: the 488-name list and the ETB filter are 2026 snapshots applied to 2021-24 (same convention as rounds 4-5).
 
 ## Next steps (backlog, not actions)
-1. Universe: the bench is ~470 liquid names; the live system scans ~1,200 and the owner's target is 3,000+. A wider
-   T3/T2 build (mid / small caps; ~15-20 GB per window) is the cheapest way to test whether the missing edge lives there.
+1. Universe: the bench is ~470 liquid names. The diagnostic shows the next ~700 lab names carry no more gross edge, so
+   only a genuinely small-cap / catalyst universe (3,000+, ~15-20 GB per window) is still an open question.
 2. Over-extension short (family X): the only mechanism with positive gross in 3 of 4 clean/check windows. A future clean
    test needs a NEW window (or the wider universe) and a cost-aware entry (it loses ~0.15-0.18R to LIVE-L costs).
 3. Data we lack for three of the owner's example mechanisms: point-in-time borrow / short interest, pre-market volume,
