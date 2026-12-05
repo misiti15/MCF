@@ -7,7 +7,7 @@ PREREG.md, PREREG_ADD1..ADD4.md (each committed and pushed before its scores).
 ## Bottom line
 - **0 BENCH PASS.** Configurations scored on T3: **30,128** (base 8,000 + ADD1 6,000 + ADD2 128 + ADD3 6,000 + ADD4 10,000).
   Deflated-t threshold for that count: **t* = 4.14** (expected max of 30,128 null t's). Best T3 day t of any config: 2.50.
-- 87 T3 gate passers → 85 exact-engine finalists (1 dropped for T3 overlap, 2 dropped for roster overlap ≥ 0.60).
+- 89 T3 gate passers → 85 exact-engine finalists (2 dropped for overlap ≥ 0.60 with a higher-ranked pick, 2 for roster overlap ≥ 0.60).
   On the exact engine (LIVE-L book): T3 (mined) mean avg R +0.149, 82/85 positive; **T2 mean −0.114, 14/85 positive;
   2024-26 mean −0.097, 14/85 ≥ 0.** Gross R: T3 +0.263 → T2 +0.008. The same selection effect as round 5, now on a
   window the miner never saw.
