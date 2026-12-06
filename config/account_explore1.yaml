@@ -88,7 +88,146 @@ live:
     - RW6G1-ns2-up3-vwap2sd-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 11 tr, 6/34 traded/active days, +0.5R, avg +0.045, w/o best day -0.125); appended last
     - SR-R10F-inplay-momentum-1100   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 10 R10F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
     - GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short   # NEW SEATFILL-1204 GENX-FILL generator pick; appended last so existing setups keep their priority
+    - GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
+    - GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
 strategies:
+  GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long:
+    # SEATFILL-1206 (owner 2026-12-04 seat fill, Sunday 12-06 reserve; from session 2026-12-07): GENX-FILL (owner 2026-12-04, one-time) generator pick, research/generator/genx_1205 batch05; long (GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261205-21-rsi7-lo-late-long.py
+    context:
+    - breadth_open
+    min_adv: 150000000
+    window:
+    - 1400
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: long
+        window: LATE
+        geom: t05s1
+        min_adv: 150000000.0
+        conds:
+        - - breadth_open
+          - '>'
+          - 0.65
+        - - rsi7
+          - <=
+          - 30.0
+        - - sma50_dist_pct
+          - '>='
+          - 0.6
+      key: b685d67d7a7474ed
+      screen:
+        train:
+          n: 2405
+          exp_r: 0.0728
+          t: 1.2
+          win: 0.677
+          days: 75
+        valid:
+          n: 1945
+          exp_r: 0.0453
+          t: 0.96
+          win: 0.622
+          days: 43
+        all:
+          n: 4350
+          exp_r: 0.0605
+          t: 1.48
+          win: 0.652
+          days: 118
+        per_day: 9.335
+        per_day_valid: 8.384
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.0665
+        exp_down: null
+        exp_flat: -0.2502
+        excess_train: 0.0261
+        excess_valid: 0.0356
+        tier1: true
+        score: 1.21
+        max_overlap: 0.575
+        overlap_with: GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long
+        n_tried_in_run: 3000
+  GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short:
+    # SEATFILL-1206 (owner 2026-12-04 seat fill, Sunday 12-06 reserve; from session 2026-12-07): GENX-FILL (owner 2026-12-04, one-time) generator pick, research/generator/genx_1205 batch05; short (GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261205-24-rangeexp-hi-lam-short.py
+    context:
+    - qqq_fo
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: short
+        window: LAM
+        geom: t05s1
+        min_adv: 95000000.0
+        conds:
+        - - emaDiff
+          - '>='
+          - 0.29
+        - - emaDiff_chg3
+          - '>='
+          - 0.15
+        - - qqq_fo
+          - '>'
+          - 0.6
+        - - range_exp
+          - '>='
+          - 1.1
+      key: 18d7c36551887c1b
+      screen:
+        train:
+          n: 1712
+          exp_r: 0.0402
+          t: 0.8
+          win: 0.711
+          days: 62
+        valid:
+          n: 2899
+          exp_r: 0.0105
+          t: 0.36
+          win: 0.686
+          days: 75
+        all:
+          n: 4611
+          exp_r: 0.0215
+          t: 0.81
+          win: 0.696
+          days: 137
+        per_day: 9.895
+        per_day_valid: 12.496
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.0122
+        exp_down: 0.1855
+        exp_flat: -0.0411
+        excess_train: 0.0701
+        excess_valid: 0.0649
+        tier1: true
+        score: 1.11
+        max_overlap: 0.489
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
   GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2:
     # SEATFILL-1204 (owner 2026-12-04 seat fill; from session 2026-12-07): Workbench copy of GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short (Setup Generator), WB-TOP30-1204 Tier A (meets/beats parent, positive on CHECK and 2Y);
     # research/workbench/wb_top30_1204/RESULTS.md. Block copied unchanged from the stub (only enabled false -> true); parent unchanged; twins apart.
