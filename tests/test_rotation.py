@@ -54,6 +54,10 @@ def test_freeze_logs_benched_and_runner_skips_them(tmp_path, monkeypatch):
 
     monkeypatch.setenv("MCF_ACCOUNT", "graveyard")
     cfg = load_config(asof="2026-11-18")
+    # GY-ARCHIVE-1206 (owner 2026-12-06, from 12-07): every setup with a bench window is archived now; put one back as it
+    # was on 11-18 (enabled, inside its 11-18..11-24 window) and resolve the windows again
+    cfg["strategies"]["CWT14-failbrk-orl-p05-long"]["enabled"] = True
+    R.apply(cfg, "2026-11-18")
     note = freeze_setups(cfg, tmp_path, pd.Timestamp("2026-11-18 09:00", tz="America/New_York"))
     snap = json.loads((tmp_path / "setups" / "2026-11-18.json").read_text())
     rot = snap["rotation"]
@@ -64,7 +68,9 @@ def test_freeze_logs_benched_and_runner_skips_them(tmp_path, monkeypatch):
     assert "CWT14-failbrk-orl-p05-long" not in names and "LIQ-pdl-sweep-open15-vwap-long" in names
     # after the window: the benched setups are back, the guests are home
     back = load_config(asof="2026-11-25")["strategies"]
-    assert back["CWT14-failbrk-orl-p05-long"]["enabled"] and not back["LIQ-pdl-sweep-open15-vwap-long"]["enabled"]
+    assert not back["LIQ-pdl-sweep-open15-vwap-long"]["enabled"]
+    # the bench window ended 11-24; the setup itself was archived later (GY-ARCHIVE-1206, owner 2026-12-06, from 12-07)
+    assert back["CWT14-failbrk-orl-p05-long"]["archived"]["code"] == "GY-ARCHIVE-1206"
 
 
 def test_graveyard_bench_list_and_rules_untouched():

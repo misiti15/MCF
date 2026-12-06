@@ -58,7 +58,9 @@ def test_config_testing2_only_and_labeled(monkeypatch):
         assert not t2cfg["strategies"][n]["enabled"] and n not in t2cfg["live"]["setup_order"]
         s = cfg["strategies"][n]
         # GYH V3 (owner 2026-11-25, from 11-27): the long leg is archived (enabled false + archived marker, block kept)
-        assert s["enabled"] is (n not in ARCHIVED_GYH) and (n not in ARCHIVED_GYH or s["archived"]["code"] == "GYH-V3")
+        # GY-ARCHIVE-1206 (owner 2026-12-06, from 12-07): the short leg is archived too
+        code = "GYH-V3" if n in ARCHIVED_GYH else "GY-ARCHIVE-1206"
+        assert s["enabled"] is False and s["archived"]["code"] == code
         assert s["context"] == ["spy_prng"] and not s.get("live_scale_out")   # Graveyard: no live scale-out
         assert not s.get("scale_out_cap_exempt")
         assert abs(s["scale_out_r"] - 0.25 / 3) < 1e-12 and "owner-exception" in s["tags"]
@@ -69,6 +71,7 @@ def test_config_testing2_only_and_labeled(monkeypatch):
 
 
 ARCHIVED_GYH = {"CWT14-failbrk-pdl-p05-R2A-long"}
+ARCHIVED_1206 = {"CWT14-failbrk-pdl-p05-R2A-short"}   # GY-ARCHIVE-1206 (owner 2026-12-06, from 12-07)
 
 
 def _bars(lo_poke=98.5, reclaim=99.6, price_scale=1.0):
@@ -161,6 +164,8 @@ def test_runner_loads_index_priors_only_when_asked(monkeypatch):
 
     monkeypatch.setattr(DP, "build_priors", fake_build)
     cfg = _cfg(monkeypatch)
+    for n in NAMES:   # both legs archived (GYH-V3 11-27, GY-ARCHIVE-1206 12-07); blocks kept and re-testable
+        cfg["strategies"][n]["enabled"] = True
     st = [s for s in build_strategies(cfg) if s.name in NAMES]
     r = R.PaperRunner(cfg, st, {}, broker=SimpleNamespace(equity=lambda: 1e5))
     assert r.index_syms == {"SPY"} and "SPY" not in r.watchlist

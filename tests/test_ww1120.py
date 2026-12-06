@@ -86,7 +86,7 @@ def test_retire_flag_thresholds():
 
 def test_retire_review_exemptions():
     rows = {"A": _whole(), "P": _whole(), "LOW": _whole(n=40, days=30), "BIG": _whole(n=600, big_days=3, big_sum=45.0),
-            "OK": _whole(wo_avg_r=0.02), F.COMPASS_EXEMPT[0]: _whole(), F.COMPASS_EXEMPT[1]: _whole()}
+            "OK": _whole(wo_avg_r=0.02)}
     whole = pd.DataFrame(rows).T
     accts = {k: ["graveyard"] for k in rows}
     accts["A"] = ["testingd", "gen"]

@@ -222,7 +222,8 @@ strategies:
   # Failed Opening-Range-Low Break Long (0.05 ATR) [fill]: CWT package B B3-LOR-p0.05-Vany-sidelong-t05s1-full (id 154); open history n 105023, exp -0.0935R, t -10.05, 246.53/day; verdict rework
   CWT14-failbrk-orl-p05-long:
     # moved to Graveyard 2026-10-21 (owner 2026-10-20 N4: all 4 CWT14 orl longs moved; live -0.141R/trade)
-    enabled: true
+    enabled: false   # ARCHIVED 2026-12-06 (owner "archive the 4 setups from Graveyard", GY-ARCHIVE-1206; from session 2026-12-07): record kept, re-testable, never deleted (rule 20)
+    archived: {from: "2026-12-07", code: GY-ARCHIVE-1206, reason: "Graveyard record to 12-04: 1,737 trades, -183.9R, avg R w/o best day -0.125, last 10 sessions -87.4R; before the Graveyard 363 tr, -76.9R; WB1 met the Workbench rule but failed T3/T2 (-0.162 / -0.148); GY-ARCHIVE-20 Compass exemption lifted by the owner 2026-12-06 (research/workbench/GY_REVIEW.md 2026-12-05)"}
     benched: {from: "2026-11-18", until: "2026-11-24", reason: "GY-BENCH owner 2026-11-16: > 150 Graveyard trades; rests 5 sessions, record kept, back by itself 2026-11-25"}
     type: lab
     module: research/bdi/cwt/live/CWT14-failbrk-orl-p05-long.py
@@ -320,7 +321,8 @@ strategies:
   # from heat_fade_short (primary; source window 950-1030); ~176.38/day full-day [exp -0.032R]
   heat_fade_short-FD:
     # moved to Graveyard 2026-10-21 (owner)
-    enabled: true
+    enabled: false   # ARCHIVED 2026-12-06 (owner "archive the 4 setups from Graveyard", GY-ARCHIVE-1206; from session 2026-12-07): record kept, re-testable, never deleted (rule 20)
+    archived: {from: "2026-12-07", code: GY-ARCHIVE-1206, reason: "Graveyard record to 12-04: 694 trades, -181.7R, avg R w/o best day -0.324, last 10 sessions -108.4R; before the Graveyard 352 tr, -43.7R; Workbench WB1/WB2 no pass; GY-ARCHIVE-20 Compass exemption lifted by the owner 2026-12-06 (research/workbench/GY_REVIEW.md 2026-12-05)"}
     benched: {from: "2026-11-18", until: "2026-11-24", reason: "GY-BENCH owner 2026-11-16: > 150 Graveyard trades; rests 5 sessions, record kept, back by itself 2026-11-25"}
     type: heat
     formula: research/bdi/fullday/heat_fade_short-FD.py
@@ -2278,7 +2280,8 @@ strategies:
     tags: [graveyard, moved from Testing A 2026-11-20 (FOOTRACE-EXIT)]
   CWT14-failbrk-pdl-p05-R2A-short:
     # moved to Graveyard 2026-11-20 after the close (FOOTRACE-EXIT from Testing A, Friday review; from session 2026-11-23). Live record to 11-20 (all accounts, run 1, LR8 R after costs, identical signals once): 267 trades, 15 active days, -2.0R, avg -0.007R, w/o best day -0.057R, day t -1.70
-    enabled: true
+    enabled: false   # ARCHIVED 2026-12-06 (owner "archive the 4 setups from Graveyard", GY-ARCHIVE-1206; from session 2026-12-07): record kept, re-testable, never deleted (rule 20)
+    archived: {from: "2026-12-07", code: GY-ARCHIVE-1206, reason: "Graveyard record to 12-04: 193 trades, -13.6R, avg R w/o best day -0.099, last 10 sessions -13.6R; before the Graveyard 267 tr, -2.3R; Workbench WB1/WB2 no pass; archive-ready (GY_REVIEW 2026-12-05) (research/workbench/GY_REVIEW.md 2026-12-05)"}
     type: lab
     module: research/bdi/cwt/live/CWT14-failbrk-pdl-p05-R2A-short.py
     context: [spy_prng]

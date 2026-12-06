@@ -93,8 +93,6 @@
   "graveyard": [
    "CWT13-vwapstretch-z075-long",
    "CWT13-vwapstretch-z075-short",
-   "CWT14-failbrk-orl-p05-long",
-   "CWT14-failbrk-pdl-p05-R2A-short",
    "GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long",
    "GEN-261019-03-Ret15mATRlem0p12-FromOpenATRlem0p34-SMA20slopege0p29-PM-BRoplt0p5-t05s1-long",
    "GEN-261019-04-EMAdChgge0p15-RSI14le22-MID-BRoplt0p5-t1s1-long",
@@ -132,7 +130,6 @@
    "RW6G1-ns2-up3-vwap2sd-short-FD",
    "ST1-ordn-long-pm-t05s1-FD",
    "ST4-emadn-long-am-t1s05-FD",
-   "heat_fade_short-FD",
    "intraday_momentum"
   ],
   "livelab": [
@@ -505,20 +502,23 @@
    "first_session": "2026-11-23"
   },
   "CWT14-failbrk-orl-p05-long": {
-   "accounts": [
+   "accounts": [],
+   "since": "2026-12-05 20:45 ET",
+   "from": [
     "graveyard"
    ],
-   "since": "2026-10-20 22:16 ET",
-   "from": [
-    "testing2"
-   ],
-   "last_old_session": "2026-10-20",
-   "first_session": "2026-10-21",
+   "last_old_session": "2026-12-04",
+   "first_session": "2026-12-07",
    "benched": {
     "account": "graveyard",
     "from": "2026-11-18",
     "until": "2026-11-24",
     "reason": "GY-BENCH owner 2026-11-16: > 150 Graveyard trades; rests 5 sessions, record kept, back by itself 2026-11-25"
+   },
+   "archived": {
+    "account": "graveyard",
+    "from": "2026-12-07",
+    "code": "GY-ARCHIVE-1206"
    }
   },
   "CWT14-failbrk-orl-p05-lowvol-long": {
@@ -627,15 +627,18 @@
    }
   },
   "CWT14-failbrk-pdl-p05-R2A-short": {
-   "accounts": [
+   "accounts": [],
+   "since": "2026-12-05 20:45 ET",
+   "from": [
     "graveyard"
    ],
-   "since": "2026-11-20 16:55 ET",
-   "from": [
-    "testing2"
-   ],
-   "last_old_session": "2026-11-20",
-   "first_session": "2026-11-23"
+   "last_old_session": "2026-12-04",
+   "first_session": "2026-12-07",
+   "archived": {
+    "account": "graveyard",
+    "from": "2026-12-07",
+    "code": "GY-ARCHIVE-1206"
+   }
   },
   "CWT14-failbrk-pdl-p05-long": {
    "accounts": [],
@@ -3202,20 +3205,23 @@
    }
   },
   "heat_fade_short-FD": {
-   "accounts": [
+   "accounts": [],
+   "since": "2026-12-05 20:45 ET",
+   "from": [
     "graveyard"
    ],
-   "since": "2026-10-20 17:45 ET",
-   "from": [
-    "testing"
-   ],
-   "last_old_session": "2026-10-20",
-   "first_session": "2026-10-21",
+   "last_old_session": "2026-12-04",
+   "first_session": "2026-12-07",
    "benched": {
     "account": "graveyard",
     "from": "2026-11-18",
     "until": "2026-11-24",
     "reason": "GY-BENCH owner 2026-11-16: > 150 Graveyard trades; rests 5 sessions, record kept, back by itself 2026-11-25"
+   },
+   "archived": {
+    "account": "graveyard",
+    "from": "2026-12-07",
+    "code": "GY-ARCHIVE-1206"
    }
   },
   "intraday_momentum": {
@@ -3246,12 +3252,26 @@
   }
  },
  "last_change": {
-  "at": "2026-12-04 19:32 ET",
+  "at": "2026-12-05 20:45 ET",
   "changes": [
    {
-    "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short-PYR4W2",
+    "setup": "CWT14-failbrk-orl-p05-long",
     "from": [
-     "explore1"
+     "graveyard"
+    ],
+    "to": []
+   },
+   {
+    "setup": "CWT14-failbrk-pdl-p05-R2A-short",
+    "from": [
+     "graveyard"
+    ],
+    "to": []
+   },
+   {
+    "setup": "heat_fade_short-FD",
+    "from": [
+     "graveyard"
     ],
     "to": []
    }

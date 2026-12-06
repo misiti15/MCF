@@ -985,6 +985,7 @@ window.MCF = window.MCF || {};
     <!-- New this week (owner 2026-12-04: "I'm having to hunt and dig for the new setups"): docs/live/new_setups.json
          (mcf/report/new_setups.py, refreshed daily by primary-candidates.yml). Script after the leaderboard script. -->
     <div id="lb-new" style="margin-top:10px"></div>
+    <div class="sub" style="margin-top:8px"><a href="?lb=classic&amp;lbacct=graveyard&amp;lbshow=all#lb-card" title="Every-trade rank (the pre-12-01 view), Graveyard only, switched-off and archived setups included">Classic view of the Graveyard</a></div>
     <div class="controls" style="margin:8px 0" id="lb-ctl"></div><div class="sub" id="lb-sorted" style="margin-bottom:6px"></div>
     <!-- TOP30 log (owner 2026-12-01): SIMULATED what-if of skipped signals, its own file, never in the table, rank or live stats -->
     <div class="sub" id="lb-missed" style="margin-bottom:6px;font-style:italic"></div>
@@ -1613,6 +1614,19 @@ window.MCF_SHADOW = (() => {
   const st = { acct: "all", show: "live", min: 0, rank: "c20" };   // owner PILEUP = C20 2026-12-01: C20 is the primary view
   // owner 2026-12-04: the chosen rank basis (C20 / every trade = the classic view) is remembered in this browser
   try { const v = localStorage.getItem("mcf.lb.rank"); if (v === "c20" || v === "all") st.rank = v; } catch (_) {}
+  // Deep link (owner 2026-12-06, "the old way of viewing the leaderboard so that I can look more into the Graveyard"):
+  // ?lb=classic|c20 &lbacct=<account key> &lbshow=all|live &lbmin=<0|1|10|20>. Each value is checked against the
+  // control's own option list; a present, valid value overrides the remembered choice for this view only (not saved).
+  const UQ = new URLSearchParams(location.search);
+  const URANK = { classic: "all", all: "all", c20: "c20" }[String(UQ.get("lb") || "").toLowerCase()];
+  if (URANK) st.rank = URANK;
+  const UACCT = String(UQ.get("lbacct") || "").toLowerCase();
+  if (UACCT === "all" || (Object.prototype.hasOwnProperty.call(ACC, UACCT) && !ACC[UACCT][3])) st.acct = UACCT;   // Gen = record source only
+  const USHOW = String(UQ.get("lbshow") || "").toLowerCase();
+  if (USHOW === "all" || USHOW === "live") st.show = USHOW;
+  const UMIN = String(UQ.get("lbmin") || "");
+  if (["0", "1", "10", "20"].includes(UMIN)) st.min = +UMIN;
+  let lbJumped = !(UQ.has("lb") || UQ.has("lbacct") || UQ.has("lbshow") || UQ.has("lbmin")) || location.hash !== "#lb-card";
   let C20 = null;   // docs/live/c20.json (mcf/report/c20.py, nightly): per-setup C20 score, first 20 lots per setup-day
   const dayOf = {}, lbOf = {};   // per account: latest completed session date, raw leaderboard rows
   function flag(r) {
@@ -1656,7 +1670,8 @@ window.MCF_SHADOW = (() => {
       } catch (_) {}
       if (!lb && seed.accounts && seed.accounts[k]) { lb = seed.accounts[k]; when[k] = "snapshot " + seed.generated; }
       lbOf[k] = lb || [];
-      if (ACC[k][2] && !ACC[k][3] && lb && q("#lb-acct") && !q(`#lb-acct option[value="${k}"]`)) q("#lb-acct").insertAdjacentHTML("beforeend", `<option value="${k}">${e(lab)}</option>`);
+      if (ACC[k][2] && !ACC[k][3] && lb && q("#lb-acct") && !q(`#lb-acct option[value="${k}"]`)) { q("#lb-acct").insertAdjacentHTML("beforeend", `<option value="${k}">${e(lab)}</option>`);
+        if (st.acct === k) q("#lb-acct").value = k; }   // deep link to an account whose option appears only once its scorecard exists
       // generated setups have their own card (owner 2026-10-19): never in this leaderboard, EXCEPT a GEN setup that
       // graduated to a testing area (GEN-GRAD, owner 2026-11-11): it is a testing-area setup now, with its Gen record merged
       const grad = s => isGen(s) && !!(asg && asg.setups && asg.setups[s] && (asg.setups[s].accounts || []).some(a => a !== "gen"));
@@ -1802,6 +1817,8 @@ window.MCF_SHADOW = (() => {
     window.MCF.lb = { rows: all, LS, RP, dayOf };
     document.dispatchEvent(new CustomEvent("mcf:leaderboard"));
     draw();
+    // deep link with #lb-card: the table fills in after the page has scrolled, so bring the card back into view once
+    if (!lbJumped) { lbJumped = true; requestAnimationFrame(() => { const c = q("#lb-card"); if (c) c.scrollIntoView(); }); }
   }
   // TOP30 log (owner 2026-12-01): one clearly labelled SIMULATED figure from docs/live/missed_whatif.json (mcf/report/missed_whatif.py)
   async function missed() {
@@ -2009,6 +2026,9 @@ window.MCF_SHADOW = (() => {
     <select id="lb-show" aria-label="Which setups"><option value="live">Live setups</option><option value="all">Include switched-off setups</option></select>
     <select id="lb-min" aria-label="Minimum trades"><option value="0">Any number of trades</option><option value="1">1+ trades</option><option value="10">10+ trades</option><option value="20">20+ trades</option></select>`;
   q("#lb-rank").value = st.rank;
+  q("#lb-acct").value = q(`#lb-acct option[value="${e(st.acct)}"]`) ? st.acct : "all";   // Testing D-F options arrive with their scorecards
+  q("#lb-show").value = st.show;
+  q("#lb-min").value = String(st.min);
   q("#lb-rank").onchange = ev => { st.rank = ev.target.value; try { localStorage.setItem("mcf.lb.rank", st.rank); } catch (_) {} setRank(); draw(); };
   q("#lb-acct").onchange = ev => { st.acct = ev.target.value; draw(); };
   q("#lb-show").onchange = ev => { st.show = ev.target.value; draw(); };

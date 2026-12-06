@@ -63,7 +63,7 @@ INACT2 = {"IDX1-qqq100-0955-TQQQ-trail", "IDX1-qqq100-0955-TQQQ-hold", "IDX2-spy
 # (RW3S-gapdn-flowsell-short-FD stayed on 11-04 and moved on to Testing E on 2026-11-12;
 #  ST4-emadn-long-am-t1s05-FD stayed on 11-04 and moved on to Testing B on 2026-11-13, see FROM_GY)
 # PDL-1a R2A legs stayed in Testing 2 at ROLL1 (11-04); FOOTRACE-EXIT moved them to the Graveyard (Friday review 2026-11-20, from 11-23)
-STAY = {"graveyard": {"CWT14-failbrk-pdl-p05-R2A-short"}}   # the -long leg archived 2026-11-25 (GYH V3, from 11-27)
+STAY = {"graveyard": set()}   # the -long leg archived 2026-11-25 (GYH V3, from 11-27); the -short leg 2026-12-06 (GY-ARCHIVE-1206, from 12-07)
 
 
 def _cfg(monkeypatch, acct):

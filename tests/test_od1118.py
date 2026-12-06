@@ -59,8 +59,8 @@ def test_gy_archive_20_blocks_disabled_marked_and_exempt_kept():
         v = st[k]
         assert v["enabled"] is False and v["archived"]["code"] == "GY-ARCHIVE-20" and "benched" not in v
         assert v.get("type") and (v.get("module") or v.get("formula") or v.get("type"))   # block kept, re-testable
-    for k in ("CWT14-failbrk-orl-p05-long", "heat_fade_short-FD"):                 # owner exception: exempt, kept
-        assert st[k]["enabled"] is True and not st[k].get("archived")
+    for k in ("CWT14-failbrk-orl-p05-long", "heat_fade_short-FD"):   # owner exception lifted 2026-12-06: GY-ARCHIVE-1206
+        assert st[k]["enabled"] is False and st[k]["archived"]["code"] == "GY-ARCHIVE-1206"
 
 
 def test_assignments_tag_archived_and_shadow_lane():
