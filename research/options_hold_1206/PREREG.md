@@ -75,3 +75,10 @@ cells reported where both exist (median absolute gap in return points).
 Primary cells = 3 groups x 5 windows x 12 expiries x 3 deltas x 6 move buckets, valid only where expiry can reach the
 exit (count reported after scoring), plus the same grid as model cells, plus timing splits and the overnight table.
 Descriptive planning study: no pass / fail; it adds its cell count to the running total.
+
+## Amendment A1 (2026-12-06, after a 99-name-day plumbing test, BEFORE any score)
+- Entry days: every **2nd** trading day (still rotating weekdays) instead of every 4th, for thicker +2/+3 ATR cells.
+- First entry day 2024-01-19: Alpaca's option minute bars start mid-session on 2024-01-18.
+- Exit bar window widened to **14:30-15:59** (nearest to 15:55 wins; the exit minute is stored and the move is measured
+  to the underlying at that same minute) because the test showed 30-45% BS fallbacks for 30-60 DTE exits with 15:30-15:59.
+- 0 DTE spreads: Friday-close snapshots have no live 0 DTE contracts; the 1-2 DTE bucket spread is used for 0 DTE (disclosed).
