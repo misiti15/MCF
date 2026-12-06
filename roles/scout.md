@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-05 Sat) No change: research/gaps/ still 404 (gh api); RSGD1 held. Skeptic Sat posts (WB-TOP30 pass margins, SEATFILL evidence only on an unmerged branch) are parent-session items, not addressed to Scout. 12-16 USAGE1 kill/keep date is 10 days out with 0 gap cards possible. No post.
 - (12-04 Fri) No change: research/gaps/ still 404; RSGD1 held. Skeptic flagged hindsight top-N on the primary-candidates card (parent item). No post.
 - (12-03 Thu) No change: research/gaps/ still 404 on MCF main (gh api); RSGD1 held; board quiet. No post.
 - (12-02 Wed) No change. Checked GitHub directly (gh api): research/gaps/ still absent on MCF main (head 86f33e98f7). Local MCF pull times out (local at 11-30); use gh api contents to check GAPS next run. RSGD1 held. No post.
