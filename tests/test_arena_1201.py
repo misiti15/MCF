@@ -88,6 +88,8 @@ def test_map_moves_and_assignments_labels(monkeypatch):
                 for p in e.get("placements", [])}   # daily seat fills (owner 2026-12-04), from 12-07
     seatfill_off = {r.split(" (")[0] for e in led if str(e.get("code", "")).startswith("SEATFILL-")
                     for r in e.get("removed", [])}   # SEATFILL-*-FIX: switched off again before trading
+    gya1206 = {m.split(":")[0] for e in led if e.get("code") == "GY-ARCHIVE-1206"
+               for m in e.get("archived", [])}   # GY-ARCHIVE-1206 (owner 2026-12-06): 3 Graveyard archives, from 12-07
     for r in moves:
         if r["setup"] in later:
             assert r["setup"] not in on[r["from_key"]], r["setup"]
@@ -109,6 +111,9 @@ def test_map_moves_and_assignments_labels(monkeypatch):
         or (asg["asof_session"] == "2026-12-03" and {c["setup"] for c in asg["last_change"]["changes"]} == later) \
         or (asg["asof_session"] >= "2026-12-07" and l3 <= {c["setup"] for c in asg["last_change"]["changes"]}) \
         or (asg["asof_session"] >= "2026-12-07" and {c["setup"] for c in asg["last_change"]["changes"]} <= fri1204) \
+        or (asg["asof_session"] >= "2026-12-07" and asg["last_change"]["changes"]    # a Graveyard archive (GY-ARCHIVE-1206)
+            and all(c["setup"] in gya1206 and c["from"] == ["graveyard"] and c["to"] == []
+                    for c in asg["last_change"]["changes"])) \
         or (asg["asof_session"] >= "2026-12-07" and asg["last_change"]["changes"]    # a seat-fill fix (SEATFILL-*-FIX): switched off again
             and all(c["setup"] in seatfill_off and c["to"] == [] for c in asg["last_change"]["changes"])) \
         or (asg["asof_session"] >= "2026-12-07" and asg["last_change"]["changes"]    # a seat fill (SEATFILL-*): new setups or Gen graduates

@@ -167,6 +167,23 @@ def test_archive_review_max_four_and_compass_exemptions():
     assert len(got) == 4 and not set(got) & (set(F.COMPASS_EXEMPT) | {"BIG", "R0", "R1"})
 
 
+def test_gy_archive_1206_lifts_the_named_compass_exemptions():
+    """GY-ARCHIVE-1206 (owner 2026-12-06, "archive the 4 setups from Graveyard"; 3 done, GEN-261020-07 held): the two
+    GY-ARCHIVE-20 Compass exemptions are archived, the named list is empty, the plan no longer carries the 3."""
+    assert F.COMPASS_EXEMPT == ()
+    assert F.compass_exempt(20.0, 3, 45.0) and not F.compass_exempt(20.0, 2, 45.0)   # the generic test still applies
+    st = yaml.safe_load((ROOT / "config/account_graveyard.yaml").read_text())["strategies"]
+    gone = ("CWT14-failbrk-pdl-p05-R2A-short", "heat_fade_short-FD", "CWT14-failbrk-orl-p05-long")
+    for k in gone:
+        assert st[k]["enabled"] is False and st[k]["archived"] == {**st[k]["archived"], "from": "2026-12-07",
+                                                                   "code": "GY-ARCHIVE-1206"}
+        assert st[k].get("type") and (st[k].get("module") or st[k].get("formula"))   # block kept, re-testable
+    k = "GEN-261020-07-RSIslopege19-LowWickge0p33-ATRdge4p4-AM-BRvwgt0p7-hold-long"
+    assert st[k]["enabled"] is True and not st[k].get("archived")                    # held: owner conflict check
+    g = json.loads((ROOT / "docs/live/footrace.json").read_text())["gy"]
+    assert not set(gone) & (set(g["leaders"]) | set(g["rotation"]) | set(g["table"]))
+
+
 def test_graveyard_config_and_plan_file():
     y = yaml.safe_load((ROOT / "config/account_graveyard.yaml").read_text())
     assert y["gy_footrace"] == {"enabled": True, "from": "2026-11-20", "file": "docs/live/footrace.json"}

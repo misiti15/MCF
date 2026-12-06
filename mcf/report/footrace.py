@@ -12,7 +12,8 @@ across accounts counted once):
                       day), setups admitted on 2026-11-20 (and later admissions in their first 15 active days), Workbench
                       copies in their first 15 active days. Leader priority in the testing arena is NOT adopted (held).
   (b) GY-LIFE archive at the Friday review: the GY-LIFE conditions 1-4 (research/graveyard_review_1118/RULE.md; 5 =
-                      no pending test, checked by hand), at most 4 a week, never the two Compass exemptions.
+                      no pending test, checked by hand), at most 4 a week, never a Compass exemption (named list
+                      empty since GY-ARCHIVE-1206, 2026-12-06; the high-volume big-day-cluster test still applies).
   (c) GY foot race    the Graveyard's setups are ranked every night by the shrunk live score (mean of the ranks of total R
                       w/o best day and of avg R w/o best day shrunk by n / (n + 20), the leaderboard's SHRINK_N), with
                       the one-big-day tag. The top 15 (>= 10 live trades) are LEADERS: they play every session and come
@@ -68,7 +69,10 @@ ARENA = ("primary", "testing", "testing2", "explore1", "livelab", "testingd", "t
 
 # (b) GY-LIFE archive (owner GY-LIFE 2026-11-18; FOOTRACE 2026-11-19: up to 4 a week)
 ARCHIVE_MAX = 4
-COMPASS_EXEMPT = ("CWT14-failbrk-orl-p05-long", "heat_fade_short-FD")
+# Named GY-LIFE Compass exemptions. The two GY-ARCHIVE-20 names (CWT14-failbrk-orl-p05-long, heat_fade_short-FD) were
+# archived by the owner on 2026-12-06 (GY-ARCHIVE-1206: "archive the 4 setups from Graveyard"), so the named list is
+# empty; the generic high-volume big-day-cluster exemption (compass_exempt) still applies.
+COMPASS_EXEMPT: tuple[str, ...] = ()
 
 # (d) RETIRE-R3 (owner 2026-11-20: "only after >= 20 active sessions AND >= 150 trades")
 RETIRE_MIN_SESSIONS, RETIRE_MIN_TRADES, RETIRE_MAX_WO, RETIRE_MAX_LAST10 = 20, 150, -0.10, 0.0
@@ -168,7 +172,7 @@ def exit_review(t: pd.DataFrame, arena: dict[str, str], reps: dict, exempt: set 
 def archive_review(gy: pd.DataFrame, whole: pd.DataFrame, residents: list[str], pending: set | None = None,
                    max_n: int = ARCHIVE_MAX) -> list[dict]:
     """GY-LIFE archive candidates (conditions 1-4 of research/graveyard_review_1118/RULE.md; 5 = `pending` tests),
-    Compass exemptions kept (the two named setups and any high-volume big-day-cluster setup), worst last-10 first,
+    Compass exemptions kept (any named setup and any high-volume big-day-cluster setup), worst last-10 first,
     at most `max_n`. gy: setup_stats of Graveyard trades; whole: setup_stats of the whole live record (deduplicated)."""
     pending = set(pending or ())
     out = []
@@ -207,7 +211,7 @@ def retire_flag(row: dict) -> bool:
 def retire_review(whole: pd.DataFrame, accounts: dict[str, list[str]], primary: set | None = None) -> list[dict]:
     """RETIRE-R3 candidates for the Friday-after-close review (terminal RETIRED). whole: setup_stats of the whole live
     record (deduplicated); accounts: setup -> the non-Primary accounts (RETIRE_ACCOUNTS) it is enabled in; primary:
-    setups enabled in Primary (never retired). Compass exemptions kept (the two named setups and any high-volume
+    setups enabled in Primary (never retired). Compass exemptions kept (any named setup and any high-volume
     big-day-cluster setup). Low-activity setups cannot reach the thresholds, so the trim-to-testing rule is untouched."""
     primary = set(primary or ())
     out = []
