@@ -1,0 +1,489 @@
+{
+ "disclaimer": "Educational only - not financial advice.",
+ "charts": [
+  {
+   "id": "structure_comparison",
+   "title": "MCF live trades repriced as options: average return on money at risk",
+   "source": "option-bar repricing (Alpaca OPRA 1-minute bars) of Live paper trades 10-06..12-04 on 64 liquid names; costs = measured spread x1.5 + fees",
+   "unit": "% of money at risk per trade",
+   "labels": [
+    "long option 0.50 delta, same-day expiry",
+    "long option 0.70 delta, same-day expiry",
+    "debit spread 0.50/0.30, same-day expiry",
+    "credit spread 0.30/0.15 (adverse side), same-day expiry",
+    "long option 0.50 delta, 1-7 days",
+    "long option 0.70 delta, 1-7 days",
+    "debit spread 0.50/0.30, 1-7 days",
+    "credit spread 0.30/0.15 (adverse side), 1-7 days",
+    "long option 0.50 delta, 14-28 days",
+    "long option 0.70 delta, 14-28 days",
+    "debit spread 0.50/0.30, 14-28 days",
+    "credit spread 0.30/0.15 (adverse side), 14-28 days"
+   ],
+   "series": {
+    "all trades (n 3,092 trades)": [
+     -21.5,
+     -16.7,
+     -29.8,
+     -9.6,
+     -10.6,
+     -12.8,
+     -25.4,
+     -8.5,
+     -13.8,
+     -19.4,
+     -33.4,
+     -11.9
+    ],
+    "top-20 setups (picked on their live record)": [
+     -0.2,
+     -3.0,
+     -12.1,
+     0.1,
+     -0.9,
+     -4.7,
+     -16.8,
+     -3.7,
+     -12.0,
+     -19.1,
+     -38.9,
+     -10.8
+    ],
+    "same trades, before any costs (all)": [
+     -14.8,
+     -7.1,
+     -10.9,
+     -3.1,
+     -2.9,
+     -1.5,
+     -2.0,
+     -1.1,
+     -1.1,
+     -2.4,
+     -1.6,
+     -0.2
+    ]
+   },
+   "compare": {
+    "stock, same trades, LR8 R per 1R risk (all)": -0.186,
+    "stock, same trades (top-20)": 0.151
+   },
+   "note": "48 structure x signal-set configs, 0 pass. Stock R is per unit of planned risk, so it reads on the same 'per $1 at risk' scale (x100 for %)."
+  },
+  {
+   "id": "cost_breakdown",
+   "title": "What costs do to the same option trades (all live trades)",
+   "unit": "% of money at risk per trade",
+   "source": "option-bar repricing, Live 10-06..12-04",
+   "labels": [
+    "long option 0.50 delta, same-day expiry",
+    "long option 0.70 delta, same-day expiry",
+    "debit spread 0.50/0.30, same-day expiry",
+    "credit spread 0.30/0.15 (adverse side), same-day expiry",
+    "long option 0.50 delta, 1-7 days",
+    "long option 0.70 delta, 1-7 days",
+    "debit spread 0.50/0.30, 1-7 days",
+    "credit spread 0.30/0.15 (adverse side), 1-7 days",
+    "long option 0.50 delta, 14-28 days",
+    "long option 0.70 delta, 14-28 days",
+    "debit spread 0.50/0.30, 14-28 days",
+    "credit spread 0.30/0.15 (adverse side), 14-28 days"
+   ],
+   "series": {
+    "before costs": [
+     -14.8,
+     -7.1,
+     -10.9,
+     -3.1,
+     -2.9,
+     -1.5,
+     -2.0,
+     -1.1,
+     -1.1,
+     -2.4,
+     -1.6,
+     -0.2
+    ],
+    "tight fills (half the measured spread)": [
+     -17.2,
+     -10.5,
+     -18.0,
+     -5.4,
+     -5.6,
+     -5.5,
+     -10.8,
+     -3.7,
+     -5.7,
+     -8.7,
+     -14.8,
+     -4.7
+    ],
+    "measured spread": [
+     -19.4,
+     -13.7,
+     -24.2,
+     -7.5,
+     -8.2,
+     -9.2,
+     -18.4,
+     -6.1,
+     -9.8,
+     -14.3,
+     -25.0,
+     -8.6
+    ],
+    "measured spread x1.5 (decides)": [
+     -21.5,
+     -16.7,
+     -29.8,
+     -9.6,
+     -10.6,
+     -12.8,
+     -25.4,
+     -8.5,
+     -13.8,
+     -19.4,
+     -33.4,
+     -11.9
+    ]
+   },
+   "breakeven_move_pct": {
+    "0D": 0.471,
+    "W": 0.77,
+    "M": 3.13
+   },
+   "breakeven_note": "stock move in the trade's direction a 0.50-delta option needed to break even after x1.5 costs (linear fit, approximate): same-day / 1-7 days / 14-28 days"
+  },
+  {
+   "id": "liquidity_map",
+   "title": "Which MCF names have options you can trade intraday",
+   "unit": "number of names",
+   "source": "12-04 closing option quotes (snapshot), 1,536 live-traded names with an option chain; ATM full spread of the nearest weekly",
+   "labels": [
+    "A: spread <= 3%",
+    "B: 3-6%",
+    "C: 6-10%",
+    "D: over 10% (don't)",
+    "no weekly options"
+   ],
+   "values": [
+    12,
+    21,
+    31,
+    478,
+    994
+   ],
+   "share_of_live_trades_pct": {
+    "A": 2.4,
+    "B": 3.1,
+    "C": 4.5,
+    "D": 45.3,
+    "no weekly": 41.0,
+    "no options": 3.8
+   },
+   "by_price_bucket": {
+    "10-20": 33.4,
+    "100-250": 38.3,
+    "20-50": 41.5,
+    "250+": 30.3,
+    "50-100": 39.1,
+    "<10": 38.2
+   },
+   "by_price_unit": "median ATM weekly spread %"
+  },
+  {
+   "id": "overnight_vs_intraday",
+   "title": "How much of a stock's daily move happens overnight (the gap) vs during the session",
+   "source": "2-year-style daily SIP bars 2021-01..2026-12-04 (locked block removed), 1,620 live-traded names; earnings days from the Nasdaq calendar",
+   "unit": "% of daily variance from the overnight gap",
+   "labels": [
+    "T3 2021-22",
+    "T2 2023-24",
+    "R 2025-26"
+   ],
+   "series": {
+    "stocks, normal days": [
+     27.6,
+     30.9,
+     35.5
+    ],
+    "stocks, earnings days": [
+     60.9,
+     69.0,
+     68.4
+    ],
+    "SPY/QQQ/IWM/DIA": [
+     30.5,
+     36.9,
+     38.1
+    ]
+   },
+   "extra": {
+    "gap >= 5%: share of stock days, normal / earnings": [
+     1.65,
+     30.36
+    ],
+    "approx. loss on a wrong-way 0.50-delta weekly held overnight on a top-10% gap day (median % of premium)": -87.2
+   }
+  },
+  {
+   "id": "zero_dte_decay",
+   "title": "Same-day (0DTE) at-the-money straddle: time value left during the day",
+   "source": "option-bar repricing, SPY/QQQ, 633 sessions each, 2024-02..2026-12-04 (locked block removed)",
+   "unit": "% of the 09:50 time value (median)",
+   "labels": [
+    "09:35",
+    "09:50",
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:30",
+    "12:00",
+    "12:30",
+    "13:00",
+    "13:30",
+    "14:00",
+    "14:30",
+    "15:00",
+    "15:30",
+    "15:55"
+   ],
+   "series": {
+    "SPY 0DTE": [
+     95.3,
+     100.0,
+     86.6,
+     66.1,
+     53.3,
+     42.2,
+     34.8,
+     30.6,
+     26.2,
+     18.9,
+     15.4,
+     11.6,
+     8.4,
+     5.4,
+     3.7
+    ],
+    "QQQ 0DTE": [
+     91.2,
+     100.0,
+     83.8,
+     59.2,
+     48.0,
+     39.0,
+     33.7,
+     29.1,
+     23.2,
+     18.0,
+     13.9,
+     10.1,
+     7.3,
+     4.4,
+     2.3
+    ],
+    "SPY 1-7 day straddle (whole value)": [
+     101.2,
+     100.0,
+     99.6,
+     98.6,
+     98.2,
+     97.8,
+     97.3,
+     96.9,
+     96.9,
+     96.0,
+     95.5,
+     94.7,
+     94.3,
+     94.4,
+     94.6
+    ]
+   },
+   "iv_change_vs_0935_pct": {
+    "SPY 1-7 day": [
+     0.0,
+     -0.7,
+     -1.3,
+     -2.6,
+     -3.3,
+     -4.0,
+     -4.3,
+     -4.4,
+     -4.3,
+     -4.6,
+     -4.9,
+     -5.5,
+     -5.9,
+     -6.0,
+     -6.8
+    ],
+    "QQQ 1-7 day": [
+     0.0,
+     -0.9,
+     -1.2,
+     -2.8,
+     -3.8,
+     -4.3,
+     -4.6,
+     -4.5,
+     -4.9,
+     -5.2,
+     -5.5,
+     -5.6,
+     -5.8,
+     -6.2,
+     -6.4
+    ]
+   }
+  },
+  {
+   "id": "premium_buy_vs_sell",
+   "title": "Buying vs selling same-day index premium, 09:50 to 15:55",
+   "unit": "% of money at risk per trade",
+   "source": "option-bar repricing, SPY/QQQ 0DTE, 2024-02..2026-12-04",
+   "labels": [
+    "SPY S1 long 0DTE straddle",
+    "SPY S2 short 0DTE iron butterfly",
+    "SPY S3 short 0DTE iron condor",
+    "QQQ S1 long 0DTE straddle",
+    "QQQ S2 short 0DTE iron butterfly",
+    "QQQ S3 short 0DTE iron condor"
+   ],
+   "series": {
+    "before costs": [
+     -3.0,
+     4.1,
+     5.0,
+     -3.4,
+     7.2,
+     6.4
+    ],
+    "tight fills": [
+     -4.0,
+     -1.8,
+     -0.3,
+     -4.2,
+     2.0,
+     1.8
+    ],
+    "measured-style costs x1.5 (decides)": [
+     -5.9,
+     -11.7,
+     -9.3,
+     -5.9,
+     -7.1,
+     -6.1
+    ]
+   },
+   "win_pct": [
+    35.0,
+    43.0,
+    53.0,
+    33.0,
+    44.0,
+    54.0
+   ]
+  },
+  {
+   "id": "indicator_readings",
+   "title": "What the 09:50 readings tell you about SPY's rest of day",
+   "source": "SPY 1-minute bars, 2021-01..2026-12-04 (locked block removed)",
+   "panels": [
+    {
+     "label": "quiet vs busy first 20 minutes -> size of the rest of the day",
+     "unit": "range after 09:50 in ATRs (avg)",
+     "labels": [
+      "low",
+      "mid",
+      "high"
+     ],
+     "values": [
+      0.696,
+      0.82,
+      1.059
+     ]
+    },
+    {
+     "label": "day type -> direction of the rest of the day",
+     "unit": "avg SPY return 09:50-15:55 (%)",
+     "labels": [
+      "flat-open / 0950 down",
+      "flat-open / 0950 flat",
+      "flat-open / 0950 up",
+      "gap-down / 0950 down",
+      "gap-down / 0950 flat",
+      "gap-down / 0950 up",
+      "gap-up / 0950 down",
+      "gap-up / 0950 flat",
+      "gap-up / 0950 up"
+     ],
+     "values": [
+      0.076,
+      0.004,
+      0.06,
+      0.109,
+      -0.095,
+      0.239,
+      0.008,
+      -0.019,
+      0.019
+     ],
+     "note": "no day type passes the direction test (same sign in all 3 windows and t >= 2)"
+    }
+   ]
+  },
+  {
+   "id": "live_by_daytype",
+   "title": "MCF live trades by the morning's SPY day type",
+   "source": "Live paper trades 10-06..12-04, LR8 R",
+   "unit": "avg R per trade",
+   "labels": [
+    "flat-open / 0950 down",
+    "flat-open / 0950 flat",
+    "flat-open / 0950 up",
+    "gap-down / 0950 down",
+    "gap-down / 0950 flat",
+    "gap-down / 0950 up",
+    "gap-up / 0950 down",
+    "gap-up / 0950 flat",
+    "gap-up / 0950 up"
+   ],
+   "values": [
+    -0.18,
+    -0.161,
+    -0.07,
+    -0.382,
+    -0.136,
+    -0.056,
+    -0.027,
+    -0.195,
+    -0.206
+   ],
+   "sessions": [
+    3,
+    10,
+    2,
+    2,
+    11,
+    2,
+    3,
+    6,
+    4
+   ],
+   "trades": [
+    3176,
+    7440,
+    2071,
+    3469,
+    9842,
+    3066,
+    3338,
+    3065,
+    3800
+   ],
+   "note": "only 2-11 sessions per type: descriptive, not evidence"
+  }
+ ]
+}
