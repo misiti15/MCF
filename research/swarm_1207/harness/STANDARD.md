@@ -45,7 +45,7 @@ Educational only - not financial advice. Research only: no orders, no config / l
 | ATR | ATR14 = simple 14-day mean of true range (min 10 days). `atr` = known at the open (through yesterday); daily panel `atr_c` includes the decision day (known at its close). |
 | Horizons | `rod` = px -> close of the 15:54 bar (the 15:55 price); `60` = px -> close of bar t+59 (capped at 15:55); `d1/d2/d3` = px (or the daily close) -> the close 1/2/3 sessions later. MFE/MAE over the same span (multi-day spans include the rest of today and the next days' highs/lows). |
 | First touch | `ft05` / `ft10`: +1 if +0.5 / +1 ATR is touched before -0.5 / -1 ATR over the rest of the day, -1 the reverse, 0 neither, 2 both in the same minute (counted as a miss by `touch05`/`touch10`). |
-| Base universe | `default_universe`: price >= $5, ATR known, adv20 >= $2M; same filter on events and base. Lanes may pass their own `universe_mask` (it is applied to BOTH events and base). |
+| Base universe | `default_universe`: price >= $5, ATR known, adv20 >= $2M, ATR 0.3-25% of price (drops bad prints); same filter on events and base. Lanes may pass their own `universe_mask` (it is applied to BOTH events and base). |
 | Base rate | unconditional hit rate in the base universe at the same time slot(s), weighted by the events' time-of-day mix. |
 | Day-clustered z | `z_dm`: per event, hit minus the base rate of the same date and slot (removes "this was just an up day"); averaged per day; t = mean / (sd / sqrt(days)). `lift` (headline) = hit - slot base; `lift_dm` = day-matched lift. The RELIABLE gates use `lift` >= 0.05 and `z_dm` >= 2 (same sign). |
 | Deflated bar | `deflated_bar(N)` = max(1.96, sqrt(2 ln N)), N = configs the lane tried (count everything). |
@@ -53,3 +53,14 @@ Educational only - not financial advice. Research only: no orders, no config / l
 | Options view | chooser cube (options_hold_1206/charts.json), group A by default (ETF for SPY/QQQ/IWM lanes), 0.50 delta, H = nights held (rod/60 -> 0, d1 -> 1, d2 -> 2, d3 -> 3), expiries 2, 3 and 7 DTE: break-even ATR, share of events clearing it, and the interpolated median after-cost option return (% of premium) over wrong-way 1 ATR / no move / +0.5 / +1 / +2 / +3 ATR. Approximate; labelled. |
 | Verdict | `classify`: T3 pass = z_dm >= deflated bar and n >= 100; checks on T2 / X = n >= 100, >= 30 days, same sign, lift >= 0.05, z_dm >= 2. RELIABLE = all three (+ the lane's mechanism), PROMISING = T3 + one check, else NOISE. `high_confidence` = X hit >= 0.80, n >= 100, |X hit - T2 hit| <= 0.05. Headline = X hit. |
 | Data sources | every number here is a "2-year backtest"-type history number (docs/GLOSSARY.md), never mixed with Live. |
+
+## Built panels and timings (2026-12-07)
+
+| window | daily rows | snapshot rows | snapshot dates with ATR | build |
+|---|---|---|---|---|
+| T3 | 228,986 | 1,596,881 | 2021-01-04..2022-12-30 | 327 s |
+| T2 | 199,198 | 1,390,284 | 2023-01-03..2024-09-13 | 234 s |
+| X | 573,444 | 3,839,294 | 2024-09-30..2024-10-31 and ~2025-03-19..2026-12-03 (457 sessions; ATR warm-up after each segment start) | 637 s |
+
+Panel files ~1.66 GB (zstd). Load one tod of all three windows: ~1.1 s; one `evaluate_all` over 3 windows with
+panels preloaded: ~0.5-0.9 s (selftest.py, selftest.jsonl). Both toy patterns score NOISE, as expected.

@@ -84,7 +84,7 @@ def load_1min(sym: str, win: str) -> pd.DataFrame:
     fld = pads.field("__index_level_0__")
     L0 = pd.Timestamp(LOCK0, tz="America/New_York")
     L1 = pd.Timestamp("2025-03-01", tz="America/New_York")
-    hi = pd.Timestamp(WINDOWS[win]["hi"], tz="America/New_York") + pd.Timedelta(days=1)
+    hi = pd.Timestamp(WINDOWS[win]["hi"] + " 23:59", tz="America/New_York")
     t = pads.dataset(str(p), format="parquet").to_table(filter=((fld < L0) | (fld >= L1)) & (fld < hi)).to_pandas()
     if "__index_level_0__" in t.columns:
         t = t.set_index("__index_level_0__")
@@ -560,9 +560,11 @@ def outcome_fn(outcome: str, side: int, horizon: str):
 
 
 def default_universe(P: pd.DataFrame) -> pd.Series:
-    """base-rate universe: price >= $5, ATR known, adv20 >= $2M (same universe every lane uses unless stated)."""
+    """base-rate universe: price >= $5, ATR known, adv20 >= $2M, ATR between 0.3% and 25% of price (drops bad
+    prints / split glitches) - the same universe every lane uses unless stated."""
     px = P["px"] if "px" in P else P["c"]
-    return (px >= 5) & P["atr"].notna() & (P["adv20"].fillna(0) >= 2e6)
+    ap = P["atr"] / px
+    return (px >= 5) & P["atr"].notna() & (P["adv20"].fillna(0) >= 2e6) & (ap >= 0.003) & (ap <= 0.25)
 
 
 def evaluate(ev: pd.DataFrame, P: pd.DataFrame, side, horizon: str, outcome: str = "dir",

@@ -1,0 +1,27 @@
+{
+ "disclaimer": "Educational only - not financial advice.",
+ "earnings_yf.parquet (research-data; swarmlib.earnings())": {
+  "rows": 42085, "symbols": 1018,
+  "columns": ["symbol", "report_dt_et", "date", "hour_et", "session (bmo 21750 / amc 19615 / dmh 667 / unknown 53)", "eps_estimate (99.5% filled)", "eps_reported (97.2%)", "surprise_pct (97.2%)"],
+  "dates": "1999-03-30..2027-03-22 (future rows = scheduled, no actual); ~3,300-3,700 reports/yr 2019-2025, 3,983 in 2026",
+  "locked_block": "0 rows in the main file (locked rows live in earnings_yf_lockedblock.parquet - never read)",
+  "harness": "swarmlib.earnings() adds react_date (bmo -> date, amc -> next weekday) and drops locked report/react dates",
+  "has_eps_estimate_actual_surprise": true, "has_revenue": false, "has_guidance": false
+ },
+ "earnings_cal.parquet (Nasdaq calendar)": {
+  "rows": 118203, "symbols": 4961, "dates": "2019-01-01..2026-11-09",
+  "columns": ["date", "symbol", "time (time-not-supplied 116709 / after-hours 748 / pre-market 746)", "eps_forecast (string, e.g. '($0.02)')", "fiscal_q", "mcap (string)"],
+  "has_actual_or_surprise": false, "use": "wider universe of report dates + forecast; timing mostly unknown -> prefer earnings_yf for bmo/amc and surprise"
+ },
+ "finra_shvol_<year>.parquet": {
+  "years": "2019..2026 (2026 through 2026-10-09; 2024/2025 locked rows in separate *_lockedblock files, never read)",
+  "columns": ["date", "symbol", "shortvolume", "shortexemptvolume", "totalvolume", "market"],
+  "symbols_per_year": "3,200-4,950", "harness": "swarmlib.finra_short(year); daily FINRA reg-SHO short volume, published after the close (use with a 1-day lag for intraday triggers)"
+ },
+ "other research-data files": ["cboe_vol_indices.parquet", "ff_factors3_daily.parquet", "ff_ind12_daily.parquet", "ff_ind48_daily.parquet", "ff_mom_daily.parquet", "treasury_yields.parquet", "cwt/index.csv"],
+ "premarket": {
+  "in_panels": false,
+  "alpaca": "GET v2/stocks/{sym}/bars timeframe=1Min feed=sip works for 04:00-09:30 ET; verified AAPL 2016-06-01 (118 bars) and 2021-06-01 (231 bars). Lanes fetch it themselves, filter dates outside 2024-11-01..2025-02-28 BEFORE the request, keys never printed."
+ },
+ "news": "Alpaca news only from 2026-04-29 (inside X_CHECK/X_LIVE only) - a 'no major news' filter cannot be applied on T3/T2"
+}
