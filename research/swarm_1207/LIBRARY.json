@@ -1,0 +1,1074 @@
+{
+ "title": "SWARM_1207 pattern library (merged, skeptic-checked)",
+ "date": "2026-12-07",
+ "disclaimer": "Educational only - not financial advice.",
+ "total_patterns_tried": 6452,
+ "skeptic_extra_checks": "17 conditions x 2 windows + 5 F cells x 4 windows (re-checks, not new patterns)",
+ "windows": {
+  "T3": "2021-01-04..2022-12-30 (mined)",
+  "T2": "2023-01-03..2024-09-13 (confirm)",
+  "2024-26": "2024-09-30..10-31 + ~2025-03-19..2026-12-03 (headline; locked block 2024-11-01..2025-02-28 never read)"
+ },
+ "headline_rule": "hit_2426 is THE hit rate to quote; T3 (mined) rates are never quoted",
+ "bottom_line": "0 direction patterns survived out of ~6,450 tried. What survives is SIZE (how far, not which way): 3 CONFIRMED, 14 WEAKENED. No surviving pattern pays as a stock trade after costs.",
+ "confirmed": [
+  {
+   "id": "D23_spyrng_hi_stk_wider",
+   "lane": "D_context",
+   "kind": "SIZE",
+   "skeptic_verdict": "CONFIRMED",
+   "plain": "If SPY's 09:30-10:00 range is wide (top third, >= 0.386 of SPY's ATR), then a single stock's rest-of-day range (in its own ATR) is above its normal median 56,675 of 103,497 times in 2024-26 (54.8%), vs a normal rate of 49,213 of 103,497 (47.5%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day (10:00 -> 15:55)",
+   "n_2426": 103497,
+   "days_2426": 152,
+   "hit_2426": 0.5476,
+   "base_2426": 0.4755,
+   "lift_2426": 0.0721,
+   "hit_t2": 0.5928,
+   "base_t2": 0.5087,
+   "n_t2": 25665,
+   "days_t2": 93,
+   "z_2426": 4.23,
+   "fresh_yardstick": null,
+   "mean_move_atr_2426": 0.1197,
+   "mean_move_pct_2426": 0.349,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction, so no stock payoff.",
+   "options_view": "Range only: points to direction-neutral long premium on busy-index days, not calls or puts. The effect is small (+0.07 ATR of extra range), far below the ~0.10-0.20 ATR same-day break-even of a 0.50-delta option in the expiry chooser, so on its own it does not pay for an option. Use as context only.",
+   "straddle_iv_scaled": null,
+   "x_sub_windows": null,
+   "mechanism": "Volatility clusters at the market level: a busy index morning means more macro flow, and that flow reaches every name.",
+   "skeptic_reasons": [
+    "Day-level trigger, so the honest unit is days (X 152 trigger days, T2 93). Day-clustered t 4.2 on both. Small effect: mean rest-of-day range 0.82 vs 0.75 ATR on X (+0.07; the claim says +0.12). Day-matched z is ~0 by construction (whole-day trigger); the lane correctly used slot-base t.",
+    "No option P/L. Known volatility-clustering effect."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live",
+   "extra_range_atr_2426": {
+    "mean_rodrng_atr": 0.822,
+    "base": 0.754
+   }
+  },
+  {
+   "id": "D23_spyrng_lo_stk_narrower",
+   "lane": "D_context",
+   "kind": "SIZE",
+   "skeptic_verdict": "CONFIRMED",
+   "plain": "If SPY's 09:30-10:00 range is quiet (bottom third, <= 0.268 of SPY's ATR), then a single stock's rest-of-day range is below its normal median 58,048 of 98,303 times in 2024-26 (59.1%), vs a normal rate of 51,560 of 98,303 (52.4%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day",
+   "n_2426": 98303,
+   "days_2426": 158,
+   "hit_2426": 0.5905,
+   "base_2426": 0.5245,
+   "lift_2426": 0.066,
+   "hit_t2": 0.5451,
+   "base_t2": 0.4913,
+   "n_t2": 46366,
+   "days_t2": 174,
+   "z_2426": 4.93,
+   "fresh_yardstick": null,
+   "mean_move_atr_2426": 0.0067,
+   "mean_move_pct_2426": 0.135,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction, so no stock payoff.",
+   "options_view": "Leans against buying same-day premium on quiet-index mornings (less travel to clear the chooser break-even). Premium selling was not modelled.",
+   "straddle_iv_scaled": null,
+   "x_sub_windows": null,
+   "mechanism": "Volatility clustering: quiet index mornings mean thin macro flow, and the quiet persists.",
+   "skeptic_reasons": [
+    "X 158 trigger days, t 4.9; T2 174 days, t 4.1. Median range 0.62 vs 0.66 ATR: real but small. Useful only as 'do not buy premium on quiet mornings'.",
+    "No option P/L. Known volatility-clustering effect."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live",
+   "extra_range_atr_2426": {
+    "mean_rodrng_atr": 0.694,
+    "base": 0.754
+   }
+  },
+  {
+   "id": "L1_quiet|SPYRNG_LO+RNGQUIET+RVOLLO|t10",
+   "lane": "layers",
+   "kind": "SIZE (stays quiet)",
+   "skeptic_verdict": "CONFIRMED",
+   "plain": "If SPY's first 30 min are quiet AND the stock's range so far is < 0.47 ATR AND its volume is < 0.63x normal, then the stock stays inside +/-1 ATR of its 10:00 price until 15:55 20,146 of 20,959 times in 2024-26 (96.1%), vs a normal rate of 18,674 of 20,959 (89.1%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day",
+   "n_2426": 20959,
+   "days_2426": 158,
+   "hit_2426": 0.9612,
+   "base_2426": 0.891,
+   "lift_2426": 0.0702,
+   "hit_t2": 0.9533,
+   "base_t2": 0.891,
+   "n_t2": 10441,
+   "days_t2": 174,
+   "z_2426": 15.44,
+   "fresh_yardstick": {
+    "hit_2426": 0.322,
+    "base_2426": 0.498,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": 0.2738,
+   "mean_move_pct_2426": 1.023,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction, so no stock payoff.",
+   "options_view": "Do NOT buy premium here: a rough 0.50-delta straddle from the chooser cube loses -7.0% at 2-DTE and -4.4% at 7-DTE (worse if IV is scaled up). Premium selling not modelled (no IV data).",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": -7.0,
+    "straddle_2dte_k1.5": -10.7,
+    "straddle_2dte_k2": -12.3,
+    "straddle_7dte_k1": -4.4,
+    "straddle_7dte_k1.5": -5.8
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 9893,
+     "hit": 0.965,
+     "base": 0.877
+    },
+    "X_CHECK": {
+     "n": 9307,
+     "hit": 0.954,
+     "base": 0.899
+    },
+    "X_LIVE": {
+     "n": 1759,
+     "hit": 0.978,
+     "base": 0.889
+    }
+   },
+   "mechanism": "Quiet tapes and quiet names stay quiet (low information flow).",
+   "skeptic_reasons": [
+    "Replicated: X 96.1% vs 89.1% (n 20,959 over 158 days, t 15), T2 95.3% vs 89.1%; stable across X_FIT/CHECK/LIVE (96.5/95.4/97.8).",
+    "Small lift on a high base (+7 pts). Useful as 'do not buy premium'. Selling premium was not modelled and would need IV data. A known effect."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  }
+ ],
+ "weakened": [
+  {
+   "id": "SIZE:F22_F03_1_9+rvol",
+   "lane": "A_intraday",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If the stock is UP 1 to 9 ATR from the open by 10:00 on volume >= 1.5x normal, then it touches +0.5 ATR or -0.5 ATR from its 10:00 price before 15:55 (either way; direction is ~50/50) 2,285 of 2,562 times in 2024-26 (89.2%), vs a normal rate of 1,310 of 2,562 (51.1%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day",
+   "n_2426": 2562,
+   "days_2426": 414,
+   "hit_2426": 0.8919,
+   "base_2426": 0.5112,
+   "lift_2426": 0.3807,
+   "hit_t2": 0.9066,
+   "base_t2": 0.5388,
+   "n_t2": 1049,
+   "days_t2": 331,
+   "z_2426": 34.1,
+   "fresh_yardstick": {
+    "hit_2426": 0.545,
+    "base_2426": 0.498,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": 0.0531,
+   "mean_move_pct_2426": 0.218,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "Stock payoff about 0 (no direction).",
+   "options_view": "No call/put edge. Rough straddle +17.9% of premium at 2-DTE if IV does not reprice, +2.6% at 1.5x IV, -3.8% at 2x IV: do not quote as a trade.",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": 17.9,
+    "straddle_2dte_k1.5": 2.6,
+    "straddle_2dte_k2": -3.8,
+    "straddle_7dte_k1": 6.3,
+    "straddle_7dte_k1.5": -0.4
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 791,
+     "hit": 0.923,
+     "base": 0.512
+    },
+    "X_CHECK": {
+     "n": 1509,
+     "hit": 0.882,
+     "base": 0.511
+    },
+    "X_LIVE": {
+     "n": 262,
+     "hit": 0.855,
+     "base": 0.509
+    }
+   },
+   "mechanism": "Volatility clustering. Post-hoc reading (lane A pre-registered direction only).",
+   "skeptic_reasons": [
+    "Hit rate replicated from raw bars (no lookahead; locked block filtered in the read; 2024-26 and T2 agree).",
+    "Stale-yardstick test: with the touch threshold set to 0.5 x max(ATR14, today's range so far) instead of 0.5 x ATR14, most of the lift disappears: Fresh-yardstick lift shrinks to +5 pts on X (0.545 vs 0.498) and +8 on T2. Weaker than the plain single control 'range so far >= 1.5 ATR' (X 92.8%). The trigger is a one-sided UP move (+1..+9 ATR); the plain text says 'moved', not 'up'.",
+    "The intraday range mean-reverts: rest-of-day range / morning range is far BELOW the base ratio, so the 'about 2x normal afternoon' is relative to a stale 14-day ATR, not to what the market already knows that morning.",
+    "Mechanism written after the data: lane A pre-registered DIRECTION / first-touch outcomes only (PREREG line 15 'size patterns belong to other lanes'). The touch-either SIZE reading is a post-hoc diagnostic (diag_touch.py). Volatility clustering is a well-known effect, not a new finding.",
+    "Stock payoff 0 by construction (no direction). Straddle view re-run with the cube curve and implied vol scaled k x (k=1 is the lane's assumption): k=1.5 and k=2 shown; busy names carry elevated IV that day, so k=1 is optimistic. Straddle edge is about +3% of premium at k=1.5 and negative at k=2.",
+    "Survivorship: the 2024-26 universe is today's ~1,200-name lab list (delisted names missing); minor for a range outcome."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  },
+  {
+   "id": "SIZE:F02_1100_-9_-1",
+   "lane": "A_intraday",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If the stock fell 1 ATR or more between 10:00 and 11:00, then it touches +/-0.5 ATR from its 11:00 price before 15:55 (direction a coin flip) 893 of 1,090 times in 2024-26 (81.9%), vs a normal rate of 376 of 1,090 (34.5%).",
+   "decision_time": "11:00",
+   "horizon": "rest of day",
+   "n_2426": 1090,
+   "days_2426": 262,
+   "hit_2426": 0.8193,
+   "base_2426": 0.3452,
+   "lift_2426": 0.4741,
+   "hit_t2": 0.8258,
+   "base_t2": 0.3713,
+   "n_t2": 396,
+   "days_t2": 175,
+   "z_2426": 26.16,
+   "fresh_yardstick": {
+    "hit_2426": 0.294,
+    "base_2426": 0.309,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": -0.041,
+   "mean_move_pct_2426": -0.148,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "Stock payoff about 0.",
+   "options_view": "Rough straddle positive only if IV does not reprice; not a trade.",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": 12.4,
+    "straddle_2dte_k1.5": -0.4,
+    "straddle_2dte_k2": -5.6,
+    "straddle_7dte_k1": 3.9,
+    "straddle_7dte_k1.5": -1.6
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 464,
+     "hit": 0.823,
+     "base": 0.349
+    },
+    "X_CHECK": {
+     "n": 530,
+     "hit": 0.826,
+     "base": 0.347
+    },
+    "X_LIVE": {
+     "n": 96,
+     "hit": 0.76,
+     "base": 0.321
+    }
+   },
+   "mechanism": "Volatility clustering after a shock hour. Under the fresh yardstick (0.5 x max(ATR, today's range)) the lift is NEGATIVE.",
+   "skeptic_reasons": [
+    "Hit rate replicated from raw bars (no lookahead; locked block filtered in the read; 2024-26 and T2 agree).",
+    "Stale-yardstick test: with the touch threshold set to 0.5 x max(ATR14, today's range so far) instead of 0.5 x ATR14, most of the lift disappears: Fresh-yardstick lift is NEGATIVE (X 0.294 vs 0.309, T2 0.295 vs 0.339): the whole 81% comes from measuring a shock-hour stock with a pre-shock ATR. X_LIVE 76%.",
+    "The intraday range mean-reverts: rest-of-day range / morning range is far BELOW the base ratio, so the 'about 2x normal afternoon' is relative to a stale 14-day ATR, not to what the market already knows that morning.",
+    "Mechanism written after the data: lane A pre-registered DIRECTION / first-touch outcomes only (PREREG line 15 'size patterns belong to other lanes'). The touch-either SIZE reading is a post-hoc diagnostic (diag_touch.py). Volatility clustering is a well-known effect, not a new finding.",
+    "Stock payoff 0 by construction (no direction). Straddle view re-run with the cube curve and implied vol scaled k x (k=1 is the lane's assumption): k=1.5 and k=2 shown; busy names carry elevated IV that day, so k=1 is optimistic. Straddle edge is about +3% of premium at k=1.5 and negative at k=2.",
+    "Survivorship: the 2024-26 universe is today's ~1,200-name lab list (delisted names missing); minor for a range outcome."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  },
+  {
+   "id": "SIZE:F20_1100_ext_dn",
+   "lane": "A_intraday",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If the stock is 2 ATR or more below the prior close at 11:00, then it touches +/-0.5 ATR from its 11:00 price before 15:55 (direction not predictable) 2,214 of 2,739 times in 2024-26 (80.8%), vs a normal rate of 946 of 2,739 (34.5%).",
+   "decision_time": "11:00",
+   "horizon": "rest of day",
+   "n_2426": 2739,
+   "days_2426": 382,
+   "hit_2426": 0.8083,
+   "base_2426": 0.3452,
+   "lift_2426": 0.4631,
+   "hit_t2": 0.7975,
+   "base_t2": 0.3713,
+   "n_t2": 815,
+   "days_t2": 289,
+   "z_2426": 27.57,
+   "fresh_yardstick": {
+    "hit_2426": 0.398,
+    "base_2426": 0.309,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": 0.0238,
+   "mean_move_pct_2426": 0.043,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "Stock payoff about 0.",
+   "options_view": "Rough straddle positive only if IV does not reprice; not a trade.",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": 8.3,
+    "straddle_2dte_k1.5": -2.9,
+    "straddle_2dte_k2": -7.3,
+    "straddle_7dte_k1": 2.1,
+    "straddle_7dte_k1.5": -2.7
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 1251,
+     "hit": 0.864,
+     "base": 0.349
+    },
+    "X_CHECK": {
+     "n": 1198,
+     "hit": 0.762,
+     "base": 0.347
+    },
+    "X_LIVE": {
+     "n": 290,
+     "hit": 0.759,
+     "base": 0.321
+    }
+   },
+   "mechanism": "Volatility clustering; decays inside 2024-26 (86% -> 76% -> 76% by sub-window).",
+   "skeptic_reasons": [
+    "Hit rate replicated from raw bars (no lookahead; locked block filtered in the read; 2024-26 and T2 agree).",
+    "Stale-yardstick test: with the touch threshold set to 0.5 x max(ATR14, today's range so far) instead of 0.5 x ATR14, most of the lift disappears: Fresh-yardstick lift +9 pts X, +5 T2. Hit decays inside X: X_FIT 86% -> X_CHECK 76% -> X_LIVE 76%. 12% of X events fall on one day.",
+    "The intraday range mean-reverts: rest-of-day range / morning range is far BELOW the base ratio, so the 'about 2x normal afternoon' is relative to a stale 14-day ATR, not to what the market already knows that morning.",
+    "Mechanism written after the data: lane A pre-registered DIRECTION / first-touch outcomes only (PREREG line 15 'size patterns belong to other lanes'). The touch-either SIZE reading is a post-hoc diagnostic (diag_touch.py). Volatility clustering is a well-known effect, not a new finding.",
+    "Stock payoff 0 by construction (no direction). Straddle view re-run with the cube curve and implied vol scaled k x (k=1 is the lane's assumption): k=1.5 and k=2 shown; busy names carry elevated IV that day, so k=1 is optimistic. Straddle edge is about +3% of premium at k=1.5 and negative at k=2.",
+    "Survivorship: the 2024-26 universe is today's ~1,200-name lab list (delisted names missing); minor for a range outcome."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  },
+  {
+   "id": "SIZE:F12_1030_rv3_up",
+   "lane": "A_intraday",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If volume by 10:30 is >= 3x normal and the stock is up from the open, then it touches +/-0.5 ATR from its 10:30 price before 15:55 (up-first 0.42 vs down-first 0.37: size, not direction) 3,874 of 4,909 times in 2024-26 (78.9%), vs a normal rate of 2,051 of 4,909 (41.8%).",
+   "decision_time": "10:30",
+   "horizon": "rest of day",
+   "n_2426": 4909,
+   "days_2426": 449,
+   "hit_2426": 0.7892,
+   "base_2426": 0.4179,
+   "lift_2426": 0.3713,
+   "hit_t2": 0.8122,
+   "base_t2": 0.4381,
+   "n_t2": 1784,
+   "days_t2": 388,
+   "z_2426": 30.78,
+   "fresh_yardstick": {
+    "hit_2426": 0.49,
+    "base_2426": 0.391,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": 0.0281,
+   "mean_move_pct_2426": 0.111,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "Stock payoff about 0 (+0.002R long, LR8).",
+   "options_view": "Rough straddle positive only if IV does not reprice; no directional edge.",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": 11.0,
+    "straddle_2dte_k1.5": -1.0,
+    "straddle_2dte_k2": -6.0,
+    "straddle_7dte_k1": 3.3,
+    "straddle_7dte_k1.5": -1.9
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 1768,
+     "hit": 0.808,
+     "base": 0.419
+    },
+    "X_CHECK": {
+     "n": 2693,
+     "hit": 0.777,
+     "base": 0.419
+    },
+    "X_LIVE": {
+     "n": 448,
+     "hit": 0.79,
+     "base": 0.405
+    }
+   },
+   "mechanism": "Heavy early participation = news or flow that keeps the name active all day.",
+   "skeptic_reasons": [
+    "Hit rate replicated from raw bars (no lookahead; locked block filtered in the read; 2024-26 and T2 agree).",
+    "Stale-yardstick test: with the touch threshold set to 0.5 x max(ATR14, today's range so far) instead of 0.5 x ATR14, most of the lift disappears: Confirms the lane's own note: up-first 0.42 vs down-first 0.37 (base 0.21/0.21), so the harness 'RELIABLE' on up-first touch is a size effect, not direction. Fresh-yardstick lift +10 pts X / +13 T2: the most robust of the A claims.",
+    "The intraday range mean-reverts: rest-of-day range / morning range is far BELOW the base ratio, so the 'about 2x normal afternoon' is relative to a stale 14-day ATR, not to what the market already knows that morning.",
+    "Mechanism written after the data: lane A pre-registered DIRECTION / first-touch outcomes only (PREREG line 15 'size patterns belong to other lanes'). The touch-either SIZE reading is a post-hoc diagnostic (diag_touch.py). Volatility clustering is a well-known effect, not a new finding.",
+    "Stock payoff 0 by construction (no direction). Straddle view re-run with the cube curve and implied vol scaled k x (k=1 is the lane's assumption): k=1.5 and k=2 shown; busy names carry elevated IV that day, so k=1 is optimistic. Straddle edge is about +3% of premium at k=1.5 and negative at k=2.",
+    "Survivorship: the 2024-26 universe is today's ~1,200-name lab list (delisted names missing); minor for a range outcome."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  },
+  {
+   "id": "D23_disp_hi_stk_wider",
+   "lane": "D_context",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If the cross-section of stocks is unusually spread out at 10:00 (dispersion of moves from the open in the T3 top 15%), then a single stock's rest-of-day range is above its normal median 56,011 of 99,664 times in 2024-26 (56.2%), vs a normal rate of 47,390 of 99,664 (47.5%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day",
+   "n_2426": 99664,
+   "days_2426": 149,
+   "hit_2426": 0.562,
+   "base_2426": 0.4755,
+   "lift_2426": 0.0865,
+   "hit_t2": 0.612,
+   "base_t2": 0.5087,
+   "n_t2": 32767,
+   "days_t2": 118,
+   "z_2426": 5.65,
+   "fresh_yardstick": null,
+   "mean_move_atr_2426": 0.163,
+   "mean_move_pct_2426": 0.464,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction, so no stock payoff.",
+   "options_view": "Range only; no option P/L computed.",
+   "straddle_iv_scaled": null,
+   "x_sub_windows": null,
+   "mechanism": "High dispersion marks a stock-specific news day. Overlaps the stock's own 'busy morning' reading; not shown to add to it.",
+   "skeptic_reasons": [
+    "Replicated (X hit 0.562 vs 0.476, t 5.7 over 149 days; T2 0.612 vs 0.509, t 6.5 over 118 days). But dispersion of 10:00 moves is mostly 'many stocks had big mornings', the stock-level size control (lane's own caveat). Nothing shows it adds to the stock's own range-so-far. Mean range +0.07 ATR.",
+    "No option P/L. Known volatility-clustering effect."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live",
+   "extra_range_atr_2426": {
+    "mean_rodrng_atr": 0.828,
+    "base": 0.754
+   }
+  },
+  {
+   "id": "all|rng_atr|D1|hit1R",
+   "lane": "F_signal",
+   "kind": "SIGNAL TRAVEL (less)",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If an MCF signal fires on a quiet day (range so far < 0.47 ATR), then the trade reaches +1R before -1R LESS often (most touch neither side): +1R first 7,873 of 30,755 times in 2024-26 (25.6%), vs the setup-matched normal 10,487 of 30,755 (34.1%).",
+   "decision_time": "at MCF signal",
+   "horizon": "signal -> 15:55",
+   "n_2426": 30755,
+   "hit_2426": 0.256,
+   "base_2426": 0.341,
+   "lift_2426": -0.085,
+   "hit_t2": 0.276,
+   "base_t2": 0.338,
+   "n_t2": 8463,
+   "minus1R_first_2426": 0.217,
+   "minus1R_base_2426": 0.298,
+   "stock_payoff_after_costs": {
+    "R_2426": -0.014,
+    "R_2426_wo_best_day": -0.025,
+    "R_T3": -0.07,
+    "R_T2": -0.096,
+    "R_LIVE": -0.216,
+    "n_LIVE": 7090,
+    "note": "Final R about 0 / negative; not a filter (STOP2).",
+    "basis": "setup's own exits, LR8"
+   },
+   "options_view": "Options lose (2/3/7-DTE about -8/-4/-5% of premium).",
+   "mechanism": "Mechanical: quiet names travel less in what is left of the day.",
+   "skeptic_reasons": [
+    "Mechanical: quiet names travel less, so both +1R and -1R first fall. Direction share = base.",
+    "Fewer-touch effect replicated in the lane's per-signal files; no payoff edge; options lose."
+   ],
+   "numbers_from": "skeptic recompute",
+   "source": "bench signal replay T3/T2/2024-26 + LIVE paper (separate column, never mixed)"
+  },
+  {
+   "id": "all|rvol|D1|hit1R",
+   "lane": "F_signal",
+   "kind": "SIGNAL TRAVEL (less)",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If an MCF signal fires with volume so far < 0.63x normal, then the trade reaches +1R first LESS often: +1R first 9,226 of 32,599 times in 2024-26 (28.3%), vs the setup-matched normal 11,573 of 32,599 (35.5%).",
+   "decision_time": "at MCF signal",
+   "horizon": "signal -> 15:55",
+   "n_2426": 32599,
+   "hit_2426": 0.283,
+   "base_2426": 0.355,
+   "lift_2426": -0.072,
+   "hit_t2": 0.2805,
+   "base_t2": 0.3423,
+   "n_t2": 8382,
+   "minus1R_first_2426": 0.2493,
+   "minus1R_base_2426": null,
+   "stock_payoff_after_costs": {
+    "R_2426": -0.0089,
+    "R_2426_wo_best_day": -0.0191,
+    "R_T3": -0.0217,
+    "R_T2": -0.0798,
+    "R_LIVE": -0.1195,
+    "n_LIVE": 6674,
+    "note": "Final R about 0 / negative; not a filter (STOP2).",
+    "basis": "setup's own exits, LR8"
+   },
+   "options_view": "Options lose (-7.8/-3.6/-4.4%).",
+   "mechanism": "Sleepy names do not travel.",
+   "skeptic_reasons": [
+    "Mechanical: sleepy names travel less. Direction share = base.",
+    "Fewer-touch effect replicated in the lane's per-signal files; no payoff edge; options lose."
+   ],
+   "numbers_from": "lane library (skeptic did not recompute)",
+   "source": "bench signal replay T3/T2/2024-26 + LIVE paper (separate column, never mixed)"
+  },
+  {
+   "id": "L1|all|k|240+&all|rng_atr|Q1|hit1R",
+   "lane": "F_signal",
+   "kind": "SIGNAL TRAVEL (less)",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If an MCF signal fires after 13:30 on a quiet day, then the trade very rarely reaches 1R either way (74% neither on 2024-26): +1R first 1,440 of 10,051 times in 2024-26 (14.3%), vs the setup-matched normal 3,169 of 10,051 (31.5%).",
+   "decision_time": "at MCF signal",
+   "horizon": "signal -> 15:55",
+   "n_2426": 10051,
+   "hit_2426": 0.1433,
+   "base_2426": 0.3153,
+   "lift_2426": -0.172,
+   "hit_t2": 0.1822,
+   "base_t2": 0.2839,
+   "n_t2": 3030,
+   "minus1R_first_2426": 0.1207,
+   "minus1R_base_2426": null,
+   "stock_payoff_after_costs": {
+    "R_2426": -0.0289,
+    "R_2426_wo_best_day": -0.0418,
+    "R_T3": -0.0659,
+    "R_T2": -0.0572,
+    "R_LIVE": 0.0253,
+    "n_LIVE": 706,
+    "note": "Final R negative; not a filter (STOP2).",
+    "basis": "setup's own exits, LR8"
+   },
+   "options_view": "Options lose (-11.8/-6.0/-5.9%).",
+   "mechanism": "Mechanical: little time and little range left.",
+   "skeptic_reasons": [
+    "Mechanical: little time and range left. A true but trivial restatement; it says nothing about the signal's quality.",
+    "Fewer-touch effect replicated in the lane's per-signal files; no payoff edge; options lose."
+   ],
+   "numbers_from": "lane library (skeptic did not recompute)",
+   "source": "bench signal replay T3/T2/2024-26 + LIVE paper (separate column, never mixed)"
+  },
+  {
+   "id": "all|atrp|D10|hit1R",
+   "lane": "F_signal",
+   "kind": "SIGNAL TRAVEL (less)",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If an MCF signal fires on a very high-ATR name (ATR >= 10% of price), then the trade reaches +1R first LESS often; the claimed 'better final R everywhere' did NOT hold (T2 19 setups better / 22 worse): +1R first 10,044 of 33,593 times in 2024-26 (29.9%), vs the setup-matched normal 12,597 of 33,593 (37.5%).",
+   "decision_time": "at MCF signal",
+   "horizon": "signal -> 15:55",
+   "n_2426": 33593,
+   "hit_2426": 0.299,
+   "base_2426": 0.375,
+   "lift_2426": -0.076,
+   "hit_t2": 0.295,
+   "base_t2": 0.373,
+   "n_t2": 5403,
+   "minus1R_first_2426": 0.25,
+   "minus1R_base_2426": 0.317,
+   "stock_payoff_after_costs": {
+    "R_2426": -0.0,
+    "R_2426_wo_best_day": -0.007,
+    "R_T3": -0.111,
+    "R_T2": -0.437,
+    "R_LIVE": -0.156,
+    "n_LIVE": 4114,
+    "note": "Absolute R negative on T3 / T2 / LIVE; the T2 tail just outside the universe averages about -0.42R.",
+    "basis": "setup's own exits, LR8"
+   },
+   "options_view": "Options lose.",
+   "mechanism": "Setup stops are small vs a huge ATR, so 1R is rarely reached either way.",
+   "skeptic_reasons": [
+    "The 'final R better in all four windows' part does not hold up. T2 within-setup lift is only +0.010, with 19 setups improving vs 22 worse. Absolute R is negative on T3, T2 and LIVE. Just outside the harness universe (ATR > 25% of price) the T2 tail averages about -0.42R per trade (skeptic re-aggregation, n 5,009 with no universe filter), so a high-ATR preference is fragile.",
+    "Fewer-touch effect replicated in the lane's per-signal files; no payoff edge; options lose."
+   ],
+   "numbers_from": "skeptic recompute",
+   "source": "bench signal replay T3/T2/2024-26 + LIVE paper (separate column, never mixed)"
+  },
+  {
+   "id": "L1_busy|count=4+|t05",
+   "lane": "layers",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If 4 or more of 6 'busy' readings are true at 10:00 (>= 1 ATR from open, volume >= 1.5x, gap >= 0.84 ATR, range >= 1.5 ATR, busy SPY morning, high dispersion), then it touches +/-0.5 ATR from its 10:00 price before 15:55 (either way) 6,492 of 7,193 times in 2024-26 (90.2%), vs a normal rate of 3,677 of 7,193 (51.1%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day",
+   "n_2426": 7193,
+   "days_2426": 378,
+   "hit_2426": 0.9025,
+   "base_2426": 0.5112,
+   "lift_2426": 0.3913,
+   "hit_t2": 0.9184,
+   "base_t2": 0.5388,
+   "n_t2": 2070,
+   "days_t2": 311,
+   "z_2426": 61.12,
+   "fresh_yardstick": {
+    "hit_2426": 0.657,
+    "base_2426": 0.498,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": 0.7043,
+   "mean_move_pct_2426": 2.184,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction, so no stock payoff.",
+   "options_view": "Rough straddle +18.9% at 2-DTE / +6.7% at 7-DTE with no IV repricing; about 0-9% at 1.5x IV, ~0 or negative at 2x. Needs real option quotes.",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": 18.5,
+    "straddle_2dte_k1.5": 2.9,
+    "straddle_2dte_k2": -3.5,
+    "straddle_7dte_k1": 6.5,
+    "straddle_7dte_k1.5": -0.2
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 2917,
+     "hit": 0.939,
+     "base": 0.512
+    },
+    "X_CHECK": {
+     "n": 3497,
+     "hit": 0.871,
+     "base": 0.511
+    },
+    "X_LIVE": {
+     "n": 779,
+     "hit": 0.906,
+     "base": 0.509
+    }
+   },
+   "mechanism": "Volatility clustering at stock and market level; mostly the single 'range so far >= 1.5 ATR' reading (92.8% alone).",
+   "skeptic_reasons": [
+    "Replicated: X 90.3% (n 7,193, 378 days), T2 91.8%. But the single reading 'range so far >= 1.5 ATR' alone gives 92.8% (n 5,338): layering adds nothing over one reading, and the ladder is mostly that one reading. Fresh-yardstick 65.7% vs 49.8%. X_CHECK 87%.",
+    "The hit rate is real, but it is volatility clustering measured with a stale 14-day ATR. The afternoon range relative to the morning range is BELOW normal (mean reversion).",
+    "No stock payoff. Straddle view re-run with the cube curve and implied vol scaled k x (k=1 is the lane's assumption): k=1.5 and k=2 shown; busy names carry elevated IV that day, so k=1 is optimistic. The best triples keep about +9% of premium at k=1.5 and ~0 at k=2. The high-confidence label applies to the touch statistic only, never to a trade.",
+    "Thresholds were taken from lanes A and D T3 results (fine), but the layers PREREG was written after lane A's size diagnostics."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  },
+  {
+   "id": "L1_busy|GAPBIG+RNGWIDE+SPYRNG_HI|t05",
+   "lane": "layers",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If gap >= 0.84 ATR AND range so far >= 1.5 ATR AND a busy SPY first 30 min, then it touches +/-0.5 ATR from its 10:00 price before 15:55 (either way) 1,185 of 1,218 times in 2024-26 (97.3%), vs a normal rate of 623 of 1,218 (51.1%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day",
+   "n_2426": 1218,
+   "days_2426": 141,
+   "hit_2426": 0.9729,
+   "base_2426": 0.5112,
+   "lift_2426": 0.4617,
+   "hit_t2": 0.981,
+   "base_t2": 0.5388,
+   "n_t2": 263,
+   "days_t2": 73,
+   "z_2426": 62.69,
+   "fresh_yardstick": {
+    "hit_2426": 0.609,
+    "base_2426": 0.498,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": 0.8483,
+   "mean_move_pct_2426": 2.491,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction.",
+   "options_view": "Best triple keeps about +9% of premium at 1.5x IV (rough straddle, chooser cube); +29% claimed at unchanged IV is optimistic.",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": 29.2,
+    "straddle_2dte_k1.5": 8.7,
+    "straddle_2dte_k2": 0.2,
+    "straddle_7dte_k1": 11.2,
+    "straddle_7dte_k1.5": 2.3
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 470,
+     "hit": 0.983,
+     "base": 0.512
+    },
+    "X_CHECK": {
+     "n": 633,
+     "hit": 0.97,
+     "base": 0.511
+    },
+    "X_LIVE": {
+     "n": 115,
+     "hit": 0.948,
+     "base": 0.509
+    }
+   },
+   "mechanism": "Volatility clustering from three partly independent sources; adds <= 4.5 pts over 'range >= 1.5 ATR' alone.",
+   "skeptic_reasons": [
+    "Replicated: X 97.3% (n 1,218 over 141 days), T2 98.1% (n 263 over 73 days). It is a subset of RNGWIDE (92.8%): +4.5 pts. Fresh-yardstick 60.9% vs 49.8%. Clustered on busy-SPY days.",
+    "The hit rate is real, but it is volatility clustering measured with a stale 14-day ATR. The afternoon range relative to the morning range is BELOW normal (mean reversion).",
+    "No stock payoff. Straddle view re-run with the cube curve and implied vol scaled k x (k=1 is the lane's assumption): k=1.5 and k=2 shown; busy names carry elevated IV that day, so k=1 is optimistic. The best triples keep about +9% of premium at k=1.5 and ~0 at k=2. The high-confidence label applies to the touch statistic only, never to a trade.",
+    "Thresholds were taken from lanes A and D T3 results (fine), but the layers PREREG was written after lane A's size diagnostics."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  },
+  {
+   "id": "L1_busy|RVOL15+GAPBIG+RNGWIDE|t05",
+   "lane": "layers",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If volume >= 1.5x normal AND gap >= 0.84 ATR AND range so far >= 1.5 ATR, then it touches +/-0.5 ATR from its 10:00 price before 15:55 (either way) 2,604 of 2,701 times in 2024-26 (96.4%), vs a normal rate of 1,381 of 2,701 (51.1%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day",
+   "n_2426": 2701,
+   "days_2426": 400,
+   "hit_2426": 0.9641,
+   "base_2426": 0.5112,
+   "lift_2426": 0.4529,
+   "hit_t2": 0.9682,
+   "base_t2": 0.5388,
+   "n_t2": 1005,
+   "days_t2": 329,
+   "z_2426": 61.16,
+   "fresh_yardstick": {
+    "hit_2426": 0.578,
+    "base_2426": 0.498,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": 0.8588,
+   "mean_move_pct_2426": 2.593,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction.",
+   "options_view": "Rough straddle positive at 1x-1.5x IV, about 0 at 2x IV. Needs real quotes.",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": 29.8,
+    "straddle_2dte_k1.5": 9.2,
+    "straddle_2dte_k2": 0.5,
+    "straddle_7dte_k1": 11.4,
+    "straddle_7dte_k1.5": 2.5
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 1084,
+     "hit": 0.97,
+     "base": 0.512
+    },
+    "X_CHECK": {
+     "n": 1366,
+     "hit": 0.964,
+     "base": 0.511
+    },
+    "X_LIVE": {
+     "n": 251,
+     "hit": 0.936,
+     "base": 0.509
+    }
+   },
+   "mechanism": "Volatility clustering (flow + news gap + range already expanding).",
+   "skeptic_reasons": [
+    "Replicated: X 96.4% (n 2,701), T2 96.8%. Subset of RNGWIDE: +3.6 pts. Fresh-yardstick 57.8% vs 49.8%.",
+    "The hit rate is real, but it is volatility clustering measured with a stale 14-day ATR. The afternoon range relative to the morning range is BELOW normal (mean reversion).",
+    "No stock payoff. Straddle view re-run with the cube curve and implied vol scaled k x (k=1 is the lane's assumption): k=1.5 and k=2 shown; busy names carry elevated IV that day, so k=1 is optimistic. The best triples keep about +9% of premium at k=1.5 and ~0 at k=2. The high-confidence label applies to the touch statistic only, never to a trade.",
+    "Thresholds were taken from lanes A and D T3 results (fine), but the layers PREREG was written after lane A's size diagnostics."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  },
+  {
+   "id": "L1b_busy11|SHOCKHR+EXT+RVOL15|t05",
+   "lane": "layers",
+   "kind": "SIZE",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If at 11:00 the stock moved >= 1 ATR in the last hour AND is >= 2 ATR from the prior close AND volume >= 1.5x, then it touches +/-0.5 ATR from its 11:00 price before 15:55 (either way) 603 of 666 times in 2024-26 (90.5%), vs a normal rate of 230 of 666 (34.5%).",
+   "decision_time": "11:00",
+   "horizon": "rest of day",
+   "n_2426": 666,
+   "days_2426": 247,
+   "hit_2426": 0.9054,
+   "base_2426": 0.3452,
+   "lift_2426": 0.5602,
+   "hit_t2": 0.9372,
+   "base_t2": 0.3713,
+   "n_t2": 207,
+   "days_t2": 132,
+   "z_2426": 37.04,
+   "fresh_yardstick": {
+    "hit_2426": 0.272,
+    "base_2426": 0.309,
+    "note": "touch threshold 0.5 x max(ATR14, today's range so far) (skeptic)"
+   },
+   "mean_move_atr_2426": 0.797,
+   "mean_move_pct_2426": 2.402,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction.",
+   "options_view": "Not a trade.",
+   "straddle_iv_scaled": {
+    "straddle_2dte_k1": 22.9,
+    "straddle_2dte_k1.5": 6.1,
+    "straddle_2dte_k2": -1.2,
+    "straddle_7dte_k1": 8.5,
+    "straddle_7dte_k1.5": 1.2
+   },
+   "x_sub_windows": {
+    "X_FIT": {
+     "n": 316,
+     "hit": 0.899,
+     "base": 0.349
+    },
+    "X_CHECK": {
+     "n": 275,
+     "hit": 0.935,
+     "base": 0.347
+    },
+    "X_LIVE": {
+     "n": 75,
+     "hit": 0.827,
+     "base": 0.321
+    }
+   },
+   "mechanism": "Entirely the stale-ATR effect: against a fresh yardstick it is BELOW base (27.2% vs 30.9%).",
+   "skeptic_reasons": [
+    "Replicated: X 90.5% (n 666), T2 93.7% (n 207). The fresh-yardstick lift is NEGATIVE (27.2% vs 30.9%): fully a stale-ATR effect. X_LIVE 83%.",
+    "The hit rate is real, but it is volatility clustering measured with a stale 14-day ATR. The afternoon range relative to the morning range is BELOW normal (mean reversion).",
+    "No stock payoff. Straddle view re-run with the cube curve and implied vol scaled k x (k=1 is the lane's assumption): k=1.5 and k=2 shown; busy names carry elevated IV that day, so k=1 is optimistic. The best triples keep about +9% of premium at k=1.5 and ~0 at k=2. The high-confidence label applies to the touch statistic only, never to a trade.",
+    "Thresholds were taken from lanes A and D T3 results (fine), but the layers PREREG was written after lane A's size diagnostics."
+   ],
+   "numbers_from": "skeptic recompute",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  },
+  {
+   "id": "L1_logit|top10|t05",
+   "lane": "layers",
+   "kind": "SIZE score",
+   "skeptic_verdict": "WEAKENED",
+   "plain": "If the T3-fit logistic SIZE score is in its top 10%, then it touches +/-0.5 ATR from its 10:00 price before 15:55 (either way) 46,531 of 61,721 times in 2024-26 (75.4%), vs a normal rate of 30,435 of 61,721 (49.3%).",
+   "decision_time": "10:00",
+   "horizon": "rest of day",
+   "n_2426": 61721,
+   "days_2426": 453,
+   "hit_2426": 0.7539,
+   "base_2426": 0.4931,
+   "lift_2426": 0.2608,
+   "hit_t2": 0.7819,
+   "base_t2": 0.5286,
+   "n_t2": 17574,
+   "days_t2": 424,
+   "z_2426": 46.4,
+   "fresh_yardstick": null,
+   "mean_move_atr_2426": 0.5252,
+   "mean_move_pct_2426": 1.65,
+   "mean_move_note": "lane library X window: mean |rest-of-day move| for size stacks; extra range vs median for D23; side-signed for lane A (direction ~0)",
+   "stock_payoff_after_costs": "No direction.",
+   "options_view": "Range only.",
+   "straddle_iv_scaled": null,
+   "x_sub_windows": {
+    "X_CHECK": 0.7317,
+    "X_FIT": 0.7977,
+    "X_LIVE": 0.7442
+   },
+   "mechanism": "Combines the volatility readings; ranks out of sample but its top decile (75%) is below the single range reading (92.8%).",
+   "skeptic_reasons": [
+    "Not re-fit independently (no time). Its top decile (75.4%) is far below the single reading RNGWIDE (92.8%). Same stale-ATR and IV-repricing caveats. Ordering of deciles is plausible."
+   ],
+   "numbers_from": "lane library (skeptic did not recompute)",
+   "lane_harness_verdict": "RELIABLE",
+   "source": "2-year-backtest-type history (Session replay / 2-year backtest panels), never Live"
+  }
+ ],
+ "promising_compact": [
+  {
+   "id": "D23_disp_lo_stk_narrower",
+   "lane": "D_context",
+   "plain": "If stock moves from the open are tightly bunched at 10:00 (dispersion in the T3 bottom 15%), the rest of the day is narrower than normal: 80% vs 55% (2024-26, 37 days); T2 75% vs 50% but only 27 days.",
+   "why_not_reliable": "T2 below the 30-day gate; SIZE only; not skeptic-checked."
+  },
+  {
+   "id": "short|m_against|D10|hit1R",
+   "lane": "F_signal",
+   "plain": "Short MCF signals where the day's high is >= ~4.5 h old: final R +0.036 (2024-26) and +0.041 LIVE (n 1,049), but -0.057 T3 and -0.051 T2.",
+   "why_not_reliable": "T2 check failed; report only (STOP2: no live per-setup filters from short samples)."
+  },
+  {
+   "id": "C15_up3_hi52_d1",
+   "lane": "C_earnings",
+   "plain": "Earnings jump >= 3 ATR that closes at a 52-week high -> up next day 61.7% / 60.9% / 54.3% (T3 / T2 / 2024-26) vs ~50-52% bases.",
+   "why_not_reliable": "Watch item: fails the T3 bar (z 1.7), 2024-26 R only +0.03 with one day = 48% of it. Formally NOISE."
+  },
+  {
+   "id": "B_F11_rankdrop_short_d3",
+   "lane": "B_swing",
+   "plain": "20-day return rank drops 0.4-0.6+ in 5 sessions -> short 3 days: T3 z 5.4, T2 z 2.7-3.3 but lift only 2.5-4.3 pts; 2024-26 z 1.3, hit 50-51% vs 47.7%.",
+   "why_not_reliable": "Lift below 5 pts and 2024-26 fails; after-cost R flat/negative; 7-DTE puts lose. Formally NOISE."
+  },
+  {
+   "id": "C_post_earnings_drop_drift",
+   "lane": "C_earnings",
+   "plain": "After a post-report drop the stock tends to keep LAGGING ~2 days (13 patterns z <= -1 in all windows vs ~2.4 by chance) - the opposite of the bounce thesis.",
+   "why_not_reliable": "Only 2-4 hit-rate points, none reaches the bar. Formally NOISE."
+  },
+  {
+   "id": "C20_x5_L3+lowvol_d3",
+   "lane": "C_earnings",
+   "plain": "Owner's scanner (drop >= 5% within 3 sessions of a beat, >= 3 of 4 prior beats, up over 1 year) PLUS a calm reaction day (volume < 2x normal), held 3 days: higher 66.4% (89 of 134) in 2024-26 vs 52.2%, R +0.29; but T3 52.7% (n 165) and T2 58.9% (n 73).",
+   "why_not_reliable": "Watch item only: fails the T3 bar, T2 has < 100 events, and it is the best of 32 stacked versions (selection luck likely). Formally NOISE. Worth a forward check, not a trade."
+  },
+  {
+   "id": "L4_DISPLO_hit1R",
+   "lane": "layers",
+   "plain": "MCF signals on low-dispersion mornings reach 1R less often (2024-26 24.7% vs 35.8%).",
+   "why_not_reliable": "T2 too few low-dispersion days; final R unchanged."
+  }
+ ],
+ "refuted_compact": [
+  {
+   "id": "all|rng_atr|D10|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "all|rvol|D10|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "all|mom30_a|D1|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "all|vwap_a|D1|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "all|day_a|D1|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "all|gap_a|D10|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "all|k|30-60|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "L1|all|rvol|Q5&all|mom30_a|Q1|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "M|M1-logistic|top10|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "M|M2-gbm|top10|hit1R",
+   "lane": "F_signal",
+   "why": "Size, not direction: P(+1R first | either side touched) equals the setup's own base in every window (lane F dir1R verdict NOISE; win verdict NOISE). -1R-first rises too. As a 'signal likelihood' it predicts nothing about winning."
+  },
+  {
+   "id": "L4|count=4+|hit1R",
+   "lane": "layers",
+   "why": "T3: -1R first 0.526 vs +1R first 0.401 (the direction share is 43%, worse than a coin flip). T2 is 53%, X 63%, LIVE 44% (z 0.68). The +1R-first lift is a size effect plus a 2024-26 tape effect."
+  }
+ ],
+ "lane_counts": [
+  {
+   "lane": "A_intraday",
+   "tried": 1732,
+   "deflated_bar": 3.86,
+   "harness_reliable": 144,
+   "harness_promising": 20,
+   "sent_to_skeptic": 4,
+   "skeptic_confirmed": 0,
+   "skeptic_weakened": 4,
+   "skeptic_refuted": 0,
+   "direction_reliable": 0
+  },
+  {
+   "lane": "B_swing",
+   "tried": 816,
+   "deflated_bar": 3.66,
+   "harness_reliable": 0,
+   "harness_promising": 0,
+   "sent_to_skeptic": 0,
+   "skeptic_confirmed": 0,
+   "skeptic_weakened": 0,
+   "skeptic_refuted": 0,
+   "direction_reliable": 0
+  },
+  {
+   "lane": "C_earnings",
+   "tried": 740,
+   "deflated_bar": 3.64,
+   "harness_reliable": 0,
+   "harness_promising": 0,
+   "sent_to_skeptic": 0,
+   "skeptic_confirmed": 0,
+   "skeptic_weakened": 0,
+   "skeptic_refuted": 0,
+   "direction_reliable": 0
+  },
+  {
+   "lane": "D_context",
+   "tried": 1180,
+   "deflated_bar": 3.76,
+   "harness_reliable": 9,
+   "harness_promising": 1,
+   "sent_to_skeptic": 3,
+   "skeptic_confirmed": 2,
+   "skeptic_weakened": 1,
+   "skeptic_refuted": 0,
+   "direction_reliable": 0
+  },
+  {
+   "lane": "F_signal",
+   "tried": 1671,
+   "deflated_bar": 3.85,
+   "harness_reliable": 46,
+   "harness_promising": 35,
+   "sent_to_skeptic": 14,
+   "skeptic_confirmed": 0,
+   "skeptic_weakened": 4,
+   "skeptic_refuted": 10,
+   "direction_reliable": 0
+  },
+  {
+   "lane": "layers",
+   "tried": 313,
+   "deflated_bar": 3.39,
+   "harness_reliable": 187,
+   "harness_promising": 21,
+   "sent_to_skeptic": 7,
+   "skeptic_confirmed": 1,
+   "skeptic_weakened": 5,
+   "skeptic_refuted": 1,
+   "direction_reliable": 0
+  }
+ ],
+ "sources": {
+  "A_intraday": "research/swarm_1207/A_intraday/library.jsonl",
+  "B_swing": "research/swarm_1207/B_swing/library.jsonl",
+  "C_earnings": "research/swarm_1207/C_earnings/library.jsonl",
+  "D_context": "research/swarm_1207/D_context/library.jsonl",
+  "F_signal": "research/swarm_1207/F_signal/library.jsonl",
+  "layers": "research/swarm_1207/layers/library.jsonl",
+  "skeptic": "research/swarm_1207/skeptic/verdicts.json"
+ }
+}
