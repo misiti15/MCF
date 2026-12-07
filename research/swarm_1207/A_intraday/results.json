@@ -1,0 +1,29 @@
+{
+ "lane": "A_intraday",
+ "disclaimer": "Educational only - not financial advice. 2-year backtest-type history numbers (T3 2021-22, T2 2023-24.09, X 2024-09..2026-12 minus locked block); never Live.",
+ "configs_prereg": 1732,
+ "deflated_bar": 3.86,
+ "t3_passes": 205,
+ "t3_passes_by_outcome": {
+  "touch05": 205,
+  "dir (rod/60/d1)": 0
+ },
+ "harness_verdicts": {
+  "RELIABLE": 144,
+  "PROMISING": 20,
+  "NOISE": 1567,
+  "n<30 summarised": 1
+ },
+ "lane_verdicts": {
+  "SIZE_ONLY": 164,
+  "NOISE": 1567,
+  "directional RELIABLE": 0,
+  "directional PROMISING": 0
+ },
+ "direction_null_check": "1,248 direction configs (rod/60/d1 dir) on T3: z_dm sd 1.10, mean 0.05, max 3.36 (< bar 3.86) - indistinguishable from chance",
+ "post_hoc_diagnostics": {
+  "diag_touch.py": "163 touch05-pass triggers x 2 extra outcomes (touch either way; up-first given a touch), all windows; labelled, not a selection. 0/163 directional on T2+X; 122/163 pass the size test (z>=2, lift>=5pt on all three windows)",
+  "diag_straddle.py": "11 strongest size triggers x approximate same-day straddle EV from the chooser cube (optimistic: cube does not reprice the higher implied vol on such days)"
+ },
+ "owner_shape": "fell 0.5-1% between 10:00 and 11:00 -> close higher than 11:00 price: T3 49.8%, T2 52.6%, X 50.7% (day-matched lift +0.2/+0.7/+0.5 pt, z 0.8/0.6/1.2); none of the 6 layers (above VWAP, SPY up/down, heavy volume, 20-day up-trend) moved it beyond noise"
+}
