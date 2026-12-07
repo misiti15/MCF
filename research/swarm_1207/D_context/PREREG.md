@@ -304,3 +304,33 @@ Mechanism: Stacking: the strongest T3 single conditions combined with market ali
 
 - intraday layers: SPY >= 0.15 ATR from open in the side's direction; share of names above VWAP >= 10 pts on the side's side; SPY ATR >= 1.6% through yesterday.
 - daily-close layers: SPY day >= +0.3% signed; share of names up >= 10 pts on the side's side; SPY ATR >= 1.6%.
+
+## ROUND 2 addendum (registered 2026-12-07 after round 1 scored 0 direction passes; BEFORE scoring round 2)
+
+- Family D23_context_to_range: 20 triggers x 2 sides (wider / narrower than the T3 10:00 median rest-of-day range, in each name's own ATR) = 40 configs. Range outcome as in D00.
+- **Lane total N = 1140 + 40 = 1180; deflated bar for ALL lane-D records = 3.76** (round-1 records keep n_tried 1140 / bar 3.75; none passed either bar).
+- Purpose: market context -> SIZE (useful for options structure / straddles and position sizing), since market context -> direction found nothing in round 1.
+- Mechanism: Market-wide volatility clusters: a busy SPY morning, a volatile regime, big gaps / prior days and dispersion should widen every name's rest-of-day range (in its own ATR); calendar quiet days (pre-holiday, Fridays in summer etc.) should narrow it. SIZE, not direction.
+
+### D23_context_to_range
+
+- `D23_spyrng_hi_stk` @1000 [stk]: 10:00: SPY 10:00 range >= 0.386 ATR -> single-stock rest-of-day range
+- `D23_spyrng_lo_stk` @1000 [stk]: 10:00: SPY 10:00 range <= 0.268 ATR -> single-stock rest-of-day range
+- `D23_volreg_hi_stk` @1000 [stk]: 10:00: volatile regime (SPY ATR >= 1.6%) -> single-stock rest-of-day range
+- `D23_volreg_lo_stk` @1000 [stk]: 10:00: calm regime (SPY ATR <= 0.9%) -> single-stock rest-of-day range
+- `D23_mon_stk` @1000 [stk]: 10:00: Monday -> single-stock rest-of-day range
+- `D23_fri_stk` @1000 [stk]: 10:00: Friday -> single-stock rest-of-day range
+- `D23_prehol_stk` @1000 [stk]: 10:00: pre-holiday session -> single-stock rest-of-day range
+- `D23_posthol_stk` @1000 [stk]: 10:00: post-holiday session -> single-stock rest-of-day range
+- `D23_opex_stk` @1000 [stk]: 10:00: monthly opex Friday -> single-stock rest-of-day range
+- `D23_postopexmon_stk` @1000 [stk]: 10:00: Monday after opex -> single-stock rest-of-day range
+- `D23_first3_stk` @1000 [stk]: 10:00: first 3 sessions of the month -> single-stock rest-of-day range
+- `D23_disp_hi_stk` @1000 [stk]: 10:00: high dispersion (>= 0.395) -> single-stock rest-of-day range
+- `D23_disp_lo_stk` @1000 [stk]: 10:00: low dispersion (<= 0.252) -> single-stock rest-of-day range
+- `D23_spygap_big_stk` @1000 [stk]: 10:00: SPY gap >= 1% either way -> single-stock rest-of-day range
+- `D23_spypd_big_stk` @1000 [stk]: 10:00: SPY prior day >= 1.5% either way -> single-stock rest-of-day range
+- `D23_breadth_ext_stk` @1000 [stk]: 10:00: breadth extreme (>= 80% or <= 20% of names above open) -> single-stock rest-of-day range
+- `D23_volreg_hi_idx` @1000 [idx]: 10:00: volatile regime (SPY ATR >= 1.6%) -> SPY/QQQ/IWM rest-of-day range
+- `D23_volreg_lo_idx` @1000 [idx]: 10:00: calm regime (SPY ATR <= 0.9%) -> SPY/QQQ/IWM rest-of-day range
+- `D23_spygap_big_idx` @1000 [idx]: 10:00: SPY gap >= 1% either way -> SPY/QQQ/IWM rest-of-day range
+- `D23_spypd_big_idx` @1000 [idx]: 10:00: SPY prior day >= 1.5% either way -> SPY/QQQ/IWM rest-of-day range

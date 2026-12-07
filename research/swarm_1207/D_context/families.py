@@ -246,3 +246,36 @@ def layers(tod):
 def n_configs():
     tr = triggers()
     return len(tr) * 3 * 2 + len(controls()) + N_LAYERS, len(tr)
+
+
+# ---------------------------------------------------------------- ROUND 2 addendum (registered after round 1, before scoring it)
+FAM["D23_context_to_range"] = ("Market-wide volatility clusters: a busy SPY morning, a volatile regime, big gaps / prior days and "
+                               "dispersion should widen every name's rest-of-day range (in its own ATR); calendar quiet days "
+                               "(pre-holiday, Fridays in summer etc.) should narrow it. SIZE, not direction.")
+
+
+def range_triggers():
+    f = "D23_context_to_range"
+    L = []
+    stk = [("spyrng_hi", f"SPY 10:00 range >= {SPYRNG_HI} ATR", lambda P: spy(P, "rng_atr") >= SPYRNG_HI),
+           ("spyrng_lo", f"SPY 10:00 range <= {SPYRNG_LO} ATR", lambda P: spy(P, "rng_atr") <= SPYRNG_LO),
+           ("volreg_hi", f"volatile regime (SPY ATR >= {VOL_HI:.1%})", lambda P: P.spyp_atr_pct >= VOL_HI),
+           ("volreg_lo", f"calm regime (SPY ATR <= {VOL_LO:.1%})", lambda P: P.spyp_atr_pct <= VOL_LO),
+           ("mon", "Monday", lambda P: P.dow == 0), ("fri", "Friday", lambda P: P.dow == 4),
+           ("prehol", "pre-holiday session", lambda P: P.pre_hol), ("posthol", "post-holiday session", lambda P: P.post_hol),
+           ("opex", "monthly opex Friday", lambda P: P.opex), ("postopexmon", "Monday after opex", lambda P: P.post_opex_mon),
+           ("first3", "first 3 sessions of the month", lambda P: P.tom_rank <= 3),
+           ("disp_hi", f"high dispersion (>= {DISP_HI})", lambda P: P.disp >= DISP_HI),
+           ("disp_lo", f"low dispersion (<= {DISP_LO})", lambda P: P.disp <= DISP_LO),
+           ("spygap_big", "SPY gap >= 1% either way", lambda P: P.x_SPY_gap_pct.abs() >= 0.01),
+           ("spypd_big", "SPY prior day >= 1.5% either way", lambda P: P.spyp_ret_pct.abs() >= 0.015),
+           ("breadth_ext", "breadth extreme (>= 80% or <= 20% of names above open)", lambda P: (P.br_open >= 0.8) | (P.br_open <= 0.2))]
+    for k, d, fn in stk:
+        L.append(T(f, f"D23_{k}_stk", f"10:00: {d} -> single-stock rest-of-day range", 1000, "stk", fn))
+    for k, d, fn in [s for s in stk if s[0] in ("volreg_hi", "volreg_lo", "spygap_big", "spypd_big")]:
+        L.append(T(f, f"D23_{k}_idx", f"10:00: {d} -> SPY/QQQ/IWM rest-of-day range", 1000, "idx", fn))
+    return L
+
+
+def n_configs_total():
+    return n_configs()[0] + len(range_triggers()) * 2
