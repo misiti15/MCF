@@ -81,3 +81,9 @@ events.py, score.py, regime.py, v2.py; results.json, regime.json, v2.json; event
 | adv = 20000000.0 | 26 / -0.08 | 47 / -2.29 | 27 / 0.82 | 54 / 1.67 |
 | adv = 50000000.0 | 22 / 0.52 | 41 / -2.01 | 25 / 0.9 | 54 / 1.67 |
 | adv = 100000000.0 | 17 / 0.25 | 32 / -1.89 | 15 / -0.31 | 48 / 1.86 |
+## Sliding scales (SCAN3, owner follow-up 2026-12-07)
+- Pool: every liquid (ADV ≥ $20M, price ≥ $10) report stock down ≥ 2% from the pre-earnings close, entry the day after the reaction; 2019-06..2022 = FIT (3,592), 2023..2026 = TEST (4,484). Each slider cut in FIT quintiles; same cuts on TEST. +10 sliders × 5 outcomes, 2 scores.
+- 5-day vs SPY by quintile stays within ±1.2% for every slider; slopes mostly flip sign between FIT and TEST. Only the deepest 1-week drop and the highest-ATR names lean positive in both (+0.4..+0.8%).
+- FIT-built swing score: top quintile +0.94% vs SPY in FIT, +0.10% in TEST (t −0.44) → fails.
+- FIT-built quick-pop score (high within 2 sessions ≥ +1 ATR): 24% → 32% on TEST, but down-spikes rise too and raw % moves fall (mfe2 4.2% → 2.0%) → yardstick / size effect, not upward edge.
+- Verdict: the sliders don't tilt the odds on their own; the owner's exact combination (V1) remains the only lead (forward-track).
