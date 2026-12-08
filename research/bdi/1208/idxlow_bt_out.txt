@@ -1,0 +1,22 @@
+== L24 (short side): A = shorts at stock low while SPY at its low (Q); B = same trigger, SPY >= 0.15% off its low (N)
+A {'n': 44784, 'days': 104, 'win_rate': 0.4904, 'exp_r': -0.0673, 'se': 0.0535, 't': -1.26, 'green_days': 0.442, 'ex_best_day': -0.0807}
+B {'n': 91445, 'days': 391, 'win_rate': 0.4921, 'exp_r': -0.0677, 'se': 0.0209, 't': -3.24, 'green_days': 0.394, 'ex_best_day': -0.0719}
+TRAIN A {'n': 21449, 'days': 52, 'win_rate': 0.4796, 'exp_r': -0.0863, 'se': 0.0771, 't': -1.12, 'green_days': 0.481, 'ex_best_day': -0.1151} | B n 37384 avg -0.0758 | excess -0.0105
+VALID A {'n': 17611, 'days': 40, 'win_rate': 0.4617, 'exp_r': -0.1318, 'se': 0.0804, 't': -1.64, 'green_days': 0.35, 'ex_best_day': -0.1695} | B n 42887 avg -0.0478 | excess -0.0840
+LATE A {'n': 5724, 'days': 12, 'win_rate': 0.6195, 'exp_r': 0.2022, 'se': 0.1387, 't': 1.46, 'green_days': 0.583, 'ex_best_day': 0.1316} | B n 11174 avg -0.1176 | excess +0.3198
+sessions 104; excess pooled +0.0004; day t (A - pooled B) -1.17; worst-session share of A's negative R 0.04
+A by SPY close: up n 8536 -0.5937 / down n 36248 +0.0567
+L24 PASS False (configs 2 total)
+
+== IDXLOW-DIP-LONG: long the same Q bars; control = same trigger on N bars
+pooled {'n': 44784, 'days': 104, 'win_rate': 0.4983, 'exp_r': -0.069, 'se': 0.0535, 't': -1.29, 'green_days': 0.5, 'ex_best_day': -0.0795}
+control {'n': 91445, 'days': 391, 'win_rate': 0.4914, 'exp_r': -0.0762, 'se': 0.0209, 't': -3.65, 'green_days': 0.468, 'ex_best_day': -0.0812}
+best-day share 0.05; positive months 48% (11/23); sessions 104; day t -0.20
+avg R w/o top-2 days -0.0899
+SPY up-close n 8536 avg +0.4599; down-close n 36248 avg -0.1936
+TRAIN {'n': 21449, 'days': 52, 'win_rate': 0.5091, 'exp_r': -0.0583, 'se': 0.0771, 't': -0.76, 'green_days': 0.481, 'ex_best_day': -0.0796} | control n 37384 avg -0.0804 | excess +0.0221
+VALID {'n': 17611, 'days': 40, 'win_rate': 0.5261, 'exp_r': 0.0015, 'se': 0.0801, 't': 0.02, 'green_days': 0.575, 'ex_best_day': -0.0234} | control n 42887 avg -0.0872 | excess +0.0887
+LATE {'n': 5724, 'days': 12, 'win_rate': 0.3721, 'exp_r': -0.3261, 'se': 0.1412, 't': -2.31, 'green_days': 0.333, 'ex_best_day': -0.4102} | control n 11174 avg -0.0199 | excess -0.3061
+top days: 2026-03-25 +425.74R; 2025-04-11 +421.05R; 2026-02-17 +389.84R; 2025-11-03 +377.98R; 2026-03-31 +314.11R
+IDXLOW-DIP-LONG PASS False (configs 2 total, BAR90 t >= 1.35)
+Educational only - not financial advice.
