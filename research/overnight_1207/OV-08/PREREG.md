@@ -32,3 +32,12 @@ PASS = TEST avg R > 0 after costs with day t >= 1.89, beats the unconditional sa
 
 **Night-session availability check.** Ask Alpaca for 2026-12-07 21:00 -> 2026-12-08 04:00 ET bars (feeds sip, boats, iex)
 for a few names; report what comes back and propose a logging plan for MCF.
+
+## Addendum A (2026-12-08, before any scoring; after the availability check only)
+The availability check showed Alpaca's `boats` feed (Blue Ocean ATS, the pre-launch overnight venue, 20:00-04:00 ET) has bars
+for the whole X window, and that SIP carries night-session bars (21:00-04:00) only from Sunday 2026-12-06 evening. Blue Ocean
+overnight is therefore a closer proxy for the new night session than after-hours. Added, same rules, same split:
+E4 `night_share` = (last boats price 20:00 D-1 .. 04:00 D - prior close) / (open - prior close), clipped [-1, 2];
+E5 `night_vol` = boats overnight $ volume / adv20. 2 features x 2 horizons x 3 terciles x 2 sides = 24 more cells
+-> **60 cells in total, 10 finalists** (one per feature x horizon). Deflated bars: TRAIN sqrt(2 ln 60) = 2.86; TEST
+sqrt(2 ln 10) = 2.15 (replaces 1.89 in the PASS rule). Events lacking boats prints get E4/E5 = NaN and drop from those configs only.
