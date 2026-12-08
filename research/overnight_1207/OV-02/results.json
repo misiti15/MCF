@@ -1,0 +1,296 @@
+{
+ "id": "OV-02",
+ "title": "Does form persist? Setup R look-back vs next sessions",
+ "plain_question": "If a setup did well (or badly) over its last few sessions, does it keep doing so over the next 1 or 5 sessions? How fast does setup quality change?",
+ "verdict": "FAIL",
+ "configs_tried": 14,
+ "sources": {
+  "live": "Live (10 journals incl. Graveyard, run_id=1, LR8 R after costs, identical signals once); 2026-10-06..2026-12-07, 44 sessions, 266 setups; rule changes inside: ARENA 2026-12-02 (-2R closed-R stop in every account from then), HALT-SCALE-1202 2026-12-03",
+  "bt2y": "2-year backtest (WB-TOP30-1204 parent run, bench10 engine, LR8 + borrow; 58 setups); 2024-10-01..2026-10-08, 427 sessions, locked block absent"
+ },
+ "key_numbers": {
+  "rank_ic_next_session": {
+   "live": {
+    "L1": {
+     "ic": 0.0097,
+     "t": 0.2,
+     "q_spread_r": 0.0597,
+     "q_spread_t": 0.69,
+     "dates": 39
+    },
+    "L3": {
+     "ic": 0.0097,
+     "t": 0.29,
+     "q_spread_r": 0.0204,
+     "q_spread_t": 0.3,
+     "dates": 40
+    },
+    "L5": {
+     "ic": 0.0124,
+     "t": 0.45,
+     "q_spread_r": 0.0068,
+     "q_spread_t": 0.12,
+     "dates": 39
+    },
+    "L10": {
+     "ic": 0.0088,
+     "t": 0.39,
+     "q_spread_r": -0.0247,
+     "q_spread_t": -0.43,
+     "dates": 34
+    },
+    "WEEK": {
+     "ic": 0.0357,
+     "t": 0.98,
+     "q_spread_r": 0.0919,
+     "q_spread_t": 1.46,
+     "dates": 40
+    },
+    "ALL": {
+     "ic": 0.0042,
+     "t": 0.18,
+     "q_spread_r": -0.0364,
+     "q_spread_t": -0.67,
+     "dates": 40
+    }
+   },
+   "bt2y": {
+    "L1": {
+     "ic": 0.0289,
+     "t": 1.53,
+     "q_spread_r": 0.0041,
+     "q_spread_t": 0.14,
+     "dates": 370
+    },
+    "L3": {
+     "ic": -0.0001,
+     "t": -0.0,
+     "q_spread_r": -0.0338,
+     "q_spread_t": -1.37,
+     "dates": 424
+    },
+    "L5": {
+     "ic": 0.0029,
+     "t": 0.25,
+     "q_spread_r": -0.0045,
+     "q_spread_t": -0.19,
+     "dates": 422
+    },
+    "L10": {
+     "ic": 0.0091,
+     "t": 0.82,
+     "q_spread_r": -0.001,
+     "q_spread_t": -0.04,
+     "dates": 417
+    },
+    "WEEK": {
+     "ic": 0.0004,
+     "t": 0.03,
+     "q_spread_r": -0.0067,
+     "q_spread_t": -0.27,
+     "dates": 411
+    },
+    "ALL": {
+     "ic": 0.0071,
+     "t": 0.62,
+     "q_spread_r": 0.0233,
+     "q_spread_t": 0.82,
+     "dates": 425
+    }
+   }
+  },
+  "rank_ic_next_5_sessions": {
+   "live": {
+    "L1": {
+     "ic": 0.0212,
+     "t": 0.26,
+     "q_spread_r": 0.0608,
+     "q_spread_t": 0.6,
+     "dates": 7
+    },
+    "L3": {
+     "ic": 0.0183,
+     "t": 0.34,
+     "q_spread_r": -0.0158,
+     "q_spread_t": -0.21,
+     "dates": 7
+    },
+    "L5": {
+     "ic": 0.0038,
+     "t": 0.08,
+     "q_spread_r": 0.0193,
+     "q_spread_t": 0.25,
+     "dates": 7
+    },
+    "L10": {
+     "ic": 0.013,
+     "t": 0.24,
+     "q_spread_r": -0.0791,
+     "q_spread_t": -0.87,
+     "dates": 6
+    },
+    "WEEK": {
+     "ic": 0.0355,
+     "t": 0.54,
+     "q_spread_r": 0.0519,
+     "q_spread_t": 0.61,
+     "dates": 7
+    },
+    "ALL": {
+     "ic": 0.0189,
+     "t": 0.42,
+     "q_spread_r": -0.0415,
+     "q_spread_t": -0.41,
+     "dates": 7
+    }
+   },
+   "bt2y": {
+    "L1": {
+     "ic": 0.0122,
+     "t": 0.4,
+     "q_spread_r": 0.0616,
+     "q_spread_t": 1.58,
+     "dates": 84
+    },
+    "L3": {
+     "ic": 0.0216,
+     "t": 1.18,
+     "q_spread_r": 0.0204,
+     "q_spread_t": 0.46,
+     "dates": 84
+    },
+    "L5": {
+     "ic": 0.0017,
+     "t": 0.08,
+     "q_spread_r": -0.0495,
+     "q_spread_t": -1.75,
+     "dates": 84
+    },
+    "L10": {
+     "ic": -0.0104,
+     "t": -0.51,
+     "q_spread_r": -0.0117,
+     "q_spread_t": -0.39,
+     "dates": 83
+    },
+    "WEEK": {
+     "ic": -0.0095,
+     "t": -0.45,
+     "q_spread_r": -0.004,
+     "q_spread_t": -0.09,
+     "dates": 85
+    },
+    "ALL": {
+     "ic": -0.0108,
+     "t": -0.6,
+     "q_spread_r": 0.0051,
+     "q_spread_t": 0.15,
+     "dates": 85
+    }
+   }
+  },
+  "best_shortlook_vs_ALL": {
+   "live_WEEK_H1_ic_minus_ALL": {
+    "mean": 0.0314,
+    "t": 1.0,
+    "dates": 40
+   },
+   "bt2y_L3_H5_ic_minus_ALL": {
+    "mean": 0.0356,
+    "t": 1.5,
+    "dates": 84
+   },
+   "bt2y_L1_H1_ic_minus_ALL": {
+    "mean": 0.0249,
+    "t": 1.14,
+    "dates": 370
+   }
+  },
+  "after_minus2R_day": {
+   "live": {
+    "events": 977,
+    "event_dates": 43,
+    "setups": 192,
+    "mean_next_avg_r": -0.172,
+    "mean_own_avg_r": -0.1939,
+    "mean_diff_r_per_trade": 0.0219,
+    "date_clustered_diff": 0.0267,
+    "date_clustered_t": 0.84,
+    "next_session_green_share": 0.373,
+    "next_session_le_minus2R_share": 0.406
+   },
+   "bt2y": {
+    "events": 3207,
+    "event_dates": 424,
+    "setups": 58,
+    "mean_next_avg_r": -0.0567,
+    "mean_own_avg_r": -0.0016,
+    "mean_diff_r_per_trade": -0.0552,
+    "date_clustered_diff": -0.0598,
+    "date_clustered_t": -3.92,
+    "next_session_green_share": 0.441,
+    "next_session_le_minus2R_share": 0.329
+   }
+  },
+  "after_plus5R_day": {
+   "live": {
+    "events": 216,
+    "event_dates": 37,
+    "setups": 99,
+    "mean_next_avg_r": -0.1254,
+    "mean_own_avg_r": -0.0662,
+    "mean_diff_r_per_trade": -0.0593,
+    "date_clustered_diff": -0.0533,
+    "date_clustered_t": -0.66,
+    "next_session_green_share": 0.366,
+    "next_session_le_minus2R_share": 0.449
+   },
+   "bt2y": {
+    "events": 1003,
+    "event_dates": 336,
+    "setups": 57,
+    "mean_next_avg_r": -0.088,
+    "mean_own_avg_r": 0.0126,
+    "mean_diff_r_per_trade": -0.1006,
+    "date_clustered_diff": -0.1105,
+    "date_clustered_t": -4.35,
+    "next_session_green_share": 0.44,
+    "next_session_le_minus2R_share": 0.359
+   }
+  }
+ },
+ "best_day_share": null,
+ "day_t": 1.53,
+ "best_day_share_note": "not applicable (rank-correlation study); day_t = date-clustered t of the strongest IC found (2-year L1 -> next session, IC 0.029, t 1.53)",
+ "what_it_means_plain": "Setup form does not carry over in any measurable way. Ranking setups by their last 1, 3, 5, 10 sessions, last week, or their whole record gives a rank correlation with the next 1 or 5 sessions of about 0.00-0.04 (never t >= 2) on both 44 live sessions and 427 backtest sessions - the same as a shuffled ranking. Hot streaks don't continue: after a +5R day a setup's next session is worse than its own average (2-year: -0.11R per trade, t -4.4; live: -0.05, t -0.7). After a -2R day there is no bounce on the backtest (-0.06R per trade vs its own average, t -3.9) and a small, insignificant bounce live (+0.03, t 0.8). In short: day-to-day and week-to-week setup results are mostly noise around a slowly-moving average, so a faster refresh or shorter look-back would just chase noise.",
+ "conclusion": "Setup quality changes slowly relative to its session-to-session noise: no look-back from 1 session to the whole record predicts the next 1-5 sessions. Weekly refresh is plenty; do not shorten the look-back and do not chase recent winners (consistent with OV-01: recency / last-20 rules lost on the 2-year backtest).",
+ "next_step": "Keep the weekly Monday refresh and the whole-record look-back. The 'worse after a big day (either sign)' pattern on the 2-year backtest is analysis-only: a sit-out or size rule after big days would be a live per-setup filter / sizing tilt (CLAUDE.md GUARDRAILS, rule 26 STOP2) - owner must approve before any work. Re-run form.py on live at ~100 sessions.",
+ "caveats": [
+  "Live = 44 sessions; H5 uses only 7 non-overlapping dates",
+  "2-year backtest = 58 survivor setups, many mined on the same history",
+  "Live -2R days were truncated by the -2R latch in some accounts before 12-02 and everywhere after (ARENA)",
+  "Event 'worse after big days' may be a market-volatility cluster effect, not setup-specific"
+ ],
+ "chart": {
+  "type": "bar",
+  "title": "Rank correlation, look-back R vs next session (2-year backtest, 427 sessions)",
+  "labels": [
+   "L1",
+   "L3",
+   "L5",
+   "L10",
+   "WEEK",
+   "ALL"
+  ],
+  "values": [
+   0.0289,
+   -0.0001,
+   0.0029,
+   0.0091,
+   0.0004,
+   0.0071
+  ],
+  "unit": "Spearman IC (0 = no information)"
+ },
+ "disclaimer": "Educational only \u2014 not financial advice."
+}
