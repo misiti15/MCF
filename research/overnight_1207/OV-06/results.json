@@ -1,0 +1,268 @@
+{
+ "id": "OV-06",
+ "title": "What did the big movers look like at 09:50?",
+ "plain_question": "At 09:50, could we already tell which stocks would make the day's biggest moves over the next 90 minutes?",
+ "verdict": "PASS",
+ "verdict_note": "PASS on the pre-registered rule (>= 2x base rate out of sample, t >= 2, same orientation) \u2014 but for SIZE only: it says which names will move a lot (in their own ATR units), not which way. Direction at 09:50 is a coin flip (gap sign matches the move side 54%, 09:30-09:50 return sign 53%).",
+ "configs_tried": 25,
+ "sources": "Bars: stored Alpaca SIP 1-minute RTH cache (the 2-year backtest cache, 1,226 names) on live-period sessions 2026-10-29..2026-12-03 (22 Move Hunt days; FIT 10-29..11-12, TEST 11-17..12-02/03); premarket 30-min SIP bars via Alpaca GET; earnings_yf react dates. Not Live trades; no R or costs (a size/precision study, no trade simulated).",
+ "key_numbers": {
+  "universe": "~970 names/day (ADV20 >= $95M, price >= $5, ETFs out), 21,330 symbol-days",
+  "catalogue_coverage": {
+   "catalogue_rows": 1100,
+   "catalogue_symbol_days": 1026,
+   "in_panel_universe": 754
+  },
+  "L2_test_base_rate": 0.0517,
+  "L2_test_by_feature": {
+   "f_absgap_pct": {
+    "orientation": "high",
+    "fit_lift_x": 2.24,
+    "test_precision": 0.0599,
+    "test_base": 0.0517,
+    "test_lift_x": 1.16,
+    "test_day_t": 1.05,
+    "share_of_movers_caught": 0.116,
+    "n_selected": 1069
+   },
+   "f_gap_atr": {
+    "orientation": "high",
+    "fit_lift_x": 2.64,
+    "test_precision": 0.0851,
+    "test_base": 0.0517,
+    "test_lift_x": 1.65,
+    "test_day_t": 3.87,
+    "share_of_movers_caught": 0.165,
+    "n_selected": 1069
+   },
+   "f_range20_atr": {
+    "orientation": "high",
+    "fit_lift_x": 3.73,
+    "test_precision": 0.1179,
+    "test_base": 0.0517,
+    "test_lift_x": 2.28,
+    "test_day_t": 4.28,
+    "share_of_movers_caught": 0.229,
+    "n_selected": 1069
+   },
+   "f_absret20_atr": {
+    "orientation": "high",
+    "fit_lift_x": 2.89,
+    "test_precision": 0.0851,
+    "test_base": 0.0517,
+    "test_lift_x": 1.65,
+    "test_day_t": 2.71,
+    "share_of_movers_caught": 0.165,
+    "n_selected": 1069
+   },
+   "f_rvol0950": {
+    "orientation": "high",
+    "fit_lift_x": 3.3,
+    "test_precision": 0.0992,
+    "test_base": 0.0517,
+    "test_lift_x": 1.92,
+    "test_day_t": 3.54,
+    "share_of_movers_caught": 0.193,
+    "n_selected": 1069
+   },
+   "f_absvwapdist_atr": {
+    "orientation": "high",
+    "fit_lift_x": 2.6,
+    "test_precision": 0.0879,
+    "test_base": 0.0517,
+    "test_lift_x": 1.7,
+    "test_day_t": 3.26,
+    "share_of_movers_caught": 0.171,
+    "n_selected": 1069
+   },
+   "f_prevrange_atr": {
+    "orientation": "high",
+    "fit_lift_x": 1.88,
+    "test_precision": 0.0917,
+    "test_base": 0.0517,
+    "test_lift_x": 1.77,
+    "test_day_t": 3.13,
+    "share_of_movers_caught": 0.178,
+    "n_selected": 1069
+   },
+   "f_atr_pct": {
+    "orientation": "high",
+    "fit_lift_x": 0.95,
+    "test_precision": 0.0299,
+    "test_base": 0.0517,
+    "test_lift_x": 0.58,
+    "test_day_t": -2.4,
+    "share_of_movers_caught": 0.058,
+    "n_selected": 1069
+   },
+   "f_pmvol_adv": {
+    "orientation": "high",
+    "fit_lift_x": 2.06,
+    "test_precision": 0.0907,
+    "test_base": 0.0517,
+    "test_lift_x": 1.75,
+    "test_day_t": 2.37,
+    "share_of_movers_caught": 0.176,
+    "n_selected": 1069
+   },
+   "f_earn_1d": {
+    "orientation": "high",
+    "fit_lift_x": 2.85,
+    "test_precision": 0.1833,
+    "test_base": 0.0517,
+    "test_lift_x": 3.54,
+    "test_day_t": 3.41,
+    "share_of_movers_caught": 0.04,
+    "n_selected": 120
+   },
+   "f_abs_sector_ret20": {
+    "orientation": "high",
+    "fit_lift_x": 0.77,
+    "test_precision": 0.0298,
+    "test_base": 0.0517,
+    "test_lift_x": 0.58,
+    "test_day_t": -2.36,
+    "share_of_movers_caught": 0.009,
+    "n_selected": 168
+   },
+   "combined_top3": {
+    "orientation": null,
+    "fit_lift_x": 3.53,
+    "test_precision": 0.1048,
+    "test_base": 0.0517,
+    "test_lift_x": 2.03,
+    "test_day_t": 3.47,
+    "share_of_movers_caught": 0.204,
+    "n_selected": 1069
+   }
+  },
+  "L1_catalogue_test_lift_x": {
+   "f_absgap_pct": 1.37,
+   "f_gap_atr": 2.01,
+   "f_range20_atr": 4.07,
+   "f_absret20_atr": 3.12,
+   "f_rvol0950": 2.99,
+   "f_absvwapdist_atr": 3.48,
+   "f_prevrange_atr": 1.88,
+   "f_atr_pct": 0.46,
+   "f_pmvol_adv": 1.88,
+   "f_earn_1d": 5.51,
+   "f_abs_sector_ret20": 1.15,
+   "combined_top3": 3.48
+  },
+  "top3_precursors_L2_test": {
+   "earnings_react_today_or_yesterday": {
+    "orientation": "high",
+    "fit_lift_x": 2.85,
+    "test_precision": 0.1833,
+    "test_base": 0.0517,
+    "test_lift_x": 3.54,
+    "test_day_t": 3.41,
+    "share_of_movers_caught": 0.04,
+    "n_selected": 120
+   },
+   "range_0930_0950_over_ATR": {
+    "orientation": "high",
+    "fit_lift_x": 3.73,
+    "test_precision": 0.1179,
+    "test_base": 0.0517,
+    "test_lift_x": 2.28,
+    "test_day_t": 4.28,
+    "share_of_movers_caught": 0.229,
+    "n_selected": 1069
+   },
+   "rvol_at_0950": {
+    "orientation": "high",
+    "fit_lift_x": 3.3,
+    "test_precision": 0.0992,
+    "test_base": 0.0517,
+    "test_lift_x": 1.92,
+    "test_day_t": 3.54,
+    "share_of_movers_caught": 0.193,
+    "n_selected": 1069
+   }
+  },
+  "combined_top3_L2_test": {
+   "n_sel": 1069,
+   "precision": 0.1048,
+   "base": 0.0517,
+   "lift_x": 2.03,
+   "day_t": 3.47,
+   "share_of_movers_caught": 0.204,
+   "days": 11
+  },
+  "not_predictive": {
+   "atr_pct_of_price_lift_x": 0.58,
+   "abs_sector_etf_move_lift_x": 0.58,
+   "abs_gap_pct_lift_x": 1.16
+  },
+  "stale_ATR_check_percent_labels": {
+   "f_range20_atr": {
+    "test_precision": 0.0477,
+    "base": 0.0502,
+    "lift_x": 0.95,
+    "day_t": -0.21
+   },
+   "f_rvol0950": {
+    "test_precision": 0.0758,
+    "base": 0.0502,
+    "lift_x": 1.51,
+    "day_t": 2.01
+   },
+   "f_earn_1d": {
+    "test_precision": 0.1083,
+    "base": 0.0502,
+    "lift_x": 2.16,
+    "day_t": 1.37
+   },
+   "f_atr_pct": {
+    "test_precision": 0.3199,
+    "base": 0.0502,
+    "lift_x": 6.37,
+    "day_t": 23.72
+   }
+  },
+  "direction_descriptive": {
+   "L2_single_side_movers": 1094,
+   "gap_sign_matches_side": 0.539,
+   "ret20_sign_matches_side": 0.525
+  },
+  "short_float_proxy": "not available (FINRA short volume ends 2026-10-09)"
+ },
+ "best_day_share": null,
+ "best_day_share_note": "precision study, no R; per-day lift t reported (11 TEST days)",
+ "day_t": 4.28,
+ "what_it_means_plain": "Yes, partly. By 09:50 the stocks that will make the biggest moves (measured against their own normal daily range) already look busy: an earnings report today or last night (3.5x the base rate, but only 4% of movers), a wide first 20 minutes vs ATR (2.3x) and heavy volume vs normal (1.9x). Even so, 88% of the 'busy' names do not become top movers, and none of it says up or down. Measured in plain % instead of ATR, the wide-first-20-minutes signal disappears (it is mostly 'this stock is already moving more than usual'); high-volatility names simply top any % list.",
+ "next_step": "Analysis only. One backlog idea (status idea, tags overnight1207): use the 09:50 size flags as an in-play watchlist label and measure, on existing live trades, whether setups' R differs in flagged names \u2014 needs a direction mechanism to be a setup (prior: mh-1029-inplay-continuation and mh-1109-inplay-compass-side parked: size, not direction). Using it as a gate or size tilt on existing setups is a rule-26 guarded item (owner must approve).",
+ "chart": {
+  "type": "bar",
+  "labels": [
+   "Earnings today/last night",
+   "09:30-09:50 range / ATR",
+   "RVOL at 09:50",
+   "Premarket vol / ADV",
+   "Prior-day range / ATR",
+   "Gap / ATR",
+   "VWAP distance / ATR",
+   "Abs gap %",
+   "ATR % of price",
+   "Sector ETF move"
+  ],
+  "values": [
+   3.54,
+   2.28,
+   1.92,
+   1.75,
+   1.77,
+   1.65,
+   1.7,
+   1.16,
+   0.58,
+   0.58
+  ],
+  "unit": "x base rate (TEST half, top decile)",
+  "reference_line": 2.0
+ },
+ "process_notes": "A decile-orientation sign bug in score.py (high/low labels swapped, mirror selection) was fixed before reporting; the per-feature selections are the same, only the labels and the combined score changed (first run combined 0.65x, fixed 2.03x). The percent-label stale-ATR check is 1 extra descriptive config (counted).",
+ "disclaimer": "Educational only \u2014 not financial advice."
+}

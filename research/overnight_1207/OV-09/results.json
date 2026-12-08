@@ -1,0 +1,98 @@
+{
+ "id": "OV-09",
+ "title": "Borrow signals",
+ "plain_question": "When a stock loses (or regains) easy-to-borrow status, does it predict a squeeze or a move; are our shorts worse in names whose borrow keeps flipping; and is the 'not shortable/ETB' block a stable saver?",
+ "verdict": "INCONCLUSIVE",
+ "sub_verdicts": {
+  "Q1_flip_predicts_squeeze": "FAIL",
+  "Q2_live_shorts_in_flipping_names": "PROMISING (early, 2 configs, day t ~ -2)",
+  "Q3_ETB_block_stable": "PASS (stable, but mostly because those short setups lose anyway)",
+  "Q1b_blocked_vs_taken_same_setup_day": "INCONCLUSIVE"
+ },
+ "configs_tried": 10,
+ "data": {
+  "borrow_branch_days": 7,
+  "universe_snapshots": 40,
+  "snapshot_pairs": 39,
+  "flip_events_etb_to_htb": 5019,
+  "flip_events_htb_to_etb": 4978,
+  "etb_blocked_whatif_shorts": 13234,
+  "sessions": 44,
+  "window": "2026-10-06..2026-12-07",
+  "source_labels": "Live (journals run 1), what-if engine (blocked signals), Alpaca SIP daily bars, universe.csv snapshots"
+ },
+ "key_numbers": {
+  "Q1_etb_to_htb_open_to_close_vs_matched_pct": -0.109,
+  "Q1_day_t": -2.04,
+  "Q1_next_day_vs_matched_pct": -0.0,
+  "Q1_next_day_t": 0.18,
+  "Q1_spike10_share_flip_vs_stayed_etb": [
+   0.0092,
+   0.0092
+  ],
+  "Q1_spike10_share_stayed_htb": 0.0418,
+  "Q2_N5_within_setup_effect_lr8_R": -0.1374,
+  "Q2_N5_day_t": -1.89,
+  "Q2_N5_lots": 534,
+  "Q2_N10_within_setup_effect_lr8_R": -0.1048,
+  "Q2_N10_day_t": -2.03,
+  "Q2_N10_lots": 852,
+  "Q2_N10_wo_top2_days": -0.0815,
+  "Q3_audit_windows_saved": "10 of 12",
+  "Q3_audit_net_total_R": -1783.3,
+  "Q3_rebuilt_first_signal_net_R": -2398.1,
+  "Q3_rebuilt_avg_net_R": -0.2415,
+  "Q3_sessions_saved_share": 0.705,
+  "Q3_saved_wo_best_day_R": -1639.5,
+  "Q3_saved_wo_top2_days_R": -1379.0,
+  "Q3_etf_like_share_of_blocked": 0.943,
+  "Q1b_blocked_gross_avg": -0.1587,
+  "Q1b_taken_same_setup_day_gross_avg": -0.1333,
+  "Q1b_taken_lr8_avg": -0.1794,
+  "Q1b_day_t": 1.36
+ },
+ "best_day_share": 0.316,
+ "day_t": -2.7,
+ "what_it_means_plain": "Losing easy-to-borrow status does NOT set up a squeeze: those names actually drift a hair lower that day (about -0.1%), and big +10% spikes are no more common than for normal names. Names that stay hard-to-borrow do spike 4-5x more often, which is one reason the ETB block keeps saving us. The block saved R in 10 of 12 audit windows and 70% of sessions (about -2,400R on first signals, still -1,380R without the two biggest days) - but most of that is because the blocked short setups lose on the names we CAN short too, and 94% of the blocks are leveraged/inverse ETFs we could not borrow in real money anyway. Live shorts in names whose borrow flag flipped in the last 5-10 days did about 0.10-0.14R worse than the same setup's other shorts (day t about -2): early, worth watching.",
+ "next_step": "Keep the recorder running (it has only 7 own days; the flip history here comes from 40 universe snapshots). Log a backlog idea 'skip shorts in names whose ETB flag flipped in the last 10 sessions' for a forward check (cross-setup filter = owner must approve; not built). Re-run Q2 after ~20 more sessions.",
+ "rule_changes_in_window": [
+  "U9-ETB bulk borrow list + one ETB row per setup/symbol/day 2026-11-19",
+  "LR8 live cost model 2026-11-12 (all live R re-costed on LR8)",
+  "ARENA-U2 2026-12-02",
+  "HALT-SCALE-1202 2026-12-03"
+ ],
+ "chart": {
+  "type": "bar",
+  "title": "ETB block: what-if net R of the blocked shorts per audit window (negative = block saved R)",
+  "labels": [
+   "1026",
+   "1029",
+   "1102",
+   "1105",
+   "1109",
+   "1112",
+   "1119",
+   "1123",
+   "1126",
+   "1130",
+   "1203",
+   "1207"
+  ],
+  "values": [
+   92.5,
+   40.6,
+   -282.0,
+   -61.9,
+   -78.3,
+   -105.2,
+   -226.0,
+   -238.6,
+   -770.9,
+   -7.7,
+   -32.1,
+   -113.7
+  ],
+  "unit": "R"
+ },
+ "disclaimer": "Educational only \u2014 not financial advice."
+}
