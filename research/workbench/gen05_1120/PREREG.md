@@ -79,3 +79,14 @@ Any later addition is listed and counted in NOTES.md.
 - Rule 26 guardrails: if the edge is only on down-trend afternoons, a day-type switch is NOT built (prior result:
   research/consultant_p3/RESULTS.md line 84, "no classifier keeps its sign"; research/crunch/WAVE2.md #12 UPDAY-PIT).
   C1 (breadth_open < 0.35) is itself a market-level condition built into the GEN spec; tuning it is reported as such.
+
+## Addendum 2026-12-08 — copies chosen on FIT (pushed before any CHECK / 2Y / diagnostic scoring)
+FIT screen (E1 live-era lab replay, 2026-10-09..2026-11-17, ARENA U2 testing book; fit.json): parent 186 trades, avg R
+−0.232, w/o best day −0.340, day t −1.61. 26 parts + 1 combination scored = **27 FIT configurations + parent**.
+Qualifying parts (n >= 74.4, avg >= parent + 0.02, w/o best >= parent): drop_c2, drop_c4, c4_t10, c4_t20, c4_l20,
+exit_t1s1, c2_l10, c2_l20, drop_c3.
+- **WB1 = drop C2 (no MACD-histogram condition)** — FIT 763 trades, avg −0.053, w/o best −0.099 (1 change).
+- **WB2 = C4 upper_wick >= 0.71 -> 0.781 (+10%)** — FIT 95 trades, avg −0.119, w/o best −0.220 (1 change).
+  The combination drop_c2 + c4_t10 (649 trades, avg −0.064) did not beat both singles on FIT, so WB2 stays single.
+Both copies are still negative on FIT: they are "less bad than the parent" picks under the pre-registered rule, not
+evidence of an edge. Ids if ever admitted: `<parent>-WB1`, `<parent>-WB2` (no lineage file / config written here).
