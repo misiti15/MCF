@@ -1,0 +1,164 @@
+{
+ "id": "OV-10",
+ "title": "Where do costs eat the edge?",
+ "plain_question": "How much of each live setup's edge is lost to entry slippage, stop slippage and modelled costs, which setups are positive before costs but negative after, what those trades look like, and would ranking the weekly picker on cost-adjusted R change the top 5 / top 10?",
+ "verdict": "FAIL",
+ "verdict_scope": "pre-registered pass test (re-ranking the picker on all-in R beats today's LR8 ranking by > 0.03R/trade with day t >= 1.5 at both N) failed; the cost map itself is descriptive",
+ "configs_tried": 13,
+ "data": {
+  "lots": 39859,
+  "sessions": 44,
+  "window": [
+   "2026-10-06",
+   "2026-12-07"
+  ],
+  "setups_ge30": 178,
+  "source": "Live journals run 1, all 10 accounts, identical signals once; LR8 R; decision price = orders.entry_ref; picker = primary_candidates._wf_proven walk-forward + _sim_book (non-Graveyard)"
+ },
+ "key_numbers": {
+  "avg_gross_at_decision_R": -0.0669,
+  "avg_entry_slip_R": 0.0383,
+  "avg_stop_slip_R": 0.0013,
+  "avg_lr8_modelled_cost_R": 0.0468,
+  "avg_all_in_R": -0.1533,
+  "avg_lr8_R_house": -0.1571,
+  "avg_fill_R_paper": -0.1083,
+  "friction_per_trade_R": 0.0865,
+  "setups_positive_gross": 63,
+  "setups_positive_lr8": 37,
+  "setups_positive_all_in": 39,
+  "cost_eaten_setups": 31,
+  "cost_eaten_lots": 6448,
+  "cost_eaten_with_robust_gross_edge": [
+   "MF3-open-flowsell-rsi5hi",
+   "GEN-261028-02-VWAPxDn-NewLOD-AM-QQQgt0p6-t1s1-long",
+   "NS4-pm-vwap-reclaim-oversold-short-FD"
+  ],
+  "friction_by_stop_distance_quartile_tight_to_wide": [
+   0.1255,
+   0.1048,
+   0.0731,
+   0.0424
+  ],
+  "friction_by_spread_quartile_low_to_high": [
+   0.0636,
+   0.0846,
+   0.0957,
+   0.1026
+  ],
+  "entry_slip_by_spread_quartile": [
+   0.0079,
+   0.034,
+   0.0496,
+   0.0627
+  ],
+  "friction_by_hour_et": {
+   "9": 0.0763,
+   "10": 0.1019,
+   "11": 0.0826,
+   "12": 0.0741,
+   "13": 0.0751,
+   "14": 0.071,
+   "15": 0.0764
+  },
+  "friction_short_vs_long": [
+   0.0889,
+   0.0843
+  ],
+  "picker_top5": {
+   "P0_lr8": {
+    "weekly_overlap_with_today": 1.0,
+    "trades": 1110,
+    "lr8_total_R": -240.0,
+    "lr8_avg_R": -0.2162,
+    "paired_day_t_vs_today": null,
+    "acct_100k_1pct_ret_pct": -21.3
+   },
+   "P1_gross": {
+    "weekly_overlap_with_today": 0.75,
+    "trades": 1424,
+    "lr8_total_R": -215.1,
+    "lr8_avg_R": -0.1511,
+    "paired_day_t_vs_today": 0.73,
+    "acct_100k_1pct_ret_pct": -28.8
+   },
+   "P2_allin": {
+    "weekly_overlap_with_today": 0.875,
+    "trades": 1184,
+    "lr8_total_R": -225.2,
+    "lr8_avg_R": -0.1902,
+    "paired_day_t_vs_today": 1.24,
+    "acct_100k_1pct_ret_pct": -23.2
+   }
+  },
+  "picker_top10": {
+   "P0_lr8": {
+    "weekly_overlap_with_today": 1.0,
+    "trades": 1616,
+    "lr8_total_R": -273.3,
+    "lr8_avg_R": -0.1691,
+    "paired_day_t_vs_today": null,
+    "acct_100k_1pct_ret_pct": -40.3
+   },
+   "P1_gross": {
+    "weekly_overlap_with_today": 0.879,
+    "trades": 2764,
+    "lr8_total_R": -518.6,
+    "lr8_avg_R": -0.1876,
+    "paired_day_t_vs_today": -2.1,
+    "acct_100k_1pct_ret_pct": -52.2
+   },
+   "P2_allin": {
+    "weekly_overlap_with_today": 0.917,
+    "trades": 1622,
+    "lr8_total_R": -285.7,
+    "lr8_avg_R": -0.1761,
+    "paired_day_t_vs_today": -0.75,
+    "acct_100k_1pct_ret_pct": -45.9
+   }
+  },
+  "random_top5_total_R_mean_p5_p95": [
+   -151.9,
+   -284.9,
+   -30.5
+  ],
+  "random_top10_total_R_mean_p5_p95": [
+   -313.8,
+   -376.4,
+   -201.3
+  ]
+ },
+ "best_day_share": null,
+ "best_day_share_note": "all picker books are net negative, so a best-day share is undefined",
+ "day_t": 1.24,
+ "day_t_note": "paired daily LR8 difference, all-in-ranked top 5 minus today's top 5 (top 10: -0.75)",
+ "what_it_means_plain": "Every trade pays about 0.09R in friction: ~0.04R because the fill is worse than the price when the signal fired, ~0.05R in modelled real-world costs, and almost nothing extra on stops. That friction is biggest where stops are tight (0.13R in the tightest quarter vs 0.04R in the widest) and where spreads are wide (entry slip 0.01R -> 0.06R). 31 setups with 30+ trades are positive before costs but not after - but only 3 of them (MF3-open-flowsell-rsi5hi, NS4-pm-vwap-reclaim-oversold-short-FD, GEN-261028-02) have a before-cost edge that survives without their best day with day t >= 1; for the rest the 'edge' was thin to begin with. Ranking the weekly picker on all-in R swaps about 1 in 8 picks and changes nothing meaningful; ranking on before-cost R makes the top 10 clearly worse (day t -2.1). Today's LR8 ranking is the right one. Side note: over these 7 weeks the walk-forward top 5 / top 10 did no better than random picks from the same eligible pool.",
+ "next_step": "No picker change. Use the friction map as a lens: setups with tight stops or wide spreads need a bigger before-cost edge. The 3 robust cost-eaten setups are candidates for a cost-side look (wider stop / fewer wide-spread names) via the Workbench queue - owner must approve; latency / limit-entry work stays guarded (rule 26).",
+ "rule_changes_in_window": [
+  "Testing cost filter 0.15R 2026-10-30",
+  "LR8 live cost model 2026-11-12 (re-costed)",
+  "TSZ1 half-size testing lots 2026-11-17",
+  "ARENA-U2 2026-12-02 (cost filter 0.15R everywhere, 1R = 0.125%)",
+  "HALT-SCALE-1202 2026-12-03"
+ ],
+ "chart": {
+  "type": "bar",
+  "title": "Average live trade: from signal price to all-in result",
+  "labels": [
+   "Gross at decision price",
+   "Entry slip",
+   "Stop slip",
+   "Modelled costs (LR8)",
+   "All-in result"
+  ],
+  "values": [
+   -0.0669,
+   -0.0383,
+   -0.0013,
+   -0.0468,
+   -0.1533
+  ],
+  "unit": "R"
+ },
+ "disclaimer": "Educational only \u2014 not financial advice."
+}
