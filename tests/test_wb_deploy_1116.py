@@ -14,8 +14,8 @@ from mcf.strategies.research_setups import ORB20
 ROOT = Path(__file__).resolve().parents[1]
 TESTING = ["testing2", "explore1", "livelab", "testingd", "testinge", "testingf"]
 # ARENA-MAP (owner 2026-12-01, from 2026-12-02): four copies moved to Testing H (primary) / Testing G (testing), still apart
-# from their parents
-ARENA_MAP = {"MF2-open-rsimidhi-flowsell-FD-WB3": "primary", "CWT14-failbrk-pdl-p10-lowvol-long-WB3": "primary",
+# from their parents; MF2-WB3 then left Testing H for the Graveyard (ROT-B5 Graveyard floor, from 2026-12-09)
+ARENA_MAP = {"MF2-open-rsimidhi-flowsell-FD-WB3": "graveyard", "CWT14-failbrk-pdl-p10-lowvol-long-WB3": "primary",
              "ST7-rsi50dn-long-pm-t1s1-FD-WB1": "testing", "NM-RWN5-ns3-mon-weakrs-short-WB3": "testing"}
 COPIES = {   # copy -> (account, parent); RW3 / RW5 WB3 replaced by their WB4 (owner "SPYEXIT build yes" 2026-11-16)
     "MF2-open-rsimidhi-flowsell-FD-WB3": ("testing2", "MF2-open-rsimidhi-flowsell-FD"),
@@ -28,17 +28,17 @@ COPIES = {   # copy -> (account, parent); RW3 / RW5 WB3 replaced by their WB4 (o
     "ST7-rsi50dn-long-pm-t1s1-FD-WB1": ("livelab", "ST7-rsi50dn-long-pm-t1s1-FD"),
     "orb20_a-WB3": ("livelab", "orb20_a"),
     "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4": ("testingd", "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD"),
-    "RW1-gapdn-bounce-flowsell-short-FD-WB3": ("testingd", "RW1-gapdn-bounce-flowsell-short-FD"),
+    "RW1-gapdn-bounce-flowsell-short-FD-WB3": ("graveyard", "RW1-gapdn-bounce-flowsell-short-FD"),   # ROT-B5 2026-12-08: D -> Graveyard
     "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5":
         ("testingd", "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long"),
-    "RW7-gapdn-bounce-early-short-FD-WB3": ("testinge", "RW7-gapdn-bounce-early-short-FD"),
+    "RW7-gapdn-bounce-early-short-FD-WB3": ("graveyard", "RW7-gapdn-bounce-early-short-FD"),   # ROT-B5 2026-12-08: E -> Graveyard
     "NM-RWN5-ns3-mon-weakrs-short-WB3": ("testinge", "NM-RWN5-ns3-mon-weakrs-short"),
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1":
         ("testinge", "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short"),
     "L3-gap-slope-lowdist-FD-WB4": ("graveyard", "L3-gap-slope-lowdist-FD"),   # L3-COPIES 2026-12-04: F -> Graveyard
     "CWT14-failbrk-pdl-p10-lowvol-long-WB3": ("testingf", "CWT14-failbrk-pdl-p10-lowvol-long"),
     "CWT09-gapdn-vwaploss-g10-short-WB4": ("testingf", "CWT09-gapdn-vwaploss-g10-short"),
-    "NM-ETF-late-dip-di-long-WB4": ("testinge", "NM-ETF-late-dip-di-long"),   # owner 2026-11-17 "WB ETFDIP-4 yes"
+    "NM-ETF-late-dip-di-long-WB4": ("graveyard", "NM-ETF-late-dip-di-long"),   # owner 2026-11-17 "WB ETFDIP-4 yes"; ROT-B5 2026-12-08: E -> Graveyard
 }
 COPIES = {k: (ARENA_MAP.get(k, a), p) for k, (a, p) in COPIES.items()}
 
@@ -108,11 +108,10 @@ def test_orb20_min_price_defaults_to_old_floor():
     assert not wb.eligible(_ctx(10.0)) and wb.eligible(_ctx(25.0))
 
 
-def test_etfdip_wb4_first_in_testing_e_with_no_opposite_side_etf_shorts():
-    """Owner 2026-11-17 "WB ETFDIP-4 yes ... no other setups disrupt its exposure": first in Testing E's order, and no
-    setup of the families seen short these ETFs 14:00-15:00 (FREQ/DIAGNOSIS.md Q1) is enabled beside it."""
+def test_etfdip_wb4_left_testing_e_for_the_graveyard():
+    """Owner 2026-11-17 "WB ETFDIP-4 yes ... no other setups disrupt its exposure" placed it first in Testing E; at the
+    ROT-B5 re-score (2026-12-08, GYH V1 Graveyard floor on its own record: 51 tr / 15 active days, avg -0.266, w/o best
+    day -0.419) it moved to the Graveyard (from session 2026-12-09): off in Testing E, out of its setup order."""
     cfg = _acct("testinge")
-    assert cfg["live"]["setup_order"][0] == "NM-ETF-late-dip-di-long-WB4"
-    on = [n for n, v in cfg["strategies"].items() if isinstance(v, dict) and v.get("enabled")]
-    blockers = ("RW3", "RW5", "L3-", "MF2", "CWT09", "NM-ETF")
-    assert [n for n in on if n.startswith(blockers) and n != "NM-ETF-late-dip-di-long-WB4"] == []
+    assert "NM-ETF-late-dip-di-long-WB4" not in cfg["live"]["setup_order"]
+    assert not cfg["strategies"]["NM-ETF-late-dip-di-long-WB4"]["enabled"]

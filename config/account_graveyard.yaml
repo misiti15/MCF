@@ -144,6 +144,10 @@ live:
     - GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long   # moved in 2026-12-04 (FOOTRACE-EXIT, Friday review; live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 30 tr, 33 active days, -12.6R, avg -0.422, w/o best day -0.760, w/o top 2 -0.809, day t -2.42); appended last
     - GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long   # moved in 2026-12-04 (FOOTRACE-EXIT, Friday review; live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 41 tr, 26 active days, -14.1R, avg -0.345, w/o best day -0.426, w/o top 2 -0.503, day t -1.87); appended last
     - MF4-h40-open-flowsell   # moved in 2026-12-04 (FOOTRACE-EXIT, Friday review; live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 115 tr, 41 active days, -8.0R, avg -0.069, w/o best day -0.165, w/o top 2 -0.190, day t -1.80); appended last
+    - RW1-gapdn-bounce-flowsell-short-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 93 tr, 13/15 traded/active days, -21.3R, avg -0.229, shrunk -0.188, w/o best day -0.318, last-5 -0.479); appended last
+    - NM-ETF-late-dip-di-long-WB4   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 51 tr, 11/15 traded/active days, -13.6R, avg -0.266, shrunk -0.191, w/o best day -0.419, last-5 -0.127); appended last
+    - RW7-gapdn-bounce-early-short-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 229 tr, 12/15 traded/active days, -38.9R, avg -0.170, shrunk -0.156, w/o best day -0.237, last-5 -0.340); appended last
+    - MF2-open-rsimidhi-flowsell-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 48 tr, 11/15 traded/active days, -37.5R, avg -0.782, shrunk -0.552, w/o best day -0.825, last-5 -0.498); appended last
 strategies:
   # ---- from Testing 2 (there since 2026-10-20, moved from Testing 1)
   heat_fade_long:   # ex-primary "Midday Gap-Up Dip Buy" (default.yaml block, enabled here)
@@ -4055,5 +4059,71 @@ strategies:
     tags:
     - graveyard
     - moved from Testing A 2026-12-04 (FOOTRACE-EXIT)
+  RW1-gapdn-bounce-flowsell-short-FD-WB3:   # moved from Testing D 2026-12-08 after the close (ROT-B5 Graveyard floor; Workbench copy judged on its own record); from session 2026-12-09
+    enabled: true   # ROT-B5 Graveyard floor: block copied unchanged from Testing D (merged). live to 12-08 (all accounts, run 1, LR8 R after costs, identical signals once): 93 tr, 13 traded / 15 active days, -21.3R, avg -0.229, shrunk -0.188, w/o best day -0.318 (best-day share n/a), w/o top 2 -0.332, day t -2.34, last-5 -0.479; 12-08 alone -1.8R
+    type: lab
+    module: research/workbench/RW1-gapdn-bounce-flowsell-short-FD/modules/RW1-gapdn-bounce-flowsell-short-FD-WB3.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1300
+    context:
+    - spy_fo
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing D 2026-12-08 (ROT-B5 Graveyard floor)
+    - workbench
+    - parent:RW1-gapdn-bounce-flowsell-short-FD
+  NM-ETF-late-dip-di-long-WB4:   # moved from Testing E 2026-12-08 after the close (ROT-B5 Graveyard floor; Workbench copy judged on its own record); from session 2026-12-09
+    enabled: true   # ROT-B5 Graveyard floor: block copied unchanged from Testing E (merged). live to 12-08 (all accounts, run 1, LR8 R after costs, identical signals once): 51 tr, 11 traded / 15 active days, -13.6R, avg -0.266, shrunk -0.191, w/o best day -0.419 (best-day share n/a), w/o top 2 -0.461, day t +0.09, last-5 -0.127; 12-08 alone +0.2R
+    refire: true
+    refire_cooldown: 1
+    type: lab
+    module: research/workbench/NM-ETF-late-dip-di-long/modules/NM-ETF-late-dip-di-long-WB4.py
+    symbols: module
+    min_adv: 95000000
+    window:
+    - 1400
+    - 1500
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing E 2026-12-08 (ROT-B5 Graveyard floor)
+    - workbench
+    - parent:NM-ETF-late-dip-di-long
+    - etf
+  RW7-gapdn-bounce-early-short-FD-WB3:   # moved from Testing E 2026-12-08 after the close (ROT-B5 Graveyard floor; Workbench copy judged on its own record); from session 2026-12-09
+    enabled: true   # ROT-B5 Graveyard floor: block copied unchanged from Testing E (merged). live to 12-08 (all accounts, run 1, LR8 R after costs, identical signals once): 229 tr, 12 traded / 15 active days, -38.9R, avg -0.170, shrunk -0.156, w/o best day -0.237 (best-day share n/a), w/o top 2 -0.269, day t -1.35, last-5 -0.340; 12-08 alone -2.5R
+    type: lab
+    module: research/workbench/RW7-gapdn-bounce-early-short-FD/modules/RW7-gapdn-bounce-early-short-FD-WB3.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1300
+    context:
+    - spy_fo
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing E 2026-12-08 (ROT-B5 Graveyard floor)
+    - workbench
+    - parent:RW7-gapdn-bounce-early-short-FD
+  MF2-open-rsimidhi-flowsell-FD-WB3:   # moved from Testing H 2026-12-08 after the close (ROT-B5 Graveyard floor; Workbench copy judged on its own record); from session 2026-12-09
+    enabled: true   # ROT-B5 Graveyard floor: block copied unchanged from Testing H (merged). live to 12-08 (all accounts, run 1, LR8 R after costs, identical signals once): 48 tr, 11 traded / 15 active days, -37.5R, avg -0.782, shrunk -0.552, w/o best day -0.825 (best-day share n/a), w/o top 2 -0.859, day t -2.64, last-5 -0.498; 12-08 alone +0.0R
+    refire: true
+    refire_cooldown: 1
+    type: lab
+    module: research/workbench/MF2-open-rsimidhi-flowsell-FD/modules/MF2-open-rsimidhi-flowsell-FD-WB3.py
+    min_adv: 150000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing H 2026-12-08 (ROT-B5 Graveyard floor)
+    - workbench
+    - parent:MF2-open-rsimidhi-flowsell-FD
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []
