@@ -19,6 +19,7 @@ One row per run. "Tested" / "qualified" count ideas from that run that were back
 | 2026-12-03 | 5 of 5 tried (light scan; not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES) | ~111 + 0 web searches | 1 | 0 | 0 | light run — test step skipped (disk ~1.1 GB free, git cleanup blocked); WASH1 idea |
 | 2026-12-04 | 8 of 8 tried (light scan; not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES; TradingView not tried) | ~152 + 3 web searches | 1 | 0 | 0 | light run — test step skipped (usage tight); NEWSY1 idea |
 | 2026-12-07 | 9 of 13 tried (Monday retry: SSRN 403, HN search, SEC/FINRA direct, ETF-issuer pages outside the session network; Reddit awaits REDDIT-YES; 2 one-off article hosts blocked) | ~190 + 4 web searches | 1 | 0 | 0 | light run — test step skipped (heavy jobs already ran tonight; the idea needs forward data); GAP23 idea (23/5 night-session gap basis) |
+| 2026-12-08 | 9 of 9 tried (not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES) | ~210 + 5 web searches | 2 | 1 | 0 | MAC10 fail 0/4 (4 configs; the 10:00 release move reverses, worse than non-release days); MAC10F post-hoc fade idea (forward only) |
 
 **Evaluation 2026-11-20:** 2 runs logged; 3 new testable ideas, 0 qualified. The scale-back rule (last 10 runs: < 3 new testable ideas AND none qualified) cannot trigger yet (needs 10 runs) and the idea count is already at 3. No decision.
 
@@ -43,3 +44,5 @@ One row per run. "Tested" / "qualified" count ideas from that run that were back
 **Evaluation 2026-12-04:** last 10 runs (11-23 .. 12-04): 23 new testable ideas, 0 qualified. The scale-back rule (< 3 new testable ideas AND none qualified) does not trigger. No decision.
 
 **Evaluation 2026-12-07:** last 10 runs (11-24 .. 12-07): 22 new testable ideas, 0 qualified. The scale-back rule (< 3 new testable ideas AND none qualified) does not trigger. No decision.
+
+**Evaluation 2026-12-08:** last 10 runs (11-25 .. 12-08): 22 new testable ideas, 0 qualified. The scale-back rule (< 3 new testable ideas AND none qualified) does not trigger. No decision.

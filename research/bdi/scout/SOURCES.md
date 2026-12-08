@@ -6,20 +6,20 @@ Strictly read-only toward every source (no posts, votes, sign-ups, messages). A 
 
 | Source | How | Last tried | Reachable | Consecutive failures | Status |
 |---|---|---|---|---|---|
-| arXiv q-fin.TR / ST | export.arxiv.org API (last 7-14 days; https, http times out) | 2026-12-07 | y | 0 | active (12-01: HTTP 403, one failure; 12-02: recovered, HTTP 200 with a plain request) |
-| Quantocracy | front page (daily list) | 2026-12-07 | y | 0 | active (post list in the static HTML; qo-title entries; 11-27: a bare client gets HTTP 400, the normal browser user-agent loads it) |
-| Quantpedia | RSS + article pages | 2026-12-07 | y | 0 | active |
-| Robot Wealth | RSS | 2026-12-07 | y | 0 | active (no post since 2026-10-13) |
-| Alpha Architect | RSS | 2026-12-07 | y | 0 | active (RSS only; article pages blocked by the session network 11-24, not worked around) |
-| Elite Trader | forum RSS | 2026-12-07 | y | 0 | active |
-| Hacker News front page | RSS | 2026-12-07 | y | 0 | active (11-30: hnrss.org timed out, news.ycombinator.com/rss used instead) |
+| arXiv q-fin.TR / ST | export.arxiv.org API (last 7-14 days; https, http times out) | 2026-12-08 | y | 0 | active (12-01: HTTP 403, one failure; 12-02: recovered, HTTP 200 with a plain request) |
+| Quantocracy | front page (daily list) | 2026-12-08 | y | 0 | active (post list in the static HTML; qo-title entries; 11-27: a bare client gets HTTP 400, the normal browser user-agent loads it) |
+| Quantpedia | RSS + article pages | 2026-12-08 | y | 0 | active |
+| Robot Wealth | RSS | 2026-12-08 | y | 0 | active (no post since 2026-10-13) |
+| Alpha Architect | RSS | 2026-12-08 | y | 0 | active (RSS only; article pages blocked by the session network 11-24, not worked around) |
+| Elite Trader | forum RSS | 2026-12-08 | y | 0 | active |
+| Hacker News front page | RSS | 2026-12-08 | y | 0 | active (11-30: hnrss.org timed out, news.ycombinator.com/rss used instead) |
 | Hacker News search (Algolia) | API | 2026-12-07 | n | 5 | skip; failed the Monday retries 11-23, 11-30 and 12-07 (host outside the session network); retry Monday 2026-12-14 |
-| TradingView public ideas | ideas page (titles only) | 2026-12-07 | y | 0 | active (chart calls, rarely rule specs) |
-| WebSearch | standard (extended only if thin) | 2026-12-07 | y | 0 | active (11-25: fmg.ac.uk PDF; 11-26: tommijohnsen/algoadvantage substack, fx2owl, quantbeckman article hosts outside the session network; 11-27: nber.org, fernuni-hagen.de; 11-30: yuratrading.com, fx2owl.com, quantifiableedges.com; 12-01: forex.in.rs, mdpi.com, nasdaqtrader.com read via WebSearch summaries only; 12-02: www3.nd.edu (EOD-reversal paper, already backlog wi-eod-reversal) outside the session network; 12-07: nulliusresearch.substack.com, nikolai-alexander.com outside the session network; read via WebSearch summaries where useful, not worked around) |
+| TradingView public ideas | ideas page (titles only) | 2026-12-08 | y | 0 | active (chart calls, rarely rule specs) |
+| WebSearch | standard (extended only if thin) | 2026-12-08 | y | 0 | active (11-25: fmg.ac.uk PDF; 11-26: tommijohnsen/algoadvantage substack, fx2owl, quantbeckman article hosts outside the session network; 11-27: nber.org, fernuni-hagen.de; 11-30: yuratrading.com, fx2owl.com, quantifiableedges.com; 12-01: forex.in.rs, mdpi.com, nasdaqtrader.com read via WebSearch summaries only; 12-02: www3.nd.edu (EOD-reversal paper, already backlog wi-eod-reversal) outside the session network; 12-07: nulliusresearch.substack.com, nikolai-alexander.com outside the session network; read via WebSearch summaries where useful, not worked around) |
 | SSRN | papers.ssrn.com (403) | 2026-12-07 | n | 5 | skip; failed the Monday retries 11-23, 11-30 and 12-07 (HTTP 403); retry Monday 2026-12-14 (items still seen via WebSearch summaries) |
 | Reddit (r/ai_trading, r/Daytrading, r/algotrading, ...) | — | 2026-11-19 | n | 2 | **blocked**: anonymous reads return 403 / login redirect; awaits the owner's "REDDIT-YES" for official API access. Not tried and not worked around. |
 | SEC / FINRA / exchange notices (direct) | sec.gov, finra.org pages | 2026-12-07 | n | 4 | skip; failed the Monday retries 11-30 and 12-07; retry Monday 2026-12-14; notices found via WebSearch instead |
 | ETF issuers' new-product pages (ProShares, Direxion, Tradr, GraniteShares) | direct | 2026-12-07 | n | 4 | skip; failed the Monday retries 11-30 and 12-07; retry Monday 2026-12-14; launches found via WebSearch |
-| MCF own gaps | research/backlog.jsonl (research/bdi/GAPS.md does not exist) | 2026-12-07 | y | 0 | active (used to dedupe by mechanism) |
+| MCF own gaps | research/backlog.jsonl (research/bdi/GAPS.md does not exist) | 2026-12-08 | y | 0 | active (used to dedupe by mechanism) |
 
 Educational only — not financial advice.
