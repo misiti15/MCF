@@ -261,3 +261,35 @@ def test_winning_vs_spy_same_sessions_and_capped_risk():
 def test_winning_card_wired():
     assert 'id="lv-win"' in HTML and "renderWin" in HTML and "Primary-grade" in HTML
     assert "winning" in json.loads((ROOT / "docs" / "live" / "primary_candidates.json").read_text())
+
+
+def test_picked_before_has_no_hindsight():
+    """Owner 2026-12-08: the card leads with the group picked the night before each session. A setup that only becomes a
+    member because of today's results must not add today's R to the headline (it does to the hindsight column)."""
+    early = DAYS[:-1]
+    spec = {}
+    spec.update(_even("OLD", 1.0, n_per_day=5, days=early))            # member going into the last day
+    spec[("OLD", DAYS[-1])] = [-0.5] * 5                               # loses on the last day
+    spec[("NEW", DAYS[-2])] = [0.2] * 5                                # 5 lots before the last day: low rep then
+    spec[("NEW", DAYS[-1])] = [1.0] * 20                               # eligible only after the last day
+    doc = PC.build(_trades(spec), _assign({"OLD": "testing2", "NEW": "testing2"}), DAYS[-1], ledger=[], now="t",
+                   n_default=10)
+    g = doc["groups"]["10"]
+    assert "NEW" in g["members"]                                       # tonight's group includes NEW ...
+    assert g["windows"]["today"]["r"] == pytest.approx(17.5)          # ... hindsight: -2.5 + 20
+    assert g["picked_before"]["today"]["r"] == pytest.approx(-2.5)    # ... but last night's group was OLD only
+    assert g["picked_before_basis"]["rebuilt"] >= 1
+    assert doc["membership_log"][-1]["after"] == DAYS[-1]
+
+
+def test_picked_before_uses_recorded_membership():
+    spec = {}
+    spec.update(_even("A", 1.0))
+    spec.update(_even("B", 2.0))
+    prev = {"asof": DAYS[-2], "groups": {"10": {"members": ["A"]}}}   # the file published after DAYS[-2] had only A
+    doc = PC.build(_trades(spec), _assign({"A": "testing2", "B": "testing2"}), DAYS[-1], ledger=[], now="t",
+                   n_default=10, prev=prev)
+    g = doc["groups"]["10"]
+    assert g["picked_before"]["today"]["r"] == pytest.approx(1.0)
+    assert g["picked_before_basis"]["recorded"] == 1
+    assert [e["after"] for e in doc["membership_log"]] == [DAYS[-2], DAYS[-1]]

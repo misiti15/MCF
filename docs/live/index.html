@@ -187,11 +187,12 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
   border-radius: 6px; padding: 0 7px; cursor: pointer; line-height: 1.6; }
 .card.collapsed > :not(h2):not(.why) { display: none !important; }
 .card.collapsed { padding-bottom: 6px; }
+#pc-win .hs { color: var(--muted); font-size: 12px; }
 #lb-asg.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
 </style>
 <nav id="qnav" aria-label="Sections"><a href="#dec-card">Decisions</a><a href="#eod-card">End of day</a><a href="#live">Today</a><a href="#lb-card">Setups</a><a href="#vb-card">Vetted book</a><a href="#pipe-card">Research</a><a href="#acc-all">Accounts</a><a href="#chg-card">System</a></nav>
 <div class="card" id="glance" role="region" aria-label="Primary candidates" aria-live="polite"><h2>Primary candidates <span id="pc-asof" class="sm"></span></h2>
-  <div class="why">How the setups we deem potentially viable for a primary account did — the top N on the leaderboard's primary score (C20) — today, this week, this month, since ARENA and all-time.</div>
+  <div class="why">How the setups we deem potentially viable for a primary account did — the top N on the leaderboard's primary score (C20) — today, this week, this month, since ARENA and all-time. Each session counts the group as it stood the night before (no hindsight).</div>
   <div class="pc-ctl" role="group" aria-label="Group size"><span>Group:</span><span id="pc-n"></span><span id="pc-chg" class="sm"></span></div>
   <div class="tablewrap" id="pc-win"><div class="empty" style="padding:10px">Loading…</div></div>
   <h3 id="pc-mem-h">Members</h3>
@@ -241,10 +242,11 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
       : `membership last changed ${e(m.changed)} (session ${e(m.session)}): ${m.added.length ? "+" + m.added.map(s => e((NM[s] || {}).name || s)).join(", +") : ""}${m.removed.length ? " −" + m.removed.map(s => e((NM[s] || {}).name || s)).join(", −") : ""}`) : "";
     const lbl = w => w.key === "today" ? (last ? "Today" : `Last session (${md(D.asof)})`) : w.label;
     const span = w => w.key === "today" ? md(w.end) : w.start > w.end ? `from ${md(w.start)}: no closed session yet` : `${md(w.start)} – ${md(w.end)}`;
-    const row = (w, s, rn, cls = "", name = lbl(w), sub = span(w)) => `<tr class="${cls}"><td class="l"><b>${name}</b><br><span class="sm">${sub}</span>${/class="sm">none</.test(rn) ? "" : `<div class="rn-m">Rule changes: ${rn}</div>`}</td>
+    const row = (w, s, rn, cls = "", name = lbl(w), sub = span(w), h = null) => `<tr class="${cls}"><td class="l"><b>${name}</b><br><span class="sm">${sub}</span>${/class="sm">none</.test(rn) ? "" : `<div class="rn-m">Rule changes: ${rn}</div>`}</td>
       <td class="${cl(s.r)}">${s.trades ? f(s.r) + "R" : "–"}</td><td>${s.trades || 0}</td><td class="${cl(s.avg_r)}">${f(s.avg_r, 3)}</td>
       <td class="${cl(s.r_per_setup)}">${f(s.r_per_setup)}</td><td>${s.sessions ? `${s.green} of ${s.sessions}` : "–"}</td>
       <td class="${cl(s.r_wo_best)}" title="${s.best_day ? e(`best session ${s.best_day}: ${f(s.best_day_r)}R${s.best_share != null ? ", " + Math.round(s.best_share * 100) + "% of the window's R" : ""}`) : ""}">${s.r_wo_best == null ? "–" : `${f(s.r_wo_best)}R <span class="sm">(${f(s.avg_r_wo_best, 3)}/trade)</span>`}${s.one_day ? '<span class="tag1">1 day</span>' : ""}</td>
+      <td class="hs ${cl(h && h.r)}" title="Today's members applied to the whole window: they were picked using these same results, so this is hindsight">${h == null ? "" : h.trades ? f(h.r) + "R" : "–"}</td>
       <td class="rn">${rn}</td></tr>`;
     const notes = k => { const r = (D.rule_notes || {})[k]; return r && r.count ? e(r.text) : '<span class="sm">none</span>'; };
     let rows = "";
@@ -254,9 +256,13 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
       rows += row({ key: "live" }, s, notes("next"), "live", `Today ${LIVE.phase === "trading" ? "(live, so far)" : "(closed)"}`,
         `${md(LIVE.day)} · ${x.length ? new Set(x.map(c => c.strategy)).size + " setups traded" : "no member trade yet"} · status R, final after the nightly run`);
     }
-    rows += W.map(w => row(w, g.windows[w.key] || {}, notes(w.key))).join("");
-    q("#pc-win").innerHTML = `<table><thead><tr><th class="l">Window</th><th>Group R</th><th>Trades</th><th>Avg R / trade</th><th>R per setup</th>
-      <th>Green sessions</th><th>W/o best day</th><th class="l">Rule changes in window</th></tr></thead><tbody>${rows}</tbody></table>`;
+    // owner 2026-12-08: lead with the group as it stood the night before each session (no hindsight); today's members
+    // applied back over the window are shown last, greyed, as hindsight
+    const PB = g.picked_before || g.windows, B = g.picked_before_basis || {};
+    rows += W.map(w => row(w, PB[w.key] || {}, notes(w.key), "", lbl(w), span(w), g.picked_before ? (g.windows[w.key] || {}) : null)).join("");
+    q("#pc-win").innerHTML = `<table><thead><tr><th class="l">Window</th><th title="Each session scored with the group picked the night before it">Group R (picked before)</th><th>Trades</th><th>Avg R / trade</th><th>R per setup</th>
+      <th>Green sessions</th><th>W/o best day</th><th class="hs" title="Today's members applied to the whole window (hindsight)">Today's members (hindsight)</th><th class="l">Rule changes in window</th></tr></thead><tbody>${rows}</tbody></table>` +
+      (g.picked_before ? `<div class="sm" style="margin-top:4px">Group R = each session scored with the group as it stood the night before it, so no hindsight (${B.recorded || 0} sessions from the published group, ${B.rebuilt || 0} rebuilt from the trades before each session with the same rule). The greyed column applies today's members to the whole window; they were picked using those same results, so it reads high.</div>` : "");
     const S = D.setups.filter(x => g.members.includes(x.setup));
     q("#pc-mem-h").textContent = `Members (top ${g.size} of ${D.excluded.eligible} eligible)`;
     q("#pc-mem").innerHTML = S.length ? `<table><thead><tr><th>#</th><th class="l">Setup</th><th class="l">Account now</th><th>Live trades</th><th>C20</th><th>Avg R</th>
