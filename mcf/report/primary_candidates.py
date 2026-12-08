@@ -139,11 +139,17 @@ def windows(day: str, first: str | None) -> list[dict]:
     return out
 
 
-def window_stats(lots: pd.DataFrame, setups: list[str], start: str, end: str) -> dict:
+def window_stats(lots: pd.DataFrame, setups: list[str], start: str, end: str,
+                 pit: dict[str, list[str]] | None = None) -> dict:
     """The group's lots in [start, end]: combined R, trades, avg R per trade, R per setup, green sessions and the same
-    without the best session."""
+    without the best session. With `pit` (session date -> the members picked BEFORE that session, see pit_members)
+    each session counts only the setups that were members going into it (no hindsight); `setups` then only sets N."""
     n_set = len(setups)
-    x = lots[lots["setup"].isin(setups) & (lots["date"] >= start) & (lots["date"] <= end)] if len(lots) else lots
+    if pit is not None and len(lots):
+        x = lots[(lots["date"] >= start) & (lots["date"] <= end)]
+        x = x[[s in pit.get(d, ()) for d, s in zip(x["date"], x["setup"])]] if len(x) else x
+    else:
+        x = lots[lots["setup"].isin(setups) & (lots["date"] >= start) & (lots["date"] <= end)] if len(lots) else lots
     out = {"r": 0.0, "trades": 0, "avg_r": None, "r_per_setup": None, "setups_traded": 0, "sessions": 0, "green": 0,
            "best_day": None, "best_day_r": None, "best_share": None, "r_wo_best": None, "avg_r_wo_best": None,
            "one_day": False}
@@ -231,6 +237,43 @@ def _wf_proven(lots: pd.DataFrame, wk: str) -> pd.DataFrame:
     b = per_setup(prior) if len(prior) else pd.DataFrame()
     return (b[(b["n"] >= MIN_TRADES) & (b["exbest_avg_r"] > 0)].sort_values(["c20", "n"], ascending=[False, False],
                                                                             kind="mergesort") if len(b) else b)
+
+
+def pit_members(lots: pd.DataFrame, n: int, assign: dict | None = None, log: list[dict] | None = None,
+                start: str | None = None, cache: dict | None = None) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """No-hindsight membership (owner 2026-12-08: "fix the card to lead with no-hindsight numbers"): for every session
+    date (from `start`), the top `n` as they stood the night BEFORE that session.
+      - "recorded": the group this report published after the previous session (`membership_log`, kept from 12-08 on;
+        it used that night's live / Graveyard-origin filters), when the log has that night;
+      - "rebuilt": otherwise the same rule applied to the lots before the session only (>= MIN_TRADES lots, avg R
+        without the best day > 0, ranked by C20, not Graveyard-origin by today's assignments; the "live now" filter
+        cannot be known for past nights and is not applied back in time).
+    Returns ({date: members}, {date: "recorded" | "rebuilt"})."""
+    if not len(lots):
+        return {}, {}
+    ent = (assign or {}).get("setups") or {}
+    rec = {e["after"]: (e.get("members") or {}).get(str(n)) for e in (log or []) if e.get("after")}
+    dates = sorted(d for d in lots["date"].unique() if start is None or d >= start)
+    every = sorted(lots["date"].unique())
+    out, how = {}, {}
+    for d in dates:
+        i = every.index(d)
+        prev = every[i - 1] if i else None
+        if prev is not None and rec.get(prev) is not None:
+            out[d], how[d] = list(rec[prev]), "recorded"
+            continue
+        if cache is None or d not in cache:
+            el = _wf_proven(lots, d)
+            ids = [s for s in (el.index if len(el) else []) if not graveyard_origin(ent.get(s))]
+            if cache is None:
+                out[d], how[d] = ids[:n], "rebuilt"
+                continue
+            cache[d] = ids
+        out[d], how[d] = cache[d][:n], "rebuilt"
+    return out, how
+
+
+LOG_KEEP = 120                           # nights of recorded membership kept in the JSON
 
 
 def progress(lots: pd.DataFrame, min_lots: int = 5, n: int = N_DEFAULT) -> list[dict]:
@@ -394,9 +437,22 @@ def build(trades: pd.DataFrame, assign: dict | None, day: str, ledger: list[dict
                      "windows": {k: {"r": v["r"], "trades": v["trades"]} for k, v in per.items()}})
     groups, membership = {}, {}
     pm = (prev or {}).get("membership") or {}
+    log = [e for e in ((prev or {}).get("membership_log") or []) if e.get("after") and e["after"] < day]
+    pa = (prev or {}).get("asof")
+    if pa and pa < day and not any(e["after"] == pa for e in log) and (prev or {}).get("groups"):
+        # the group the previous file published (before membership_log existed): that night's record
+        log.append({"after": pa, "members": {k: g.get("members") for k, g in prev["groups"].items()}})
+        log.sort(key=lambda e: e["after"])
+    cache: dict = {}
     for n in ns:
         m = members(el, n)
+        pit, how = pit_members(lots, n, assign, log, cache=cache)
         groups[str(n)] = {"members": m, "size": len(m),
+                          # headline: each session scored with the group picked the night before it (no hindsight)
+                          "picked_before": {w["key"]: window_stats(lots, m, w["start"], w["end"], pit=pit) for w in wins},
+                          "picked_before_basis": {"recorded": sum(v == "recorded" for v in how.values()),
+                                                  "rebuilt": sum(v == "rebuilt" for v in how.values())},
+                          # today's members applied to the whole window (hindsight: membership uses these results)
                           "windows": {w["key"]: window_stats(lots, m, w["start"], w["end"]) for w in wins}}
         old = pm.get(str(n)) or {}
         if old.get("members") is None:
@@ -413,17 +469,20 @@ def build(trades: pd.DataFrame, assign: dict | None, day: str, ledger: list[dict
             "exbest_not_positive": int((el["live"] & ~el["gy_origin"] & (el["n"] >= MIN_TRADES)
                                         & ~(el["exbest_avg_r"] > 0)).sum()),
             "eligible": int(el["eligible"].sum())}
+    log = (log + [{"after": day, "members": {str(n): members(el, n) for n in ns}}])[-LOG_KEEP:]
     return {
         "title": "Primary candidates",
         "definition": (f"The top N setups by the leaderboard's primary score (C20 = R of the first 20 lots per setup-day "
                        f"÷ (those lots + 20)) among setups live now outside the Graveyard, not Graveyard-origin, with "
                        f"≥ {MIN_TRADES} live trades and a positive avg R without their best day. Closed live lots of "
-                       f"every non-Graveyard account, R after costs (LR8), identical signals once. Each window applies "
-                       f"today's members to the whole window."),
+                       f"every non-Graveyard account, R after costs (LR8), identical signals once. Headline numbers "
+                       f"score each session with the group as it stood the night before it (no hindsight); the "
+                       f"'today's members' column applies today's group to the whole window (hindsight: today's "
+                       f"group was picked using those same results)."),
         "n_default": int(n_default), "choices": ns, "min_trades": MIN_TRADES, "arena": ARENA,
         "asof": day, "generated": now, "first_session": first, "lots": int(len(lots)),
         "windows": wins, "rule_notes": notes, "groups": groups, "membership": membership, "setups": rows,
-        "excluded": excl, "progress": progress(lots, n=int(n_default)),
+        "excluded": excl, "membership_log": log, "progress": progress(lots, n=int(n_default)),
         "account_sim": account_sim(trades, lots, day, members(el, 10), spy_close),
         "winning": WS.build(lots, spy_close),
         "history_note": "Before 2026-12-02 Testing H was the Primary account and Testing G was On Deck (same Alpaca "
@@ -446,9 +505,10 @@ def main_from(trades: pd.DataFrame, day: str, assign: dict | None = None) -> str
                 spy_close=spy)
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     g = doc["groups"][str(doc["n_default"])]
-    t = g["windows"]["today"]
+    t, h = g["picked_before"]["today"], g["windows"]["today"]
     return (f"Primary candidates {day}: top {g['size']} ({doc['excluded']['eligible']} eligible); session {t['r']}R over "
-            f"{t['trades']} trades -> {OUT.relative_to(ROOT)}")
+            f"{t['trades']} trades, group picked the night before (today's members, hindsight: {h['r']}R) "
+            f"-> {OUT.relative_to(ROOT)}")
 
 
 def main(argv=None) -> dict:
