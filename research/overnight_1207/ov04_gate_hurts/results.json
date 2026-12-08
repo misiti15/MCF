@@ -1,0 +1,343 @@
+{
+ "id": "OV-04",
+ "title": "Who does the gate hurt?",
+ "plain_question": "Which setups lose when the Compass gate makes them stand aside, why, and can one simple, fair fix stop that without giving the savings back?",
+ "verdict": "FAIL",
+ "configs_tried": 1,
+ "configs_note": "1 remedy (R1 walk-forward family exemption, PREREG_B.md, declared after the descriptive cuts, before scoring). 2-year check NOT RUN: no 2-year trade library tagged with W60 marks exists in repo/scratch (COMPASS-RD-1126 bench_tagged gone); rebuild = hours of bench10 compute.",
+ "engine": "Live, research/forward/compass_gate/forward.csv (frozen rule's own per-trade log, RULE.md R basis); R1 also run through the OV-03 $100k books (primary_candidates._sim_book).",
+ "key_numbers": {
+  "window": "2026-11-20..2026-12-07 (10 sessions, Live, forward.csv basis)",
+  "blocked": 4033,
+  "blocked_avg_r": -0.261,
+  "families_better": 31,
+  "families_better_saved_R": 1069.4,
+  "families_worse": 11,
+  "families_worse_lost_R": -15.9,
+  "setups_better": 136,
+  "setups_better_saved_R": 1304.1,
+  "setups_worse": 64,
+  "setups_worse_lost_R": -250.7,
+  "setups_worse_lost_R_on_2026-11-25": -203.1,
+  "setups_worse_lost_share_on_2026-11-25": 0.81,
+  "worse_families": [
+   {
+    "family": "CWT09",
+    "blocked": 17,
+    "blocked_avg_r": 0.342,
+    "dR": -5.81,
+    "shorts": 17,
+    "longs": 0,
+    "gate_UP": 17,
+    "gate_DOWN": 0,
+    "sessions": 2
+   },
+   {
+    "family": "NM1",
+    "blocked": 2,
+    "blocked_avg_r": 1.022,
+    "dR": -2.04,
+    "shorts": 2,
+    "longs": 0,
+    "gate_UP": 2,
+    "gate_DOWN": 0,
+    "sessions": 2
+   },
+   {
+    "family": "RW6",
+    "blocked": 43,
+    "blocked_avg_r": 0.038,
+    "dR": -1.64,
+    "shorts": 43,
+    "longs": 0,
+    "gate_UP": 43,
+    "gate_DOWN": 0,
+    "sessions": 5
+   },
+   {
+    "family": "MF5",
+    "blocked": 5,
+    "blocked_avg_r": 0.297,
+    "dR": -1.49,
+    "shorts": 5,
+    "longs": 0,
+    "gate_UP": 5,
+    "gate_DOWN": 0,
+    "sessions": 1
+   },
+   {
+    "family": "NS4",
+    "blocked": 26,
+    "blocked_avg_r": 0.048,
+    "dR": -1.24,
+    "shorts": 26,
+    "longs": 0,
+    "gate_UP": 26,
+    "gate_DOWN": 0,
+    "sessions": 4
+   },
+   {
+    "family": "NS2",
+    "blocked": 31,
+    "blocked_avg_r": 0.03,
+    "dR": -0.93,
+    "shorts": 31,
+    "longs": 0,
+    "gate_UP": 31,
+    "gate_DOWN": 0,
+    "sessions": 4
+   },
+   {
+    "family": "NS1",
+    "blocked": 2,
+    "blocked_avg_r": 0.433,
+    "dR": -0.87,
+    "shorts": 0,
+    "longs": 2,
+    "gate_UP": 0,
+    "gate_DOWN": 2,
+    "sessions": 1
+   },
+   {
+    "family": "exhaustion_short",
+    "blocked": 2,
+    "blocked_avg_r": 0.411,
+    "dR": -0.82,
+    "shorts": 2,
+    "longs": 0,
+    "gate_UP": 1,
+    "gate_DOWN": 1,
+    "sessions": 2
+   },
+   {
+    "family": "CWT12",
+    "blocked": 1,
+    "blocked_avg_r": 0.611,
+    "dR": -0.61,
+    "shorts": 0,
+    "longs": 1,
+    "gate_UP": 0,
+    "gate_DOWN": 1,
+    "sessions": 1
+   },
+   {
+    "family": "ETFDISP",
+    "blocked": 6,
+    "blocked_avg_r": 0.046,
+    "dR": -0.27,
+    "shorts": 0,
+    "longs": 6,
+    "gate_UP": 3,
+    "gate_DOWN": 3,
+    "sessions": 3
+   },
+   {
+    "family": "BEG",
+    "blocked": 1,
+    "blocked_avg_r": 0.234,
+    "dR": -0.23,
+    "shorts": 1,
+    "longs": 0,
+    "gate_UP": 1,
+    "gate_DOWN": 0,
+    "sessions": 1
+   }
+  ],
+  "worst_setups": {
+   "testing2|GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long": -88.26,
+   "testingd|GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long": -31.86,
+   "graveyard|GEN-261027-05-VolRatioge1p5-ORLdistge0p41-ATRdge6-MID-BRvwgt0p7-t05s1-long": -18.86,
+   "graveyard|GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short": -8.22,
+   "graveyard|GEN-261029-02-RSI2le0-VWAPcrossesge9-DayRngVsPrevle0p52-MID-BRvwlt0p4-hold-long": -6.36,
+   "explore1|GEN-261020-03-MACDhge0p079-BarsSinceLODle5-MID-BRvwlt0p3-t05s05-long": -6.17,
+   "testing|CWT09-gapdn-vwaploss-g10-short": -5.76,
+   "graveyard|L3-gap-slope-rsi5hi-FD": -5.46,
+   "gen|GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long": -4.77,
+   "testingf|CWT14-failbrk-pdl-p10-lowvol-long-WB3": -3.9,
+   "testingf|GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short": -3.12,
+   "graveyard|GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short": -3.06
+  },
+  "worse_setups_mechanism": {
+   "DOWN_gate_longs": {
+    "n": 521,
+    "avg_r": 0.36,
+    "sum_r": 186.3
+   },
+   "UP_gate_shorts": {
+    "n": 312,
+    "avg_r": 0.17,
+    "sum_r": 52.7
+   },
+   "UP_gate_longs_inverse": {
+    "n": 56,
+    "sum_r": 9.6
+   },
+   "entries_12h_ET": {
+    "n": 338,
+    "sum_r": 145.2
+   }
+  },
+  "remedy_R1": {
+   "trades_let_back": 111,
+   "their_avg_r": -0.313,
+   "dR_total_vs_frozen_gate": -34.7,
+   "day_t": -1.58,
+   "families_improve": 1,
+   "families_improve_R": 1.6,
+   "families_worsen": 3,
+   "families_worsen_R": -36.3,
+   "setups_improve": 1,
+   "setups_improve_R": 1.6,
+   "setups_worsen": 7,
+   "setups_worsen_R": -36.3,
+   "by_family": {
+    "RW7": -22.31,
+    "RW6G1": -7.21,
+    "CWT05": -6.82,
+    "RW6": 1.64
+   },
+   "pooled": {
+    "ungated": -1921.9,
+    "frozen_gate": -868.5,
+    "r1_gate": -903.2
+   },
+   "primary_testing_h": {
+    "ungated": -74.2,
+    "frozen_gate": -37.6,
+    "r1_gate": -37.6
+   },
+   "books_1pct": {
+    "all": {
+     "ungated": {
+      "trades": 7811,
+      "R": -1464.6,
+      "r_per_trade": -0.188,
+      "final_1pct": 75448,
+      "max_dd_pct": -24.6,
+      "green_sessions": 1,
+      "sessions": 10
+     },
+     "frozen_gate": {
+      "trades": 4835,
+      "R": -677.4,
+      "r_per_trade": -0.14,
+      "final_1pct": 89963,
+      "max_dd_pct": -19.0,
+      "green_sessions": 3,
+      "sessions": 10
+     },
+     "r1_gate": {
+      "trades": 4932,
+      "R": -708.2,
+      "r_per_trade": -0.144,
+      "final_1pct": 89852,
+      "max_dd_pct": -18.0,
+      "green_sessions": 3,
+      "sessions": 10
+     }
+    },
+    "top10": {
+     "ungated": {
+      "trades": 798,
+      "R": -239.9,
+      "r_per_trade": -0.301,
+      "final_1pct": 70254,
+      "max_dd_pct": -37.4,
+      "green_sessions": 3,
+      "sessions": 10
+     },
+     "frozen_gate": {
+      "trades": 510,
+      "R": -151.5,
+      "r_per_trade": -0.297,
+      "final_1pct": 80971,
+      "max_dd_pct": -31.3,
+      "green_sessions": 5,
+      "sessions": 10
+     },
+     "r1_gate": {
+      "trades": 510,
+      "R": -151.5,
+      "r_per_trade": -0.297,
+      "final_1pct": 80971,
+      "max_dd_pct": -31.3,
+      "green_sessions": 5,
+      "sessions": 10
+     }
+    },
+    "top5": {
+     "ungated": {
+      "trades": 420,
+      "R": -229.0,
+      "r_per_trade": -0.545,
+      "final_1pct": 84495,
+      "max_dd_pct": -23.1,
+      "green_sessions": 3,
+      "sessions": 8
+     },
+     "frozen_gate": {
+      "trades": 209,
+      "R": -158.4,
+      "r_per_trade": -0.758,
+      "final_1pct": 87781,
+      "max_dd_pct": -20.5,
+      "green_sessions": 2,
+      "sessions": 7
+     },
+     "r1_gate": {
+      "trades": 209,
+      "R": -158.4,
+      "r_per_trade": -0.758,
+      "final_1pct": 87781,
+      "max_dd_pct": -20.5,
+      "green_sessions": 2,
+      "sessions": 7
+     }
+    }
+   },
+   "per_session": {
+    "2026-11-20": -6.8,
+    "2026-11-23": 0.0,
+    "2026-11-24": -20.1,
+    "2026-11-25": 0.0,
+    "2026-11-30": 0.7,
+    "2026-12-01": 0.9,
+    "2026-12-02": -10.2,
+    "2026-12-03": 0.8,
+    "2026-12-04": 0.0,
+    "2026-12-07": 0.0
+   }
+  },
+  "remedy_R1_exempt_families_seen": [
+   "CWT05",
+   "RW6",
+   "RW6G1",
+   "RW7"
+  ]
+ },
+ "best_day_share": 0.81,
+ "day_t": -1.58,
+ "what_it_means_plain": "By family the gate barely hurts anyone: 11 families lose a total of 16R (mostly fade-type shorts like CWT09, RW6, NS2/NS4 blocked on up days) while 31 families save 1,069R. By single setup the hurt is bigger, 64 setups give up 251R, but 81% of that is one day, 11-25, when the market looked down until 1 pm and then turned up: dip-buying longs (mostly Setup Generator longs bought around noon) were blocked and would have won. The one fair fix tried (let a family back in once its own earlier blocked trades were winners) made things worse: -34.7R, 3 families worse, 1 better, no change to the top-5/top-10 books or Testing H.",
+ "next_step": "No remedy to build. The real hurt is the reversal day (gate stays on the morning side when the market turns at midday), and one V-day in 10 sessions is not enough to design a fix. Note it for the frozen shadow's 15-session score; any change would be a new rule with a new freeze and needs the owner (day-type switch = guardrail).",
+ "prior_2year_evidence": "COMPASS-LEARN (research/compass_learn): W60 reads which side of the open the day closes on, not the next 30-120 min (51-52% heading); ECG1 (W60 UP blocks momentum shorts) failed 2-year VALID t 0.67; REGSW CMP-U-OFF cost L3-fromopen -35R; COMPASS-RD-1126: every bench setup flips by hindsight close side, but the point-in-time state captures little.",
+ "chart": {
+  "type": "bar",
+  "title": "R the gate saved (+) or cost (-), 10 forward sessions (Live)",
+  "labels": [
+   "31 better families",
+   "11 worse families",
+   "64 worse setups",
+   "worse setups on 11-25 only",
+   "Remedy R1 vs frozen gate"
+  ],
+  "values": [
+   1069.4,
+   -15.9,
+   -250.7,
+   -203.1,
+   -34.7
+  ],
+  "unit": "R"
+ },
+ "disclaimer": "Educational only \u2014 not financial advice."
+}
