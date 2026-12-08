@@ -1,0 +1,342 @@
+{
+ "id": "OV-03",
+ "title": "Picker + gate together",
+ "plain_question": "If we pick the top 5 / top 10 setups each Monday from earlier trades only, and also stand aside when the Market Compass says the market is against the trade, does a $100k account make money?",
+ "verdict": "FAIL",
+ "configs_tried": 3,
+ "configs_note": "3 book comparisons (every / top 10 / top 5, each ungated vs gated by the frozen rule); risk 0.5/1/2% = sensitivity; plus mirror-gate and 1,000-draw random-side null as baselines (not configs).",
+ "engine": "Live journals (non-Graveyard, run 1, LR8 R after costs, identical signals once) through mcf.report.primary_candidates._sim_book / _wf_proven unchanged (code origin/claude/intraday-trading-system-witis4); gate = frozen compass_gate rule from days.csv timeline (100% agreement with forward.csv on 15,157 trades).",
+ "key_numbers": {
+  "FWD_2026-11-20_to_12-07_10_sessions_Live": {
+   "all": {
+    "ungated": {
+     "final_usd_1pct": 75448,
+     "max_dd_pct_1pct": -24.6,
+     "green_sessions_1pct": 1,
+     "sessions": 10,
+     "trades": 7811,
+     "total_r": -1464.6,
+     "r_per_trade": -0.188,
+     "day_t": -1.24,
+     "avg_r_wo_best_day": -0.223,
+     "avg_r_wo_top2_days": -0.246,
+     "final_usd_0p5pct": 70546,
+     "final_usd_2pct": 87863
+    },
+    "gated": {
+     "final_usd_1pct": 89963,
+     "max_dd_pct_1pct": -19.0,
+     "green_sessions_1pct": 3,
+     "sessions": 10,
+     "trades": 4835,
+     "total_r": -677.4,
+     "r_per_trade": -0.14,
+     "day_t": -0.63,
+     "avg_r_wo_best_day": -0.24,
+     "avg_r_wo_top2_days": -0.315,
+     "final_usd_0p5pct": 85373,
+     "final_usd_2pct": 95625
+    },
+    "gate_gain_r": 787.2,
+    "gate_gain_day_t": 2.25,
+    "gate_gain_best_day_share": 0.43,
+    "gate_gain_wo_best_day": 450.3,
+    "blocked": 2976,
+    "blocked_avg_r": -0.265,
+    "kept_avg_r": -0.14,
+    "mirror_gate_gain_r": 551.0,
+    "excess_blocked_minus_kept": {
+     "mean": -0.192,
+     "day_t": -1.01,
+     "sessions": 10
+    },
+    "random_side_null": {
+     "mean": 676.6,
+     "p95": 1390.7,
+     "pct_rank_of_real": 0.7,
+     "draws": 300
+    }
+   },
+   "top10": {
+    "ungated": {
+     "final_usd_1pct": 70254,
+     "max_dd_pct_1pct": -37.4,
+     "green_sessions_1pct": 3,
+     "sessions": 10,
+     "trades": 798,
+     "total_r": -239.9,
+     "r_per_trade": -0.301,
+     "day_t": -1.16,
+     "avg_r_wo_best_day": -0.315,
+     "avg_r_wo_top2_days": -0.334,
+     "final_usd_0p5pct": 77355,
+     "final_usd_2pct": 63450
+    },
+    "gated": {
+     "final_usd_1pct": 80971,
+     "max_dd_pct_1pct": -31.3,
+     "green_sessions_1pct": 5,
+     "sessions": 10,
+     "trades": 510,
+     "total_r": -151.5,
+     "r_per_trade": -0.297,
+     "day_t": -0.98,
+     "avg_r_wo_best_day": -0.342,
+     "avg_r_wo_top2_days": -0.395,
+     "final_usd_0p5pct": 85716,
+     "final_usd_2pct": 71707
+    },
+    "gate_gain_r": 88.4,
+    "gate_gain_day_t": 1.61,
+    "gate_gain_best_day_share": 0.64,
+    "gate_gain_wo_best_day": 32.1,
+    "blocked": 288,
+    "blocked_avg_r": -0.307,
+    "kept_avg_r": -0.297,
+    "mirror_gate_gain_r": 135.9,
+    "excess_blocked_minus_kept": {
+     "mean": -0.074,
+     "day_t": -0.28,
+     "sessions": 8
+    },
+    "random_side_null": {
+     "mean": 112.6,
+     "p95": 170.1,
+     "pct_rank_of_real": 0.389,
+     "draws": 1000
+    }
+   },
+   "top5": {
+    "ungated": {
+     "final_usd_1pct": 84495,
+     "max_dd_pct_1pct": -23.1,
+     "green_sessions_1pct": 3,
+     "sessions": 8,
+     "trades": 420,
+     "total_r": -229.0,
+     "r_per_trade": -0.545,
+     "day_t": -1.15,
+     "avg_r_wo_best_day": -0.555,
+     "avg_r_wo_top2_days": -0.555,
+     "final_usd_0p5pct": 81326,
+     "final_usd_2pct": 89896
+    },
+    "gated": {
+     "final_usd_1pct": 87781,
+     "max_dd_pct_1pct": -20.5,
+     "green_sessions_1pct": 2,
+     "sessions": 7,
+     "trades": 209,
+     "total_r": -158.4,
+     "r_per_trade": -0.758,
+     "day_t": -1.09,
+     "avg_r_wo_best_day": -0.837,
+     "avg_r_wo_top2_days": -0.837,
+     "final_usd_0p5pct": 88087,
+     "final_usd_2pct": 88739
+    },
+    "gate_gain_r": 70.6,
+    "gate_gain_day_t": 1.25,
+    "gate_gain_best_day_share": 0.8,
+    "gate_gain_wo_best_day": 14.3,
+    "blocked": 211,
+    "blocked_avg_r": -0.335,
+    "kept_avg_r": -0.758,
+    "mirror_gate_gain_r": 146.0,
+    "excess_blocked_minus_kept": {
+     "mean": 0.071,
+     "day_t": 0.13,
+     "sessions": 5
+    },
+    "random_side_null": {
+     "mean": 108.9,
+     "p95": 161.0,
+     "pct_rank_of_real": 0.243,
+     "draws": 1000
+    }
+   }
+  },
+  "SEEN_2026-11-06_to_11-19_10_sessions_Live_reported_only": {
+   "all": {
+    "ungated": {
+     "final_usd_1pct": 105491,
+     "max_dd_pct_1pct": -8.4,
+     "green_sessions_1pct": 6,
+     "sessions": 10,
+     "trades": 7346,
+     "total_r": -786.8,
+     "r_per_trade": -0.107,
+     "day_t": -2.44,
+     "avg_r_wo_best_day": -0.132,
+     "avg_r_wo_top2_days": -0.152,
+     "final_usd_0p5pct": 100935,
+     "final_usd_2pct": 105976
+    },
+    "gated": {
+     "final_usd_1pct": 100765,
+     "max_dd_pct_1pct": -10.7,
+     "green_sessions_1pct": 5,
+     "sessions": 10,
+     "trades": 4687,
+     "total_r": -565.6,
+     "r_per_trade": -0.121,
+     "day_t": -1.98,
+     "avg_r_wo_best_day": -0.161,
+     "avg_r_wo_top2_days": -0.184,
+     "final_usd_0p5pct": 92826,
+     "final_usd_2pct": 109154
+    },
+    "gate_gain_r": 221.2,
+    "gate_gain_day_t": 0.82,
+    "gate_gain_best_day_share": 0.5,
+    "gate_gain_wo_best_day": 109.6,
+    "blocked": 2659,
+    "blocked_avg_r": -0.083,
+    "kept_avg_r": -0.121,
+    "mirror_gate_gain_r": 307.5,
+    "excess_blocked_minus_kept": {
+     "mean": -0.027,
+     "day_t": -0.19,
+     "sessions": 10
+    },
+    "random_side_null": {
+     "mean": 251.4,
+     "p95": 602.9,
+     "pct_rank_of_real": 0.467,
+     "draws": 300
+    }
+   },
+   "top10": {
+    "ungated": {
+     "final_usd_1pct": 96769,
+     "max_dd_pct_1pct": -11.9,
+     "green_sessions_1pct": 3,
+     "sessions": 10,
+     "trades": 473,
+     "total_r": -45.0,
+     "r_per_trade": -0.095,
+     "day_t": -0.61,
+     "avg_r_wo_best_day": -0.217,
+     "avg_r_wo_top2_days": -0.369,
+     "final_usd_0p5pct": 96191,
+     "final_usd_2pct": 89720
+    },
+    "gated": {
+     "final_usd_1pct": 86668,
+     "max_dd_pct_1pct": -14.7,
+     "green_sessions_1pct": 4,
+     "sessions": 10,
+     "trades": 259,
+     "total_r": -26.3,
+     "r_per_trade": -0.102,
+     "day_t": -0.62,
+     "avg_r_wo_best_day": -0.304,
+     "avg_r_wo_top2_days": -0.325,
+     "final_usd_0p5pct": 93105,
+     "final_usd_2pct": 88188
+    },
+    "gate_gain_r": 18.7,
+    "gate_gain_day_t": 0.34,
+    "gate_gain_best_day_share": 1.32,
+    "gate_gain_wo_best_day": -5.9,
+    "blocked": 214,
+    "blocked_avg_r": -0.087,
+    "kept_avg_r": -0.102,
+    "mirror_gate_gain_r": 19.5,
+    "excess_blocked_minus_kept": {
+     "mean": 0.017,
+     "day_t": 0.09,
+     "sessions": 9
+    },
+    "random_side_null": {
+     "mean": 19.5,
+     "p95": 69.0,
+     "pct_rank_of_real": 0.501,
+     "draws": 1000
+    }
+   },
+   "top5": {
+    "ungated": {
+     "final_usd_1pct": 105781,
+     "max_dd_pct_1pct": -9.5,
+     "green_sessions_1pct": 5,
+     "sessions": 10,
+     "trades": 359,
+     "total_r": -25.4,
+     "r_per_trade": -0.071,
+     "day_t": -0.38,
+     "avg_r_wo_best_day": -0.229,
+     "avg_r_wo_top2_days": -0.382,
+     "final_usd_0p5pct": 104902,
+     "final_usd_2pct": 93953
+    },
+    "gated": {
+     "final_usd_1pct": 101180,
+     "max_dd_pct_1pct": -6.9,
+     "green_sessions_1pct": 5,
+     "sessions": 10,
+     "trades": 181,
+     "total_r": -9.5,
+     "r_per_trade": -0.053,
+     "day_t": -0.28,
+     "avg_r_wo_best_day": -0.262,
+     "avg_r_wo_top2_days": -0.296,
+     "final_usd_0p5pct": 99428,
+     "final_usd_2pct": 103954
+    },
+    "gate_gain_r": 15.9,
+    "gate_gain_day_t": 0.3,
+    "gate_gain_best_day_share": 1.39,
+    "gate_gain_wo_best_day": -6.3,
+    "blocked": 178,
+    "blocked_avg_r": -0.089,
+    "kept_avg_r": -0.053,
+    "mirror_gate_gain_r": 14.3,
+    "excess_blocked_minus_kept": {
+     "mean": 0.006,
+     "day_t": 0.03,
+     "sessions": 7
+    },
+    "random_side_null": {
+     "mean": 15.0,
+     "p95": 60.0,
+     "pct_rank_of_real": 0.513,
+     "draws": 1000
+    }
+   }
+  },
+  "gate_tag_crosscheck_vs_forward_csv": {
+   "matched": 15157,
+   "of_sim_trades_with_marks": 15157,
+   "agree": 1.0
+  }
+ },
+ "best_day_share": 0.64,
+ "day_t": -0.98,
+ "what_it_means_plain": "Standing aside helps the whole arena a bit (it cuts trading in a losing book) but it does not turn the Monday-picked top 10 or top 5 into a winner: over the 10 forward sessions a $100k account at 1% risk ends at $80,971 (top 10, was $70,254 ungated) and $87,781 (top 5, was $84,495). In the top 5 the trades the gate kept were worse than the ones it blocked. A gate that blocks the opposite side, or a coin-flip side, saves about as much R, so most of the 'saving' is simply trading less of a losing book.",
+ "next_step": "No build. Keep the frozen shadow running to its own 15-session score (owner-approved, unchanged). The picker is the weak link: forward top-5/top-10 picks lose before any gate; picker research (not gating) is where the next effort pays.",
+ "rule_changes_in_window": "11-23 BRAKE-BURST, ST7 out of Primary; 12-02 ARENA (Primary->Testing H, -2R per-setup stop everywhere, Epoch 4); 12-03 HALT-SCALE-1202 (LATCH-OPEN, testing halt removed). SEEN window: 11-12 LR3/LR8, 11-17 TSZ1, 11-19 Epoch 1. 11-16/17/19/23/24/25/30/12-01 marks mostly recomputed from day packs per RULE.md (recorded rows win; 0 mismatches except 1/12 on 12-02).",
+ "chart": {
+  "type": "bar",
+  "title": "$100k at 1% risk, 10 forward sessions (Live)",
+  "labels": [
+   "Every setup ungated",
+   "Every setup gated",
+   "Top 10 ungated",
+   "Top 10 gated",
+   "Top 5 ungated",
+   "Top 5 gated"
+  ],
+  "values": [
+   75448,
+   89963,
+   70254,
+   80971,
+   84495,
+   87781
+  ],
+  "unit": "USD",
+  "baseline": 100000
+ },
+ "disclaimer": "Educational only \u2014 not financial advice."
+}
