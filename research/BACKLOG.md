@@ -4,7 +4,7 @@
 
 Every setup / strategy idea lives here until it passes the pre-declared gates (see mcf/research/backlog.py) or is parked. Costs are always in; holdouts are scored once; parked ideas stay listed and are re-tested at the biweekly parked review (PARK1, owner 2026-11-03).
 
-Total ideas: 1244 · coded: 177 · parked: 500 · holdout failed: 23 · configurations tried (all lineages): 32920253
+Total ideas: 1247 · coded: 178 · parked: 501 · holdout failed: 23 · configurations tried (all lineages): 32920254
 
 A failed idea is reworked (parameter neighbourhood, swapped indicator lengths, one condition added or removed, paired tweaks) before it is dropped; reworked versions may be scored on the locked holdouts again, with a higher bar for each extra look (t >= 1.0 / 1.5 / 2.0 / 2.5, max 4 per lineage); a pass on a re-look goes to paper as probation and is confirmed or retired on forward data.
 
@@ -697,6 +697,8 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | idea | scout-1205-shvol-intraday-short | SHVOLI1: open-shorting-flow tilt - short at 09:50-11:00 (below open and VWAP) names whose prior-day FINRA short-volume ratio is top-decile AND whose prior day was UP (shorts leaning against a rise), SPY fromOpen <= 0; t1s1, flat 15:55; control = same trigger on all names | scout 1205 web search: ideas.repec.org/a/eee/jfinec/v172y2025ics0304405x25001564.html (via WebSearch) | – | – | – | – | – | – |
 | idea | scout-1205-premkt-rvol-inplay-950 | PMRV1: stocks in play ranked by PRE-MARKET relative volume (04:00-09:25 volume / its 20-day mean) - at 09:50 trade the side of the 09:30-09:50 range break in the top-20 names, stop at the range's far side, flat 15:55 | scout 1205 web search (stocks-in-play study summary); research/data_sources_1205/REPORT.md rank 1 | – | – | – | – | – | – |
 | idea | nightly-1207-entry-vs-spy-drift-0950 | Entry side vs SPY drift since the 09:50 anchor: lots whose side is against SPY's move from its 09:50 price at entry time (longs with SPY below its 09:50 level, shorts above it), per setup family, vs lots with the drift | nightly learning loop 2026-12-07 (all 10 accounts' live journals and poll logs, LR8 R after costs) | – | – | – | – | – | – |
+| idea | scout-1207-gap23-night-session-gap-basis | GAP23: gap families under 23/5 trading - measure the gap against the last overnight-session price (Nasdaq / NYSE Arca night session, 21:00-03:55 ET, live from 2026-12-06 evening) instead of the prior 16:00 close, and split each gap setup's trades by the 'night share' of the gap (night move / total gap) | Elite Trader https://www.elitetrader.com/et/threads/24-hour-stock-trading-has-begun.392376/ ; WebSearch (Nasdaq 23/5 launch) https://www.nasdaq.com/23-5-trading | – | – | – | – | – | – |
+| idea | ov06-1208-0950-size-flags-watchlist | OV-06 size flags at 09:50 (earnings react day, 09:30-09:50 range/ATR, RVOL at 09:50) as an in-play watchlist label; measure existing setups' live R in flagged vs unflagged names | Overnight research 2026-12-07/08 OV-06 (research/overnight_1207/OV-06/NOTES.md) | – | – | – | – | – | – |
 | holdout_failed | obos-levels | Overbought/oversold at PDH/PDL/HOD/round numbers | layered swarm | – | – | – | – | – | – |
 | holdout_failed | trend-pullback | Dips/rips within a trend (3 variants) | layered swarm | – | – | – | – | – | – |
 | holdout_failed | win-geometry | High-win-rate geometry search | layered swarm | – | – | – | – | – | – |
@@ -1220,6 +1222,7 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | parked | top5-1205-CWT09-gapdn-vwaploss-g10-short-exec | CWT09-gapdn-vwaploss-g10-short: 12 one-knob execution variants on the clean windows T3 (2021-22) + T2 (2023-24-09), LIVE-L costs | BDI top-5 execution tune 2026-12-05 (twenty-second run, weekly) (research/bdi/top5_1205/NOTES.md) | – | – | – | – | – | – |
 | parked | top5-1205-CWT05-flush-m05-v5-long-exec | CWT05-flush-m05-v5-long: 12 one-knob execution variants on the clean windows T3 (2021-22) + T2 (2023-24-09), LIVE-L costs | BDI top-5 execution tune 2026-12-05 (twenty-second run, weekly) (research/bdi/top5_1205/NOTES.md) | – | – | – | – | – | – |
 | parked | top5-1205-NM-ETF-late-dip-di-long-exec | NM-ETF-late-dip-di-long: 12 one-knob execution variants on the clean windows T3 (2021-22) + T2 (2023-24-09), LIVE-L costs | BDI top-5 execution tune 2026-12-05 (twenty-second run, weekly) (research/bdi/top5_1205/NOTES.md) | – | – | – | – | – | – |
+| parked | mh-1207-igrs-gapup-vs-index-gapdn-short | IGRS-1207: on SPY gap-down sessions (<= -0.40%) short liquid names that gapped >= +1.0% and trade below their open at 09:50 (t1s1) | BDI daily 2026-12-07 Move Hunt (research/bdi/1207/NOTES.md) | – | – | – | – | – | – |
 | retired | t2-orb15 | 15-min ORB, 5-min close trigger, 50% OR target | tradethatswing blog (web sweep) | – | – | – | – | – | – |
 | retired | t3-rvol-cons | Relative-volume breakout from 5-min consolidation | tradingsim (web sweep) | – | – | – | – | – | – |
 | retired | t5-inside-bar | 5-min inside-bar breakout | r/algotrading 1sromc0 (snippet) | – | – | – | – | – | – |
