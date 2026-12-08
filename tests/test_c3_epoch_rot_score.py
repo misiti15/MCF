@@ -22,8 +22,9 @@ def test_ns5_left_primary_and_runs_in_on_deck_only(monkeypatch):
     p = load_config(asof="2026-11-19")
     on = sorted(k for k, v in p["strategies"].items() if v.get("enabled"))
     # ST7-MOVE 2026-11-21: ST7 left Primary too; ARENA-MAP 2026-12-02: 12 setups moved into Testing H (was Primary);
-    # ROT-B4 2026-12-03: L3-gap-slope-lowdist-FD left Testing H for the Graveyard (floor)
-    assert "NS5-sma50-flush-oversold-long" not in on and len(on) == 15
+    # ROT-B4 2026-12-03: L3-gap-slope-lowdist-FD left Testing H for the Graveyard (floor); ROT-B5 2026-12-09:
+    # MF2-open-rsimidhi-flowsell-FD-WB3 left Testing H for the Graveyard (floor)
+    assert "NS5-sma50-flush-oversold-long" not in on and len(on) == 14
     assert "ST7-rsi50dn-long-pm-t1s1-FD" not in on
     assert "NS5-sma50-flush-oversold-long" not in p["live"]["setup_order"]
     monkeypatch.setenv("MCF_ACCOUNT", "testing")
