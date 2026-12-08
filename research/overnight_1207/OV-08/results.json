@@ -1,0 +1,222 @@
+{
+ "id": "OV-08",
+ "title": "The new night session",
+ "plain_question": "For stocks gapping >= 2%, does how much of the gap was made in extended hours or the overnight (Blue Ocean) session, and how heavy that volume was, predict whether the gap continues or fades after 09:50?",
+ "verdict": "FAIL",
+ "configs_tried": 60,
+ "engine": "2-year backtest-type history (Alpaca SIP + BOATS 30-minute bars, swarm_1207 harness X cache; harness stock_r, 1-ATR stop, LR8 costs incl. x3 tier at |gap| >= 20%). Not Live, not Shadow.",
+ "window": {
+  "TRAIN": "2024-09-30..2025-09-30 minus the locked block (161 sessions)",
+  "TEST": "2025-10-01..2026-12-03, scored once (296 sessions)"
+ },
+ "universe": "300 most liquid names (price >= $10), |gap| >= 2%: 5,493 TRAIN / 13,787 TEST gap events",
+ "key_numbers": {
+  "finalists_test": {
+   "ext_share/09:50-11:00/T1/fade": {
+    "avg_r": -0.0042,
+    "day_t": -0.66,
+    "n": 4706,
+    "avg_wo_best_day": -0.012,
+    "baseline_same_side": -0.0134
+   },
+   "ext_share/09:50-15:55/T1/fade": {
+    "avg_r": -0.0029,
+    "day_t": 0.25,
+    "n": 4706,
+    "avg_wo_best_day": -0.0115,
+    "baseline_same_side": -0.0086
+   },
+   "ah_share/09:50-11:00/T2/fade": {
+    "avg_r": -0.0212,
+    "day_t": -1.76,
+    "n": 5003,
+    "avg_wo_best_day": -0.0252,
+    "baseline_same_side": -0.0133
+   },
+   "ah_share/09:50-15:55/T3/fade": {
+    "avg_r": -0.0019,
+    "day_t": -1.06,
+    "n": 4415,
+    "avg_wo_best_day": -0.0245,
+    "baseline_same_side": -0.0083
+   },
+   "ext_vol/09:50-11:00/T3/fade": {
+    "avg_r": -0.0175,
+    "day_t": -0.81,
+    "n": 5693,
+    "avg_wo_best_day": -0.0224,
+    "baseline_same_side": -0.0132
+   },
+   "ext_vol/09:50-15:55/T3/fade": {
+    "avg_r": -0.0174,
+    "day_t": -0.88,
+    "n": 5693,
+    "avg_wo_best_day": -0.0249,
+    "baseline_same_side": -0.0083
+   },
+   "night_share/09:50-11:00/T3/fade": {
+    "avg_r": 0.007,
+    "day_t": -0.35,
+    "n": 3717,
+    "avg_wo_best_day": -0.0094,
+    "baseline_same_side": -0.0135
+   },
+   "night_share/09:50-15:55/T3/fade": {
+    "avg_r": 0.004,
+    "day_t": -1.07,
+    "n": 3717,
+    "avg_wo_best_day": -0.0166,
+    "baseline_same_side": -0.0099
+   },
+   "night_vol/09:50-11:00/T3/fade": {
+    "avg_r": -0.0183,
+    "day_t": -2.24,
+    "n": 7319,
+    "avg_wo_best_day": -0.0257,
+    "baseline_same_side": -0.0135
+   },
+   "night_vol/09:50-15:55/T2/fade": {
+    "avg_r": 0.0155,
+    "day_t": -0.62,
+    "n": 3862,
+    "avg_wo_best_day": 0.0039,
+    "baseline_same_side": -0.0099
+   }
+  },
+  "finalists_train": {
+   "ext_share/09:50-11:00/T1/fade": {
+    "avg_r": 0.0154,
+    "day_t": -0.41,
+    "best_day_share": 3.528
+   },
+   "ext_share/09:50-15:55/T1/fade": {
+    "avg_r": 0.0693,
+    "day_t": -1.12,
+    "best_day_share": 0.774
+   },
+   "ah_share/09:50-11:00/T2/fade": {
+    "avg_r": 0.0534,
+    "day_t": -1.44,
+    "best_day_share": 1.327
+   },
+   "ah_share/09:50-15:55/T3/fade": {
+    "avg_r": 0.1077,
+    "day_t": -0.44,
+    "best_day_share": 0.799
+   },
+   "ext_vol/09:50-11:00/T3/fade": {
+    "avg_r": 0.0126,
+    "day_t": -0.96,
+    "best_day_share": 3.996
+   },
+   "ext_vol/09:50-15:55/T3/fade": {
+    "avg_r": 0.0759,
+    "day_t": -0.32,
+    "best_day_share": 0.807
+   },
+   "night_share/09:50-11:00/T3/fade": {
+    "avg_r": 0.1,
+    "day_t": -0.71,
+    "best_day_share": 1.264
+   },
+   "night_share/09:50-15:55/T3/fade": {
+    "avg_r": 0.0763,
+    "day_t": -0.99,
+    "best_day_share": 1.34
+   },
+   "night_vol/09:50-11:00/T3/fade": {
+    "avg_r": 0.0247,
+    "day_t": -0.29,
+    "best_day_share": 1.476
+   },
+   "night_vol/09:50-15:55/T2/fade": {
+    "avg_r": 0.0784,
+    "day_t": -1.09,
+    "best_day_share": 0.622
+   }
+  },
+  "baseline_all_gappers": {
+   "cont_60": {
+    "TRAIN": -0.051,
+    "TEST": -0.0148,
+    "TEST_day_t": -1.19
+   },
+   "fade_60": {
+    "TRAIN": 0.0067,
+    "TEST": -0.0132,
+    "TEST_day_t": -1.97
+   },
+   "cont_rod": {
+    "TRAIN": -0.0902,
+    "TEST": -0.0225,
+    "TEST_day_t": -1.03
+   },
+   "fade_rod": {
+    "TRAIN": 0.0576,
+    "TEST": -0.0083,
+    "TEST_day_t": -1.22
+   }
+  },
+  "best_finalist": "night_vol/09:50-15:55/T2/fade",
+  "best_test": {
+   "n": 3862,
+   "days": 290,
+   "avg_r": 0.0155,
+   "total_r": 60.0,
+   "day_t": -0.62,
+   "avg_wo_best_day": 0.0039,
+   "avg_wo_top2_days": -0.006,
+   "best_day_share": 0.753,
+   "win_rate": 0.503
+  },
+  "median_ext_share": 1.0,
+  "median_night_share": 0.52,
+  "median_ah_share": 0.08,
+  "coverage": {
+   "ext_share": 0.996,
+   "ah_share": 1.0,
+   "night_share": 0.929,
+   "night_vol": 0.929
+  },
+  "night_session_api_check": "SIP returns 21:00-04:00 ET night-session bars from Sunday 2026-12-06 evening (e.g. NVDA 12-06 21:00 -> 12-07 04:00: 421 one-minute bars, 6.39M sh, $874M; 12-07 21:00-22:51: 112 bars). Before launch SIP had nothing 20:00-04:00 (only the 04:00 bar). The 'boats' feed (Blue Ocean ATS) has 20:00-04:00 bars back to at least 2024-09 and still prints alongside; 'overnight' feed name is invalid (400); 20:00-21:00 is on boats only."
+ },
+ "best_day_share": 0.753,
+ "day_t": -0.62,
+ "what_it_means_plain": "Reading the night session did not tell us whether a gap keeps going or fades after 09:50, once costs are in. On unseen dates every one of the 10 finalists was between -0.02R and +0.02R per trade with no reliable lean; all gappers taken blindly lost about -0.01 to -0.02R either way. The one consistent hint (gaps made mostly overnight fade a little more in the first hour, -0.12 ATR on TRAIN, -0.02 ATR on TEST) is far too small to pay for trading.",
+ "next_step": "No setup. Start LOGGING the night session now (housekeeping, owner to approve): at the nightly prep, store per universe name the SIP night-session (21:00-04:00) last price, $ volume and trade count plus the boats 20:00-21:00 slice, and the night share of the gap at 09:30; tag gap-family live trades with it (GAP23 already in the backlog: forward only, >= 20 sessions / 150 trades). Re-test once ~60 sessions of real 23-hour data exist.",
+ "chart": {
+  "type": "bar",
+  "labels": [
+   "ext_share/09:50-11:00/T1/fade",
+   "ext_share/09:50-15:55/T1/fade",
+   "ah_share/09:50-11:00/T2/fade",
+   "ah_share/09:50-15:55/T3/fade",
+   "ext_vol/09:50-11:00/T3/fade",
+   "ext_vol/09:50-15:55/T3/fade",
+   "night_share/09:50-11:00/T3/fade",
+   "night_share/09:50-15:55/T3/fade",
+   "night_vol/09:50-11:00/T3/fade",
+   "night_vol/09:50-15:55/T2/fade",
+   "all gappers fade 09:50-15:55"
+  ],
+  "values": [
+   -0.0042,
+   -0.0029,
+   -0.0212,
+   -0.0019,
+   -0.0175,
+   -0.0174,
+   0.007,
+   0.004,
+   -0.0183,
+   0.0155,
+   -0.0083
+  ],
+  "unit": "R per trade, TEST, after costs"
+ },
+ "caveats": [
+  "TRAIN (161 sessions) is dominated by April 2025: TRAIN finalists' best-day share up to 0.82 and negative day t despite positive avg R, so the TRAIN picks were weak to begin with.",
+  "Blue Ocean overnight volume is much thinner than the new exchange night session; it is a proxy, not the same market.",
+  "30-minute bars: prior close = close of the 15:30 bar, open = open of the 09:30 bar (not official auction prints)."
+ ]
+}

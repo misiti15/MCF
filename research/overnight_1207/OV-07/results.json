@@ -1,0 +1,146 @@
+{
+ "id": "OV-07",
+ "title": "Options as a crystal ball",
+ "plain_question": "Does yesterday's options activity in a stock (call vs put volume, unusual volume, change in at-the-money implied vol) predict today's 09:50 -> 15:55 move?",
+ "verdict": "FAIL",
+ "configs_tried": 6,
+ "engine": "2-year backtest-type history (Alpaca OPRA daily option bars + swarm_1207 harness 1-minute stock caches; harness stock_r, 1-ATR stop, LR8 costs). Not Live, not Shadow.",
+ "window": {
+  "TRAIN": "2024-03-01..2025-09-30 (locked block 2024-11-01..2025-02-28 never requested or used)",
+  "TEST": "2025-10-01..2026-12-03, scored once"
+ },
+ "universe": "94 liquid optionable names (top 100 by median $ volume minus 6 leveraged/inverse ETFs); options = +/-10% strikes, <= 14 days to a Friday expiry",
+ "key_numbers": {
+  "test_avg_r_by_config": {
+   "C1_cpz": -0.0222,
+   "C2_uvol": -0.0173,
+   "C3_div": -0.0218,
+   "C4_cpz_if_uvol_top3": -0.0292,
+   "C5_combo": -0.0184
+  },
+  "test_day_t_by_config": {
+   "C1_cpz": -4.25,
+   "C2_uvol": -3.71,
+   "C3_div": -4.05,
+   "C4_cpz_if_uvol_top3": -3.73,
+   "C5_combo": -3.35
+  },
+  "test_random_side_avg_r": {
+   "C1_cpz": -0.0284,
+   "C2_uvol": -0.0288,
+   "C3_div": -0.0139,
+   "C4_cpz_if_uvol_top3": -0.0208,
+   "C5_combo": -0.0185
+  },
+  "train_top_minus_bottom_move_atr": {
+   "C1_cpz": [
+    0.0023,
+    0.25
+   ],
+   "C2_uvol": [
+    -0.0043,
+    -0.42
+   ],
+   "C3_div": [
+    -0.0092,
+    -0.71
+   ],
+   "C4_cpz_if_uvol_top3": [
+    0.0135,
+    0.93
+   ],
+   "C5_combo": [
+    -0.008,
+    -0.7
+   ]
+  },
+  "test_top_minus_bottom_move_atr": {
+   "C1_cpz": [
+    -0.0068,
+    -0.66
+   ],
+   "C2_uvol": [
+    -0.0031,
+    -0.32
+   ],
+   "C3_div": [
+    0.011,
+    1.06
+   ],
+   "C4_cpz_if_uvol_top3": [
+    -0.0209,
+    -1.33
+   ],
+   "C5_combo": [
+    -0.001,
+    -0.09
+   ]
+  },
+  "best_config": "C2_uvol",
+  "best_test": {
+   "n": 11215,
+   "days": 296,
+   "avg_r": -0.0173,
+   "total_r": -193.6,
+   "day_t": -3.71,
+   "avg_wo_best_day": -0.0184,
+   "avg_wo_top2_days": -0.0192,
+   "best_day_share": null,
+   "win_rate": 0.486
+  },
+  "size_check_spearman_unusual_vol_vs_abs_move": {
+   "TRAIN": 0.0015,
+   "TEST": 0.0085
+  },
+  "not_preregistered_descriptive_unusual_vol_vs_abs_open_gap_spearman": {
+   "TRAIN": 0.082,
+   "TEST": 0.047
+  },
+  "coverage": {
+   "names": 94,
+   "events": {
+    "TRAIN": 25618,
+    "TEST": 27607
+   },
+   "days": {
+    "TRAIN": 293,
+    "TEST": 296
+   },
+   "feature_nonnull": {
+    "cpz": 0.981,
+    "uvol": 0.981,
+    "div": 0.917
+   }
+  },
+  "download": "11,991 GET requests, 262 s, 95 MB (OPRA daily bars + raw daily stock bars)"
+ },
+ "best_day_share": null,
+ "day_t": -3.71,
+ "what_it_means_plain": "Yesterday's options tape does not tell us which way (or how far) a stock moves after 09:50. Whatever the options crowd knows shows up in the overnight gap (unusual volume and rising implied vol go with bigger gaps, weakly), and by 09:50 it is priced. Every version lost about 0.02R per trade after costs on unseen dates, the same as picking the side at random.",
+ "next_step": "Drop daily options-flow features as a 09:50 entry signal. Optional, cheap: keep 'unusual option volume + rising IV' as a candidate context tag for gap setups (it weakly flags bigger gaps), to be tested only via the backlog. Intraday options flow (same-day, minute bars) is a different question and was not tested.",
+ "chart": {
+  "type": "bar",
+  "labels": [
+   "C1_cpz",
+   "C2_uvol",
+   "C3_div",
+   "C4_cpz_if_uvol_top3",
+   "C5_combo",
+   "random side (C1 set)"
+  ],
+  "values": [
+   -0.0222,
+   -0.0173,
+   -0.0218,
+   -0.0292,
+   -0.0184,
+   -0.0284
+  ],
+  "unit": "R per trade, TEST, after costs"
+ },
+ "caveats": [
+  "No historical IV/greeks/open interest from Alpaca: ATM IV back-solved from non-synchronous daily closes (noisy).",
+  "Friday expiries only (SPY/QQQ/IWM daily expiries missed); +/-10% strikes, <= 14 days: near-term, near-the-money flow only.",
+  "Direction per config was fixed on TRAIN; TRAIN itself showed no signal (|t| <= 0.93 on top-minus-bottom moves)."
+ ]
+}

@@ -1,0 +1,579 @@
+{
+ "coverage": {
+  "names": 94,
+  "events": {
+   "TRAIN": 25618,
+   "TEST": 27607
+  },
+  "days": {
+   "TRAIN": 293,
+   "TEST": 296
+  },
+  "feature_nonnull": {
+   "cpz": 0.981,
+   "uvol": 0.981,
+   "div": 0.917
+  }
+ },
+ "configs": [
+  {
+   "config": "C1_cpz",
+   "feature": "cpz",
+   "direction": "long top / short bottom",
+   "train_spread_atr": 0.0023,
+   "train_spread_t": 0.25,
+   "TRAIN": {
+    "n": 10085,
+    "days": 288,
+    "avg_r": -0.0285,
+    "total_r": -286.9,
+    "day_t": -5.66,
+    "avg_wo_best_day": -0.0306,
+    "avg_wo_top2_days": -0.0312,
+    "best_day_share": null,
+    "win_rate": 0.465
+   },
+   "TRAIN_random_side": {
+    "n": 10085,
+    "days": 288,
+    "avg_r": -0.0317,
+    "total_r": -319.9,
+    "day_t": -6.43,
+    "avg_wo_best_day": -0.0325,
+    "avg_wo_top2_days": -0.0333,
+    "best_day_share": null,
+    "win_rate": 0.469
+   },
+   "TRAIN_top_leg": {
+    "n": 5007,
+    "days": 288,
+    "avg_r": -0.0029,
+    "total_r": -14.5,
+    "day_t": -0.18,
+    "avg_wo_best_day": -0.0105,
+    "avg_wo_top2_days": -0.014,
+    "best_day_share": null,
+    "win_rate": 0.501
+   },
+   "TRAIN_bottom_leg": {
+    "n": 5078,
+    "days": 288,
+    "avg_r": -0.0536,
+    "total_r": -272.4,
+    "day_t": -2.91,
+    "avg_wo_best_day": -0.0573,
+    "avg_wo_top2_days": -0.0607,
+    "best_day_share": null,
+    "win_rate": 0.429
+   },
+   "TRAIN_spread_atr": 0.0023,
+   "TRAIN_spread_t": 0.25,
+   "TEST": {
+    "n": 11215,
+    "days": 296,
+    "avg_r": -0.0222,
+    "total_r": -248.6,
+    "day_t": -4.25,
+    "avg_wo_best_day": -0.0234,
+    "avg_wo_top2_days": -0.0242,
+    "best_day_share": null,
+    "win_rate": 0.474
+   },
+   "TEST_random_side": {
+    "n": 11215,
+    "days": 296,
+    "avg_r": -0.0284,
+    "total_r": -319.0,
+    "day_t": -6.17,
+    "avg_wo_best_day": -0.0292,
+    "avg_wo_top2_days": -0.0299,
+    "best_day_share": null,
+    "win_rate": 0.472
+   },
+   "TEST_top_leg": {
+    "n": 5607,
+    "days": 296,
+    "avg_r": -0.0217,
+    "total_r": -121.4,
+    "day_t": -1.36,
+    "avg_wo_best_day": -0.0242,
+    "avg_wo_top2_days": -0.0266,
+    "best_day_share": null,
+    "win_rate": 0.476
+   },
+   "TEST_bottom_leg": {
+    "n": 5608,
+    "days": 296,
+    "avg_r": -0.0227,
+    "total_r": -127.2,
+    "day_t": -1.43,
+    "avg_wo_best_day": -0.0273,
+    "avg_wo_top2_days": -0.0309,
+    "best_day_share": null,
+    "win_rate": 0.472
+   },
+   "TEST_spread_atr": -0.0068,
+   "TEST_spread_t": -0.66
+  },
+  {
+   "config": "C2_uvol",
+   "feature": "uvol",
+   "direction": "short top / long bottom",
+   "train_spread_atr": -0.0043,
+   "train_spread_t": -0.42,
+   "TRAIN": {
+    "n": 10085,
+    "days": 288,
+    "avg_r": -0.0272,
+    "total_r": -274.4,
+    "day_t": -5.11,
+    "avg_wo_best_day": -0.0292,
+    "avg_wo_top2_days": -0.0306,
+    "best_day_share": null,
+    "win_rate": 0.488
+   },
+   "TRAIN_random_side": {
+    "n": 10085,
+    "days": 288,
+    "avg_r": -0.0327,
+    "total_r": -329.5,
+    "day_t": -6.42,
+    "avg_wo_best_day": -0.0349,
+    "avg_wo_top2_days": -0.0358,
+    "best_day_share": null,
+    "win_rate": 0.473
+   },
+   "TRAIN_top_leg": {
+    "n": 5007,
+    "days": 288,
+    "avg_r": -0.0504,
+    "total_r": -252.3,
+    "day_t": -2.91,
+    "avg_wo_best_day": -0.0542,
+    "avg_wo_top2_days": -0.0578,
+    "best_day_share": null,
+    "win_rate": 0.454
+   },
+   "TRAIN_bottom_leg": {
+    "n": 5078,
+    "days": 288,
+    "avg_r": -0.0043,
+    "total_r": -22.1,
+    "day_t": -0.25,
+    "avg_wo_best_day": -0.0116,
+    "avg_wo_top2_days": -0.0143,
+    "best_day_share": null,
+    "win_rate": 0.522
+   },
+   "TRAIN_spread_atr": -0.0043,
+   "TRAIN_spread_t": -0.42,
+   "TEST": {
+    "n": 11215,
+    "days": 296,
+    "avg_r": -0.0173,
+    "total_r": -193.6,
+    "day_t": -3.71,
+    "avg_wo_best_day": -0.0184,
+    "avg_wo_top2_days": -0.0192,
+    "best_day_share": null,
+    "win_rate": 0.486
+   },
+   "TEST_random_side": {
+    "n": 11215,
+    "days": 296,
+    "avg_r": -0.0288,
+    "total_r": -322.5,
+    "day_t": -6.04,
+    "avg_wo_best_day": -0.0299,
+    "avg_wo_top2_days": -0.0308,
+    "best_day_share": null,
+    "win_rate": 0.471
+   },
+   "TEST_top_leg": {
+    "n": 5607,
+    "days": 296,
+    "avg_r": -0.0101,
+    "total_r": -56.5,
+    "day_t": -0.67,
+    "avg_wo_best_day": -0.0141,
+    "avg_wo_top2_days": -0.0175,
+    "best_day_share": null,
+    "win_rate": 0.487
+   },
+   "TEST_bottom_leg": {
+    "n": 5608,
+    "days": 296,
+    "avg_r": -0.0245,
+    "total_r": -137.1,
+    "day_t": -1.55,
+    "avg_wo_best_day": -0.0274,
+    "avg_wo_top2_days": -0.0296,
+    "best_day_share": null,
+    "win_rate": 0.484
+   },
+   "TEST_spread_atr": -0.0031,
+   "TEST_spread_t": -0.32
+  },
+  {
+   "config": "C3_div",
+   "feature": "div",
+   "direction": "short top / long bottom",
+   "train_spread_atr": -0.0092,
+   "train_spread_t": -0.71,
+   "TRAIN": {
+    "n": 9441,
+    "days": 269,
+    "avg_r": -0.0236,
+    "total_r": -222.9,
+    "day_t": -3.72,
+    "avg_wo_best_day": -0.0252,
+    "avg_wo_top2_days": -0.0266,
+    "best_day_share": null,
+    "win_rate": 0.478
+   },
+   "TRAIN_random_side": {
+    "n": 9441,
+    "days": 269,
+    "avg_r": -0.0266,
+    "total_r": -251.6,
+    "day_t": -5.11,
+    "avg_wo_best_day": -0.0275,
+    "avg_wo_top2_days": -0.0283,
+    "best_day_share": null,
+    "win_rate": 0.48
+   },
+   "TRAIN_top_leg": {
+    "n": 4678,
+    "days": 269,
+    "avg_r": -0.0431,
+    "total_r": -201.5,
+    "day_t": -2.21,
+    "avg_wo_best_day": -0.0477,
+    "avg_wo_top2_days": -0.0512,
+    "best_day_share": null,
+    "win_rate": 0.444
+   },
+   "TRAIN_bottom_leg": {
+    "n": 4763,
+    "days": 269,
+    "avg_r": -0.0045,
+    "total_r": -21.4,
+    "day_t": -0.3,
+    "avg_wo_best_day": -0.0068,
+    "avg_wo_top2_days": -0.009,
+    "best_day_share": null,
+    "win_rate": 0.512
+   },
+   "TRAIN_spread_atr": -0.0092,
+   "TRAIN_spread_t": -0.71,
+   "TEST": {
+    "n": 10425,
+    "days": 276,
+    "avg_r": -0.0218,
+    "total_r": -227.0,
+    "day_t": -4.05,
+    "avg_wo_best_day": -0.0227,
+    "avg_wo_top2_days": -0.0235,
+    "best_day_share": null,
+    "win_rate": 0.476
+   },
+   "TEST_random_side": {
+    "n": 10425,
+    "days": 276,
+    "avg_r": -0.0139,
+    "total_r": -145.2,
+    "day_t": -2.91,
+    "avg_wo_best_day": -0.0151,
+    "avg_wo_top2_days": -0.0162,
+    "best_day_share": null,
+    "win_rate": 0.491
+   },
+   "TEST_top_leg": {
+    "n": 5205,
+    "days": 276,
+    "avg_r": -0.0125,
+    "total_r": -64.9,
+    "day_t": -0.77,
+    "avg_wo_best_day": -0.0174,
+    "avg_wo_top2_days": -0.0223,
+    "best_day_share": null,
+    "win_rate": 0.482
+   },
+   "TEST_bottom_leg": {
+    "n": 5220,
+    "days": 276,
+    "avg_r": -0.0311,
+    "total_r": -162.2,
+    "day_t": -1.93,
+    "avg_wo_best_day": -0.0335,
+    "avg_wo_top2_days": -0.0358,
+    "best_day_share": null,
+    "win_rate": 0.47
+   },
+   "TEST_spread_atr": 0.011,
+   "TEST_spread_t": 1.06
+  },
+  {
+   "config": "C4_cpz_if_uvol_top3",
+   "feature": "cpz",
+   "direction": "long top / short bottom",
+   "train_spread_atr": 0.0135,
+   "train_spread_t": 0.93,
+   "TRAIN": {
+    "n": 3494,
+    "days": 288,
+    "avg_r": -0.0267,
+    "total_r": -93.4,
+    "day_t": -3.53,
+    "avg_wo_best_day": -0.0287,
+    "avg_wo_top2_days": -0.0298,
+    "best_day_share": null,
+    "win_rate": 0.464
+   },
+   "TRAIN_random_side": {
+    "n": 3494,
+    "days": 288,
+    "avg_r": -0.0517,
+    "total_r": -180.8,
+    "day_t": -5.92,
+    "avg_wo_best_day": -0.0535,
+    "avg_wo_top2_days": -0.0552,
+    "best_day_share": null,
+    "win_rate": 0.46
+   },
+   "TRAIN_top_leg": {
+    "n": 1708,
+    "days": 288,
+    "avg_r": -0.0038,
+    "total_r": -6.6,
+    "day_t": -0.1,
+    "avg_wo_best_day": -0.0111,
+    "avg_wo_top2_days": -0.0139,
+    "best_day_share": null,
+    "win_rate": 0.492
+   },
+   "TRAIN_bottom_leg": {
+    "n": 1786,
+    "days": 288,
+    "avg_r": -0.0486,
+    "total_r": -86.9,
+    "day_t": -2.56,
+    "avg_wo_best_day": -0.0523,
+    "avg_wo_top2_days": -0.0559,
+    "best_day_share": null,
+    "win_rate": 0.437
+   },
+   "TRAIN_spread_atr": 0.0135,
+   "TRAIN_spread_t": 0.93,
+   "TEST": {
+    "n": 3909,
+    "days": 296,
+    "avg_r": -0.0292,
+    "total_r": -114.0,
+    "day_t": -3.73,
+    "avg_wo_best_day": -0.0309,
+    "avg_wo_top2_days": -0.0324,
+    "best_day_share": null,
+    "win_rate": 0.474
+   },
+   "TEST_random_side": {
+    "n": 3909,
+    "days": 296,
+    "avg_r": -0.0208,
+    "total_r": -81.1,
+    "day_t": -2.68,
+    "avg_wo_best_day": -0.0223,
+    "avg_wo_top2_days": -0.0238,
+    "best_day_share": null,
+    "win_rate": 0.477
+   },
+   "TEST_top_leg": {
+    "n": 1843,
+    "days": 296,
+    "avg_r": -0.0312,
+    "total_r": -57.5,
+    "day_t": -1.7,
+    "avg_wo_best_day": -0.0343,
+    "avg_wo_top2_days": -0.0368,
+    "best_day_share": null,
+    "win_rate": 0.475
+   },
+   "TEST_bottom_leg": {
+    "n": 2066,
+    "days": 296,
+    "avg_r": -0.0273,
+    "total_r": -56.4,
+    "day_t": -1.72,
+    "avg_wo_best_day": -0.0303,
+    "avg_wo_top2_days": -0.0331,
+    "best_day_share": null,
+    "win_rate": 0.473
+   },
+   "TEST_spread_atr": -0.0209,
+   "TEST_spread_t": -1.33
+  },
+  {
+   "config": "C5_combo",
+   "feature": "combo",
+   "direction": "short top / long bottom",
+   "train_spread_atr": -0.008,
+   "train_spread_t": -0.7,
+   "TRAIN": {
+    "n": 9193,
+    "days": 264,
+    "avg_r": -0.026,
+    "total_r": -238.6,
+    "day_t": -4.66,
+    "avg_wo_best_day": -0.0273,
+    "avg_wo_top2_days": -0.0281,
+    "best_day_share": null,
+    "win_rate": 0.484
+   },
+   "TRAIN_random_side": {
+    "n": 9193,
+    "days": 264,
+    "avg_r": -0.0269,
+    "total_r": -246.9,
+    "day_t": -5.46,
+    "avg_wo_best_day": -0.0278,
+    "avg_wo_top2_days": -0.0288,
+    "best_day_share": null,
+    "win_rate": 0.473
+   },
+   "TRAIN_top_leg": {
+    "n": 4556,
+    "days": 264,
+    "avg_r": -0.0447,
+    "total_r": -203.6,
+    "day_t": -2.51,
+    "avg_wo_best_day": -0.0483,
+    "avg_wo_top2_days": -0.0519,
+    "best_day_share": null,
+    "win_rate": 0.453
+   },
+   "TRAIN_bottom_leg": {
+    "n": 4637,
+    "days": 264,
+    "avg_r": -0.0075,
+    "total_r": -35.0,
+    "day_t": -0.47,
+    "avg_wo_best_day": -0.0109,
+    "avg_wo_top2_days": -0.0132,
+    "best_day_share": null,
+    "win_rate": 0.514
+   },
+   "TRAIN_spread_atr": -0.008,
+   "TRAIN_spread_t": -0.7,
+   "TEST": {
+    "n": 10421,
+    "days": 276,
+    "avg_r": -0.0184,
+    "total_r": -191.6,
+    "day_t": -3.35,
+    "avg_wo_best_day": -0.0198,
+    "avg_wo_top2_days": -0.0209,
+    "best_day_share": null,
+    "win_rate": 0.483
+   },
+   "TEST_random_side": {
+    "n": 10421,
+    "days": 276,
+    "avg_r": -0.0185,
+    "total_r": -193.1,
+    "day_t": -3.69,
+    "avg_wo_best_day": -0.0199,
+    "avg_wo_top2_days": -0.0209,
+    "best_day_share": null,
+    "win_rate": 0.477
+   },
+   "TEST_top_leg": {
+    "n": 5202,
+    "days": 276,
+    "avg_r": -0.0175,
+    "total_r": -91.1,
+    "day_t": -1.07,
+    "avg_wo_best_day": -0.0229,
+    "avg_wo_top2_days": -0.0271,
+    "best_day_share": null,
+    "win_rate": 0.483
+   },
+   "TEST_bottom_leg": {
+    "n": 5219,
+    "days": 276,
+    "avg_r": -0.0192,
+    "total_r": -100.4,
+    "day_t": -1.17,
+    "avg_wo_best_day": -0.0216,
+    "avg_wo_top2_days": -0.0239,
+    "best_day_share": null,
+    "win_rate": 0.483
+   },
+   "TEST_spread_atr": -0.001,
+   "TEST_spread_t": -0.09
+  }
+ ],
+ "baselines": {
+  "TRAIN": {
+   "all_long": {
+    "n": 25618,
+    "days": 293,
+    "avg_r": -0.0002,
+    "total_r": -6.0,
+    "day_t": -0.09,
+    "avg_wo_best_day": -0.007,
+    "avg_wo_top2_days": -0.0099,
+    "best_day_share": null,
+    "win_rate": 0.516
+   },
+   "all_short": {
+    "n": 25618,
+    "days": 293,
+    "avg_r": -0.0507,
+    "total_r": -1298.7,
+    "day_t": -2.96,
+    "avg_wo_best_day": -0.0547,
+    "avg_wo_top2_days": -0.0578,
+    "best_day_share": null,
+    "win_rate": 0.436
+   }
+  },
+  "TEST": {
+   "all_long": {
+    "n": 27607,
+    "days": 296,
+    "avg_r": -0.0259,
+    "total_r": -715.8,
+    "day_t": -1.76,
+    "avg_wo_best_day": -0.0285,
+    "avg_wo_top2_days": -0.0308,
+    "best_day_share": null,
+    "win_rate": 0.479
+   },
+   "all_short": {
+    "n": 27607,
+    "days": 296,
+    "avg_r": -0.0098,
+    "total_r": -269.8,
+    "day_t": -0.68,
+    "avg_wo_best_day": -0.0145,
+    "avg_wo_top2_days": -0.0187,
+    "best_day_share": null,
+    "win_rate": 0.484
+   }
+  }
+ },
+ "size_check": {
+  "TRAIN": {
+   "spearman_uvol_absmove": 0.0015,
+   "n": 24697,
+   "absmove_top_quint": 0.3945,
+   "absmove_bottom_quint": 0.3867
+  },
+  "TEST": {
+   "spearman_uvol_absmove": 0.0085,
+   "n": 27500,
+   "absmove_top_quint": 0.3715,
+   "absmove_bottom_quint": 0.361
+  }
+ }
+}
