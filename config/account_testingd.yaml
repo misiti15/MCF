@@ -74,7 +74,76 @@ live:
     - CWT14-failbrk-orl-p10-long-WB5   # workbench copy, owner 2026-11-16 "CWT14 WB5 yes": normal priority, last (~58 trades/session isolated)
     - ULT-HV2-shock-snap-etf-long-K   # NEW 2026-11-20 ultimate_1119 (Tier A); appended last so existing setups keep their priority
     - SR-R9F-inplay-momentum-vote   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 9 R9F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
+    - GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long   # moved in SEATFILL-1209 (Gen graduate, from session 2026-12-10); appended last so existing setups keep their priority
 strategies:
+  GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long:   # moved from Setup Generator 2026-12-09 after the close (Gen graduate, SEATFILL-1209); from session 2026-12-10
+    # SEATFILL-1209 (owner 2026-12-04 seat-fill rule; from session 2026-12-10): Gen graduate (>= 20 live trades, total R > 0, avg R w/o best day > 0): 294 tr / 15 days, +79.56R, avg +0.271, w/o best day +0.032, best day 11-13 = 91% of R (one-day record, called out), day t 0.23 (live, all accounts, LR8).
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261020-09-emadchg-hi-mid-long.py
+    context:
+    - qqq_fo
+    min_adv: 150000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-10-20
+    gen:
+      date: '2026-10-20'
+      spec:
+        side: long
+        window: MID
+        geom: holdtr
+        min_adv: 150000000.0
+        conds:
+        - - emaDiff_chg3
+          - '>='
+          - 0.093
+        - - qqq_fo
+          - <
+          - -0.3
+        - - vwap_cross_n
+          - <=
+          - 0.0
+        - - z12
+          - <=
+          - -0.82
+      key: 1df5d64c250b53b5
+      screen:
+        train:
+          n: 1328
+          exp_r: 0.1112
+          t: 0.66
+          win: 0.51
+          days: 86
+        valid:
+          n: 1455
+          exp_r: -0.0162
+          t: -0.2
+          win: 0.499
+          days: 77
+        all:
+          n: 2783
+          exp_r: 0.0446
+          t: 0.48
+          win: 0.504
+          days: 163
+        per_day: 6.533
+        per_day_valid: 7.578
+        exp_up: 0.358
+        exp_down: 0.0029
+        exp_flat: 0.0434
+        excess_train: 0.1527
+        excess_valid: 0.1316
+        tier1: false
+        score: 0.55
+        max_overlap: 0.361
+        overlap_with: CWT14-failbrk-orl-p05-long
+        n_tried_in_run: 3146
   RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB3:
     # Workbench copy of RW5-heat30-flowsell-rsi5pop-gapdn-short-FD (Primary), Mechanic 2026-11-16: + skip when SPY is up > +0.20% since 09:50 + stop cost <= 0.15R + window from 10:15;
     # research/workbench/RW5-heat30-flowsell-rsi5pop-gapdn-short-FD/RESULTS.md. owner 2026-11-16 ~22:05 ET "Yes to all 15 WB copies"; effective session 2026-11-17; parent unchanged.

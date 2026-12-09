@@ -79,6 +79,7 @@ live:
     - CWT04-backside-vwaptest-a15-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 8 tr, 5/33 traded/active days, -6.2R, avg -0.777, w/o best day -1.332); appended last
     - CWT09-gapdn-bounce-g10-lowerhalf-short   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - ST7-rsi50dn-long-pm-t1s1-FD   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
+    - GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short   # moved in SEATFILL-1209 (Gen graduate, from session 2026-12-10); appended last so existing setups keep their priority
 # REPS2-LANE (owner yes 2026-11-18, research/reps2/NOTES.md section 3): the low-rep fast lane's rare-trigger setups
 # (< 0.5 signals/session where they live) run SHADOW-ONLY in Testing A (full universe since 11-12): no orders, slots,
 # latch or halt, never counted as live reps or toward On Deck / Primary minimums (SRCV1 weight 0). The list is
@@ -86,6 +87,71 @@ live:
 # lane_setups). Dashboard tag: "shadow lane". Their live homes are unchanged.
 shadow_setups_from: research/reps2/fastlane/lane.json
 strategies:
+  GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short:   # moved from Setup Generator 2026-12-09 after the close (Gen graduate, SEATFILL-1209); from session 2026-12-10
+    # SEATFILL-1209 (owner 2026-12-04 seat-fill rule; from session 2026-12-10): Gen graduate (>= 20 live trades, total R > 0, avg R w/o best day > 0): 195 tr / 10 days, +23.66R, avg +0.121, w/o best day +0.051, best day 12-07 = 62% of R, day t 1.76 (live, all accounts, LR8).
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261020-10-bbpct-hi-am-short.py
+    context:
+    - breadth
+    min_adv: 20000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-10-20
+    gen:
+      date: '2026-10-20'
+      spec:
+        side: short
+        window: AM
+        geom: hold
+        min_adv: 20000000.0
+        conds:
+        - - bb_pctb12
+          - '>='
+          - 0.81
+        - - breadth
+          - <
+          - 0.3
+        - - orb_fail_dn
+          - ==
+          - 1.0
+      key: 6602033baaaa71a0
+      screen:
+        train:
+          n: 1618
+          exp_r: -0.0219
+          t: -0.16
+          win: 0.388
+          days: 56
+        valid:
+          n: 727
+          exp_r: -0.0428
+          t: -0.23
+          win: 0.381
+          days: 25
+        all:
+          n: 2345
+          exp_r: -0.0284
+          t: -0.25
+          win: 0.386
+          days: 81
+        per_day: 5.505
+        per_day_valid: 3.786
+        exp_up: 0.7898
+        exp_down: 0.115
+        exp_flat: -0.5249
+        excess_train: 0.0711
+        excess_valid: 0.1429
+        tier1: false
+        score: 0.52
+        max_overlap: 0.467
+        overlap_with: CWT14-failbrk-orl-p05-long
+        n_tried_in_run: 3146
   MF2-open-rsimidhi-flowsell-FD-WB3:
     # Workbench copy of MF2-open-rsimidhi-flowsell-FD (On Deck), Mechanic 2026-11-16: skip rising 20-SMA / gap-ups > 2% + RSI(14) 55-62 + heat -40..-30 + ADV $150M;
     # research/workbench/MF2-open-rsimidhi-flowsell-FD/RESULTS.md. owner 2026-11-16 ~22:05 ET "Yes to all 15 WB copies"; effective session 2026-11-17; parent unchanged.
