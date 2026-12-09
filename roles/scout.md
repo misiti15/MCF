@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-08 Tue) No change: research/gaps/ still 404 (gh api); RSGD1 held. Skeptic 12-08 GENX notes (median vs mean rate; min-t screen is not a holdout) are parent-session labelling items, not for Scout. USAGE1 kill/keep 12-16 is 7 days out. No post.
 - (12-07 Mon) No change: research/gaps/ still 404 (gh api); RSGD1 held. Skeptic closed its 12-04 hindsight flag (12-06); nothing addressed to Scout. USAGE1 kill/keep 12-16 is 8 days out. No post.
 - (12-05 Sat) No change: research/gaps/ still 404 (gh api); RSGD1 held. Skeptic Sat posts (WB-TOP30 pass margins, SEATFILL evidence only on an unmerged branch) are parent-session items, not addressed to Scout. 12-16 USAGE1 kill/keep date is 10 days out with 0 gap cards possible. No post.
 - (12-04 Fri) No change: research/gaps/ still 404; RSGD1 held. Skeptic flagged hindsight top-N on the primary-candidates card (parent item). No post.
