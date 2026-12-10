@@ -94,7 +94,9 @@ time, first polls 09:30:00-09:30:02 everywhere); Gen halted at 10:04 when SHOCK-
   Saved: per-setup stop on open R −226.5R (Testing B GEN-261029-01-WB1 12-09 222 skips −224.6R), burst brake −202.5R
   (Graveyard GEN-261029-01 12-09 −136.4R, Gen GEN-261021-02 12-10 −94.7R; Testing A +12.9R), cost filter −124.8R (Gen
   −83.0R), Gen SHOCK-V halt 12-10 257 skips −59.8R. The 2.5R × setups backstop blocked 0.
-- **Fix (housekeeping, no setup / exit change):** PR #311 on `claude/intraday-trading-system-witis4` — shadow
+- **Fix (housekeeping, no setup / exit change):** PR #311 on `claude/intraday-trading-system-witis4`, merged 18:02 ET
+  (a66745b4; live from session 12-11; setup-freeze check green, local suite 1,205 passed — the 2 failures are a
+  pre-existing footrace test that also fails on the base and a timing test that passes alone) — shadow
   `only`-scan deadline guard (`mcf/execution/shadow.py` `_extras_fit`; `shadow.extras_deadline_s: 200`): the scan is skipped
   on a poll whose live part plus the most expensive of its last 30 scans (~1 h) would exceed 200 s (counted in
   `health.shadow.extras_deferred`). Only Testing A runs `only` setups (BASE1 off since 12-02), so no other account changes.
