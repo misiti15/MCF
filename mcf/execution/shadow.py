@@ -231,7 +231,7 @@ class ShadowBook:
         # would run past extras_deadline_s (default 200 s), so shadow work never pushes the live loop past its next 5-min
         # decision minute (Testing A 12-10: +75-130 s on every other decision poll -> 7 decision minutes missed). 0 = off.
         self.deadline_ms = float(sc.get("extras_deadline_s", 200) or 0) * 1000
-        self._extras_cost: deque = deque(maxlen=12)   # ms of the last `only` scans (max = the cost of a decision poll)
+        self._extras_cost: deque = deque(maxlen=30)   # ms of the last 30 `only` scans (~1 h; max = a decision poll)
         self._poll_n = 0
         self._ema_sh = None
         self._ema_live = None
@@ -394,7 +394,7 @@ class ShadowBook:
 
     def _extras_fit(self, live_ms: float) -> bool:
         """Deadline guard (OPS-POLL-A1210): False (scan skipped this poll, counted in health) when the live part of the
-        poll plus the most expensive of the last 12 `only` scans would exceed extras_deadline_s. Live decisions always
+        poll plus the most expensive of the last 30 `only` scans would exceed extras_deadline_s. Live decisions always
         come first; a skipped scan only costs shadow-lane reps (SRCV1 weight 0)."""
         if self.deadline_ms <= 0:
             return True
