@@ -1,0 +1,82 @@
+[
+ {
+  "side": "long",
+  "expr": "earn_event and gap >= 3 and gap + fromOpen > 0 and vwapDistPct > 0 and dist_hod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "id": "S1-G3-D0.25-L-t1s05",
+  "geom": "t1s05"
+ },
+ {
+  "side": "short",
+  "expr": "earn_event and gap <= -3 and gap + fromOpen < 0 and vwapDistPct < 0 and dist_lod_atr >= 0.5",
+  "window": [
+   1030,
+   1225
+  ],
+  "id": "S1-G3-D0.5-S-t1s05",
+  "geom": "t1s05"
+ },
+ {
+  "side": "long",
+  "expr": "earn_event and gap <= -5 and fromOpen >= 2 and vwapDistPct > 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "id": "S2-G5-F2-L-t1s05",
+  "geom": "t1s05"
+ },
+ {
+  "side": "short",
+  "expr": "earn_event and gap >= 5 and fromOpen <= -2 and vwapDistPct < 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "id": "S2-G5-F2-S-t1s05",
+  "geom": "t1s05"
+ },
+ {
+  "side": "long",
+  "expr": "earn_event and dist_hod_atr <= 0.02 and vwapDistPct > 0 and gap >= 2",
+  "window": [
+   1130,
+   1355
+  ],
+  "id": "S3-T1130-with-L-t1s05",
+  "geom": "t1s05"
+ },
+ {
+  "side": "short",
+  "expr": "earn_event and dist_lod_atr <= 0.02 and vwapDistPct < 0",
+  "window": [
+   1030,
+   1355
+  ],
+  "id": "S3-T1030-any-S-t1s05",
+  "geom": "t1s05"
+ },
+ {
+  "side": "long",
+  "expr": "prev_earn_event and not earn_event and ret_1d >= 8 and fromOpen > 0 and vwapDistPct > 0 and dist_hod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "id": "S4-X8-pb-L-t1s05",
+  "geom": "t1s05"
+ },
+ {
+  "side": "short",
+  "expr": "prev_earn_event and not earn_event and ret_1d <= -8 and fromOpen < 0 and vwapDistPct < 0",
+  "window": [
+   950,
+   1025
+  ],
+  "id": "S4-X8-early-S-t1s05",
+  "geom": "t1s05"
+ }
+]

@@ -1,0 +1,322 @@
+[
+ {
+  "id": "S1-G3-D0.25-L",
+  "side": "long",
+  "expr": "earn_event and gap >= 3 and gap + fromOpen > 0 and vwapDistPct > 0 and dist_hod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S1-G3-D0.25-S",
+  "side": "short",
+  "expr": "earn_event and gap <= -3 and gap + fromOpen < 0 and vwapDistPct < 0 and dist_lod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S1-G3-D0.5-L",
+  "side": "long",
+  "expr": "earn_event and gap >= 3 and gap + fromOpen > 0 and vwapDistPct > 0 and dist_hod_atr >= 0.5",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S1-G3-D0.5-S",
+  "side": "short",
+  "expr": "earn_event and gap <= -3 and gap + fromOpen < 0 and vwapDistPct < 0 and dist_lod_atr >= 0.5",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S1-G5-D0.25-L",
+  "side": "long",
+  "expr": "earn_event and gap >= 5 and gap + fromOpen > 0 and vwapDistPct > 0 and dist_hod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S1-G5-D0.25-S",
+  "side": "short",
+  "expr": "earn_event and gap <= -5 and gap + fromOpen < 0 and vwapDistPct < 0 and dist_lod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S1-G5-D0.5-L",
+  "side": "long",
+  "expr": "earn_event and gap >= 5 and gap + fromOpen > 0 and vwapDistPct > 0 and dist_hod_atr >= 0.5",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S1-G5-D0.5-S",
+  "side": "short",
+  "expr": "earn_event and gap <= -5 and gap + fromOpen < 0 and vwapDistPct < 0 and dist_lod_atr >= 0.5",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S2-G3-F1-S",
+  "side": "short",
+  "expr": "earn_event and gap >= 3 and fromOpen <= -1 and vwapDistPct < 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S2-G3-F1-L",
+  "side": "long",
+  "expr": "earn_event and gap <= -3 and fromOpen >= 1 and vwapDistPct > 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S2-G3-F2-S",
+  "side": "short",
+  "expr": "earn_event and gap >= 3 and fromOpen <= -2 and vwapDistPct < 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S2-G3-F2-L",
+  "side": "long",
+  "expr": "earn_event and gap <= -3 and fromOpen >= 2 and vwapDistPct > 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S2-G5-F1-S",
+  "side": "short",
+  "expr": "earn_event and gap >= 5 and fromOpen <= -1 and vwapDistPct < 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S2-G5-F1-L",
+  "side": "long",
+  "expr": "earn_event and gap <= -5 and fromOpen >= 1 and vwapDistPct > 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S2-G5-F2-S",
+  "side": "short",
+  "expr": "earn_event and gap >= 5 and fromOpen <= -2 and vwapDistPct < 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S2-G5-F2-L",
+  "side": "long",
+  "expr": "earn_event and gap <= -5 and fromOpen >= 2 and vwapDistPct > 0",
+  "window": [
+   1000,
+   1255
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S3-T1030-any-L",
+  "side": "long",
+  "expr": "earn_event and dist_hod_atr <= 0.02 and vwapDistPct > 0",
+  "window": [
+   1030,
+   1355
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S3-T1030-any-S",
+  "side": "short",
+  "expr": "earn_event and dist_lod_atr <= 0.02 and vwapDistPct < 0",
+  "window": [
+   1030,
+   1355
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S3-T1030-with-L",
+  "side": "long",
+  "expr": "earn_event and dist_hod_atr <= 0.02 and vwapDistPct > 0 and gap >= 2",
+  "window": [
+   1030,
+   1355
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S3-T1030-with-S",
+  "side": "short",
+  "expr": "earn_event and dist_lod_atr <= 0.02 and vwapDistPct < 0 and gap <= -2",
+  "window": [
+   1030,
+   1355
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S3-T1130-any-L",
+  "side": "long",
+  "expr": "earn_event and dist_hod_atr <= 0.02 and vwapDistPct > 0",
+  "window": [
+   1130,
+   1355
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S3-T1130-any-S",
+  "side": "short",
+  "expr": "earn_event and dist_lod_atr <= 0.02 and vwapDistPct < 0",
+  "window": [
+   1130,
+   1355
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S3-T1130-with-L",
+  "side": "long",
+  "expr": "earn_event and dist_hod_atr <= 0.02 and vwapDistPct > 0 and gap >= 2",
+  "window": [
+   1130,
+   1355
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S3-T1130-with-S",
+  "side": "short",
+  "expr": "earn_event and dist_lod_atr <= 0.02 and vwapDistPct < 0 and gap <= -2",
+  "window": [
+   1130,
+   1355
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S4-X4-early-L",
+  "side": "long",
+  "expr": "prev_earn_event and not earn_event and ret_1d >= 4 and fromOpen > 0 and vwapDistPct > 0",
+  "window": [
+   950,
+   1025
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S4-X4-early-S",
+  "side": "short",
+  "expr": "prev_earn_event and not earn_event and ret_1d <= -4 and fromOpen < 0 and vwapDistPct < 0",
+  "window": [
+   950,
+   1025
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S4-X4-pb-L",
+  "side": "long",
+  "expr": "prev_earn_event and not earn_event and ret_1d >= 4 and fromOpen > 0 and vwapDistPct > 0 and dist_hod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S4-X4-pb-S",
+  "side": "short",
+  "expr": "prev_earn_event and not earn_event and ret_1d <= -4 and fromOpen < 0 and vwapDistPct < 0 and dist_lod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S4-X8-early-L",
+  "side": "long",
+  "expr": "prev_earn_event and not earn_event and ret_1d >= 8 and fromOpen > 0 and vwapDistPct > 0",
+  "window": [
+   950,
+   1025
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S4-X8-early-S",
+  "side": "short",
+  "expr": "prev_earn_event and not earn_event and ret_1d <= -8 and fromOpen < 0 and vwapDistPct < 0",
+  "window": [
+   950,
+   1025
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S4-X8-pb-L",
+  "side": "long",
+  "expr": "prev_earn_event and not earn_event and ret_1d >= 8 and fromOpen > 0 and vwapDistPct > 0 and dist_hod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ },
+ {
+  "id": "S4-X8-pb-S",
+  "side": "short",
+  "expr": "prev_earn_event and not earn_event and ret_1d <= -8 and fromOpen < 0 and vwapDistPct < 0 and dist_lod_atr >= 0.25",
+  "window": [
+   1030,
+   1225
+  ],
+  "geom": "t1s1"
+ }
+]
