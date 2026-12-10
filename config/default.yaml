@@ -768,6 +768,9 @@ shadow:
   enabled: true
   of_live: true
   budget_frac: 0.10
+  # OPS-POLL-A1210 (housekeeping 2026-12-10): skip the shadow-only scan on a poll whose live part + the scan's recent cost
+  # would exceed this many seconds, so shadow work never delays the next live decision minute (0 = off).
+  extras_deadline_s: 200
   latency_bps: 0.0
   # Conservative fills, owner "fills B" 2026-11-16 (expected about -0.02 to -0.03R per trade vs current estimates):
   # entry = decision-time ask (bid for shorts) + max(entry_min_extra_ps, entry_slip_mult x entry_median_slip_bps)

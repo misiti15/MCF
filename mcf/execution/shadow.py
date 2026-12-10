@@ -36,6 +36,7 @@ only - not financial advice."""
 from __future__ import annotations
 
 import copy
+from collections import deque
 import json
 import math
 import time as _time
@@ -226,6 +227,11 @@ class ShadowBook:
         self.marked: set[tuple] = set()       # (day, setup, mode) session markers written
         self.errors = 0
         self.every = 1                        # extras evaluated every N polls (budget guard)
+        # OPS-POLL-A1210 deadline guard: the `only` scan is skipped on a poll whose live part plus the scan's recent cost
+        # would run past extras_deadline_s (default 200 s), so shadow work never pushes the live loop past its next 5-min
+        # decision minute (Testing A 12-10: +75-130 s on every other decision poll -> 7 decision minutes missed). 0 = off.
+        self.deadline_ms = float(sc.get("extras_deadline_s", 200) or 0) * 1000
+        self._extras_cost: deque = deque(maxlen=12)   # ms of the last `only` scans (max = the cost of a decision poll)
         self._poll_n = 0
         self._ema_sh = None
         self._ema_live = None
@@ -234,7 +240,7 @@ class ShadowBook:
         self._dirty: set[str] = set()          # lots whose stop / scale-out changed: persisted this poll
         self._touched: set[str] = set()        # lots with new bars only: persisted every PERSIST_EVERY polls
         self._closed: list[dict] = []
-        self.stats = {"polls": 0, "entered": 0, "closed": 0, "skipped": 0, "quote_calls": 0}
+        self.stats = {"polls": 0, "entered": 0, "closed": 0, "skipped": 0, "quote_calls": 0, "extras_deferred": 0}
         self._poll_bars: dict = {}
         # SPYEXIT: shadow-only setups with spy_exit_pct need SPY in the runner's poll too (fetched, never traded)
         from .. import spy_exit as _sx
@@ -375,14 +381,28 @@ class ShadowBook:
         self._session_markers(now)
         self.manage(now, bars)
         if ctxs is not None:
-            if self.extras and self._poll_n % self.every == 0:
+            if self.extras and self._poll_n % self.every == 0 and self._extras_fit(live_ms):
+                t1 = _time.perf_counter()
                 self._scan_extras(ctxs)
+                self._extras_cost.append((_time.perf_counter() - t1) * 1000)
             elif self.baseline:     # BASE1 runs every poll (a throttled twin would not be a fair same-day control)
                 self._scan_extras(ctxs, self.baseline)
             self._process(now)
         self.cands = []
         self.flush()
         self._budget((_time.perf_counter() - t0) * 1000, live_ms)
+
+    def _extras_fit(self, live_ms: float) -> bool:
+        """Deadline guard (OPS-POLL-A1210): False (scan skipped this poll, counted in health) when the live part of the
+        poll plus the most expensive of the last 12 `only` scans would exceed extras_deadline_s. Live decisions always
+        come first; a skipped scan only costs shadow-lane reps (SRCV1 weight 0)."""
+        if self.deadline_ms <= 0:
+            return True
+        est = max(self._extras_cost) if self._extras_cost else 0.0
+        if live_ms + est <= self.deadline_ms:
+            return True
+        self.stats["extras_deferred"] += 1
+        return False
 
     def _budget(self, sh_ms: float, live_ms: float):
         """Poll-time guard: shadow work is measured against the live part of the poll (fetch + decisions). Over
@@ -402,7 +422,7 @@ class ShadowBook:
             "open_lots": len(self.lots), "entered": self.stats["entered"], "closed": self.stats["closed"],
             "polls": self.stats["polls"], "avg_ms": round(self._ema_sh, 1), "live_avg_ms": round(self._ema_live or 0, 1),
             "share_of_poll": round(share, 3), "only_every_n_polls": self.every, "quote_calls": self.stats["quote_calls"],
-            "errors": self.errors}
+            "extras_deferred": self.stats["extras_deferred"], "errors": self.errors}
 
     def _scan_extras(self, ctxs: dict, strategies: list | None = None):
         """`only` setups: the live loop's evaluation order and pre-filters, on their own strategy objects."""
