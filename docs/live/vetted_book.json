@@ -3,9 +3,9 @@
  "source": "Live",
  "definition": "Each Monday the setups passing the vetted bar on their Live record before that Monday are frozen (bar 30/15: >= 30 trades and >= 15 traded sessions; bar 20/8: >= 20 trades and >= 8 sessions; both with total R > 0 and avg R without the best day > 0; bar contender: the path-to-live step-1 bar on the regime-clean record from ARENA 2026-12-02 = the Virtual Primary book), then their Live trades that week are scored as one book. Every account except the Graveyard, LR8 R after costs, identical signals once. A report, not an account: no orders, nothing changes.",
  "default_bar": "30/15",
- "asof": "2026-12-09",
- "generated": "2026-12-10 05:04 ET",
- "lots": 27518,
+ "asof": "2026-12-10",
+ "generated": "2026-12-10 17:36 ET",
+ "lots": 27943,
  "first_session": "2026-10-06",
  "bars": {
   "30/15": {
@@ -972,8 +972,8 @@
      "frozen_with_lots_before": "2026-12-07",
      "complete": false,
      "n_setups": 8,
-     "sessions": 3,
-     "trades": 105,
+     "sessions": 4,
+     "trades": 158,
      "days": [
       {
        "date": "2026-12-07",
@@ -989,18 +989,23 @@
        "date": "2026-12-09",
        "trades": 39,
        "r": -13.96
+      },
+      {
+       "date": "2026-12-10",
+       "trades": 53,
+       "r": -16.07
       }
      ],
-     "week_r": -20.58,
-     "avg_r": -0.196,
-     "week_r_exbest": -23.64,
+     "week_r": -36.65,
+     "avg_r": -0.232,
+     "week_r_exbest": -39.71,
      "best_day": "2026-12-08",
      "green_days": 1,
-     "red_days": 2,
-     "worst_day": -13.96,
-     "t_day": -1.34,
+     "red_days": 3,
+     "worst_day": -16.07,
+     "t_day": -2.14,
      "setups_traded": 7,
-     "week_r_first20": -17.2,
+     "week_r_first20": -29.11,
      "members": [
       {
        "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
@@ -1008,8 +1013,8 @@
        "prior_sessions": 10,
        "prior_avg_r": 0.746,
        "prior_exbest_avg_r": 0.286,
-       "week_trades": 1,
-       "week_r": -1.17
+       "week_trades": 3,
+       "week_r": 5.48
       },
       {
        "setup": "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
@@ -1026,8 +1031,8 @@
        "prior_sessions": 13,
        "prior_avg_r": 0.279,
        "prior_exbest_avg_r": 0.018,
-       "week_trades": 21,
-       "week_r": 3.46
+       "week_trades": 53,
+       "week_r": -15.7
       },
       {
        "setup": "NM-RWN3-ns3-spyup-early-short",
@@ -1053,8 +1058,8 @@
        "prior_sessions": 13,
        "prior_avg_r": 0.11,
        "prior_exbest_avg_r": 0.048,
-       "week_trades": 20,
-       "week_r": 2.81
+       "week_trades": 34,
+       "week_r": 0.98
       },
       {
        "setup": "CWT14-failbrk-orl-p10-long-WB5",
@@ -1071,8 +1076,8 @@
        "prior_sessions": 8,
        "prior_avg_r": 0.065,
        "prior_exbest_avg_r": 0.01,
-       "week_trades": 12,
-       "week_r": -1.63
+       "week_trades": 17,
+       "week_r": -3.36
       }
      ],
      "rule_changes": "12-10: SEATFILL-1209; 12-09: ROT-B5; 12-07: L3-COPIES, Setup Generator extra batch 2026-12-04, FRIDAY-1204, SEATFILL-1204 +3"
@@ -1083,11 +1088,11 @@
     "total_r": -365.26,
     "green_weeks": 0,
     "avg_week_r": -60.88,
-    "sessions": 32,
+    "sessions": 33,
     "green_days": 11,
-    "total_r_incl_current": -385.83,
-    "t_day": -1.53,
-    "total_r_exbest_day": -425.81
+    "total_r_incl_current": -401.9,
+    "t_day": -1.59,
+    "total_r_exbest_day": -441.88
    }
   },
   "contender": {
@@ -1110,6 +1115,17 @@
    "next_week": "2026-12-14",
    "contenders_now": 0,
    "nearest": [
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "trades": 69,
+     "sessions": 3,
+     "avg_r": 0.886,
+     "exbest_avg_r": 0.342,
+     "best_share": 0.79,
+     "shrunk": 0.211,
+     "day_t": 1.37,
+     "passes": false
+    },
     {
      "setup": "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long",
      "trades": 90,
@@ -1144,25 +1160,14 @@
      "passes": false
     },
     {
-     "setup": "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short",
-     "trades": 10,
-     "sessions": 1,
-     "avg_r": 1.391,
-     "exbest_avg_r": null,
-     "best_share": 1.0,
-     "shrunk": -0.007,
-     "day_t": null,
-     "passes": false
-    },
-    {
      "setup": "MF3-open-flowsell-rsi5hi",
-     "trades": 22,
-     "sessions": 5,
-     "avg_r": 0.626,
-     "exbest_avg_r": 0.753,
-     "best_share": 0.4,
-     "shrunk": -0.007,
-     "day_t": 3.72,
+     "trades": 24,
+     "sessions": 6,
+     "avg_r": 0.627,
+     "exbest_avg_r": 0.735,
+     "best_share": 0.37,
+     "shrunk": 0.0,
+     "day_t": 3.84,
      "passes": false
     }
    ]
