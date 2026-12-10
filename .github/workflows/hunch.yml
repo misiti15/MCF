@@ -7,6 +7,8 @@
 # ticker (one Hunch per ticker + the pooled model), scores the previous guesses, learns, and writes
 #   guesses/<day>.csv, scoreboard.csv, scoreboard.md, state/model.npz (end of day)  on branch mcf-data-hunch.
 # The first day starts from the replay's end state (research/hunch/u200/state/M1_model.npz).
+# HUNCH-V2 (owner 12-09): each guess row also carries the frozen v2 (CMB2) guess, default ON (mcf/hunch/v2.py; repo variable
+# MCF_HUNCH_MODEL=v1 switches back to the online learners only); v2 reads 40 calendar days of 1-min bars on its first fetch.
 #
 # Load: ONE job a trading day (concurrency group `hunch`, never cancelled): the 09:40 ET start runs until the close or until
 # ~5h40m, then exits and dispatches its successor, or the queued hourly standby takes over (restart-safe: each tick recomputes today from the
@@ -37,6 +39,7 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       ALPACA_DATA_FEED: sip
+      MCF_HUNCH_MODEL: ${{ vars.MCF_HUNCH_MODEL || 'v2' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Window check
