@@ -16,6 +16,11 @@ Each trading day (.github/workflows/hunch.yml, one light job, concurrency group 
     16:00. Bars at / after the close are dropped (Alpaca prints after-hours trades until 16:00), the last guessed bar
     is the one closing 9 minutes before the close (as 15:51 on a regular day) and the day completes at close - 6 min,
     so after-hours bars are never guessed, scored, learned or saved into the model.
+HUNCH-V2 (owner 12-09 "make it happen", research/hunch/v2_1209/REPORT.md): by default every guess row also carries
+the v2 guesser (mcf/hunch/v2.py, frozen CMB2 model): p_v2 / guess_v2 / top40_v2 (one of the 40 most confident names of
+that bar) and `model` = the guesser in use ("v2-cmb2", or "v1" with MCF_HUNCH_MODEL=v1 / --model v1). The v1 learners
+(p_pooled / p_own, learned online as before) keep running unchanged next to it, so the two are compared on the same
+live bars. Still no orders, ever.
 Restart-safe: each tick recomputes today from the start-of-day model, so a crash or the 6-hour job hand-over costs
 nothing but the minutes it was down. Live shadow results are labelled as such and kept apart from replay results
 (RESEARCH_RULES 7). Educational only - not financial advice.
@@ -36,11 +41,14 @@ from mcf.data.bars import close_min
 from . import data as D
 from . import learners as Lr
 from . import metrics as M
+from . import v2 as V2
 
 ET = D.TZ
 LAG_S = 35          # seconds after a bar's close before it counts as closed
 GUESS_COLS = ["date", "b", "bar_close", "symbol", "guessed_at", "p_pooled", "guess_pooled", "p_own", "guess_own",
-              "same_last", "mom20", "base_rate"]
+              "same_last", "mom20", "base_rate", "model", "p_v2", "guess_v2", "top40_v2"]
+HIT_COLS = ("guess_pooled", "guess_own", "same_last", "mom20", "base_rate", "guess_v2")
+BOARD = ("pooled", "own", "same_last", "mom20", "base_rate", "v2", "v2_top40")
 DISCLAIMER = "Educational only — not financial advice."
 
 
@@ -129,9 +137,10 @@ def guess_last(day: str, close_for=close_min) -> int:
 
 
 def walk_day(model: dict, panel: pd.DataFrame, day: str, now: pd.Timestamp,
-             close_for=close_min) -> tuple[pd.DataFrame, dict, bool]:
+             close_for=close_min, v2_p: dict | None = None) -> tuple[pd.DataFrame, dict, bool]:
     """Walk today's closed bars from the start-of-day `model` (copied; the input is not changed). The session ends at
     its calendar close (`close_for`): on a half day no bar at / after the close is guessed or learned.
+    `v2_p` = {(symbol, b): p_up} from the v2 guesser (HUNCH-V2; None = v1 only: the v2 columns stay empty).
     Returns (guesses with outcomes so far, the model after the last scored bar, whether the day is complete)."""
     last = guess_last(day, close_for)
     m = _copy_model(model)
@@ -166,11 +175,16 @@ def walk_day(model: dict, panel: pd.DataFrame, day: str, now: pd.Timestamp,
         idx = r["symbol"].map(sidx).to_numpy()
         pp = m["pooled"].proba(X, idx)
         po = m["ticker"].proba(X, idx)
+        syms_b = r["symbol"].to_numpy()
+        pv2 = np.array([v2_p.get((s, b), np.nan) for s in syms_b], float) if v2_p is not None else np.full(len(r), np.nan)
         g = pd.DataFrame({"date": day, "b": b, "bar_close": bar_close(day, b).strftime("%H:%M"),
                           "symbol": r["symbol"].to_numpy(), "p_pooled": pp.round(4), "guess_pooled": (pp > 0.5).astype(int),
                           "p_own": po.round(4), "guess_own": (po > 0.5).astype(int),
                           "same_last": r["same_last"].to_numpy(), "mom20": r["mom20"].to_numpy(),
                           "base_rate": int(m["tot_n"] > 0 and m["yes_n"] / m["tot_n"] > 0.5),
+                          "model": V2.NAME if v2_p is not None else "v1", "p_v2": pv2.round(4),
+                          "guess_v2": np.where(np.isfinite(pv2), (pv2 > 0.5).astype(float), np.nan),
+                          "top40_v2": V2.topk_mask(pv2, np.zeros(len(pv2), int)).astype(int),
                           "_y": r["y"].to_numpy(), "_nf": r["next_filled"].to_numpy()})
         out.append(g)
         pending = (r, X, idx)
@@ -194,11 +208,21 @@ def walk_day(model: dict, panel: pd.DataFrame, day: str, now: pd.Timestamp,
     else:
         yk = np.zeros(0)
     g["outcome"] = yk
-    for c in ("guess_pooled", "guess_own", "same_last", "mom20", "base_rate"):
-        g[f"hit_{c.replace('guess_', '')}"] = np.where(np.isfinite(yk), (g[c].to_numpy(dtype=float) == yk).astype(float), np.nan)
+    _hits(g, yk)
     g = g.drop(columns=["_y", "_nf"])
     complete = bar_close(day, last + 1) + pd.Timedelta(seconds=LAG_S) <= now
     return g, m, complete
+
+
+def _hits(g: pd.DataFrame, yk: np.ndarray) -> None:
+    """hit_<guesser> = 1 / 0 once the outcome is known (NaN before, and NaN where that guesser made no guess)."""
+    for c in HIT_COLS:
+        if c not in g:
+            continue
+        gv = g[c].to_numpy(dtype=float)
+        g[f"hit_{c.replace('guess_', '')}"] = np.where(np.isfinite(yk) & np.isfinite(gv), (gv == yk).astype(float), np.nan)
+    if "top40_v2" in g and "hit_v2" in g:
+        g["hit_v2_top40"] = np.where(g["top40_v2"].fillna(0).to_numpy() == 1, g["hit_v2"].to_numpy(), np.nan)
 
 
 def merge_frozen(old: pd.DataFrame | None, new: pd.DataFrame, now: pd.Timestamp) -> pd.DataFrame:
@@ -215,15 +239,16 @@ def merge_frozen(old: pd.DataFrame | None, new: pd.DataFrame, now: pd.Timestamp)
     if old is None or not len(old):
         return new
     key = ["b", "symbol"]
-    frozen = ["guessed_at", "backfill", "p_pooled", "guess_pooled", "p_own", "guess_own", "same_last", "mom20", "base_rate"]
+    frozen = ["guessed_at", "backfill", "p_pooled", "guess_pooled", "p_own", "guess_own", "same_last", "mom20",
+              "base_rate", "model", "p_v2", "guess_v2", "top40_v2"]
+    frozen = [c for c in frozen if c in old.columns and c in new.columns]  # files written before HUNCH-V2 lack v2
     o = old.set_index(key)
     n = new.set_index(key)
     both = n.index.intersection(o.index)
     n.loc[both, frozen] = o.loc[both, frozen]
     # re-score the frozen guesses against the newest outcome
     yk = n["outcome"].to_numpy(dtype=float)
-    for c in ("guess_pooled", "guess_own", "same_last", "mom20", "base_rate"):
-        n[f"hit_{c.replace('guess_', '')}"] = np.where(np.isfinite(yk), (n[c].to_numpy(dtype=float) == yk).astype(float), np.nan)
+    _hits(n, yk)
     gone = o.index.difference(n.index)  # a guess already written stays in the record even if a recompute drops it
     out = pd.concat([n, o.loc[gone]]).reset_index()
     return out.sort_values(["b", "symbol"]).reset_index(drop=True)
@@ -237,27 +262,32 @@ def scoreboard(state: Path) -> pd.DataFrame:
         s = g[np.isfinite(g["outcome"]) & (g.get("backfill", 0) == 0)] if len(g) else g
         r = {"date": f.stem, "guesses": len(g), "scored": len(s), "backfill": bf,
              "tickers": g["symbol"].nunique() if len(g) else 0}
-        for c in ("pooled", "own", "same_last", "mom20", "base_rate"):
-            r[f"hit_{c}"] = round(float(s[f"hit_{c}"].mean()), 4) if len(s) else np.nan
+        for c in BOARD:
+            col = s[f"hit_{c}"] if f"hit_{c}" in s else pd.Series(dtype=float)
+            r[f"hit_{c}"] = round(float(col.mean()), 4) if col.notna().any() else np.nan
         rows.append(r)
     sb = pd.DataFrame(rows)
     if len(sb):
         sb.to_csv(state / "scoreboard.csv", index=False)
-        tot = {c: np.average(sb[f"hit_{c}"].fillna(0), weights=sb["scored"]) if sb["scored"].sum() else np.nan
-               for c in ("pooled", "own", "same_last", "mom20", "base_rate")}
+        tot = {}
+        for c in BOARD:
+            ok = sb[f"hit_{c}"].notna() & (sb["scored"] > 0)
+            tot[c] = np.average(sb.loc[ok, f"hit_{c}"], weights=sb.loc[ok, "scored"]) if ok.any() else np.nan
         lines = ["# Hunch live shadow scoreboard", "",
                  f"*{DISCLAIMER} Live shadow guesses only — no orders. Metric M1: {M.DESCRIBE['M1']}. Hit rates "
                  "count live guesses only (a guess first written > 1 bar after its bar closed, after a restart, is a "
-                 "backfill and is left out). Replay results are in research/hunch/ and are not mixed in.*", "",
-                 "| day | tickers | scored | pooled | own (per ticker) | same_last | mom20 | base_rate |",
-                 "|---|---|---|---|---|---|---|---|"]
+                 "backfill and is left out). Replay results are in research/hunch/ and are not mixed in. v2 = the "
+                 "HUNCH-V2 guesser (from 2026-12-10, research/hunch/v2_1209/REPORT.md); v2 top-40 = its 40 most "
+                 "confident names per bar only (the all-guesses day weights are used for the totals).*", "",
+                 "| day | tickers | scored | pooled | own (per ticker) | same_last | mom20 | base_rate | v2 | v2 top-40 |",
+                 "|---|---|---|---|---|---|---|---|---|---|"]
         for _, r in sb.iterrows():
             lines.append(f"| {r['date']} | {r['tickers']} | {r['scored']:,} | " + " | ".join(
                 "—" if not np.isfinite(r[f'hit_{c}']) else f"{r[f'hit_{c}'] * 100:.2f}%"
-                for c in ("pooled", "own", "same_last", "mom20", "base_rate")) + " |")
+                for c in BOARD) + " |")
         lines.append(f"| **all** | | {int(sb['scored'].sum()):,} | " + " | ".join(
             f"**{tot[c] * 100:.2f}%**" if np.isfinite(tot[c]) else "—"
-            for c in ("pooled", "own", "same_last", "mom20", "base_rate")) + " |")
+            for c in BOARD) + " |")
         (state / "scoreboard.md").write_text("\n".join(lines) + "\n")
     return sb
 
@@ -323,8 +353,35 @@ def push(state: Path, msg: str, branch: str = "mcf-data-hunch") -> None:
     print("  push failed (will retry next save)", flush=True)
 
 
+def use_v2(choice: str | None = None) -> bool:
+    """HUNCH-V2 switch: --model / MCF_HUNCH_MODEL = v2 (default) or v1 (the online learners only)."""
+    return (choice or os.environ.get("MCF_HUNCH_MODEL") or "v2").strip().lower() != "v1"
+
+
+class V2Guesser:
+    """Per-day cache of v2 guesses {(symbol, b): p_up}: a bar's guess is computed once, after it has closed."""
+
+    def __init__(self, model: V2.Model):
+        self.model = model
+        self.p: dict = {}
+
+    def update(self, panel: pd.DataFrame, bars: "Bars", day: str, now: pd.Timestamp, close_for=close_min) -> dict:
+        last = guess_last(day, close_for)
+        closed = {b for b in range(D.GUESS_FIRST, last + 1) if bar_close(day, b) + pd.Timedelta(seconds=LAG_S) <= now}
+        t = panel[(panel["date"].astype(str) == day) & panel["b"].isin(closed) & (panel["filled"] == 0)
+                  & (panel["warmup"] == 0) & np.isfinite(panel["atr"].to_numpy())]
+        todo = t[[(s, b) not in self.p for s, b in zip(t["symbol"], t["b"])]]
+        if len(todo):
+            m1 = {s: bars.data.get(s) for s in self.model.symbols if bars.data.get(s) is not None}
+            m1 = {s: m[m.index < now.normalize() + pd.Timedelta(days=1)] for s, m in m1.items()}
+            b3 = V2.panel_bars3(m1, close_for)
+            p = V2.predict(self.model, b3, m1, todo)
+            self.p.update({(s, int(b)): float(v) for s, b, v in zip(todo["symbol"], todo["b"], p)})
+        return self.p
+
+
 def run_live(state: Path, seed: Path | None, do_push: bool = False, max_minutes: float = 340, bars: Bars | None = None,
-             clock=None, sleep=time.sleep) -> str:
+             clock=None, sleep=time.sleep, model_choice: str | None = None) -> str:
     """The shadow loop for one trading day. Returns why it stopped."""
     clock = clock or (lambda: pd.Timestamp.now(tz=ET))
     t0 = clock()
@@ -342,7 +399,23 @@ def run_live(state: Path, seed: Path | None, do_push: bool = False, max_minutes:
         return f"day {day} already finalized"
     model = extend_model(model, D.ALL_FEATURES)
     caught = False
-    bars = bars or Bars(model["symbols"])
+    v2g = None
+    if use_v2(model_choice):
+        try:
+            v2m = V2.load()
+            v2g = V2Guesser(v2m) if v2m is not None else None
+        except Exception as e:  # a broken v2 file never stops the v1 shadow
+            print(f"  v2 model not loaded ({type(e).__name__}: {e}); v1 only", flush=True)
+        if v2g is None:
+            print("  v2 model file missing: v1 only", flush=True)
+    syms_all = list(dict.fromkeys(list(model["symbols"]) + (v2g.model.symbols if v2g else [])))
+    bars = bars or Bars(syms_all)
+    days_back = V2.HISTORY_DAYS if v2g else 7
+    v1_from = t0.normalize() - pd.Timedelta(days=7)  # v1's panel keeps its 7-day window (unchanged by v2's history)
+
+    def v1_loader(s):
+        m = bars.loader(s)
+        return m[m.index >= v1_from] if m is not None else None
     gpath = state / "guesses" / f"{day}.csv"
     gpath.parent.mkdir(parents=True, exist_ok=True)
     tick = 0
@@ -355,19 +428,25 @@ def run_live(state: Path, seed: Path | None, do_push: bool = False, max_minutes:
         if now < first_close:
             sleep(min(60.0, (first_close - now).total_seconds()))
             continue
-        bars.refresh(now)
+        bars.refresh(now, days_back=days_back)
         spy = bars.data.get("SPY")
         if (spy is None or not (spy.index.strftime("%Y-%m-%d") == day).any()) and now.hour * 60 + now.minute > 10 * 60 + 15:
             return "no SPY bars today after 10:15 ET (market holiday?)"
         syms = [s for s in model["symbols"] if s in bars.data]
-        panel = D.build_panel(syms, loader=bars.loader, close_for=close_min)   # half days end at the calendar close
+        panel = D.build_panel(syms, loader=v1_loader, close_for=close_min)   # half days end at the calendar close
         if not caught:  # a missed day (job died before the close) is learned before today's first guess
             model, missed = catch_up(model, panel, day)
             caught = True
             for d in missed:
                 save_model(model, state / "state" / f"model_{d}.npz", d)
                 print(f"  caught up {d}: learned the missed session before today", flush=True)
-        g, m_after, complete = walk_day(model, panel, day, now)
+        v2_p = None
+        if v2g is not None:
+            try:
+                v2_p = v2g.update(panel, bars, day, now)
+            except Exception as e:  # v2 trouble never stops the v1 shadow; the row says model "v1"
+                print(f"  v2 guess failed ({type(e).__name__}: {e}); v1 only this tick", flush=True)
+        g, m_after, complete = walk_day(model, panel, day, now, v2_p=v2_p)
         old = pd.read_csv(gpath) if gpath.exists() else None
         g = merge_frozen(old, g, now)
         g.to_csv(gpath, index=False)
@@ -376,7 +455,8 @@ def run_live(state: Path, seed: Path | None, do_push: bool = False, max_minutes:
         sc = g[np.isfinite(g["outcome"])]
         print(f"  {now:%H:%M:%S} guesses {len(g)} scored {len(sc)} hit pooled "
               f"{sc['hit_pooled'].mean() if len(sc) else float('nan'):.4f} own "
-              f"{sc['hit_own'].mean() if len(sc) else float('nan'):.4f}", flush=True)
+              f"{sc['hit_own'].mean() if len(sc) else float('nan'):.4f} v2 "
+              f"{sc['hit_v2'].mean() if len(sc) and 'hit_v2' in sc else float('nan'):.4f}", flush=True)
         if complete:
             save_model(m_after, mp, day)
             save_model(m_after, state / "state" / f"model_{day}.npz", day)

@@ -97,7 +97,7 @@ def cmd_live(args):
         from .live import run_live
 
         why = run_live(Path(args.state_dir), Path(args.seed) if args.seed else None, do_push=args.push,
-                       max_minutes=args.max_minutes)
+                       max_minutes=args.max_minutes, model_choice=args.model)
         print(f"Hunch shadow stopped: {why}. No orders were placed. Educational only - not financial advice.")
         return
     panel = D.build_panel(D.UNIVERSE[:3], cache=args.cache)  # light: the three index ETFs
@@ -142,6 +142,9 @@ def main(argv=None):
     lv.add_argument("--seed", default=None, help="start model when state/model.npz is missing (replay output)")
     lv.add_argument("--push", action="store_true", help="commit + push the state dir to mcf-data-hunch as it goes")
     lv.add_argument("--max-minutes", type=float, default=340, help="hand over to the next queued run after this")
+    lv.add_argument("--model", choices=["v2", "v1"], default=None,
+                    help="Hunch's own guesser: v2 = HUNCH-V2 CMB2 (default; env MCF_HUNCH_MODEL) or v1 = online "
+                         "learners only. Both are research guesses: no orders, ever")
     lv.set_defaults(fn=cmd_live)
     sc = sub.add_parser("scale", help="write research/hunch/SCALE.md from the 20 / 100 / 200 replays")
     sc.add_argument("--out", default=str(D.ROOT / "research" / "hunch"))
