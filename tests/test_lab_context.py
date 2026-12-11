@@ -378,10 +378,13 @@ def test_st7q_and_ns3v1_configured(monkeypatch):
     monkeypatch.setenv("MCF_ACCOUNT", "testing2")
     cfg = load_config()
     st = {s.name: s for s in build_strategies(cfg)}
-    v1 = st["NS3V1-am-widestop-short"]
-    assert v1.side == -1 and v1.geom == "t05s1" and v1.r_atr_frac == 0.5 and v1.window == [950, 1130]
-    assert v1.refire and v1.refire_cooldown == 1 and v1.min_adv == 95000000
+    # RETIRE-R3 (Friday review 2026-12-11, from session 2026-12-14): NS3V1 retired - block kept, off, out of the order
+    assert "NS3V1-am-widestop-short" not in st
+    b1 = t2["strategies"]["NS3V1-am-widestop-short"]
+    assert not b1["enabled"] and b1["retired"]["code"] == "RETIRE-R3"
+    assert b1["module"].endswith("NS3V1-am-widestop-short.py") and b1["r_atr_frac"] == 0.5
     o2 = cfg["live"]["setup_order"]
     assert "NS3-failed-vwap-reclaim-short-FD" not in o2   # moved to the Graveyard 2026-11-01 (owner DM-NS3)
+    assert "NS3V1-am-widestop-short" not in o2   # retired 2026-12-11 (RETIRE-R3)
     g = twin_groups(cfg)
     assert twin_key("NS3V1-am-widestop-short", g) == twin_key("NS3-failed-vwap-reclaim-short-FD", g) == "group:NS3-T2"
