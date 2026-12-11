@@ -4,7 +4,7 @@
 
 Every setup / strategy idea lives here until it passes the pre-declared gates (see mcf/research/backlog.py) or is parked. Costs are always in; holdouts are scored once; parked ideas stay listed and are re-tested at the biweekly parked review (PARK1, owner 2026-11-03).
 
-Total ideas: 1275 · coded: 181 · parked: 524 · holdout failed: 23 · configurations tried (all lineages): 32920573
+Total ideas: 1277 · coded: 182 · parked: 525 · holdout failed: 23 · configurations tried (all lineages): 32920574
 
 A failed idea is reworked (parameter neighbourhood, swapped indicator lengths, one condition added or removed, paired tweaks) before it is dropped; reworked versions may be scored on the locked holdouts again, with a higher bar for each extra look (t >= 1.0 / 1.5 / 2.0 / 2.5, max 4 per lineage); a pass on a re-look goes to paper as probation and is confirmed or retired on forward data.
 
@@ -704,6 +704,7 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | idea | mh-1209-ld5 | LD5 FOMC afternoon: follow or fade the 14:00-14:30 move on FOMC days | Move Hunt swarm 2026-12-10 (owner 12-09; research/movehunt_1209/REPORT.md) | – | – | – | – | – | – |
 | idea | nightly-1210-spyup-gate-0950-fade | SPY-up-gated opening longs vs SPY's place in its 09:30-09:50 range: do longs gated on 'SPY up > X%' that fire at 09:50-10:15 lose when SPY at 09:50 is already falling back from its 09:30-09:50 high, across every SPY/QQQ-up-gated long family | nightly learning loop 2026-12-10 (all 10 accounts' live journals, signals and what-if runs, LR8 R after costs; SPY 1-min bars) | – | – | – | – | – | – |
 | idea | nightly-1210-hold-exit-trend-day-share | Hold-to-close exits and trend-day concentration: do '-hold' / '-holdtr' GEN setups earn most of their live R on 1-2 one-way index days (best-day share, avg R w/o top 2 days) compared with their t1s1 / t05s1 siblings, so their candidate-card rank overstates a repeatable edge | nightly learning loop 2026-12-10 (all 10 accounts' live journals, signals and what-if runs, LR8 R after costs; SPY 1-min bars) | – | – | – | – | – | – |
+| idea | nightly-1211-index-extension-from-0950 | Entries vs SPY's extension above / below its 09:50 price: do new longs lose and new shorts win once SPY is already >= +0.4% above its 09:50 level (and the mirror on down-extensions), per setup family, on the live record and the 2-year replay | nightly learning loop 2026-12-11 (all 10 accounts' live journals run 1, LR8 R after costs; SPY / QQQ / IWM 1-min SIP bars) | – | – | – | – | – | – |
 | holdout_failed | obos-levels | Overbought/oversold at PDH/PDL/HOD/round numbers | layered swarm | – | – | – | – | – | – |
 | holdout_failed | trend-pullback | Dips/rips within a trend (3 variants) | layered swarm | – | – | – | – | – | – |
 | holdout_failed | win-geometry | High-win-rate geometry search | layered swarm | – | – | – | – | – | – |
@@ -1251,6 +1252,7 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | parked | mh-1209-se2 | SE-2 DIST2 short: second-day distribution breakdown below prior-day low after a heavy-volume weak close | Move Hunt swarm 2026-12-10 (owner 12-09; research/movehunt_1209/REPORT.md) | – | – | – | – | – | – |
 | parked | mh-1209-se3 | SE-3 MOMUNWIND short: crowded-momentum de-grossing day, crowded names below VWAP | Move Hunt swarm 2026-12-10 (owner 12-09; research/movehunt_1209/REPORT.md) | – | – | – | – | – | – |
 | parked | mh-1209-se4 | SE-4 VOLSHOCK short: VXX up >=2% and SPY down, high-ATR names at session low below VWAP | Move Hunt swarm 2026-12-10 (owner 12-09; research/movehunt_1209/REPORT.md) | – | – | – | – | – | – |
+| parked | bdi-1210-secgap-reject-short | SECGAP-REJECT-SHORT: short a relative gap-down (<= -0.75% vs SPY's gap) whose 09:50 bounce (fromOpen >= +0.30) fails back below the open (fromOpen <= -0.10, 09:55-11:00) when >= 3 same-sector peers also gapped down relatively (ETB shorts, t1s1) | BDI daily 2026-12-10 (research/bdi/1210/NOTES.md; Move Hunt: insurers RGA / PRU / MET / MFC / EQH / CRBG / LPLA and energy CHRD / PR / SU / APA fell 1.1-1.8 ATR 09:35-11:27 after gapping down with peers and bouncing at the open; capture 1 of 50) | – | – | – | – | – | – |
 | retired | t2-orb15 | 15-min ORB, 5-min close trigger, 50% OR target | tradethatswing blog (web sweep) | – | – | – | – | – | – |
 | retired | t3-rvol-cons | Relative-volume breakout from 5-min consolidation | tradingsim (web sweep) | – | – | – | – | – | – |
 | retired | t5-inside-bar | 5-min inside-bar breakout | r/algotrading 1sromc0 (snippet) | – | – | – | – | – | – |
