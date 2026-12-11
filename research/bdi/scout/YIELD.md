@@ -22,6 +22,7 @@ One row per run. "Tested" / "qualified" count ideas from that run that were back
 | 2026-12-08 | 9 of 9 tried (not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES) | ~210 + 5 web searches | 2 | 1 | 0 | MAC10 fail 0/4 (4 configs; the 10:00 release move reverses, worse than non-release days); MAC10F post-hoc fade idea (forward only) |
 | 2026-12-09 | 9 of 9 tried (light scan; not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES) | ~169 + 5 web searches | 0 | 0 | 0 | light run — test step skipped (usage tight after the 12-09 deep dive); no new mechanism (Tradr 12-02 launches noted for the inverse/leveraged mapping) |
 | 2026-12-10 | 9 of 9 tried (light scan; not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES) | ~182 + 4 web searches | 0 | 0 | 0 | light run — test step skipped (usage tight after today's three large swarms + nightly work; no 2-year bar cache in this container); no new mechanism (range-position-at-10:30, opening-volume-ratio, same-half-hour and overnight-reversal readings all already in the backlog) |
+| 2026-12-11 | 9 of 9 tried (light scan; not Monday: SSRN, HN search, SEC/FINRA direct, ETF-issuer pages skipped; Reddit awaits REDDIT-YES) | ~177 + 3 web searches | 0 | 0 | 0 | light run — test step skipped (usage tight after the nightly loop, forward logs, consultant, BDI and seat fill; no 2-year bar cache in this container); no new mechanism (sector-rotation search found only multi-week commentary) |
 
 **Evaluation 2026-11-20:** 2 runs logged; 3 new testable ideas, 0 qualified. The scale-back rule (last 10 runs: < 3 new testable ideas AND none qualified) cannot trigger yet (needs 10 runs) and the idea count is already at 3. No decision.
 
@@ -52,3 +53,5 @@ One row per run. "Tested" / "qualified" count ideas from that run that were back
 **Evaluation 2026-12-09:** last 10 runs (11-26 .. 12-09): 19 new testable ideas, 0 qualified. The scale-back rule (< 3 new testable ideas AND none qualified) does not trigger. No decision.
 
 **Evaluation 2026-12-10:** last 10 runs (11-27 .. 12-10): 17 new testable ideas, 0 qualified. The scale-back rule (< 3 new testable ideas AND none qualified) does not trigger. No decision.
+
+**Evaluation 2026-12-11:** last 10 runs (11-30 .. 12-11): 14 new testable ideas, 0 qualified. The scale-back rule (< 3 new testable ideas AND none qualified) does not trigger. No decision (the last three runs added 0; watch).
