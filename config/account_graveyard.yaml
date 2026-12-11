@@ -118,7 +118,6 @@ live:
     - CWT05-flush-m05-v3-long   # 119 live trades, -17.3R (moved from Testing F 2026-11-21, QA-EXIT2; from session 2026-11-23)
     - GEN-261027-06-ORBfailUp-BarsSinceLODle5-MID-BRoplt0p35-holdtr-long   # 205 live trades, -135.1R (moved from Testing C 2026-11-21, QA-EXIT2; from session 2026-11-23)
     - CWT13-vwapstretch-z075-long   # 82 live trades, -38.5R (moved from Testing B 2026-11-25, GYH V1 Graveyard floor; from session 2026-11-27)
-    - GEN-261019-04-EMAdChgge0p15-RSI14le22-MID-BRoplt0p5-t1s1-long   # 261 live trades, -74.0R (moved from Setup Generator 2026-11-25, GYH V1 Graveyard floor; from session 2026-11-27)
     - GEN-261023-04-EMAdChglem0p028-PDHdistle0p074-EMAdifflem0p46-PM-QQQltm0p6-t1s1-long   # 71 live trades, -25.6R (moved from Testing B 2026-11-25, GYH V1 Graveyard floor; from session 2026-11-27)
     - GEN-261026-02-VolRatioge2-SMA20dlem0p58-BarsSinceLODle1-LATE-BRoplt0p35-t1s1-long   # 74 live trades, -37.4R (moved from Testing D 2026-11-25, GYH V1 Graveyard floor; from session 2026-11-27)
     - GEN-261026-06-NewLOD-SMA20slopelem0p28-LATE-SPYltm0p25-t1s1-long   # 96 live trades, -26.8R (moved from Testing C 2026-11-25, GYH V1 Graveyard floor; from session 2026-11-27)
@@ -148,6 +147,8 @@ live:
     - NM-ETF-late-dip-di-long-WB4   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 51 tr, 11/15 traded/active days, -13.6R, avg -0.266, shrunk -0.191, w/o best day -0.419, last-5 -0.127); appended last
     - RW7-gapdn-bounce-early-short-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 229 tr, 12/15 traded/active days, -38.9R, avg -0.170, shrunk -0.156, w/o best day -0.237, last-5 -0.340); appended last
     - MF2-open-rsimidhi-flowsell-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 48 tr, 11/15 traded/active days, -37.5R, avg -0.782, shrunk -0.552, w/o best day -0.825, last-5 -0.498); appended last
+    - CWT14-failbrk-pdl-p10-lowvol-long-WB3   # moved in 2026-12-11 (FOOTRACE-EXIT, Friday review; from Testing H; live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 258 tr, 18 active days, -34.8R, avg -0.135, w/o best day -0.242, w/o top 2 -0.270, day t -2.62); appended last
+    - orb20_a   # moved in 2026-12-11 (FOOTRACE-EXIT, Friday review; from Testing G; live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 59 tr, 47 active days, -10.0R, avg -0.170, w/o best day -0.273, w/o top 2 -0.355, day t -1.55); appended last
 strategies:
   # ---- from Testing 2 (there since 2026-10-20, moved from Testing 1)
   heat_fade_long:   # ex-primary "Midday Gap-Up Dip Buy" (default.yaml block, enabled here)
@@ -2594,7 +2595,8 @@ strategies:
     tags: [graveyard, "moved from Testing B 2026-11-25 (GYH V1)"]
   GEN-261019-04-EMAdChgge0p15-RSI14le22-MID-BRoplt0p5-t1s1-long:
     # moved to Graveyard from Setup Generator 2026-11-25 after the close (owner GYH V1, Graveyard floor; from session 2026-11-27). Live record to 11-25 (all accounts, run 1, LR8 R after costs, identical signals once): 261 trades, 28 active days, -74.0R, avg -0.284R, shrunk -0.264, w/o best day -0.446R, last-5 avg -0.536R
-    enabled: true
+    retired: {from: "2026-12-14", code: RETIRE-R3, reason: "whole live record to 12-11: 20 sessions, 295 trades, avg R w/o best day -0.41 (<= -0.10), last-10-session R -85.4 (<= 0)"}
+    enabled: false   # RETIRED 2026-12-11 after the close (owner RETIRE-R3, Friday review; from session 2026-12-14): terminal, record kept, never deleted
     type: lab
     module: research/generator/modules/GEN-261019-04-emadchg-hi-mid-long.py
     context:
@@ -4125,5 +4127,35 @@ strategies:
     - moved from Testing H 2026-12-08 (ROT-B5 Graveyard floor)
     - workbench
     - parent:MF2-open-rsimidhi-flowsell-FD
+  CWT14-failbrk-pdl-p10-lowvol-long-WB3:   # moved from Testing H 2026-12-11 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-14
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing H (merged). live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 258 tr, 18 active days, -34.8R, avg -0.135, w/o best day -0.242, w/o top 2 -0.270, day t -2.62
+    type: lab
+    module: research/workbench/CWT14-failbrk-pdl-p10-lowvol-long/modules/CWT14-failbrk-pdl-p10-lowvol-long-WB3.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    live_scale_out: false
+    tags:
+    - graveyard
+    - moved from Testing H 2026-12-11 (FOOTRACE-EXIT)
+    - workbench
+    - parent:CWT14-failbrk-pdl-p10-lowvol-long
+  orb20_a:   # moved from Testing G 2026-12-11 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-14
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing G (merged). live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 59 tr, 47 active days, -10.0R, avg -0.170, w/o best day -0.273, w/o top 2 -0.355, day t -1.55
+    class: orb20
+    variant: A
+    min_rvol: 1.5
+    top_n: 20
+    entry_until: '11:30'
+    scale_out_r: null
+    former_primary:
+      demoted: '2026-10-11'
+      first_testing_session: '2026-10-12'
+      review_after_sessions: 10
+    tags:
+    - graveyard
+    - moved from Testing G 2026-12-11 (FOOTRACE-EXIT)
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []

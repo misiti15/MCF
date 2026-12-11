@@ -14,8 +14,10 @@ from mcf.strategies.research_setups import ORB20
 ROOT = Path(__file__).resolve().parents[1]
 TESTING = ["testing2", "explore1", "livelab", "testingd", "testinge", "testingf"]
 # ARENA-MAP (owner 2026-12-01, from 2026-12-02): four copies moved to Testing H (primary) / Testing G (testing), still apart
-# from their parents; MF2-WB3 then left Testing H for the Graveyard (ROT-B5 Graveyard floor, from 2026-12-09)
-ARENA_MAP = {"MF2-open-rsimidhi-flowsell-FD-WB3": "graveyard", "CWT14-failbrk-pdl-p10-lowvol-long-WB3": "primary",
+# from their parents; MF2-WB3 then left Testing H for the Graveyard (ROT-B5 Graveyard floor, from 2026-12-09) and
+# CWT14-failbrk-pdl-p10-lowvol-long-WB3 followed (FOOTRACE-EXIT, Friday review 12-11, from 2026-12-14)
+ARENA_MAP = {"MF2-open-rsimidhi-flowsell-FD-WB3": "graveyard", "CWT14-failbrk-pdl-p10-lowvol-long-WB3": "graveyard",   # Friday review 12-11 (FOOTRACE-EXIT): H -> Graveyard
+            
              "ST7-rsi50dn-long-pm-t1s1-FD-WB1": "testing", "NM-RWN5-ns3-mon-weakrs-short-WB3": "testing"}
 COPIES = {   # copy -> (account, parent); RW3 / RW5 WB3 replaced by their WB4 (owner "SPYEXIT build yes" 2026-11-16)
     "MF2-open-rsimidhi-flowsell-FD-WB3": ("testing2", "MF2-open-rsimidhi-flowsell-FD"),

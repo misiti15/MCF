@@ -71,7 +71,6 @@ live:
     - GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short   # 5 traded sessions / 10 trades
     - GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short   # 6 traded sessions / 15 trades
     - NM-MF3-qqqdn-gapdn-FD   # 7 traded sessions / 35 trades
-    - NS3V1-am-widestop-short   # 9 traded sessions / 56 trades
     - NM-AR-AM-gapdown-capitulation-long   # 12 traded sessions / 64 trades
     - ULT-07-pm-volatile-dip-long   # NEW 2026-11-20 ultimate_1119 (Tier B); moved from Testing F 2026-11-19 BATCH trim, siblings apart from ULT-14; appended last so existing setups keep their priority
     - GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 24 tr, 5/21 traded/active days, -2.9R, avg -0.122, w/o best day -0.178); appended last
@@ -477,7 +476,8 @@ strategies:
   # (refire + 3 lots): train 868 +0.044R / valid 1,402 +0.058R; ~5.3/day; Bull -0.037 / Bear +0.200 / Choppy +0.092 /
   # Quiet -0.014. Module parity 2,297/2,297 (research/bdi/ns3var1022/verify_module.json).
   NS3V1-am-widestop-short:
-    enabled: true
+    retired: {from: "2026-12-14", code: RETIRE-R3, reason: "whole live record to 12-11: 21 sessions, 267 trades, avg R w/o best day -0.224 (<= -0.10), last-10-session R -10.3 (<= 0)"}
+    enabled: false   # RETIRED 2026-12-11 after the close (owner RETIRE-R3, Friday review; from session 2026-12-14): terminal, record kept, never deleted
     type: lab
     module: research/bdi/ns3var1022/modules/NS3V1-am-widestop-short.py
     r_atr_frac: 0.5
