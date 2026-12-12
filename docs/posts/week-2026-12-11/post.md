@@ -33,7 +33,7 @@ See previous posts for the basics. Short version:
 - **Big-move hunt:** 20 setups, 0 survived. We can spot who will move big by 09:50 (earnings days about 12x), but not which way.
 - **Nightly new ideas:** 5 tested, 0 passed. Three just came down to which way the market went that day.
 - **Hold-till-close setups:** 52 checked. Together +74R on the 9 strong trend days, -716R on all other days.
-- **One pass:** a new next-minute guesser beat the old one on 20 unseen days (52.1% vs 50.8%). It only guesses; it never trades.
+- **One pass:** a new next-minute guesser beat the old one on 20 unseen days (52.1% vs 50.8%). Small edge, not proven yet, so it only guesses and never trades.
 - **Open seats:** 17 free in Testing A and C, 0 filled. Nothing passed, so nothing got seated.
 
 **What changes Monday (12-14):**
