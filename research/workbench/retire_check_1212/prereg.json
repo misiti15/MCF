@@ -1,0 +1,126 @@
+{
+ "CWT13-vwapstretch-z075-long": {
+  "role": "retire-check",
+  "fit_last": "2026-11-18",
+  "proven": false,
+  "parent_fit": {
+   "n": 104,
+   "days": 21,
+   "avg": -0.0189,
+   "total": -1.97,
+   "wo": -0.0872,
+   "worst": -4.29,
+   "win": 0.5,
+   "best_share": null
+  },
+  "n_configs": 24,
+  "copies": [
+   {
+    "id": "CWT13-vwapstretch-z075-long-WB1",
+    "pid": "G-win-early90",
+    "text": "window ends 90 min earlier (1330)",
+    "spec": {
+     "parent": "CWT13-vwapstretch-z075-long",
+     "window": [
+      950,
+      1330
+     ]
+    },
+    "fit": {
+     "n": 75,
+     "days": 18,
+     "avg": 0.1071,
+     "total": 8.03,
+     "wo": 0.0677,
+     "worst": -3.62,
+     "win": 0.573,
+     "best_share": 0.54
+    },
+    "parts": [
+     "G-win-early90"
+    ],
+    "display_name": "Stretched Below VWAP Bounce (far) \u2014 WB1: window ends 90 min earlier (1330)"
+   },
+   {
+    "id": "CWT13-vwapstretch-z075-long-WB2",
+    "pid": "G-spy-noadverse",
+    "text": "skip strongly adverse tape: SPY from open not >= 0.3% against the trade",
+    "spec": {
+     "parent": "CWT13-vwapstretch-z075-long",
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       -0.3
+      ]
+     ]
+    },
+    "fit": {
+     "n": 58,
+     "days": 17,
+     "avg": 0.1086,
+     "total": 6.3,
+     "wo": 0.0278,
+     "worst": -2.13,
+     "win": 0.552,
+     "best_share": 0.84
+    },
+    "parts": [
+     "G-spy-noadverse"
+    ],
+    "display_name": "Stretched Below VWAP Bounce (far) \u2014 WB2: skip strongly adverse tape: SPY from open not >= 0.3% against the trade"
+   }
+  ],
+  "name": "Stretched Below VWAP Bounce (far)"
+ },
+ "ST4-emadn-long-am-t1s05-FD": {
+  "role": "retire-check",
+  "fit_last": "2026-11-13",
+  "proven": false,
+  "parent_fit": {
+   "n": 48,
+   "days": 19,
+   "avg": -0.0133,
+   "total": -0.64,
+   "wo": -0.1207,
+   "worst": -3.21,
+   "win": 0.396,
+   "best_share": null
+  },
+  "n_configs": 21,
+  "copies": [
+   {
+    "id": "ST4-emadn-long-am-t1s05-FD-WB4",
+    "pid": "G-notmon",
+    "text": "no Monday entries",
+    "spec": {
+     "parent": "ST4-emadn-long-am-t1s05-FD",
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "fit": {
+     "n": 40,
+     "days": 16,
+     "avg": 0.1122,
+     "total": 4.49,
+     "wo": -0.0051,
+     "worst": -3.21,
+     "win": 0.45,
+     "best_share": 1.04
+    },
+    "parts": [
+     "G-notmon"
+    ],
+    "display_name": "EMA Cross-Down Dip Buy (all day) \u2014 WB4: no Monday entries"
+   }
+  ],
+  "name": "EMA Cross-Down Dip Buy (all day)"
+ }
+}
