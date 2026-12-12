@@ -1,0 +1,257 @@
+{
+ "GEN-261019-03-Ret15mATRlem0p12-FromOpenATRlem0p34-SMA20slopege0p29-PM-BRoplt0p5-t05s1-long": {
+  "role": "promise",
+  "fit_last": "2026-11-17",
+  "proven": false,
+  "parent_fit": {
+   "n": 61,
+   "days": 11,
+   "avg": 0.0546,
+   "total": 3.33,
+   "wo": -0.027,
+   "worst": -3.76,
+   "win": 0.689,
+   "best_share": 1.27
+  },
+  "n_configs": 30,
+  "copies": [
+   {
+    "id": "GEN-261019-03-Ret15mATRlem0p12-FromOpenATRlem0p34-SMA20slopege0p29-PM-BRoplt0p5-t05s1-long-WB1",
+    "pid": "G-breadth_open-0.10",
+    "text": "tighten breadth_open < 0.5 -> 0.4 (0.10)",
+    "spec": {
+     "parent": "GEN-261019-03-Ret15mATRlem0p12-FromOpenATRlem0p34-SMA20slopege0p29-PM-BRoplt0p5-t05s1-long",
+     "gates": [
+      [
+       "breadth_open",
+       "<",
+       0.4
+      ]
+     ]
+    },
+    "fit": {
+     "n": 48,
+     "days": 5,
+     "avg": 0.1675,
+     "total": 8.04,
+     "wo": 0.1911,
+     "worst": -0.24,
+     "win": 0.75,
+     "best_share": 0.52
+    },
+    "parts": [
+     "G-breadth_open-0.10"
+    ],
+    "display_name": "Generated: PM Sharp-Drop Buy (in uptrend) \u2014 WB1: tighten breadth_open < 0.5 -> 0.4 (0.10)"
+   },
+   {
+    "id": "GEN-261019-03-Ret15mATRlem0p12-FromOpenATRlem0p34-SMA20slopege0p29-PM-BRoplt0p5-t05s1-long-WB2",
+    "pid": "G-ret3_atr-20%",
+    "text": "tighten ret3_atr <= -0.12 -> -0.144 (20%)",
+    "spec": {
+     "parent": "GEN-261019-03-Ret15mATRlem0p12-FromOpenATRlem0p34-SMA20slopege0p29-PM-BRoplt0p5-t05s1-long",
+     "gates": [
+      [
+       "ret3_atr",
+       "<=",
+       -0.144
+      ]
+     ]
+    },
+    "fit": {
+     "n": 46,
+     "days": 11,
+     "avg": 0.1712,
+     "total": 7.88,
+     "wo": 0.097,
+     "worst": -1.12,
+     "win": 0.804,
+     "best_share": 0.69
+    },
+    "parts": [
+     "G-ret3_atr-20%"
+    ],
+    "display_name": "Generated: PM Sharp-Drop Buy (in uptrend) \u2014 WB2: tighten ret3_atr <= -0.12 -> -0.144 (20%)"
+   }
+  ],
+  "name": "Generated: PM Sharp-Drop Buy (in uptrend)"
+ },
+ "NM-ETF-late-dip-di-long-WB4": {
+  "role": "promise",
+  "fit_last": "2026-11-30",
+  "proven": false,
+  "parent_fit": {
+   "n": 43,
+   "days": 7,
+   "avg": -0.2966,
+   "total": -12.75,
+   "wo": -0.483,
+   "worst": -15.93,
+   "win": 0.395,
+   "best_share": null
+  },
+  "n_configs": 30,
+  "copies": [
+   {
+    "id": "NM-ETF-late-dip-di-long-WB4-WB1",
+    "pid": "G-vwap-other",
+    "text": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "spec": {
+     "parent": "NM-ETF-late-dip-di-long-WB4",
+     "gates": [
+      [
+       "vwap_atr",
+       ">",
+       0.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 19,
+     "days": 5,
+     "avg": 0.1932,
+     "total": 3.67,
+     "wo": 0.0926,
+     "worst": -0.37,
+     "win": 0.737,
+     "best_share": 0.65
+    },
+    "parts": [
+     "G-vwap-other"
+    ],
+    "display_name": "Late-Day ETF Dip Buy \u2014 WB4 \u2014 WB1: entry on the trade side of VWAP (short below VWAP; long above)"
+   },
+   {
+    "id": "NM-ETF-late-dip-di-long-WB4-WB2",
+    "pid": "G-spy-noadverse",
+    "text": "skip strongly adverse tape: SPY from open not >= 0.3% against the trade",
+    "spec": {
+     "parent": "NM-ETF-late-dip-di-long-WB4",
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       -0.3
+      ]
+     ]
+    },
+    "fit": {
+     "n": 23,
+     "days": 5,
+     "avg": 0.1962,
+     "total": 4.51,
+     "wo": 0.0601,
+     "worst": 0.04,
+     "win": 0.739,
+     "best_share": 0.81
+    },
+    "parts": [
+     "G-spy-noadverse"
+    ],
+    "display_name": "Late-Day ETF Dip Buy \u2014 WB4 \u2014 WB2: skip strongly adverse tape: SPY from open not >= 0.3% against the trade"
+   }
+  ],
+  "name": "Late-Day ETF Dip Buy \u2014 WB4"
+ },
+ "GEN-261027-02-NewLOD-RSI14le35-Gapge2-PM-SPYup-holdtr-long": {
+  "role": "archive",
+  "fit_last": "2026-11-25",
+  "proven": false,
+  "parent_fit": {
+   "n": 31,
+   "days": 7,
+   "avg": -0.3444,
+   "total": -10.68,
+   "wo": -0.3544,
+   "worst": -7.11,
+   "win": 0.194,
+   "best_share": null
+  },
+  "n_configs": 28,
+  "copies": [
+   {
+    "id": "GEN-261027-02-NewLOD-RSI14le35-Gapge2-PM-SPYup-holdtr-long-WB1",
+    "pid": "G-ext-fo",
+    "text": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "spec": {
+     "parent": "GEN-261027-02-NewLOD-RSI14le35-Gapge2-PM-SPYup-holdtr-long",
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<=",
+       -0.5
+      ]
+     ]
+    },
+    "fit": {
+     "n": 13,
+     "days": 6,
+     "avg": -0.2013,
+     "total": -2.62,
+     "wo": -0.3094,
+     "worst": -1.55,
+     "win": 0.385,
+     "best_share": null
+    },
+    "parts": [
+     "G-ext-fo"
+    ],
+    "display_name": "Generated: PM Gap-Up New-Low Buy (SPY up) \u2014 WB1: stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)"
+   },
+   {
+    "id": "GEN-261027-02-NewLOD-RSI14le35-Gapge2-PM-SPYup-holdtr-long-WB2",
+    "pid": "G-win-late",
+    "text": "window starts 30 min later (1330)",
+    "spec": {
+     "parent": "GEN-261027-02-NewLOD-RSI14le35-Gapge2-PM-SPYup-holdtr-long",
+     "window": [
+      1330,
+      1500
+     ]
+    },
+    "fit": {
+     "n": 27,
+     "days": 6,
+     "avg": -0.2524,
+     "total": -6.81,
+     "wo": -0.3043,
+     "worst": -5.92,
+     "win": 0.296,
+     "best_share": null
+    },
+    "parts": [
+     "G-win-late"
+    ],
+    "display_name": "Generated: PM Gap-Up New-Low Buy (SPY up) \u2014 WB2: window starts 30 min later (1330)"
+   }
+  ],
+  "name": "Generated: PM Gap-Up New-Low Buy (SPY up)"
+ },
+ "L3-gap-slope-fromopen-FD-WB4": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-12-01",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "L3-gap-slope-fromopen-FD-WB4"
+ },
+ "MF4-h40-open-flowsell": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-11-20",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "MF4-h40-open-flowsell"
+ },
+ "GEN-261029-03-MACDhlem0p12-Ret5mlem0p062-Gapge2-PM-QQQup-hold-long": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-11-25",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "GEN-261029-03-MACDhlem0p12-Ret5mlem0p062-Gapge2-PM-QQQup-hold-long"
+ }
+}
