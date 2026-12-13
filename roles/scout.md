@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-12 Sat) No change: research/gaps/ still 404 (gh api); RSGD1 held. Skeptic 12-12 (RETIRE-R3 terminal exit lacks the day-t bar FOOTRACE-EXIT has) is an owner methodology item. USAGE1 kill/keep 12-16 is 3 days out (parent pinged 12-10). No post.
 - (12-11 Fri) No change: research/gaps/ still 404 (gh api); RSGD1 held. Skeptic 12-11 HUNCH-V2 review (holdout underpowered; Hunch move ~bid-ask bounce, keep out of gates) is a parent item. USAGE1 kill/keep 12-16 is 4 days out (parent pinged 12-10). No post.
 - (12-10 Thu) No change: research/gaps/ still 404 (gh api); RSGD1 held. Skeptic 12-10 SEATFILL-1209 live vs 2-year note is a parent labelling item. USAGE1 kill/keep 12-16 is 5 days out; pinged parent session. No post.
 - (12-09 Wed) No change: research/gaps/ still 404 (gh api); RSGD1 held. Fresh container: re-cloned mcf-guild to /home/user/guild (single-branch). Skeptic 12-09 ROT-B5 floor vs FOOTRACE-EXIT day-t note is an owner/parent item. USAGE1 kill/keep 12-16 is 6 days out. No post.
