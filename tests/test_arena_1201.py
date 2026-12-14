@@ -86,6 +86,8 @@ def test_map_moves_and_assignments_labels(monkeypatch):
                for m in e.get("moves", []) + e.get("retired", [])}   # Friday review 12-04 (from 12-07)
     rotb5 = {m.split(":")[0] for e in led if e.get("code") == "ROT-B5" for m in e.get("moves", [])}   # to the Graveyard 12-09
     later |= rotb5
+    rotb6 = {m.split(":")[0] for e in led if e.get("code") == "ROT-B6" for m in e.get("moves", [])}   # to the Graveyard 12-15
+    later |= rotb6
     fri1211 = {m.split(":")[0] for e in led if e.get("code") == "FRIDAY-1211"
                for m in e.get("moves", []) + e.get("retired", [])}   # Friday review 12-11 (from 12-14)
     later |= fri1211
@@ -117,6 +119,7 @@ def test_map_moves_and_assignments_labels(monkeypatch):
         or (asg["asof_session"] >= "2026-12-07" and l3 <= {c["setup"] for c in asg["last_change"]["changes"]}) \
         or (asg["asof_session"] >= "2026-12-07" and {c["setup"] for c in asg["last_change"]["changes"]} <= fri1204) \
         or (asg["asof_session"] >= "2026-12-09" and {c["setup"] for c in asg["last_change"]["changes"]} <= rotb5) \
+        or (asg["asof_session"] >= "2026-12-15" and {c["setup"] for c in asg["last_change"]["changes"]} <= rotb6) \
         or (asg["asof_session"] >= "2026-12-14" and {c["setup"] for c in asg["last_change"]["changes"]} <= fri1211) \
         or (asg["asof_session"] >= "2026-12-07" and asg["last_change"]["changes"]    # a Graveyard archive (GY-ARCHIVE-1206)
             and all(c["setup"] in gya1206 and c["from"] == ["graveyard"] and c["to"] == []

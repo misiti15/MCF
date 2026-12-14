@@ -63,14 +63,11 @@ live:
     - CWT09-gapdn-vwaploss-g10-short   # 9 traded sessions to 11-11
     - NM-HL-T75-pm-long   # 11 traded sessions to 11-11
     - NS1-rsidip-rsi5pop-long   # 11 traded sessions to 11-11
-    - NS5-sma50-flush-oversold-long   # from Primary 2026-11-18 (C3-NS5); 17 traded sessions in Primary
     - CWT04-backside-vwaptest-a25-short   # ARENA-MAP from testingd (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - ETFDISP-late-dip-hidisp-long   # ARENA-MAP from testingd (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long   # ARENA-MAP from testing2 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
-    - GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short   # ARENA-MAP from testinge (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short   # ARENA-MAP from explore1 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - IDX2-spy075-0945-3x-trail   # ARENA-MAP from testingd (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
-    - ULT-13-st7-sharp-long   # ARENA-MAP from testing2 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - ULT-HV1-etf-late-pop-fade-short-X   # ARENA-MAP from testing2 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short   # moved in 2026-12-02 (ROT-B4 rebalance + contender spread; to 12-02: 295 tr, 12/24 traded/active days, +32.6R, avg +0.111, shrunk +0.104, w/o best day +0.042, last-5 +0.223); appended last
     - GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long   # moved in 2026-12-02 (ROT-B4 rebalance; to 12-02: 169 tr, 13/28 traded/active days, +55.3R, avg +0.327, shrunk +0.293, w/o best day -0.294, last-5 +0.664); appended last
@@ -192,7 +189,7 @@ strategies:
     former_primary: {demoted: "2026-10-16", first_testing_session: "2026-10-16", review_after_sessions: 10}
   NS4-pm-vwap-reclaim-oversold-short: {enabled: false}   # replaced by NS4-pm-vwap-reclaim-oversold-short-FD
   NS5-sma50-flush-oversold-long:   # demoted from Primary 2026-11-18 after the close (owner C3-NS5 yes; Epoch 1); same form as in Primary (window/settings from default.yaml); its -FD twin runs in the Graveyard
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-14 after the close (ROT-B6 Graveyard floor); from session 2026-12-15
     former_primary: {demoted: "2026-11-18", first_testing_session: "2026-11-19", review_after_sessions: 10}
   NM-ETF-late-dip-di-long: {enabled: false}   # Primary only (promoted from Live Lab 2026-11-10, owner Team yes)
   RW6G1-ns2-up3-vwap2sd-short:   # demoted from Primary 2026-10-22 (owner N2); runs beside its all-day variant -FD (twin cap: never both on one symbol)
@@ -718,7 +715,7 @@ strategies:
         n_tried_in_run: 3146
   # moved from Testing E (testinge) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testinge block
   GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short:
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-14 after the close (ROT-B6 Graveyard floor); from session 2026-12-15
     type: lab
     module: research/generator/modules/GEN-261026-05-ret15matr-hi-open-short.py
     context: [breadth_open]
@@ -839,7 +836,7 @@ strategies:
     tags: [workbench, 'parent:ST7-rsi50dn-long-pm-t1s1-FD']
   # moved from Testing A (testing2) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testing2 block
   ULT-13-st7-sharp-long:
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-14 after the close (ROT-B6 Graveyard floor); from session 2026-12-15
     type: lab
     module: research/ultimate_1119/modules/ULT-13.py
     min_adv: 50000000

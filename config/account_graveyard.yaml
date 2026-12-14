@@ -149,6 +149,13 @@ live:
     - MF2-open-rsimidhi-flowsell-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 48 tr, 11/15 traded/active days, -37.5R, avg -0.782, shrunk -0.552, w/o best day -0.825, last-5 -0.498); appended last
     - CWT14-failbrk-pdl-p10-lowvol-long-WB3   # moved in 2026-12-11 (FOOTRACE-EXIT, Friday review; from Testing H; live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 258 tr, 18 active days, -34.8R, avg -0.135, w/o best day -0.242, w/o top 2 -0.270, day t -2.62); appended last
     - orb20_a   # moved in 2026-12-11 (FOOTRACE-EXIT, Friday review; from Testing G; live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 59 tr, 47 active days, -10.0R, avg -0.170, w/o best day -0.273, w/o top 2 -0.355, day t -1.55); appended last
+    - NM-AR-AM-gapdown-capitulation-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 147 tr, 26/40 traded/active days, -28.1R, avg -0.191, shrunk -0.168, w/o best day -0.301, last-5 -0.545); appended last
+    - ULT-07-pm-volatile-dip-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 50 tr, 14/16 traded/active days, -9.4R, avg -0.188, shrunk -0.134, w/o best day -0.207, last-5 -0.248); appended last
+    - ULT-05-withgap-cont-short   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 235 tr, 14/16 traded/active days, -28.3R, avg -0.120, shrunk -0.111, w/o best day -0.186, last-5 -0.116); appended last
+    - NS5-sma50-flush-oversold-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 70 tr, 25/47 traded/active days, -11.5R, avg -0.164, shrunk -0.127, w/o best day -0.195, last-5 -0.531); appended last
+    - GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 109 tr, 16/35 traded/active days, -50.5R, avg -0.463, shrunk -0.391, w/o best day -0.787, last-5 -0.152); appended last
+    - ULT-13-st7-sharp-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 71 tr, 15/16 traded/active days, -9.6R, avg -0.136, shrunk -0.106, w/o best day -0.155, last-5 -0.142); appended last
+    - GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 448 tr, 10/38 traded/active days, -87.4R, avg -0.195, shrunk -0.187, w/o best day -0.332, last-5 -0.380); appended last
 strategies:
   # ---- from Testing 2 (there since 2026-10-20, moved from Testing 1)
   heat_fade_long:   # ex-primary "Midday Gap-Up Dip Buy" (default.yaml block, enabled here)
@@ -4157,5 +4164,234 @@ strategies:
     tags:
     - graveyard
     - moved from Testing G 2026-12-11 (FOOTRACE-EXIT)
+  NM-AR-AM-gapdown-capitulation-long:   # moved from Testing A 2026-12-14 after the close (ROT-B6 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-15
+    enabled: true   # ROT-B6 Graveyard floor: block copied unchanged from Testing A (merged). live to 12-14 (all accounts, run 1, LR8 R after costs, identical signals once): 147 tr, 26 traded / 40 active days, -28.1R, avg -0.191, shrunk -0.168, w/o best day -0.301 (best-day share n/a), w/o top 2 -0.387, day t -0.93, last-5 -0.545; 12-14 alone -1.1R
+    type: lab
+    module: research/swarm1017/final/modules/AR-AM-gapdown-capitulation.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1100
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing A 2026-12-14 (ROT-B6 Graveyard floor, GYH V1)
+    - near-miss
+    - swarm1017
+    - forward-observation
+  ULT-07-pm-volatile-dip-long:   # moved from Testing A 2026-12-14 after the close (ROT-B6 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-15
+    enabled: true   # ROT-B6 Graveyard floor: block copied unchanged from Testing A (merged). live to 12-14 (all accounts, run 1, LR8 R after costs, identical signals once): 50 tr, 14 traded / 16 active days, -9.4R, avg -0.188, shrunk -0.134, w/o best day -0.207 (best-day share n/a), w/o top 2 -0.222, day t -1.29, last-5 -0.248; 12-14 alone -2.4R
+    type: lab
+    module: research/ultimate_1119/modules/ULT-07-pm-volatile-dip-long.py
+    min_adv: 20000000
+    window:
+    - 1400
+    - 1500
+    context:
+    - spy_fo
+    refire: true
+    refire_cooldown: 0
+    time_stop_min: 45
+    time_stop_min_r: 99
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing A 2026-12-14 (ROT-B6 Graveyard floor, GYH V1)
+    - ultimate_1119
+    - tierB
+    - parent:NM-ETF-late-dip (loose
+  ULT-05-withgap-cont-short:   # moved from Testing E 2026-12-14 after the close (ROT-B6 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-15
+    enabled: true   # ROT-B6 Graveyard floor: block copied unchanged from Testing E (merged). live to 12-14 (all accounts, run 1, LR8 R after costs, identical signals once): 235 tr, 14 traded / 16 active days, -28.3R, avg -0.120, shrunk -0.111, w/o best day -0.186 (best-day share n/a), w/o top 2 -0.191, day t -2.18, last-5 -0.116; 12-14 alone -1.8R
+    type: lab
+    module: research/ultimate_1119/modules/ULT-05-withgap-continuation.py
+    min_adv: 20000000
+    window:
+    - 1015
+    - 1400
+    context:
+    - spy_fo
+    refire: true
+    refire_cooldown: 0
+    time_stop_min: 45
+    time_stop_min_r: 99
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing E 2026-12-14 (ROT-B6 Graveyard floor, GYH V1)
+    - ultimate_1119
+    - tierB
+    - parent:the L3-gap-slope family (loose
+  NS5-sma50-flush-oversold-long:   # moved from Testing G 2026-12-14 after the close (ROT-B6 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-15
+    enabled: true   # ROT-B6 Graveyard floor: block copied unchanged from Testing G (merged). live to 12-14 (all accounts, run 1, LR8 R after costs, identical signals once): 70 tr, 25 traded / 47 active days, -11.5R, avg -0.164, shrunk -0.127, w/o best day -0.195 (best-day share n/a), w/o top 2 -0.229, day t -0.26, last-5 -0.531; 12-14 alone -2.1R
+    type: lab
+    module: research/owner1008/NS5-sma50-flush-oversold-long.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1130
+    scale_out_r: null
+    former_primary:
+      demoted: '2026-11-18'
+      first_testing_session: '2026-11-19'
+      review_after_sessions: 10
+    tags:
+    - graveyard
+    - moved from Testing G 2026-12-14 (ROT-B6 Graveyard floor, GYH V1)
+  GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short:   # moved from Testing G 2026-12-14 after the close (ROT-B6 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-15
+    enabled: true   # ROT-B6 Graveyard floor: block copied unchanged from Testing G (merged). live to 12-14 (all accounts, run 1, LR8 R after costs, identical signals once): 109 tr, 16 traded / 35 active days, -50.5R, avg -0.463, shrunk -0.391, w/o best day -0.787 (best-day share n/a), w/o top 2 -0.841, day t -0.92, last-5 -0.152; 12-14 alone +3.1R
+    type: lab
+    module: research/generator/modules/GEN-261026-05-ret15matr-hi-open-short.py
+    context:
+    - breadth_open
+    min_adv: 150000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing G 2026-12-14 (ROT-B6 Graveyard floor, GYH V1)
+    - generated
+    - gen-2026-10-26
+    gen:
+      date: '2026-10-26'
+      spec:
+        side: short
+        window: OPEN
+        geom: hold
+        min_adv: 150000000.0
+        conds:
+        - - breadth_open
+          - '>'
+          - 0.5
+        - - from_pc_atr
+          - '>='
+          - 0.28
+        - - or_high_dist_atr
+          - <=
+          - -0.38
+        - - ret3_atr
+          - '>='
+          - 0.042
+      key: 4b80f22a47ac4dc3
+      screen:
+        train:
+          n: 869
+          exp_r: 0.0183
+          t: 0.13
+          win: 0.362
+          days: 133
+        valid:
+          n: 1178
+          exp_r: 0.0255
+          t: 0.24
+          win: 0.391
+          days: 113
+        all:
+          n: 2047
+          exp_r: 0.0225
+          t: 0.26
+          win: 0.379
+          days: 246
+        per_day: 4.805
+        per_day_valid: 6.135
+        exp_up: -0.3114
+        exp_down: 0.8281
+        exp_flat: 0.085
+        excess_train: 0.1304
+        excess_valid: 0.1214
+        tier1: true
+        score: 0.38
+        max_overlap: 0.391
+        overlap_with: ST5-pdbrkup-short-mid-t05s1-FD
+        n_tried_in_run: 3000
+  ULT-13-st7-sharp-long:   # moved from Testing G 2026-12-14 after the close (ROT-B6 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-15
+    enabled: true   # ROT-B6 Graveyard floor: block copied unchanged from Testing G (merged). live to 12-14 (all accounts, run 1, LR8 R after costs, identical signals once): 71 tr, 15 traded / 16 active days, -9.6R, avg -0.136, shrunk -0.106, w/o best day -0.155 (best-day share n/a), w/o top 2 -0.161, day t -2.54, last-5 -0.142; 12-14 alone -1.6R
+    type: lab
+    module: research/ultimate_1119/modules/ULT-13.py
+    min_adv: 50000000
+    window:
+    - 950
+    - 1500
+    context:
+    - spy_fo
+    refire: true
+    refire_cooldown: 0
+    time_stop_min: 45
+    time_stop_min_r: 99
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing G 2026-12-14 (ROT-B6 Graveyard floor, GYH V1)
+    - ultimate_1119
+    - tierA
+    - parent:ST7-FD
+  GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long:   # moved from Setup Generator 2026-12-14 after the close (ROT-B6 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-15
+    enabled: true   # ROT-B6 Graveyard floor: block copied unchanged from Setup Generator (merged). live to 12-14 (all accounts, run 1, LR8 R after costs, identical signals once): 448 tr, 10 traded / 38 active days, -87.4R, avg -0.195, shrunk -0.187, w/o best day -0.332 (best-day share n/a), w/o top 2 -0.498, day t -1.42, last-5 -0.380; 12-14 alone -0.6R
+    type: lab
+    module: research/generator/modules/GEN-261021-02-barrngatr-hi-open-long.py
+    context:
+    - spy_fo
+    min_adv: 95000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Setup Generator 2026-12-14 (ROT-B6 Graveyard floor, GYH V1)
+    - generated
+    - gen-2026-10-21
+    gen:
+      date: '2026-10-21'
+      spec:
+        side: long
+        window: OPEN
+        geom: t1s1
+        min_adv: 95000000.0
+        conds:
+        - - bar_range_atr
+          - '>='
+          - 0.14
+        - - dist_pdl_atr
+          - <=
+          - -0.045
+        - - spy_fo
+          - '>'
+          - 0.5
+      key: 45e1bc8dcc1ebccf
+      screen:
+        train:
+          n: 1707
+          exp_r: 0.2194
+          t: 1.13
+          win: 0.649
+          days: 23
+        valid:
+          n: 1383
+          exp_r: 0.1156
+          t: 0.85
+          win: 0.595
+          days: 17
+        all:
+          n: 3090
+          exp_r: 0.1729
+          t: 1.35
+          win: 0.625
+          days: 40
+        per_day: 7.254
+        per_day_valid: 7.203
+        exp_up: 0.2192
+        exp_down: -0.1626
+        exp_flat: -0.1601
+        excess_train: -0.0086
+        excess_valid: 0.0581
+        tier1: true
+        score: 0.85
+        max_overlap: 0.426
+        overlap_with: CWT14-failbrk-orl-p05-long
+        n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []

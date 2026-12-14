@@ -30,7 +30,11 @@ def test_ns5_left_primary_and_runs_in_on_deck_only(monkeypatch):
     assert "NS5-sma50-flush-oversold-long" not in p["live"]["setup_order"]
     monkeypatch.setenv("MCF_ACCOUNT", "testing")
     t = load_config(asof="2026-11-19")["strategies"]["NS5-sma50-flush-oversold-long"]
-    assert t["enabled"] and t["window"] == [950, 1130] and t["former_primary"]["demoted"] == "2026-11-18"
+    # ROT-B6 2026-12-14 (from 12-15; ledger 2026-12-15-rot-b6): NS5 left Testing G for the Graveyard (GYH V1 floor)
+    assert not t["enabled"] and t["window"] == [950, 1130] and t["former_primary"]["demoted"] == "2026-11-18"
+    monkeypatch.setenv("MCF_ACCOUNT", "graveyard")
+    g = load_config(asof="2026-11-19")["strategies"]["NS5-sma50-flush-oversold-long"]
+    assert g["enabled"] and g["window"] == [950, 1130]
 
 
 def test_baseline_is_the_frozen_epoch0_book_and_primary_only(monkeypatch):

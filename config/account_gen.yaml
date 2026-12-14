@@ -54,7 +54,6 @@ live:
   - GEN-POD1022-03-wt-bull-flag-bailout-S-long
   - GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short
   - GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long
-  - GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long
   - GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
@@ -1455,7 +1454,7 @@ strategies:
         overlap_with: CWT14-failbrk-pdh-p05-lowvol-short
         n_tried_in_run: 3000
   GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long:
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-14 after the close (ROT-B6 Graveyard floor); from session 2026-12-15
     type: lab
     module: research/generator/modules/GEN-261021-02-barrngatr-hi-open-long.py
     context:
