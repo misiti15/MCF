@@ -247,3 +247,19 @@ of them.
 - `research/l3leash/shadow.py`, `research/l3leash/shadow_scoreboard.csv`, `tests/test_l3leash_shadow.py`.
 
 Educational only — not financial advice.
+
+## 5. LEASH shadow re-score (2026-12-14, 20 forward sessions after 11-10)
+Bar declared above (section 4): cumulative dR >= 0 on Primary (Testing H since 12-02), cuts >= 20% of red-day R lost,
+gives up <= 10% of green-day R, one-big-day check shown. Rows: research/l3leash/shadow_scoreboard.csv (forward,
+Primary, 11-11..12-14; 20 sessions, 238 trades; base actual -4.92R, base_sim +1.23R; 12 red days -79.06R, 8 green +80.29R).
+
+| leash | cum dR | red-day cut | green give-up | biggest day | w/o 11-12 | verdict |
+|---|---|---|---|---|---|---|
+| K11 (half size at SPY >= +0.40%) | −21.22R | 3% | 29% | 11-12 −15.48R (73%) | −5.74R | FAIL |
+| K12 (−1R latch after UP-confirmed) | −24.50R | 6% | 37% | 11-12 −29.33R (120%) | +4.83R | FAIL |
+
+Both fail all three bars; without 11-12 the red-day cut is still 3% / 6%. **No proposal: keep L3-gap-slope-fromopen-FD
+as is (no leash).** 0 new configurations (the two shadow rules were frozen 11-10; lineage N stays 12). The nightly row
+keeps running only as a record; it informs, never changes anything. Rule-change context inside the window: L3 cap /
+ARENA from 12-02 (Primary = Testing H, 1R = 0.125% equity, −2R per-setup stop), HALT-SCALE-1202 from 12-03.
+Educational only — not financial advice.

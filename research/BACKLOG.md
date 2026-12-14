@@ -4,7 +4,7 @@
 
 Every setup / strategy idea lives here until it passes the pre-declared gates (see mcf/research/backlog.py) or is parked. Costs are always in; holdouts are scored once; parked ideas stay listed and are re-tested at the biweekly parked review (PARK1, owner 2026-11-03).
 
-Total ideas: 1279 · coded: 185 · parked: 528 · holdout failed: 23 · configurations tried (all lineages): 32920579
+Total ideas: 1280 · coded: 185 · parked: 528 · holdout failed: 23 · configurations tried (all lineages): 32920579
 
 A failed idea is reworked (parameter neighbourhood, swapped indicator lengths, one condition added or removed, paired tweaks) before it is dropped; reworked versions may be scored on the locked holdouts again, with a higher bar for each extra look (t >= 1.0 / 1.5 / 2.0 / 2.5, max 4 per lineage); a pass on a re-look goes to paper as probation and is confirmed or retired on forward data.
 
@@ -704,6 +704,7 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | idea | nightly-1210-spyup-gate-0950-fade | SPY-up-gated opening longs vs SPY's place in its 09:30-09:50 range: do longs gated on 'SPY up > X%' that fire at 09:50-10:15 lose when SPY at 09:50 is already falling back from its 09:30-09:50 high, across every SPY/QQQ-up-gated long family | nightly learning loop 2026-12-10 (all 10 accounts' live journals, signals and what-if runs, LR8 R after costs; SPY 1-min bars) | – | – | – | – | – | – |
 | idea | nightly-1210-hold-exit-trend-day-share | Hold-to-close exits and trend-day concentration: do '-hold' / '-holdtr' GEN setups earn most of their live R on 1-2 one-way index days (best-day share, avg R w/o top 2 days) compared with their t1s1 / t05s1 siblings, so their candidate-card rank overstates a repeatable edge | nightly learning loop 2026-12-10 (all 10 accounts' live journals, signals and what-if runs, LR8 R after costs; SPY 1-min bars) | – | – | – | – | – | – |
 | idea | nightly-1211-index-extension-from-0950 | Entries vs SPY's extension above / below its 09:50 price: do new longs lose and new shorts win once SPY is already >= +0.4% above its 09:50 level (and the mirror on down-extensions), per setup family, on the live record and the 2-year replay | nightly learning loop 2026-12-11 (all 10 accounts' live journals run 1, LR8 R after costs; SPY / QQQ / IWM 1-min SIP bars) | – | – | – | – | – | – |
+| idea | nightly-1214-upgate-below-0950-anchor | Index-up-gated longs firing while the gated index is already below its 09:50 price: do SPYgt / QQQgt / QQQup / SPYup long lots lose more when the gate (read vs the prior close) is still open but SPY / QQQ has fallen >= 0.5% from its 09:50 level, per family, on the live record and the 2-year replay | nightly learning loop 2026-12-14 (all 10 accounts' live journals run 1, LR8 R after costs; SPY / QQQ 1-min SIP bars) | – | – | – | – | – | – |
 | holdout_failed | obos-levels | Overbought/oversold at PDH/PDL/HOD/round numbers | layered swarm | – | – | – | – | – | – |
 | holdout_failed | trend-pullback | Dips/rips within a trend (3 variants) | layered swarm | – | – | – | – | – | – |
 | holdout_failed | win-geometry | High-win-rate geometry search | layered swarm | – | – | – | – | – | – |
