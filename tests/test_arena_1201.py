@@ -91,8 +91,8 @@ def test_map_moves_and_assignments_labels(monkeypatch):
     fri1211 = {m.split(":")[0] for e in led if e.get("code") == "FRIDAY-1211"
                for m in e.get("moves", []) + e.get("retired", [])}   # Friday review 12-11 (from 12-14)
     later |= fri1211
-    seatfill = {p.split(" -> ")[0] for e in led if str(e.get("code", "")).startswith("SEATFILL-")
-                for p in e.get("placements", [])}   # daily seat fills (owner 2026-12-04), from 12-07
+    seatfill = {p.split(" -> ")[0] for e in led if str(e.get("code", "")).startswith(("SEATFILL-", "GENMOVE-"))
+                for p in e.get("placements", [])}   # daily seat fills (owner 2026-12-04), from 12-07; owner Gen moves (GENMOVE-*), from 12-15
     seatfill_off = {r.split(" (")[0] for e in led if str(e.get("code", "")).startswith("SEATFILL-")
                     for r in e.get("removed", [])}   # SEATFILL-*-FIX: switched off again before trading
     gya1206 = {m.split(":")[0] for e in led if e.get("code") == "GY-ARCHIVE-1206"
