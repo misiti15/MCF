@@ -71,8 +71,6 @@ live:
     - GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short   # 5 traded sessions / 10 trades
     - GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short   # 6 traded sessions / 15 trades
     - NM-MF3-qqqdn-gapdn-FD   # 7 traded sessions / 35 trades
-    - NM-AR-AM-gapdown-capitulation-long   # 12 traded sessions / 64 trades
-    - ULT-07-pm-volatile-dip-long   # NEW 2026-11-20 ultimate_1119 (Tier B); moved from Testing F 2026-11-19 BATCH trim, siblings apart from ULT-14; appended last so existing setups keep their priority
     - GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 24 tr, 5/21 traded/active days, -2.9R, avg -0.122, w/o best day -0.178); appended last
     - GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 18 tr, 7/21 traded/active days, -1.2R, avg -0.069, w/o best day -0.166); appended last
     - CWT04-backside-vwaptest-a15-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 8 tr, 5/33 traded/active days, -6.2R, avg -0.777, w/o best day -1.332); appended last
@@ -271,7 +269,7 @@ strategies:
     tags: [near-miss, swarm1017, forward-observation, q8, etf, fragile]
   # ---- swarm1017 near-misses (owner 2026-10-17, Q3): forward observation, NOT candidates; judge on >= 20 sessions / 60 trades
   NM-AR-AM-gapdown-capitulation-long:
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-14 after the close (ROT-B6 Graveyard floor); from session 2026-12-15
     type: lab
     module: research/swarm1017/final/modules/AR-AM-gapdown-capitulation.py
     min_adv: 95000000
@@ -1676,7 +1674,7 @@ strategies:
     # NEW setup (ultimate_1119 variant ULT-07), owner 2026-11-19 "if the new setups meet or exceed those benchmark standards ... add them" +
     # testing-admission rule (ledger 2026-11-19-testing-admission). Tier B: debatable / derived from NM-ETF-late-dip (loose).
     # Normal-way backtest (LR8, testing book): T1 comb -0.082, fit -0.230, check -0.030, T2 -0.063 (335); escapes REALLY BAD by 0.0001R. research/ultimate_1119/top10/VARIANTS.md. Effective session 2026-11-20.
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-14 after the close (ROT-B6 Graveyard floor); from session 2026-12-15
     type: lab
     module: research/ultimate_1119/modules/ULT-07-pm-volatile-dip-long.py
     min_adv: 20000000

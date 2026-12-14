@@ -28,6 +28,10 @@ ULT_1120 = {   # setup -> account (ledger 2026-11-20-ult1119-testing-admissions,
 # ARENA-MAP 2026-12-02 (ledger 2026-12-02-arena-map): five of them changed testing area
 ULT_1120.update({"ETFDISP-late-dip-hidisp-long": "testing", "ULT-14-snap-long": "primary", "ULT-13-st7-sharp-long": "testing",
                  "ULT-HV1-etf-late-pop-fade-short-X": "testing", "ULT-05-withgap-cont-long": "primary"})
+# ROT-B6 2026-12-14 (from 12-15; ledger 2026-12-15-rot-b6): three reached the GYH V1 Graveyard floor and moved to the Graveyard
+# (promotion = move: off in their testing area and out of its setup_order; record kept under the same id)
+ROTB6_GY = {"ULT-13-st7-sharp-long", "ULT-05-withgap-cont-short", "ULT-07-pm-volatile-dip-long"}
+ULT_1120.update({n: "graveyard" for n in ROTB6_GY})
 SIBLINGS = ("ST7", "NM-ETF-late-dip", "L3-gap-slope", "RW3-", "RW5-", "CWT09-gapdn-vwaploss")
 ETF_LONG = {"ETFDISP-late-dip-hidisp-long", "ULT-22-wb4-wide-etf-long", "ULT-HV2-shock-snap-etf-long-K"}
 # BATCH trim (owner 2026-11-19 "9 with a parent"): the 7 parentless / zero-or-negative variants never start (research files kept)
@@ -46,6 +50,9 @@ def _on(raw):
 def test_each_new_setup_in_exactly_one_testing_area():
     for n, acct in ULT_1120.items():
         homes = [a for a in TESTING if n in _on(_raw(a))]
+        if n in ROTB6_GY:   # left the arena for the Graveyard (ROT-B6)
+            assert homes == [] and n in _on(_raw("graveyard")) and n in _raw("graveyard")["live"]["setup_order"], (n, homes)
+            continue
         assert homes == [acct], (n, homes)
         assert n in _raw(acct)["live"]["setup_order"]
         for a in OTHER:
@@ -62,7 +69,7 @@ def test_no_close_sibling_and_no_etf_long_stack():
     assert ULT_1120["ETFDISP-late-dip-hidisp-long"] not in ("testinge", "explore1")     # WB4 / WB1 homes
 
 
-@pytest.mark.parametrize("acct", sorted(set(ULT_1120.values())))
+@pytest.mark.parametrize("acct", sorted(set(ULT_1120.values()) - {"graveyard"}))
 def test_new_setups_build_under_the_live_loader(monkeypatch, acct):
     from mcf.config import load_config
     from mcf.strategies import setups as S
@@ -70,7 +77,7 @@ def test_new_setups_build_under_the_live_loader(monkeypatch, acct):
     monkeypatch.setenv("MCF_ACCOUNT", acct)
     built = {s.name: s for s in S.build_strategies(load_config())}
     for n, a in ULT_1120.items():
-        if a != acct:
+        if a != acct or n in ROTB6_GY:
             continue
         s = built[n]
         assert s.side == (1 if n.endswith(("-long", "-K")) else -1), n
