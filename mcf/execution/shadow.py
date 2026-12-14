@@ -232,6 +232,8 @@ class ShadowBook:
         # decision minute (Testing A 12-10: +75-130 s on every other decision poll -> 7 decision minutes missed). 0 = off.
         self.deadline_ms = float(sc.get("extras_deadline_s", 200) or 0) * 1000
         self._extras_cost: deque = deque(maxlen=30)   # ms of the last 30 `only` scans (~1 h; max = a decision poll)
+        self._scan_until: float | None = None  # OPS-POLL-A1214: in-scan stop time of the current `only` scan
+        self._scan_cut = False
         self._poll_n = 0
         self._ema_sh = None
         self._ema_live = None
@@ -240,7 +242,8 @@ class ShadowBook:
         self._dirty: set[str] = set()          # lots whose stop / scale-out changed: persisted this poll
         self._touched: set[str] = set()        # lots with new bars only: persisted every PERSIST_EVERY polls
         self._closed: list[dict] = []
-        self.stats = {"polls": 0, "entered": 0, "closed": 0, "skipped": 0, "quote_calls": 0, "extras_deferred": 0}
+        self.stats = {"polls": 0, "entered": 0, "closed": 0, "skipped": 0, "quote_calls": 0, "extras_deferred": 0,
+                      "extras_cut": 0}
         self._poll_bars: dict = {}
         # SPYEXIT: shadow-only setups with spy_exit_pct need SPY in the runner's poll too (fetched, never traded)
         from .. import spy_exit as _sx
@@ -383,7 +386,19 @@ class ShadowBook:
         if ctxs is not None:
             if self.extras and self._poll_n % self.every == 0 and self._extras_fit(live_ms):
                 t1 = _time.perf_counter()
-                self._scan_extras(ctxs)
+                # OPS-POLL-A1214: hard stop inside the scan at the same deadline. The guard above only knows the costs
+                # of scans this process ran, so a run that starts mid-session (the ~14:25 standby) has no memory and
+                # its first decision-poll scan ran unguarded: Testing A 12-11 / 12-14, 14:35 poll 382 s -> the 14:40
+                # decision minute was never polled. Symbols not reached are evaluated on the next poll, as when the
+                # whole scan is deferred.
+                self._scan_until = (t0 + (self.deadline_ms - live_ms) / 1000) if self.deadline_ms > 0 else None
+                self._scan_cut = False
+                try:
+                    self._scan_extras(ctxs)
+                finally:
+                    self._scan_until = None
+                if self._scan_cut:
+                    self.stats["extras_cut"] += 1
                 self._extras_cost.append((_time.perf_counter() - t1) * 1000)
             elif self.baseline:     # BASE1 runs every poll (a throttled twin would not be a fair same-day control)
                 self._scan_extras(ctxs, self.baseline)
@@ -422,11 +437,17 @@ class ShadowBook:
             "open_lots": len(self.lots), "entered": self.stats["entered"], "closed": self.stats["closed"],
             "polls": self.stats["polls"], "avg_ms": round(self._ema_sh, 1), "live_avg_ms": round(self._ema_live or 0, 1),
             "share_of_poll": round(share, 3), "only_every_n_polls": self.every, "quote_calls": self.stats["quote_calls"],
-            "extras_deferred": self.stats["extras_deferred"], "errors": self.errors}
+            "extras_deferred": self.stats["extras_deferred"], "extras_cut": self.stats["extras_cut"], "errors": self.errors}
 
     def _scan_extras(self, ctxs: dict, strategies: list | None = None):
-        """`only` setups: the live loop's evaluation order and pre-filters, on their own strategy objects."""
+        """`only` setups: the live loop's evaluation order and pre-filters, on their own strategy objects. With
+        self._scan_until set (a time.perf_counter() value, OPS-POLL-A1214) the scan stops before the next symbol once it
+        is reached and sets self._scan_cut (the symbols not reached are not marked, so the next poll evaluates them)."""
+        until = self._scan_until
         for ctx in ctxs.values():
+            if until is not None and _time.perf_counter() > until:
+                self._scan_cut = True
+                return
             last = len(ctx.bars) - 1
             px = float(ctx.bars["close"].iloc[-1])
             for strat in (self.extras if strategies is None else strategies):
