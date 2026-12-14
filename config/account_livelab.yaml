@@ -80,7 +80,145 @@ live:
     - MF3-open-flowsell-rsi5hi   # moved in 2026-11-25 (ROT-B3 OD-OUT; to 11-25: 112 tr, 20/35 traded/active days, -7.4R, avg -0.066, w/o best day -0.103); appended last
     - ST6-volspikeup-short-mid-t1s1-FD   # moved in 2026-11-25 (ROT-B3 OD-OUT; to 11-25: 53 tr, 12/33 traded/active days, -5.4R, avg -0.102, w/o best day -0.187); appended last
     - SR-R9D-inplay-sectorstrength-1130   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 9 R9D; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
+    - GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long   # moved in GENMOVE-1214 (owner 2026-12-14, from Setup Generator; from session 2026-12-15); appended last so existing setups keep their priority
+    - GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long   # moved in GENMOVE-1214 (owner 2026-12-14, from Setup Generator; from session 2026-12-15); appended last so existing setups keep their priority
 strategies:
+  GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long:   # moved from Setup Generator 2026-12-14 after the close (owner GENMOVE-1214); from session 2026-12-15
+    # GENMOVE-1214 (owner 2026-12-14 'move the two Gen candidates to a testing account if the -2R would keep their numbers similar to that of other setups in testing'; block copied unchanged from config/account_gen.yaml, minus its expired GY-BENCH benched line): live, all accounts, LR8: 32 tr / 5 traded days, +3.42R, avg +0.107, w/o best day -0.079, best day 12-08 = 144% of R (CALL-OUT: one-day record), w/o top 2 -0.302, day t 0.73; -2R stop replay (closed + open R): 0 trades cut, avg unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261022-02-orbfailup-late-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 1400
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-10-22
+    gen:
+      date: '2026-10-22'
+      spec:
+        side: long
+        window: LATE
+        geom: t05s1
+        min_adv: 150000000.0
+        conds:
+        - - adx7
+          - '>='
+          - 57.0
+        - - breadth
+          - '>'
+          - 0.7
+        - - emaDiff_chg3
+          - <=
+          - -0.094
+        - - orb_fail_up
+          - ==
+          - 1.0
+      key: 82043cb030bdfef9
+      screen:
+        train:
+          n: 867
+          exp_r: 0.0041
+          t: 0.1
+          win: 0.616
+          days: 75
+        valid:
+          n: 482
+          exp_r: 0.0628
+          t: 1.32
+          win: 0.641
+          days: 37
+        all:
+          n: 1349
+          exp_r: 0.0251
+          t: 0.79
+          win: 0.625
+          days: 112
+        per_day: 3.167
+        per_day_valid: 2.51
+        exp_up: 0.0347
+        exp_down: 0.1427
+        exp_flat: -0.1189
+        excess_train: 0.0378
+        excess_valid: 0.0825
+        tier1: true
+        score: 0.85
+        max_overlap: 0.406
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long:   # moved from Setup Generator 2026-12-14 after the close (owner GENMOVE-1214); from session 2026-12-15
+    # GENMOVE-1214 (owner 2026-12-14 'move the two Gen candidates to a testing account if the -2R would keep their numbers similar to that of other setups in testing'; block copied unchanged from config/account_gen.yaml, minus its expired GY-BENCH benched line): live, all accounts, LR8: 47 tr / 6 traded days, +0.93R, avg +0.020, w/o best day -0.068, best day 12-02 = 407% of R (CALL-OUT: one-day record), w/o top 2 -0.101, day t 0.24; -2R stop replay (closed + open R): 7 trades / 2 days cut (-2.21R), avg +0.079, w/o best day -0.019.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261023-02-ret15matr-lo-pm-long.py
+    context:
+    - breadth_open
+    min_adv: 50000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-10-23
+    gen:
+      date: '2026-10-23'
+      spec:
+        side: long
+        window: PM
+        geom: hold
+        min_adv: 50000000.0
+        conds:
+        - - atr_d_pct
+          - '>='
+          - 6.0
+        - - breadth_open
+          - '>'
+          - 0.65
+        - - emaDiff_chg3
+          - '>='
+          - 0.028
+        - - ret3_atr
+          - <=
+          - -0.068
+      key: a0232d5528a12840
+      screen:
+        train:
+          n: 697
+          exp_r: 0.119
+          t: 1.23
+          win: 0.529
+          days: 80
+        valid:
+          n: 468
+          exp_r: 0.1683
+          t: 1.38
+          win: 0.553
+          days: 36
+        all:
+          n: 1165
+          exp_r: 0.1388
+          t: 1.81
+          win: 0.539
+          days: 116
+        per_day: 2.735
+        per_day_valid: 2.438
+        exp_up: 0.1453
+        exp_down: null
+        exp_flat: -0.011
+        excess_train: 0.0509
+        excess_valid: 0.1972
+        tier1: true
+        score: 1.48
+        max_overlap: 0.284
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
   L3-gap-slope-rsi5hi-FD-WB5:
     # Workbench copy of L3-gap-slope-rsi5hi-FD (On Deck), C3-WB5 item 5 (owner yes 2026-11-18): ONE change, refire off (first
     # entry per symbol-day). Split check (C3-WB): later 11 sessions, copy +0.078R/trade (n 66) vs parent +0.031R (n 81), w/o best

@@ -96,7 +96,9 @@ def _arena_moved() -> set:
     """ARENA-MAP (owner 2026-12-01, from 2026-12-02): setups whose home moved after their 11-18..11-24 guest window ended;
     today's configs no longer pair them with the old home, so the historical checks below skip them."""
     led = [json.loads(x) for x in open(os.path.join(os.path.dirname(__file__), "..", "research", "ledger.jsonl")) if x.strip()]
-    return {m.split(":")[0] for m in next(e for e in led if e["id"] == "2026-12-02-arena-map")["moves"]}
+    gen = {p.split(" -> ")[0] for e in led if str(e.get("code", "")).startswith("GENMOVE-")
+           for p in e.get("placements", [])}   # owner Gen moves (GENMOVE-1214, from 12-15): Gen home off, guest window long over
+    return {m.split(":")[0] for m in next(e for e in led if e["id"] == "2026-12-02-arena-map")["moves"]} | gen
 
 
 def test_guest_pairs_consistent_across_accounts():
