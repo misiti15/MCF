@@ -77,6 +77,10 @@ live:
     - CWT09-gapdn-bounce-g10-lowerhalf-short   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - ST7-rsi50dn-long-pm-t1s1-FD   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short   # moved in SEATFILL-1209 (Gen graduate, from session 2026-12-10); appended last so existing setups keep their priority
+    - GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
+    - GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
+    - GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
+    - GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
 # REPS2-LANE (owner yes 2026-11-18, research/reps2/NOTES.md section 3): the low-rep fast lane's rare-trigger setups
 # (< 0.5 signals/session where they live) run SHADOW-ONLY in Testing A (full universe since 11-12): no orders, slots,
 # latch or halt, never counted as live reps or toward On Deck / Primary minimums (SRCV1 weight 0). The list is
@@ -1836,6 +1840,277 @@ strategies:
         score: 0.42
         max_overlap: 0.535
         overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short:
+    # GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15): GEN-BATCH-10 pick (owner 2026-12-14 "approve the Gen batch of 10", placement "Free testing seats"; overrides the weekly batch-of-5 cadence and the GEN-BATCH hold), research/generator/genx_1205 batch02; short (GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261205-08-rsi5-hi-lunch-short.py
+    context:
+    - breadth_open
+    min_adv: 150000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: short
+        window: LUNCH
+        geom: hold
+        min_adv: 150000000.0
+        conds:
+        - - breadth_open
+          - <
+          - 0.35
+        - - day_vs_prev_range
+          - '>='
+          - 1.9
+        - - rsi5
+          - '>='
+          - 96.0
+      key: db851e6a9bf79eae
+      screen:
+        train:
+          n: 1143
+          exp_r: 0.4591
+          t: 1.49
+          win: 0.541
+          days: 67
+        valid:
+          n: 847
+          exp_r: 0.0728
+          t: 0.47
+          win: 0.484
+          days: 53
+        all:
+          n: 1990
+          exp_r: 0.2947
+          t: 1.43
+          win: 0.517
+          days: 120
+        per_day: 4.27
+        per_day_valid: 3.651
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.8039
+        exp_down: 0.3258
+        exp_flat: -0.0254
+        excess_train: 0.2543
+        excess_valid: 0.0647
+        tier1: true
+        score: 0.72
+        max_overlap: 0.387
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short:
+    # GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15): GEN-BATCH-10 pick (owner 2026-12-14 "approve the Gen batch of 10", placement "Free testing seats"; overrides the weekly batch-of-5 cadence and the GEN-BATCH hold), research/generator/genx_1205 batch04; short (GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261205-19-ret15matr-hi-mid-short.py
+    context:
+    - spy_fo
+    min_adv: 20000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: short
+        window: MID
+        geom: t1s1
+        min_adv: 20000000.0
+        conds:
+        - - ret3_atr
+          - '>='
+          - 0.07
+        - - rsi7
+          - <=
+          - 30.0
+        - - sma20_slope_pct
+          - <=
+          - -0.29
+        - - spy_fo
+          - <
+          - -0.25
+      key: 286dc6c2b656db23
+      screen:
+        train:
+          n: 2334
+          exp_r: 0.0521
+          t: 0.53
+          win: 0.564
+          days: 84
+        valid:
+          n: 2634
+          exp_r: 0.0486
+          t: 0.48
+          win: 0.56
+          days: 88
+        all:
+          n: 4968
+          exp_r: 0.0502
+          t: 0.71
+          win: 0.562
+          days: 172
+        per_day: 10.661
+        per_day_valid: 11.353
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.514
+        exp_down: 0.1229
+        exp_flat: 0.0098
+        excess_train: 0.0611
+        excess_valid: 0.0233
+        tier1: true
+        score: 0.73
+        max_overlap: 0.356
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long:
+    # GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15): GEN-BATCH-10 pick (owner 2026-12-14 "approve the Gen batch of 10", placement "Free testing seats"; overrides the weekly batch-of-5 cadence and the GEN-BATCH hold), research/generator/genx_1205 batch01; long (GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261205-01-ret15matr-hi-mid-long.py
+    context:
+    - qqq_fo
+    min_adv: 150000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: long
+        window: MID
+        geom: hold
+        min_adv: 150000000.0
+        conds:
+        - - qqq_fo
+          - '>'
+          - 0.3
+        - - ret3_atr
+          - '>='
+          - 0.16
+        - - rsi
+          - <=
+          - 36.0
+      key: 7d5896bc6d0c39d9
+      screen:
+        train:
+          n: 881
+          exp_r: 0.767
+          t: 1.0
+          win: 0.465
+          days: 97
+        valid:
+          n: 1222
+          exp_r: 0.0357
+          t: 0.37
+          win: 0.44
+          days: 112
+        all:
+          n: 2103
+          exp_r: 0.342
+          t: 1.0
+          win: 0.451
+          days: 209
+        per_day: 4.513
+        per_day_valid: 5.267
+        per_day_median60: 0.5
+        expected_live_per_day: 0.55
+        exp_up: 0.8526
+        exp_down: -0.5041
+        exp_flat: -0.1325
+        excess_train: 0.1752
+        excess_valid: 0.0003
+        tier1: true
+        score: 0.62
+        max_overlap: 0.278
+        overlap_with: GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long
+        n_tried_in_run: 3000
+  GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long:
+    # GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15): GEN-BATCH-10 pick (owner 2026-12-14 "approve the Gen batch of 10", placement "Free testing seats"; overrides the weekly batch-of-5 cadence and the GEN-BATCH hold), research/generator/genx_1205 batch05; long (GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261205-22-ret15matr-lo-lunch-long.py
+    context:
+    - spy_fo
+    min_adv: 50000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-05
+    gen:
+      date: '2026-12-05'
+      spec:
+        side: long
+        window: LUNCH
+        geom: hold
+        min_adv: 50000000.0
+        conds:
+        - - bars_since_hod
+          - '>='
+          - 44.0
+        - - ret3_atr
+          - <=
+          - -0.068
+        - - spy_fo
+          - '>'
+          - 0.5
+      key: 27f43b1e82675a89
+      screen:
+        train:
+          n: 730
+          exp_r: 0.0255
+          t: 0.35
+          win: 0.519
+          days: 50
+        valid:
+          n: 1108
+          exp_r: 0.0625
+          t: 0.75
+          win: 0.538
+          days: 58
+        all:
+          n: 1838
+          exp_r: 0.0478
+          t: 0.81
+          win: 0.53
+          days: 108
+        per_day: 3.944
+        per_day_valid: 4.776
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1054
+        exp_down: -0.5562
+        exp_flat: -0.1699
+        excess_train: 0.0341
+        excess_valid: 0.0671
+        tier1: true
+        score: 0.6
+        max_overlap: 0.153
+        overlap_with: GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long
         n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
   # moved from Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testing block

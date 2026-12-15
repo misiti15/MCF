@@ -1349,3 +1349,53 @@ GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short:
   side: short
   what: "Short on the first 5-minute bar closing 10:30-12:00 ET where SPY's move since its open (%) is below -0.5; bar volume / 20-bar mean (frame column) >= 0.98; mean volumeRatio since 09:50 (rvol proxy) <= 0.47 (stocks with 20-day average dollar volume >= $150M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
   generated: "2026-12-05"
+GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short:
+  name: "Generated: RSI5ge96 LUNCH short (BRoplt0p35, hold)"
+  side: short
+  what: "Short on the first 5-minute bar closing 11:30-14:00 ET where the share of stocks above their open is below 0.35; RSI(5) (frame column) >= 96; today's range so far / prior day's range >= 1.9 (stocks with 20-day average dollar volume >= $150M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short:
+  name: "Generated: Ret15mATRge0p07, RSI7le30 MID short (SPYltm0p25, t1s1)"
+  side: short
+  what: "Short on the first 5-minute bar closing 11:00-13:00 ET where SPY's move since its open (%) is below -0.25; 15-min change in daily ATRs >= 0.07; RSI(7) on in-day 5-min closes <= 30; SMA20 slope over 5 bars % (frame column) <= -0.29 (stocks with 20-day average dollar volume >= $20M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long:
+  name: "Generated: Ret15mATRge0p16 MID long (QQQgt0p3, hold)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 11:00-13:00 ET where QQQ's move since its open (%) is above 0.3; 15-min change in daily ATRs >= 0.16; RSI(14) (frame column) <= 36 (stocks with 20-day average dollar volume >= $150M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long:
+  name: "Generated: Ret15mATRlem0p068 LUNCH long (SPYgt0p5, hold)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 11:30-14:00 ET where SPY's move since its open (%) is above 0.5; 15-min change in daily ATRs <= -0.068; bars since the last new high of day (from 09:50) >= 44 (stocks with 20-day average dollar volume >= $50M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short:
+  name: "Generated: Flow3ge0p56 AM short (QQQltm0p3, t1s1)"
+  side: short
+  what: "Short on the first 5-minute bar closing 09:50-11:00 ET where QQQ's move since its open (%) is below -0.3; signed volume share, 3 bars (frame column) >= 0.56; SMA20 slope over 5 bars % (frame column) <= -0.29; close - opening-range low in daily ATRs <= -0.42 (stocks with 20-day average dollar volume >= $150M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short:
+  name: "Generated: Ret15mATRge0p16 LUNCH short (BRoplt0p35, hold)"
+  side: short
+  what: "Short on the first 5-minute bar closing 11:30-14:00 ET where the share of stocks above their open is below 0.35; 15-min change in daily ATRs >= 0.16; bars since the last new low of day (from 09:50) >= 36 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long:
+  name: "Generated: VWAPxDn PM long (SPYgt0p25, hold)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 13:00-15:00 ET where SPY's move since its open (%) is above 0.25; VWAP reclaim/loss over 3 bars (frame column) = -1; open vs prior close % (frame column) <= -0.61; close - open in daily ATRs >= 0.78 (stocks with 20-day average dollar volume >= $50M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long:
+  name: "Generated: FlowShiftlem0p41 MID long (BRopgt0p5, t05s1)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 11:00-13:00 ET where the share of stocks above their open is above 0.5; flow3 - flow9prev <= -0.41; close vs 5-min SMA20 % (frame column) <= -0.94; close - opening-range high (09:30-09:50) in daily ATRs >= -0.018 (stocks with 20-day average dollar volume >= $150M). Exit target +0.5R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short:
+  name: "Generated: FlowShiftge0p42 AM short (BRvwgt0p6, t1s1)"
+  side: short
+  what: "Short on the first 5-minute bar closing 09:50-11:00 ET where the share of stocks above their VWAP is above 0.6; flow3 - flow9prev >= 0.42; daily ATR % of price >= 7.9; close vs 5-min SMA20 % (frame column) <= -0.58 (stocks with 20-day average dollar volume >= $150M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
+GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long:
+  name: "Generated: RSIslopelem14 OPEN long (SPYgt0p5, hold)"
+  side: long
+  what: "Buy on the first 5-minute bar closing 09:50-10:30 ET where SPY's move since its open (%) is above 0.5; RSI(14) change over 3 bars (frame column) <= -14 (stocks with 20-day average dollar volume >= $150M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+  generated: "2026-12-05"
