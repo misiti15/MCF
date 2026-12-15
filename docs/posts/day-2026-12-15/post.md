@@ -5,7 +5,7 @@ Quick basics for anyone new: it's an automated day-trading bot on several paper 
 **The grind so far:**
 - **50 live sessions**, every one traded on its own.
 - **43,617 live trades** logged.
-- **283 different setup variants** have taken live trades. **176 are still in testing**; the rest were benched or cut for not earning their spot.
+- **283 different setup variants** have taken live trades. **121 were benched or cut** for not earning their spot. **162 survived** and are still in testing, along with 14 brand-new ones waiting for their first trade (**176 in testing now**).
 
 For the first nine weeks, every week was red. On 12/02 every account moved to one rulebook: smaller bets and a -2R daily stop per setup. Since then:
 
