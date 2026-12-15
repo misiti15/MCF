@@ -1,6 +1,6 @@
 **Our trading bot, day 1 to today (10/06 to 12/15)**
 
-Quick basics for anyone new: it's an automated day-trading bot running 280+ setups across several paper accounts. R is what we risk on a trade. Paper fills are too kind, so every trade is charged an estimated spread, slippage and fees on the way in and out, and trades where those costs would eat more than 15% of the risk are skipped entirely. When we're unsure, we use the more pessimistic number. Everything below is after all of that.
+Quick basics for anyone new: it's an automated day-trading bot that has tried 280+ setups across several paper accounts. R is what we risk on a trade. Paper fills are too kind, so every trade is charged an estimated spread, slippage and fees on the way in and out, and trades where those costs would eat more than 15% of the risk are skipped entirely. When we're unsure, we use the more pessimistic number. Everything below is after all of that.
 
 50 live sessions in. For the first nine weeks, every week was red. On 12/02 every account moved to one rulebook: smaller bets and a -2R daily stop per setup. Since then:
 
