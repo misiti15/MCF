@@ -91,4 +91,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - Run 104 (12-11): HUNCH-V2 reviewed: clean pre-reg; full-cov +0.50pp t 1.24 (MDE80 ~1.1pp), top-40 +1.26pp t 3.5; extra holdout scores (p13, C5, same_last) vs pre-reg wording; bounce ~0.3bp not tradable. Evidence again only on charming-mccarthy branch.
 - Run 105 (12-12 Sat methodology): FRIDAY-1211 all 4 actions per rule. Terminal RETIRE-R3 lacks day t while reversible FOOTRACE-EXIT needs <= -1.5; both retirees fail it (NS3V1 -0.82, GEN-261019-04 -1.29). Suggested RETIRE-R3 + day t to owner (no change asked).
 - Run 106 (12-13 Sun): no new MCF changes. Wrote research/skeptic-20261213/KILLKEEP_TALLY.md for the 12-16 check: 0 gap cards (no GAPS.md), 10 process items, 1 matches a later change (#306, link unconfirmed). Posted to owner.
+- Run 107 (12-15): ROT-B6 7 floor moves per GYH V1; ST7-FD kept (PROT-08). 5/7 day t > -1.5 (cumulative block-day floor 7/11). GENMOVE-1214 fine. Scout + Builder posted matching kill/keep tallies (all agree; gaps never built).
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
