@@ -16,9 +16,11 @@ HTML = (Path(__file__).resolve().parents[1] / "docs/live/index.html").read_text(
 # Owner 2026-12-03: "MCF Testing H vs MarcoFlow" (its "Metric" table) became "Progress since MarcoFlow"; "Day by day" is
 # hidden (owner-hidden) and its weekly view lives in that card.
 # every element id (cards, tables, controls). Owner 2026-11-12: the Claude's Team (shadow) card was deleted on the owner's
-# instruction (all Team activity stopped); its ids, title and data source are no longer pinned here.
+# instruction (all Team activity stopped); its ids, title and data source are no longer pinned here. Owner 2026-12-15: the
+# "Demoted from Primary" card was removed on the owner's instruction ("No longer relevant."); its ids and title are no
+# longer pinned here.
 IDS = [
-    "acc-all", "dm-card", "dm-sum", "dm-tab", "gen-card", "gen-sorted", "gen-sum", "gen-tab", "gl-card", "gl-sum",
+    "acc-all", "gen-card", "gen-sorted", "gen-sum", "gen-tab", "gl-card", "gl-sum",
     "gl-trend", "lab-when", "lb-acct", "lb-asg", "lb-card", "lb-ctl", "lb-min", "lb-show", "lb-sorted", "lb-sum", "lb-tab",
     "lh", "lh-alerts", "lh-asof", "lh-chart", "lh-days", "lh-mode", "lh-pos", "lh-tiles", "live", "lv-asof", "lv-chg",
     "lv-chg-when", "lv-closed", "lv-cmp", "lv-cmp-acct", "lv-cmp-h", "lv-days", "lv-ideas", "lv-lab", "lv-msg", "lv-phase",
@@ -49,7 +51,7 @@ TITLES = [
     "MCF Update — live paper session", "Changes for the next session", "Progress since MarcoFlow",   # owner 2026-12-03: replaces "MCF Testing H vs MarcoFlow"
     "Open MCF positions",
     "Signals today", "Why signals were skipped", "Closed MCF trades today", "Day by day", "Setups and their status",
-    "Demoted from Primary — how they are doing in Testing G", "Setup leaderboard — all accounts, since start",
+    "Setup leaderboard — all accounts, since start",
     "Generated setups leaderboard — Setup Generator account", "Scorecard (last 4 sessions)", "Playing time per setup",
     "Generator Lab", "Long-hold (S6) — paper account", "Return since start", "Holdings", "Last sessions",
     "New setup pipeline",   # added 2026-10-21
@@ -96,16 +98,15 @@ TABLE_HEADERS = [
     "What changes", "What you should see", "Type", "Effective", "Setup (priority)", "Today sig / taken", "Sessions",
     "Signals / taken / trades", "Taken/day", "Expected/day", "Per week", "Lost to others", "Lost to", "Top skips",
     "Sim. trades / sim avg R (SIMULATED)", "Run", "Screened", "New setups", "From scan", "Median screen R",
-    "Best screen R", "Best t", "Today (Testing G)", "In Testing so far", "In Primary (before demotion)",
-    "Full-day twin today", "Testing sessions", "So far", "Value", "Weight", "Unrealised P/L", "Equity", "Day", "SPY",
+    "Best screen R", "Best t", "Value", "Weight", "Unrealised P/L", "Equity", "Day", "SPY",
     "EW univ.", "Replay", "Tracking diff.", "Drawdown",
     # added 2026-10-21 (UI-DASH 1: scorecard last session)
     "Last-session trades", "Last-session R", "Last-session P/L",
 ]
 STATIC_TH = [
-    "Best screen R", "Best t", "Date", "Day", "Drawdown", "EW univ.", "Entry", "Equity", "From scan", "Full-day twin today",
-    "In Primary (before demotion)", "In Testing so far", "Median screen R", "New setups", "Qty", "Replay",
-    "Run", "SPY", "Screened", "Setup", "So far", "Symbol", "Testing sessions", "Today (Testing G)", "Tracking diff.",
+    "Best screen R", "Best t", "Date", "Day", "Drawdown", "EW univ.", "Entry", "Equity", "From scan",
+    "Median screen R", "New setups", "Qty", "Replay",
+    "Run", "SPY", "Screened", "Setup", "Symbol", "Tracking diff.",
     "Unrealised P/L", "Value", "Weight",
 ]
 
@@ -122,8 +123,8 @@ SOURCES = [
     "https://raw.githubusercontent.com/misiti15/MCF/claude/intraday-trading-system-witis4/research/ledger.jsonl",
     "https://raw.githubusercontent.com/misiti15/MCF/mcf-data-longhold/longhold/", "/longhold/status.json",
     "/reports/scorecard.json", "/status.json", "discovery/latest.json", "marks.csv", "mcf-data-gen/reports/scorecard.json",
-    "mcf-data-testing/reports/scorecard.json", "mcf-data-testing/status.json", "mcf-data/discovery/latest.json",
-    "mcf-data/reports/scorecard.json", "reports/scorecard.json", "status.json",
+    "mcf-data/discovery/latest.json",
+    "reports/scorecard.json", "status.json",
     "mcf-data", "mcf-data-testing", "mcf-data-testing2", "mcf-data-gen", "mcf-data-graveyard", "mcf-data-longhold",
     # added 2026-10-21 (UI-DASH 1: per-account session reports)
     '"/reports/" + date + ".csv"',
