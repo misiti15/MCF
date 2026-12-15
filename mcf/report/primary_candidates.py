@@ -490,6 +490,21 @@ def build(trades: pd.DataFrame, assign: dict | None, day: str, ledger: list[dict
         "disclaimer": DISCLAIMER}
 
 
+def last_closed_day(dates, now: pd.Timestamp | None = None) -> str:
+    """Latest session in the journals that has CLOSED. A run during a weekday session (before 16:15 ET; e.g. a nightly
+    cron GitHub delivered hours late, as on 2026-12-15 at 10:49 ET) must not stamp the running session as closed: that
+    hid the dashboard's live "Today" row (it shows only for a session newer than the file's asof)."""
+    now = now if now is not None else pd.Timestamp.now(tz="America/New_York")
+    today = now.strftime("%Y-%m-%d")
+    ds = sorted({str(d) for d in dates})
+    if not ds:
+        return today
+    if ds[-1] >= today and now.weekday() < 5 and (now.hour, now.minute) < (16, 15):
+        prior = [d for d in ds if d < today]
+        return prior[-1] if prior else ds[-1]
+    return ds[-1]
+
+
 def main_from(trades: pd.DataFrame, day: str, assign: dict | None = None) -> str:
     """Called by mcf.report.c20.main (nightly) with the journals it already read."""
     try:
@@ -517,7 +532,8 @@ def main(argv=None) -> dict:
     ap.add_argument("--remote", default="origin")
     a = ap.parse_args(argv)
     t = C20.read_journals(a.remote)["trades"]
-    day = a.day or (str(t["date"].max()) if len(t) else pd.Timestamp.now(tz="America/New_York").strftime("%Y-%m-%d"))
+    day = a.day or last_closed_day(t["date"] if len(t) else [])
+    t = t[t["date"] <= day] if len(t) else t
     print(main_from(t, day))
     print(DISCLAIMER)
     return json.loads(OUT.read_text())

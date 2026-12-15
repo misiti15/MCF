@@ -97,7 +97,8 @@ def main(argv=None) -> int:
 
     J = C20.read_journals(a.remote, since=MW.START)
     t = J["trades"]
-    day = a.day or (str(t["date"].max()) if len(t) else pd.Timestamp.now(tz="America/New_York").strftime("%Y-%m-%d"))
+    from .primary_candidates import last_closed_day
+    day = a.day or last_closed_day(t["date"] if len(t) else [])
     t = t[t["date"] <= day] if len(t) else t
     asg = C20._load_assign()
     doc = {}
