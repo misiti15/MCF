@@ -14,6 +14,9 @@ Educational only — not financial advice.
 - FAMC: PAUSED by the guard (no calendar owner since Observer was disabled; no build log). Tally at pause: 4 scored sessions,
   mean delta -0.089R, w/o best (11-11) -0.323R, K_edge 0.388. Parent session decides reassign vs formal pause.
 - Calendars: mirror + famc_shadow use MCF mcf/execution/market_calendar.py (session_close offline, HOLIDAYS, next_trading_day).
+- 12-14: Builder tally posted for the 12-16 USAGE1 kill/keep (0 gap-card tests; tooling only since 11-19; idle from 11-25).
+- Fresh containers drop /home/user/guild: re-clone with `git clone --single-branch --branch mcf-guild <MCF origin> guild`;
+  local data (momside trades_full, daily_closes) must be rebuilt before any 2-year test.
 - Tools kept ready: fwdcal/mirror.py (+ official21.py auto, guard selftest), famc_shadow.py (guards: closed session, data
   present, journal final, calendar build log), spotc/spotc.py, guild_read.py, builder_blockguard.py.
 
