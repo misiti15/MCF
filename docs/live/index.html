@@ -226,10 +226,19 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
     const st = await Promise.all(BR.map(([, b]) => fetch(RAW + b + "/status.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)));
     const day = st.reduce((m, s) => s && s.session_date > m ? s.session_date : m, "");
     if (!day || day <= D.asof) { LIVE = null; return; }
-    const seen = new Set(), rows = [];
+    const seen = new Set(), rows = [], opens = [];
     st.forEach(s => { if (!s || s.session_date !== day) return;
-      (s.closed || []).forEach(c => { const k = `${c.strategy}|${c.symbol}|${c.entry_t}`; if (seen.has(k)) return; seen.add(k); rows.push(c); }); });
-    LIVE = { day, rows, phase: st.some(s => s && s.session_date === day && s.phase === "trading") ? "trading" : "closed" };
+      (s.closed || []).forEach(c => { const k = `${c.strategy}|${c.symbol}|${c.entry_t}`; if (seen.has(k)) return; seen.add(k); rows.push(c); });
+      // owner 2026-12-15: open R too (same status.json, no extra fetch). Unrealised $ / the position's own risk (qty x
+      // |entry ref - stop| of its submitted signal) when that signal is still listed (status keeps the last 40 signals);
+      // otherwise / the account's actual $ per 1R today (median pnl / r_raw of its closed trades, as the hourly update),
+      // else 0.125% of equity.
+      const rt = (s.closed || []).filter(c => c.r_raw && Math.abs(c.r_raw) > 0.3 && c.pnl != null).map(c => c.pnl / c.r_raw).sort((a, b) => a - b);
+      const usdR = rt.length >= 5 ? rt[Math.floor(rt.length / 2)] : (((s.account || {}).equity || 0) * 0.00125) || null;
+      (s.positions || []).forEach(p => { const g = (s.signals || []).filter(x => x.symbol === p.symbol && x.strategy === p.strategy && x.status === "submitted" && x.stop != null && x.ref != null).pop();
+        const risk = g ? Math.abs(p.qty || 0) * Math.abs(g.ref - g.stop) : 0, d = risk > 0 ? risk : usdR;
+        opens.push({ strategy: p.strategy, r: d ? (+p.upl || 0) / d : null }); }); });
+    LIVE = { day, rows, opens, phase: st.some(s => s && s.session_date === day && s.phase === "trading") ? "trading" : "closed" };
   }
   function render() {
     if (!D) return;
@@ -243,7 +252,7 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
     const lbl = w => w.key === "today" ? (last ? "Today" : `Last session (${md(D.asof)})`) : w.label;
     const span = w => w.key === "today" ? md(w.end) : w.start > w.end ? `from ${md(w.start)}: no closed session yet` : `${md(w.start)} – ${md(w.end)}`;
     const row = (w, s, rn, cls = "", name = lbl(w), sub = span(w), h = null) => `<tr class="${cls}"><td class="l"><b>${name}</b><br><span class="sm">${sub}</span>${/class="sm">none</.test(rn) ? "" : `<div class="rn-m">Rule changes: ${rn}</div>`}</td>
-      <td class="${cl(s.r)}">${s.trades ? f(s.r) + "R" : "–"}</td><td>${s.trades || 0}</td><td class="${cl(s.avg_r)}">${f(s.avg_r, 3)}</td>
+      <td class="${cl(s.r)}">${s.trades ? f(s.r) + "R" : "–"}${s.open != null ? `<br><span class="sm ${cl(s.open)}" title="unrealised R of ${s.open_n} open position(s)${s.open_miss ? `, ${s.open_miss} left out (no risk basis)` : ""}; changes until they close">${f(s.open)}R open · ${f(s.r + s.open)}R total</span>` : ""}</td><td>${s.trades || 0}</td><td class="${cl(s.avg_r)}">${f(s.avg_r, 3)}</td>
       <td class="${cl(s.r_per_setup)}">${f(s.r_per_setup)}</td><td>${s.sessions ? `${s.green} of ${s.sessions}` : "–"}</td>
       <td class="${cl(s.r_wo_best)}" title="${s.best_day ? e(`best session ${s.best_day}: ${f(s.best_day_r)}R${s.best_share != null ? ", " + Math.round(s.best_share * 100) + "% of the window's R" : ""}`) : ""}">${s.r_wo_best == null ? "–" : `${f(s.r_wo_best)}R <span class="sm">(${f(s.avg_r_wo_best, 3)}/trade)</span>`}${s.one_day ? '<span class="tag1">1 day</span>' : ""}</td>
       <td class="hs ${cl(h && h.r)}" title="Today's members applied to the whole window: they were picked using these same results, so this is hindsight">${h == null ? "" : h.trades ? f(h.r) + "R" : "–"}</td>
@@ -252,9 +261,11 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
     let rows = "";
     if (LIVE) {   // the running session, live (status R; the nightly file replaces it after the close)
       const set = new Set(g.members), x = LIVE.rows.filter(c => set.has(c.strategy)), r = x.reduce((a, c) => a + (+c.r || 0), 0);
-      const s = { r, trades: x.length, avg_r: x.length ? r / x.length : null, r_per_setup: g.size ? r / g.size : null, sessions: x.length ? 1 : 0, green: r > 0 ? 1 : 0 };
+      const o = LIVE.opens.filter(p => set.has(p.strategy)), ok = o.filter(p => p.r != null), orr = ok.reduce((a, p) => a + p.r, 0);
+      const s = { r, trades: x.length, avg_r: x.length ? r / x.length : null, r_per_setup: g.size ? r / g.size : null, sessions: x.length ? 1 : 0, green: r > 0 ? 1 : 0,
+        open: o.length ? orr : null, open_n: o.length, open_miss: o.length - ok.length };
       rows += row({ key: "live" }, s, notes("next"), "live", `Today ${LIVE.phase === "trading" ? "(live, so far)" : "(closed)"}`,
-        `${md(LIVE.day)} · ${x.length ? new Set(x.map(c => c.strategy)).size + " setups traded" : "no member trade yet"} · status R, final after the nightly run`);
+        `${md(LIVE.day)} · ${x.length ? new Set(x.map(c => c.strategy)).size + " setups traded" : "no member trade yet"} · closed R (+ open R below it) · status R, final after the nightly run`);
     }
     // owner 2026-12-08: lead with the group as it stood the night before each session (no hindsight); today's members
     // applied back over the window are shown last, greyed, as hindsight
