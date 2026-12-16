@@ -2411,5 +2411,35 @@
    "per_day": 5.968,
    "expected_live_per_day": 0.0
   }
+ },
+ "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2": {
+  "name": "Generated: PM Upper-Wick Short (weak mkt) \u2014 WB2: exit geometry holdtr -> hold (1R stop, no target)",
+  "side": "short",
+  "what": "As the parent (Generated: PM Upper-Wick Short (weak mkt): Short on the first 5-minute bar closing 13:00-15:00 ET where the share of stocks above their open is below 0.35; macdPct minus its in-day EMA9 (histogram) >= 0.079; upper wick share of the bar (frame column) >= 0.71; close - opening-range high (09:30-09:50) in daily ATRs <= -0.38 (stocks with 20-day average dollar volume >= $150M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.), with one change: exit geometry holdtr -> hold (1R stop, no target, no trail). Workbench copy WB-TOP25-1216.",
+  "account": "livelab"
+ },
+ "RW6-ns2-up3-short-FD-WB2": {
+  "name": "Big Gainer SMA50 Cross Fade (all day) \u2014 WB2: day range so far <= 1.2 daily ATR",
+  "side": "short",
+  "what": "As the parent (Big Gainer SMA50 Cross Fade (all day): 09:50-15:00: a stock up over 3% from the open closes above its 50-bar average with RSI(14) at 60 or above; short.), with one change: new layer: day range so far <= 1.2 daily ATR. Workbench copy WB-TOP25-1216.",
+  "account": "testingf"
+ },
+ "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2": {
+  "name": "Generated: RSI2ge100 LAM long (SPYgt0p5, holdtr) \u2014 WB2: daily ATR <= 4% of price (skip the wildest names)",
+  "side": "long",
+  "what": "As the parent (Generated: RSI2ge100 LAM long (SPYgt0p5, holdtr): Buy on the first 5-minute bar closing 10:30-12:00 ET where SPY's move since its open (%) is above 0.5; RSI(2) on in-day 5-min closes >= 100; close - prior-day low in ATRs (frame column) <= -0.043; SMA20 slope over 5 bars % (frame column) <= -0.45 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.), with one change: new layer: daily ATR <= 4% of price. Workbench copy WB-TOP25-1216.",
+  "account": "testing2"
+ },
+ "MF3-open-flowsell-rsi5hi-WB2": {
+  "name": "Early Sellers into a Pop \u2014 WB2: SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+  "side": "short",
+  "what": "As the parent (Early Sellers into a Pop: 09:50-11:00: bearish heat and net selling while RSI(5) is above 70; short.), with one change: new layer: SPY from open <= 0 (short side). Workbench copy WB-TOP25-1216.",
+  "account": "testingd"
+ },
+ "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2": {
+  "name": "Generated: PM Prior-Low Bounce Short \u2014 WB2: liquidity floor (min_adv) -> 190M",
+  "side": "short",
+  "what": "As the parent (Generated: PM Prior-Low Bounce Short: Short on the first 5-minute bar closing 13:00-15:00 ET where the share of stocks above their open is below 0.5; emaDiff change over 3 bars >= 0.15; close - opening-range low in daily ATRs >= 0.41; close - prior-day low in ATRs (frame column) <= 0.14 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.), with one change: min_adv 95M -> 190M. Workbench copy WB-TOP25-1216.",
+  "account": "testingd"
  }
 }

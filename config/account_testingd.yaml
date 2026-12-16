@@ -57,6 +57,8 @@ live:
   longs_first_on_ties: true
   # Priority: narrowest (fewest expected trades/session) first, as in the other testing areas.
   setup_order:
+    - GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2   # workbench copy WBDEPLOY-1216 (WB-TOP25-1216; Workbench rule 5: FIRST)
+    - MF3-open-flowsell-rsi5hi-WB2   # workbench copy WBDEPLOY-1216 (WB-TOP25-1216; Workbench rule 5: with the WBDEPLOY-1216 copies at the top)
     # ROT block 2 2026-11-19 (from session 2026-11-20, spotlight 11-20..11-25): Workbench copies first (Workbench rule 5), then the 2026-11-20 spotlight (fewest traded sessions, then trades), then the rest by the same order; ROT1 spotlight (11-16..11-19) ended
     - RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4   # replaces WB3 (owner "SPYEXIT build yes" 2026-11-16; same slot; WB3 off)
     - GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
@@ -76,6 +78,59 @@ live:
     - SR-R9F-inplay-momentum-vote   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 9 R9F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
     - GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long   # moved in SEATFILL-1209 (Gen graduate, from session 2026-12-10); appended last so existing setups keep their priority
 strategies:
+  MF3-open-flowsell-rsi5hi-WB2:
+    # WBDEPLOY-1216 (Workbench round WB-TOP25-1216, owner request 2026-12-16; from session 2026-12-17): Workbench copy of MF3-open-flowsell-rsi5hi (Testing C (livelab)); one change: new layer: SPY from open <= 0 (short side).
+    # Passed the Workbench rule (CHECK = Session replay, lab frames, later sessions; 2Y = 2-year backtest; costs in) and its skeptic review was not refuted: CHECK copy 53/+0.3254/+0.1182/-2.88 vs parent 129/+0.1643/+0.0577/-6.18; 2Y copy 869/+0.0248/+0.0146/-11.00 vs parent 2422/-0.0286/-0.0345/-16.88.
+    # CAVEATS: '1 day' (CHECK 11-20 = 73% of R; w/o top 2 days +0.0005); fewer trades and less total CHECK R than the parent (+17.24R vs +21.19R); MF open-flowsell family (PROT-17 failed family): a testing copy, not a family revival into Primary.
+    # Block copied unchanged from the stub research/workbench/wb_top25_1216/copies/MF3-open-flowsell-rsi5hi/ (only enabled false -> true); a new setup judged on its own record; parent unchanged; twins apart (parent not in Testing D). Placed in Testing D, not E: Testing E fails the seat-fill equal-opportunity audit (GEN-261205-17 lost 5 / 47 = 10.6% to opposite side held, 12-10..12-16).
+    enabled: true
+    type: lab
+    module: research/workbench/wb_top25_1216/copies/MF3-open-flowsell-rsi5hi/modules/MF3-open-flowsell-rsi5hi-WB2.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1100
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:MF3-open-flowsell-rsi5hi
+    context:
+    - spy_fo
+    workbench:
+      parent: MF3-open-flowsell-rsi5hi
+      round: WB-TOP25-1216
+      parts:
+      - 'new layer: spy_fo <= 0.0'
+      date: '2026-12-16'
+      display_name: "Early Sellers into a Pop \u2014 WB2: SPY from open on the trade's\
+        \ side (short: SPY <= 0; long: SPY >= 0)"
+  GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2:
+    # WBDEPLOY-1216 (Workbench round WB-TOP25-1216, owner request 2026-12-16; from session 2026-12-17): Workbench copy of GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short (Testing F (testingf)); one change: min_adv 95M -> 190M.
+    # Passed the Workbench rule (CHECK = Session replay, lab frames, later sessions; 2Y = 2-year backtest; costs in) and its skeptic review was not refuted: CHECK copy 20/+0.3720/+0.2281/+0.25 vs parent 31/+0.2972/+0.1909; 2Y copy 609/+0.0043/-0.0275/-11.35 vs parent 884/-0.0624/-0.0731/-14.64.
+    # CAVEATS: thin CHECK (20 trades, 5 days; best day 12-04 = 63%, '1 day'); 2Y avg barely positive and carried by one day (2025-04-04 +18.28R; w/o top 2 days -0.044).
+    # Block copied unchanged from the stub research/workbench/wb_top25_1216/copies/GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short/ (only enabled false -> true); a new setup judged on its own record; parent unchanged; twins apart (parent not in Testing D).
+    enabled: true
+    type: lab
+    module: research/workbench/wb_top25_1216/copies/GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short/modules/GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2.py
+    context:
+    - breadth_open
+    min_adv: 190000000.0
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short
+    workbench:
+      parent: GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short
+      round: WB-TOP25-1216
+      parts:
+      - min_adv 9.5e+07 -> 1.9e+08
+      date: '2026-12-16'
+      display_name: "Generated: PM Prior-Low Bounce Short \u2014 WB2: liquidity floor\
+        \ (min_adv) -> 190M"
   GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long:   # moved from Setup Generator 2026-12-09 after the close (Gen graduate, SEATFILL-1209); from session 2026-12-10
     # SEATFILL-1209 (owner 2026-12-04 seat-fill rule; from session 2026-12-10): Gen graduate (>= 20 live trades, total R > 0, avg R w/o best day > 0): 294 tr / 15 days, +79.56R, avg +0.271, w/o best day +0.032, best day 11-13 = 91% of R (one-day record, called out), day t 0.23 (live, all accounts, LR8).
     enabled: true
