@@ -31,7 +31,8 @@ MOVED_T1 = {"CWT14-failbrk-pdh-p05-lowvol-short",   # owner 2026-10-22 (N6)
 # moved in from the testing arena (owner RW3S-GY drop 2026-11-13, effective 2026-11-16): off in Testing E
 MOVED_TE = {"RW3S-gapdn-flowsell-short-FD"}
 # moved out of the Graveyard to the testing arena (owner GY-RW6/ST4 arena 2026-11-12, effective 2026-11-13): block kept, disabled
-MOVED_OUT = {"RW6-ns2-up3-short-FD": "livelab"}   # ST4-emadn-long-am-t1s05-FD came back 2026-11-25 (GYH V1)
+MOVED_OUT = {"RW6-ns2-up3-short-FD": "livelab",   # ST4-emadn-long-am-t1s05-FD came back 2026-11-25 (GYH V1)
+             "ST1-ordn-long-pm-t05s1-FD": "testing"}   # ST1-REVIVE (owner 2026-12-16, from 2026-12-17): back to Testing G
 # GY-ARCHIVE-20 (owner yes 2026-11-18, from 2026-11-19): archived residents stay in the file (enabled false + marker)
 ARCHIVED = {k for k, v in (yaml.safe_load((ROOT / "config/account_graveyard.yaml").read_text())["strategies"] or {}).items()
             if isinstance(v, dict) and v.get("archived")}
@@ -203,7 +204,7 @@ def test_only_its_own_setups_run(monkeypatch):
     assert on == (own - set(MOVED_OUT) - ARCHIVED - RETIRED - set(rot["benched"])) | set(rot["guests"])
     assert len(RETIRED) == 19 and not (RETIRED & ARCHIVED)   # 11 (2026-11-20) + 3 (2026-11-27) + 4 (2026-12-04) + 1 (2026-12-11)
     assert len(ARCHIVED) == 39   # GY-ARCHIVE-20 18 (2026-11-19) + GYH V3 18 (2026-11-27) + GY-ARCHIVE-1206 3 (2026-12-07)
-    assert len(on) == 52          # Graveyard roster from session 2026-12-15 (45 -> 52, ROT-B6; 43 -> 40, GY-ARCHIVE-1206; 40 -> 44, ROT-B5; 44 + 2 FOOTRACE-EXIT - 1 RETIRE-R3 = 45, Friday review 12-11)
+    assert len(on) == 51          # Graveyard roster from session 2026-12-17 (52 -> 51, ST1-REVIVE to Testing G); 2026-12-15 (45 -> 52, ROT-B6; 43 -> 40, GY-ARCHIVE-1206; 40 -> 44, ROT-B5; 44 + 2 FOOTRACE-EXIT - 1 RETIRE-R3 = 45, Friday review 12-11)
     st = build_strategies(cfg)
     assert {s.name for s in st} == on
     assert sorted(cfg["live"]["setup_order"]) == sorted((own - set(MOVED_OUT) - RETIRED) | guests)   # every setup has a priority (retired: none)
@@ -223,12 +224,13 @@ def test_exclusive_switches_off_future_default_setups(monkeypatch, tmp_path):
 
 def test_moves_switched_off_at_source(monkeypatch):
     t1, t2 = _on(_cfg(monkeypatch, "testing")), _on(_cfg(monkeypatch, "testing2"))
-    assert not (MOVED_T1 & t1) and not (MOVED_T2 & t2)
+    back = set(MOVED_OUT)                                                     # moved back out of the Graveyard (e.g. ST1-REVIVE -> Testing G)
+    assert not ((MOVED_T1 - back) & t1) and not ((MOVED_T2 - back) & t2)
     # ARENA-MAP 2026-12-02: L3-lowdist -> Testing H; ROT-B4 2026-12-03: -> Graveyard (floor)
     assert STAYED_T1 - RETIRED <= t1 | t2 | _on(_cfg(monkeypatch, "primary")) | _on(_cfg(monkeypatch))
     for acct, on in (("testing", t1), ("testing2", t2)):
         order = _cfg(monkeypatch, acct)["live"]["setup_order"]
-        assert not ((MOVED_T1 | MOVED_T2) & set(order)), acct
+        assert not (((MOVED_T1 | MOVED_T2) - back) & set(order)), acct
     te = _cfg(monkeypatch, "testinge")                                        # RW3S-GY: off in Testing E
     assert not (MOVED_TE & _on(te)) and not (MOVED_TE & set(te["live"]["setup_order"]))
     for k, acct in MOVED_C3.items():    # C3-EXIT100: off at home, out of its order, on in the Graveyard
