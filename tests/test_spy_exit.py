@@ -252,4 +252,7 @@ def test_rw3_rw5_wb4_replace_wb3_with_spy_exit():
         st, order = c["strategies"], c["live"]["setup_order"]
         assert st[f"{base}-WB4"]["enabled"] and st[f"{base}-WB4"]["spy_exit_pct"] == pct
         assert not st[f"{base}-WB3"]["enabled"] and f"{base}-WB3" not in order
+        # WBDEPLOY-1216 (from 12-17): newer passing Workbench copies (round WB-TOP25-1216) go first (Workbench rule 5);
+        # WB4 stays first among the rest (WB3's slot)
+        order = [s for s in order if (st.get(s) or {}).get("workbench", {}).get("round") != "WB-TOP25-1216"]
         assert order[0] == f"{base}-WB4"

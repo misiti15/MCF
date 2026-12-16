@@ -57,6 +57,7 @@ live:
   longs_first_on_ties: true
   # Priority: narrowest (fewest expected trades/session) first, as in the other testing areas.
   setup_order:
+    - MF3-open-flowsell-rsi5hi-WB2   # workbench copy WBDEPLOY-1216 (WB-TOP25-1216; Workbench rule 5: FIRST)
     # ROT block 2 2026-11-19 (from session 2026-11-20, spotlight 11-20..11-25): Workbench copies first (Workbench rule 5), then the 2026-11-20 spotlight (fewest traded sessions, then trades), then the rest by the same order; ROT1 spotlight (11-16..11-19) ended
     - GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3   # workbench copy SEATFILL-1204 (WB-TOP30-1204 Tier A; Workbench rule 5: with the copies at the top)
@@ -81,6 +82,32 @@ live:
     - GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
     - GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
 strategies:
+  MF3-open-flowsell-rsi5hi-WB2:
+    # WBDEPLOY-1216 (Workbench round WB-TOP25-1216, owner request 2026-12-16; from session 2026-12-17): Workbench copy of MF3-open-flowsell-rsi5hi (Testing C (livelab)); one change: new layer: SPY from open <= 0 (short side).
+    # Passed the Workbench rule (CHECK = Session replay, lab frames, later sessions; 2Y = 2-year backtest; costs in) and its skeptic review was not refuted: CHECK copy 53/+0.3254/+0.1182/-2.88 vs parent 129/+0.1643/+0.0577/-6.18; 2Y copy 869/+0.0248/+0.0146/-11.00 vs parent 2422/-0.0286/-0.0345/-16.88.
+    # CAVEATS: '1 day' (CHECK 11-20 = 73% of R; w/o top 2 days +0.0005); fewer trades and less total CHECK R than the parent (+17.24R vs +21.19R); MF open-flowsell family (PROT-17 failed family): a testing copy, not a family revival into Primary.
+    # Block copied unchanged from the stub research/workbench/wb_top25_1216/copies/MF3-open-flowsell-rsi5hi/ (only enabled false -> true); a new setup judged on its own record; parent unchanged; twins apart (parent not in Testing E).
+    enabled: true
+    type: lab
+    module: research/workbench/wb_top25_1216/copies/MF3-open-flowsell-rsi5hi/modules/MF3-open-flowsell-rsi5hi-WB2.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1100
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:MF3-open-flowsell-rsi5hi
+    context:
+    - spy_fo
+    workbench:
+      parent: MF3-open-flowsell-rsi5hi
+      round: WB-TOP25-1216
+      parts:
+      - 'new layer: spy_fo <= 0.0'
+      date: '2026-12-16'
+      display_name: "Early Sellers into a Pop \u2014 WB2: SPY from open on the trade's\
+        \ side (short: SPY <= 0; long: SPY >= 0)"
   GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long:
     # SEATFILL-1206 (owner 2026-12-04 seat fill, Sunday 12-06 reserve; from session 2026-12-07): GENX-FILL (owner 2026-12-04, one-time) generator pick, research/generator/genx_1205 batch04; long (GENX-MIX); block copied unchanged.
     enabled: true

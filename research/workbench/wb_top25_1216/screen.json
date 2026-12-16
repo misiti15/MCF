@@ -1,0 +1,6121 @@
+{
+ "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short": {
+  "fit_sessions": 4,
+  "fit_first": "2026-12-07",
+  "fit_last": "2026-12-10",
+  "proven": true,
+  "parent_fit": {
+   "n": 69,
+   "days": 2,
+   "avg": 0.3999,
+   "total": 27.59,
+   "wo": -0.0985,
+   "worst": -1.58,
+   "win": 0.594,
+   "best_share": 1.06
+  },
+  "n_configs": 11,
+  "menu": [
+   {
+    "pid": "E-geom-hold",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> hold (1R stop, no target)",
+    "delta": {
+     "geom": "hold"
+    },
+    "stats": {
+     "n": 69,
+     "days": 2,
+     "avg": 0.5723,
+     "total": 39.49,
+     "wo": 0.0866,
+     "worst": 1.39,
+     "win": 0.623,
+     "best_share": 0.96
+    },
+    "ok": true,
+    "score": 0.3575
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 73,
+     "days": 2,
+     "avg": 0.5464,
+     "total": 39.89,
+     "wo": 0.0871,
+     "worst": 1.39,
+     "win": 0.671,
+     "best_share": 0.97
+    },
+    "ok": true,
+    "score": 0.3321
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 69,
+     "days": 2,
+     "avg": 0.3999,
+     "total": 27.59,
+     "wo": -0.0985,
+     "worst": -1.58,
+     "win": 0.594,
+     "best_share": 1.06
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 69,
+     "days": 2,
+     "avg": 0.3254,
+     "total": 22.46,
+     "wo": -0.1431,
+     "worst": -2.29,
+     "win": 0.681,
+     "best_share": 1.1
+    },
+    "ok": false,
+    "score": -0.1191
+   },
+   {
+    "pid": "E-trail-tight",
+    "fam": "E",
+    "txt": "trail 1R -> 0.75R behind the best once +1R (trail_r 0.75)",
+    "delta": {
+     "trail": [
+      1.0,
+      0.75
+     ]
+    },
+    "stats": {
+     "n": 69,
+     "days": 2,
+     "avg": 0.3084,
+     "total": 21.28,
+     "wo": -0.128,
+     "worst": -2.05,
+     "win": 0.681,
+     "best_share": 1.1
+    },
+    "ok": false,
+    "score": -0.121
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 64,
+     "days": 2,
+     "avg": 0.369,
+     "total": 23.61,
+     "wo": -0.2308,
+     "worst": -3.23,
+     "win": 0.656,
+     "best_share": 1.14
+    },
+    "ok": false,
+    "score": -0.1632
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 69,
+     "days": 2,
+     "avg": 0.3383,
+     "total": 23.34,
+     "wo": -0.2232,
+     "worst": -3.57,
+     "win": 0.58,
+     "best_share": 1.15
+    },
+    "ok": false,
+    "score": -0.1863
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 69,
+     "days": 2,
+     "avg": 0.0827,
+     "total": 5.71,
+     "wo": -0.0408,
+     "worst": -0.65,
+     "win": 0.58,
+     "best_share": 1.11
+    },
+    "ok": false,
+    "score": -0.2595
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 69,
+     "days": 2,
+     "avg": 0.1103,
+     "total": 7.61,
+     "wo": -0.2213,
+     "worst": -3.54,
+     "win": 0.478,
+     "best_share": 1.47
+    },
+    "ok": false,
+    "score": -0.4124
+   }
+  ],
+  "picks": [
+   "E-geom-hold",
+   "E-r-wide"
+  ],
+  "combo": {
+   "pids": [
+    "E-geom-hold",
+    "E-r-wide"
+   ],
+   "spec": {
+    "parent": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+    "geom": "hold",
+    "r_frac": 0.3125
+   },
+   "stats": {
+    "n": 73,
+    "days": 2,
+    "avg": 0.5762,
+    "total": 42.06,
+    "wo": 0.0871,
+    "worst": 1.39,
+    "win": 0.671,
+    "best_share": 0.97
+   }
+  }
+ },
+ "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short": {
+  "fit_sessions": 16,
+  "fit_first": "2026-10-30",
+  "fit_last": "2026-11-20",
+  "proven": true,
+  "parent_fit": {
+   "n": 216,
+   "days": 7,
+   "avg": 0.0166,
+   "total": 3.6,
+   "wo": -0.1958,
+   "worst": -23.34,
+   "win": 0.505,
+   "best_share": 10.47
+  },
+  "n_configs": 11,
+  "menu": [
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 296,
+     "days": 7,
+     "avg": 0.1601,
+     "total": 47.39,
+     "wo": -0.2383,
+     "worst": -25.33,
+     "win": 0.581,
+     "best_share": 1.99
+    },
+    "ok": false,
+    "score": 0.101
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 192,
+     "days": 7,
+     "avg": 0.0614,
+     "total": 11.79,
+     "wo": -0.1719,
+     "worst": -19.49,
+     "win": 0.526,
+     "best_share": 3.2
+    },
+    "ok": true,
+    "score": 0.0687
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 290,
+     "days": 7,
+     "avg": -0.0013,
+     "total": -0.37,
+     "wo": -0.1269,
+     "worst": -16.64,
+     "win": 0.517,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.051
+   },
+   {
+    "pid": "E-geom-hold",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> hold (1R stop, no target)",
+    "delta": {
+     "geom": "hold"
+    },
+    "stats": {
+     "n": 206,
+     "days": 7,
+     "avg": 0.0564,
+     "total": 11.63,
+     "wo": -0.1898,
+     "worst": -19.11,
+     "win": 0.5,
+     "best_share": 3.68
+    },
+    "ok": true,
+    "score": 0.0458
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 221,
+     "days": 7,
+     "avg": 0.0182,
+     "total": 4.02,
+     "wo": -0.188,
+     "worst": -24.33,
+     "win": 0.511,
+     "best_share": 9.38
+    },
+    "ok": false,
+    "score": 0.0094
+   },
+   {
+    "pid": "E-trail-tight",
+    "fam": "E",
+    "txt": "trail 1R -> 0.75R behind the best once +1R (trail_r 0.75)",
+    "delta": {
+     "trail": [
+      1.0,
+      0.75
+     ]
+    },
+    "stats": {
+     "n": 216,
+     "days": 7,
+     "avg": 0.0012,
+     "total": 0.26,
+     "wo": -0.1778,
+     "worst": -21.87,
+     "win": 0.528,
+     "best_share": 119.95
+    },
+    "ok": false,
+    "score": 0.0026
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 213,
+     "days": 7,
+     "avg": -0.0401,
+     "total": -8.53,
+     "wo": -0.1365,
+     "worst": -12.49,
+     "win": 0.535,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0026
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 173,
+     "days": 7,
+     "avg": -0.0914,
+     "total": -15.81,
+     "wo": -0.1548,
+     "worst": -8.78,
+     "win": 0.347,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.067
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 209,
+     "days": 7,
+     "avg": -0.1275,
+     "total": -26.65,
+     "wo": -0.2174,
+     "worst": -22.91,
+     "win": 0.34,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1657
+   }
+  ],
+  "picks": [
+   "E-r-tight",
+   "E-geom-hold"
+  ],
+  "combo": {
+   "pids": [
+    "E-r-tight",
+    "E-geom-hold"
+   ],
+   "spec": {
+    "parent": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+    "r_frac": 0.2,
+    "geom": "hold"
+   },
+   "stats": {
+    "n": 181,
+    "days": 7,
+    "avg": 0.1551,
+    "total": 28.08,
+    "wo": -0.1642,
+    "worst": -19.49,
+    "win": 0.514,
+    "best_share": 1.82
+   }
+  }
+ },
+ "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long": {
+  "fit_sessions": 6,
+  "fit_first": "2026-12-07",
+  "fit_last": "2026-12-14",
+  "proven": true,
+  "parent_fit": {
+   "n": 4,
+   "days": 2,
+   "avg": 0.1254,
+   "total": 0.5,
+   "wo": -0.4258,
+   "worst": -0.43,
+   "win": 0.25,
+   "best_share": 1.85
+  },
+  "n_configs": 9,
+  "menu": [
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 4,
+     "days": 2,
+     "avg": 0.5204,
+     "total": 2.08,
+     "wo": -0.4258,
+     "worst": -0.43,
+     "win": 0.25,
+     "best_share": 1.2
+    },
+    "ok": false,
+    "score": 0.395
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 4,
+     "days": 2,
+     "avg": 0.0569,
+     "total": 0.23,
+     "wo": -0.1105,
+     "worst": -0.11,
+     "win": 0.25,
+     "best_share": 1.49
+    },
+    "ok": false,
+    "score": 0.2468
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 4,
+     "days": 2,
+     "avg": 0.1254,
+     "total": 0.5,
+     "wo": -0.4258,
+     "worst": -0.43,
+     "win": 0.25,
+     "best_share": 1.85
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 4,
+     "days": 2,
+     "avg": 0.0003,
+     "total": 0.0,
+     "wo": -0.3406,
+     "worst": -0.34,
+     "win": 0.25,
+     "best_share": 267.58
+    },
+    "ok": false,
+    "score": -0.0399
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 4,
+     "days": 2,
+     "avg": -0.1134,
+     "total": -0.45,
+     "wo": -0.2682,
+     "worst": -0.27,
+     "win": 0.5,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0812
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry hold -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 4,
+     "days": 2,
+     "avg": -0.3231,
+     "total": -1.29,
+     "wo": -0.3902,
+     "worst": -1.17,
+     "win": 0.25,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.4129
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry hold -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 4,
+     "days": 2,
+     "avg": -0.3961,
+     "total": -1.58,
+     "wo": -0.3862,
+     "worst": -1.16,
+     "win": 0.25,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.4819
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0765,
+     "total": -2.15,
+     "wo": null,
+     "worst": -2.15,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -1.2019
+   }
+  ],
+  "picks": [],
+  "combo": null
+ },
+ "RW6-ns2-up3-short-FD": {
+  "fit_sessions": 30,
+  "fit_first": "2026-10-13",
+  "fit_last": "2026-11-23",
+  "proven": false,
+  "parent_fit": {
+   "n": 277,
+   "days": 27,
+   "avg": 0.0587,
+   "total": 16.27,
+   "wo": -0.0236,
+   "worst": -7.29,
+   "win": 0.574,
+   "best_share": 1.33
+  },
+  "n_configs": 31,
+  "menu": [
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 210,
+     "days": 16,
+     "avg": 0.1507,
+     "total": 31.65,
+     "wo": 0.0611,
+     "worst": -6.63,
+     "win": 0.629,
+     "best_share": 0.69
+    },
+    "ok": true,
+    "score": 0.1767
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 193,
+     "days": 21,
+     "avg": 0.1493,
+     "total": 28.82,
+     "wo": 0.0533,
+     "worst": -6.64,
+     "win": 0.627,
+     "best_share": 0.73
+    },
+    "ok": true,
+    "score": 0.1675
+   },
+   {
+    "pid": "G-win-early90",
+    "fam": "G",
+    "txt": "window ends 90 min earlier (1330)",
+    "delta": {
+     "window": [
+      950,
+      1330
+     ]
+    },
+    "stats": {
+     "n": 140,
+     "days": 20,
+     "avg": 0.1536,
+     "total": 21.51,
+     "wo": 0.0183,
+     "worst": -6.63,
+     "win": 0.621,
+     "best_share": 0.92
+    },
+    "ok": true,
+    "score": 0.1368
+   },
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 91,
+     "days": 15,
+     "avg": 0.1976,
+     "total": 17.98,
+     "wo": -0.0264,
+     "worst": -3.33,
+     "win": 0.648,
+     "best_share": 1.08
+    },
+    "ok": false,
+    "score": 0.1361
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 381,
+     "days": 28,
+     "avg": 0.1529,
+     "total": 58.24,
+     "wo": -0.0259,
+     "worst": -15.5,
+     "win": 0.638,
+     "best_share": 1.12
+    },
+    "ok": false,
+    "score": 0.0919
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 261,
+     "days": 26,
+     "avg": 0.0866,
+     "total": 22.59,
+     "wo": 0.0042,
+     "worst": -6.63,
+     "win": 0.59,
+     "best_share": 0.96
+    },
+    "ok": true,
+    "score": 0.0557
+   },
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">=",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 230,
+     "days": 26,
+     "avg": 0.0779,
+     "total": 17.92,
+     "wo": 0.0117,
+     "worst": -8.28,
+     "win": 0.591,
+     "best_share": 0.87
+    },
+    "ok": false,
+    "score": 0.0545
+   },
+   {
+    "pid": "G-win-late90",
+    "fam": "G",
+    "txt": "window starts 90 min later (1120)",
+    "delta": {
+     "window": [
+      1120,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 255,
+     "days": 27,
+     "avg": 0.0759,
+     "total": 19.36,
+     "wo": 0.0071,
+     "worst": -6.08,
+     "win": 0.6,
+     "best_share": 0.92
+    },
+    "ok": false,
+    "score": 0.0479
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 190M",
+    "delta": {
+     "min_adv": 190000000.0
+    },
+    "stats": {
+     "n": 203,
+     "days": 26,
+     "avg": 0.0804,
+     "total": 16.31,
+     "wo": 0.001,
+     "worst": -4.44,
+     "win": 0.571,
+     "best_share": 0.99
+    },
+    "ok": true,
+    "score": 0.0463
+   },
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 191,
+     "days": 22,
+     "avg": 0.0902,
+     "total": 17.22,
+     "wo": -0.024,
+     "worst": -6.63,
+     "win": 0.56,
+     "best_share": 1.2
+    },
+    "ok": false,
+    "score": 0.0311
+   },
+   {
+    "pid": "E-geom-t05s1",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t05s1 (0.5R target / 1R stop)",
+    "delta": {
+     "geom": "t05s1"
+    },
+    "stats": {
+     "n": 327,
+     "days": 27,
+     "avg": 0.0592,
+     "total": 19.35,
+     "wo": -0.0107,
+     "worst": -8.38,
+     "win": 0.691,
+     "best_share": 1.14
+    },
+    "ok": false,
+    "score": 0.0134
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 266,
+     "days": 27,
+     "avg": 0.0654,
+     "total": 17.41,
+     "wo": -0.0212,
+     "worst": -7.29,
+     "win": 0.579,
+     "best_share": 1.27
+    },
+    "ok": false,
+    "score": 0.0091
+   },
+   {
+    "pid": "E-refire-off",
+    "fam": "E",
+    "txt": "refire off (first qualifying bar per symbol-day)",
+    "delta": {
+     "refire": false
+    },
+    "stats": {
+     "n": 237,
+     "days": 27,
+     "avg": 0.0549,
+     "total": 13.02,
+     "wo": -0.0325,
+     "worst": -6.63,
+     "win": 0.586,
+     "best_share": 1.49
+    },
+    "ok": false,
+    "score": -0.0127
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 275,
+     "days": 27,
+     "avg": 0.0523,
+     "total": 14.4,
+     "wo": -0.032,
+     "worst": -7.29,
+     "win": 0.571,
+     "best_share": 1.51
+    },
+    "ok": false,
+    "score": -0.0148
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1430)",
+    "delta": {
+     "window": [
+      950,
+      1430
+     ]
+    },
+    "stats": {
+     "n": 194,
+     "days": 26,
+     "avg": 0.0704,
+     "total": 13.65,
+     "wo": -0.0547,
+     "worst": -6.63,
+     "win": 0.572,
+     "best_share": 1.59
+    },
+    "ok": false,
+    "score": -0.0194
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 256,
+     "days": 27,
+     "avg": 0.0451,
+     "total": 11.55,
+     "wo": -0.0338,
+     "worst": -8.32,
+     "win": 0.57,
+     "best_share": 1.64
+    },
+    "ok": false,
+    "score": -0.0238
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1020)",
+    "delta": {
+     "window": [
+      1020,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 277,
+     "days": 27,
+     "avg": 0.04,
+     "total": 11.09,
+     "wo": -0.0461,
+     "worst": -6.63,
+     "win": 0.567,
+     "best_share": 1.96
+    },
+    "ok": false,
+    "score": -0.0412
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 246,
+     "days": 21,
+     "avg": 0.0405,
+     "total": 9.96,
+     "wo": -0.0589,
+     "worst": -7.29,
+     "win": 0.557,
+     "best_share": 2.18
+    },
+    "ok": false,
+    "score": -0.0535
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 360,
+     "days": 27,
+     "avg": 0.0327,
+     "total": 11.77,
+     "wo": -0.0824,
+     "worst": -6.63,
+     "win": 0.517,
+     "best_share": 2.72
+    },
+    "ok": false,
+    "score": -0.0848
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 192,
+     "days": 22,
+     "avg": 0.0374,
+     "total": 7.18,
+     "wo": -0.1001,
+     "worst": -7.29,
+     "win": 0.547,
+     "best_share": 3.02
+    },
+    "ok": false,
+    "score": -0.0978
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 258,
+     "days": 27,
+     "avg": -0.034,
+     "total": -8.77,
+     "wo": -0.0499,
+     "worst": -7.29,
+     "win": 0.488,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.119
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 245,
+     "days": 27,
+     "avg": -0.0101,
+     "total": -2.48,
+     "wo": -0.0762,
+     "worst": -5.34,
+     "win": 0.535,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1214
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 95,
+     "days": 22,
+     "avg": -0.0277,
+     "total": -2.63,
+     "wo": -0.0717,
+     "worst": -4.29,
+     "win": 0.589,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1345
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 301,
+     "days": 27,
+     "avg": -0.0703,
+     "total": -21.17,
+     "wo": -0.0861,
+     "worst": -11.82,
+     "win": 0.482,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1915
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 76,
+     "days": 15,
+     "avg": -0.0923,
+     "total": -7.02,
+     "wo": -0.1515,
+     "worst": -7.07,
+     "win": 0.474,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.2789
+   },
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 71,
+     "days": 21,
+     "avg": -0.1077,
+     "total": -7.65,
+     "wo": -0.1552,
+     "worst": -5.12,
+     "win": 0.465,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.298
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 76,
+     "days": 15,
+     "avg": -0.1347,
+     "total": -10.24,
+     "wo": -0.1962,
+     "worst": -7.36,
+     "win": 0.447,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.366
+   },
+   {
+    "pid": "E-geom-t1s05",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t1s05 (1R target / 0.5R stop)",
+    "delta": {
+     "geom": "t1s05"
+    },
+    "stats": {
+     "n": 163,
+     "days": 26,
+     "avg": -0.2381,
+     "total": -38.81,
+     "wo": -0.2931,
+     "worst": -14.01,
+     "win": 0.319,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.5663
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 19,
+     "days": 9,
+     "avg": -0.3564,
+     "total": -6.77,
+     "wo": -0.3954,
+     "worst": -2.37,
+     "win": 0.263,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.7869
+   }
+  ],
+  "picks": [
+   "G-spy-against",
+   "G-range-lo"
+  ],
+  "combo": {
+   "pids": [
+    "G-spy-against",
+    "G-range-lo"
+   ],
+   "spec": {
+    "parent": "RW6-ns2-up3-short-FD",
+    "gates": [
+     [
+      "spy_fo",
+      ">=",
+      0.0
+     ],
+     [
+      "day_range_atr",
+      "<=",
+      1.2
+     ]
+    ]
+   },
+   "stats": {
+    "n": 166,
+    "days": 15,
+    "avg": 0.1761,
+    "total": 29.23,
+    "wo": 0.0688,
+    "worst": -6.64,
+    "win": 0.657,
+    "best_share": 0.72
+   }
+  }
+ },
+ "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long": {
+  "fit_sessions": 3,
+  "fit_first": "2026-12-01",
+  "fit_last": "2026-12-03",
+  "proven": false,
+  "parent_fit": {
+   "n": 106,
+   "days": 1,
+   "avg": 0.6844,
+   "total": 72.54,
+   "wo": null,
+   "worst": 72.54,
+   "win": 0.736,
+   "best_share": 1.0
+  },
+  "n_configs": 37,
+  "menu": [
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<=",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 22,
+     "days": 1,
+     "avg": 1.0443,
+     "total": 22.97,
+     "wo": null,
+     "worst": 22.97,
+     "win": 0.773,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.3599
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 57,
+     "days": 1,
+     "avg": 0.8879,
+     "total": 50.61,
+     "wo": null,
+     "worst": 50.61,
+     "win": 0.772,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 0.2035
+   },
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 74,
+     "days": 1,
+     "avg": 0.846,
+     "total": 62.6,
+     "wo": null,
+     "worst": 62.6,
+     "win": 0.784,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 0.1616
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 105,
+     "days": 1,
+     "avg": 0.7589,
+     "total": 79.68,
+     "wo": null,
+     "worst": 79.68,
+     "win": 0.762,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 0.0745
+   },
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 4,
+     "days": 1,
+     "avg": 0.7335,
+     "total": 2.93,
+     "wo": null,
+     "worst": 2.93,
+     "win": 0.75,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0491
+   },
+   {
+    "pid": "G-dist_pdl_atr-10%",
+    "fam": "G",
+    "txt": "tighten dist_pdl_atr <= -0.043 -> -0.0473 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "dist_pdl_atr",
+       "<=",
+       -0.047299999999999995
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.7039,
+     "total": 74.61,
+     "wo": null,
+     "worst": 74.61,
+     "win": 0.745,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0195
+   },
+   {
+    "pid": "G-dist_pdl_atr-20%",
+    "fam": "G",
+    "txt": "tighten dist_pdl_atr <= -0.043 -> -0.0516 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "dist_pdl_atr",
+       "<=",
+       -0.05159999999999999
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.7039,
+     "total": 74.61,
+     "wo": null,
+     "worst": 74.61,
+     "win": 0.745,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0195
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6963,
+     "total": 73.81,
+     "wo": null,
+     "worst": 73.81,
+     "win": 0.745,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0119
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6844,
+     "total": 72.54,
+     "wo": null,
+     "worst": 72.54,
+     "win": 0.736,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1130)",
+    "delta": {
+     "window": [
+      1030,
+      1130
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6844,
+     "total": 72.54,
+     "wo": null,
+     "worst": 72.54,
+     "win": 0.736,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6844,
+     "total": 72.54,
+     "wo": null,
+     "worst": 72.54,
+     "win": 0.736,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6844,
+     "total": 72.54,
+     "wo": null,
+     "worst": 72.54,
+     "win": 0.736,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6844,
+     "total": 72.54,
+     "wo": null,
+     "worst": 72.54,
+     "win": 0.736,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6844,
+     "total": 72.54,
+     "wo": null,
+     "worst": 72.54,
+     "win": 0.736,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6802,
+     "total": 72.1,
+     "wo": null,
+     "worst": 72.1,
+     "win": 0.736,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.0042
+   },
+   {
+    "pid": "G-sma20_slope_pct-10%",
+    "fam": "G",
+    "txt": "tighten sma20_slope_pct <= -0.45 -> -0.495 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "sma20_slope_pct",
+       "<=",
+       -0.495
+      ]
+     ]
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.6646,
+     "total": 70.45,
+     "wo": null,
+     "worst": 70.45,
+     "win": 0.717,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.0198
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 105,
+     "days": 1,
+     "avg": 0.6533,
+     "total": 68.6,
+     "wo": null,
+     "worst": 68.6,
+     "win": 0.733,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.0311
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 110,
+     "days": 1,
+     "avg": 0.6376,
+     "total": 70.14,
+     "wo": null,
+     "worst": 70.14,
+     "win": 0.736,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.0468
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 190M",
+    "delta": {
+     "min_adv": 190000000.0
+    },
+    "stats": {
+     "n": 80,
+     "days": 1,
+     "avg": 0.5942,
+     "total": 47.53,
+     "wo": null,
+     "worst": 47.53,
+     "win": 0.713,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.0902
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1100)",
+    "delta": {
+     "window": [
+      1100,
+      1200
+     ]
+    },
+    "stats": {
+     "n": 100,
+     "days": 1,
+     "avg": 0.5936,
+     "total": 59.36,
+     "wo": null,
+     "worst": 59.36,
+     "win": 0.7,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.0908
+   },
+   {
+    "pid": "G-sma20_slope_pct-20%",
+    "fam": "G",
+    "txt": "tighten sma20_slope_pct <= -0.45 -> -0.54 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "sma20_slope_pct",
+       "<=",
+       -0.54
+      ]
+     ]
+    },
+    "stats": {
+     "n": 103,
+     "days": 1,
+     "avg": 0.5772,
+     "total": 59.45,
+     "wo": null,
+     "worst": 59.45,
+     "win": 0.699,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.1072
+   },
+   {
+    "pid": "E-trail-tight",
+    "fam": "E",
+    "txt": "trail 1R -> 0.75R behind the best once +1R (trail_r 0.75)",
+    "delta": {
+     "trail": [
+      1.0,
+      0.75
+     ]
+    },
+    "stats": {
+     "n": 107,
+     "days": 1,
+     "avg": 0.5677,
+     "total": 60.75,
+     "wo": null,
+     "worst": 60.75,
+     "win": 0.748,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.1167
+   },
+   {
+    "pid": "E-geom-hold",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> hold (1R stop, no target)",
+    "delta": {
+     "geom": "hold"
+    },
+    "stats": {
+     "n": 44,
+     "days": 1,
+     "avg": 0.5331,
+     "total": 23.45,
+     "wo": null,
+     "worst": 23.45,
+     "win": 0.545,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.1513
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 101,
+     "days": 1,
+     "avg": 0.5135,
+     "total": 51.86,
+     "wo": null,
+     "worst": 51.86,
+     "win": 0.693,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.1709
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 118,
+     "days": 1,
+     "avg": 0.488,
+     "total": 57.58,
+     "wo": null,
+     "worst": 57.58,
+     "win": 0.746,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.1964
+   },
+   {
+    "pid": "G-spy_fo-0.20",
+    "fam": "G",
+    "txt": "tighten spy_fo > 0.5 -> 0.7 (0.20)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       0.7
+      ]
+     ]
+    },
+    "stats": {
+     "n": 90,
+     "days": 1,
+     "avg": 0.4761,
+     "total": 42.85,
+     "wo": null,
+     "worst": 42.85,
+     "win": 0.644,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.2083
+   },
+   {
+    "pid": "G-spy_fo-0.10",
+    "fam": "G",
+    "txt": "tighten spy_fo > 0.5 -> 0.6 (0.10)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       0.6
+      ]
+     ]
+    },
+    "stats": {
+     "n": 99,
+     "days": 1,
+     "avg": 0.453,
+     "total": 44.84,
+     "wo": null,
+     "worst": 44.84,
+     "win": 0.646,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.2314
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 78,
+     "days": 1,
+     "avg": 0.4486,
+     "total": 34.99,
+     "wo": null,
+     "worst": 34.99,
+     "win": 0.692,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.2358
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 109,
+     "days": 1,
+     "avg": 0.3765,
+     "total": 41.04,
+     "wo": null,
+     "worst": 41.04,
+     "win": 0.651,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.3079
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 106,
+     "days": 1,
+     "avg": 0.3617,
+     "total": 38.34,
+     "wo": null,
+     "worst": 38.34,
+     "win": 0.717,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.3227
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 40,
+     "days": 1,
+     "avg": 0.2404,
+     "total": 9.62,
+     "wo": null,
+     "worst": 9.62,
+     "win": 0.675,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.444
+   },
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 42,
+     "days": 1,
+     "avg": 0.1728,
+     "total": 7.26,
+     "wo": null,
+     "worst": 7.26,
+     "win": 0.571,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.5116
+   },
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   },
+   {
+    "pid": "G-rsi2-10%",
+    "fam": "G",
+    "txt": "tighten rsi2 >= 100 -> 110 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "rsi2",
+       ">=",
+       110.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   },
+   {
+    "pid": "G-rsi2-20%",
+    "fam": "G",
+    "txt": "tighten rsi2 >= 100 -> 120 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "rsi2",
+       ">=",
+       120.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   }
+  ],
+  "picks": [
+   "G-vwap-side",
+   "G-atr-lo"
+  ],
+  "combo": {
+   "pids": [
+    "G-vwap-side",
+    "G-atr-lo"
+   ],
+   "spec": {
+    "parent": "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long",
+    "gates": [
+     [
+      "vwap_atr",
+      "<=",
+      0.0
+     ],
+     [
+      "atr_d_pct",
+      "<=",
+      4.0
+     ]
+    ]
+   },
+   "stats": {
+    "n": 39,
+    "days": 1,
+    "avg": 1.1401,
+    "total": 44.47,
+    "wo": null,
+    "worst": 44.47,
+    "win": 0.846,
+    "best_share": 1.0
+   },
+   "rejected": true
+  }
+ },
+ "MF3-open-flowsell-rsi5hi": {
+  "fit_sessions": 30,
+  "fit_first": "2026-10-09",
+  "fit_last": "2026-11-19",
+  "proven": false,
+  "parent_fit": {
+   "n": 146,
+   "days": 29,
+   "avg": 0.024,
+   "total": 3.5,
+   "wo": -0.0087,
+   "worst": -6.22,
+   "win": 0.548,
+   "best_share": 1.35
+  },
+  "n_configs": 29,
+  "menu": [
+   {
+    "pid": "E-geom-t1s05",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t1s05 (1R target / 0.5R stop)",
+    "delta": {
+     "geom": "t1s05"
+    },
+    "stats": {
+     "n": 63,
+     "days": 27,
+     "avg": 0.1607,
+     "total": 10.12,
+     "wo": 0.0901,
+     "worst": -3.44,
+     "win": 0.444,
+     "best_share": 0.47
+    },
+    "ok": true,
+    "score": 0.2355
+   },
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 52,
+     "days": 21,
+     "avg": 0.1511,
+     "total": 7.86,
+     "wo": 0.0911,
+     "worst": -2.25,
+     "win": 0.596,
+     "best_share": 0.44
+    },
+    "ok": false,
+    "score": 0.2269
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 68,
+     "days": 17,
+     "avg": 0.1394,
+     "total": 9.48,
+     "wo": 0.0891,
+     "worst": -3.77,
+     "win": 0.603,
+     "best_share": 0.4
+    },
+    "ok": true,
+    "score": 0.2132
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 117,
+     "days": 29,
+     "avg": 0.1079,
+     "total": 12.63,
+     "wo": 0.0705,
+     "worst": -5.62,
+     "win": 0.59,
+     "best_share": 0.37
+    },
+    "ok": true,
+    "score": 0.1631
+   },
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">=",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 39,
+     "days": 15,
+     "avg": 0.1327,
+     "total": 5.17,
+     "wo": 0.0285,
+     "worst": -2.49,
+     "win": 0.615,
+     "best_share": 0.82
+    },
+    "ok": false,
+    "score": 0.1459
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 85,
+     "days": 21,
+     "avg": 0.0989,
+     "total": 8.41,
+     "wo": 0.046,
+     "worst": -3.62,
+     "win": 0.6,
+     "best_share": 0.56
+    },
+    "ok": true,
+    "score": 0.1296
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 190M",
+    "delta": {
+     "min_adv": 190000000.0
+    },
+    "stats": {
+     "n": 89,
+     "days": 28,
+     "avg": 0.0637,
+     "total": 5.67,
+     "wo": 0.0175,
+     "worst": -3.78,
+     "win": 0.573,
+     "best_share": 0.75
+    },
+    "ok": true,
+    "score": 0.0659
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 138,
+     "days": 29,
+     "avg": 0.0535,
+     "total": 7.38,
+     "wo": 0.0268,
+     "worst": -5.14,
+     "win": 0.565,
+     "best_share": 0.51
+    },
+    "ok": true,
+    "score": 0.065
+   },
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 117,
+     "days": 27,
+     "avg": 0.0379,
+     "total": 4.43,
+     "wo": 0.0058,
+     "worst": -4.0,
+     "win": 0.564,
+     "best_share": 0.85
+    },
+    "ok": false,
+    "score": 0.0284
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1020)",
+    "delta": {
+     "window": [
+      1020,
+      1100
+     ]
+    },
+    "stats": {
+     "n": 116,
+     "days": 27,
+     "avg": 0.0377,
+     "total": 4.37,
+     "wo": -0.003,
+     "worst": -6.74,
+     "win": 0.552,
+     "best_share": 1.08
+    },
+    "ok": false,
+    "score": 0.0194
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 153,
+     "days": 29,
+     "avg": 0.0256,
+     "total": 3.92,
+     "wo": -0.0055,
+     "worst": -6.22,
+     "win": 0.549,
+     "best_share": 1.21
+    },
+    "ok": false,
+    "score": 0.0048
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 141,
+     "days": 29,
+     "avg": 0.0199,
+     "total": 2.81,
+     "wo": -0.0141,
+     "worst": -6.22,
+     "win": 0.546,
+     "best_share": 1.68
+    },
+    "ok": false,
+    "score": -0.0095
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 145,
+     "days": 29,
+     "avg": 0.0176,
+     "total": 2.55,
+     "wo": -0.0156,
+     "worst": -6.22,
+     "win": 0.545,
+     "best_share": 1.86
+    },
+    "ok": false,
+    "score": -0.0133
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 124,
+     "days": 23,
+     "avg": 0.0187,
+     "total": 2.32,
+     "wo": -0.0202,
+     "worst": -6.22,
+     "win": 0.54,
+     "best_share": 2.04
+    },
+    "ok": false,
+    "score": -0.0168
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 149,
+     "days": 29,
+     "avg": 0.0139,
+     "total": 2.08,
+     "wo": -0.0184,
+     "worst": -5.22,
+     "win": 0.523,
+     "best_share": 2.28
+    },
+    "ok": false,
+    "score": -0.0198
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 141,
+     "days": 29,
+     "avg": 0.018,
+     "total": 2.53,
+     "wo": -0.0341,
+     "worst": -5.98,
+     "win": 0.496,
+     "best_share": 2.83
+    },
+    "ok": false,
+    "score": -0.0314
+   },
+   {
+    "pid": "E-geom-t05s1",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t05s1 (0.5R target / 1R stop)",
+    "delta": {
+     "geom": "t05s1"
+    },
+    "stats": {
+     "n": 146,
+     "days": 29,
+     "avg": -0.0251,
+     "total": -3.66,
+     "wo": -0.0428,
+     "worst": -4.43,
+     "win": 0.692,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0832
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 149,
+     "days": 29,
+     "avg": -0.0212,
+     "total": -3.16,
+     "wo": -0.0477,
+     "worst": -4.66,
+     "win": 0.463,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0842
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 104,
+     "days": 23,
+     "avg": -0.017,
+     "total": -1.77,
+     "wo": -0.0656,
+     "worst": -6.22,
+     "win": 0.529,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0979
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 172,
+     "days": 29,
+     "avg": -0.0263,
+     "total": -4.52,
+     "wo": -0.0606,
+     "worst": -6.0,
+     "win": 0.512,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1022
+   },
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 113,
+     "days": 29,
+     "avg": -0.0398,
+     "total": -4.5,
+     "wo": -0.0854,
+     "worst": -6.22,
+     "win": 0.513,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1405
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 146,
+     "days": 29,
+     "avg": -0.0803,
+     "total": -11.72,
+     "wo": -0.0993,
+     "worst": -4.92,
+     "win": 0.466,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1949
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 108,
+     "days": 28,
+     "avg": -0.0812,
+     "total": -8.77,
+     "wo": -0.1209,
+     "worst": -6.25,
+     "win": 0.509,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.2174
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1030)",
+    "delta": {
+     "window": [
+      950,
+      1030
+     ]
+    },
+    "stats": {
+     "n": 79,
+     "days": 26,
+     "avg": -0.0925,
+     "total": -7.31,
+     "wo": -0.1474,
+     "worst": -4.62,
+     "win": 0.494,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.2552
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 101,
+     "days": 24,
+     "avg": -0.1002,
+     "total": -10.12,
+     "wo": -0.1546,
+     "worst": -5.99,
+     "win": 0.495,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.2701
+   },
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 82,
+     "days": 19,
+     "avg": -0.1289,
+     "total": -10.57,
+     "wo": -0.1695,
+     "worst": -4.59,
+     "win": 0.476,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.3137
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 15,
+     "days": 13,
+     "avg": -0.2673,
+     "total": -4.01,
+     "wo": -0.3569,
+     "worst": -1.15,
+     "win": 0.4,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.6395
+   }
+  ],
+  "picks": [
+   "E-geom-t1s05",
+   "G-spy-with"
+  ],
+  "combo": {
+   "pids": [
+    "E-geom-t1s05",
+    "G-spy-with"
+   ],
+   "spec": {
+    "parent": "MF3-open-flowsell-rsi5hi",
+    "geom": "t1s05",
+    "gates": [
+     [
+      "spy_fo",
+      "<=",
+      0.0
+     ]
+    ]
+   },
+   "stats": {
+    "n": 32,
+    "days": 16,
+    "avg": 0.4207,
+    "total": 13.46,
+    "wo": 0.3092,
+    "worst": -2.05,
+    "win": 0.531,
+    "best_share": 0.36
+   },
+   "rejected": true
+  }
+ },
+ "GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long": {
+  "fit_sessions": 1,
+  "fit_first": "2026-11-25",
+  "fit_last": "2026-11-25",
+  "proven": false,
+  "parent_fit": {
+   "n": 2,
+   "days": 1,
+   "avg": -1.0538,
+   "total": -2.11,
+   "wo": null,
+   "worst": -2.11,
+   "win": 0.0,
+   "best_share": null
+  },
+  "n_configs": 36,
+  "menu": [
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 1,
+     "days": 1,
+     "avg": 0.9722,
+     "total": 0.97,
+     "wo": null,
+     "worst": 0.97,
+     "win": 1.0,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 2.026
+   },
+   {
+    "pid": "E-geom-t05s1",
+    "fam": "E",
+    "txt": "exit geometry t05s05 -> t05s1 (0.5R target / 1R stop)",
+    "delta": {
+     "geom": "t05s1"
+    },
+    "stats": {
+     "n": 11,
+     "days": 1,
+     "avg": 0.2486,
+     "total": 2.74,
+     "wo": null,
+     "worst": 2.74,
+     "win": 0.636,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 1.3024
+   },
+   {
+    "pid": "G-sma20_slope_pct-10%",
+    "fam": "G",
+    "txt": "tighten sma20_slope_pct >= 0.46 -> 0.506 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "sma20_slope_pct",
+       ">=",
+       0.506
+      ]
+     ]
+    },
+    "stats": {
+     "n": 6,
+     "days": 1,
+     "avg": 0.0542,
+     "total": 0.33,
+     "wo": null,
+     "worst": 0.33,
+     "win": 0.5,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 1.108
+   },
+   {
+    "pid": "G-sma20_slope_pct-20%",
+    "fam": "G",
+    "txt": "tighten sma20_slope_pct >= 0.46 -> 0.552 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "sma20_slope_pct",
+       ">=",
+       0.552
+      ]
+     ]
+    },
+    "stats": {
+     "n": 6,
+     "days": 1,
+     "avg": 0.0542,
+     "total": 0.33,
+     "wo": null,
+     "worst": 0.33,
+     "win": 0.5,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 1.108
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1430)",
+    "delta": {
+     "window": [
+      1430,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 8,
+     "days": 1,
+     "avg": 0.0269,
+     "total": 0.22,
+     "wo": null,
+     "worst": 0.22,
+     "win": 0.5,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 1.0807
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 300M",
+    "delta": {
+     "min_adv": 300000000.0
+    },
+    "stats": {
+     "n": 7,
+     "days": 1,
+     "avg": -0.1018,
+     "total": -0.71,
+     "wo": null,
+     "worst": -0.71,
+     "win": 0.429,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.952
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 6,
+     "days": 1,
+     "avg": -0.1465,
+     "total": -0.88,
+     "wo": null,
+     "worst": -0.88,
+     "win": 0.333,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.9073
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1430)",
+    "delta": {
+     "window": [
+      1400,
+      1430
+     ]
+    },
+    "stats": {
+     "n": 1,
+     "days": 1,
+     "avg": -1.0318,
+     "total": -1.03,
+     "wo": null,
+     "worst": -1.03,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.022
+   },
+   {
+    "pid": "E-geom-t1s05",
+    "fam": "E",
+    "txt": "exit geometry t05s05 -> t1s05 (1R target / 0.5R stop)",
+    "delta": {
+     "geom": "t1s05"
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-bb_pctb12-10%",
+    "fam": "G",
+    "txt": "tighten bb_pctb12 <= 0.3 -> 0.27 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "bb_pctb12",
+       "<=",
+       0.27
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-bb_pctb12-20%",
+    "fam": "G",
+    "txt": "tighten bb_pctb12 <= 0.3 -> 0.24 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "bb_pctb12",
+       "<=",
+       0.24
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-breadth-0.05",
+    "fam": "G",
+    "txt": "tighten breadth > 0.6 -> 0.65 (0.05)",
+    "delta": {
+     "gates": [
+      [
+       "breadth",
+       ">",
+       0.65
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-breadth-0.10",
+    "fam": "G",
+    "txt": "tighten breadth > 0.6 -> 0.7 (0.10)",
+    "delta": {
+     "gates": [
+      [
+       "breadth",
+       ">",
+       0.7
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-from_pc_atr-10%",
+    "fam": "G",
+    "txt": "tighten from_pc_atr >= 0.45 -> 0.495 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "from_pc_atr",
+       ">=",
+       0.495
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-from_pc_atr-20%",
+    "fam": "G",
+    "txt": "tighten from_pc_atr >= 0.45 -> 0.54 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "from_pc_atr",
+       ">=",
+       0.54
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0538,
+     "total": -2.11,
+     "wo": null,
+     "worst": -2.11,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -1.0673,
+     "total": -2.13,
+     "wo": null,
+     "worst": -2.13,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0135
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 1,
+     "days": 1,
+     "avg": -1.0925,
+     "total": -1.09,
+     "wo": null,
+     "worst": -1.09,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0387
+   },
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   },
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<=",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   },
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   }
+  ],
+  "picks": [
+   "E-geom-t05s1",
+   "G-win-late"
+  ],
+  "combo": {
+   "pids": [
+    "E-geom-t05s1",
+    "G-win-late"
+   ],
+   "spec": {
+    "parent": "GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long",
+    "geom": "t05s1",
+    "window": [
+     1430,
+     1500
+    ]
+   },
+   "stats": {
+    "n": 9,
+    "days": 1,
+    "avg": 0.2756,
+    "total": 2.48,
+    "wo": null,
+    "worst": 2.48,
+    "win": 0.667,
+    "best_share": 1.0
+   }
+  }
+ },
+ "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short": {
+  "fit_sessions": 4,
+  "fit_first": "2026-12-07",
+  "fit_last": "2026-12-10",
+  "proven": true,
+  "parent_fit": {
+   "n": 17,
+   "days": 3,
+   "avg": 0.1441,
+   "total": 2.45,
+   "wo": 0.0139,
+   "worst": -1.16,
+   "win": 0.647,
+   "best_share": 0.94
+  },
+  "n_configs": 11,
+  "menu": [
+   {
+    "pid": "E-geom-t1s05",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t1s05 (1R target / 0.5R stop)",
+    "delta": {
+     "geom": "t1s05"
+    },
+    "stats": {
+     "n": 9,
+     "days": 2,
+     "avg": 0.4897,
+     "total": 4.41,
+     "wo": 0.4045,
+     "worst": 1.62,
+     "win": 0.556,
+     "best_share": 0.63
+    },
+    "ok": true,
+    "score": 0.7362
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 16,
+     "days": 2,
+     "avg": 0.2109,
+     "total": 3.37,
+     "wo": 0.1799,
+     "worst": 1.62,
+     "win": 0.688,
+     "best_share": 0.52
+    },
+    "ok": true,
+    "score": 0.2328
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 17,
+     "days": 3,
+     "avg": 0.186,
+     "total": 3.16,
+     "wo": 0.0852,
+     "worst": -0.44,
+     "win": 0.647,
+     "best_share": 0.73
+    },
+    "ok": true,
+    "score": 0.1132
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 18,
+     "days": 3,
+     "avg": 0.1685,
+     "total": 3.03,
+     "wo": 0.0753,
+     "worst": -1.12,
+     "win": 0.611,
+     "best_share": 0.73
+    },
+    "ok": true,
+    "score": 0.0858
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 17,
+     "days": 3,
+     "avg": 0.1521,
+     "total": 2.59,
+     "wo": 0.039,
+     "worst": -0.31,
+     "win": 0.647,
+     "best_share": 0.85
+    },
+    "ok": false,
+    "score": 0.0331
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 17,
+     "days": 3,
+     "avg": 0.1405,
+     "total": 2.39,
+     "wo": -0.0857,
+     "worst": -0.44,
+     "win": 0.588,
+     "best_share": 1.36
+    },
+    "ok": false,
+    "score": -0.1032
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 18,
+     "days": 3,
+     "avg": 0.0749,
+     "total": 1.35,
+     "wo": -0.0875,
+     "worst": -1.16,
+     "win": 0.611,
+     "best_share": 1.71
+    },
+    "ok": false,
+    "score": -0.1706
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 13,
+     "days": 3,
+     "avg": 0.0083,
+     "total": 0.11,
+     "wo": -0.1368,
+     "worst": -1.16,
+     "win": 0.538,
+     "best_share": 8.63
+    },
+    "ok": false,
+    "score": -0.2865
+   },
+   {
+    "pid": "E-geom-t05s1",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t05s1 (0.5R target / 1R stop)",
+    "delta": {
+     "geom": "t05s1"
+    },
+    "stats": {
+     "n": 17,
+     "days": 3,
+     "avg": -0.0596,
+     "total": -1.01,
+     "wo": -0.1697,
+     "worst": -1.16,
+     "win": 0.647,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.3873
+   }
+  ],
+  "picks": [
+   "E-geom-t1s05",
+   "E-r-tight"
+  ],
+  "combo": {
+   "pids": [
+    "E-geom-t1s05",
+    "E-r-tight"
+   ],
+   "spec": {
+    "parent": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "geom": "t1s05",
+    "r_frac": 0.2
+   },
+   "stats": {
+    "n": 7,
+    "days": 2,
+    "avg": 0.1517,
+    "total": 1.06,
+    "wo": -0.1536,
+    "worst": -0.46,
+    "win": 0.429,
+    "best_share": 1.43
+   },
+   "rejected": true
+  }
+ },
+ "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short": {
+  "fit_sessions": 21,
+  "fit_first": "2026-10-23",
+  "fit_last": "2026-11-20",
+  "proven": false,
+  "parent_fit": {
+   "n": 47,
+   "days": 10,
+   "avg": 0.004,
+   "total": 0.19,
+   "wo": -0.135,
+   "worst": -2.97,
+   "win": 0.574,
+   "best_share": 31.08
+  },
+  "n_configs": 37,
+  "menu": [
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 8,
+     "days": 6,
+     "avg": 0.5041,
+     "total": 4.03,
+     "wo": 0.1525,
+     "worst": -1.06,
+     "win": 0.5,
+     "best_share": 0.74
+    },
+    "ok": false,
+    "score": 0.7876
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 67,
+     "days": 10,
+     "avg": 0.1242,
+     "total": 8.32,
+     "wo": 0.0397,
+     "worst": -3.94,
+     "win": 0.597,
+     "best_share": 0.7
+    },
+    "ok": true,
+    "score": 0.2949
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 190M",
+    "delta": {
+     "min_adv": 190000000.0
+    },
+    "stats": {
+     "n": 30,
+     "days": 9,
+     "avg": 0.1737,
+     "total": 5.21,
+     "wo": -0.0281,
+     "worst": -2.23,
+     "win": 0.667,
+     "best_share": 1.14
+    },
+    "ok": true,
+    "score": 0.2766
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 46,
+     "days": 10,
+     "avg": 0.1117,
+     "total": 5.14,
+     "wo": 0.0243,
+     "worst": -1.95,
+     "win": 0.609,
+     "best_share": 0.8
+    },
+    "ok": true,
+    "score": 0.267
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1330)",
+    "delta": {
+     "window": [
+      1330,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 50,
+     "days": 10,
+     "avg": 0.1183,
+     "total": 5.91,
+     "wo": 0.0142,
+     "worst": -2.97,
+     "win": 0.62,
+     "best_share": 0.91
+    },
+    "ok": true,
+    "score": 0.2635
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 30,
+     "days": 9,
+     "avg": 0.0967,
+     "total": 2.9,
+     "wo": 0.0165,
+     "worst": -2.15,
+     "win": 0.633,
+     "best_share": 0.85
+    },
+    "ok": true,
+    "score": 0.2442
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 51,
+     "days": 10,
+     "avg": 0.1044,
+     "total": 5.32,
+     "wo": 0.0018,
+     "worst": -0.95,
+     "win": 0.471,
+     "best_share": 0.98
+    },
+    "ok": true,
+    "score": 0.2372
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 50,
+     "days": 10,
+     "avg": 0.0787,
+     "total": 3.93,
+     "wo": -0.0204,
+     "worst": -2.41,
+     "win": 0.62,
+     "best_share": 1.23
+    },
+    "ok": true,
+    "score": 0.1893
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 50,
+     "days": 10,
+     "avg": 0.0535,
+     "total": 2.67,
+     "wo": -0.0708,
+     "worst": -2.97,
+     "win": 0.58,
+     "best_share": 2.19
+    },
+    "ok": true,
+    "score": 0.1137
+   },
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 39,
+     "days": 9,
+     "avg": 0.0304,
+     "total": 1.18,
+     "wo": -0.0488,
+     "worst": -1.95,
+     "win": 0.59,
+     "best_share": 2.44
+    },
+    "ok": true,
+    "score": 0.1126
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 49,
+     "days": 10,
+     "avg": 0.0141,
+     "total": 0.69,
+     "wo": -0.0585,
+     "worst": -1.8,
+     "win": 0.449,
+     "best_share": 4.73
+    },
+    "ok": false,
+    "score": 0.0866
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 16,
+     "days": 7,
+     "avg": 0.0518,
+     "total": 0.83,
+     "wo": -0.1013,
+     "worst": -2.06,
+     "win": 0.5,
+     "best_share": 2.83
+    },
+    "ok": false,
+    "score": 0.0815
+   },
+   {
+    "pid": "G-or_low_dist_atr-10%",
+    "fam": "G",
+    "txt": "tighten or_low_dist_atr >= 0.41 -> 0.451 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "or_low_dist_atr",
+       ">=",
+       0.45099999999999996
+      ]
+     ]
+    },
+    "stats": {
+     "n": 43,
+     "days": 10,
+     "avg": 0.0488,
+     "total": 2.1,
+     "wo": -0.0986,
+     "worst": -2.97,
+     "win": 0.605,
+     "best_share": 2.83
+    },
+    "ok": true,
+    "score": 0.0812
+   },
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 14,
+     "days": 4,
+     "avg": 0.0149,
+     "total": 0.21,
+     "wo": -0.0709,
+     "worst": -1.12,
+     "win": 0.5,
+     "best_share": 5.09
+    },
+    "ok": false,
+    "score": 0.075
+   },
+   {
+    "pid": "G-breadth_open-0.10",
+    "fam": "G",
+    "txt": "tighten breadth_open < 0.5 -> 0.4 (0.10)",
+    "delta": {
+     "gates": [
+      [
+       "breadth_open",
+       "<",
+       0.4
+      ]
+     ]
+    },
+    "stats": {
+     "n": 30,
+     "days": 6,
+     "avg": 0.0727,
+     "total": 2.18,
+     "wo": -0.1471,
+     "worst": -2.97,
+     "win": 0.633,
+     "best_share": 2.69
+    },
+    "ok": false,
+    "score": 0.0566
+   },
+   {
+    "pid": "E-trail-tight",
+    "fam": "E",
+    "txt": "trail 1R -> 0.75R behind the best once +1R (trail_r 0.75)",
+    "delta": {
+     "trail": [
+      1.0,
+      0.75
+     ]
+    },
+    "stats": {
+     "n": 47,
+     "days": 10,
+     "avg": 0.0063,
+     "total": 0.3,
+     "wo": -0.0932,
+     "worst": -2.72,
+     "win": 0.617,
+     "best_share": 14.14
+    },
+    "ok": false,
+    "score": 0.0441
+   },
+   {
+    "pid": "G-breadth_open-0.05",
+    "fam": "G",
+    "txt": "tighten breadth_open < 0.5 -> 0.45 (0.05)",
+    "delta": {
+     "gates": [
+      [
+       "breadth_open",
+       "<",
+       0.45
+      ]
+     ]
+    },
+    "stats": {
+     "n": 34,
+     "days": 6,
+     "avg": 0.0526,
+     "total": 1.79,
+     "wo": -0.1403,
+     "worst": -2.97,
+     "win": 0.588,
+     "best_share": 3.27
+    },
+    "ok": false,
+    "score": 0.0433
+   },
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 45,
+     "days": 10,
+     "avg": 0.0131,
+     "total": 0.59,
+     "wo": -0.1178,
+     "worst": -2.97,
+     "win": 0.556,
+     "best_share": 9.18
+    },
+    "ok": false,
+    "score": 0.0263
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1430)",
+    "delta": {
+     "window": [
+      1300,
+      1430
+     ]
+    },
+    "stats": {
+     "n": 39,
+     "days": 9,
+     "avg": 0.0228,
+     "total": 0.89,
+     "wo": -0.1295,
+     "worst": -2.64,
+     "win": 0.59,
+     "best_share": 6.11
+    },
+    "ok": false,
+    "score": 0.0243
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 4,
+     "days": 3,
+     "avg": 0.015,
+     "total": 0.06,
+     "wo": -0.1262,
+     "worst": -0.47,
+     "win": 0.75,
+     "best_share": 7.31
+    },
+    "ok": false,
+    "score": 0.0198
+   },
+   {
+    "pid": "G-dist_pdl_atr-10%",
+    "fam": "G",
+    "txt": "tighten dist_pdl_atr <= 0.14 -> 0.126 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "dist_pdl_atr",
+       "<=",
+       0.126
+      ]
+     ]
+    },
+    "stats": {
+     "n": 46,
+     "days": 10,
+     "avg": 0.0081,
+     "total": 0.37,
+     "wo": -0.1338,
+     "worst": -2.97,
+     "win": 0.565,
+     "best_share": 15.64
+    },
+    "ok": false,
+    "score": 0.0053
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 39,
+     "days": 10,
+     "avg": 0.0213,
+     "total": 0.83,
+     "wo": -0.1479,
+     "worst": -3.43,
+     "win": 0.564,
+     "best_share": 7.05
+    },
+    "ok": false,
+    "score": 0.0044
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 47,
+     "days": 10,
+     "avg": 0.004,
+     "total": 0.19,
+     "wo": -0.135,
+     "worst": -2.97,
+     "win": 0.574,
+     "best_share": 31.08
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-dist_pdl_atr-20%",
+    "fam": "G",
+    "txt": "tighten dist_pdl_atr <= 0.14 -> 0.112 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "dist_pdl_atr",
+       "<=",
+       0.11200000000000002
+      ]
+     ]
+    },
+    "stats": {
+     "n": 44,
+     "days": 10,
+     "avg": -0.0072,
+     "total": -0.32,
+     "wo": -0.1434,
+     "worst": -2.97,
+     "win": 0.545,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0196
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 49,
+     "days": 10,
+     "avg": -0.0379,
+     "total": -1.86,
+     "wo": -0.1161,
+     "worst": -2.97,
+     "win": 0.531,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.023
+   },
+   {
+    "pid": "G-or_low_dist_atr-20%",
+    "fam": "G",
+    "txt": "tighten or_low_dist_atr >= 0.41 -> 0.492 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "or_low_dist_atr",
+       ">=",
+       0.492
+      ]
+     ]
+    },
+    "stats": {
+     "n": 38,
+     "days": 10,
+     "avg": -0.0302,
+     "total": -1.15,
+     "wo": -0.126,
+     "worst": -2.97,
+     "win": 0.553,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0252
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 34,
+     "days": 7,
+     "avg": 0.0016,
+     "total": 0.05,
+     "wo": -0.2002,
+     "worst": -2.97,
+     "win": 0.618,
+     "best_share": 108.69
+    },
+    "ok": false,
+    "score": -0.0676
+   },
+   {
+    "pid": "G-emaDiff_chg3-10%",
+    "fam": "G",
+    "txt": "tighten emaDiff_chg3 >= 0.15 -> 0.165 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "emaDiff_chg3",
+       ">=",
+       0.16499999999999998
+      ]
+     ]
+    },
+    "stats": {
+     "n": 38,
+     "days": 10,
+     "avg": -0.0481,
+     "total": -1.83,
+     "wo": -0.1606,
+     "worst": -3.29,
+     "win": 0.553,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0777
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 39,
+     "days": 9,
+     "avg": -0.0244,
+     "total": -0.95,
+     "wo": -0.2003,
+     "worst": -2.97,
+     "win": 0.513,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.0937
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 37,
+     "days": 8,
+     "avg": -0.0267,
+     "total": -0.99,
+     "wo": -0.2139,
+     "worst": -2.97,
+     "win": 0.595,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1096
+   },
+   {
+    "pid": "E-geom-hold",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> hold (1R stop, no target)",
+    "delta": {
+     "geom": "hold"
+    },
+    "stats": {
+     "n": 47,
+     "days": 10,
+     "avg": -0.0634,
+     "total": -2.98,
+     "wo": -0.1796,
+     "worst": -3.61,
+     "win": 0.511,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.112
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 49,
+     "days": 10,
+     "avg": -0.0784,
+     "total": -3.84,
+     "wo": -0.1813,
+     "worst": -4.36,
+     "win": 0.571,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1287
+   },
+   {
+    "pid": "G-emaDiff_chg3-20%",
+    "fam": "G",
+    "txt": "tighten emaDiff_chg3 >= 0.15 -> 0.18 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "emaDiff_chg3",
+       ">=",
+       0.18
+      ]
+     ]
+    },
+    "stats": {
+     "n": 32,
+     "days": 10,
+     "avg": -0.0639,
+     "total": -2.05,
+     "wo": -0.2013,
+     "worst": -3.29,
+     "win": 0.531,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1342
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 34,
+     "days": 6,
+     "avg": -0.1143,
+     "total": -3.89,
+     "wo": -0.1933,
+     "worst": -2.64,
+     "win": 0.529,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1766
+   },
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">=",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 12,
+     "days": 6,
+     "avg": -0.1408,
+     "total": -1.69,
+     "wo": -0.4232,
+     "worst": -2.97,
+     "win": 0.417,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.433
+   }
+  ],
+  "picks": [
+   "E-refire-on",
+   "G-adv2x"
+  ],
+  "combo": {
+   "pids": [
+    "E-refire-on",
+    "G-adv2x"
+   ],
+   "spec": {
+    "parent": "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short",
+    "refire": true,
+    "cooldown": 6,
+    "min_adv": 190000000.0
+   },
+   "stats": {
+    "n": 36,
+    "days": 9,
+    "avg": 0.1342,
+    "total": 4.83,
+    "wo": -0.0347,
+    "worst": -3.3,
+    "win": 0.639,
+    "best_share": 1.23
+   },
+   "rejected": true
+  }
+ },
+ "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long": {
+  "fit_sessions": 5,
+  "fit_first": "2026-12-07",
+  "fit_last": "2026-12-11",
+  "proven": true,
+  "parent_fit": {
+   "n": 19,
+   "days": 1,
+   "avg": 0.2963,
+   "total": 5.63,
+   "wo": null,
+   "worst": 5.63,
+   "win": 0.737,
+   "best_share": 1.0
+  },
+  "n_configs": 11,
+  "menu": [
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 22,
+     "days": 1,
+     "avg": 0.3872,
+     "total": 8.52,
+     "wo": null,
+     "worst": 8.52,
+     "win": 0.864,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 0.0909
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 19,
+     "days": 1,
+     "avg": 0.3493,
+     "total": 6.64,
+     "wo": null,
+     "worst": 6.64,
+     "win": 0.737,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 0.053
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 19,
+     "days": 1,
+     "avg": 0.3173,
+     "total": 6.03,
+     "wo": null,
+     "worst": 6.03,
+     "win": 0.737,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 0.021
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 19,
+     "days": 1,
+     "avg": 0.2963,
+     "total": 5.63,
+     "wo": null,
+     "worst": 5.63,
+     "win": 0.737,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 18,
+     "days": 1,
+     "avg": 0.2321,
+     "total": 4.18,
+     "wo": null,
+     "worst": 4.18,
+     "win": 0.667,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.0642
+   },
+   {
+    "pid": "E-geom-t05s1",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t05s1 (0.5R target / 1R stop)",
+    "delta": {
+     "geom": "t05s1"
+    },
+    "stats": {
+     "n": 21,
+     "days": 1,
+     "avg": 0.2231,
+     "total": 4.69,
+     "wo": null,
+     "worst": 4.69,
+     "win": 0.81,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.0732
+   },
+   {
+    "pid": "E-geom-t1s05",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t1s05 (1R target / 0.5R stop)",
+    "delta": {
+     "geom": "t1s05"
+    },
+    "stats": {
+     "n": 13,
+     "days": 1,
+     "avg": 0.1545,
+     "total": 2.01,
+     "wo": null,
+     "worst": 2.01,
+     "win": 0.462,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.1418
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 19,
+     "days": 1,
+     "avg": 0.0928,
+     "total": 1.76,
+     "wo": null,
+     "worst": 1.76,
+     "win": 0.421,
+     "best_share": 1.0
+    },
+    "ok": false,
+    "score": -0.2035
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 19,
+     "days": 1,
+     "avg": -0.0038,
+     "total": -0.07,
+     "wo": null,
+     "worst": -0.07,
+     "win": 0.526,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.3001
+   }
+  ],
+  "picks": [
+   "E-r-wide",
+   "E-ts60"
+  ],
+  "combo": {
+   "pids": [
+    "E-r-wide",
+    "E-ts60"
+   ],
+   "spec": {
+    "parent": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+    "r_frac": 0.3125,
+    "tstop": 60,
+    "tstop_r": 99.0
+   },
+   "stats": {
+    "n": 22,
+    "days": 1,
+    "avg": 0.2085,
+    "total": 4.59,
+    "wo": null,
+    "worst": 4.59,
+    "win": 0.773,
+    "best_share": 1.0
+   },
+   "rejected": true
+  }
+ },
+ "GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long": {
+  "fit_sessions": 16,
+  "fit_first": "2026-10-30",
+  "fit_last": "2026-11-20",
+  "proven": false,
+  "parent_fit": {
+   "n": 53,
+   "days": 7,
+   "avg": 0.1817,
+   "total": 9.63,
+   "wo": -0.1016,
+   "worst": -1.81,
+   "win": 0.566,
+   "best_share": 1.37
+  },
+  "n_configs": 37,
+  "menu": [
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 27,
+     "days": 6,
+     "avg": 0.4432,
+     "total": 11.97,
+     "wo": 0.1516,
+     "worst": -0.62,
+     "win": 0.667,
+     "best_share": 0.8
+    },
+    "ok": true,
+    "score": 0.5147
+   },
+   {
+    "pid": "G-sma50_dist_pct-10%",
+    "fam": "G",
+    "txt": "tighten sma50_dist_pct <= -1.7 -> -1.87 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "sma50_dist_pct",
+       "<=",
+       -1.8699999999999999
+      ]
+     ]
+    },
+    "stats": {
+     "n": 40,
+     "days": 6,
+     "avg": 0.3011,
+     "total": 12.04,
+     "wo": 0.0536,
+     "worst": -0.4,
+     "win": 0.625,
+     "best_share": 0.88
+    },
+    "ok": true,
+    "score": 0.2746
+   },
+   {
+    "pid": "G-sma50_dist_pct-20%",
+    "fam": "G",
+    "txt": "tighten sma50_dist_pct <= -1.7 -> -2.04 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "sma50_dist_pct",
+       "<=",
+       -2.04
+      ]
+     ]
+    },
+    "stats": {
+     "n": 29,
+     "days": 6,
+     "avg": 0.3051,
+     "total": 8.85,
+     "wo": -0.0017,
+     "worst": -0.99,
+     "win": 0.621,
+     "best_share": 1.0
+    },
+    "ok": true,
+    "score": 0.2233
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 48,
+     "days": 7,
+     "avg": 0.2998,
+     "total": 14.39,
+     "wo": -0.038,
+     "worst": -2.21,
+     "win": 0.646,
+     "best_share": 1.08
+    },
+    "ok": true,
+    "score": 0.1817
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 46,
+     "days": 7,
+     "avg": 0.2488,
+     "total": 11.45,
+     "wo": -0.0074,
+     "worst": -1.81,
+     "win": 0.587,
+     "best_share": 1.02
+    },
+    "ok": true,
+    "score": 0.1613
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1430)",
+    "delta": {
+     "window": [
+      1430,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 42,
+     "days": 7,
+     "avg": 0.2949,
+     "total": 12.39,
+     "wo": -0.0667,
+     "worst": -1.61,
+     "win": 0.667,
+     "best_share": 1.13
+    },
+    "ok": true,
+    "score": 0.1481
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 42,
+     "days": 5,
+     "avg": 0.2792,
+     "total": 11.73,
+     "wo": -0.0609,
+     "worst": -1.81,
+     "win": 0.619,
+     "best_share": 1.12
+    },
+    "ok": true,
+    "score": 0.1382
+   },
+   {
+    "pid": "E-geom-t1s05",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t1s05 (1R target / 0.5R stop)",
+    "delta": {
+     "geom": "t1s05"
+    },
+    "stats": {
+     "n": 37,
+     "days": 6,
+     "avg": 0.3348,
+     "total": 12.39,
+     "wo": -0.1369,
+     "worst": -3.3,
+     "win": 0.514,
+     "best_share": 1.29
+    },
+    "ok": false,
+    "score": 0.1178
+   },
+   {
+    "pid": "G-spy_fo-0.20",
+    "fam": "G",
+    "txt": "tighten spy_fo < -0.5 -> -0.7 (0.20)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<",
+       -0.7
+      ]
+     ]
+    },
+    "stats": {
+     "n": 51,
+     "days": 7,
+     "avg": 0.2315,
+     "total": 11.81,
+     "wo": -0.0419,
+     "worst": -1.81,
+     "win": 0.588,
+     "best_share": 1.12
+    },
+    "ok": true,
+    "score": 0.1095
+   },
+   {
+    "pid": "G-vwap_cross_n-20%",
+    "fam": "G",
+    "txt": "tighten vwap_cross_n >= 8 -> 9.6 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_cross_n",
+       ">=",
+       9.6
+      ]
+     ]
+    },
+    "stats": {
+     "n": 16,
+     "days": 5,
+     "avg": 0.2895,
+     "total": 4.63,
+     "wo": -0.1102,
+     "worst": -1.05,
+     "win": 0.688,
+     "best_share": 1.21
+    },
+    "ok": false,
+    "score": 0.0992
+   },
+   {
+    "pid": "G-spy_fo-0.10",
+    "fam": "G",
+    "txt": "tighten spy_fo < -0.5 -> -0.6 (0.10)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<",
+       -0.6
+      ]
+     ]
+    },
+    "stats": {
+     "n": 51,
+     "days": 7,
+     "avg": 0.227,
+     "total": 11.58,
+     "wo": -0.0488,
+     "worst": -1.81,
+     "win": 0.588,
+     "best_share": 1.14
+    },
+    "ok": true,
+    "score": 0.0981
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 59,
+     "days": 7,
+     "avg": 0.2127,
+     "total": 12.55,
+     "wo": -0.0668,
+     "worst": -1.82,
+     "win": 0.593,
+     "best_share": 1.21
+    },
+    "ok": true,
+    "score": 0.0658
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 53,
+     "days": 7,
+     "avg": 0.1095,
+     "total": 5.8,
+     "wo": 0.0254,
+     "worst": -2.11,
+     "win": 0.547,
+     "best_share": 0.85
+    },
+    "ok": false,
+    "score": 0.0548
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 33,
+     "days": 6,
+     "avg": 0.3117,
+     "total": 10.29,
+     "wo": -0.1778,
+     "worst": -1.51,
+     "win": 0.667,
+     "best_share": 1.28
+    },
+    "ok": false,
+    "score": 0.0538
+   },
+   {
+    "pid": "G-rsiSlope-20%",
+    "fam": "G",
+    "txt": "tighten rsiSlope <= -5.5 -> -6.6 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "rsiSlope",
+       "<=",
+       -6.6
+      ]
+     ]
+    },
+    "stats": {
+     "n": 48,
+     "days": 7,
+     "avg": 0.1891,
+     "total": 9.08,
+     "wo": -0.096,
+     "worst": -1.61,
+     "win": 0.583,
+     "best_share": 1.34
+    },
+    "ok": false,
+    "score": 0.013
+   },
+   {
+    "pid": "E-geom-t05s1",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t05s1 (0.5R target / 1R stop)",
+    "delta": {
+     "geom": "t05s1"
+    },
+    "stats": {
+     "n": 53,
+     "days": 7,
+     "avg": 0.1241,
+     "total": 6.58,
+     "wo": -0.0357,
+     "worst": -1.59,
+     "win": 0.66,
+     "best_share": 1.19
+    },
+    "ok": false,
+    "score": 0.0083
+   },
+   {
+    "pid": "G-vwap_cross_n-10%",
+    "fam": "G",
+    "txt": "tighten vwap_cross_n >= 8 -> 8.8 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_cross_n",
+       ">=",
+       8.8
+      ]
+     ]
+    },
+    "stats": {
+     "n": 30,
+     "days": 6,
+     "avg": 0.1419,
+     "total": 4.26,
+     "wo": -0.0594,
+     "worst": -0.49,
+     "win": 0.533,
+     "best_share": 1.32
+    },
+    "ok": false,
+    "score": 0.0024
+   },
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 53,
+     "days": 7,
+     "avg": 0.1817,
+     "total": 9.63,
+     "wo": -0.1016,
+     "worst": -1.81,
+     "win": 0.566,
+     "best_share": 1.37
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 53,
+     "days": 7,
+     "avg": 0.1817,
+     "total": 9.63,
+     "wo": -0.1016,
+     "worst": -1.81,
+     "win": 0.566,
+     "best_share": 1.37
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 53,
+     "days": 7,
+     "avg": 0.1817,
+     "total": 9.63,
+     "wo": -0.1016,
+     "worst": -1.81,
+     "win": 0.566,
+     "best_share": 1.37
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-rsiSlope-10%",
+    "fam": "G",
+    "txt": "tighten rsiSlope <= -5.5 -> -6.05 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "rsiSlope",
+       "<=",
+       -6.05
+      ]
+     ]
+    },
+    "stats": {
+     "n": 51,
+     "days": 7,
+     "avg": 0.1685,
+     "total": 8.59,
+     "wo": -0.1016,
+     "worst": -1.81,
+     "win": 0.549,
+     "best_share": 1.41
+    },
+    "ok": false,
+    "score": -0.0132
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 56,
+     "days": 7,
+     "avg": 0.165,
+     "total": 9.24,
+     "wo": -0.1081,
+     "worst": -3.16,
+     "win": 0.536,
+     "best_share": 1.43
+    },
+    "ok": false,
+    "score": -0.0232
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 49,
+     "days": 6,
+     "avg": 0.1792,
+     "total": 8.78,
+     "wo": -0.1281,
+     "worst": -1.81,
+     "win": 0.571,
+     "best_share": 1.48
+    },
+    "ok": false,
+    "score": -0.029
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 53,
+     "days": 7,
+     "avg": 0.1517,
+     "total": 8.04,
+     "wo": -0.1264,
+     "worst": -2.37,
+     "win": 0.472,
+     "best_share": 1.55
+    },
+    "ok": false,
+    "score": -0.0548
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 100M",
+    "delta": {
+     "min_adv": 100000000.0
+    },
+    "stats": {
+     "n": 38,
+     "days": 7,
+     "avg": 0.1347,
+     "total": 5.12,
+     "wo": -0.1198,
+     "worst": -2.55,
+     "win": 0.526,
+     "best_share": 1.61
+    },
+    "ok": false,
+    "score": -0.0652
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 53,
+     "days": 7,
+     "avg": 0.1013,
+     "total": 5.37,
+     "wo": -0.1349,
+     "worst": -3.25,
+     "win": 0.472,
+     "best_share": 1.88
+    },
+    "ok": false,
+    "score": -0.1137
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 53,
+     "days": 7,
+     "avg": 0.163,
+     "total": 8.64,
+     "wo": -0.2126,
+     "worst": -3.33,
+     "win": 0.547,
+     "best_share": 1.86
+    },
+    "ok": false,
+    "score": -0.1297
+   },
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 20,
+     "days": 6,
+     "avg": -0.0328,
+     "total": -0.66,
+     "wo": -0.0865,
+     "worst": -1.74,
+     "win": 0.4,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1994
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1430)",
+    "delta": {
+     "window": [
+      1400,
+      1430
+     ]
+    },
+    "stats": {
+     "n": 29,
+     "days": 6,
+     "avg": -0.0323,
+     "total": -0.94,
+     "wo": -0.2262,
+     "worst": -2.7,
+     "win": 0.448,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.3386
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 27,
+     "days": 4,
+     "avg": -0.1116,
+     "total": -3.01,
+     "wo": -0.1625,
+     "worst": -1.81,
+     "win": 0.333,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.3542
+   },
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<=",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 28,
+     "days": 6,
+     "avg": -0.0443,
+     "total": -1.24,
+     "wo": -0.2329,
+     "worst": -3.35,
+     "win": 0.5,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.3573
+   },
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 10,
+     "days": 5,
+     "avg": -0.0299,
+     "total": -0.3,
+     "wo": -0.7489,
+     "worst": -1.1,
+     "win": 0.5,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.8589
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 0,
+     "avg": null,
+     "wo": null,
+     "worst": null,
+     "total": 0.0,
+     "win": null,
+     "days": 0
+    },
+    "ok": false,
+    "score": -9
+   }
+  ],
+  "picks": [
+   "G-noext-fo",
+   "G-sma50_dist_pct-10%"
+  ],
+  "combo": {
+   "pids": [
+    "G-noext-fo",
+    "G-sma50_dist_pct-10%"
+   ],
+   "spec": {
+    "parent": "GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long",
+    "gates": [
+     [
+      "fromOpen_atr",
+      ">",
+      -0.5
+     ],
+     [
+      "sma50_dist_pct",
+      "<=",
+      -1.8699999999999999
+     ]
+    ]
+   },
+   "stats": {
+    "n": 21,
+    "days": 4,
+    "avg": 0.4929,
+    "total": 10.35,
+    "wo": 0.1898,
+    "worst": -0.56,
+    "win": 0.714,
+    "best_share": 0.78
+   }
+  }
+ }
+}

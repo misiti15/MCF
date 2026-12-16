@@ -1,0 +1,30 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short; one change: r_atr_frac 0.25 -> 0.2. Educational only - not financial advice.
+strategies:
+  GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB3:
+    enabled: false
+    type: lab
+    module: research/workbench/wb_top25_1216/copies/GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short/modules/GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB3.py
+    context:
+    - breadth_open
+    min_adv: 150000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short
+    r_atr_frac: 0.2
+    workbench:
+      parent: GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short
+      round: WB-TOP25-1216
+      parts:
+      - r_atr_frac 0.25 -> 0.2
+      - geom holdtr -> hold
+      date: '2026-12-16'
+      display_name: "Generated: PM Upper-Wick Short (weak mkt) \u2014 WB3: R unit\
+        \ 0.25 -> 0.20 x daily ATR (stop and target x0.8) + exit geometry holdtr ->\
+        \ hold (1R stop, no target)"
+    geom: hold

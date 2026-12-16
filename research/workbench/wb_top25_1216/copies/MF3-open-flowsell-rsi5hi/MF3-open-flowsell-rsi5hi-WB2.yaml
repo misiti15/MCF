@@ -1,0 +1,25 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent MF3-open-flowsell-rsi5hi; WB-TOP25-1216 copy: SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0). Educational only - not financial advice.
+strategies:
+  MF3-open-flowsell-rsi5hi-WB2:
+    enabled: false
+    type: lab
+    module: research/workbench/wb_top25_1216/copies/MF3-open-flowsell-rsi5hi/modules/MF3-open-flowsell-rsi5hi-WB2.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1100
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:MF3-open-flowsell-rsi5hi
+    context:
+    - spy_fo
+    workbench:
+      parent: MF3-open-flowsell-rsi5hi
+      round: WB-TOP25-1216
+      parts:
+      - 'new layer: spy_fo <= 0.0'
+      date: '2026-12-16'
+      display_name: "Early Sellers into a Pop \u2014 WB2: SPY from open on the trade's\
+        \ side (short: SPY <= 0; long: SPY >= 0)"

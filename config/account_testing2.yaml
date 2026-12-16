@@ -63,6 +63,7 @@ live:
   # One position per symbol across setups: narrowest (fewest open-history trades/day) first, so subsets are not
   # starved by supersets (swarm W4, 2026-10-10).
   setup_order:
+    - GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2   # workbench copy WBDEPLOY-1216 (WB-TOP25-1216; Workbench rule 5: FIRST)
     # ROT1 2026-11-15 (from session 2026-11-16): fewest traded sessions first, then fewest trades (live, all accounts, to 11-13)
     - RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230   # Remedy-Q copy (WW-REMEDY-Q (a), owner 2026-11-20): FIRST (Workbench rule 5: copies at the top)
     - RW6G1-ns2-up3-vwap2sd-short-FD-WB3   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
@@ -88,6 +89,33 @@ live:
 # lane_setups). Dashboard tag: "shadow lane". Their live homes are unchanged.
 shadow_setups_from: research/reps2/fastlane/lane.json
 strategies:
+  GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2:
+    # WBDEPLOY-1216 (Workbench round WB-TOP25-1216, owner request 2026-12-16; from session 2026-12-17): Workbench copy of GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long (Setup Generator (gen)); one change: new layer: daily ATR <= 4% of price.
+    # Passed the Workbench rule (CHECK = Session replay, lab frames, later sessions; 2Y = 2-year backtest; costs in) and its skeptic review was not refuted: CHECK (1 session, 12-11) copy 26/+0.1053/n/a/+2.74 vs parent 74/-0.1642/n/a/-12.15; 2Y copy 878/-0.0817/-0.1596/-35.68 vs parent 1880/-0.1186/-0.1850/-53.31.
+    # CAVEATS: 1-SESSION CHECK (very weak evidence; w/o best day not checkable); '1 day'; 2Y-NEGATIVE (trade t -2.04, day t -0.81); parent live 148 tr over 3 sessions, w/o best day -0.238.
+    # Block copied unchanged from the stub research/workbench/wb_top25_1216/copies/GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long/ (only enabled false -> true); a new setup judged on its own record; parent unchanged; twins apart (parent not in Testing A).
+    enabled: true
+    type: lab
+    module: research/workbench/wb_top25_1216/copies/GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long/modules/GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py
+    context:
+    - spy_fo
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long
+    workbench:
+      parent: GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long
+      round: WB-TOP25-1216
+      parts:
+      - 'new layer: atr_d_pct <= 4.0'
+      date: '2026-12-16'
+      display_name: "Generated: RSI2ge100 LAM long (SPYgt0p5, holdtr) \u2014 WB2:\
+        \ daily ATR <= 4% of price (skip the wildest names)"
   GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short:   # moved from Setup Generator 2026-12-09 after the close (Gen graduate, SEATFILL-1209); from session 2026-12-10
     # SEATFILL-1209 (owner 2026-12-04 seat-fill rule; from session 2026-12-10): Gen graduate (>= 20 live trades, total R > 0, avg R w/o best day > 0): 195 tr / 10 days, +23.66R, avg +0.121, w/o best day +0.051, best day 12-07 = 62% of R, day t 1.76 (live, all accounts, LR8).
     enabled: true

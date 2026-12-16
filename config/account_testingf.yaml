@@ -57,6 +57,7 @@ live:
   longs_first_on_ties: true
   # Priority: narrowest (fewest expected trades/session) first, as in the other testing areas.
   setup_order:
+    - RW6-ns2-up3-short-FD-WB2   # workbench copy WBDEPLOY-1216 (WB-TOP25-1216; Workbench rule 5: FIRST)
     # ROT1 2026-11-15 (from session 2026-11-16): fewest traded sessions first, then fewest trades (live, all accounts, to 11-13)
     - CWT09-gapdn-vwaploss-g10-short-WB4   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - IDX3-spy075-0955-3x-trail   # 0 traded sessions / 0 trades
@@ -78,6 +79,32 @@ live:
     - GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
     - GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
 strategies:
+  RW6-ns2-up3-short-FD-WB2:
+    # WBDEPLOY-1216 (Workbench round WB-TOP25-1216, owner request 2026-12-16; from session 2026-12-17): Workbench copy of RW6-ns2-up3-short-FD (Testing C (livelab)); one change: new layer: day range so far <= 1.2 daily ATR.
+    # Passed the Workbench rule (CHECK = Session replay, lab frames, later sessions; 2Y = 2-year backtest; costs in) and its skeptic review was not refuted: CHECK copy 107/+0.1238/-0.0052/-11.68 vs parent 144/+0.0156/-0.0780/-15.11; 2Y copy 1632/-0.0352/-0.0516/-16.74 vs parent 2310/-0.0573/-0.0694/-16.74 (paired +0.197R/day, t 2.47).
+    # CAVEATS: '1 day' (CHECK best day 12-09 = 103% of R; w/o best day still below 0); 2Y-NEGATIVE (still loses after costs on the 2-year backtest, passes only as less bad than the parent); parent non-Graveyard record 174 tr avg -0.039 (pre-registered basis = all accounts 318 tr avg +0.100).
+    # Block copied unchanged from the stub research/workbench/wb_top25_1216/copies/RW6-ns2-up3-short-FD/ (only enabled false -> true); a new setup judged on its own record; parent unchanged; twins apart (parent not in Testing F).
+    refire: true
+    refire_cooldown: 1
+    enabled: true
+    type: lab
+    module: research/workbench/wb_top25_1216/copies/RW6-ns2-up3-short-FD/modules/RW6-ns2-up3-short-FD-WB2.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1500
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:RW6-ns2-up3-short-FD
+    workbench:
+      parent: RW6-ns2-up3-short-FD
+      round: WB-TOP25-1216
+      parts:
+      - 'new layer: day_range_atr <= 1.2'
+      date: '2026-12-16'
+      display_name: "Big Gainer SMA50 Cross Fade (all day) \u2014 WB2: day range so\
+        \ far <= 1.2 daily ATR"
   L3-gap-slope-lowdist-FD-WB4:
     # Workbench copy of L3-gap-slope-lowdist-FD (On Deck), Mechanic 2026-11-16: dist from low > 0.82 ATR + rsi5 >= 50 + every lot closed 75 min after entry;
     # research/workbench/L3-gap-slope-lowdist-FD/RESULTS.md. owner 2026-11-16 ~22:05 ET "Yes to all 15 WB copies"; effective session 2026-11-17; parent unchanged.
