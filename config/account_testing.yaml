@@ -71,6 +71,7 @@ live:
     - ULT-HV1-etf-late-pop-fade-short-X   # ARENA-MAP from testing2 (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short   # moved in 2026-12-02 (ROT-B4 rebalance + contender spread; to 12-02: 295 tr, 12/24 traded/active days, +32.6R, avg +0.111, shrunk +0.104, w/o best day +0.042, last-5 +0.223); appended last
     - GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long   # moved in 2026-12-02 (ROT-B4 rebalance; to 12-02: 169 tr, 13/28 traded/active days, +55.3R, avg +0.327, shrunk +0.293, w/o best day -0.294, last-5 +0.664); appended last
+    - ST1-ordn-long-pm-t05s1-FD   # moved in from Graveyard 2026-12-16 (owner ST1-REVIVE; debatable, rules-adjusted record); appended last
 strategies:
   # ---- Index open-dip bounce V1: QQQ down >= 1.0% from the open by 09:55 (owner 2026-10-15, research/bdi/idxdip1015). Long only.
   IDX1-qqq100-0955-TQQQ-trail:
@@ -369,7 +370,7 @@ strategies:
   ST1-ordn-long-pm-t05s1-FD:
     refire: true             # owner 2026-10-14 option B (research/bdi/refire1014)
     refire_cooldown: 3
-    enabled: false   # moved to Graveyard 2026-10-21 (owner)
+    enabled: true   # re-admitted from the Graveyard 2026-12-16 after the close (owner "Promote after close", ST1-REVIVE; from session 2026-12-17); label: debatable, rules-adjusted record (GY live 106 tr -14.3R; with the -2R per-setup stop applied back 86 tr -1.7R, avg -0.02, w/o best day -0.088, day t -0.20; since 12-02 14 tr +0.2R). Block unchanged; was enabled: false (moved to Graveyard 2026-10-21, owner)
     type: lab
     module: research/bdi/fullday/ST1-ordn-long-pm-t05s1-FD.py
     min_adv: 95000000

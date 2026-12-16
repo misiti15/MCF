@@ -47,7 +47,6 @@ live:
   longs_first_on_ties: true
   # One position per symbol across setups: narrowest (fewest expected trades/day) first.
   setup_order:
-    - ST1-ordn-long-pm-t05s1-FD             # ~3.81/day full-day
     - NS2-sma50break-overbought-short       # former primary (windowed 09:50-11:30)
     - ST2-slope20up-long-am-t05s1-FD        # ~25.72/day
     - LIQ-orl-sweep-open15-s25-long         # ~31.3/day
@@ -300,7 +299,7 @@ strategies:
     # moved to Graveyard 2026-10-21 (owner)
     refire: true             # owner 2026-10-14 option B (research/bdi/refire1014)
     refire_cooldown: 3
-    enabled: true
+    enabled: false   # moved to Testing G 2026-12-16 after the close (owner ST1-REVIVE; promotion = move); Graveyard record kept
     type: lab
     module: research/bdi/fullday/ST1-ordn-long-pm-t05s1-FD.py
     min_adv: 95000000

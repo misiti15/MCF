@@ -129,6 +129,9 @@ def test_map_moves_and_assignments_labels(monkeypatch):
         or (asg["asof_session"] >= "2026-12-07" and asg["last_change"]["changes"]    # a seat fill (SEATFILL-*): new setups or Gen graduates
             and {c["setup"] for c in asg["last_change"]["changes"]} <= seatfill
             and all(c["from"] in ([], ["gen"]) for c in asg["last_change"]["changes"])) \
+        or (asg["asof_session"] >= "2026-12-17" and asg["last_change"]["changes"]    # an owner revival out of the Graveyard (ST1-REVIVE)
+            and all(c["from"] == ["graveyard"] and c["to"] and "graveyard" not in c["to"]
+                    for c in asg["last_change"]["changes"])) \
         or (asg["asof_session"] >= "2026-12-03" and asg["last_change"]["changes"]    # a later weekly GEN batch (GEN2)
             and all(c["setup"].startswith("GEN-") and c["from"] == [] and c["to"] == ["gen"]
                     for c in asg["last_change"]["changes"]))
