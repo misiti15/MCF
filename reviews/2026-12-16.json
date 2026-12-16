@@ -1,0 +1,253 @@
+{
+ "date": "2026-12-16",
+ "disclaimer": "Educational only \u2014 not financial advice.",
+ "today": {
+  "trades": 79,
+  "win_rate": 0.608,
+  "exp_r": 0.382,
+  "total_r": 30.21,
+  "pnl": 163.1,
+  "stop_exit_share": 0.114,
+  "pnl_adj": 150.92,
+  "slip_bps": 7.7
+ },
+ "yesterday": {
+  "trades": 31,
+  "win_rate": 0.742,
+  "exp_r": 0.294,
+  "total_r": 9.1,
+  "pnl": 74.99,
+  "stop_exit_share": 0.065,
+  "pnl_adj": 69.64,
+  "slip_bps": 9.0
+ },
+ "rolling5": {
+  "exp_r": -0.084,
+  "win_rate": 0.506,
+  "pnl": -2.952,
+  "slip_bps": 9.98,
+  "stop_exit_share": 0.258
+ },
+ "rolling20": {
+  "exp_r": -0.115,
+  "win_rate": 0.483,
+  "pnl": -349.184,
+  "slip_bps": 7.445,
+  "stop_exit_share": 0.277
+ },
+ "beat_rolling5": {
+  "exp_r": true,
+  "win_rate": true,
+  "slip_bps": true,
+  "stop_exit_share": true
+ },
+ "by_setup": {
+  "CWT09-gapdn-vwaploss-g10-short": {
+   "trades": 1,
+   "win_rate": 0.0,
+   "exp_r": -0.249,
+   "total_r": -0.25,
+   "pnl": -7.28,
+   "stop_exit_share": 0.0,
+   "pnl_adj": -7.44,
+   "slip_bps": 25.6
+  },
+  "GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long": {
+   "trades": 75,
+   "win_rate": 0.627,
+   "exp_r": 0.418,
+   "total_r": 31.37,
+   "pnl": 194.11,
+   "stop_exit_share": 0.107,
+   "pnl_adj": 183.01,
+   "slip_bps": 7.2
+  },
+  "NM-HL-T75-pm-long": {
+   "trades": 2,
+   "win_rate": 0.0,
+   "exp_r": -0.847,
+   "total_r": -1.69,
+   "pnl": -38.57,
+   "stop_exit_share": 0.5,
+   "pnl_adj": -39.05,
+   "slip_bps": 8.3
+  },
+  "ST7-rsi50dn-long-pm-t1s1-FD-WB1": {
+   "trades": 1,
+   "win_rate": 1.0,
+   "exp_r": 0.783,
+   "total_r": 0.78,
+   "pnl": 14.84,
+   "stop_exit_share": 0.0,
+   "pnl_adj": 14.4,
+   "slip_bps": 26.0
+  }
+ },
+ "decisions": [
+  {
+   "status": "skipped",
+   "reason": "cost filter: stop-exit cost #R > #R",
+   "signals": 22,
+   "whatif_exp_r": 0.117,
+   "whatif_raw_total_r": 2.58,
+   "whatif_total_r": 1.48,
+   "whatif_n": 22,
+   "verdict": "rule cost us R today"
+  },
+  {
+   "status": "skipped",
+   "reason": "not shortable/ETB",
+   "signals": 8,
+   "whatif_exp_r": 0.908,
+   "whatif_raw_total_r": 7.26,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  },
+  {
+   "status": "skipped",
+   "reason": "size < # share after liquidity cap",
+   "signals": 4,
+   "whatif_exp_r": 0.663,
+   "whatif_raw_total_r": 2.65,
+   "whatif_total_r": 2.45,
+   "whatif_n": 4,
+   "verdict": "rule cost us R today"
+  },
+  {
+   "status": "skipped",
+   "reason": "spread #bps > max",
+   "signals": 5,
+   "whatif_exp_r": -0.404,
+   "whatif_raw_total_r": -2.02,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  },
+  {
+   "status": "skipped",
+   "reason": "spread is #% of stop distance",
+   "signals": 7,
+   "whatif_exp_r": -0.219,
+   "whatif_raw_total_r": -1.53,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  }
+ ],
+ "signals": {
+  "submitted": 79,
+  "skipped": 46
+ },
+ "health": {
+  "polls": 56,
+  "last_poll_s": 3.5,
+  "symbols_last_bar": 3922,
+  "last_bar": "15:53",
+  "data_stale": null,
+  "data_outages": [],
+  "outage_actions": [],
+  "earnings_excluded": 61,
+  "earnings_source": "nasdaq",
+  "earnings_complete": true,
+  "session_close": "16:00",
+  "flatten_at": "15:55",
+  "early_close": false,
+  "kill": null,
+  "market_daily": {
+   "disp_prev": 2.2141
+  },
+  "index_priors": [
+   "__market__"
+  ],
+  "borrow_list": {
+   "symbols": 14496,
+   "at": "2026-12-16 14:58:49.960726-05:00"
+  },
+  "shadow": {
+   "run_id": 3,
+   "of_live": true,
+   "only_setups": 0,
+   "open_lots": 69,
+   "entered": 0,
+   "closed": 7,
+   "polls": 56,
+   "avg_ms": 5.7,
+   "live_avg_ms": 6332.9,
+   "share_of_poll": 0.001,
+   "only_every_n_polls": 1,
+   "quote_calls": 0,
+   "extras_deferred": 0,
+   "extras_cut": 0,
+   "errors": 0
+  },
+  "position_mismatch": [],
+  "position_check": {
+   "at": "2026-12-16 15:54:15.939696-05:00",
+   "symbols": 69,
+   "blocked": []
+  },
+  "partial_lots": [],
+  "risk_state": {
+   "halted": false,
+   "setup_stopped": [
+    "GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long"
+   ],
+   "trades_today": 79,
+   "realized_r": 30.208,
+   "r_basis": "R after costs",
+   "open_r": 0.0,
+   "halt_counts_open": true,
+   "realized_r_after_costs": 30.208,
+   "safety": {
+    "latch_counts_open": {
+     "enabled": true,
+     "latch_open_r": null,
+     "hits": {},
+     "open_r_by_strategy": {},
+     "unmarked_setups": [],
+     "open_marks_ok": true,
+     "fallbacks": {},
+     "fallbacks_total": 0,
+     "carried_marks": 0,
+     "carried_marks_total": 0
+    },
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 13,
+     "x_r": 32.5,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-16 15:54:15.939696-05:00",
+      "r": 32.748,
+      "drop_v1": 0.0,
+      "drop_v2": 0.533,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "netbeta_shadow": {
+     "enabled": false,
+     "budget_r_per_pct": 8.0,
+     "beta_source": "off",
+     "evaluated": 0,
+     "would_block": 0,
+     "would_block_by_setup": {},
+     "last": null
+    }
+   }
+  },
+  "flatten_failed": []
+ },
+ "findings": [
+  "'cost filter: stop-exit cost #R > #R' (skipped) blocked 22 names that would have made +1.5R (corrected what-if). Track it for 20 sessions before loosening it."
+ ]
+}
