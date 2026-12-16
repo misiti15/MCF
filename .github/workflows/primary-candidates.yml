@@ -39,6 +39,11 @@ jobs:
             git fetch -q --depth 1 origin "+$b:refs/remotes/origin/$b" || echo "::warning::$b not fetched"
           done
       - name: Build docs/live/primary_candidates.json
+        # SPY daily closes for the "ours vs the S&P 500" comparison (owner 2026-12-16): read-only market-data GET only.
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_DATA_FEED: sip
         run: python -m mcf.report.primary_candidates ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
       # Dashboard data refresh (owner 2026-12-04): the leaderboard's C20 rank, the Missed (what-if) line, Solo vs SPY,
       # the Vetted book scorecard, New this week and the decisions card were written only to the research branch by the

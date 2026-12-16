@@ -358,6 +358,47 @@ def _sim_book(tr: pd.DataFrame, risk_pct: float) -> dict:
             "weekly": [{"week": k, "eq": int(round(v))} for k, v in wk.items()]}
 
 
+HEADLINE_RISK = "1"                      # the plain "$100k in ours vs $100k in the S&P 500" line uses 1% risk per trade
+
+
+def vs_spy(books: list[dict], spy: dict | None, start: str, day: str) -> dict:
+    """Owner 2026-12-16 ("investing in our system vs 500 needs to be more easily read. 100k in our system vs sp ...
+    think of it more in terms of comparable % increase between the two"): each tradeable book (1% risk per trade) next to
+    SPY (S&P 500, bought and held) from the same start - % change since the start and week by week, the gap in
+    percentage points, and the $100,000 balances. Paper results, costs in."""
+    real = [b for b in books if b.get("tradeable")]
+    rk = lambda b: b["by_risk"].get(HEADLINE_RISK) or {}
+    s_ret = (spy or {}).get("ret_pct")
+    rows = [{"key": b["key"], "label": b["label"], "final": rk(b).get("final"), "ret_pct": rk(b).get("ret_pct"),
+             "max_dd_pct": rk(b).get("max_dd_pct"),
+             "gap_pts": _r(rk(b)["ret_pct"] - s_ret, 1) if s_ret is not None and rk(b).get("ret_pct") is not None else None}
+            for b in real]
+    eq = {b["key"]: {w["week"]: w["eq"] for w in rk(b).get("weekly", [])} for b in real}
+    eq["spy"] = {w["week"]: w["eq"] for w in ((spy or {}).get("weekly") or [])}
+    weeks = sorted(set().union(*[set(v) for v in eq.values()]))
+    weekly, prev = [], {k: SIM_EQUITY for k in eq}
+    for w in weeks:
+        row = {"week": w}
+        for k, v in eq.items():
+            if v.get(w) is None:
+                row[k] = None
+                continue
+            row[k] = {"eq": v[w], "week_pct": _r((v[w] / prev[k] - 1) * 100, 1), "since_pct": _r((v[w] / SIM_EQUITY - 1) * 100, 1)}
+            prev[k] = v[w]
+        weekly.append(row)
+    sp = lambda v: "n/a" if v is None else f"{v:+.1f}%"
+    lines = [f"Since {start}: S&P 500 (SPY, bought and held) {sp(s_ret)}"
+             + (f" (${spy['final']:,} from ${int(SIM_EQUITY):,})" if spy else " - no SPY prices")]
+    for r in rows:
+        if r["ret_pct"] is not None:
+            lines.append(f"Since {start}: {r['label']} {sp(r['ret_pct'])} (${r['final']:,} from ${int(SIM_EQUITY):,})"
+                         + (f", {abs(r['gap_pts']):.1f} pts {'ahead of' if r['gap_pts'] >= 0 else 'behind'} the S&P 500"
+                            if r["gap_pts"] is not None else ""))
+    return {"start": start, "end": day, "risk_pct": float(HEADLINE_RISK),
+            "spy": ({k: spy[k] for k in ("final", "ret_pct", "max_dd_pct")} if spy else None),
+            "books": rows, "weekly": weekly, "lines": lines}
+
+
 def account_sim(trades: pd.DataFrame, lots: pd.DataFrame, day: str, hindsight: list[str],
                 spy_close: pd.Series | None = None) -> dict | None:
     """Owner 2026-12-04: what a real $100,000 account would have done, at aggressive risk per trade, with books that
@@ -399,10 +440,13 @@ def account_sim(trades: pd.DataFrame, lots: pd.DataFrame, day: str, hindsight: l
         if len(before) and len(upto):
             path = upto[upto.index >= start] / before.iloc[-1]
             peak = np.maximum(path.cummax(), 1.0)
+            wk = _week(pd.Series(path.index))
             spy = {"final": int(round(SIM_EQUITY * path.iloc[-1])), "ret_pct": _r((path.iloc[-1] - 1) * 100, 1),
-                   "max_dd_pct": _r(((path - peak) / peak).min() * 100, 1)}
+                   "max_dd_pct": _r(((path - peak) / peak).min() * 100, 1),
+                   "weekly": [{"week": w, "eq": int(round(SIM_EQUITY * v))}
+                              for w, v in path.groupby(wk.values).last().items()]}
     return {"start": start, "end": day, "equity": int(SIM_EQUITY), "risks": list(SIM_RISKS), "bp_mult": SIM_BP,
-            "books": out, "spy": spy,
+            "books": out, "spy": spy, "vs_spy": vs_spy(out, spy, start, day),
             "note": (f"${int(SIM_EQUITY):,} start; each trade risks the stated % of the start-of-day balance (1R) and "
                      f"the balance compounds; open positions capped at {SIM_BP:g}x the balance (intraday margin), so "
                      f"trades that don't fit are shrunk or skipped in time order. Live paper trades, R after costs. "

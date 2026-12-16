@@ -948,6 +948,11 @@ window.MCF = window.MCF || {};
       <!-- Owner 2026-12-04: a $100,000 account at aggressive risk per trade, books that could really have been traded kept
            apart from the hindsight book (primary_candidates.json "account_sim"). -->
       <h3 id="lv-sim-h" style="font-size:13px;margin:14px 0 4px">$100,000 account test</h3><div class="sub" id="lv-sim-sum"></div>
+      <!-- Owner 2026-12-16: "100k in our system vs sp ... comparable % increase between the two" - % change of each
+           tradeable book next to the S&P 500 (SPY, bought and held) from the same day (primary_candidates.json
+           account_sim.vs_spy, 1% risk per trade). -->
+      <h3 style="font-size:13px;margin:10px 0 4px">Ours vs the S&amp;P 500, % change from the same start</h3>
+      <div class="tablewrap" id="lv-vs-spy"><div class="empty">Loading…</div></div>
       <div class="tablewrap" id="lv-sim"><div class="empty">Loading…</div></div>
       <div class="note" id="lv-sim-note"></div></div>
     <!-- Owner 2026-12-04: MCF's progress valued by how many setups meet the winning standards (four levels, judged
@@ -2317,6 +2322,20 @@ window.MCF_SHADOW = (() => {
     const best = real.map(b => (b.by_risk["1"] || {}).final).filter(v => v != null);
     q("#lv-sim-sum").textContent = `${usd(S.equity || 100000)} from ${md(S.start)} to ${md(S.end)} · books that could really have been traded, at 1% risk, end at ${best.map(usd).join(" / ")}`;
     q("#lv-sim-note").textContent = (S.note || "") + " Educational only — not financial advice.";
+    const V = S.vs_spy, vel = q("#lv-vs-spy");
+    if (vel) {
+      if (!V || !V.books) vel.innerHTML = `<div class="empty">Built nightly after the close.</div>`;
+      else {
+        const sp = V.spy, cols = [...V.books.map(b => [b.key, b.label]), ["spy", "S&P 500 (SPY)"]];
+        const gap = b => b.gap_pts == null ? "" : ` <span class="sm">(${Math.abs(b.gap_pts).toFixed(1)} pts ${b.gap_pts >= 0 ? "ahead" : "behind"})</span>`;
+        const head = `<tr><td class="l"><b>Since ${md(V.start)}</b></td>` + V.books.map(b => `<td class="${cl(b.ret_pct)}"><b>${pct(b.ret_pct)}</b>${gap(b)}</td>`).join("") +
+          `<td class="${cl(sp && sp.ret_pct)}"><b>${pct(sp && sp.ret_pct)}</b></td></tr>`;
+        const wk = (V.weekly || []).slice().reverse().map(w => `<tr><td class="l">Week of ${md(w.week)}</td>` +
+          cols.map(([k]) => { const c = w[k]; return c ? `<td class="${cl(c.week_pct)}">${pct(c.week_pct)}</td>` : "<td>–</td>"; }).join("") + `</tr>`).join("");
+        vel.innerHTML = `<table class="cmp"><thead><tr><th class="l">$100,000 in…</th>${cols.map(([, l]) => `<th>${e(l)}</th>`).join("")}</tr></thead><tbody>${head}${wk}</tbody></table>` +
+          `<div class="sub">Each of our books risks ${V.risk_pct}% of the account per trade; the S&amp;P 500 is bought and held. Same start day, costs in, paper results.</div>`;
+      }
+    }
   }
   let W = null;
   function renderWin() {

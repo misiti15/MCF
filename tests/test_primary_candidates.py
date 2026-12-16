@@ -293,3 +293,20 @@ def test_picked_before_uses_recorded_membership():
     assert g["picked_before"]["today"]["r"] == pytest.approx(1.0)
     assert g["picked_before_basis"]["recorded"] == 1
     assert [e["after"] for e in doc["membership_log"]] == [DAYS[-2], DAYS[-1]]
+
+
+def test_vs_spy_percent_side_by_side():
+    from mcf.report.primary_candidates import vs_spy
+    wk = lambda *e: [{"week": w, "eq": v} for w, v in e]
+    books = [{"key": "top10", "label": "Top 10", "tradeable": True,
+              "by_risk": {"1": {"final": 110000, "ret_pct": 10.0, "max_dd_pct": -3.0,
+                                "weekly": wk(("2026-12-07", 105000), ("2026-12-14", 110000))}}},
+             {"key": "hind", "label": "Hindsight", "tradeable": False, "by_risk": {"1": {"final": 1, "ret_pct": 1.0}}}]
+    spy = {"final": 102000, "ret_pct": 2.0, "max_dd_pct": -1.0, "weekly": wk(("2026-12-07", 101000), ("2026-12-14", 102000))}
+    v = vs_spy(books, spy, "2026-12-07", "2026-12-15")
+    assert [b["key"] for b in v["books"]] == ["top10"]          # hindsight never compared with the market
+    assert v["books"][0]["gap_pts"] == 8.0
+    last = v["weekly"][-1]
+    assert last["top10"]["week_pct"] == round((110000 / 105000 - 1) * 100, 1) and last["spy"]["since_pct"] == 2.0
+    assert any("8.0 pts ahead of the S&P 500" in l for l in v["lines"])
+    assert vs_spy(books, None, "2026-12-07", "2026-12-15")["spy"] is None
