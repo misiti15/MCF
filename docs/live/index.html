@@ -2363,7 +2363,7 @@ window.MCF_SHADOW = (() => {
         `<td class="${cl(c.total_r)}">${rr(c.total_r)}</td><td class="${cl(c.exbest_avg_r)}">${rr(c.exbest_avg_r, 3)}</td><td>${pc(c.best_share)}${c.best_share >= 0.5 ? ' <span class="chip">1 day</span>' : ""}</td>` +
         `<td>${pc(c.green_rate)}</td><td class="${cl(c.last10_r)}">${rr(c.last10_r)}</td><td class="l sm">${e((c.misses || []).join(" · ") || "—")}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">No Contenders today.</div>`;
     const D = W.definition || {};
-    q("#lv-win-note").textContent = `Rated: ${D.rated}. Contender: ${D.contender}. Winning: ${D.winning}. Primary-grade: ${D.primary}. ${W.note || ""} Rule changes inside the window: ARENA rules from 12-02, HALT-SCALE from 12-03 (research ledger).`;
+    q("#lv-win-note").textContent = `Rated: ${D.rated}. Contender: ${D.contender}. Winning: ${D.winning}. Primary-grade: ${D.primary}. ${W.note || ""} Rule changes inside the window: ARENA rules from 12-02, HALT-SCALE from 12-03, Rated bar 20 trades -> 30 trades and 15 sessions from 12-17 (BAR-LEVELS; the whole history is re-graded on the new bar) (research ledger).`;
   }
   window.MCF_PROG_RENDER = () => { render(); renderSim(); renderWin(); };
   fetch("../live/primary_candidates.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null)
