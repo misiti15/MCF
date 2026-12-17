@@ -220,24 +220,27 @@ def _lots(spec):
 
 
 def test_winning_levels_one_big_day_and_green_rate():
-    days = [f"2026-11-{d:02d}" for d in range(2, 14)]           # 12 sessions
+    days = [f"2026-11-{d:02d}" for d in range(2, 18)]           # 16 sessions (Rated bar 30 trades / 15 sessions)
     spec = {}
     spec.update({("steady", d): [0.2, 0.1] for d in days})       # every session green, no big day -> Primary-grade
     spec.update({("bigday", d): [0.02, 0.0] for d in days[1:]})    # one huge day carries it -> Contender only
     spec[("bigday", days[0])] = [10.0, 0.0]
     spec.update({("loser", d): [-0.1, -0.1] for d in days})      # Rated only
     spec.update({("thin", d): [1.0] for d in days[:5]})           # 5 trades -> not Rated
+    spec.update({("fewdays", d): [0.3] * 4 for d in days[:10]})  # 40 trades but 10 sessions -> not Rated (BAR-LEVELS)
     lv = WS.levels(WS.setup_stats(_lots(spec)))
     assert lv.loc["steady"].tolist() == [True, True, True, True]
     assert lv.loc["bigday"].tolist() == [True, True, False, False]
     assert lv.loc["loser"].tolist() == [True, False, False, False]
     assert not lv.loc["thin", "rated"]
+    assert not lv.loc["fewdays"].any()
     b = WS.setup_stats(_lots(spec))
     assert any(m.startswith("1 day") for m in WS.misses(b.loc["bigday"]))
 
 
 def test_winning_levels_use_only_trades_up_to_each_day_and_forward_check():
-    w1 = [f"2026-11-{d:02d}" for d in (2, 3, 4, 5, 6, 9, 10, 11, 12, 13)]   # two weeks before the test week
+    w1 = ([f"2026-10-{d:02d}" for d in (26, 27, 28, 29, 30)]
+          + [f"2026-11-{d:02d}" for d in (2, 3, 4, 5, 6, 9, 10, 11, 12, 13)])  # three weeks before the test week
     test_week = ["2026-11-16", "2026-11-17"]
     spec = {("a", d): [0.3, 0.2] for d in w1}
     spec.update({("a", d): [-1.0, -1.0] for d in test_week})               # a Primary-grade setup that then loses
@@ -247,6 +250,21 @@ def test_winning_levels_use_only_trades_up_to_each_day_and_forward_check():
     assert last["forward"]["primary"] == {"picked": 1, "traded": 1, "positive": 0, "trades": 4, "r": -4.0}
     before = [d for d in doc["daily"] if d["date"] == "2026-11-13"][0]
     assert before["primary"] == 1 and doc["daily"][0]["rated"] == 0        # 2 trades on day one: not Rated yet
+
+
+def test_winning_rated_bar_is_30_trades_15_sessions():
+    """Owner BAR-LEVELS = "30-15" (2026-12-17): Rated needs >= 30 live trades AND >= 15 sessions traded (config
+    report.winning_levels; default = the vetted book's 30/15 bar)."""
+    from mcf.report import vetted_book as VB
+    assert (WS.MIN_TRADES, WS.MIN_SESSIONS) == (30, 15)
+    assert (VB.BARS[VB.DEFAULT_BAR]["trades"], VB.BARS[VB.DEFAULT_BAR]["sessions"]) == (30, 15)
+    days = [f"2026-11-{d:02d}" for d in range(1, 31)]
+    spec = {("t29", d): [0.1] * 2 for d in days[:14]}            # 28 trades, 14 sessions
+    spec[("t29", days[14])] = [0.1]                               # 29 trades, 15 sessions -> not Rated
+    spec.update({("s14", d): [0.1] * 3 for d in days[:14]})       # 42 trades, 14 sessions -> not Rated
+    spec.update({("ok", d): [0.1] * 2 for d in days[:15]})        # 30 trades, 15 sessions -> Rated
+    lv = WS.levels(WS.setup_stats(_lots(spec)))
+    assert not lv.loc["t29", "rated"] and not lv.loc["s14", "rated"] and lv.loc["ok", "rated"]
 
 
 def test_winning_vs_spy_same_sessions_and_capped_risk():

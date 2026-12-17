@@ -4,7 +4,8 @@ trades and changes no setup, exit or account.
 
 Four levels, owner-approved 2026-12-04. Each is judged with the closed live lots up to that day only (no hindsight), every
 account except the Graveyard, LR8 R after costs, identical signals once:
-  - Rated          >= 20 live trades (the low-rep threshold)
+  - Rated          >= 30 live trades AND >= 15 sessions traded (owner BAR-LEVELS = "30-15", 2026-12-17; was >= 20
+                   trades; config report.winning_levels, default = the vetted book's 30/15 bar)
   - Contender      Rated + total R > 0 + avg R without the best day > 0
   - Winning        Contender + best day < 50% of the total R (no `1 day` tag) + green on >= 50% of the sessions it traded
   - Primary-grade  Winning + >= 10 sessions traded + positive over its last 10 traded sessions + total R >= its worst
@@ -21,7 +22,23 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-MIN_TRADES = 20
+from .vetted_book import BARS, DEFAULT_BAR
+
+
+def _rated_bar() -> tuple[int, int]:
+    """Rated bar (trades, sessions traded): config report.winning_levels {rated_trades, rated_sessions}; default = the
+    vetted book's 30/15 bar (owner BAR-LEVELS = "30-15", 2026-12-17; was >= 20 trades, no session floor)."""
+    t, s = BARS[DEFAULT_BAR]["trades"], BARS[DEFAULT_BAR]["sessions"]
+    try:
+        from ..config import load_config
+
+        c = ((load_config() or {}).get("report") or {}).get("winning_levels") or {}
+        return int(c.get("rated_trades", t)), int(c.get("rated_sessions", s))
+    except Exception:
+        return t, s
+
+
+MIN_TRADES, MIN_SESSIONS = _rated_bar()
 ONE_DAY = 0.5
 GREEN_MIN = 0.5
 PRIMARY_SESSIONS = 10
@@ -69,7 +86,7 @@ def levels(b: pd.DataFrame) -> pd.DataFrame:
     """Boolean columns rated / contender / winning / primary per setup (each level includes the one before)."""
     if not len(b):
         return pd.DataFrame(columns=list(LEVELS), dtype=bool)
-    rated = b["n"] >= MIN_TRADES
+    rated = (b["n"] >= MIN_TRADES) & (b["days"] >= MIN_SESSIONS)
     cont = rated & (b["total_r"] > 0) & (b["exbest_avg_r"] > 0)
     win = cont & (b["best_share"] < ONE_DAY) & (b["green_rate"] >= GREEN_MIN)
     prim = win & (b["days"] >= PRIMARY_SESSIONS) & (b["last10_r"] > 0) & (b["total_r"] >= b["max_dd_r"])
@@ -182,7 +199,7 @@ def build(lots: pd.DataFrame, spy_close: pd.Series | None = None) -> dict | None
     return {
         "asof": str(lots["date"].max()), "first_session": str(lots["date"].min()),
         "levels": [{"key": k, "label": LABELS[k]} for k in LEVELS],
-        "definition": {"rated": f"≥ {MIN_TRADES} live trades",
+        "definition": {"rated": f"≥ {MIN_TRADES} live trades and ≥ {MIN_SESSIONS} sessions traded",
                        "contender": "Rated, total R above 0 and avg R without its best day above 0",
                        "winning": f"Contender, best day under {ONE_DAY:.0%} of its R and green on ≥ {GREEN_MIN:.0%} of the "
                                   f"sessions it traded",
