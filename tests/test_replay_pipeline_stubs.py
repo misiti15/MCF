@@ -4,7 +4,8 @@ New setup pipeline card (owner 2026-10-21). They start as empty stubs; the repla
 replay.json schema:
   {"generated": null | "YYYY-MM-DD HH:MM ET", "window": optional "YYYY-MM-DD to YYYY-MM-DD",
    "setups": {"<setup code>": {"trades": int, "sessions": int, "win_rate": 0..1, "avg_r": float, "t": float | null,
-                               "total_r": float}}}
+                               "total_r": float, "date"?: str, "wo_best"?: float | null}}}
+  (wo_best = avg R w/o best day, added by the weekly refresh research/replay_weekly, 2026-12-17)
 pipeline.json schema:
   {"generated": null | str,
    "setups": {"<setup code>": {"stage": "backtest" | "replay" | "live" | str,
@@ -28,7 +29,8 @@ def _num(v):
 def check_replay(d: dict) -> None:
     assert set(d) >= {"generated", "setups"} and isinstance(d["setups"], dict)
     for k, v in d["setups"].items():
-        assert isinstance(k, str) and set(v) <= REPLAY_KEYS | {"t_stat", "date"}, k
+        assert isinstance(k, str) and set(v) <= REPLAY_KEYS | {"t_stat", "date", "wo_best"}, k
+        assert _num(v.get("wo_best")), k
         assert all(_num(v.get(x)) for x in REPLAY_KEYS), k
         assert v.get("win_rate") is None or 0 <= v["win_rate"] <= 1, k
 
