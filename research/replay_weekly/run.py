@@ -107,21 +107,30 @@ def done(runs: Path, acct: str, d: date) -> bool:
 
 
 def replay(runs: Path, accounts: list[str], days: list[date], jobs: int) -> list[str]:
-    """Run the replay for the (account, session) pairs not done yet. Returns the sessions sent to the runner."""
-    todo = [d for d in days if not all(done(runs, a, d) for a in accounts)]
+    """Run the replay for every (account, session) pair not done yet, one runner process per pair (`jobs` at a time,
+    newest session first): a process that dies (e.g. out of memory) loses only its own pair, which is retried on the
+    next run. Returns the pairs sent to the runner."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    todo = [(a, d) for d in sorted(days, reverse=True) for a in accounts if not done(runs, a, d)]
     if not todo:
         log("replay: every session already replayed")
         return []
-    spec = ",".join(str(d) for d in sorted(todo, reverse=True))
-    cmd = [sys.executable, "-m", "mcf.replay", "run", "--account", ",".join(accounts), "--as-live", "--dates", spec,
-           "--universe", "live", "--fills", "costs", "--live-cal", PARAMS, "--jobs", str(jobs),
-           "--label", "weekly-aslive", "--out", str(runs)]
-    log("replay:", " ".join(cmd))
     env = {**os.environ, "PYTHONPATH": str(ROOT) + os.pathsep + os.environ.get("PYTHONPATH", "")}
-    r = subprocess.run(cmd, cwd=ROOT, env=env, stdout=sys.stderr, stderr=sys.stderr)
-    if r.returncode:
-        log(f"replay: runner exited {r.returncode} (per-session errors are listed in coverage)")
-    return [str(d) for d in todo]
+    log(f"replay: {len(todo)} account-sessions to run, {jobs} at a time")
+
+    def one(pair):
+        a, d = pair
+        cmd = [sys.executable, "-m", "mcf.replay", "run", "--account", a, "--as-live", "--dates", str(d),
+               "--universe", "live", "--fills", "costs", "--live-cal", PARAMS, "--jobs", "1",
+               "--label", "weekly-aslive", "--out", str(runs)]
+        r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
+        ok = done(runs, a, d)
+        log(f"replay: {a} {d} {'ok' if ok else 'FAILED (exit ' + str(r.returncode) + ')'}")
+        return f"{a} {d}"
+
+    with ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:
+        return list(ex.map(one, todo))
 
 
 # ------------------------------------------------------------------------------------------------------- 4. export
@@ -134,7 +143,9 @@ def replay_lots(runs: Path, acct: str, days: list[str]) -> tuple[pd.DataFrame, d
         p = runs / acct / d
         st = p / "stats.json"
         if not st.exists():
-            errors.append(f"{acct} {d}: not replayed")
+            ej = p / "error.json"
+            errors.append(f"{acct} {d}: " + (json.loads(ej.read_text()).get("error", "error") if ej.exists()
+                                              else "not replayed"))
             continue
         s = json.loads(st.read_text())
         if s.get("error"):

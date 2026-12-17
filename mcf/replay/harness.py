@@ -82,12 +82,23 @@ def _patched(clock: SimClock):
             n = clock.now.tz_convert("UTC").to_pydatetime()
             return n.astimezone(tz) if tz else n.replace(tzinfo=None)
 
+    from ..execution import alpaca_broker as AB
+
+    close0 = AB.AlpacaBroker.close_mcf_position
+
+    def _close(self, symbol, prefix, wait_s=20.0, tries=5, sleep=None):
+        # the broker's close waits with time.sleep: on the replay clock, not for real (a position the simulated broker
+        # cannot release otherwise burns ~35 s of wall time per symbol per flatten retry; 2026-12-17)
+        return close0(self, symbol, prefix, wait_s=wait_s, tries=tries, sleep=sleep or clock.sleep)
+
     saved = (R._time, J.datetime)
     R._time, J.datetime = SimTime(clock), _DT
+    AB.AlpacaBroker.close_mcf_position = _close
     try:
         yield
     finally:
         R._time, J.datetime = saved
+        AB.AlpacaBroker.close_mcf_position = close0
 
 
 def shortable_flags() -> dict:
