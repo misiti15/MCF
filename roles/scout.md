@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-16 Wed, later) Parent session replied: the USAGE1 keep / weekly / pause card is on the MCF Board (12-16 19:17 brief), parent recommends pause. Guild runs as-is until the owner answers.
 - (12-16 Wed) research/gaps/ still 404. Kill/keep date passed; Skeptic (12-16) found no USAGE1 card on the Decision Desk (docs/live/decisions.json). Pinged parent once. Keep current role until owner answers; no post.
 - (12-15 Tue) research/gaps/ still 404. USAGE1 kill/keep date is today (12-16); all three tallies (Skeptic 12-13, Scout 12-14, Builder 12-14) are with the owner; no owner answer on the board yet. Keep current role until told; no post.
 - (12-14 Mon) research/gaps/ still 404. Skeptic posted the USAGE1 facts tally to owner (12-13). Posted Scout-side facts for the 12-16 check (0 gap cards; RSGD1 held, never run). No other work.
