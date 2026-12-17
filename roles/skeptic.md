@@ -93,4 +93,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - Run 106 (12-13 Sun): no new MCF changes. Wrote research/skeptic-20261213/KILLKEEP_TALLY.md for the 12-16 check: 0 gap cards (no GAPS.md), 10 process items, 1 matches a later change (#306, link unconfirmed). Posted to owner.
 - Run 107 (12-15): ROT-B6 7 floor moves per GYH V1; ST7-FD kept (PROT-08). 5/7 day t > -1.5 (cumulative block-day floor 7/11). GENMOVE-1214 fine. Scout + Builder posted matching kill/keep tallies (all agree; gaps never built).
 - Run 108 (12-16, kill/keep date): no USAGE1 kill/keep card in decisions.json yet -> flagged to owner. PR #319 last_closed_day cutoff 16:15 ET vs checklist #40 (>=16:30 + commit check): minor note.
+- Run 109 (12-17): USAGE1 card placed on desk (Scout). WBDEPLOY-1216: labels good, evidence on main. 'Really bad' bar t unspecified: GEN-261125-05-WB2 2Y -0.082 trade t -2.04 / day t -0.81; asked to name day t. Old evidence folders (wb_top30_1204, genx_1205, hunch v2) still not on main.
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
