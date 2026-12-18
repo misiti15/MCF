@@ -80,10 +80,8 @@ live:
     - NM1-cwt09-g10-vwaploss-short   # 4 traded sessions / 6 trades
     - ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD   # 6 traded sessions / 11 trades
     - NM-RWN3-ns3-spyup-early-short   # 6 traded sessions / 13 trades
-    - MF2-open-rsimidhi-flowsell   # 7 traded sessions / 17 trades
     - ST8-volspikedn-long-pm-t1s1-FD   # 14 traded sessions / 30 trades
     - ULT-09-failed-vwap-reclaim-short   # NEW 2026-11-20 ultimate_1119 (Tier B); appended last so existing setups keep their priority
-    - GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short   # moved in 2026-11-19 (arena rotation ROT block 2, spotlight 2026-11-20..11-25; setup-count rebalance (D/E take the spotlight)); appended last so existing setups keep their priority
     - BEG-GNG-gap-and-go-long   # NEW 2026-11-23 beginner_1120 (owner BEG-GNG yes; meets top-10 standard, 1 day); appended last so existing setups keep their priority
     - RW6G1-ns2-up3-vwap2sd-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 11 tr, 6/34 traded/active days, +0.5R, avg +0.045, w/o best day -0.125); appended last
     - SR-R10F-inplay-momentum-1100   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 10 R10F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
@@ -629,7 +627,7 @@ strategies:
     twin_group: ST7-T1   # with its parent ST7-rsi50dn-long-pm-t1s1-FD (same signal never held twice; ST7Q is first in setup_order)
   MF2-open-rsimidhi-flowsell:   # back from Primary 2026-10-27 (owner rotation; effective 2026-10-28)
     # moved from Testing 2 2026-11-04 (owner, low-rep rotation; from session 2026-11-05). 5 live trades so far; ~1.30/session lab.
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
     former_primary: {demoted: "2026-10-27", first_testing_session: "2026-10-28", review_after_sessions: 10}
   CWT09-gapdn-bounce-g10-lowerhalf-short:
     # moved from Testing 2 2026-11-04 (owner, low-rep rotation; from session 2026-11-05). 17 live trades so far; ~1.38/session lab.
@@ -1370,7 +1368,7 @@ strategies:
     scale_out_r: null
     tags: [ultimate_1119, tierB, "parent:CWT09-g10 (loose"]
   GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short:   # moved from Testing E 2026-11-19 (arena rotation ROT block 2, spotlight 2026-11-20..11-25; setup-count rebalance (D/E take the spotlight)); from session 2026-11-20
-    enabled: true   # arena rotation ROT block 2, spotlight 2026-11-20..11-25: setup-count rebalance (D/E take the spotlight) (moved from Testing E, block copied unchanged)
+    enabled: false   # moved to Graveyard 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
     type: lab
     module: research/generator/modules/GEN-261019-08-newhod-am-short.py
     context:

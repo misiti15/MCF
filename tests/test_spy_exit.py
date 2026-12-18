@@ -246,12 +246,16 @@ def test_rw3_rw5_wb4_replace_wb3_with_spy_exit():
 
     import yaml
     root = Path(__file__).resolve().parents[1]
-    for acct, base, pct in (("livelab", "RW3-gapdn-rsi5pop-flowsell-short-FD", 0.30),
+    # RW3-WB4 left Testing C for the Graveyard at the Friday review 2026-12-18 (FOOTRACE-EXIT, from 12-21): block unchanged there
+    for acct, base, pct in (("graveyard", "RW3-gapdn-rsi5pop-flowsell-short-FD", 0.30),
                             ("testingd", "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD", 0.40)):
         c = yaml.safe_load((root / f"config/account_{acct}.yaml").read_text())
         st, order = c["strategies"], c["live"]["setup_order"]
         assert st[f"{base}-WB4"]["enabled"] and st[f"{base}-WB4"]["spy_exit_pct"] == pct
-        assert not st[f"{base}-WB3"]["enabled"] and f"{base}-WB3" not in order
+        assert not (st.get(f"{base}-WB3") or {}).get("enabled") and f"{base}-WB3" not in order
+        if acct == "graveyard":   # no slot order rule in the Graveyard (appended last)
+            assert f"{base}-WB4" in order
+            continue
         # WBDEPLOY-1216 (from 12-17): newer passing Workbench copies (round WB-TOP25-1216) go first (Workbench rule 5);
         # WB4 stays first among the rest (WB3's slot)
         order = [s for s in order if (st.get(s) or {}).get("workbench", {}).get("round") != "WB-TOP25-1216"]
