@@ -82,12 +82,23 @@ def _patched(clock: SimClock):
             n = clock.now.tz_convert("UTC").to_pydatetime()
             return n.astimezone(tz) if tz else n.replace(tzinfo=None)
 
+    from ..execution import alpaca_broker as AB
+
+    close0 = AB.AlpacaBroker.close_mcf_position
+
+    def _close(self, symbol, prefix, wait_s=20.0, tries=5, sleep=None):
+        # the broker's close waits with time.sleep: on the replay clock, not for real (a position the simulated broker
+        # cannot release otherwise burns ~35 s of wall time per symbol per flatten retry; 2026-12-17)
+        return close0(self, symbol, prefix, wait_s=wait_s, tries=tries, sleep=sleep or clock.sleep)
+
     saved = (R._time, J.datetime)
     R._time, J.datetime = SimTime(clock), _DT
+    AB.AlpacaBroker.close_mcf_position = _close
     try:
         yield
     finally:
         R._time, J.datetime = saved
+        AB.AlpacaBroker.close_mcf_position = close0
 
 
 def shortable_flags() -> dict:
@@ -264,10 +275,21 @@ def account_config(account: str, day=None, as_live: bool = False, branch: str | 
 
         cfg.update({k: frozen[k] for k in SETUP_KEYS if k in frozen})
         acct_then = config_at(account, day)     # the snapshot has no account limits: take them from the config then
-        if acct_then is not None:
-            cfg["account"] = acct_then["account"]
-            cfg["costs"] = acct_then.get("costs", cfg["costs"])
-            cfg["_replay_config_commit"] = acct_then["_commit"]
+        if acct_then is None:
+            # a shallow clone has no commit before that session: today's limits / risk switches would be replayed
+            # silently (found 2026-12-17: every session before 12-16 ran with today's account + risk sections)
+            raise FileNotFoundError(f"no config commit before {day} 09:30 ET in this clone (shallow? git fetch "
+                                    f"--shallow-since=<earlier date> origin <branch>)")
+        cfg["account"] = acct_then["account"]
+        cfg["costs"] = acct_then.get("costs", cfg["costs"])
+        # account-level runtime switches as they were that session (risk: latch on open R, scaled halt, SHOCK-V;
+        # gates; exclusive setups) - not part of the frozen setups snapshot
+        for k in ("risk", "gates", "strategies_exclusive"):
+            if k in acct_then:
+                cfg[k] = acct_then[k]
+            else:
+                cfg.pop(k, None)
+        cfg["_replay_config_commit"] = acct_then["_commit"]
         missing = [n for n, v in cfg["strategies"].items() if (v or {}).get("enabled") and (v or {}).get("module")
                    and not (store.ROOT / v["module"]).exists()]
         for n in missing:                       # a module renamed / removed since: cannot be replayed

@@ -172,7 +172,10 @@ class FastSession:
 
                     g = add_context(f, self.bars, st.context, getattr(self.r, "index_priors", None))
                 mod = getattr(st.mod, "_mod", st.mod)
-                self.masks[k] = np.asarray(mod.mask(g), dtype=bool)
+                try:
+                    self.masks[k] = np.asarray(mod.mask(g), dtype=bool)
+                except Exception:      # e.g. a module that cannot score a 1-bar day: None -> the real code decides
+                    self.masks[k] = None
         return self.masks[k]
 
     # ---------------------------------------------------------------- poll gate

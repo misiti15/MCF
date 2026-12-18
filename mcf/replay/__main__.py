@@ -74,12 +74,19 @@ def _one(job: dict) -> dict:
                                         "shortable": "session universe.csv" if short else "today's flags"}
         res["stats"]["missing_modules"] = cfg.get("_replay_missing_modules", [])
         harness.write(res, out)
+        (out / "error.json").unlink(missing_ok=True)      # an earlier failed attempt of this session
         return res["stats"]
     except Exception as e:  # one bad session must not stop the run
         import traceback
 
-        return {"day": str(d), "account": job["account"], "error": f"{type(e).__name__}: {e}",
-                "trace": traceback.format_exc()[-1500:]}
+        err = {"day": str(d), "account": job["account"], "error": f"{type(e).__name__}: {e}",
+               "trace": traceback.format_exc()[-1500:]}
+        try:          # kept beside the outputs (no stats.json, so the session is retried next run)
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "error.json").write_text(json.dumps(err, indent=1))
+        except OSError:
+            pass
+        return err
 
 
 def cmd_prep(a):

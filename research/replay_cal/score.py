@@ -29,7 +29,9 @@ from mcf import costs as C  # noqa: E402
 from mcf.replay import store  # noqa: E402
 
 COID = re.compile(r'"coid": "[^"]*-(\d{8})-(\d{4})')
-BRANCH_DB = {"primary": "mcf-data", "testing": "mcf-data-testing", "testing2": "mcf-data-testing2"}
+BRANCH_DB = {"primary": "mcf-data", "testing": "mcf-data-testing", "testing2": "mcf-data-testing2", "gen": "mcf-data-gen",
+             "graveyard": "mcf-data-graveyard", "livelab": "mcf-data-livelab", "explore1": "mcf-data-explore1",
+             "testingd": "mcf-data-testingd", "testinge": "mcf-data-testinge", "testingf": "mcf-data-testingf"}
 MODEL = yaml.safe_load((ROOT / "config" / "default.yaml").read_text())["costs"]["live_model"]
 T = {"match": 0.98, "extra": 0.02, "bias": 0.01, "z": 1.645, "corr": 0.95, "sign": 0.90, "skip": 0.95}
 # Rule 21 audit (docs/RESEARCH_RULES.md 21; owner "RULE21-DB yes", 2026-11-17): live trades are matched on the live
@@ -247,12 +249,17 @@ def main(argv=None):
     p.add_argument("--accounts", default="primary,testing,testing2")
     p.add_argument("--live-dir", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--skip", default="", help="comma list of sessions to leave out (e.g. partial session packs)")
     p.add_argument("--fit-until", default=None, help="replay fit date (default: params_v2.json fit_until); rule 21 "
                    "scores only sessions after it")
     a = p.parse_args(argv)
     lo, hi = a.dates.split("..")
     fit = a.fit_until or (json.loads(PARAMS.read_text()).get("fit_until") if PARAMS.exists() else None)
     all_days = [str(d) for d in store.sessions(lo, hi)]
+    skip = set(filter(None, (a.skip or "").split(",")))
+    if skip:
+        all_days = [d for d in all_days if d not in skip]
+        print(f"skipped sessions (e.g. partial session packs): {sorted(skip)}")
     days = fresh_days(all_days, fit)
     if len(days) < len(all_days):
         print(f"rule 21: fresh sessions only - dropped {len(all_days) - len(days)} session(s) on or before {fit}")

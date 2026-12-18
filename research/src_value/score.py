@@ -7,10 +7,21 @@ all accounts pooled). Sources (docs/GLOSSARY.md names):
   2-year backtest  research/history2y/rescore.csv (rule-19 re-score; history 2024-10-01..2026-10-07, locked block excluded)
   Session replay   docs/live/replay.json snapshot (2026-09-01..2026-10-21)
   Shadow           journal run kind 'shadow' (forward only; first day 2026-11-17, so no later live exists yet)
-Reads only summary files and the journals - never bars, never the locked block 2024-11-01..2025-02-28.
+Re-run 2026-12-17 (--split): with a split date the forward sources are scored on a split instead
+  Shadow (to SPLIT)                     shadow trades 2026-11-17..SPLIT -> live trades after SPLIT
+  Session replay calibrated (to SPLIT)  the weekly calibrated replay (research/replay_weekly, --replay-runs) of
+                                        2026-11-17..SPLIT -> live after SPLIT
+  Session replay calibrated, extra only the replay trades live did NOT take (no live match on the decision bar) in
+                                        that window -> live after SPLIT ("does replay on days/names live skipped say anything")
+  Live earlier (to SPLIT), benchmark    live trades 2026-11-17..SPLIT -> live after SPLIT (how well live predicts itself)
+  and the Session replay snapshot is read from research/replay_weekly/snapshot_1022.json (docs/live/replay.json is now
+  the weekly file).
+Reads only summary files, replay outputs and the journals - never bars, never the locked block 2024-11-01..2025-02-28.
 
   git fetch origin 'refs/heads/mcf-data*:refs/remotes/origin/mcf-data*'
   python research/src_value/score.py            # writes research/src_value/{src_value.csv, per_setup.csv, summary.json}
+  python research/src_value/score.py --split 2026-12-01 --replay-runs data/replay/runs/weekly-aslive \
+      --out research/src_value/1217
 Educational only - not financial advice."""
 
 from __future__ import annotations
@@ -69,6 +80,48 @@ def live_trades() -> tuple[pd.DataFrame, pd.DataFrame]:
     return cat(live), cat(shadow)
 
 
+SNAPSHOT = ROOT / "research" / "replay_weekly" / "snapshot_1022.json"
+FWD_START = "2026-11-17"
+
+
+def _agg(df: pd.DataFrame, col: str = "strategy") -> dict:
+    g = df.groupby(col)["r"] if len(df) else None
+    return {k: (float(v.mean()), len(v)) for k, v in g} if g is not None else {}
+
+
+def forward_sources(live: pd.DataFrame, shadow: pd.DataFrame, split: str, runs: Path | None) -> dict[str, dict]:
+    """The split-based variants (re-run 2026-12-17): each source over FWD_START..split, scored on live after split."""
+    out = {}
+    win = lambda d: d[(d.date.astype(str) >= FWD_START) & (d.date.astype(str) <= split)]  # noqa: E731
+    out[f"Shadow (to {split})"] = {"end": split, "setups": _agg(win(shadow))}
+    out[f"Live earlier (to {split}), benchmark"] = {"end": split, "setups": _agg(win(live))}
+    if runs is not None and runs.exists():
+        sys.path.insert(0, str(ROOT / "research" / "replay_weekly"))
+        sys.path.insert(0, str(ROOT / "research" / "replay_cal"))
+        import run as weekly  # research/replay_weekly/run.py
+        from score import match as _match  # research/replay_cal/score.py
+
+        days = sorted({p.name for p in runs.glob("*/*") if p.is_dir() and FWD_START <= p.name <= split})
+        accts = sorted({p.parent.name for p in runs.glob("*/*") if p.is_dir()})
+        dbs = weekly.journals(accts, Path(tempfile.mkdtemp(prefix="srcv-")))
+        allr, extra = [], []
+        for a in accts:
+            R, en, _ = weekly.replay_lots(runs, a, days)
+            if not len(R):
+                continue
+            R = R.reset_index(drop=True)
+            Lv = weekly.live_lots(dbs, a, sorted(en)).reset_index(drop=True)
+            mj = {j for _, j in _match(Lv, R, 0)} if len(Lv) else set()
+            R["m"] = [j in mj for j in range(len(R))]
+            allr.append(R)
+            extra.append(R[~R["m"]])
+        R = pd.concat(allr, ignore_index=True) if allr else pd.DataFrame(columns=["setup", "r"])
+        X = pd.concat(extra, ignore_index=True) if extra else pd.DataFrame(columns=["setup", "r"])
+        out[f"Session replay calibrated (to {split})"] = {"end": split, "setups": _agg(R, "setup")}
+        out[f"Session replay calibrated, extra only (to {split})"] = {"end": split, "setups": _agg(X, "setup")}
+    return out
+
+
 def sources(live_names: set[str], shadow: pd.DataFrame) -> dict[str, dict]:
     """Variant -> {window_end, setups: {setup: (avg_r, n)}}."""
     out = {}
@@ -93,7 +146,7 @@ def sources(live_names: set[str], shadow: pd.DataFrame) -> dict[str, dict]:
             bt_un[name] = (float(r["unseen_exp"]), int(float(r["unseen_n"])))
     out["2-year backtest (exp R)"] = {"end": BT_END, "setups": bt_exp}
     out["2-year backtest (unseen exp R)"] = {"end": BT_END, "setups": bt_un}
-    rp = json.loads((ROOT / "docs/live/replay.json").read_text())
+    rp = json.loads((SNAPSHOT if SNAPSHOT.exists() else ROOT / "docs/live/replay.json").read_text())
     out["Session replay (snapshot)"] = {"end": rp["window"].split(" to ")[1],
                                         "setups": {k: (v["avg_r"], v["trades"]) for k, v in rp["setups"].items()}}
     sh_end = str(shadow["date"].max()) if len(shadow) else "9999-12-31"
@@ -139,14 +192,30 @@ def weight(m: dict) -> float:
     return round(min(0.35, m["spearman_ci"][0] * min(1.0, max(0.0, m["ratio_ci"][0]))), 3)
 
 
-def main():
+def main(argv=None):
+    import argparse
+
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--split", default=None, help="score the forward sources on a split (e.g. 2026-12-01)")
+    ap.add_argument("--replay-runs", default=None, help="weekly calibrated replay runs (research/replay_weekly)")
+    ap.add_argument("--live-until", default=None, help="last live session counted (e.g. the last completed one)")
+    a = ap.parse_args(argv)
+    OUT = Path(a.out)
     live, shadow = live_trades()
+    if a.live_until:
+        live = live[live.date.astype(str).str[:10] <= a.live_until]
+        shadow = shadow[shadow.date.astype(str).str[:10] <= a.live_until]
     srcs = sources(set(live.strategy), shadow)
+    if a.split:
+        srcs.pop("Shadow", None)
+        srcs.update(forward_sources(live, shadow, a.split, Path(a.replay_runs) if a.replay_runs else None))
     rows, per_setup, configs = [], [], 0
     for name, src in srcs.items():
         for mn in MIN_LIVE:
             configs += 1
-            later = live[live.date.astype(str) > src["end"]]
+            later = live[live.date.astype(str).str[:10] > src["end"]]
             g = later.groupby("strategy")["r"].agg(["mean", "size"])
             recs = [{"setup": k, "family": family_of(k), "src": v[0], "n_src": v[1],
                      "live": float(g.loc[k, "mean"]), "n_live": int(g.loc[k, "size"])}

@@ -528,9 +528,10 @@ def build_priors_for(d, syms: list[str], exact_symbols=(), cache: dict | None = 
     cl = StoreHistClient(d, daily, cache)
     pri = build_priors(list(syms), d, feed="sip", exact_symbols=list(exact_symbols), client=cl, log=lambda m: None)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(p.with_suffix(".tmp"), "wb", compresslevel=3) as f:
+    tmp = p.with_suffix(f".{os.getpid()}.tmp")     # per process: parallel replays of one session may build it at once
+    with gzip.open(tmp, "wb", compresslevel=3) as f:
         pickle.dump(pri, f)
-    p.with_suffix(".tmp").replace(p)
+    tmp.replace(p)
     return pri
 
 
