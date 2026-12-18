@@ -1,6 +1,6 @@
 {
  "title": "Primary candidates",
- "definition": "The top N setups by the leaderboard's primary score (C20 = R of the first 20 lots per setup-day ÷ (those lots + 20)) among setups live now outside the Graveyard, not Graveyard-origin, with ≥ 20 live trades and a positive avg R without their best day. Closed live lots of every non-Graveyard account, R after costs (LR8), identical signals once. Each window applies today's members to the whole window.",
+ "definition": "The top N setups by the leaderboard's primary score (C20 = R of the first 20 lots per setup-day ÷ (those lots + 20)) among setups live now outside the Graveyard, not Graveyard-origin, with ≥ 20 live trades and a positive avg R without their best day. Closed live lots of every non-Graveyard account, R after costs (LR8), identical signals once. Headline numbers score each session with the group as it stood the night before it (no hindsight); the 'today's members' column applies today's group to the whole window (hindsight: today's group was picked using those same results).",
  "n_default": 10,
  "choices": [
   5,
@@ -10,40 +10,40 @@
  ],
  "min_trades": 20,
  "arena": "2026-12-02",
- "asof": "2026-12-04",
- "generated": "2026-12-04 17:20 ET",
+ "asof": "2026-12-18",
+ "generated": "2026-12-18 16:54 ET",
  "first_session": "2026-10-06",
- "lots": 26254,
+ "lots": 30907,
  "windows": [
   {
    "key": "today",
    "label": "Today",
-   "start": "2026-12-04",
-   "end": "2026-12-04"
+   "start": "2026-12-18",
+   "end": "2026-12-18"
   },
   {
    "key": "week",
    "label": "This week",
-   "start": "2026-11-30",
-   "end": "2026-12-04"
+   "start": "2026-12-14",
+   "end": "2026-12-18"
   },
   {
    "key": "month",
    "label": "This month",
    "start": "2026-12-01",
-   "end": "2026-12-04"
+   "end": "2026-12-18"
   },
   {
    "key": "arena",
    "label": "Since ARENA (12-02)",
    "start": "2026-12-02",
-   "end": "2026-12-04"
+   "end": "2026-12-18"
   },
   {
    "key": "all",
    "label": "All-time live",
    "start": "2026-10-06",
-   "end": "2026-12-04"
+   "end": "2026-12-18"
   }
  ],
  "rule_notes": {
@@ -53,59 +53,132 @@
    "text": ""
   },
   "week": {
-   "count": 12,
+   "count": 7,
    "dates": [
     {
-     "date": "2026-12-03",
+     "date": "2026-12-17",
      "codes": [
-      "OPT-EMAIL",
-      "HALT-SCALE-1202",
-      "ROT-B4",
-      "Setup Generator weekly batch 2026-12-02"
+      "ST1-REVIVE",
+      "WBDEPLOY-1216"
      ],
      "titles": [
-      "Options watch emails on (options only): config/options_watch.json email_enabled: true lets the options-watch alert emails and the eod recap send while the global pause report.email_enabled: false (own",
-      "HALT-SCALE-1202: in the 8 testing accounts (Testing A-H) the fixed -20R account halt is removed, the per-setup -2R daily stop counts closed + open R (LATCH-OPEN), and a catastrophe-only backstop block",
-      "Testing-arena rotation block 4 (ROT3 re-score, from session 2026-12-03): re-score on data to 12-02; 6 arena setups to the Graveyard (Graveyard floor, GYH V1), 2 rebalance / contender-spread moves into",
-      "Setup Generator weekly batch 2026-12-02: 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
+      "ST1-REVIVE: owner moves ST1-ordn-long-pm-t05s1-FD from the Graveyard to Testing G (key testing), from session 2026-12-17; label 'debatable, rules-adjusted record' (move)",
+      "WBDEPLOY-1216: 5 passing WB-TOP25-1216 Workbench copies into testing accounts A, C, D (2), F (first in priority order, twins apart; seat-fill queue item (a)); parents unchanged"
      ]
     },
     {
-     "date": "2026-12-02",
+     "date": "2026-12-15",
      "codes": [
-      "ARENA-U2",
-      "HS-SCALE-SHOCK",
-      "ARENA-MAP",
-      "TOP30",
-      "T1X2",
-      "SR1202"
+      "GENMOVE-1214",
+      "ROT-B6",
+      "OPS-POLL-A1214",
+      "GEN-BATCH-10"
      ],
      "titles": [
-      "ARENA-U2: one rulebook based on Primary's live-money rules in every non-Graveyard account - 1R = 0.125% of equity (uniform size, TSZ1), 400 slots x BP 2.0, min 3 shares, 100 open lots per setup, -2R p",
-      "HS-SCALE shock-only: SHOCK-V on in every non-Graveyard account - no new entries for the session (alert, never a flatten) after the account's closed + open R falls >= 16R in 2 min or >= 24R in 10 min o",
-      "ARENA-MAP: 26 setups change testing account to split conflicts (copies, family long/short, corr >= 0.75, shared symbol-days >= 25%) and even out the accounts (H 16, G 17, A 19, B-F 18, Gen 24); low-re",
-      "TOP30: the top-30 setups on the leaderboard's new primary ranking C20 (first 20 lots per setup-day, R / (lots + 20)) are first in line in every testing account - first in live.setup_order (slots, buyi",
-      "T1X2: Testing G (On Deck's Alpaca account) sells the 12 SOXX shares MCF never bought, once, with a DAY market order at the runner's first poll at/after 09:35 ET on 2026-12-02 (date-keyed one-shot acco",
-      "SR- research setups: the 3 best steady_1201 near-misses (R10F, R9D, R9F; did NOT pass the research bar) start a live paper test in the testing arenas, labelled 'Research: ' / SR- / RESEARCH tag (owner"
+      "GENMOVE-1214: the two Gen-hosted Primary candidates (GEN-261022-02, GEN-261023-02) move Setup Generator -> Testing C (livelab) after a -2R per-setup stop replay showed their numbers stay similar to th",
+      "Testing-arena rotation block 6 (ROT3 re-score, from session 2026-12-15): re-score on data to 12-14; 7 arena setups at the Graveyard floor move to the Graveyard (GYH V1; 2 Testing A, 1 Testing E, 3 Tes",
+      "OPS-POLL-A1214: shadow-only (`only`) scan stops at shadow.extras_deadline_s itself - the scan halts before the next symbol once live time + scan time reaches the deadline (200 s), so a cold-started st",
+      "GEN-BATCH-10: owner one-time batch of 10 GEN generator picks straight into free testing seats (Testing A 4, Testing F 4, Testing C 2; 5 long / 5 short), from session 2026-12-15; overrides the weekly G"
      ]
     },
     {
-     "date": "2026-11-30",
+     "date": "2026-12-14",
      "codes": [
-      "ETF-STOP50",
-      "Friday review 2026-11-27"
+      "FRIDAY-1211"
      ],
      "titles": [
-      "ETF-STOP50 / AV50: NM-ETF-late-dip-di-long (Primary only) burst lots use half the stop distance when SPY is below its session VWAP; shares and R stay on the original stop (exit change, Friday 11-27 af",
-      "Friday review 2026-11-27 (after the half-day close): FOOTRACE-EXIT moves 1 arena setup to the Graveyard (GEN-261029-01 from the Setup Generator); RETIRE-R3 retires 3 Graveyard setups (terminal, blocks"
+      "Friday review 2026-12-11 (after the close): FOOTRACE-EXIT moves 2 arena setups to the Graveyard (1 Testing H, 1 Testing G); RETIRE-R3 retires 2 setups (1 Testing A, 1 Graveyard; terminal, blocks kept)"
      ]
     }
    ],
-   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02; 12-02: ARENA-U2, HS-SCALE-SHOCK, ARENA-MAP, TOP30 +2; 11-30: ETF-STOP50, Friday review 2026-11-27"
+   "text": "12-17: ST1-REVIVE, WBDEPLOY-1216; 12-15: GENMOVE-1214, ROT-B6, OPS-POLL-A1214, GEN-BATCH-10; 12-14: FRIDAY-1211"
   },
   "month": {
-   "count": 10,
+   "count": 27,
    "dates": [
+    {
+     "date": "2026-12-17",
+     "codes": [
+      "ST1-REVIVE",
+      "WBDEPLOY-1216"
+     ],
+     "titles": [
+      "ST1-REVIVE: owner moves ST1-ordn-long-pm-t05s1-FD from the Graveyard to Testing G (key testing), from session 2026-12-17; label 'debatable, rules-adjusted record' (move)",
+      "WBDEPLOY-1216: 5 passing WB-TOP25-1216 Workbench copies into testing accounts A, C, D (2), F (first in priority order, twins apart; seat-fill queue item (a)); parents unchanged"
+     ]
+    },
+    {
+     "date": "2026-12-15",
+     "codes": [
+      "GENMOVE-1214",
+      "ROT-B6",
+      "OPS-POLL-A1214",
+      "GEN-BATCH-10"
+     ],
+     "titles": [
+      "GENMOVE-1214: the two Gen-hosted Primary candidates (GEN-261022-02, GEN-261023-02) move Setup Generator -> Testing C (livelab) after a -2R per-setup stop replay showed their numbers stay similar to th",
+      "Testing-arena rotation block 6 (ROT3 re-score, from session 2026-12-15): re-score on data to 12-14; 7 arena setups at the Graveyard floor move to the Graveyard (GYH V1; 2 Testing A, 1 Testing E, 3 Tes",
+      "OPS-POLL-A1214: shadow-only (`only`) scan stops at shadow.extras_deadline_s itself - the scan halts before the next symbol once live time + scan time reaches the deadline (200 s), so a cold-started st",
+      "GEN-BATCH-10: owner one-time batch of 10 GEN generator picks straight into free testing seats (Testing A 4, Testing F 4, Testing C 2; 5 long / 5 short), from session 2026-12-15; overrides the weekly G"
+     ]
+    },
+    {
+     "date": "2026-12-14",
+     "codes": [
+      "FRIDAY-1211"
+     ],
+     "titles": [
+      "Friday review 2026-12-11 (after the close): FOOTRACE-EXIT moves 2 arena setups to the Graveyard (1 Testing H, 1 Testing G); RETIRE-R3 retires 2 setups (1 Testing A, 1 Graveyard; terminal, blocks kept)"
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "codes": [
+      "OPS-POLL-A1210"
+     ],
+     "titles": [
+      "OPS-POLL-A1210: shadow-only (`only`) scan deadline guard - skip the scan on a poll whose live part + the scan's recent cost would exceed shadow.extras_deadline_s (200 s), so shadow work never delays t"
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "codes": [
+      "SEATFILL-1209"
+     ],
+     "titles": [
+      "SEATFILL-1209: daily seat fill 2026-12-09 - 2 Gen graduates move Gen -> Testing A and D (the two accounts that pass the equal-opportunity audit with open seats); 5 accounts fail the audit; 0 Workbench"
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "codes": [
+      "ROT-B5"
+     ],
+     "titles": [
+      "Testing-arena rotation block 5 (ROT3 re-score, from session 2026-12-09): re-score on data to 12-08; 4 Workbench copies at the Graveyard floor move to the Graveyard (GYH V1); 0 rebalance moves (arena e"
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "codes": [
+      "L3-COPIES",
+      "Setup Generator extra batch 2026-12-04",
+      "FRIDAY-1204",
+      "SEATFILL-1204",
+      "SEATFILL-1204-FIX",
+      "GY-ARCHIVE-1206",
+      "SEATFILL-1206"
+     ],
+     "titles": [
+      "L3-COPIES: three losing L3 gap-slope copies move from testing to the Graveyard (owner yes 2026-12-04, conditional on still low performing after enough testing; re-checked with 12-04 included)",
+      "Setup Generator extra batch 2026-12-04 (owner: double output this week): 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Friday review 2026-12-04 (after the close): FOOTRACE-EXIT moves 4 arena setups to the Graveyard (2 Testing A, 1 Testing E, 1 Testing F); RETIRE-R3 retires 4 Graveyard setups (terminal, blocks kept); G",
+      "SEATFILL-1204: daily seat fill 2026-12-04 - 5 Tier A Workbench copies, 1 debatable Pyramid copy, 1 Gen graduate and 3 GENX shorts into the free seats of Testing B and E; 6 accounts fail the equal-oppo",
+      "SEATFILL-1204-FIX: the debatable Pyramid copy GEN-261021-01-...-PYR4W2 is switched off in Testing B before its first session (failed a pre-registered clean 2021-22 window)",
+      "GY-ARCHIVE-1206 (owner 2026-12-06): 3 Graveyard setups archived (enabled false + archived marker, record kept, re-testable, never deleted); the two GY-ARCHIVE-20 Compass exemptions lifted by owner dec",
+      "SEATFILL-1206: daily seat fill Sunday 2026-12-06 - the 6 seats reserved on 12-04 (Testing B 2, Testing E 4) get 6 GENX-FILL generator picks (4 long / 2 short); no Workbench / backlog / Gen-graduate / "
+     ]
+    },
     {
      "date": "2026-12-03",
      "codes": [
@@ -141,11 +214,94 @@
      ]
     }
    ],
-   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02; 12-02: ARENA-U2, HS-SCALE-SHOCK, ARENA-MAP, TOP30 +2"
+   "text": "12-17: ST1-REVIVE, WBDEPLOY-1216; 12-15: GENMOVE-1214, ROT-B6, OPS-POLL-A1214, GEN-BATCH-10; 12-14: FRIDAY-1211; +6 earlier dates (20 changes)"
   },
   "arena": {
-   "count": 10,
+   "count": 27,
    "dates": [
+    {
+     "date": "2026-12-17",
+     "codes": [
+      "ST1-REVIVE",
+      "WBDEPLOY-1216"
+     ],
+     "titles": [
+      "ST1-REVIVE: owner moves ST1-ordn-long-pm-t05s1-FD from the Graveyard to Testing G (key testing), from session 2026-12-17; label 'debatable, rules-adjusted record' (move)",
+      "WBDEPLOY-1216: 5 passing WB-TOP25-1216 Workbench copies into testing accounts A, C, D (2), F (first in priority order, twins apart; seat-fill queue item (a)); parents unchanged"
+     ]
+    },
+    {
+     "date": "2026-12-15",
+     "codes": [
+      "GENMOVE-1214",
+      "ROT-B6",
+      "OPS-POLL-A1214",
+      "GEN-BATCH-10"
+     ],
+     "titles": [
+      "GENMOVE-1214: the two Gen-hosted Primary candidates (GEN-261022-02, GEN-261023-02) move Setup Generator -> Testing C (livelab) after a -2R per-setup stop replay showed their numbers stay similar to th",
+      "Testing-arena rotation block 6 (ROT3 re-score, from session 2026-12-15): re-score on data to 12-14; 7 arena setups at the Graveyard floor move to the Graveyard (GYH V1; 2 Testing A, 1 Testing E, 3 Tes",
+      "OPS-POLL-A1214: shadow-only (`only`) scan stops at shadow.extras_deadline_s itself - the scan halts before the next symbol once live time + scan time reaches the deadline (200 s), so a cold-started st",
+      "GEN-BATCH-10: owner one-time batch of 10 GEN generator picks straight into free testing seats (Testing A 4, Testing F 4, Testing C 2; 5 long / 5 short), from session 2026-12-15; overrides the weekly G"
+     ]
+    },
+    {
+     "date": "2026-12-14",
+     "codes": [
+      "FRIDAY-1211"
+     ],
+     "titles": [
+      "Friday review 2026-12-11 (after the close): FOOTRACE-EXIT moves 2 arena setups to the Graveyard (1 Testing H, 1 Testing G); RETIRE-R3 retires 2 setups (1 Testing A, 1 Graveyard; terminal, blocks kept)"
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "codes": [
+      "OPS-POLL-A1210"
+     ],
+     "titles": [
+      "OPS-POLL-A1210: shadow-only (`only`) scan deadline guard - skip the scan on a poll whose live part + the scan's recent cost would exceed shadow.extras_deadline_s (200 s), so shadow work never delays t"
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "codes": [
+      "SEATFILL-1209"
+     ],
+     "titles": [
+      "SEATFILL-1209: daily seat fill 2026-12-09 - 2 Gen graduates move Gen -> Testing A and D (the two accounts that pass the equal-opportunity audit with open seats); 5 accounts fail the audit; 0 Workbench"
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "codes": [
+      "ROT-B5"
+     ],
+     "titles": [
+      "Testing-arena rotation block 5 (ROT3 re-score, from session 2026-12-09): re-score on data to 12-08; 4 Workbench copies at the Graveyard floor move to the Graveyard (GYH V1); 0 rebalance moves (arena e"
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "codes": [
+      "L3-COPIES",
+      "Setup Generator extra batch 2026-12-04",
+      "FRIDAY-1204",
+      "SEATFILL-1204",
+      "SEATFILL-1204-FIX",
+      "GY-ARCHIVE-1206",
+      "SEATFILL-1206"
+     ],
+     "titles": [
+      "L3-COPIES: three losing L3 gap-slope copies move from testing to the Graveyard (owner yes 2026-12-04, conditional on still low performing after enough testing; re-checked with 12-04 included)",
+      "Setup Generator extra batch 2026-12-04 (owner: double output this week): 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Friday review 2026-12-04 (after the close): FOOTRACE-EXIT moves 4 arena setups to the Graveyard (2 Testing A, 1 Testing E, 1 Testing F); RETIRE-R3 retires 4 Graveyard setups (terminal, blocks kept); G",
+      "SEATFILL-1204: daily seat fill 2026-12-04 - 5 Tier A Workbench copies, 1 debatable Pyramid copy, 1 Gen graduate and 3 GENX shorts into the free seats of Testing B and E; 6 accounts fail the equal-oppo",
+      "SEATFILL-1204-FIX: the debatable Pyramid copy GEN-261021-01-...-PYR4W2 is switched off in Testing B before its first session (failed a pre-registered clean 2021-22 window)",
+      "GY-ARCHIVE-1206 (owner 2026-12-06): 3 Graveyard setups archived (enabled false + archived marker, record kept, re-testable, never deleted); the two GY-ARCHIVE-20 Compass exemptions lifted by owner dec",
+      "SEATFILL-1206: daily seat fill Sunday 2026-12-06 - the 6 seats reserved on 12-04 (Testing B 2, Testing E 4) get 6 GENX-FILL generator picks (4 long / 2 short); no Workbench / backlog / Gen-graduate / "
+     ]
+    },
     {
      "date": "2026-12-03",
      "codes": [
@@ -181,11 +337,94 @@
      ]
     }
    ],
-   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02; 12-02: ARENA-U2, HS-SCALE-SHOCK, ARENA-MAP, TOP30 +2"
+   "text": "12-17: ST1-REVIVE, WBDEPLOY-1216; 12-15: GENMOVE-1214, ROT-B6, OPS-POLL-A1214, GEN-BATCH-10; 12-14: FRIDAY-1211; +6 earlier dates (20 changes)"
   },
   "all": {
-   "count": 166,
+   "count": 183,
    "dates": [
+    {
+     "date": "2026-12-17",
+     "codes": [
+      "ST1-REVIVE",
+      "WBDEPLOY-1216"
+     ],
+     "titles": [
+      "ST1-REVIVE: owner moves ST1-ordn-long-pm-t05s1-FD from the Graveyard to Testing G (key testing), from session 2026-12-17; label 'debatable, rules-adjusted record' (move)",
+      "WBDEPLOY-1216: 5 passing WB-TOP25-1216 Workbench copies into testing accounts A, C, D (2), F (first in priority order, twins apart; seat-fill queue item (a)); parents unchanged"
+     ]
+    },
+    {
+     "date": "2026-12-15",
+     "codes": [
+      "GENMOVE-1214",
+      "ROT-B6",
+      "OPS-POLL-A1214",
+      "GEN-BATCH-10"
+     ],
+     "titles": [
+      "GENMOVE-1214: the two Gen-hosted Primary candidates (GEN-261022-02, GEN-261023-02) move Setup Generator -> Testing C (livelab) after a -2R per-setup stop replay showed their numbers stay similar to th",
+      "Testing-arena rotation block 6 (ROT3 re-score, from session 2026-12-15): re-score on data to 12-14; 7 arena setups at the Graveyard floor move to the Graveyard (GYH V1; 2 Testing A, 1 Testing E, 3 Tes",
+      "OPS-POLL-A1214: shadow-only (`only`) scan stops at shadow.extras_deadline_s itself - the scan halts before the next symbol once live time + scan time reaches the deadline (200 s), so a cold-started st",
+      "GEN-BATCH-10: owner one-time batch of 10 GEN generator picks straight into free testing seats (Testing A 4, Testing F 4, Testing C 2; 5 long / 5 short), from session 2026-12-15; overrides the weekly G"
+     ]
+    },
+    {
+     "date": "2026-12-14",
+     "codes": [
+      "FRIDAY-1211"
+     ],
+     "titles": [
+      "Friday review 2026-12-11 (after the close): FOOTRACE-EXIT moves 2 arena setups to the Graveyard (1 Testing H, 1 Testing G); RETIRE-R3 retires 2 setups (1 Testing A, 1 Graveyard; terminal, blocks kept)"
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "codes": [
+      "OPS-POLL-A1210"
+     ],
+     "titles": [
+      "OPS-POLL-A1210: shadow-only (`only`) scan deadline guard - skip the scan on a poll whose live part + the scan's recent cost would exceed shadow.extras_deadline_s (200 s), so shadow work never delays t"
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "codes": [
+      "SEATFILL-1209"
+     ],
+     "titles": [
+      "SEATFILL-1209: daily seat fill 2026-12-09 - 2 Gen graduates move Gen -> Testing A and D (the two accounts that pass the equal-opportunity audit with open seats); 5 accounts fail the audit; 0 Workbench"
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "codes": [
+      "ROT-B5"
+     ],
+     "titles": [
+      "Testing-arena rotation block 5 (ROT3 re-score, from session 2026-12-09): re-score on data to 12-08; 4 Workbench copies at the Graveyard floor move to the Graveyard (GYH V1); 0 rebalance moves (arena e"
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "codes": [
+      "L3-COPIES",
+      "Setup Generator extra batch 2026-12-04",
+      "FRIDAY-1204",
+      "SEATFILL-1204",
+      "SEATFILL-1204-FIX",
+      "GY-ARCHIVE-1206",
+      "SEATFILL-1206"
+     ],
+     "titles": [
+      "L3-COPIES: three losing L3 gap-slope copies move from testing to the Graveyard (owner yes 2026-12-04, conditional on still low performing after enough testing; re-checked with 12-04 included)",
+      "Setup Generator extra batch 2026-12-04 (owner: double output this week): 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)",
+      "Friday review 2026-12-04 (after the close): FOOTRACE-EXIT moves 4 arena setups to the Graveyard (2 Testing A, 1 Testing E, 1 Testing F); RETIRE-R3 retires 4 Graveyard setups (terminal, blocks kept); G",
+      "SEATFILL-1204: daily seat fill 2026-12-04 - 5 Tier A Workbench copies, 1 debatable Pyramid copy, 1 Gen graduate and 3 GENX shorts into the free seats of Testing B and E; 6 accounts fail the equal-oppo",
+      "SEATFILL-1204-FIX: the debatable Pyramid copy GEN-261021-01-...-PYR4W2 is switched off in Testing B before its first session (failed a pre-registered clean 2021-22 window)",
+      "GY-ARCHIVE-1206 (owner 2026-12-06): 3 Graveyard setups archived (enabled false + archived marker, record kept, re-testable, never deleted); the two GY-ARCHIVE-20 Compass exemptions lifted by owner dec",
+      "SEATFILL-1206: daily seat fill Sunday 2026-12-06 - the 6 seats reserved on 12-04 (Testing B 2, Testing E 4) get 6 GENX-FILL generator picks (4 long / 2 short); no Workbench / backlog / Gen-graduate / "
+     ]
+    },
     {
      "date": "2026-12-03",
      "codes": [
@@ -740,200 +979,350 @@
      ]
     }
    ],
-   "text": "12-03: OPT-EMAIL, HALT-SCALE-1202, ROT-B4, Setup Generator weekly batch 2026-12-02; +33 earlier dates (145 changes)"
+   "text": "12-17: ST1-REVIVE, WBDEPLOY-1216; +40 earlier dates (164 changes)"
   },
   "next": {
-   "count": 2,
-   "dates": [
-    {
-     "date": "2026-12-07",
-     "codes": [
-      "L3-COPIES",
-      "Setup Generator extra batch 2026-12-04"
-     ],
-     "titles": [
-      "L3-COPIES: three losing L3 gap-slope copies move from testing to the Graveyard (owner yes 2026-12-04, conditional on still low performing after enough testing; re-checked with 12-04 included)",
-      "Setup Generator extra batch 2026-12-04 (owner: double output this week): 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion rules)"
-     ]
-    }
-   ],
-   "text": "12-07: L3-COPIES, Setup Generator extra batch 2026-12-04"
+   "count": 0,
+   "dates": [],
+   "text": ""
   }
  },
  "groups": {
   "5": {
    "members": [
     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
-    "NM-RWR4-ns2-up3-qqqup-slopedn-short"
+    "NM-RWN3-ns3-spyup-early-short"
    ],
    "size": 5,
-   "windows": {
+   "picked_before": {
     "today": {
-     "r": 4.81,
-     "trades": 24,
-     "avg_r": 0.201,
-     "r_per_setup": 0.96,
-     "setups_traded": 2,
+     "r": -1.2,
+     "trades": 1,
+     "avg_r": -1.205,
+     "r_per_setup": -0.24,
+     "setups_traded": 1,
      "sessions": 1,
-     "green": 1,
-     "best_day": "2026-12-04",
-     "best_day_r": 4.81,
-     "best_share": 1.0,
+     "green": 0,
+     "best_day": "2026-12-18",
+     "best_day_r": -1.2,
+     "best_share": null,
      "r_wo_best": null,
      "avg_r_wo_best": null,
      "one_day": false
     },
     "week": {
-     "r": 12.2,
-     "trades": 40,
-     "avg_r": 0.305,
-     "r_per_setup": 2.44,
-     "setups_traded": 4,
+     "r": 1.17,
+     "trades": 65,
+     "avg_r": 0.018,
+     "r_per_setup": 0.23,
+     "setups_traded": 5,
      "sessions": 4,
-     "green": 4,
-     "best_day": "2026-12-02",
-     "best_day_r": 6.6,
-     "best_share": 0.541,
-     "r_wo_best": 5.6,
-     "avg_r_wo_best": 0.165,
+     "green": 1,
+     "best_day": "2026-12-15",
+     "best_day_r": 8.92,
+     "best_share": 7.625,
+     "r_wo_best": -7.75,
+     "avg_r_wo_best": -0.258,
      "one_day": true
     },
     "month": {
-     "r": 12.2,
-     "trades": 40,
-     "avg_r": 0.305,
-     "r_per_setup": 2.44,
-     "setups_traded": 4,
-     "sessions": 4,
-     "green": 4,
-     "best_day": "2026-12-02",
-     "best_day_r": 6.6,
-     "best_share": 0.541,
-     "r_wo_best": 5.6,
-     "avg_r_wo_best": 0.165,
+     "r": 53.53,
+     "trades": 216,
+     "avg_r": 0.248,
+     "r_per_setup": 10.71,
+     "setups_traded": 9,
+     "sessions": 13,
+     "green": 8,
+     "best_day": "2026-12-10",
+     "best_day_r": 36.0,
+     "best_share": 0.673,
+     "r_wo_best": 17.53,
+     "avg_r_wo_best": 0.117,
      "one_day": true
     },
     "arena": {
-     "r": 11.65,
-     "trades": 31,
-     "avg_r": 0.376,
-     "r_per_setup": 2.33,
-     "setups_traded": 4,
-     "sessions": 3,
-     "green": 3,
-     "best_day": "2026-12-02",
-     "best_day_r": 6.6,
-     "best_share": 0.567,
-     "r_wo_best": 5.04,
-     "avg_r_wo_best": 0.202,
+     "r": 53.68,
+     "trades": 206,
+     "avg_r": 0.261,
+     "r_per_setup": 10.74,
+     "setups_traded": 8,
+     "sessions": 12,
+     "green": 8,
+     "best_day": "2026-12-10",
+     "best_day_r": 36.0,
+     "best_share": 0.671,
+     "r_wo_best": 17.68,
+     "avg_r_wo_best": 0.126,
      "one_day": true
     },
     "all": {
-     "r": 129.25,
-     "trades": 412,
-     "avg_r": 0.314,
-     "r_per_setup": 25.85,
-     "setups_traded": 5,
-     "sessions": 24,
-     "green": 15,
-     "best_day": "2026-11-13",
-     "best_day_r": 78.71,
-     "best_share": 0.609,
-     "r_wo_best": 50.53,
-     "avg_r_wo_best": 0.158,
+     "r": 58.1,
+     "trades": 917,
+     "avg_r": 0.063,
+     "r_per_setup": 11.62,
+     "setups_traded": 19,
+     "sessions": 43,
+     "green": 20,
+     "best_day": "2026-10-22",
+     "best_day_r": 42.19,
+     "best_share": 0.726,
+     "r_wo_best": 15.91,
+     "avg_r_wo_best": 0.018,
      "one_day": true
+    }
+   },
+   "picked_before_basis": {
+    "recorded": 9,
+    "rebuilt": 44
+   },
+   "windows": {
+    "today": {
+     "r": -1.2,
+     "trades": 1,
+     "avg_r": -1.205,
+     "r_per_setup": -0.24,
+     "setups_traded": 1,
+     "sessions": 1,
+     "green": 0,
+     "best_day": "2026-12-18",
+     "best_day_r": -1.2,
+     "best_share": null,
+     "r_wo_best": null,
+     "avg_r_wo_best": null,
+     "one_day": false
+    },
+    "week": {
+     "r": 9.24,
+     "trades": 58,
+     "avg_r": 0.159,
+     "r_per_setup": 1.85,
+     "setups_traded": 4,
+     "sessions": 5,
+     "green": 3,
+     "best_day": "2026-12-15",
+     "best_day_r": 13.58,
+     "best_share": 1.471,
+     "r_wo_best": -4.35,
+     "avg_r_wo_best": -0.334,
+     "one_day": true
+    },
+    "month": {
+     "r": 90.25,
+     "trades": 165,
+     "avg_r": 0.547,
+     "r_per_setup": 18.05,
+     "setups_traded": 5,
+     "sessions": 12,
+     "green": 8,
+     "best_day": "2026-12-10",
+     "best_day_r": 55.16,
+     "best_share": 0.611,
+     "r_wo_best": 35.09,
+     "avg_r_wo_best": 0.268,
+     "one_day": true
+    },
+    "arena": {
+     "r": 90.41,
+     "trades": 155,
+     "avg_r": 0.583,
+     "r_per_setup": 18.08,
+     "setups_traded": 5,
+     "sessions": 11,
+     "green": 8,
+     "best_day": "2026-12-10",
+     "best_day_r": 55.16,
+     "best_share": 0.61,
+     "r_wo_best": 35.24,
+     "avg_r_wo_best": 0.291,
+     "one_day": true
+    },
+    "all": {
+     "r": 151.28,
+     "trades": 414,
+     "avg_r": 0.365,
+     "r_per_setup": 30.26,
+     "setups_traded": 5,
+     "sessions": 33,
+     "green": 23,
+     "best_day": "2026-12-10",
+     "best_day_r": 55.16,
+     "best_share": 0.365,
+     "r_wo_best": 96.12,
+     "avg_r_wo_best": 0.253,
+     "one_day": false
     }
    }
   },
   "8": {
    "members": [
     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
-    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
-    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
     "NM-RWN3-ns3-spyup-early-short",
-    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long"
    ],
    "size": 8,
-   "windows": {
+   "picked_before": {
     "today": {
-     "r": 7.59,
-     "trades": 50,
-     "avg_r": 0.152,
-     "r_per_setup": 0.95,
-     "setups_traded": 3,
+     "r": -1.75,
+     "trades": 2,
+     "avg_r": -0.875,
+     "r_per_setup": -0.22,
+     "setups_traded": 2,
      "sessions": 1,
-     "green": 1,
-     "best_day": "2026-12-04",
-     "best_day_r": 7.59,
-     "best_share": 1.0,
+     "green": 0,
+     "best_day": "2026-12-18",
+     "best_day_r": -1.75,
+     "best_share": null,
      "r_wo_best": null,
      "avg_r_wo_best": null,
      "one_day": false
     },
     "week": {
-     "r": 18.82,
-     "trades": 82,
-     "avg_r": 0.23,
-     "r_per_setup": 2.35,
-     "setups_traded": 7,
-     "sessions": 4,
-     "green": 4,
-     "best_day": "2026-12-02",
-     "best_day_r": 10.41,
-     "best_share": 0.553,
-     "r_wo_best": 8.41,
-     "avg_r_wo_best": 0.119,
+     "r": 9.72,
+     "trades": 116,
+     "avg_r": 0.084,
+     "r_per_setup": 1.21,
+     "setups_traded": 8,
+     "sessions": 5,
+     "green": 2,
+     "best_day": "2026-12-15",
+     "best_day_r": 16.62,
+     "best_share": 1.711,
+     "r_wo_best": -6.91,
+     "avg_r_wo_best": -0.126,
      "one_day": true
     },
     "month": {
-     "r": 18.82,
-     "trades": 82,
-     "avg_r": 0.23,
-     "r_per_setup": 2.35,
-     "setups_traded": 7,
-     "sessions": 4,
-     "green": 4,
-     "best_day": "2026-12-02",
-     "best_day_r": 10.41,
-     "best_share": 0.553,
-     "r_wo_best": 8.41,
-     "avg_r_wo_best": 0.119,
+     "r": 58.03,
+     "trades": 367,
+     "avg_r": 0.158,
+     "r_per_setup": 7.25,
+     "setups_traded": 16,
+     "sessions": 14,
+     "green": 9,
+     "best_day": "2026-12-10",
+     "best_day_r": 36.69,
+     "best_share": 0.632,
+     "r_wo_best": 21.34,
+     "avg_r_wo_best": 0.071,
      "one_day": true
     },
     "arena": {
-     "r": 18.31,
-     "trades": 71,
-     "avg_r": 0.258,
-     "r_per_setup": 2.29,
-     "setups_traded": 6,
-     "sessions": 3,
-     "green": 3,
-     "best_day": "2026-12-02",
-     "best_day_r": 10.41,
-     "best_share": 0.568,
-     "r_wo_best": 7.9,
-     "avg_r_wo_best": 0.132,
+     "r": 63.02,
+     "trades": 347,
+     "avg_r": 0.182,
+     "r_per_setup": 7.88,
+     "setups_traded": 14,
+     "sessions": 13,
+     "green": 9,
+     "best_day": "2026-12-10",
+     "best_day_r": 36.69,
+     "best_share": 0.582,
+     "r_wo_best": 26.33,
+     "avg_r_wo_best": 0.094,
      "one_day": true
     },
     "all": {
-     "r": 176.2,
-     "trades": 798,
-     "avg_r": 0.221,
-     "r_per_setup": 22.03,
+     "r": 33.76,
+     "trades": 1221,
+     "avg_r": 0.028,
+     "r_per_setup": 4.22,
+     "setups_traded": 27,
+     "sessions": 46,
+     "green": 22,
+     "best_day": "2026-10-22",
+     "best_day_r": 42.19,
+     "best_share": 1.25,
+     "r_wo_best": -8.43,
+     "avg_r_wo_best": -0.007,
+     "one_day": true
+    }
+   },
+   "picked_before_basis": {
+    "recorded": 9,
+    "rebuilt": 44
+   },
+   "windows": {
+    "today": {
+     "r": -1.2,
+     "trades": 1,
+     "avg_r": -1.205,
+     "r_per_setup": -0.15,
+     "setups_traded": 1,
+     "sessions": 1,
+     "green": 0,
+     "best_day": "2026-12-18",
+     "best_day_r": -1.2,
+     "best_share": null,
+     "r_wo_best": null,
+     "avg_r_wo_best": null,
+     "one_day": false
+    },
+    "week": {
+     "r": 28.79,
+     "trades": 122,
+     "avg_r": 0.236,
+     "r_per_setup": 3.6,
+     "setups_traded": 7,
+     "sessions": 5,
+     "green": 3,
+     "best_day": "2026-12-15",
+     "best_day_r": 29.19,
+     "best_share": 1.014,
+     "r_wo_best": -0.4,
+     "avg_r_wo_best": -0.011,
+     "one_day": true
+    },
+    "month": {
+     "r": 120.11,
+     "trades": 323,
+     "avg_r": 0.372,
+     "r_per_setup": 15.01,
      "setups_traded": 8,
-     "sessions": 26,
-     "green": 19,
-     "best_day": "2026-11-13",
-     "best_day_r": 72.21,
-     "best_share": 0.41,
-     "r_wo_best": 103.99,
-     "avg_r_wo_best": 0.156,
+     "sessions": 13,
+     "green": 9,
+     "best_day": "2026-12-10",
+     "best_day_r": 54.63,
+     "best_share": 0.455,
+     "r_wo_best": 65.48,
+     "avg_r_wo_best": 0.244,
+     "one_day": false
+    },
+    "arena": {
+     "r": 120.27,
+     "trades": 313,
+     "avg_r": 0.384,
+     "r_per_setup": 15.03,
+     "setups_traded": 8,
+     "sessions": 12,
+     "green": 9,
+     "best_day": "2026-12-10",
+     "best_day_r": 54.63,
+     "best_share": 0.454,
+     "r_wo_best": 65.64,
+     "avg_r_wo_best": 0.254,
+     "one_day": false
+    },
+    "all": {
+     "r": 213.78,
+     "trades": 867,
+     "avg_r": 0.247,
+     "r_per_setup": 26.72,
+     "setups_traded": 8,
+     "sessions": 34,
+     "green": 22,
+     "best_day": "2026-12-10",
+     "best_day_r": 54.63,
+     "best_share": 0.256,
+     "r_wo_best": 159.15,
+     "avg_r_wo_best": 0.196,
      "one_day": false
     }
    }
@@ -941,91 +1330,172 @@
   "10": {
    "members": [
     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
-    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
-    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
     "NM-RWN3-ns3-spyup-early-short",
-    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
-    "CWT14-failbrk-orl-p10-long-WB5",
-    "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short"
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
    ],
    "size": 10,
-   "windows": {
+   "picked_before": {
     "today": {
-     "r": 4.7,
-     "trades": 90,
-     "avg_r": 0.052,
-     "r_per_setup": 0.47,
-     "setups_traded": 5,
+     "r": -1.75,
+     "trades": 2,
+     "avg_r": -0.875,
+     "r_per_setup": -0.18,
+     "setups_traded": 2,
      "sessions": 1,
-     "green": 1,
-     "best_day": "2026-12-04",
-     "best_day_r": 4.7,
-     "best_share": 1.0,
+     "green": 0,
+     "best_day": "2026-12-18",
+     "best_day_r": -1.75,
+     "best_share": null,
      "r_wo_best": null,
      "avg_r_wo_best": null,
      "one_day": false
     },
     "week": {
-     "r": 28.81,
-     "trades": 230,
-     "avg_r": 0.125,
-     "r_per_setup": 2.88,
-     "setups_traded": 9,
+     "r": 10.39,
+     "trades": 119,
+     "avg_r": 0.087,
+     "r_per_setup": 1.04,
+     "setups_traded": 10,
      "sessions": 5,
-     "green": 4,
-     "best_day": "2026-12-02",
-     "best_day_r": 11.59,
-     "best_share": 0.402,
-     "r_wo_best": 17.22,
-     "avg_r_wo_best": 0.082,
-     "one_day": false
+     "green": 2,
+     "best_day": "2026-12-15",
+     "best_day_r": 17.72,
+     "best_share": 1.705,
+     "r_wo_best": -7.32,
+     "avg_r_wo_best": -0.128,
+     "one_day": true
     },
     "month": {
-     "r": 21.43,
-     "trades": 177,
-     "avg_r": 0.121,
-     "r_per_setup": 2.14,
-     "setups_traded": 9,
-     "sessions": 4,
-     "green": 3,
-     "best_day": "2026-12-02",
-     "best_day_r": 11.59,
-     "best_share": 0.541,
-     "r_wo_best": 9.84,
-     "avg_r_wo_best": 0.062,
+     "r": 46.6,
+     "trades": 507,
+     "avg_r": 0.092,
+     "r_per_setup": 4.66,
+     "setups_traded": 21,
+     "sessions": 14,
+     "green": 7,
+     "best_day": "2026-12-10",
+     "best_day_r": 34.86,
+     "best_share": 0.748,
+     "r_wo_best": 11.74,
+     "avg_r_wo_best": 0.028,
      "one_day": true
     },
     "arena": {
-     "r": 21.44,
-     "trades": 144,
-     "avg_r": 0.149,
-     "r_per_setup": 2.14,
-     "setups_traded": 8,
-     "sessions": 3,
-     "green": 3,
-     "best_day": "2026-12-02",
-     "best_day_r": 11.59,
-     "best_share": 0.54,
-     "r_wo_best": 9.85,
-     "avg_r_wo_best": 0.079,
+     "r": 55.41,
+     "trades": 452,
+     "avg_r": 0.123,
+     "r_per_setup": 5.54,
+     "setups_traded": 18,
+     "sessions": 13,
+     "green": 7,
+     "best_day": "2026-12-10",
+     "best_day_r": 34.86,
+     "best_share": 0.629,
+     "r_wo_best": 20.55,
+     "avg_r_wo_best": 0.055,
      "one_day": true
     },
     "all": {
-     "r": 202.3,
-     "trades": 1164,
-     "avg_r": 0.174,
-     "r_per_setup": 20.23,
+     "r": -13.7,
+     "trades": 1471,
+     "avg_r": -0.009,
+     "r_per_setup": -1.37,
+     "setups_traded": 30,
+     "sessions": 46,
+     "green": 21,
+     "best_day": "2026-10-22",
+     "best_day_r": 42.19,
+     "best_share": null,
+     "r_wo_best": -55.89,
+     "avg_r_wo_best": -0.039,
+     "one_day": false
+    }
+   },
+   "picked_before_basis": {
+    "recorded": 9,
+    "rebuilt": 44
+   },
+   "windows": {
+    "today": {
+     "r": -1.75,
+     "trades": 2,
+     "avg_r": -0.875,
+     "r_per_setup": -0.18,
+     "setups_traded": 2,
+     "sessions": 1,
+     "green": 0,
+     "best_day": "2026-12-18",
+     "best_day_r": -1.75,
+     "best_share": null,
+     "r_wo_best": null,
+     "avg_r_wo_best": null,
+     "one_day": false
+    },
+    "week": {
+     "r": 55.8,
+     "trades": 171,
+     "avg_r": 0.326,
+     "r_per_setup": 5.58,
+     "setups_traded": 9,
+     "sessions": 5,
+     "green": 3,
+     "best_day": "2026-12-15",
+     "best_day_r": 53.95,
+     "best_share": 0.967,
+     "r_wo_best": 1.85,
+     "avg_r_wo_best": 0.044,
+     "one_day": true
+    },
+    "month": {
+     "r": 157.26,
+     "trades": 427,
+     "avg_r": 0.368,
+     "r_per_setup": 15.73,
      "setups_traded": 10,
-     "sessions": 27,
-     "green": 19,
-     "best_day": "2026-11-13",
-     "best_day_r": 70.1,
-     "best_share": 0.347,
-     "r_wo_best": 132.2,
-     "avg_r_wo_best": 0.13,
+     "sessions": 14,
+     "green": 11,
+     "best_day": "2026-12-10",
+     "best_day_r": 68.45,
+     "best_share": 0.435,
+     "r_wo_best": 88.81,
+     "avg_r_wo_best": 0.254,
+     "one_day": false
+    },
+    "arena": {
+     "r": 156.75,
+     "trades": 416,
+     "avg_r": 0.377,
+     "r_per_setup": 15.68,
+     "setups_traded": 10,
+     "sessions": 13,
+     "green": 10,
+     "best_day": "2026-12-10",
+     "best_day_r": 68.45,
+     "best_share": 0.437,
+     "r_wo_best": 88.3,
+     "avg_r_wo_best": 0.261,
+     "one_day": false
+    },
+    "all": {
+     "r": 255.9,
+     "trades": 1008,
+     "avg_r": 0.254,
+     "r_per_setup": 25.59,
+     "setups_traded": 10,
+     "sessions": 35,
+     "green": 23,
+     "best_day": "2026-12-10",
+     "best_day_r": 68.45,
+     "best_share": 0.268,
+     "r_wo_best": 187.44,
+     "avg_r_wo_best": 0.202,
      "one_day": false
     }
    }
@@ -1033,93 +1503,174 @@
   "12": {
    "members": [
     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
-    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
-    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
     "NM-RWN3-ns3-spyup-early-short",
-    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
-    "CWT14-failbrk-orl-p10-long-WB5",
-    "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
-    "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
-    "NM-RWN5-ns3-mon-weakrs-short"
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short"
    ],
    "size": 12,
-   "windows": {
+   "picked_before": {
     "today": {
-     "r": 4.7,
-     "trades": 90,
-     "avg_r": 0.052,
-     "r_per_setup": 0.39,
-     "setups_traded": 5,
+     "r": -1.75,
+     "trades": 2,
+     "avg_r": -0.875,
+     "r_per_setup": -0.15,
+     "setups_traded": 2,
      "sessions": 1,
-     "green": 1,
-     "best_day": "2026-12-04",
-     "best_day_r": 4.7,
-     "best_share": 1.0,
+     "green": 0,
+     "best_day": "2026-12-18",
+     "best_day_r": -1.75,
+     "best_share": null,
      "r_wo_best": null,
      "avg_r_wo_best": null,
      "one_day": false
     },
     "week": {
-     "r": 27.77,
-     "trades": 231,
-     "avg_r": 0.12,
-     "r_per_setup": 2.31,
-     "setups_traded": 10,
+     "r": 10.46,
+     "trades": 131,
+     "avg_r": 0.08,
+     "r_per_setup": 0.87,
+     "setups_traded": 13,
      "sessions": 5,
-     "green": 4,
-     "best_day": "2026-12-02",
-     "best_day_r": 11.59,
-     "best_share": 0.417,
-     "r_wo_best": 16.19,
-     "avg_r_wo_best": 0.076,
-     "one_day": false
+     "green": 2,
+     "best_day": "2026-12-15",
+     "best_day_r": 19.34,
+     "best_share": 1.849,
+     "r_wo_best": -8.88,
+     "avg_r_wo_best": -0.137,
+     "one_day": true
     },
     "month": {
-     "r": 21.43,
-     "trades": 177,
-     "avg_r": 0.121,
-     "r_per_setup": 1.79,
-     "setups_traded": 9,
-     "sessions": 4,
-     "green": 3,
-     "best_day": "2026-12-02",
-     "best_day_r": 11.59,
-     "best_share": 0.541,
-     "r_wo_best": 9.84,
-     "avg_r_wo_best": 0.062,
+     "r": 28.88,
+     "trades": 596,
+     "avg_r": 0.048,
+     "r_per_setup": 2.41,
+     "setups_traded": 25,
+     "sessions": 14,
+     "green": 6,
+     "best_day": "2026-12-10",
+     "best_day_r": 34.86,
+     "best_share": 1.207,
+     "r_wo_best": -5.98,
+     "avg_r_wo_best": -0.012,
      "one_day": true
     },
     "arena": {
-     "r": 21.44,
-     "trades": 144,
-     "avg_r": 0.149,
-     "r_per_setup": 1.79,
-     "setups_traded": 8,
-     "sessions": 3,
-     "green": 3,
-     "best_day": "2026-12-02",
-     "best_day_r": 11.59,
-     "best_share": 0.54,
-     "r_wo_best": 9.85,
-     "avg_r_wo_best": 0.079,
+     "r": 37.69,
+     "trades": 541,
+     "avg_r": 0.07,
+     "r_per_setup": 3.14,
+     "setups_traded": 22,
+     "sessions": 13,
+     "green": 6,
+     "best_day": "2026-12-10",
+     "best_day_r": 34.86,
+     "best_share": 0.925,
+     "r_wo_best": 2.83,
+     "avg_r_wo_best": 0.006,
      "one_day": true
     },
     "all": {
-     "r": 215.28,
-     "trades": 1272,
-     "avg_r": 0.169,
-     "r_per_setup": 17.94,
+     "r": -41.65,
+     "trades": 1596,
+     "avg_r": -0.026,
+     "r_per_setup": -3.47,
+     "setups_traded": 35,
+     "sessions": 46,
+     "green": 20,
+     "best_day": "2026-10-22",
+     "best_day_r": 42.19,
+     "best_share": null,
+     "r_wo_best": -83.84,
+     "avg_r_wo_best": -0.054,
+     "one_day": false
+    }
+   },
+   "picked_before_basis": {
+    "recorded": 9,
+    "rebuilt": 44
+   },
+   "windows": {
+    "today": {
+     "r": -1.75,
+     "trades": 2,
+     "avg_r": -0.875,
+     "r_per_setup": -0.15,
+     "setups_traded": 2,
+     "sessions": 1,
+     "green": 0,
+     "best_day": "2026-12-18",
+     "best_day_r": -1.75,
+     "best_share": null,
+     "r_wo_best": null,
+     "avg_r_wo_best": null,
+     "one_day": false
+    },
+    "week": {
+     "r": 78.77,
+     "trades": 233,
+     "avg_r": 0.338,
+     "r_per_setup": 6.56,
+     "setups_traded": 11,
+     "sessions": 5,
+     "green": 3,
+     "best_day": "2026-12-15",
+     "best_day_r": 59.11,
+     "best_share": 0.75,
+     "r_wo_best": 19.66,
+     "avg_r_wo_best": 0.281,
+     "one_day": true
+    },
+    "month": {
+     "r": 171.04,
+     "trades": 626,
+     "avg_r": 0.273,
+     "r_per_setup": 14.25,
      "setups_traded": 12,
-     "sessions": 28,
-     "green": 21,
+     "sessions": 14,
+     "green": 11,
+     "best_day": "2026-12-15",
+     "best_day_r": 59.11,
+     "best_share": 0.346,
+     "r_wo_best": 111.93,
+     "avg_r_wo_best": 0.242,
+     "one_day": false
+    },
+    "arena": {
+     "r": 170.53,
+     "trades": 615,
+     "avg_r": 0.277,
+     "r_per_setup": 14.21,
+     "setups_traded": 12,
+     "sessions": 13,
+     "green": 10,
+     "best_day": "2026-12-15",
+     "best_day_r": 59.11,
+     "best_share": 0.347,
+     "r_wo_best": 111.42,
+     "avg_r_wo_best": 0.247,
+     "one_day": false
+    },
+    "all": {
+     "r": 351.59,
+     "trades": 1629,
+     "avg_r": 0.216,
+     "r_per_setup": 29.3,
+     "setups_traded": 12,
+     "sessions": 39,
+     "green": 26,
      "best_day": "2026-11-13",
-     "best_day_r": 70.1,
-     "best_share": 0.326,
-     "r_wo_best": 145.17,
-     "avg_r_wo_best": 0.129,
+     "best_day_r": 63.57,
+     "best_share": 0.181,
+     "r_wo_best": 288.02,
+     "avg_r_wo_best": 0.193,
      "one_day": false
     }
    }
@@ -1130,40 +1681,38 @@
    "members": [
     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
-    "NM-RWR4-ns2-up3-qqqup-slopedn-short"
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "NM-RWN3-ns3-spyup-early-short"
    ],
-   "changed": "2026-12-04 17:20 ET",
-   "session": "2026-12-04",
+   "changed": "2026-12-16 17:35 ET",
+   "session": "2026-12-16",
    "added": [
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short"
+    "NM-RWN3-ns3-spyup-early-short"
    ],
    "removed": [
-    "NM-RWN3-ns3-spyup-early-short"
+    "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long"
    ],
    "first_run": false
   },
   "8": {
    "members": [
     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
-    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
-    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
     "NM-RWN3-ns3-spyup-early-short",
-    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long"
    ],
-   "changed": "2026-12-04 17:20 ET",
-   "session": "2026-12-04",
+   "changed": "2026-12-18 16:54 ET",
+   "session": "2026-12-18",
    "added": [
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long"
    ],
    "removed": [
-    "CWT09-gapdn-vwaploss-g10-short",
-    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short"
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short"
    ],
    "first_run": false
   },
@@ -1171,53 +1720,49 @@
    "members": [
     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
-    "NM-RWN3-ns3-spyup-early-short",
-    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
-    "CWT14-failbrk-orl-p10-long-WB5",
-    "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short"
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+    "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
    ],
-   "changed": "2026-12-04 17:20 ET",
-   "session": "2026-12-04",
+   "changed": "2026-12-16 17:35 ET",
+   "session": "2026-12-16",
    "added": [
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short"
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+    "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
    ],
    "removed": [
-    "CWT09-gapdn-vwaploss-g10-short",
-    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short"
+    "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short"
    ],
    "first_run": false
   },
   "12": {
    "members": [
     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
-    "NM-RWN3-ns3-spyup-early-short",
-    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
-    "CWT14-failbrk-orl-p10-long-WB5",
-    "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
-    "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
-    "NM-RWN5-ns3-mon-weakrs-short"
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+    "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+    "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short"
    ],
-   "changed": "2026-12-04 17:20 ET",
-   "session": "2026-12-04",
+   "changed": "2026-12-17 17:05 ET",
+   "session": "2026-12-17",
    "added": [
-    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-    "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
-    "NM-RWN5-ns3-mon-weakrs-short"
+    "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short"
    ],
    "removed": [
-    "CWT09-gapdn-vwaploss-g10-short",
-    "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
-    "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long"
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
    ],
    "first_run": false
   }
@@ -1228,17 +1773,17 @@
    "rank": 1,
    "accounts": [
     {
-     "key": "gen",
-     "label": "Setup Generator"
+     "key": "testinge",
+     "label": "Testing E"
     }
    ],
-   "trades": 32,
-   "sessions": 10,
-   "total_r": 23.86,
-   "avg_r": 0.746,
-   "c20": 0.459,
-   "exbest_avg_r": 0.286,
-   "best_share": 0.641,
+   "trades": 39,
+   "sessions": 14,
+   "total_r": 28.1,
+   "avg_r": 0.72,
+   "c20": 0.476,
+   "exbest_avg_r": 0.346,
+   "best_share": 0.544,
    "one_day": true,
    "piles_up": false,
    "windows": {
@@ -1247,39 +1792,162 @@
      "trades": 0
     },
     "week": {
-     "r": 0.0,
-     "trades": 0
+     "r": -1.24,
+     "trades": 4
     },
     "month": {
-     "r": 0.0,
-     "trades": 0
+     "r": 4.23,
+     "trades": 7
     },
     "arena": {
+     "r": 4.23,
+     "trades": 7
+    },
+    "all": {
+     "r": 28.1,
+     "trades": 39
+    }
+   }
+  },
+  {
+   "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+   "rank": 2,
+   "accounts": [
+    {
+     "key": "testing2",
+     "label": "Testing A"
+    }
+   ],
+   "trades": 260,
+   "sessions": 12,
+   "total_r": 80.15,
+   "avg_r": 0.308,
+   "c20": 0.306,
+   "exbest_avg_r": 0.139,
+   "best_share": 0.605,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
      "r": 0.0,
      "trades": 0
     },
+    "week": {
+     "r": 7.97,
+     "trades": 33
+    },
+    "month": {
+     "r": 69.12,
+     "trades": 102
+    },
+    "arena": {
+     "r": 69.12,
+     "trades": 102
+    },
     "all": {
-     "r": 23.86,
-     "trades": 32
+     "r": 80.15,
+     "trades": 260
+    }
+   }
+  },
+  {
+   "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+   "rank": 3,
+   "accounts": [
+    {
+     "key": "testingd",
+     "label": "Testing D"
+    }
+   ],
+   "trades": 29,
+   "sessions": 6,
+   "total_r": 14.38,
+   "avg_r": 0.496,
+   "c20": 0.293,
+   "exbest_avg_r": 0.15,
+   "best_share": 0.771,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 7.3,
+     "trades": 16
+    },
+    "month": {
+     "r": 2.98,
+     "trades": 21
+    },
+    "arena": {
+     "r": 2.98,
+     "trades": 21
+    },
+    "all": {
+     "r": 14.38,
+     "trades": 29
     }
    }
   },
   {
    "setup": "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
-   "rank": 2,
+   "rank": 4,
    "accounts": [
     {
      "key": "testingf",
      "label": "Testing F"
     }
    ],
-   "trades": 37,
-   "sessions": 9,
-   "total_r": 11.46,
-   "avg_r": 0.31,
-   "c20": 0.201,
-   "exbest_avg_r": 0.185,
-   "best_share": 0.516,
+   "trades": 57,
+   "sessions": 14,
+   "total_r": 20.64,
+   "avg_r": 0.362,
+   "c20": 0.268,
+   "exbest_avg_r": 0.142,
+   "best_share": 0.662,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": -1.2,
+     "trades": 1
+    },
+    "week": {
+     "r": -4.79,
+     "trades": 5
+    },
+    "month": {
+     "r": 12.18,
+     "trades": 30
+    },
+    "arena": {
+     "r": 12.29,
+     "trades": 22
+    },
+    "all": {
+     "r": 20.64,
+     "trades": 57
+    }
+   }
+  },
+  {
+   "setup": "NM-RWN3-ns3-spyup-early-short",
+   "rank": 5,
+   "accounts": [
+    {
+     "key": "explore1",
+     "label": "Testing B"
+    }
+   ],
+   "trades": 29,
+   "sessions": 11,
+   "total_r": 8.03,
+   "avg_r": 0.277,
+   "c20": 0.164,
+   "exbest_avg_r": 0.096,
+   "best_share": 0.726,
    "one_day": true,
    "piles_up": false,
    "windows": {
@@ -1288,26 +1956,109 @@
      "trades": 0
     },
     "week": {
-     "r": 3.01,
-     "trades": 10
+     "r": 0.0,
+     "trades": 0
     },
     "month": {
-     "r": 3.01,
-     "trades": 10
+     "r": 1.74,
+     "trades": 5
     },
     "arena": {
-     "r": 3.12,
-     "trades": 2
+     "r": 1.78,
+     "trades": 3
     },
     "all": {
-     "r": 11.46,
-     "trades": 37
+     "r": 8.03,
+     "trades": 29
     }
    }
   },
   {
-   "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
-   "rank": 3,
+   "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+   "rank": 6,
+   "accounts": [
+    {
+     "key": "testinge",
+     "label": "Testing E"
+    }
+   ],
+   "trades": 31,
+   "sessions": 5,
+   "total_r": 8.19,
+   "avg_r": 0.264,
+   "c20": 0.161,
+   "exbest_avg_r": 0.14,
+   "best_share": 0.693,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 6.79,
+     "trades": 19
+    },
+    "month": {
+     "r": 8.19,
+     "trades": 31
+    },
+    "arena": {
+     "r": 8.19,
+     "trades": 31
+    },
+    "all": {
+     "r": 8.19,
+     "trades": 31
+    }
+   }
+  },
+  {
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "rank": 7,
+   "accounts": [
+    {
+     "key": "testing",
+     "label": "Testing G",
+     "former": "On Deck until 12-01"
+    }
+   ],
+   "trades": 395,
+   "sessions": 17,
+   "total_r": 47.69,
+   "avg_r": 0.121,
+   "c20": 0.141,
+   "exbest_avg_r": 0.072,
+   "best_share": 0.461,
+   "one_day": false,
+   "piles_up": false,
+   "windows": {
+    "today": {
+     "r": 0.0,
+     "trades": 0
+    },
+    "week": {
+     "r": 11.3,
+     "trades": 40
+    },
+    "month": {
+     "r": 15.05,
+     "trades": 100
+    },
+    "arena": {
+     "r": 15.05,
+     "trades": 100
+    },
+    "all": {
+     "r": 47.69,
+     "trades": 395
+    }
+   }
+  },
+  {
+   "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+   "rank": 8,
    "accounts": [
     {
      "key": "testinge",
@@ -1316,341 +2067,93 @@
    ],
    "trades": 27,
    "sessions": 5,
-   "total_r": 8.47,
-   "avg_r": 0.314,
-   "c20": 0.18,
-   "exbest_avg_r": 0.224,
-   "best_share": 0.551,
+   "total_r": 6.62,
+   "avg_r": 0.245,
+   "c20": 0.141,
+   "exbest_avg_r": 0.303,
+   "best_share": 0.587,
    "one_day": true,
    "piles_up": false,
    "windows": {
     "today": {
-     "r": 4.66,
-     "trades": 10
+     "r": 0.0,
+     "trades": 0
     },
     "week": {
-     "r": 4.66,
-     "trades": 10
+     "r": 1.46,
+     "trades": 5
     },
     "month": {
-     "r": 4.66,
-     "trades": 10
+     "r": 6.62,
+     "trades": 27
     },
     "arena": {
-     "r": 4.66,
-     "trades": 10
+     "r": 6.62,
+     "trades": 27
     },
     "all": {
-     "r": 8.47,
+     "r": 6.62,
      "trades": 27
     }
    }
   },
   {
-   "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
-   "rank": 4,
-   "accounts": [
-    {
-     "key": "gen",
-     "label": "Setup Generator"
-    }
-   ],
-   "trades": 273,
-   "sessions": 13,
-   "total_r": 76.1,
-   "avg_r": 0.279,
-   "c20": 0.161,
-   "exbest_avg_r": 0.018,
-   "best_share": 0.954,
-   "one_day": true,
-   "piles_up": true,
-   "windows": {
-    "today": {
-     "r": 0.15,
-     "trades": 14
-    },
-    "week": {
-     "r": 0.15,
-     "trades": 14
-    },
-    "month": {
-     "r": 0.15,
-     "trades": 14
-    },
-    "arena": {
-     "r": 0.15,
-     "trades": 14
-    },
-    "all": {
-     "r": 76.1,
-     "trades": 273
-    }
-   }
-  },
-  {
    "setup": "NM-RWR4-ns2-up3-qqqup-slopedn-short",
-   "rank": 5,
-   "accounts": [
-    {
-     "key": "testinge",
-     "label": "Testing E"
-    }
-   ],
-   "trades": 43,
-   "sessions": 10,
-   "total_r": 9.35,
-   "avg_r": 0.217,
-   "c20": 0.142,
-   "exbest_avg_r": 0.221,
-   "best_share": 0.552,
-   "one_day": true,
-   "piles_up": true,
-   "windows": {
-    "today": {
-     "r": 0.0,
-     "trades": 0
-    },
-    "week": {
-     "r": 4.38,
-     "trades": 6
-    },
-    "month": {
-     "r": 4.38,
-     "trades": 6
-    },
-    "arena": {
-     "r": 3.72,
-     "trades": 5
-    },
-    "all": {
-     "r": 9.35,
-     "trades": 43
-    }
-   }
-  },
-  {
-   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
-   "rank": 6,
-   "accounts": [
-    {
-     "key": "testing",
-     "label": "Testing G",
-     "former": "On Deck until 12-01"
-    }
-   ],
-   "trades": 321,
-   "sessions": 13,
-   "total_r": 35.41,
-   "avg_r": 0.11,
-   "c20": 0.141,
-   "exbest_avg_r": 0.048,
-   "best_share": 0.621,
-   "one_day": true,
-   "piles_up": false,
-   "windows": {
-    "today": {
-     "r": 2.77,
-     "trades": 26
-    },
-    "week": {
-     "r": 2.77,
-     "trades": 26
-    },
-    "month": {
-     "r": 2.77,
-     "trades": 26
-    },
-    "arena": {
-     "r": 2.77,
-     "trades": 26
-    },
-    "all": {
-     "r": 35.41,
-     "trades": 321
-    }
-   }
-  },
-  {
-   "setup": "NM-RWN3-ns3-spyup-early-short",
-   "rank": 7,
-   "accounts": [
-    {
-     "key": "explore1",
-     "label": "Testing B"
-    }
-   ],
-   "trades": 26,
-   "sessions": 9,
-   "total_r": 6.24,
-   "avg_r": 0.24,
-   "c20": 0.136,
-   "exbest_avg_r": 0.021,
-   "best_share": 0.933,
-   "one_day": true,
-   "piles_up": false,
-   "windows": {
-    "today": {
-     "r": 0.0,
-     "trades": 0
-    },
-    "week": {
-     "r": -0.04,
-     "trades": 2
-    },
-    "month": {
-     "r": -0.04,
-     "trades": 2
-    },
-    "arena": {
-     "r": 0.0,
-     "trades": 0
-    },
-    "all": {
-     "r": 6.24,
-     "trades": 26
-    }
-   }
-  },
-  {
-   "setup": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
-   "rank": 8,
-   "accounts": [
-    {
-     "key": "gen",
-     "label": "Setup Generator"
-    }
-   ],
-   "trades": 39,
-   "sessions": 5,
-   "total_r": 5.31,
-   "avg_r": 0.136,
-   "c20": 0.112,
-   "exbest_avg_r": 0.044,
-   "best_share": 0.717,
-   "one_day": true,
-   "piles_up": true,
-   "windows": {
-    "today": {
-     "r": 0.0,
-     "trades": 0
-    },
-    "week": {
-     "r": 3.89,
-     "trades": 14
-    },
-    "month": {
-     "r": 3.89,
-     "trades": 14
-    },
-    "arena": {
-     "r": 3.89,
-     "trades": 14
-    },
-    "all": {
-     "r": 5.31,
-     "trades": 39
-    }
-   }
-  },
-  {
-   "setup": "CWT14-failbrk-orl-p10-long-WB5",
    "rank": 9,
    "accounts": [
     {
-     "key": "testingd",
-     "label": "Testing D"
+     "key": "testinge",
+     "label": "Testing E"
     }
    ],
-   "trades": 286,
+   "trades": 45,
    "sessions": 12,
-   "total_r": 20.92,
-   "avg_r": 0.073,
-   "c20": 0.075,
-   "exbest_avg_r": 0.058,
-   "best_share": 0.407,
-   "one_day": false,
-   "piles_up": false,
-   "windows": {
-    "today": {
-     "r": -3.17,
-     "trades": 30
-    },
-    "week": {
-     "r": 9.71,
-     "trades": 138
-    },
-    "month": {
-     "r": 2.33,
-     "trades": 85
-    },
-    "arena": {
-     "r": 2.85,
-     "trades": 63
-    },
-    "all": {
-     "r": 20.92,
-     "trades": 286
-    }
-   }
-  },
-  {
-   "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
-   "rank": 10,
-   "accounts": [
-    {
-     "key": "primary",
-     "label": "Testing H",
-     "former": "Primary until 12-01"
-    }
-   ],
-   "trades": 80,
-   "sessions": 8,
-   "total_r": 5.18,
-   "avg_r": 0.065,
-   "c20": 0.051,
-   "exbest_avg_r": 0.01,
-   "best_share": 0.866,
+   "total_r": 8.98,
+   "avg_r": 0.199,
+   "c20": 0.131,
+   "exbest_avg_r": 0.182,
+   "best_share": 0.575,
    "one_day": true,
-   "piles_up": false,
+   "piles_up": true,
    "windows": {
     "today": {
-     "r": 0.28,
-     "trades": 10
+     "r": -0.55,
+     "trades": 1
     },
     "week": {
-     "r": 0.28,
-     "trades": 10
+     "r": -0.38,
+     "trades": 2
     },
     "month": {
-     "r": 0.28,
-     "trades": 10
+     "r": 4.0,
+     "trades": 8
     },
     "arena": {
-     "r": 0.28,
-     "trades": 10
+     "r": 3.34,
+     "trades": 7
     },
     "all": {
-     "r": 5.18,
-     "trades": 80
+     "r": 8.98,
+     "trades": 45
     }
    }
   },
   {
-   "setup": "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
-   "rank": 11,
+   "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+   "rank": 10,
    "accounts": [
     {
      "key": "testinge",
      "label": "Testing E"
     }
    ],
-   "trades": 55,
-   "sessions": 2,
-   "total_r": 4.69,
-   "avg_r": 0.085,
-   "c20": 0.042,
-   "exbest_avg_r": 0.036,
-   "best_share": 0.655,
+   "trades": 96,
+   "sessions": 4,
+   "total_r": 33.15,
+   "avg_r": 0.345,
+   "c20": 0.125,
+   "exbest_avg_r": 0.161,
+   "best_share": 0.747,
    "one_day": true,
    "piles_up": false,
    "windows": {
@@ -1659,39 +2162,39 @@
      "trades": 0
     },
     "week": {
-     "r": 0.0,
-     "trades": 0
+     "r": 27.38,
+     "trades": 47
     },
     "month": {
-     "r": 0.0,
-     "trades": 0
+     "r": 33.15,
+     "trades": 96
     },
     "arena": {
-     "r": 0.0,
-     "trades": 0
+     "r": 33.15,
+     "trades": 96
     },
     "all": {
-     "r": 4.69,
-     "trades": 55
+     "r": 33.15,
+     "trades": 96
     }
    }
   },
   {
-   "setup": "NM-RWN5-ns3-mon-weakrs-short",
-   "rank": 12,
+   "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+   "rank": 11,
    "accounts": [
     {
      "key": "testingd",
      "label": "Testing D"
     }
    ],
-   "trades": 53,
-   "sessions": 5,
-   "total_r": 8.28,
-   "avg_r": 0.156,
-   "c20": -0.06,
-   "exbest_avg_r": 0.356,
-   "best_share": 0.613,
+   "trades": 354,
+   "sessions": 19,
+   "total_r": 72.73,
+   "avg_r": 0.205,
+   "c20": 0.118,
+   "exbest_avg_r": 0.001,
+   "best_share": 0.998,
    "one_day": true,
    "piles_up": true,
    "windows": {
@@ -1700,30 +2203,553 @@
      "trades": 0
     },
     "week": {
-     "r": -1.03,
-     "trades": 1
+     "r": 12.32,
+     "trades": 28
     },
     "month": {
-     "r": 0.0,
-     "trades": 0
+     "r": -3.23,
+     "trades": 95
     },
     "arena": {
+     "r": -3.23,
+     "trades": 95
+    },
+    "all": {
+     "r": 72.73,
+     "trades": 354
+    }
+   }
+  },
+  {
+   "setup": "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short",
+   "rank": 12,
+   "accounts": [
+    {
+     "key": "testingf",
+     "label": "Testing F"
+    }
+   ],
+   "trades": 267,
+   "sessions": 25,
+   "total_r": 22.96,
+   "avg_r": 0.086,
+   "c20": 0.109,
+   "exbest_avg_r": 0.046,
+   "best_share": 0.512,
+   "one_day": true,
+   "piles_up": false,
+   "windows": {
+    "today": {
      "r": 0.0,
      "trades": 0
     },
+    "week": {
+     "r": 10.65,
+     "trades": 34
+    },
+    "month": {
+     "r": 17.0,
+     "trades": 104
+    },
+    "arena": {
+     "r": 17.0,
+     "trades": 104
+    },
     "all": {
-     "r": 8.28,
-     "trades": 53
+     "r": 22.96,
+     "trades": 267
     }
    }
   }
  ],
  "excluded": {
-  "graveyard_origin": 1,
-  "low_rep": 64,
-  "exbest_not_positive": 78,
-  "eligible": 12
+  "graveyard_origin": 2,
+  "low_rep": 68,
+  "exbest_not_positive": 80,
+  "eligible": 24
  },
+ "membership_log": [
+  {
+   "after": "2026-12-07",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "NM-RWN3-ns3-spyup-early-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+     "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+     "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short",
+     "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
+     "CWT14-failbrk-orl-p10-long-WB5"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-08",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+     "ST3-rsi5up-short-pm-t1s1-FD",
+     "CWT14-failbrk-orl-p10-long-WB5"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-09",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+     "ULT-HV1-etf-late-pop-fade-short-X"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-10",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+     "ULT-HV1-etf-late-pop-fade-short-X",
+     "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-11",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+     "ULT-HV1-etf-late-pop-fade-short-X",
+     "ST3-rsi5up-short-pm-t1s1-FD"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-14",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+     "ULT-HV1-etf-late-pop-fade-short-X",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-15",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-16",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "NM-RWN3-ns3-spyup-early-short"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-17",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "NM-RWN3-ns3-spyup-early-short"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short"
+    ]
+   }
+  },
+  {
+   "after": "2026-12-18",
+   "members": {
+    "5": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "NM-RWN3-ns3-spyup-early-short"
+    ],
+    "8": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long"
+    ],
+    "10": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
+    ],
+    "12": [
+     "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+     "NM-RWN3-ns3-spyup-early-short",
+     "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+     "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short"
+    ]
+   }
+  }
+ ],
  "progress": [
   {
    "week": "2026-10-05",
@@ -1913,11 +2939,53 @@
     "green_sessions": 3,
     "sessions": 5
    }
+  },
+  {
+   "week": "2026-12-07",
+   "sessions": 5,
+   "trades": 2171,
+   "win_rate": 0.494,
+   "r": -115.2,
+   "avg_r": -0.053,
+   "green_sessions": 1,
+   "setups": 88,
+   "setups_positive": 43,
+   "proven_at_start": 12,
+   "top": {
+    "size": 10,
+    "trades": 192,
+    "r": -26.5,
+    "avg_r": -0.138,
+    "win_rate": 0.464,
+    "green_sessions": 2,
+    "sessions": 5
+   }
+  },
+  {
+   "week": "2026-12-14",
+   "sessions": 5,
+   "trades": 2482,
+   "win_rate": 0.528,
+   "r": 54.3,
+   "avg_r": 0.022,
+   "green_sessions": 2,
+   "setups": 96,
+   "setups_positive": 43,
+   "proven_at_start": 16,
+   "top": {
+    "size": 10,
+    "trades": 160,
+    "r": 7.7,
+    "avg_r": 0.048,
+    "win_rate": 0.562,
+    "green_sessions": 2,
+    "sessions": 5
+   }
   }
  ],
  "account_sim": {
   "start": "2026-10-19",
-  "end": "2026-12-04",
+  "end": "2026-12-18",
   "equity": 100000,
   "risks": [
    0.5,
@@ -1930,18 +2998,18 @@
     "key": "all",
     "label": "Every live setup (A–H + Gen)",
     "tradeable": true,
-    "trades": 22179,
-    "r": -3509.4,
+    "trades": 26832,
+    "r": -3570.3,
     "by_risk": {
      "0.5": {
-      "final": 36873,
-      "ret_pct": -63.1,
-      "max_dd_pct": -63.2,
+      "final": 30721,
+      "ret_pct": -69.3,
+      "max_dd_pct": -69.4,
       "worst_day": -9310,
-      "green_sessions": 9,
-      "sessions": 34,
-      "taken": 1994,
-      "skipped": 20185,
+      "green_sessions": 12,
+      "sessions": 44,
+      "taken": 2452,
+      "skipped": 24380,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -1970,18 +3038,26 @@
        {
         "week": "2026-11-30",
         "eq": 36873
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 33493
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 30721
        }
       ]
      },
      "1": {
-      "final": 41854,
-      "ret_pct": -58.1,
-      "max_dd_pct": -59.8,
+      "final": 34482,
+      "ret_pct": -65.5,
+      "max_dd_pct": -65.5,
       "worst_day": -13736,
-      "green_sessions": 11,
-      "sessions": 34,
-      "taken": 1122,
-      "skipped": 21057,
+      "green_sessions": 15,
+      "sessions": 44,
+      "taken": 1374,
+      "skipped": 25458,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2010,18 +3086,26 @@
        {
         "week": "2026-11-30",
         "eq": 41854
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 36480
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 34482
        }
       ]
      },
      "2": {
-      "final": 46147,
-      "ret_pct": -53.9,
-      "max_dd_pct": -56.1,
+      "final": 36723,
+      "ret_pct": -63.3,
+      "max_dd_pct": -63.9,
       "worst_day": -15801,
-      "green_sessions": 13,
-      "sessions": 34,
-      "taken": 677,
-      "skipped": 21502,
+      "green_sessions": 17,
+      "sessions": 44,
+      "taken": 810,
+      "skipped": 26022,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2050,6 +3134,14 @@
        {
         "week": "2026-11-30",
         "eq": 46147
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 42358
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 36723
        }
       ]
      }
@@ -2059,18 +3151,18 @@
     "key": "top10",
     "label": "Top 10, picked each Monday",
     "tradeable": true,
-    "trades": 1555,
-    "r": -262.6,
+    "trades": 1907,
+    "r": -281.4,
     "by_risk": {
      "0.5": {
-      "final": 68102,
-      "ret_pct": -31.9,
-      "max_dd_pct": -34.4,
+      "final": 60624,
+      "ret_pct": -39.4,
+      "max_dd_pct": -41.3,
       "worst_day": -18898,
-      "green_sessions": 15,
-      "sessions": 34,
-      "taken": 666,
-      "skipped": 889,
+      "green_sessions": 18,
+      "sessions": 44,
+      "taken": 849,
+      "skipped": 1058,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2099,18 +3191,26 @@
        {
         "week": "2026-11-30",
         "eq": 68102
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 65471
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 60624
        }
       ]
      },
      "1": {
-      "final": 62451,
-      "ret_pct": -37.5,
-      "max_dd_pct": -42.3,
+      "final": 54301,
+      "ret_pct": -45.7,
+      "max_dd_pct": -49.1,
       "worst_day": -26932,
-      "green_sessions": 13,
-      "sessions": 34,
-      "taken": 459,
-      "skipped": 1096,
+      "green_sessions": 16,
+      "sessions": 44,
+      "taken": 575,
+      "skipped": 1332,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2139,18 +3239,26 @@
        {
         "week": "2026-11-30",
         "eq": 62451
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 63353
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 54301
        }
       ]
      },
      "2": {
-      "final": 57394,
-      "ret_pct": -42.6,
-      "max_dd_pct": -50.6,
+      "final": 50910,
+      "ret_pct": -49.1,
+      "max_dd_pct": -55.7,
       "worst_day": -34161,
-      "green_sessions": 14,
-      "sessions": 34,
-      "taken": 314,
-      "skipped": 1241,
+      "green_sessions": 18,
+      "sessions": 44,
+      "taken": 382,
+      "skipped": 1525,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2179,6 +3287,14 @@
        {
         "week": "2026-11-30",
         "eq": 57394
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 58545
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 50910
        }
       ]
      }
@@ -2188,18 +3304,18 @@
     "key": "top5",
     "label": "Top 5, picked each Monday",
     "tradeable": true,
-    "trades": 1093,
-    "r": -238.1,
+    "trades": 1246,
+    "r": -235.2,
     "by_risk": {
      "0.5": {
-      "final": 76912,
-      "ret_pct": -23.1,
+      "final": 77746,
+      "ret_pct": -22.3,
       "max_dd_pct": -26.6,
       "worst_day": -14321,
-      "green_sessions": 12,
-      "sessions": 32,
-      "taken": 486,
-      "skipped": 607,
+      "green_sessions": 16,
+      "sessions": 41,
+      "taken": 581,
+      "skipped": 665,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2228,18 +3344,26 @@
        {
         "week": "2026-11-30",
         "eq": 76912
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 80052
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 77746
        }
       ]
      },
      "1": {
-      "final": 79691,
-      "ret_pct": -20.3,
+      "final": 80691,
+      "ret_pct": -19.3,
       "max_dd_pct": -27.8,
       "worst_day": -17770,
-      "green_sessions": 15,
-      "sessions": 32,
-      "taken": 341,
-      "skipped": 752,
+      "green_sessions": 19,
+      "sessions": 41,
+      "taken": 400,
+      "skipped": 846,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2268,18 +3392,26 @@
        {
         "week": "2026-11-30",
         "eq": 79691
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 89575
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 80691
        }
       ]
      },
      "2": {
-      "final": 81806,
-      "ret_pct": -18.2,
+      "final": 82243,
+      "ret_pct": -17.8,
       "max_dd_pct": -33.2,
       "worst_day": -19465,
-      "green_sessions": 14,
-      "sessions": 32,
-      "taken": 229,
-      "skipped": 864,
+      "green_sessions": 18,
+      "sessions": 41,
+      "taken": 261,
+      "skipped": 985,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2308,6 +3440,14 @@
        {
         "week": "2026-11-30",
         "eq": 81806
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 95749
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 82243
        }
       ]
      }
@@ -2317,18 +3457,18 @@
     "key": "hindsight10",
     "label": "Today's top 10 applied back (hindsight)",
     "tradeable": false,
-    "trades": 1164,
-    "r": 202.3,
+    "trades": 1008,
+    "r": 255.9,
     "by_risk": {
      "0.5": {
-      "final": 124835,
-      "ret_pct": 24.8,
-      "max_dd_pct": -9.9,
-      "worst_day": -4388,
-      "green_sessions": 18,
-      "sessions": 27,
-      "taken": 521,
-      "skipped": 643,
+      "final": 138961,
+      "ret_pct": 39.0,
+      "max_dd_pct": -5.5,
+      "worst_day": -3471,
+      "green_sessions": 22,
+      "sessions": 35,
+      "taken": 329,
+      "skipped": 679,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2336,39 +3476,47 @@
        },
        {
         "week": "2026-10-26",
-        "eq": 93246
+        "eq": 96722
        },
        {
         "week": "2026-11-02",
-        "eq": 101505
+        "eq": 104606
        },
        {
         "week": "2026-11-09",
-        "eq": 104277
+        "eq": 104796
        },
        {
         "week": "2026-11-16",
-        "eq": 101412
+        "eq": 118008
        },
        {
         "week": "2026-11-23",
-        "eq": 116474
+        "eq": 126895
        },
        {
         "week": "2026-11-30",
-        "eq": 124835
+        "eq": 131855
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 140856
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 138961
        }
       ]
      },
      "1": {
-      "final": 131459,
-      "ret_pct": 31.5,
-      "max_dd_pct": -13.0,
-      "worst_day": -8195,
-      "green_sessions": 18,
-      "sessions": 27,
-      "taken": 347,
-      "skipped": 817,
+      "final": 139307,
+      "ret_pct": 39.3,
+      "max_dd_pct": -6.1,
+      "worst_day": -4893,
+      "green_sessions": 19,
+      "sessions": 35,
+      "taken": 210,
+      "skipped": 798,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2376,39 +3524,47 @@
        },
        {
         "week": "2026-10-26",
-        "eq": 90970
+        "eq": 97292
        },
        {
         "week": "2026-11-02",
-        "eq": 107530
+        "eq": 107229
        },
        {
         "week": "2026-11-09",
-        "eq": 111631
+        "eq": 109461
        },
        {
         "week": "2026-11-16",
-        "eq": 104246
+        "eq": 114477
        },
        {
         "week": "2026-11-23",
-        "eq": 122254
+        "eq": 119865
        },
        {
         "week": "2026-11-30",
-        "eq": 131459
+        "eq": 126535
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 140676
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 139307
        }
       ]
      },
      "2": {
-      "final": 148887,
-      "ret_pct": 48.9,
-      "max_dd_pct": -18.7,
-      "worst_day": -11888,
+      "final": 139279,
+      "ret_pct": 39.3,
+      "max_dd_pct": -10.1,
+      "worst_day": -7764,
       "green_sessions": 18,
-      "sessions": 27,
-      "taken": 231,
-      "skipped": 933,
+      "sessions": 35,
+      "taken": 141,
+      "skipped": 867,
       "weekly": [
        {
         "week": "2026-10-19",
@@ -2416,38 +3572,339 @@
        },
        {
         "week": "2026-10-26",
-        "eq": 89643
+        "eq": 96841
        },
        {
         "week": "2026-11-02",
-        "eq": 110213
+        "eq": 110083
        },
        {
         "week": "2026-11-09",
-        "eq": 116690
+        "eq": 109883
        },
        {
         "week": "2026-11-16",
-        "eq": 111622
+        "eq": 116924
        },
        {
         "week": "2026-11-23",
-        "eq": 136177
+        "eq": 117234
        },
        {
         "week": "2026-11-30",
-        "eq": 148887
+        "eq": 124466
+       },
+       {
+        "week": "2026-12-07",
+        "eq": 139867
+       },
+       {
+        "week": "2026-12-14",
+        "eq": 139279
        }
       ]
      }
     }
    }
   ],
-  "spy": null,
+  "spy": {
+   "final": 95302,
+   "ret_pct": -4.7,
+   "max_dd_pct": -10.9,
+   "weekly": [
+    {
+     "week": "2026-10-19",
+     "eq": 99570
+    },
+    {
+     "week": "2026-10-26",
+     "eq": 99013
+    },
+    {
+     "week": "2026-11-02",
+     "eq": 96337
+    },
+    {
+     "week": "2026-11-09",
+     "eq": 98837
+    },
+    {
+     "week": "2026-11-16",
+     "eq": 90378
+    },
+    {
+     "week": "2026-11-23",
+     "eq": 95424
+    },
+    {
+     "week": "2026-11-30",
+     "eq": 95392
+    },
+    {
+     "week": "2026-12-07",
+     "eq": 92406
+    },
+    {
+     "week": "2026-12-14",
+     "eq": 95302
+    }
+   ]
+  },
+  "vs_spy": {
+   "start": "2026-10-19",
+   "end": "2026-12-18",
+   "risk_pct": 1.0,
+   "spy": {
+    "final": 95302,
+    "ret_pct": -4.7,
+    "max_dd_pct": -10.9
+   },
+   "books": [
+    {
+     "key": "all",
+     "label": "Every live setup (A–H + Gen)",
+     "final": 34482,
+     "ret_pct": -65.5,
+     "max_dd_pct": -65.5,
+     "gap_pts": -60.8
+    },
+    {
+     "key": "top10",
+     "label": "Top 10, picked each Monday",
+     "final": 54301,
+     "ret_pct": -45.7,
+     "max_dd_pct": -49.1,
+     "gap_pts": -41.0
+    },
+    {
+     "key": "top5",
+     "label": "Top 5, picked each Monday",
+     "final": 80691,
+     "ret_pct": -19.3,
+     "max_dd_pct": -27.8,
+     "gap_pts": -14.6
+    }
+   ],
+   "weekly": [
+    {
+     "week": "2026-10-19",
+     "all": {
+      "eq": 82112,
+      "week_pct": -17.9,
+      "since_pct": -17.9
+     },
+     "top10": {
+      "eq": 101451,
+      "week_pct": 1.5,
+      "since_pct": 1.5
+     },
+     "top5": {
+      "eq": 101451,
+      "week_pct": 1.5,
+      "since_pct": 1.5
+     },
+     "spy": {
+      "eq": 99570,
+      "week_pct": -0.4,
+      "since_pct": -0.4
+     }
+    },
+    {
+     "week": "2026-10-26",
+     "all": {
+      "eq": 81385,
+      "week_pct": -0.9,
+      "since_pct": -18.6
+     },
+     "top10": {
+      "eq": 94282,
+      "week_pct": -7.1,
+      "since_pct": -5.7
+     },
+     "top5": {
+      "eq": 94282,
+      "week_pct": -7.1,
+      "since_pct": -5.7
+     },
+     "spy": {
+      "eq": 99013,
+      "week_pct": -0.6,
+      "since_pct": -1.0
+     }
+    },
+    {
+     "week": "2026-11-02",
+     "all": {
+      "eq": 54897,
+      "week_pct": -32.5,
+      "since_pct": -45.1
+     },
+     "top10": {
+      "eq": 90691,
+      "week_pct": -3.8,
+      "since_pct": -9.3
+     },
+     "top5": {
+      "eq": 91428,
+      "week_pct": -3.0,
+      "since_pct": -8.6
+     },
+     "spy": {
+      "eq": 96337,
+      "week_pct": -2.7,
+      "since_pct": -3.7
+     }
+    },
+    {
+     "week": "2026-11-09",
+     "all": {
+      "eq": 56916,
+      "week_pct": 3.7,
+      "since_pct": -43.1
+     },
+     "top10": {
+      "eq": 95429,
+      "week_pct": 5.2,
+      "since_pct": -4.6
+     },
+     "top5": {
+      "eq": 94878,
+      "week_pct": 3.8,
+      "since_pct": -5.1
+     },
+     "spy": {
+      "eq": 98837,
+      "week_pct": 2.6,
+      "since_pct": -1.2
+     }
+    },
+    {
+     "week": "2026-11-16",
+     "all": {
+      "eq": 51368,
+      "week_pct": -9.7,
+      "since_pct": -48.6
+     },
+     "top10": {
+      "eq": 98444,
+      "week_pct": 3.2,
+      "since_pct": -1.6
+     },
+     "top5": {
+      "eq": 103598,
+      "week_pct": 9.2,
+      "since_pct": 3.6
+     },
+     "spy": {
+      "eq": 90378,
+      "week_pct": -8.6,
+      "since_pct": -9.6
+     }
+    },
+    {
+     "week": "2026-11-23",
+     "all": {
+      "eq": 43430,
+      "week_pct": -15.5,
+      "since_pct": -56.6
+     },
+     "top10": {
+      "eq": 63645,
+      "week_pct": -35.3,
+      "since_pct": -36.4
+     },
+     "top5": {
+      "eq": 78087,
+      "week_pct": -24.6,
+      "since_pct": -21.9
+     },
+     "spy": {
+      "eq": 95424,
+      "week_pct": 5.6,
+      "since_pct": -4.6
+     }
+    },
+    {
+     "week": "2026-11-30",
+     "all": {
+      "eq": 41854,
+      "week_pct": -3.6,
+      "since_pct": -58.1
+     },
+     "top10": {
+      "eq": 62451,
+      "week_pct": -1.9,
+      "since_pct": -37.5
+     },
+     "top5": {
+      "eq": 79691,
+      "week_pct": 2.1,
+      "since_pct": -20.3
+     },
+     "spy": {
+      "eq": 95392,
+      "week_pct": -0.0,
+      "since_pct": -4.6
+     }
+    },
+    {
+     "week": "2026-12-07",
+     "all": {
+      "eq": 36480,
+      "week_pct": -12.8,
+      "since_pct": -63.5
+     },
+     "top10": {
+      "eq": 63353,
+      "week_pct": 1.4,
+      "since_pct": -36.6
+     },
+     "top5": {
+      "eq": 89575,
+      "week_pct": 12.4,
+      "since_pct": -10.4
+     },
+     "spy": {
+      "eq": 92406,
+      "week_pct": -3.1,
+      "since_pct": -7.6
+     }
+    },
+    {
+     "week": "2026-12-14",
+     "all": {
+      "eq": 34482,
+      "week_pct": -5.5,
+      "since_pct": -65.5
+     },
+     "top10": {
+      "eq": 54301,
+      "week_pct": -14.3,
+      "since_pct": -45.7
+     },
+     "top5": {
+      "eq": 80691,
+      "week_pct": -9.9,
+      "since_pct": -19.3
+     },
+     "spy": {
+      "eq": 95302,
+      "week_pct": 3.1,
+      "since_pct": -4.7
+     }
+    }
+   ],
+   "lines": [
+    "Since 2026-10-19: S&P 500 (SPY, bought and held) -4.7% ($95,302 from $100,000)",
+    "Since 2026-10-19: Every live setup (A–H + Gen) -65.5% ($34,482 from $100,000), 60.8 pts behind the S&P 500",
+    "Since 2026-10-19: Top 10, picked each Monday -45.7% ($54,301 from $100,000), 41.0 pts behind the S&P 500",
+    "Since 2026-10-19: Top 5, picked each Monday -19.3% ($80,691 from $100,000), 14.6 pts behind the S&P 500"
+   ]
+  },
   "note": "$100,000 start; each trade risks the stated % of the start-of-day balance (1R) and the balance compounds; open positions capped at 4x the balance (intraday margin), so trades that don't fit are shrunk or skipped in time order. Live paper trades, R after costs. Only the rows marked tradeable could have been run with real money; the hindsight row uses today's list and shows how much picking after the fact flatters results."
  },
  "winning": {
-  "asof": "2026-12-04",
+  "asof": "2026-12-18",
   "first_session": "2026-10-06",
   "levels": [
    {
@@ -2468,319 +3925,389 @@
    }
   ],
   "definition": {
-   "rated": "≥ 20 live trades",
+   "rated": "≥ 30 live trades and ≥ 15 sessions traded",
    "contender": "Rated, total R above 0 and avg R without its best day above 0",
    "winning": "Contender, best day under 50% of its R and green on ≥ 50% of the sessions it traded",
    "primary": "Winning, ≥ 10 sessions traded, positive over its last 10 sessions, and total R at least its worst drawdown"
   },
   "now": {
-   "rated": 185,
-   "contender": 12,
-   "winning": 1,
-   "primary": 1
+   "rated": 73,
+   "contender": 8,
+   "winning": 2,
+   "primary": 2
   },
-  "live_setups": 258,
+  "live_setups": 294,
   "daily": [
    {
     "date": "2026-10-06",
-    "rated": 1,
+    "rated": 0,
     "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-07",
-    "rated": 1,
+    "rated": 0,
     "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-08",
-    "rated": 1,
+    "rated": 0,
     "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-09",
-    "rated": 3,
+    "rated": 0,
     "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-12",
-    "rated": 14,
+    "rated": 0,
     "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-13",
-    "rated": 24,
-    "contender": 2,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-14",
-    "rated": 29,
-    "contender": 2,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-15",
-    "rated": 36,
-    "contender": 3,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-16",
-    "rated": 44,
-    "contender": 3,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-19",
-    "rated": 48,
-    "contender": 3,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-20",
-    "rated": 51,
-    "contender": 4,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-21",
-    "rated": 51,
-    "contender": 4,
-    "winning": 1,
+    "rated": 0,
+    "contender": 0,
+    "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-22",
-    "rated": 53,
-    "contender": 4,
-    "winning": 1,
+    "rated": 0,
+    "contender": 0,
+    "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-23",
-    "rated": 54,
-    "contender": 4,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-26",
-    "rated": 56,
-    "contender": 5,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-27",
-    "rated": 58,
-    "contender": 4,
+    "rated": 0,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-28",
-    "rated": 61,
-    "contender": 4,
+    "rated": 1,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-29",
-    "rated": 67,
-    "contender": 5,
+    "rated": 2,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-10-30",
-    "rated": 74,
-    "contender": 6,
+    "rated": 9,
+    "contender": 0,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-11-02",
-    "rated": 80,
-    "contender": 6,
+    "rated": 13,
+    "contender": 2,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-11-03",
-    "rated": 84,
-    "contender": 7,
+    "rated": 18,
+    "contender": 4,
     "winning": 1,
     "primary": 1
    },
    {
     "date": "2026-11-04",
-    "rated": 90,
-    "contender": 6,
+    "rated": 20,
+    "contender": 4,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-11-05",
-    "rated": 100,
-    "contender": 8,
+    "rated": 20,
+    "contender": 5,
     "winning": 1,
     "primary": 1
    },
    {
     "date": "2026-11-06",
-    "rated": 107,
-    "contender": 7,
+    "rated": 20,
+    "contender": 4,
     "winning": 1,
     "primary": 1
    },
    {
     "date": "2026-11-09",
-    "rated": 110,
-    "contender": 7,
+    "rated": 21,
+    "contender": 4,
     "winning": 1,
     "primary": 1
    },
    {
     "date": "2026-11-10",
-    "rated": 113,
-    "contender": 7,
+    "rated": 22,
+    "contender": 4,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-11-11",
-    "rated": 114,
-    "contender": 6,
+    "rated": 22,
+    "contender": 2,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-11-12",
-    "rated": 121,
-    "contender": 7,
+    "rated": 25,
+    "contender": 4,
     "winning": 1,
     "primary": 1
    },
    {
     "date": "2026-11-13",
-    "rated": 124,
-    "contender": 8,
-    "winning": 2,
-    "primary": 2
+    "rated": 26,
+    "contender": 5,
+    "winning": 1,
+    "primary": 1
    },
    {
     "date": "2026-11-16",
-    "rated": 128,
-    "contender": 9,
-    "winning": 2,
-    "primary": 2
+    "rated": 27,
+    "contender": 5,
+    "winning": 1,
+    "primary": 1
    },
    {
     "date": "2026-11-17",
-    "rated": 135,
-    "contender": 9,
-    "winning": 2,
-    "primary": 2
+    "rated": 28,
+    "contender": 5,
+    "winning": 1,
+    "primary": 1
    },
    {
     "date": "2026-11-18",
-    "rated": 139,
-    "contender": 10,
-    "winning": 3,
-    "primary": 3
+    "rated": 29,
+    "contender": 6,
+    "winning": 1,
+    "primary": 1
    },
    {
     "date": "2026-11-19",
-    "rated": 142,
-    "contender": 7,
-    "winning": 3,
-    "primary": 3
-   },
-   {
-    "date": "2026-11-20",
-    "rated": 148,
-    "contender": 12,
+    "rated": 33,
+    "contender": 5,
     "winning": 2,
     "primary": 2
    },
    {
+    "date": "2026-11-20",
+    "rated": 35,
+    "contender": 5,
+    "winning": 1,
+    "primary": 1
+   },
+   {
     "date": "2026-11-23",
-    "rated": 159,
-    "contender": 17,
+    "rated": 37,
+    "contender": 5,
     "winning": 1,
     "primary": 1
    },
    {
     "date": "2026-11-24",
-    "rated": 164,
-    "contender": 17,
-    "winning": 2,
+    "rated": 39,
+    "contender": 4,
+    "winning": 1,
     "primary": 1
    },
    {
     "date": "2026-11-25",
-    "rated": 173,
-    "contender": 15,
+    "rated": 42,
+    "contender": 1,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-11-27",
-    "rated": 177,
-    "contender": 15,
+    "rated": 42,
+    "contender": 1,
     "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-11-30",
-    "rated": 179,
-    "contender": 15,
-    "winning": 1,
+    "rated": 42,
+    "contender": 2,
+    "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-12-01",
-    "rated": 179,
-    "contender": 13,
-    "winning": 1,
+    "rated": 42,
+    "contender": 0,
+    "winning": 0,
     "primary": 0
    },
    {
     "date": "2026-12-02",
-    "rated": 180,
-    "contender": 13,
-    "winning": 1,
-    "primary": 1
+    "rated": 43,
+    "contender": 0,
+    "winning": 0,
+    "primary": 0
    },
    {
     "date": "2026-12-03",
-    "rated": 184,
-    "contender": 14,
+    "rated": 45,
+    "contender": 1,
+    "winning": 0,
+    "primary": 0
+   },
+   {
+    "date": "2026-12-04",
+    "rated": 45,
+    "contender": 0,
+    "winning": 0,
+    "primary": 0
+   },
+   {
+    "date": "2026-12-07",
+    "rated": 46,
+    "contender": 0,
+    "winning": 0,
+    "primary": 0
+   },
+   {
+    "date": "2026-12-08",
+    "rated": 52,
+    "contender": 1,
+    "winning": 0,
+    "primary": 0
+   },
+   {
+    "date": "2026-12-09",
+    "rated": 52,
+    "contender": 2,
+    "winning": 0,
+    "primary": 0
+   },
+   {
+    "date": "2026-12-10",
+    "rated": 53,
+    "contender": 3,
+    "winning": 0,
+    "primary": 0
+   },
+   {
+    "date": "2026-12-11",
+    "rated": 58,
+    "contender": 5,
+    "winning": 0,
+    "primary": 0
+   },
+   {
+    "date": "2026-12-14",
+    "rated": 63,
+    "contender": 5,
     "winning": 1,
     "primary": 1
    },
    {
-    "date": "2026-12-04",
-    "rated": 185,
-    "contender": 12,
-    "winning": 1,
-    "primary": 1
+    "date": "2026-12-15",
+    "rated": 66,
+    "contender": 6,
+    "winning": 3,
+    "primary": 3
+   },
+   {
+    "date": "2026-12-16",
+    "rated": 69,
+    "contender": 8,
+    "winning": 2,
+    "primary": 2
+   },
+   {
+    "date": "2026-12-17",
+    "rated": 72,
+    "contender": 8,
+    "winning": 2,
+    "primary": 2
+   },
+   {
+    "date": "2026-12-18",
+    "rated": 73,
+    "contender": 8,
+    "winning": 2,
+    "primary": 2
    }
   ],
   "weekly": [
@@ -2789,7 +4316,7 @@
     "end": "2026-10-09",
     "sessions": 4,
     "counts": {
-     "rated": 3,
+     "rated": 0,
      "contender": 0,
      "winning": 0,
      "primary": 0
@@ -2823,8 +4350,8 @@
     "end": "2026-10-16",
     "sessions": 5,
     "counts": {
-     "rated": 44,
-     "contender": 3,
+     "rated": 0,
+     "contender": 0,
      "winning": 0,
      "primary": 0
     },
@@ -2857,18 +4384,18 @@
     "end": "2026-10-23",
     "sessions": 5,
     "counts": {
-     "rated": 54,
-     "contender": 4,
+     "rated": 0,
+     "contender": 0,
      "winning": 0,
      "primary": 0
     },
     "forward": {
      "contender": {
-      "picked": 3,
-      "traded": 3,
-      "positive": 2,
-      "trades": 150,
-      "r": 17.9
+      "picked": 0,
+      "traded": 0,
+      "positive": 0,
+      "trades": 0,
+      "r": 0.0
      },
      "winning": {
       "picked": 0,
@@ -2891,18 +4418,18 @@
     "end": "2026-10-30",
     "sessions": 5,
     "counts": {
-     "rated": 74,
-     "contender": 6,
+     "rated": 9,
+     "contender": 0,
      "winning": 0,
      "primary": 0
     },
     "forward": {
      "contender": {
-      "picked": 4,
-      "traded": 4,
-      "positive": 1,
-      "trades": 55,
-      "r": -2.6
+      "picked": 0,
+      "traded": 0,
+      "positive": 0,
+      "trades": 0,
+      "r": 0.0
      },
      "winning": {
       "picked": 0,
@@ -2925,18 +4452,18 @@
     "end": "2026-11-06",
     "sessions": 5,
     "counts": {
-     "rated": 107,
-     "contender": 7,
+     "rated": 20,
+     "contender": 4,
      "winning": 1,
      "primary": 1
     },
     "forward": {
      "contender": {
-      "picked": 6,
-      "traded": 6,
-      "positive": 3,
-      "trades": 153,
-      "r": -14.4
+      "picked": 0,
+      "traded": 0,
+      "positive": 0,
+      "trades": 0,
+      "r": 0.0
      },
      "winning": {
       "picked": 0,
@@ -2959,17 +4486,17 @@
     "end": "2026-11-13",
     "sessions": 5,
     "counts": {
-     "rated": 124,
-     "contender": 8,
-     "winning": 2,
-     "primary": 2
+     "rated": 26,
+     "contender": 5,
+     "winning": 1,
+     "primary": 1
     },
     "forward": {
      "contender": {
-      "picked": 7,
-      "traded": 6,
-      "positive": 2,
-      "trades": 231,
+      "picked": 4,
+      "traded": 4,
+      "positive": 1,
+      "trades": 221,
       "r": -18.9
      },
      "winning": {
@@ -2993,32 +4520,32 @@
     "end": "2026-11-20",
     "sessions": 5,
     "counts": {
-     "rated": 148,
-     "contender": 12,
-     "winning": 2,
-     "primary": 2
+     "rated": 35,
+     "contender": 5,
+     "winning": 1,
+     "primary": 1
     },
     "forward": {
      "contender": {
-      "picked": 8,
-      "traded": 8,
-      "positive": 4,
-      "trades": 241,
-      "r": -2.5
+      "picked": 5,
+      "traded": 5,
+      "positive": 3,
+      "trades": 164,
+      "r": 9.4
      },
      "winning": {
-      "picked": 2,
-      "traded": 2,
+      "picked": 1,
+      "traded": 1,
       "positive": 1,
-      "trades": 94,
-      "r": -0.6
+      "trades": 70,
+      "r": 11.5
      },
      "primary": {
-      "picked": 2,
-      "traded": 2,
+      "picked": 1,
+      "traded": 1,
       "positive": 1,
-      "trades": 94,
-      "r": -0.6
+      "trades": 70,
+      "r": 11.5
      }
     }
    },
@@ -3027,32 +4554,32 @@
     "end": "2026-11-27",
     "sessions": 4,
     "counts": {
-     "rated": 177,
-     "contender": 15,
+     "rated": 42,
+     "contender": 1,
      "winning": 0,
      "primary": 0
     },
     "forward": {
      "contender": {
-      "picked": 12,
-      "traded": 10,
-      "positive": 1,
-      "trades": 651,
-      "r": -325.2
+      "picked": 5,
+      "traded": 5,
+      "positive": 0,
+      "trades": 475,
+      "r": -295.4
      },
      "winning": {
-      "picked": 2,
-      "traded": 2,
+      "picked": 1,
+      "traded": 1,
       "positive": 0,
-      "trades": 55,
-      "r": -51.6
+      "trades": 50,
+      "r": -47.0
      },
      "primary": {
-      "picked": 2,
-      "traded": 2,
+      "picked": 1,
+      "traded": 1,
       "positive": 0,
-      "trades": 55,
-      "r": -51.6
+      "trades": 50,
+      "r": -47.0
      }
     }
    },
@@ -3061,18 +4588,86 @@
     "end": "2026-12-04",
     "sessions": 5,
     "counts": {
-     "rated": 185,
-     "contender": 12,
-     "winning": 1,
-     "primary": 1
+     "rated": 45,
+     "contender": 0,
+     "winning": 0,
+     "primary": 0
     },
     "forward": {
      "contender": {
-      "picked": 15,
-      "traded": 13,
-      "positive": 6,
-      "trades": 359,
-      "r": -22.5
+      "picked": 1,
+      "traded": 1,
+      "positive": 0,
+      "trades": 91,
+      "r": -17.6
+     },
+     "winning": {
+      "picked": 0,
+      "traded": 0,
+      "positive": 0,
+      "trades": 0,
+      "r": 0.0
+     },
+     "primary": {
+      "picked": 0,
+      "traded": 0,
+      "positive": 0,
+      "trades": 0,
+      "r": 0.0
+     }
+    }
+   },
+   {
+    "week": "2026-12-07",
+    "end": "2026-12-11",
+    "sessions": 5,
+    "counts": {
+     "rated": 58,
+     "contender": 5,
+     "winning": 0,
+     "primary": 0
+    },
+    "forward": {
+     "contender": {
+      "picked": 0,
+      "traded": 0,
+      "positive": 0,
+      "trades": 0,
+      "r": 0.0
+     },
+     "winning": {
+      "picked": 0,
+      "traded": 0,
+      "positive": 0,
+      "trades": 0,
+      "r": 0.0
+     },
+     "primary": {
+      "picked": 0,
+      "traded": 0,
+      "positive": 0,
+      "trades": 0,
+      "r": 0.0
+     }
+    }
+   },
+   {
+    "week": "2026-12-14",
+    "end": "2026-12-18",
+    "sessions": 5,
+    "counts": {
+     "rated": 73,
+     "contender": 8,
+     "winning": 2,
+     "primary": 2
+    },
+    "forward": {
+     "contender": {
+      "picked": 5,
+      "traded": 5,
+      "positive": 4,
+      "trades": 151,
+      "r": 23.9
      },
      "winning": {
       "picked": 0,
@@ -3095,193 +4690,143 @@
    {
     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
     "level": "contender",
-    "trades": 273,
-    "sessions": 13,
-    "total_r": 76.1,
-    "exbest_avg_r": 0.018,
-    "best_share": 0.95,
-    "green_rate": 0.54,
-    "last10_r": 76.5,
+    "trades": 354,
+    "sessions": 19,
+    "total_r": 72.7,
+    "exbest_avg_r": 0.001,
+    "best_share": 1.0,
+    "green_rate": 0.53,
+    "last10_r": 28.9,
     "max_dd_r": 28.3,
     "misses": [
-     "1 day (95% of its R)"
+     "1 day (100% of its R)"
     ]
    },
    {
     "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
-    "level": "contender",
-    "trades": 321,
-    "sessions": 13,
-    "total_r": 35.4,
-    "exbest_avg_r": 0.048,
-    "best_share": 0.62,
-    "green_rate": 0.69,
-    "last10_r": 45.3,
-    "max_dd_r": 13.4,
-    "misses": [
-     "1 day (62% of its R)"
-    ]
-   },
-   {
-    "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
-    "level": "contender",
-    "trades": 32,
-    "sessions": 10,
-    "total_r": 23.9,
-    "exbest_avg_r": 0.286,
-    "best_share": 0.64,
-    "green_rate": 0.5,
-    "last10_r": 23.9,
-    "max_dd_r": 3.8,
-    "misses": [
-     "1 day (64% of its R)"
-    ]
-   },
-   {
-    "setup": "CWT14-failbrk-orl-p10-long-WB5",
     "level": "primary",
-    "trades": 286,
-    "sessions": 12,
-    "total_r": 20.9,
-    "exbest_avg_r": 0.058,
-    "best_share": 0.41,
-    "green_rate": 0.58,
-    "last10_r": 13.2,
-    "max_dd_r": 3.2,
+    "trades": 395,
+    "sessions": 17,
+    "total_r": 47.7,
+    "exbest_avg_r": 0.072,
+    "best_share": 0.46,
+    "green_rate": 0.71,
+    "last10_r": 48.7,
+    "max_dd_r": 13.4,
     "misses": []
    },
    {
-    "setup": "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "setup": "RW3-gapdn-rsi5pop-flowsell-short-FD",
     "level": "contender",
-    "trades": 37,
-    "sessions": 9,
-    "total_r": 11.5,
-    "exbest_avg_r": 0.185,
-    "best_share": 0.52,
-    "green_rate": 0.67,
-    "last10_r": 11.5,
-    "max_dd_r": 2.2,
+    "trades": 357,
+    "sessions": 48,
+    "total_r": 24.0,
+    "exbest_avg_r": 0.002,
+    "best_share": 0.98,
+    "green_rate": 0.52,
+    "last10_r": 5.1,
+    "max_dd_r": 24.7,
     "misses": [
-     "1 day (52% of its R)",
-     "9 sessions"
+     "1 day (98% of its R)",
+     "drawdown 24.7R > total"
     ]
    },
    {
-    "setup": "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "setup": "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short",
     "level": "contender",
-    "trades": 43,
-    "sessions": 10,
-    "total_r": 9.4,
-    "exbest_avg_r": 0.221,
-    "best_share": 0.55,
-    "green_rate": 0.8,
-    "last10_r": 9.4,
-    "max_dd_r": 2.7,
+    "trades": 267,
+    "sessions": 25,
+    "total_r": 23.0,
+    "exbest_avg_r": 0.046,
+    "best_share": 0.51,
+    "green_rate": 0.56,
+    "last10_r": 16.4,
+    "max_dd_r": 16.4,
     "misses": [
-     "1 day (55% of its R)"
+     "1 day (51% of its R)"
     ]
    },
    {
-    "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+    "setup": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
     "level": "contender",
-    "trades": 27,
-    "sessions": 5,
-    "total_r": 8.5,
-    "exbest_avg_r": 0.224,
-    "best_share": 0.55,
-    "green_rate": 0.8,
-    "last10_r": 8.5,
-    "max_dd_r": 1.2,
-    "misses": [
-     "1 day (55% of its R)",
-     "5 sessions"
-    ]
-   },
-   {
-    "setup": "NM-RWN5-ns3-mon-weakrs-short",
-    "level": "contender",
-    "trades": 53,
-    "sessions": 5,
-    "total_r": 8.3,
-    "exbest_avg_r": 0.356,
-    "best_share": 0.61,
-    "green_rate": 0.8,
-    "last10_r": 8.3,
-    "max_dd_r": 1.0,
-    "misses": [
-     "1 day (61% of its R)",
-     "5 sessions"
-    ]
-   },
-   {
-    "setup": "NM-RWN3-ns3-spyup-early-short",
-    "level": "contender",
-    "trades": 26,
-    "sessions": 9,
-    "total_r": 6.2,
-    "exbest_avg_r": 0.021,
-    "best_share": 0.93,
-    "green_rate": 0.44,
-    "last10_r": 6.2,
-    "max_dd_r": 2.8,
-    "misses": [
-     "1 day (93% of its R)",
-     "green 44% of sessions",
-     "9 sessions"
-    ]
-   },
-   {
-    "setup": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
-    "level": "contender",
-    "trades": 39,
-    "sessions": 5,
-    "total_r": 5.3,
-    "exbest_avg_r": 0.044,
-    "best_share": 0.72,
-    "green_rate": 0.8,
-    "last10_r": 5.3,
-    "max_dd_r": 1.0,
-    "misses": [
-     "1 day (72% of its R)",
-     "5 sessions"
-    ]
-   },
-   {
-    "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
-    "level": "contender",
-    "trades": 80,
-    "sessions": 8,
-    "total_r": 5.2,
-    "exbest_avg_r": 0.01,
+    "trades": 347,
+    "sessions": 48,
+    "total_r": 21.6,
+    "exbest_avg_r": 0.009,
     "best_share": 0.87,
-    "green_rate": 0.62,
-    "last10_r": 5.2,
-    "max_dd_r": 4.1,
+    "green_rate": 0.5,
+    "last10_r": 9.2,
+    "max_dd_r": 32.7,
     "misses": [
      "1 day (87% of its R)",
-     "8 sessions"
+     "drawdown 32.7R > total"
     ]
    },
    {
-    "setup": "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
+    "setup": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4",
     "level": "contender",
-    "trades": 55,
-    "sessions": 2,
-    "total_r": 4.7,
-    "exbest_avg_r": 0.036,
+    "trades": 101,
+    "sessions": 16,
+    "total_r": 9.6,
+    "exbest_avg_r": 0.016,
+    "best_share": 0.86,
+    "green_rate": 0.5,
+    "last10_r": 7.4,
+    "max_dd_r": 11.3,
+    "misses": [
+     "1 day (86% of its R)",
+     "drawdown 11.3R > total"
+    ]
+   },
+   {
+    "setup": "ST3-rsi5up-short-pm-t1s1-FD",
+    "level": "primary",
+    "trades": 50,
+    "sessions": 18,
+    "total_r": 6.0,
+    "exbest_avg_r": 0.071,
+    "best_share": 0.47,
+    "green_rate": 0.67,
+    "last10_r": 7.0,
+    "max_dd_r": 2.6,
+    "misses": []
+   },
+   {
+    "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+    "level": "contender",
+    "trades": 46,
+    "sessions": 15,
+    "total_r": 2.4,
+    "exbest_avg_r": 0.019,
     "best_share": 0.66,
-    "green_rate": 1.0,
-    "last10_r": 4.7,
-    "max_dd_r": 0.0,
+    "green_rate": 0.67,
+    "last10_r": 1.3,
+    "max_dd_r": 3.3,
     "misses": [
      "1 day (66% of its R)",
-     "2 sessions"
+     "drawdown 3.3R > total"
     ]
    }
   ],
-  "vs_spy": null,
+  "vs_spy": {
+   "start": "2026-10-13",
+   "end": "2026-12-18",
+   "sessions": 48,
+   "avg_risk_pct": 0.084,
+   "r": -298.6,
+   "book": {
+    "ret_pct": -58.2,
+    "max_dd_pct": -58.5
+   },
+   "spy": {
+    "ret_pct": -6.5,
+    "max_dd_pct": -11.5
+   }
+  },
   "note": "Each day's levels use only the trades up to that day, so no setup is graded with hindsight. Forward check = the setups at a level at the start of the week and their R that week. Versus SPY: the book trades the Contenders picked each Monday, sized before each session so its daily swings match SPY's over the last 20 sessions (same risk); SPY = the whole account in SPY. Closed live paper trades, every account except the Graveyard, R after costs. Educational only — not financial advice."
  },
  "history_note": "Before 2026-12-02 Testing H was the Primary account and Testing G was On Deck (same Alpaca accounts and journals): lots before 12-02 in those accounts ran under the old names and rules.",
- "disclaimer": "Educational only — not financial advice."
+ "disclaimer": "Educational only — not financial advice.",
+ "spy_error": null,
+ "spy_asof": "2026-12-18"
 }
