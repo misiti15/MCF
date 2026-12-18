@@ -151,6 +151,9 @@ SEATFILL = {k: a for k, a in SEATFILL.items()
 # Friday review 2026-12-18 (FOOTRACE-EXIT to the Graveyard + RETIRE-R3, from session 2026-12-21; ledger FRIDAY-1218)
 FRI1218_OUT = {m.split(":")[0] for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
                for e in [json.loads(x)] if e.get("code") == "FRIDAY-1218" for m in e.get("moves", []) + e.get("retired", [])}
+# ROT-B7 2026-12-18 (rotation block 7, GYH V1 Graveyard floor, from session 2026-12-21; ledger ROT-B7)
+FRI1218_OUT |= {m.split(":")[0] for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
+                for e in [json.loads(x)] if e.get("code") == "ROT-B7" for m in e.get("moves", [])}
 
 
 def _on(cfg):
@@ -187,7 +190,7 @@ def test_moves_are_moves(monkeypatch):
         gyh |= {k for k, (f, t) in ROTB3.items() if t == acct}                     # ROT-B3 2026-11-25: moves into this account
         gyh |= {k for k, (f, t) in AMAP.items() if t == acct}                      # ARENA-MAP 2026-12-02: moves into this account
         gyh |= {k for k, (f, t) in ROTB4.items() if t == acct}                     # ROT-B4 2026-12-03: moves into this account
-        gyh |= FRI1218_OUT if acct == "graveyard" else set()                      # Friday review 2026-12-18: FOOTRACE-EXIT into the Graveyard
+        gyh |= FRI1218_OUT if acct == "graveyard" else set()                      # Friday review 2026-12-18: FOOTRACE-EXIT into the Graveyard (+ ROT-B7 floor moves)
         assert not (_on(cfg) & (MOVED_X1 | MOVED_LL) - back - guests - gyh), acct     # switched off where they came from
         assert not (set(cfg["live"]["setup_order"]) & (MOVED_X1 | MOVED_LL) - back - guests - gyh), acct
         assert back <= _on(cfg), acct

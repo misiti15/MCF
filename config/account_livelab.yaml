@@ -63,7 +63,6 @@ live:
   setup_order:
     - GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2   # workbench copy WBDEPLOY-1216 (WB-TOP25-1216; Workbench rule 5: FIRST)
     # ROT1 2026-11-15 (from session 2026-11-16): fewest traded sessions first, then fewest trades (live, all accounts, to 11-13)
-    - L3-gap-slope-rsi5hi-FD-WB5   # C3-WB5 item 5 (owner yes 2026-11-18): refire off; split check PASS (Workbench rule 5: top, right after the SPYEXIT WB4)
     - orb20_a-WB3   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - IDX1-qqq100-0955-TQQQ-trail   # 0 traded sessions / 0 trades
     - LD6-spy-dip020atr-breadthturn-spxl-holdtr-long   # 2 traded sessions / 2 trades
@@ -253,7 +252,7 @@ strategies:
     # entry per symbol-day). Split check (C3-WB): later 11 sessions, copy +0.078R/trade (n 66) vs parent +0.031R (n 81), w/o best
     # day -0.183 vs -0.248, worst day -2.50 vs -2.98R: PASS. research/workbench/c3_wb5/RESULTS.md. Twins apart:
     # parent in On Deck, WB4 in Testing B. Effective session 2026-11-19; parent unchanged.
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-18 after the close (ROT-B7 Graveyard floor); from session 2026-12-21
     refire: false
     refire_cooldown: 6
     type: lab

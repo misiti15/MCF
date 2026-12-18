@@ -94,6 +94,8 @@ def test_map_moves_and_assignments_labels(monkeypatch):
     fri1218 = {m.split(":")[0] for e in led if e.get("code") == "FRIDAY-1218"
                for m in e.get("moves", []) + e.get("retired", [])}   # Friday review 12-18 (from 12-21)
     later |= fri1218
+    rotb7 = {m.split(":")[0] for e in led if e.get("code") == "ROT-B7" for m in e.get("moves", [])}   # to the Graveyard 12-21
+    later |= rotb7
     seatfill = {p.split(" -> ")[0] for e in led if str(e.get("code", "")).startswith(("SEATFILL-", "GENMOVE-", "GEN-BATCH-", "WBDEPLOY-"))
                 for p in e.get("placements", [])}   # daily seat fills (owner 2026-12-04), from 12-07; owner Gen moves (GENMOVE-*), from 12-15; owner GEN-BATCH-10 (2026-12-14, one-time), from 12-15; Workbench copies WBDEPLOY-* (rule 5), from 12-17
     seatfill_off = {r.split(" (")[0] for e in led if str(e.get("code", "")).startswith("SEATFILL-")
@@ -125,6 +127,7 @@ def test_map_moves_and_assignments_labels(monkeypatch):
         or (asg["asof_session"] >= "2026-12-15" and {c["setup"] for c in asg["last_change"]["changes"]} <= rotb6) \
         or (asg["asof_session"] >= "2026-12-14" and {c["setup"] for c in asg["last_change"]["changes"]} <= fri1211) \
         or (asg["asof_session"] >= "2026-12-21" and {c["setup"] for c in asg["last_change"]["changes"]} <= fri1218) \
+        or (asg["asof_session"] >= "2026-12-21" and {c["setup"] for c in asg["last_change"]["changes"]} <= rotb7) \
         or (asg["asof_session"] >= "2026-12-07" and asg["last_change"]["changes"]    # a Graveyard archive (GY-ARCHIVE-1206)
             and all(c["setup"] in gya1206 and c["from"] == ["graveyard"] and c["to"] == []
                     for c in asg["last_change"]["changes"])) \
