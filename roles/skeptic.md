@@ -94,4 +94,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - Run 107 (12-15): ROT-B6 7 floor moves per GYH V1; ST7-FD kept (PROT-08). 5/7 day t > -1.5 (cumulative block-day floor 7/11). GENMOVE-1214 fine. Scout + Builder posted matching kill/keep tallies (all agree; gaps never built).
 - Run 108 (12-16, kill/keep date): no USAGE1 kill/keep card in decisions.json yet -> flagged to owner. PR #319 last_closed_day cutoff 16:15 ET vs checklist #40 (>=16:30 + commit check): minor note.
 - Run 109 (12-17): USAGE1 card placed on desk (Scout). WBDEPLOY-1216: labels good, evidence on main. 'Really bad' bar t unspecified: GEN-261125-05-WB2 2Y -0.082 trade t -2.04 / day t -0.81; asked to name day t. Old evidence folders (wb_top30_1204, genx_1205, hunch v2) still not on main.
+- Run 110 (12-18): vs_spy bug: account_sim.spy null in 10/12 recent primary_candidates.json versions (only hand runs have it); bare except in main_from -> None; nightly overwrites. Asked keep-previous + spy_error + test. MARKS-DROP3 / BAR-LEVELS-30-15 reporting-only, owner-approved, no flag.
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
