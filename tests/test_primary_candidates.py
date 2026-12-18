@@ -328,3 +328,55 @@ def test_vs_spy_percent_side_by_side():
     assert last["top10"]["week_pct"] == round((110000 / 105000 - 1) * 100, 1) and last["spy"]["since_pct"] == 2.0
     assert any("8.0 pts ahead of the S&P 500" in l for l in v["lines"])
     assert vs_spy(books, None, "2026-12-07", "2026-12-15")["spy"] is None
+
+
+def test_failed_spy_fetch_keeps_previous_spy_side(tmp_path, monkeypatch, capsys):
+    """Bug fix 2026-12-17: a failed SPY fetch in the scheduled build must not write null over the last good S&P 500
+    side; it keeps the previous values, records spy_error and emits a GitHub Actions warning."""
+    from mcf.report import solo_spy
+
+    wk = [{"week": "2026-12-07", "eq": 101000}]
+    spy = {"final": 102000, "ret_pct": 2.0, "max_dd_pct": -1.0, "weekly": wk}
+    books = [{"key": "top10", "label": "Top 10", "tradeable": True,
+              "by_risk": {"1": {"final": 110000, "ret_pct": 10.0, "max_dd_pct": -3.0, "weekly": []}}}]
+    win_vs = {"start": "2026-12-02", "end": "2026-12-15", "book": {"ret_pct": 3.0}, "spy": {"ret_pct": 2.0}}
+    prev = {"asof": "2026-12-15", "spy_asof": "2026-12-15",
+            "account_sim": {"start": "2026-12-07", "end": "2026-12-15", "books": books, "spy": spy},
+            "winning": {"vs_spy": win_vs}}
+    out = tmp_path / "primary_candidates.json"
+    out.write_text(json.dumps(prev))
+    monkeypatch.setattr(PC, "OUT", out)
+    monkeypatch.setattr(PC, "ROOT", tmp_path)
+    monkeypatch.setattr(PC, "config_n", lambda: 10)
+
+    def boom(*a, **k):
+        raise ModuleNotFoundError("No module named 'requests'")
+
+    monkeypatch.setattr(solo_spy, "spy_closes", boom)
+    seen = {}
+
+    def fake_build(trades, assign, day, prev=None, n_default=10, now=None, spy_close=None):
+        seen["spy_close"] = spy_close
+        a = {"start": "2026-12-07", "end": day, "books": books, "spy": None, "vs_spy": PC.vs_spy(books, None, "2026-12-07", day)}
+        g = {"size": 10, "picked_before": {"today": {"r": 1.0, "trades": 3}}, "windows": {"today": {"r": 1.0}}}
+        return {"asof": day, "n_default": 10, "groups": {"10": g}, "excluded": {"eligible": 12},
+                "account_sim": a, "winning": {"vs_spy": None}}
+
+    monkeypatch.setattr(PC, "build", fake_build)
+    PC.main_from(pd.DataFrame(), "2026-12-16", assign={})
+    doc = json.loads(out.read_text())
+    assert seen["spy_close"] is None
+    assert doc["account_sim"]["spy"] == spy                                  # previous S&P 500 side kept
+    assert doc["account_sim"]["vs_spy"]["spy"] == {k: spy[k] for k in ("final", "ret_pct", "max_dd_pct")}
+    assert doc["account_sim"]["vs_spy"]["books"][0]["gap_pts"] == 8.0
+    assert doc["winning"]["vs_spy"] == win_vs
+    assert doc["spy_error"].startswith("ModuleNotFoundError") and doc["spy_asof"] == "2026-12-15"
+    assert "::warning::SPY daily closes not fetched" in capsys.readouterr().out
+
+    # a good fetch clears the error and stamps spy_asof with the session
+    ok = PC.keep_spy({"account_sim": {"spy": spy}}, prev, "2026-12-16", None)
+    assert ok["spy_error"] is None and ok["spy_asof"] == "2026-12-16"
+    # a different start (new walk-forward window) is never patched with an old SPY path
+    other = PC.keep_spy({"account_sim": {"start": "2026-12-14", "end": "2026-12-16", "books": books, "spy": None}},
+                        prev, "2026-12-16", "RuntimeError: x")
+    assert other["account_sim"]["spy"] is None and other["spy_asof"] is None

@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -q -e .
+      - run: pip install -q -e ".[alpaca]"   # requests (SPY daily closes): the base install lacks it, so the S&P 500 side was null
       - name: Account journals (read-only refs)
         run: |
           for b in mcf-data mcf-data-testing mcf-data-testing2 mcf-data-explore1 mcf-data-livelab mcf-data-testingd \
