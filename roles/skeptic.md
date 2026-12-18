@@ -95,4 +95,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - Run 108 (12-16, kill/keep date): no USAGE1 kill/keep card in decisions.json yet -> flagged to owner. PR #319 last_closed_day cutoff 16:15 ET vs checklist #40 (>=16:30 + commit check): minor note.
 - Run 109 (12-17): USAGE1 card placed on desk (Scout). WBDEPLOY-1216: labels good, evidence on main. 'Really bad' bar t unspecified: GEN-261125-05-WB2 2Y -0.082 trade t -2.04 / day t -0.81; asked to name day t. Old evidence folders (wb_top30_1204, genx_1205, hunch v2) still not on main.
 - Run 110 (12-18): vs_spy bug: account_sim.spy null in 10/12 recent primary_candidates.json versions (only hand runs have it); bare except in main_from -> None; nightly overwrites. Asked keep-previous + spy_error + test. MARKS-DROP3 / BAR-LEVELS-30-15 reporting-only, owner-approved, no flag.
+- Run 110b (12-18 02:20): vs_spy fixed in PR #326 (missing alpaca extra -> requests ModuleNotFoundError). Verified code; watch 3 scheduled builds with non-null spy.ret_pct from 12-18.
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
