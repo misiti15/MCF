@@ -1,0 +1,37 @@
+2024-10: sessions 23 (SPY rows 23); rs950 140, rs930 156
+2025-03: sessions 21 (SPY rows 21); rs950 95, rs930 117
+2025-04: sessions 21 (SPY rows 21); rs950 66, rs930 110
+2025-05: sessions 21 (SPY rows 21); rs950 150, rs930 144
+2025-06: sessions 20 (SPY rows 20); rs950 170, rs930 180
+2025-07: sessions 22 (SPY rows 22); rs950 146, rs930 130
+2025-08: sessions 21 (SPY rows 21); rs950 126, rs930 124
+2025-09: sessions 21 (SPY rows 21); rs950 140, rs930 140
+2025-10: sessions 23 (SPY rows 23); rs950 153, rs930 160
+2025-11: sessions 19 (SPY rows 19); rs950 111, rs930 115
+2025-12: sessions 22 (SPY rows 22); rs950 131, rs930 148
+2026-01: sessions 20 (SPY rows 20); rs950 132, rs930 126
+2026-02: sessions 19 (SPY rows 19); rs950 86, rs930 110
+2026-03: sessions 22 (SPY rows 22); rs950 127, rs930 161
+2026-04: sessions 21 (SPY rows 21); rs950 173, rs930 170
+2026-05: sessions 20 (SPY rows 20); rs950 166, rs930 170
+2026-06: sessions 21 (SPY rows 21); rs950 141, rs930 140
+2026-07: sessions 22 (SPY rows 22); rs950 108, rs930 170
+2026-08: sessions 21 (SPY rows 21); rs950 118, rs930 123
+2026-09: sessions 21 (SPY rows 21); rs950 123, rs930 110
+2026-10: sessions 22 (SPY rows 22); rs950 151, rs930 140
+2026-11: sessions 20 (SPY rows 20); rs950 74, rs930 102
+2026-12: sessions 3 (SPY rows 3); rs950 20, rs930 30
+months 23 (2024-10..2026-12); locked block not loaded
+RS950 long t1s1 (RS >= 0.5 ATR vs SPY since 09:50, 10:30-11:25, SPY above 09:50): n 2847 on 328 sessions; avg -0.0889; win 49%; day t -2.47
+  TRAIN n 1428 avg -0.0841 | VALID n 1419 avg -0.0937; excess vs random TRAIN +0.0098 VALID -0.0090
+  w/o best day -0.0927 (best 2026-11-25 +9.76R, share 2%); w/o top-2 -0.0963; positive months 35% (8/23)
+  session regime up (hindsight): n 1151 avg +0.0108
+  session regime flat (hindsight): n 992 avg -0.0567
+  session regime down (hindsight): n 704 avg -0.2974
+  SPY since 09:50 at entry < +0.3 ATR n 2525 avg -0.0906 | >= +0.3 ATR n 322 avg -0.0755
+DESCRIPTIVE comparison, old t4 anchor (09:30 open, SPY above its open):
+  RS930: n 3076 on 319 sessions; avg -0.0905; win 49%; day t -3.53
+  TRAIN n 1524 avg -0.0807 | VALID n 1552 avg -0.1000; excess vs random TRAIN -0.0067 VALID -0.0105
+  w/o best day -0.0940 (best 2026-04-02 +9.85R, share 2%); w/o top-2 -0.0975; positive months 35% (8/23)
+RS950-1218 PASS False; near-miss False (configs 1, lineage t4 609 earlier configs + 1 holdout look, day t >= 1.5)
+Educational only - not financial advice.
