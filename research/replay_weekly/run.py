@@ -101,6 +101,16 @@ def sessions(start: str, end: str | None = None) -> tuple[list[date], dict[str, 
     return out, skipped
 
 
+def deepen(start: str, base: str = "claude/intraday-trading-system-witis4") -> None:
+    """The as-traded replay reads each session's account limits / risk switches from the config committed before that
+    session (harness.config_at): a shallow clone must reach back past `start` (it fails loudly otherwise)."""
+    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True)
+    if r.stdout.strip() != "true":
+        return
+    since = (pd.Timestamp(start) - pd.Timedelta(days=21)).date()
+    subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", f"--shallow-since={since}", "origin", base], check=False)
+
+
 # ------------------------------------------------------------------------------------------------------- 3. replay
 def done(runs: Path, acct: str, d: date) -> bool:
     return (runs / acct / str(d) / "stats.json").exists()
@@ -246,7 +256,7 @@ def build(runs: Path, board: dict[str, list[str]], days: list[str], skipped: dic
                                           "extra": None if not len(lv) else
                                           round(max(0.0, (len(x) - float(lv["m"].sum())) / len(lv)), 3)}}
     never = sorted(n for n in listed if n not in setups)
-    zero = sorted(n for n, v in setups.items() if not v["trades"])
+    zero = sorted(n for n in listed if n in setups and not setups[n]["trades"])
     now = pd.Timestamp.now(tz=NY)
     return {"generated": f"{now:%Y-%m-%d %H:%M} ET", "window": f"{days[0]} to {days[-1]}" if days else None,
             "note": ("Session replay (docs/GLOSSARY.md): recorded sessions replayed through the live runner, each "
@@ -256,7 +266,9 @@ def build(runs: Path, board: dict[str, list[str]], days: list[str], skipped: dic
             "engine": ENGINE,
             "setups": setups, "meta": meta,
             "coverage": {"accounts": list(board), "sessions": days, "skipped_sessions": skipped,
-                         "listed_setups": len(listed), "with_replay": len(setups) - len(zero),
+                         "listed_setups": len(listed),
+                         "with_replay": sum(1 for n in listed if n in setups and setups[n]["trades"]),
+                         "off_board_with_replay": sum(1 for n in setups if n not in set(listed)),
                          "replayed_zero_trades": zero, "not_replayed": never, "errors": errors,
                          "graveyard": "graveyard" in board}}
 
@@ -292,6 +304,7 @@ def main(argv=None):
         subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin"] +
                        [f"refs/heads/{b}:refs/remotes/origin/{b}" for b in
                         [__import__("score").BRANCH_DB.get(x, f"mcf-data-{x}") for x in accounts]], check=False)
+    deepen(a.start)
     days, skipped = sessions(a.start, a.end)
     if not days:
         print("MCF — weekly Session replay: no complete sessions in the window; nothing done. " + DISCLAIMER)

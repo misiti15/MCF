@@ -74,6 +74,7 @@ def _one(job: dict) -> dict:
                                         "shortable": "session universe.csv" if short else "today's flags"}
         res["stats"]["missing_modules"] = cfg.get("_replay_missing_modules", [])
         harness.write(res, out)
+        (out / "error.json").unlink(missing_ok=True)      # an earlier failed attempt of this session
         return res["stats"]
     except Exception as e:  # one bad session must not stop the run
         import traceback
