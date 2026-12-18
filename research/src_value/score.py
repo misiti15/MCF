@@ -200,9 +200,13 @@ def main(argv=None):
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--split", default=None, help="score the forward sources on a split (e.g. 2026-12-01)")
     ap.add_argument("--replay-runs", default=None, help="weekly calibrated replay runs (research/replay_weekly)")
+    ap.add_argument("--live-until", default=None, help="last live session counted (e.g. the last completed one)")
     a = ap.parse_args(argv)
     OUT = Path(a.out)
     live, shadow = live_trades()
+    if a.live_until:
+        live = live[live.date.astype(str).str[:10] <= a.live_until]
+        shadow = shadow[shadow.date.astype(str).str[:10] <= a.live_until]
     srcs = sources(set(live.strategy), shadow)
     if a.split:
         srcs.pop("Shadow", None)

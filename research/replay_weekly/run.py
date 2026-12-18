@@ -92,7 +92,9 @@ def sessions(start: str, end: str | None = None) -> tuple[list[date], dict[str, 
     out, skipped = [], {}
     for d in days:
         if not store.pack_path(d).exists():
-            continue                                   # holiday / no session (no pack published)
+            if store.frozen_setups(d, "origin/mcf-data") is not None:     # live traded that day: the pack is missing
+                skipped[str(d)] = "no session pack published (store-bars)"
+            continue                                   # else a holiday / no session
         ok, why = pack_complete(d)
         if ok:
             out.append(d)
@@ -281,7 +283,10 @@ def recheck(runs: Path, accounts: list[str], days: list[str], skipped: dict, liv
             and any((runs / a / d / "stats.json").exists() for d in days)]       # accounts with replayed sessions
     args = ["--run", str(runs), "--dates", f"{days[0]}..{days[-1]}", "--accounts", ",".join(have),
             "--live-dir", str(live_dir), "--out", str(out), "--skip", ",".join(sorted(skipped))]
-    score.main(args)
+    import contextlib
+
+    with contextlib.redirect_stdout(sys.stderr):     # stdout carries only the 5-line summary
+        score.main(args)
     return json.loads((out / "scorecard.json").read_text())
 
 

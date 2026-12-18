@@ -39,12 +39,19 @@ git commit -m "Weekly Session replay refresh <last session>"   # reporting only;
 ```
 
 - Incremental: per-session outputs are cached under `$MCF_REPLAY_STORE/runs/weekly-aslive/<account>/<day>/`, so a week
-  adds ~5 sessions × ~9 accounts. Measured cost: ~9.5 CPU-minutes per account-session (full universe), ~2.5 GB RAM per
-  worker; ~5 sessions × 9 accounts ≈ 7 CPU-hours ≈ 2 hours wall with 4 workers. Disk: ~20 MB per session pack + ~15 MB
+  adds ~5 sessions × ~9 accounts. Measured cost: ~10-35 CPU-minutes per account-session (full universe; Testing D and Generator the
+  slowest), ~1.5 GB RAM per process; ~5 sessions × 9 accounts ≈ 13 CPU-hours ≈ 3-4 hours wall with 4 processes. Disk: ~20 MB per session pack + ~15 MB
   priors per session.
 - `--no-replay` re-exports / rechecks from the cache only; `--start` widens the window back (default 2026-11-17, the first
   session after the last calibration; poll logs exist from 2026-10-22, packs from 2026-10-06); `--end` pins the last
   session; `--graveyard` adds the Graveyard.
+- History: the as-traded replay reads each session's account limits and risk switches from the config committed before
+  that session's open (`harness.config_at`), so the clone must reach back past `--start`. `run.py` deepens a shallow
+  clone itself (`git fetch --shallow-since=<start − 21 days>`), and the replay now fails loudly when a session has no
+  config commit (on the first run a shallow clone had silently replayed every older session with today's limits).
+- Engine robustness (2026-12-17): one runner process per (account, session) — an out-of-memory kill loses only that
+  pair; the broker's flatten waits run on the replay clock; a module whose fast-path mask raises falls back to the real
+  code; a failed session leaves `error.json` and is retried next run (listed in `coverage.errors`).
 - A session pack fetched before 16:05 ET of its own session holds only part of the day: the job leaves that session out
   and names it (2026-12-02 and 2026-12-15 were such packs when this job was first run).
 
