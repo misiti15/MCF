@@ -18,7 +18,10 @@ TESTING = ["testing2", "explore1", "livelab", "testingd", "testinge", "testingf"
 # CWT14-failbrk-pdl-p10-lowvol-long-WB3 followed (FOOTRACE-EXIT, Friday review 12-11, from 2026-12-14)
 ARENA_MAP = {"MF2-open-rsimidhi-flowsell-FD-WB3": "graveyard", "CWT14-failbrk-pdl-p10-lowvol-long-WB3": "graveyard",   # Friday review 12-11 (FOOTRACE-EXIT): H -> Graveyard
             
-             "ST7-rsi50dn-long-pm-t1s1-FD-WB1": "testing", "NM-RWN5-ns3-mon-weakrs-short-WB3": "testing"}
+             "ST7-rsi50dn-long-pm-t1s1-FD-WB1": "testing", "NM-RWN5-ns3-mon-weakrs-short-WB3": "testing",
+             "RW3-gapdn-rsi5pop-flowsell-short-FD-WB4": "graveyard"}   # Friday review 12-18 (FOOTRACE-EXIT, from 12-21): C -> Graveyard
+# RETIRE-R3 at the Friday review 2026-12-18 (from 12-21): terminal, off everywhere (block kept in the Graveyard)
+RETIRED_1218 = {"CWT14-failbrk-pdl-p10-lowvol-long-WB3"}
 COPIES = {   # copy -> (account, parent); RW3 / RW5 WB3 replaced by their WB4 (owner "SPYEXIT build yes" 2026-11-16)
     "MF2-open-rsimidhi-flowsell-FD-WB3": ("testing2", "MF2-open-rsimidhi-flowsell-FD"),
     "RW6G1-ns2-up3-vwap2sd-short-FD-WB3": ("testing2", "RW6G1-ns2-up3-vwap2sd-short-FD"),
@@ -42,7 +45,7 @@ COPIES = {   # copy -> (account, parent); RW3 / RW5 WB3 replaced by their WB4 (o
     "CWT09-gapdn-vwaploss-g10-short-WB4": ("testingf", "CWT09-gapdn-vwaploss-g10-short"),
     "NM-ETF-late-dip-di-long-WB4": ("graveyard", "NM-ETF-late-dip-di-long"),   # owner 2026-11-17 "WB ETFDIP-4 yes"; ROT-B5 2026-12-08: E -> Graveyard
 }
-COPIES = {k: (ARENA_MAP.get(k, a), p) for k, (a, p) in COPIES.items()}
+COPIES = {k: (ARENA_MAP.get(k, a), p) for k, (a, p) in COPIES.items() if k not in RETIRED_1218}
 
 
 def _acct(a):

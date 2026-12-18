@@ -65,11 +65,9 @@ live:
   setup_order:
     - GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2   # workbench copy WBDEPLOY-1216 (WB-TOP25-1216; Workbench rule 5: FIRST)
     # ROT1 2026-11-15 (from session 2026-11-16): fewest traded sessions first, then fewest trades (live, all accounts, to 11-13)
-    - RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230   # Remedy-Q copy (WW-REMEDY-Q (a), owner 2026-11-20): FIRST (Workbench rule 5: copies at the top)
     - RW6G1-ns2-up3-vwap2sd-short-FD-WB3   # workbench copy, owner 2026-11-16 "Yes to all 15 WB copies" (Workbench rule 5: top)
     - GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long   # 3 traded sessions / 18 trades
     - GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short   # 4 traded sessions / 75 trades
-    - GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short   # 5 traded sessions / 10 trades
     - GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short   # 6 traded sessions / 15 trades
     - NM-MF3-qqqdn-gapdn-FD   # 7 traded sessions / 35 trades
     - GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 24 tr, 5/21 traded/active days, -2.9R, avg -0.122, w/o best day -0.178); appended last
@@ -1265,7 +1263,7 @@ strategies:
         overlap_with: CWT14-failbrk-pdl-p05-long
         n_tried_in_run: 3000
   GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short:   # moved from Setup Generator 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, rebalance); from session 2026-11-16
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
     type: lab
     module: research/generator/modules/GEN-261026-04-orbfaildn-open-short.py
     context:
@@ -1792,7 +1790,7 @@ strategies:
     # lots still exit by their own rules. Cut-off from the re-check (live plateau 12:15-13:00, lab FIT plateau 12:15-12:45,
     # CHECK scored once): research/remedyq_1120/verdicts.json. Parent in Primary unchanged. Effective session 2026-11-23
     # (ledger 2026-11-23-remedyq-testing-copies). Testing copy, scored on later sessions only.
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
     type: lab
     module: research/bdi/fullday/RW3-gapdn-rsi5pop-flowsell-short-FD.py
     min_adv: 95000000

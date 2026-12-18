@@ -47,7 +47,6 @@ live:
   longs_first_on_ties: true
   # One position per symbol across setups: narrowest (fewest expected trades/day) first.
   setup_order:
-    - NS2-sma50break-overbought-short       # former primary (windowed 09:50-11:30)
     - ST2-slope20up-long-am-t05s1-FD        # ~25.72/day
     - LIQ-orl-sweep-open15-s25-long         # ~31.3/day
     - RW2-exhaustion-noon-adv150-short-FD   # ~52.08/day
@@ -135,26 +134,30 @@ live:
     - GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long   # moved in 2026-11-27 (FOOTRACE-EXIT; to 11-27: 129 tr, 21 active days, -11.8R, avg -0.092, w/o best day -0.456, day t -1.71); appended last
     - GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short   # moved in 2026-12-02 (ROT-B4 Graveyard floor; GEN, owner pre-consent 2026-11-25; to 12-02: 52 tr, 14/29 traded/active days, -21.5R, avg -0.414, shrunk -0.299, w/o best day -0.469, last-5 -0.461); appended last
     - MF1-945-flowsell-vwapup   # moved in 2026-12-02 (ROT-B4 Graveyard floor; to 12-02: 43 tr, 22/39 traded/active days, -11.4R, avg -0.266, shrunk -0.182, w/o best day -0.407, last-5 -0.140); appended last
-    - L3-gap-slope-fromopen-FD-WB4   # moved in 2026-12-04 (owner L3-COPIES; all accounts to 12-04 (run 1, LR8 R after costs): 223 tr, 12 days, -166.9R, avg -0.748, w/o best day -0.777, 2/12 green, day t -2.65; excl. 11-25: 83 tr, avg -0.208, w/o best day -0.248; 12-04 -2.3R); appended last
     - L3-gap-slope-fromopen-FD-RQa-1230   # moved in 2026-12-04 (owner L3-COPIES; all accounts to 12-04 (Testing F then D): 154 tr, 9 days, -110.9R, avg -0.720, w/o best day -0.792, 2/9 green, day t -2.40; excl. 11-25 (11:00 check): 64 tr, avg -0.226; 12-04 -3.4R); appended last
     - L3-gap-slope-lowdist-FD-WB4   # moved in 2026-12-04 (owner L3-COPIES; all accounts to 12-04: 210 tr, 9 days, -128.5R, avg -0.612, w/o best day -0.638, 3/9 green, day t -1.75; excl. 11-25: 16 tr, avg -0.288; 12-04 -2.5R; parent already in the Graveyard (ROT-B4)); appended last
     - GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long   # moved in 2026-12-04 (FOOTRACE-EXIT, Friday review; live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 33 tr, 30 active days, -22.8R, avg -0.691, w/o best day -0.695, w/o top 2 -0.680, day t -8.10); appended last
     - GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long   # moved in 2026-12-04 (FOOTRACE-EXIT, Friday review; live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 30 tr, 33 active days, -12.6R, avg -0.422, w/o best day -0.760, w/o top 2 -0.809, day t -2.42); appended last
     - GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long   # moved in 2026-12-04 (FOOTRACE-EXIT, Friday review; live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 41 tr, 26 active days, -14.1R, avg -0.345, w/o best day -0.426, w/o top 2 -0.503, day t -1.87); appended last
-    - MF4-h40-open-flowsell   # moved in 2026-12-04 (FOOTRACE-EXIT, Friday review; live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 115 tr, 41 active days, -8.0R, avg -0.069, w/o best day -0.165, w/o top 2 -0.190, day t -1.80); appended last
     - RW1-gapdn-bounce-flowsell-short-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 93 tr, 13/15 traded/active days, -21.3R, avg -0.229, shrunk -0.188, w/o best day -0.318, last-5 -0.479); appended last
     - NM-ETF-late-dip-di-long-WB4   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 51 tr, 11/15 traded/active days, -13.6R, avg -0.266, shrunk -0.191, w/o best day -0.419, last-5 -0.127); appended last
     - RW7-gapdn-bounce-early-short-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 229 tr, 12/15 traded/active days, -38.9R, avg -0.170, shrunk -0.156, w/o best day -0.237, last-5 -0.340); appended last
     - MF2-open-rsimidhi-flowsell-FD-WB3   # moved in 2026-12-08 (ROT-B5 Graveyard floor; to 12-08: 48 tr, 11/15 traded/active days, -37.5R, avg -0.782, shrunk -0.552, w/o best day -0.825, last-5 -0.498); appended last
-    - CWT14-failbrk-pdl-p10-lowvol-long-WB3   # moved in 2026-12-11 (FOOTRACE-EXIT, Friday review; from Testing H; live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 258 tr, 18 active days, -34.8R, avg -0.135, w/o best day -0.242, w/o top 2 -0.270, day t -2.62); appended last
     - orb20_a   # moved in 2026-12-11 (FOOTRACE-EXIT, Friday review; from Testing G; live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 59 tr, 47 active days, -10.0R, avg -0.170, w/o best day -0.273, w/o top 2 -0.355, day t -1.55); appended last
-    - NM-AR-AM-gapdown-capitulation-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 147 tr, 26/40 traded/active days, -28.1R, avg -0.191, shrunk -0.168, w/o best day -0.301, last-5 -0.545); appended last
     - ULT-07-pm-volatile-dip-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 50 tr, 14/16 traded/active days, -9.4R, avg -0.188, shrunk -0.134, w/o best day -0.207, last-5 -0.248); appended last
     - ULT-05-withgap-cont-short   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 235 tr, 14/16 traded/active days, -28.3R, avg -0.120, shrunk -0.111, w/o best day -0.186, last-5 -0.116); appended last
     - NS5-sma50-flush-oversold-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 70 tr, 25/47 traded/active days, -11.5R, avg -0.164, shrunk -0.127, w/o best day -0.195, last-5 -0.531); appended last
     - GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 109 tr, 16/35 traded/active days, -50.5R, avg -0.463, shrunk -0.391, w/o best day -0.787, last-5 -0.152); appended last
     - ULT-13-st7-sharp-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 71 tr, 15/16 traded/active days, -9.6R, avg -0.136, shrunk -0.106, w/o best day -0.155, last-5 -0.142); appended last
     - GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long   # moved in 2026-12-14 (ROT-B6 Graveyard floor; to 12-14: 448 tr, 10/38 traded/active days, -87.4R, avg -0.195, shrunk -0.187, w/o best day -0.332, last-5 -0.380); appended last
+    - GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long   # moved in 2026-12-18 (FOOTRACE-EXIT, Friday review; from Setup Generator; live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 215 tr, 16 active days, -76.2R, avg -0.355, w/o best day -0.364, w/o top 2 -0.379, day t -3.86); appended last
+    - GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short   # moved in 2026-12-18 (FOOTRACE-EXIT, Friday review; from Testing A; live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 34 tr, 39 active days, -12.4R, avg -0.363, w/o best day -0.425, w/o top 2 -0.469, day t -2.80); appended last
+    - GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long   # moved in 2026-12-18 (FOOTRACE-EXIT, Friday review; from Testing G; live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 31 tr, 43 active days, -10.9R, avg -0.352, w/o best day -0.371, w/o top 2 -0.387, day t -2.69); appended last
+    - MF2-open-rsimidhi-flowsell   # moved in 2026-12-18 (FOOTRACE-EXIT, Friday review; from Testing B; live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 30 tr, 51 active days, -12.4R, avg -0.412, w/o best day -0.520, w/o top 2 -0.635, day t -2.34); appended last
+    - RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230   # moved in 2026-12-18 (FOOTRACE-EXIT, Friday review; from Testing A; live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 89 tr, 19 active days, -21.2R, avg -0.239, w/o best day -0.337, w/o top 2 -0.378, day t -1.74); appended last
+    - RW3-gapdn-rsi5pop-flowsell-short-FD-WB4   # moved in 2026-12-18 (FOOTRACE-EXIT, Friday review; from Testing C; live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 135 tr, 23 active days, -14.3R, avg -0.106, w/o best day -0.133, w/o top 2 -0.165, day t -1.68); appended last
+    - GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long   # moved in 2026-12-18 (FOOTRACE-EXIT, Friday review; from Testing F; live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 37 tr, 40 active days, -13.8R, avg -0.373, w/o best day -0.474, w/o top 2 -0.521, day t -1.64); appended last
+    - GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short   # moved in 2026-12-18 (FOOTRACE-EXIT, Friday review; from Testing B; live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 32 tr, 44 active days, -7.7R, avg -0.241, w/o best day -0.318, w/o top 2 -0.436, day t -1.52); appended last
 strategies:
   # ---- from Testing 2 (there since 2026-10-20, moved from Testing 1)
   heat_fade_long:   # ex-primary "Midday Gap-Up Dip Buy" (default.yaml block, enabled here)
@@ -261,7 +264,8 @@ strategies:
     tags: [graveyard, "moved to Graveyard 2026-10-21 (owner)"]
   NS2-sma50break-overbought-short:   # ex-primary "Big Gainer Average Reclaim Fade"
     # moved to Graveyard 2026-10-21 (owner)
-    enabled: true
+    retired: {from: "2026-12-21", code: RETIRE-R3, reason: "whole live record to 12-18: 29 sessions, 183 trades, avg R w/o best day -0.212 (<= -0.10), last-10-session R -12.1 (<= 0)"}
+    enabled: false   # RETIRED 2026-12-18 after the close (owner RETIRE-R3, Friday review; from session 2026-12-21): terminal, record kept, never deleted
     type: lab
     module: research/owner1008/NS2-sma50break-overbought-short.py
     min_adv: 95000000
@@ -3809,7 +3813,8 @@ strategies:
   L3-gap-slope-fromopen-FD-WB4:   # moved from Testing A 2026-12-04 after the close (owner L3-COPIES yes 2026-12-04); from session 2026-12-07
     refire: true
     refire_cooldown: 1
-    enabled: true   # L3-COPIES: block copied unchanged from Testing A. all accounts to 12-04 (run 1, LR8 R after costs): 223 tr, 12 days, -166.9R, avg -0.748, w/o best day -0.777, 2/12 green, day t -2.65; excl. 11-25: 83 tr, avg -0.208, w/o best day -0.248; 12-04 -2.3R
+    retired: {from: "2026-12-21", code: RETIRE-R3, reason: "whole live record to 12-18: 22 sessions, 309 trades, avg R w/o best day -0.630 (<= -0.10), last-10-session R -21.5 (<= 0)"}
+    enabled: false   # RETIRED 2026-12-18 after the close (owner RETIRE-R3, Friday review; from session 2026-12-21): terminal, record kept, never deleted
     type: lab
     module: research/workbench/L3-gap-slope-fromopen-FD/modules/L3-gap-slope-fromopen-FD-WB4.py
     min_adv: 0
@@ -4052,7 +4057,8 @@ strategies:
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3000
   MF4-h40-open-flowsell:   # moved from Testing A 2026-12-04 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-07
-    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing A (merged). live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 115 tr, 41 active days, -8.0R, avg -0.069, w/o best day -0.165, w/o top 2 -0.190, day t -1.80
+    retired: {from: "2026-12-21", code: RETIRE-R3, reason: "whole live record to 12-18: 30 sessions, 203 trades, avg R w/o best day -0.332 (<= -0.10), last-10-session R -43.8 (<= 0)"}
+    enabled: false   # RETIRED 2026-12-18 after the close (owner RETIRE-R3, Friday review; from session 2026-12-21): terminal, record kept, never deleted
     type: lab
     module: research/primitives/marcoflow/MF-h40-open-flowsell.py
     min_adv: 95000000
@@ -4134,7 +4140,8 @@ strategies:
     - workbench
     - parent:MF2-open-rsimidhi-flowsell-FD
   CWT14-failbrk-pdl-p10-lowvol-long-WB3:   # moved from Testing H 2026-12-11 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-14
-    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing H (merged). live to 12-11 (all accounts, run 1, LR8 R after costs, identical signals once): 258 tr, 18 active days, -34.8R, avg -0.135, w/o best day -0.242, w/o top 2 -0.270, day t -2.62
+    retired: {from: "2026-12-21", code: RETIRE-R3, reason: "whole live record to 12-18: 23 sessions, 316 trades, avg R w/o best day -0.161 (<= -0.10), last-10-session R -7.5 (<= 0)"}
+    enabled: false   # RETIRED 2026-12-18 after the close (owner RETIRE-R3, Friday review; from session 2026-12-21): terminal, record kept, never deleted
     type: lab
     module: research/workbench/CWT14-failbrk-pdl-p10-lowvol-long/modules/CWT14-failbrk-pdl-p10-lowvol-long-WB3.py
     min_adv: 95000000
@@ -4164,7 +4171,8 @@ strategies:
     - graveyard
     - moved from Testing G 2026-12-11 (FOOTRACE-EXIT)
   NM-AR-AM-gapdown-capitulation-long:   # moved from Testing A 2026-12-14 after the close (ROT-B6 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-15
-    enabled: true   # ROT-B6 Graveyard floor: block copied unchanged from Testing A (merged). live to 12-14 (all accounts, run 1, LR8 R after costs, identical signals once): 147 tr, 26 traded / 40 active days, -28.1R, avg -0.191, shrunk -0.168, w/o best day -0.301 (best-day share n/a), w/o top 2 -0.387, day t -0.93, last-5 -0.545; 12-14 alone -1.1R
+    retired: {from: "2026-12-21", code: RETIRE-R3, reason: "whole live record to 12-18: 29 sessions, 157 trades, avg R w/o best day -0.317 (<= -0.10), last-10-session R -23.0 (<= 0)"}
+    enabled: false   # RETIRED 2026-12-18 after the close (owner RETIRE-R3, Friday review; from session 2026-12-21): terminal, record kept, never deleted
     type: lab
     module: research/swarm1017/final/modules/AR-AM-gapdown-capitulation.py
     min_adv: 95000000
@@ -4391,6 +4399,400 @@ strategies:
         score: 0.85
         max_overlap: 0.426
         overlap_with: CWT14-failbrk-orl-p05-long
+        n_tried_in_run: 3000
+  GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long:   # moved from Setup Generator 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Setup Generator (merged). live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 215 tr, 16 active days, -76.2R, avg -0.355, w/o best day -0.364, w/o top 2 -0.379, day t -3.86
+    type: lab
+    module: research/generator/modules/GEN-261125-04-ret15matr-lo-lunch-long.py
+    context:
+    - qqq_fo
+    min_adv: 150000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Setup Generator 2026-12-18 (FOOTRACE-EXIT)
+    - generated
+    - gen-2026-11-25
+    gen:
+      date: '2026-11-25'
+      spec:
+        side: long
+        window: LUNCH
+        geom: hold
+        min_adv: 150000000.0
+        conds:
+        - - dist_pdl_atr
+          - <=
+          - 0.14
+        - - flow3
+          - <=
+          - -1.0
+        - - qqq_fo
+          - '>'
+          - 0.3
+        - - ret3_atr
+          - <=
+          - -0.16
+      key: 3b1f8b9d213ba5d8
+      screen:
+        train:
+          n: 4071
+          exp_r: 0.1187
+          t: 0.42
+          win: 0.413
+          days: 114
+        valid:
+          n: 5375
+          exp_r: 0.0129
+          t: 0.17
+          win: 0.455
+          days: 110
+        all:
+          n: 9446
+          exp_r: 0.0585
+          t: 0.45
+          win: 0.437
+          days: 224
+        per_day: 21.179
+        per_day_valid: 25.354
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.3968
+        exp_down: -0.5934
+        exp_flat: -0.0761
+        excess_train: 0.002
+        excess_valid: 0.029
+        tier1: true
+        score: 0.42
+        max_overlap: 0.444
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3148
+  GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short:   # moved from Testing A 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing A (merged). live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 34 tr, 39 active days, -12.4R, avg -0.363, w/o best day -0.425, w/o top 2 -0.469, day t -2.80
+    type: lab
+    module: research/generator/modules/GEN-261026-04-orbfaildn-open-short.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing A 2026-12-18 (FOOTRACE-EXIT)
+    - generated
+    - gen-2026-10-26
+    gen:
+      date: '2026-10-26'
+      spec:
+        side: short
+        window: OPEN
+        geom: holdtr
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.5
+        - - orb_fail_dn
+          - ==
+          - 1.0
+        - - ret3
+          - <=
+          - -0.55
+        - - sma50_dist_pct
+          - <=
+          - -0.3
+      key: 65fee2dadfb1f216
+      screen:
+        train:
+          n: 343
+          exp_r: 0.0165
+          t: 0.15
+          win: 0.472
+          days: 109
+        valid:
+          n: 683
+          exp_r: 0.0419
+          t: 0.45
+          win: 0.526
+          days: 126
+        all:
+          n: 1026
+          exp_r: 0.0334
+          t: 0.47
+          win: 0.508
+          days: 235
+        per_day: 2.408
+        per_day_valid: 3.557
+        exp_up: -0.1663
+        exp_down: 0.2372
+        exp_flat: 0.2253
+        excess_train: 0.2055
+        excess_valid: 0.1077
+        tier1: true
+        score: 0.4
+        max_overlap: 0.5
+        overlap_with: LD3-st2-idxturn-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long:   # moved from Testing G 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing G (merged). live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 31 tr, 43 active days, -10.9R, avg -0.352, w/o best day -0.371, w/o top 2 -0.387, day t -2.69
+    type: lab
+    module: research/generator/modules/GEN-261020-08-flowshift-lo-open-long.py
+    context:
+    - qqq_fo
+    min_adv: 20000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing G 2026-12-18 (FOOTRACE-EXIT)
+    - generated
+    - gen-2026-10-20
+    gen:
+      date: '2026-10-20'
+      spec:
+        side: long
+        window: OPEN
+        geom: t05s05
+        min_adv: 20000000.0
+        conds:
+        - - compress6_atr
+          - <=
+          - 0.077
+        - - flow_shift
+          - <=
+          - -0.41
+        - - qqq_fo
+          - '>'
+          - 0.0
+      key: f12ec428c28bbc53
+      screen:
+        train:
+          n: 183
+          exp_r: 0.2032
+          t: 2.27
+          win: 0.76
+          days: 49
+        valid:
+          n: 58
+          exp_r: 0.1048
+          t: 1.02
+          win: 0.621
+          days: 31
+        all:
+          n: 241
+          exp_r: 0.1795
+          t: 2.29
+          win: 0.726
+          days: 80
+        per_day: 0.566
+        per_day_valid: 0.302
+        exp_up: 0.2613
+        exp_down: 0.0119
+        exp_flat: -0.1023
+        excess_train: 0.0921
+        excess_valid: 0.156
+        tier1: false
+        score: 0.77
+        max_overlap: 0.167
+        overlap_with: MF1-945-flowsell-vwapup
+        n_tried_in_run: 3146
+  MF2-open-rsimidhi-flowsell:   # moved from Testing B 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing B (merged). live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 30 tr, 51 active days, -12.4R, avg -0.412, w/o best day -0.520, w/o top 2 -0.635, day t -2.34
+    type: lab
+    module: research/primitives/marcoflow/MF-open-rsimidhi-flowsell.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1100
+    scale_out_r: null
+    former_primary:
+      demoted: '2026-10-27'
+      first_testing_session: '2026-10-28'
+      review_after_sessions: 10
+    tags:
+    - graveyard
+    - moved from Testing B 2026-12-18 (FOOTRACE-EXIT)
+  RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230:   # moved from Testing A 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing A (merged). live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 89 tr, 19 active days, -21.2R, avg -0.239, w/o best day -0.337, w/o top 2 -0.378, day t -1.74
+    type: lab
+    module: research/bdi/fullday/RW3-gapdn-rsi5pop-flowsell-short-FD.py
+    min_adv: 95000000
+    window:
+    - 950
+    - 1230
+    scale_out_r: null
+    remedy_q: (a) no new entries after 12:30 ET; parent RW3-gapdn-rsi5pop-flowsell-short-FD (Primary)
+    tags:
+    - graveyard
+    - moved from Testing A 2026-12-18 (FOOTRACE-EXIT)
+    - remedy_q
+    - Remedy-Q
+    - workbench
+    - parent:RW3-gapdn-rsi5pop-flowsell-short-FD
+  RW3-gapdn-rsi5pop-flowsell-short-FD-WB4:   # moved from Testing C 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing C (merged). live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 135 tr, 23 active days, -14.3R, avg -0.106, w/o best day -0.133, w/o top 2 -0.165, day t -1.68
+    type: lab
+    module: research/workbench/RW3-gapdn-rsi5pop-flowsell-short-FD/modules/RW3-gapdn-rsi5pop-flowsell-short-FD-WB4.py
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1500
+    context:
+    - spy_fo
+    scale_out_r: null
+    spy_exit_pct: 0.3
+    tags:
+    - graveyard
+    - moved from Testing C 2026-12-18 (FOOTRACE-EXIT)
+    - workbench
+    - parent:RW3-gapdn-rsi5pop-flowsell-short-FD
+  GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long:   # moved from Testing F 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing F (merged). live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 37 tr, 40 active days, -13.8R, avg -0.373, w/o best day -0.474, w/o top 2 -0.521, day t -1.64
+    type: lab
+    module: research/generator/modules/GEN-261023-10-macdh-hi-lunch-long.py
+    context:
+    - breadth
+    min_adv: 95000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing F 2026-12-18 (FOOTRACE-EXIT)
+    - generated
+    - gen-2026-10-23
+    gen:
+      date: '2026-10-23'
+      spec:
+        side: long
+        window: LUNCH
+        geom: hold
+        min_adv: 95000000.0
+        conds:
+        - - breadth
+          - <
+          - 0.4
+        - - emaDiff
+          - '>='
+          - 0.16
+        - - macd_hist
+          - '>='
+          - 0.12
+        - - vwap_cross_n
+          - <=
+          - 0.0
+      key: 0df36b58cb08060e
+      screen:
+        train:
+          n: 215
+          exp_r: 0.0474
+          t: 0.26
+          win: 0.4
+          days: 82
+        valid:
+          n: 283
+          exp_r: 0.003
+          t: 0.03
+          win: 0.47
+          days: 79
+        all:
+          n: 498
+          exp_r: 0.0221
+          t: 0.23
+          win: 0.44
+          days: 161
+        per_day: 1.169
+        per_day_valid: 1.474
+        exp_up: 1.2318
+        exp_down: -0.1277
+        exp_flat: -0.0138
+        excess_train: 0.0562
+        excess_valid: 0.0554
+        tier1: true
+        score: 0.28
+        max_overlap: 0.288
+        overlap_with: exhaustion_short-FD
+        n_tried_in_run: 3000
+  GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short:   # moved from Testing B 2026-12-18 after the close (FOOTRACE-EXIT, Friday review); from session 2026-12-21
+    enabled: true   # FOOTRACE-EXIT: block copied unchanged from Testing B (merged). live to 12-18 (all accounts, run 1, LR8 R after costs, identical signals once): 32 tr, 44 active days, -7.7R, avg -0.241, w/o best day -0.318, w/o top 2 -0.436, day t -1.52
+    type: lab
+    module: research/generator/modules/GEN-261019-08-newhod-am-short.py
+    context:
+    - spy_fo
+    min_adv: 20000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing B 2026-12-18 (FOOTRACE-EXIT)
+    - generated
+    - gen-2026-10-19
+    gen:
+      date: '2026-10-19'
+      spec:
+        side: short
+        window: AM
+        geom: hold
+        min_adv: 20000000.0
+        conds:
+        - - day_vs_prev_range
+          - '>='
+          - 1.5
+        - - new_hod
+          - ==
+          - 1.0
+        - - slope6_atr
+          - '>='
+          - 0.03
+        - - spy_fo
+          - <
+          - 0.0
+      key: b78b8046cb68427b
+      screen:
+        train:
+          n: 450
+          exp_r: 0.0916
+          t: 0.74
+          win: 0.404
+          days: 92
+        valid:
+          n: 467
+          exp_r: 0.0498
+          t: 0.3
+          win: 0.418
+          days: 91
+        all:
+          n: 917
+          exp_r: 0.0703
+          t: 0.67
+          win: 0.411
+          days: 183
+        per_day: 2.153
+        per_day_valid: 2.432
+        exp_up: -0.4168
+        exp_down: 0.4463
+        exp_flat: 0.0274
+        excess_train: 0.1596
+        excess_valid: 0.1308
+        tier1: true
+        score: 0.55
+        max_overlap: 0.155
+        overlap_with: CWT13-vwapstretch-z05-short
         n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []

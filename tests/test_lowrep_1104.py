@@ -148,6 +148,10 @@ SEATFILL = {k: a for k, a in SEATFILL.items()
             if k not in {r.split(" (")[0] for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
                          for e in [json.loads(x)] if str(e.get("code", "")).startswith("SEATFILL-") for r in e.get("removed", [])}}
 
+# Friday review 2026-12-18 (FOOTRACE-EXIT to the Graveyard + RETIRE-R3, from session 2026-12-21; ledger FRIDAY-1218)
+FRI1218_OUT = {m.split(":")[0] for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
+               for e in [json.loads(x)] if e.get("code") == "FRIDAY-1218" for m in e.get("moves", []) + e.get("retired", [])}
+
 
 def _on(cfg):
     return {k for k, v in cfg["strategies"].items() if isinstance(v, dict) and v.get("enabled")}
@@ -168,6 +172,7 @@ def test_moves_are_moves(monkeypatch):
         want = _rotb3(want - set(FR_OUT), acct)
         want = want | {k for k, a in SR_1202.items() if a == acct}
         want = want | {k for k, a in SEATFILL.items() if a == acct}
+        want = want - FRI1218_OUT
         cfg = _cfg(monkeypatch, acct)
         assert _on(cfg) == want, acct
         assert sorted(cfg["live"]["setup_order"]) == sorted(want), acct      # every setup has a priority
@@ -182,6 +187,7 @@ def test_moves_are_moves(monkeypatch):
         gyh |= {k for k, (f, t) in ROTB3.items() if t == acct}                     # ROT-B3 2026-11-25: moves into this account
         gyh |= {k for k, (f, t) in AMAP.items() if t == acct}                      # ARENA-MAP 2026-12-02: moves into this account
         gyh |= {k for k, (f, t) in ROTB4.items() if t == acct}                     # ROT-B4 2026-12-03: moves into this account
+        gyh |= FRI1218_OUT if acct == "graveyard" else set()                      # Friday review 2026-12-18: FOOTRACE-EXIT into the Graveyard
         assert not (_on(cfg) & (MOVED_X1 | MOVED_LL) - back - guests - gyh), acct     # switched off where they came from
         assert not (set(cfg["live"]["setup_order"]) & (MOVED_X1 | MOVED_LL) - back - guests - gyh), acct
         assert back <= _on(cfg), acct
@@ -223,7 +229,7 @@ def test_assignments_and_ledger():
                                              | {k for k, a in FROM_GEN.items() if a == acct}
                                              | {k for k, a in WB_1116.items() if a == acct}) - set(C3_OUT)
                                             | {k for k, a in C3_IN.items() if a == acct}
-                                            | {k for k, a in ULT_1120.items() if a == acct}, acct) - set(FR_OUT), acct) - set(BEG_1123) - set(RQ_1123), acct
+                                            | {k for k, a in ULT_1120.items() if a == acct}, acct) - set(FR_OUT), acct) - set(BEG_1123) - set(RQ_1123) - FRI1218_OUT, acct
     assert {k for k, v in d["setups"].items() if v.get("no_leaderboard")} == set(FROM_GY) - set(GYH_V1)   # only the Graveyard-origin ones (ST4 back in the Graveyard, GYH V1)
     led = [json.loads(x) for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()]
     e = next(x for x in led if x["id"] == "2026-11-04-lowrep-explore1-livelab")

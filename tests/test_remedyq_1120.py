@@ -20,7 +20,7 @@ OTHER = ["default", "testing", "graveyard", "gen"]
 CUT = 1230
 COPIES = {  # copy -> (parent, account)
     "L3-gap-slope-fromopen-FD-RQa-1230": ("L3-gap-slope-fromopen-FD", "graveyard"),   # ARENA-MAP 2026-12-02: F -> D; L3-COPIES 2026-12-04: D -> Graveyard
-    "RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230": ("RW3-gapdn-rsi5pop-flowsell-short-FD", "testing2"),
+    "RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230": ("RW3-gapdn-rsi5pop-flowsell-short-FD", "graveyard"),   # Friday review 2026-12-18 (FOOTRACE-EXIT, from 12-21): Testing A -> Graveyard
     "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230": ("RW5-heat30-flowsell-rsi5pop-gapdn-short-FD", "explore1"),
 }
 TZ = "America/New_York"
@@ -63,7 +63,8 @@ def test_each_copy_is_the_parent_with_only_the_window_cut():
 
 
 def test_copies_apart_from_parent_and_its_other_copies():
-    assert len({a for _, a in COPIES.values()}) == 3
+    live = [a for _, a in COPIES.values() if a != "graveyard"]   # copies still in the testing arena: one account each
+    assert len(live) == len(set(live))
     for n, (parent, acct) in COPIES.items():
         if acct == "graveyard":   # L3-COPIES 2026-12-04: twins-apart is a testing-arena rule; Graveyard = revival watch
             continue
