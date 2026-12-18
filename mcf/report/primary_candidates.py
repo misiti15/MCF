@@ -549,19 +549,49 @@ def last_closed_day(dates, now: pd.Timestamp | None = None) -> str:
     return ds[-1]
 
 
+def keep_spy(doc: dict, prev: dict | None, day: str, err: str | None) -> dict:
+    """Bug fix 2026-12-17: a failed SPY fetch in the scheduled build wrote null over the last good S&P 500 side, so
+    "Ours vs the S&P 500" was blank most nights. On a failed fetch keep the previous file's SPY values (as solo_spy
+    keeps its last card): account_sim.spy (same start only; vs_spy rebuilt from it) and winning.vs_spy. `spy_error`
+    says why, `spy_asof` is the session the SPY side runs to (older than `asof` when kept)."""
+    doc["spy_error"] = err
+    if not err:
+        doc["spy_asof"] = day
+        return doc
+    prev = prev or {}
+    doc["spy_asof"] = prev.get("spy_asof") or prev.get("asof")
+    pa, a = prev.get("account_sim") or {}, doc.get("account_sim")
+    if a and pa.get("spy") and pa.get("start") == a.get("start"):
+        a["spy"] = pa["spy"]
+        a["vs_spy"] = vs_spy(a["books"], a["spy"], a["start"], a["end"])
+    pw, w = prev.get("winning") or {}, doc.get("winning")
+    if w and pw.get("vs_spy"):
+        w["vs_spy"] = pw["vs_spy"]
+    if not (a or {}).get("spy") and not (w or {}).get("vs_spy"):
+        doc["spy_asof"] = None
+    return doc
+
+
 def main_from(trades: pd.DataFrame, day: str, assign: dict | None = None) -> str:
     """Called by mcf.report.c20.main (nightly) with the journals it already read."""
     try:
         prev = json.loads(OUT.read_text())
     except (OSError, ValueError):
         prev = None
+    err = None
     try:
         from .solo_spy import spy_closes
         spy = spy_closes(day, lookback_days=150)
-    except Exception:           # no market data: the $100k test shows without the SPY row
-        spy = None
+        if spy is None or not len(spy):
+            err = "no SPY daily bars returned"
+    except Exception as e:      # no market data: keep the last good SPY side (below) and say so
+        spy, err = None, f"{type(e).__name__}: {str(e)[:160]}"
     doc = build(trades, assign if assign is not None else C20._load_assign(), day, prev=prev, n_default=config_n(),
-                spy_close=spy)
+                spy_close=None if err else spy)
+    keep_spy(doc, prev, day, err)
+    if err:
+        print(f"::warning::SPY daily closes not fetched ({err}); kept the previous S&P 500 side "
+              f"(as of {doc.get('spy_asof')})")
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     g = doc["groups"][str(doc["n_default"])]
     t, h = g["picked_before"]["today"], g["windows"]["today"]
