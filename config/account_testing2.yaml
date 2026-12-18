@@ -70,10 +70,8 @@ live:
     - GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short   # 4 traded sessions / 75 trades
     - GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short   # 6 traded sessions / 15 trades
     - NM-MF3-qqqdn-gapdn-FD   # 7 traded sessions / 35 trades
-    - GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 24 tr, 5/21 traded/active days, -2.9R, avg -0.122, w/o best day -0.178); appended last
     - GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 18 tr, 7/21 traded/active days, -1.2R, avg -0.069, w/o best day -0.166); appended last
     - CWT04-backside-vwaptest-a15-short   # moved in 2026-11-25 (ROT-B3 rebalance; to 11-25: 8 tr, 5/33 traded/active days, -6.2R, avg -0.777, w/o best day -1.332); appended last
-    - CWT09-gapdn-bounce-g10-lowerhalf-short   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - ST7-rsi50dn-long-pm-t1s1-FD   # ARENA-MAP from testing (ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02))
     - GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short   # moved in SEATFILL-1209 (Gen graduate, from session 2026-12-10); appended last so existing setups keep their priority
     - GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
@@ -1466,7 +1464,7 @@ strategies:
         overlap_with: GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long
         n_tried_in_run: 3082
   GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long:   # moved from Testing E 2026-11-25 after the close (ROT-B3 rebalance; setup count E 26 -> 22, A 18 -> 21; back to its block-2 home); from session 2026-11-27
-    enabled: true   # ROT-B3 rebalance: block copied unchanged from Testing E. live to 11-25 (all accounts, run 1, LR8 R after costs, identical signals once): 24 tr, 5 traded / 21 active days, -2.9R, avg -0.122, shrunk -0.066, w/o best day -0.178 (best-day share n/a), w/o top 2 -0.200, day t -0.05, last-5 -0.122; 11-25 alone -3.3R
+    enabled: false   # moved to Graveyard 2026-12-18 after the close (ROT-B7 Graveyard floor); from session 2026-12-21   # ROT-B3 rebalance: block copied unchanged from Testing E. live to 11-25 (all accounts, run 1, LR8 R after costs, identical signals once): 24 tr, 5 traded / 21 active days, -2.9R, avg -0.122, shrunk -0.066, w/o best day -0.178 (best-day share n/a), w/o top 2 -0.200, day t -0.05, last-5 -0.122; 11-25 alone -3.3R
     type: lab
     module: research/generator/modules/GEN-261028-01-macdh-hi-late-long.py
     context:
@@ -2141,7 +2139,7 @@ strategies:
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
   # moved from Testing G (testing) ARENA-1201 U2 (owner 2026-12-01; from session 2026-12-02) ARENA-MAP; block = merged testing block
   CWT09-gapdn-bounce-g10-lowerhalf-short:
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-18 after the close (ROT-B7 Graveyard floor); from session 2026-12-21
     type: lab
     module: research/bdi/cwt/live/CWT09-gapdn-bounce-g10-lowerhalf-short.py
     min_adv: 1000000

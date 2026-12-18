@@ -366,15 +366,19 @@ def test_st7q_and_ns3v1_configured(monkeypatch):
     t1 = yaml.safe_load((root / "config/account_testing.yaml").read_text())
     x1 = yaml.safe_load((root / "config/account_explore1.yaml").read_text())   # ST7Q moved to Explore 1 2026-11-04 (low-rep)
     assert not t1["strategies"]["ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD"]["enabled"]
-    b = x1["strategies"]["ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD"]
+    # ROT-B7 2026-12-18 (from 12-21; ledger 2026-12-21-rot-b7): ST7Q reached the GYH V1 Graveyard floor - off in
+    # Testing B, out of its order, block copied unchanged into the Graveyard
+    gy = yaml.safe_load((root / "config/account_graveyard.yaml").read_text())
+    assert not x1["strategies"]["ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD"]["enabled"]
+    assert "ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD" not in x1["live"]["setup_order"]
+    assert "ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD" in gy["live"]["setup_order"]
+    b = gy["strategies"]["ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD"]
     assert b["enabled"] and b["context"] == ["qqq_vwap"] and b["module"] == ST7Q and b["window"] == [950, 1500]
     assert b["min_adv"] == 95000000 and b["refire"] is False and b["scale_out_r"] is None
     assert not t1["strategies"]["ST7-rsi50dn-long-pm-t1s1-FD"]["enabled"]   # parent: Primary 2026-10-25, On Deck 2026-11-21 (ST7-MOVE)
     t2 = yaml.safe_load((root / "config/account_testing2.yaml").read_text())
     assert t2["strategies"]["ST7-rsi50dn-long-pm-t1s1-FD"]["enabled"]       # ARENA-MAP 2026-12-02: Testing G -> Testing A
-    o1 = x1["live"]["setup_order"]
-    # ROT1 2026-11-15: arena setup_order = fewest traded sessions first (ST7Q 6 < ST8 14 to 11-13); both still listed
-    assert o1.index("ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD") < o1.index("ST8-volspikedn-long-pm-t1s1-FD")
+    assert "ST8-volspikedn-long-pm-t1s1-FD" in x1["live"]["setup_order"]   # ST7Q left Testing B (ROT-B7); ST8 stays
     monkeypatch.setenv("MCF_ACCOUNT", "testing2")
     cfg = load_config()
     st = {s.name: s for s in build_strategies(cfg)}
