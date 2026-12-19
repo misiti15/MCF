@@ -1,0 +1,21 @@
+# UP-VWAPPB-long - UP1218 gated long (owner 12-18 build-out). Educational only - not financial advice.
+# STATUS: NOT A FINALIST and NOT ADMITTED (PREREG pass 0/24; Tier A only partly scorable: T1 meets, T2 cache missing;
+# no promising parent for Tier B). Written for owner review only. Do not enable without an owner decision.
+# Rule #1 = gate SPY-OPN60 (DEBATABLE: 0/240 Study A, 0/46 Study B): every SPY 1-min close 09:30-10:29 > SPY 09:30 open;
+# entries only at/after 10:30. NEEDS a new lab context column 'spy_opn60' (1.0/0.0, from SPY 1-min bars, constant
+# after 10:29, NaN before) in mcf/strategies/lab_context.py - not built yet, so parse_context rejects this block today.
+# The existing 5-min spy_fo proxy is NOT a substitute (fires 137 vs 54 days, 82% agreement; proxy-gated result worse).
+# Mechanism: a strong name (up >= 1% from the open, gapped up) pulls back to session VWAP; on an orderly up tape VWAP is defended by buyers
+# Mask after the gate: fromOpen >= 1.0, gap >= 0, 0 <= vwapDistPct <= 0.25, rsi5 <= 40, sma20_slope_pct > 0; first bar per symbol-day; exit t1s1
+# 2-year backtest (lab-frame outcome engine, LR8 research costs, locked block excluded, 466 sessions / 54 gate days):
+# gate ON n 4,663 / 54 days (86/day), avg -0.027R, w/o best day -0.048R, day t -0.58, green 54%; gate OFF -0.075R; TRAIN -0.073 / VALID +0.054 / FWD -0.249 (4 days); vs random +0.028R (t1s05: +0.041R, t 3.2)
+# Rule changes in window: none for a new setup; live costs LR8 from 2026-11-12, ARENA rulebook from 2026-12-02.
+UP-VWAPPB-long:
+  enabled: false
+  type: lab
+  module: research/up1218/UP-VWAPPB-long.py
+  context: [spy_opn60]
+  min_adv: 50000000
+  window: [1030, 1400]
+  scale_out_r: null
+  label: "debatable / gated by SPY-OPN60 (no parent)"

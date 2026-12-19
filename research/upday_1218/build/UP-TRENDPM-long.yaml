@@ -1,0 +1,21 @@
+# UP-TRENDPM-long - UP1218 gated long (owner 12-18 build-out). Educational only - not financial advice.
+# STATUS: NOT A FINALIST and NOT ADMITTED (PREREG pass 0/24; Tier A only partly scorable: T1 meets, T2 cache missing;
+# no promising parent for Tier B). Written for owner review only. Do not enable without an owner decision.
+# Rule #1 = gate SPY-OPN60 (DEBATABLE: 0/240 Study A, 0/46 Study B): every SPY 1-min close 09:30-10:29 > SPY 09:30 open;
+# entries only at/after 10:30. NEEDS a new lab context column 'spy_opn60' (1.0/0.0, from SPY 1-min bars, constant
+# after 10:29, NaN before) in mcf/strategies/lab_context.py - not built yet, so parse_context rejects this block today.
+# The existing 5-min spy_fo proxy is NOT a substitute (fires 137 vs 54 days, 82% agreement; proxy-gated result worse).
+# Mechanism: intraday leaders (up >= 1% from the open, >= 0.5% above VWAP, rising 20-bar slope, buyers in control) ride the afternoon index drift that follows an orderly up morning
+# Mask after the gate: fromOpen >= 1.0, vwapDistPct >= 0.5, sma20_slope_pct >= 0.1, buyPressure > 0, flow3 > 0; first bar per symbol-day; exit t1s1
+# 2-year backtest (lab-frame outcome engine, LR8 research costs, locked block excluded, 466 sessions / 54 gate days):
+# gate ON n 16,688 / 54 days (309/day), avg -0.012R, w/o best day -0.048R, day t -0.24, green 41%; gate OFF -0.064R (lift +0.052R; TRAIN +0.097 / VALID +0.101 diff); TRAIN +0.023 / VALID +0.012 / FWD -0.380 (4 days); vs random +0.002R
+# Rule changes in window: none for a new setup; live costs LR8 from 2026-11-12, ARENA rulebook from 2026-12-02.
+UP-TRENDPM-long:
+  enabled: false
+  type: lab
+  module: research/up1218/UP-TRENDPM-long.py
+  context: [spy_opn60]
+  min_adv: 50000000
+  window: [1200, 1400]
+  scale_out_r: null
+  label: "debatable / gated by SPY-OPN60 (no parent)"

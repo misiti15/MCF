@@ -1,0 +1,21 @@
+# UP-GAPHOLD-long - UP1218 gated long (owner 12-18 build-out). Educational only - not financial advice.
+# STATUS: NOT A FINALIST and NOT ADMITTED (PREREG pass 0/24; Tier A only partly scorable: T1 meets, T2 cache missing;
+# no promising parent for Tier B). Written for owner review only. Do not enable without an owner decision.
+# Rule #1 = gate SPY-OPN60 (DEBATABLE: 0/240 Study A, 0/46 Study B): every SPY 1-min close 09:30-10:29 > SPY 09:30 open;
+# entries only at/after 10:30. NEEDS a new lab context column 'spy_opn60' (1.0/0.0, from SPY 1-min bars, constant
+# after 10:29, NaN before) in mcf/strategies/lab_context.py - not built yet, so parse_context rejects this block today.
+# The existing 5-min spy_fo proxy is NOT a substitute (fires 137 vs 54 days, 82% agreement; proxy-gated result worse).
+# Mechanism: a gap-up that held its gap through the first hour in a liquid name keeps drifting (post-gap drift) when the index has not dipped below its open
+# Mask after the gate: gap >= 2.0%, fromOpen >= 0, vwapDistPct > 0, ADV20 >= $100M, close >= $5, |gap| < 20%; first bar per symbol-day; exit t1s1 (R = 0.25 daily ATR, flat 15:55)
+# 2-year backtest (lab-frame outcome engine, LR8 research costs, locked block excluded, 466 sessions / 54 gate days):
+# gate ON n 1,952 / 54 days (36/day), avg +0.027R, w/o best day -0.025R, w/o top 2 -0.082R, best day 183% of total, day t 0.36, green 46%; gate OFF -0.064R; TRAIN -0.059 / VALID +0.098 / FWD -0.122 (4 days); vs random -0.001R
+# Rule changes in window: none for a new setup; live costs LR8 from 2026-11-12, ARENA rulebook from 2026-12-02.
+UP-GAPHOLD-long:
+  enabled: false
+  type: lab
+  module: research/up1218/UP-GAPHOLD-long.py
+  context: [spy_opn60]
+  min_adv: 100000000
+  window: [1030, 1100]
+  scale_out_r: null
+  label: "debatable / gated by SPY-OPN60 (no parent)"

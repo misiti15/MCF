@@ -1,0 +1,2369 @@
+{
+ "stats": {
+  "engine": "mcf.research.generator (screen/rank/pick unchanged; gate as a fixed precondition: panel = SPY-OPN60 sessions, rows tod >= 10:30; long only; windows LAM/MID/LUNCH/PM/LATE)",
+  "specs_generated": 3000,
+  "rejected_before_screen": {
+   "invalid": 313,
+   "seen": 8,
+   "tried_family": 0,
+   "dup": 1
+  },
+  "prior_families_avoided": 152,
+  "n_tried": 3000,
+  "n_rankable": 1240,
+  "n_tier1_ranked": 121,
+  "n_tier1_incl_unrankable": 207,
+  "picked": 15,
+  "kept": 14,
+  "dropped": [
+   {
+    "key": "739440d8f401362a",
+    "spec": {
+     "side": "long",
+     "window": "MID",
+     "geom": "t1s05",
+     "min_adv": 95000000.0,
+     "conds": [
+      [
+       "breadth_open",
+       ">",
+       0.65
+      ],
+      [
+       "ret1",
+       ">=",
+       0.19
+      ],
+      [
+       "upper_wick",
+       ">=",
+       0.59
+      ]
+     ]
+    },
+    "why": "no coherent mechanism (long after an upper-wick seller rejection); also avg R w/o best day -0.005, best-day share 1.23, FWD 69 trades -0.28R"
+   }
+  ],
+  "extra_evaluations": 45,
+  "configs_tried_total": 3045,
+  "gated_sessions": 54,
+  "split_sessions": {
+   "train": 30,
+   "valid": 20,
+   "fwd": 4
+  },
+  "gate_proxy_agreement": {
+   "sessions": 466,
+   "exact": 54,
+   "proxy": 137,
+   "both": 54,
+   "exact_only": 0,
+   "proxy_only": 83
+  },
+  "overlap_months": [
+   "2025-06",
+   "2025-07",
+   "2025-12",
+   "2026-03"
+  ],
+  "overlap_not_checked": [
+   "BEG-GNG-gap-and-go-long",
+   "BEG-ORB-orb15-inplay-stopOR",
+   "IDX1-qqq100-0955-TQQQ-hold",
+   "IDX1-qqq100-0955-TQQQ-trail",
+   "IDX2-spy075-0945-3x-trail",
+   "IDX3-spy075-0955-3x-trail",
+   "IDX5-spy050-0945-3x-trail",
+   "NS1-rsidip-rsi5pop-long",
+   "NS4-pm-vwap-reclaim-oversold-short",
+   "SR-R10F-inplay-momentum-1100",
+   "SR-R9D-inplay-sectorstrength-1130",
+   "SR-R9F-inplay-momentum-vote",
+   "orb20_a-WB3"
+  ],
+  "note": "Quick screen, open history only (locked 2024-11..2025-02 never read). Day-clustered t from the generator is degenerate when a pick trades on <= 3 sessions in a split (huge t values); use day_t_permean. Educational only - not financial advice."
+ },
+ "candidates": [
+  {
+   "id": "GEN-261219-01-LowWickge0p6-VWAPxUp-LAM-QQQltm0p3-t1s1-OPN60-long",
+   "key": "53d0ec9efa35c93d",
+   "mechanism": "Rotation reclaim: on an orderly-up SPY morning where QQQ is red by >0.3% (money rotating out of tech), a stock that reclaims VWAP on a bar with a long lower wick shows dip buyers defending value; target +1R.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-01-LowWickge0p6-VWAPxUp-LAM-QQQltm0p3-t1s1-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "qqq_fo",
+     "spy_fo"
+    ],
+    "min_adv": 20000000,
+    "window": [
+     1030,
+     1200
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "LAM",
+      "geom": "t1s1",
+      "min_adv": 20000000.0,
+      "conds": [
+       [
+        "lower_wick",
+        ">=",
+        0.6
+       ],
+       [
+        "qqq_fo",
+        "<",
+        -0.3
+       ],
+       [
+        "vwapReclaim",
+        "==",
+        1.0
+       ]
+      ]
+     },
+     "key": "53d0ec9efa35c93d",
+     "display": "Generated: LowWickge0p6, VWAPxUp LAM long (QQQltm0p3, t1s1) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 10:30-12:00 ET where lower wick share of the bar (frame column) >= 0.6; QQQ's move since its open (%) is below -0.3; VWAP reclaim/loss over 3 bars (frame column) = 1 (stocks with 20-day average dollar volume >= $20M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 99,
+     "exp_r": 0.3576,
+     "t": 75.27,
+     "win": 0.727,
+     "days": 2
+    },
+    "valid": {
+     "n": 104,
+     "exp_r": 0.2915,
+     "t": 8534514481496064.0,
+     "win": 0.683,
+     "days": 1
+    },
+    "fwd": {
+     "n": 1,
+     "exp_r": -1.2119,
+     "t": null,
+     "win": 0.0,
+     "days": 1
+    },
+    "all": {
+     "n": 204,
+     "days": 4,
+     "avg": 0.3162,
+     "tot": 64.51,
+     "avg_wo_best_day": 0.3419,
+     "best_day_share": 0.47,
+     "avg_wo_top2": 0.3223,
+     "day_t_permean": -0.13,
+     "green_days": 0.75,
+     "shrunk": 0.1399
+    },
+    "excess_vs_random": 0.3219,
+    "trades_per_gated_session": 3.778,
+    "generator_score": 75.52,
+    "tier1": true,
+    "max_overlap": 0.25,
+    "overlap_with": "CWT09-gapdn-vwaploss-g10-short-WB4",
+    "overlap_sample_symbol_days": 65
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 16111,
+     "days": 196,
+     "avg": -0.1434,
+     "tot": -2309.78,
+     "avg_wo_best_day": -0.1508,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1567,
+     "day_t_permean": -4.23,
+     "green_days": 0.367,
+     "shrunk": -0.143
+    },
+    "train": {
+     "n": 7617,
+     "exp_r": -0.1288,
+     "t": -2.81,
+     "win": 0.478,
+     "days": 91
+    },
+    "valid": {
+     "n": 6618,
+     "exp_r": -0.1578,
+     "t": -4.52,
+     "win": 0.449,
+     "days": 84
+    },
+    "fwd": {
+     "n": 1876,
+     "exp_r": -0.1516,
+     "t": -1.32,
+     "win": 0.454,
+     "days": 21
+    },
+    "excess_vs_random": -0.0336
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 397,
+     "days": 13,
+     "avg": -0.012,
+     "tot": -4.78,
+     "avg_wo_best_day": -0.1198,
+     "best_day_share": null,
+     "avg_wo_top2": -0.2544,
+     "day_t_permean": -0.53,
+     "green_days": 0.462,
+     "shrunk": -0.0362
+    },
+    "excess_vs_random": 0.1902
+   },
+   "gated_minus_ungated_avg_r": 0.4596,
+   "flags": [
+    "trades on only 4 of 54 gated sessions: mostly a day-type bet",
+    "FWD negative (1 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-02-FlowShiftge1p2-BuyPresslem0p21-LAM-BRoplt0p35-hold-OPN60-long",
+   "key": "648e4d608855735c",
+   "mechanism": "Laggard flip on a narrow up day: SPY held above its open but < 35% of stocks are above theirs (megacap-led); a stock whose bar volume was seller-dominated flips sharply to buyer flow - catch-up toward the index, held to the close.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-02-FlowShiftge1p2-BuyPresslem0p21-LAM-BRoplt0p35-hold-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "breadth_open",
+     "spy_fo"
+    ],
+    "min_adv": 95000000,
+    "window": [
+     1030,
+     1200
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "LAM",
+      "geom": "hold",
+      "min_adv": 95000000.0,
+      "conds": [
+       [
+        "breadth_open",
+        "<",
+        0.35
+       ],
+       [
+        "buyPressure",
+        "<=",
+        -0.21
+       ],
+       [
+        "flow_shift",
+        ">=",
+        1.2
+       ]
+      ]
+     },
+     "key": "648e4d608855735c",
+     "display": "Generated: FlowShiftge1p2 LAM long (BRoplt0p35, hold) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 10:30-12:00 ET where the share of stocks above their open is below 0.35; signed volume share, 19 bars (frame column) <= -0.21; flow3 - flow9prev >= 1.2 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 391,
+     "exp_r": 0.8907,
+     "t": 5.34,
+     "win": 0.731,
+     "days": 4
+    },
+    "valid": {
+     "n": 90,
+     "exp_r": 0.5301,
+     "t": 6714452833468416.0,
+     "win": 0.7,
+     "days": 1
+    },
+    "fwd": {
+     "n": 19,
+     "exp_r": 0.0782,
+     "t": 6688741548621824.0,
+     "win": 0.632,
+     "days": 1
+    },
+    "all": {
+     "n": 500,
+     "days": 6,
+     "avg": 0.7949,
+     "tot": 397.46,
+     "avg_wo_best_day": 0.8873,
+     "best_day_share": 0.357,
+     "avg_wo_top2": 0.8185,
+     "day_t_permean": 1.77,
+     "green_days": 0.833,
+     "shrunk": 0.5884
+    },
+    "excess_vs_random": 0.0935,
+    "trades_per_gated_session": 9.259,
+    "generator_score": 5.84,
+    "tier1": true,
+    "max_overlap": 0.333,
+    "overlap_with": "ULT-14-snap-long",
+    "overlap_sample_symbol_days": 217
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 16406,
+     "days": 138,
+     "avg": -0.1114,
+     "tot": -1828.17,
+     "avg_wo_best_day": -0.1316,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1486,
+     "day_t_permean": -1.39,
+     "green_days": 0.406,
+     "shrunk": -0.1113
+    },
+    "train": {
+     "n": 8580,
+     "exp_r": -0.169,
+     "t": -2.28,
+     "win": 0.387,
+     "days": 74
+    },
+    "valid": {
+     "n": 5788,
+     "exp_r": 0.0336,
+     "t": 0.31,
+     "win": 0.437,
+     "days": 50
+    },
+    "fwd": {
+     "n": 2038,
+     "exp_r": -0.2808,
+     "t": -1.84,
+     "win": 0.326,
+     "days": 14
+    },
+    "excess_vs_random": 0.0225
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 1167,
+     "days": 15,
+     "avg": 0.1683,
+     "tot": 196.38,
+     "avg_wo_best_day": 0.057,
+     "best_day_share": 0.723,
+     "avg_wo_top2": -0.0794,
+     "day_t_permean": 0.4,
+     "green_days": 0.6,
+     "shrunk": 0.1377
+    },
+    "excess_vs_random": 0.0596
+   },
+   "gated_minus_ungated_avg_r": 0.9063,
+   "flags": [
+    "trades on only 6 of 54 gated sessions: mostly a day-type bet"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-03-Ret15mge0p19-RVolDayle0p52-MID-SPYdn-hold-OPN60-long",
+   "key": "16522ac36010c9cd",
+   "mechanism": "Relative-strength holdout: after an orderly-up first hour SPY slips back below its open at midday; a stock still making a 15-min gain on quiet relative volume is being held by buyers, not chased - held to the close.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-03-Ret15mge0p19-RVolDayle0p52-MID-SPYdn-hold-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "spy_fo"
+    ],
+    "min_adv": 20000000,
+    "window": [
+     1100,
+     1300
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "MID",
+      "geom": "hold",
+      "min_adv": 20000000.0,
+      "conds": [
+       [
+        "ret3",
+        ">=",
+        0.19
+       ],
+       [
+        "rvol_day",
+        "<=",
+        0.52
+       ],
+       [
+        "spy_fo",
+        "<",
+        0.0
+       ]
+      ]
+     },
+     "key": "16522ac36010c9cd",
+     "display": "Generated: Ret15mge0p19 MID long (SPYdn, hold) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 11:00-13:00 ET where 3-bar (15 min) return % >= 0.19; mean volumeRatio since 09:50 (rvol proxy) <= 0.52; SPY's move since its open (%) is below 0 (stocks with 20-day average dollar volume >= $20M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 723,
+     "exp_r": 0.4088,
+     "t": 3.77,
+     "win": 0.606,
+     "days": 6
+    },
+    "valid": {
+     "n": 271,
+     "exp_r": 0.3591,
+     "t": 47.91,
+     "win": 0.528,
+     "days": 2
+    },
+    "fwd": {
+     "n": 0,
+     "exp_r": null,
+     "t": null,
+     "win": null,
+     "days": 0
+    },
+    "all": {
+     "n": 994,
+     "days": 8,
+     "avg": 0.3953,
+     "tot": 392.89,
+     "avg_wo_best_day": 0.3036,
+     "best_day_share": 0.386,
+     "avg_wo_top2": 0.2723,
+     "day_t_permean": 0.32,
+     "green_days": 0.75,
+     "shrunk": 0.3303
+    },
+    "excess_vs_random": 0.0584,
+    "trades_per_gated_session": 18.407,
+    "generator_score": 3.77,
+    "tier1": true,
+    "max_overlap": 0.23,
+    "overlap_with": "53d0ec9efa35c93d",
+    "overlap_sample_symbol_days": 460
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 46727,
+     "days": 282,
+     "avg": -0.1299,
+     "tot": -6068.75,
+     "avg_wo_best_day": -0.1367,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1437,
+     "day_t_permean": -3.09,
+     "green_days": 0.351,
+     "shrunk": -0.1298
+    },
+    "train": {
+     "n": 21758,
+     "exp_r": -0.1234,
+     "t": -2.47,
+     "win": 0.413,
+     "days": 142
+    },
+    "valid": {
+     "n": 19867,
+     "exp_r": -0.1672,
+     "t": -3.73,
+     "win": 0.383,
+     "days": 115
+    },
+    "fwd": {
+     "n": 5102,
+     "exp_r": -0.0121,
+     "t": -0.11,
+     "win": 0.445,
+     "days": 25
+    },
+    "excess_vs_random": -0.0032
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 3631,
+     "days": 37,
+     "avg": 0.1726,
+     "tot": 626.68,
+     "avg_wo_best_day": 0.1277,
+     "best_day_share": 0.294,
+     "avg_wo_top2": 0.0901,
+     "day_t_permean": 0.65,
+     "green_days": 0.541,
+     "shrunk": 0.1618
+    },
+    "excess_vs_random": 0.0129
+   },
+   "gated_minus_ungated_avg_r": 0.5252,
+   "flags": [
+    "trades on only 8 of 54 gated sessions: mostly a day-type bet",
+    "no FWD trades"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-04-BBpctle0p22-SMA20dge0p2-LATE-BRvwgt0p5-hold-OPN60-long",
+   "key": "da9fccf3cbef96e8",
+   "mechanism": "Late-day dip in an intraday uptrend on a broad up day: price at the bottom of its 12-bar Bollinger band while still above its 5-min SMA20 and > 50% of stocks above VWAP; end-of-day buy flow on up-continuation days lifts it into the close.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-04-BBpctle0p22-SMA20dge0p2-LATE-BRvwgt0p5-hold-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "breadth",
+     "spy_fo"
+    ],
+    "min_adv": 20000000,
+    "window": [
+     1400,
+     1500
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "LATE",
+      "geom": "hold",
+      "min_adv": 20000000.0,
+      "conds": [
+       [
+        "bb_pctb12",
+        "<=",
+        0.22
+       ],
+       [
+        "breadth",
+        ">",
+        0.5
+       ],
+       [
+        "sma20_dist_pct",
+        ">=",
+        0.2
+       ]
+      ]
+     },
+     "key": "da9fccf3cbef96e8",
+     "display": "Generated: BBpctle0p22 LATE long (BRvwgt0p5, hold) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 14:00-15:00 ET where Bollinger %B (12 bars, 2 sd, in-day) <= 0.22; the share of stocks above their VWAP is above 0.5; close vs 5-min SMA20 % (frame column) >= 0.2 (stocks with 20-day average dollar volume >= $20M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 432,
+     "exp_r": 0.7667,
+     "t": 9.53,
+     "win": 0.727,
+     "days": 18
+    },
+    "valid": {
+     "n": 27,
+     "exp_r": 0.5393,
+     "t": 2.57,
+     "win": 0.667,
+     "days": 12
+    },
+    "fwd": {
+     "n": 10,
+     "exp_r": -0.0628,
+     "t": -1.21,
+     "win": 0.5,
+     "days": 2
+    },
+    "all": {
+     "n": 469,
+     "days": 32,
+     "avg": 0.7359,
+     "tot": 345.14,
+     "avg_wo_best_day": 0.141,
+     "best_day_share": 0.969,
+     "avg_wo_top2": 0.0733,
+     "day_t_permean": 0.88,
+     "green_days": 0.5,
+     "shrunk": 0.5333
+    },
+    "excess_vs_random": 0.166,
+    "trades_per_gated_session": 8.685,
+    "generator_score": 2.82,
+    "tier1": true,
+    "max_overlap": 0.565,
+    "overlap_with": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long",
+    "overlap_sample_symbol_days": 9
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 828,
+     "days": 172,
+     "avg": 0.0021,
+     "tot": 1.76,
+     "avg_wo_best_day": -0.139,
+     "best_day_share": 56.811,
+     "avg_wo_top2": -0.1607,
+     "day_t_permean": -0.35,
+     "green_days": 0.465,
+     "shrunk": -0.0135
+    },
+    "train": {
+     "n": 382,
+     "exp_r": -0.2566,
+     "t": -1.78,
+     "win": 0.361,
+     "days": 83
+    },
+    "valid": {
+     "n": 394,
+     "exp_r": 0.2062,
+     "t": 1.01,
+     "win": 0.566,
+     "days": 73
+    },
+    "fwd": {
+     "n": 52,
+     "exp_r": 0.3558,
+     "t": 1.36,
+     "win": 0.635,
+     "days": 16
+    },
+    "excess_vs_random": 0.1402
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 603,
+     "days": 72,
+     "avg": 0.5943,
+     "tot": 358.34,
+     "avg_wo_best_day": 0.1139,
+     "best_day_share": 0.933,
+     "avg_wo_top2": 0.0566,
+     "day_t_permean": 0.44,
+     "green_days": 0.486,
+     "shrunk": 0.456
+    },
+    "excess_vs_random": 0.1351
+   },
+   "gated_minus_ungated_avg_r": 0.7338,
+   "flags": [
+    "1 day: carried by its best session",
+    "FWD negative (10 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-05-RSI2ge100-DayRngVsPrevle0p44-MID-QQQltm0p3-t1s1-OPN60-long",
+   "key": "39ae27b36eb80b43",
+   "mechanism": "Momentum ignition in a quiet name on a split tape: RSI2 pinned at 100 in a stock whose day range is < 44% of yesterday's while QQQ is red - an isolated buyer stepping in; target +1R.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-05-RSI2ge100-DayRngVsPrevle0p44-MID-QQQltm0p3-t1s1-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "qqq_fo",
+     "spy_fo"
+    ],
+    "min_adv": 50000000,
+    "window": [
+     1100,
+     1300
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "MID",
+      "geom": "t1s1",
+      "min_adv": 50000000.0,
+      "conds": [
+       [
+        "day_vs_prev_range",
+        "<=",
+        0.44
+       ],
+       [
+        "qqq_fo",
+        "<",
+        -0.3
+       ],
+       [
+        "rsi2",
+        ">=",
+        100.0
+       ]
+      ]
+     },
+     "key": "39ae27b36eb80b43",
+     "display": "Generated: RSI2ge100 MID long (QQQltm0p3, t1s1) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 11:00-13:00 ET where today's range so far / prior day's range <= 0.44; QQQ's move since its open (%) is below -0.3; RSI(2) on in-day 5-min closes >= 100 (stocks with 20-day average dollar volume >= $50M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 44,
+     "exp_r": 0.4522,
+     "t": 2.49,
+     "win": 0.773,
+     "days": 2
+    },
+    "valid": {
+     "n": 97,
+     "exp_r": 0.0095,
+     "t": 8303909097439233.0,
+     "win": 0.536,
+     "days": 1
+    },
+    "fwd": {
+     "n": 53,
+     "exp_r": -0.1814,
+     "t": null,
+     "win": 0.377,
+     "days": 1
+    },
+    "all": {
+     "n": 194,
+     "days": 4,
+     "avg": 0.0577,
+     "tot": 11.2,
+     "avg_wo_best_day": -0.0069,
+     "best_day_share": 1.11,
+     "avg_wo_top2": -0.058,
+     "day_t_permean": 1.04,
+     "green_days": 0.75,
+     "shrunk": -0.011
+    },
+    "excess_vs_random": 0.1277,
+    "trades_per_gated_session": 3.593,
+    "generator_score": 2.74,
+    "tier1": true,
+    "max_overlap": 0.227,
+    "overlap_with": "16522ac36010c9cd",
+    "overlap_sample_symbol_days": 29
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 16207,
+     "days": 205,
+     "avg": -0.1283,
+     "tot": -2078.62,
+     "avg_wo_best_day": -0.149,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1661,
+     "day_t_permean": -3.76,
+     "green_days": 0.38,
+     "shrunk": -0.128
+    },
+    "train": {
+     "n": 8686,
+     "exp_r": -0.1032,
+     "t": -1.02,
+     "win": 0.488,
+     "days": 102
+    },
+    "valid": {
+     "n": 5544,
+     "exp_r": -0.1526,
+     "t": -3.76,
+     "win": 0.447,
+     "days": 83
+    },
+    "fwd": {
+     "n": 1977,
+     "exp_r": -0.17,
+     "t": -1.44,
+     "win": 0.442,
+     "days": 20
+    },
+    "excess_vs_random": -0.005
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 868,
+     "days": 19,
+     "avg": -0.1513,
+     "tot": -131.36,
+     "avg_wo_best_day": -0.2371,
+     "best_day_share": null,
+     "avg_wo_top2": -0.2876,
+     "day_t_permean": -0.84,
+     "green_days": 0.421,
+     "shrunk": -0.1438
+    },
+    "excess_vs_random": 0.0481
+   },
+   "gated_minus_ungated_avg_r": 0.186,
+   "flags": [
+    "trades on only 4 of 54 gated sessions: mostly a day-type bet",
+    "1 day: carried by its best session",
+    "FWD negative (53 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-06-EMAdChglem0p05-EMAdiffge0p17-RVolDayle0p62-MID-SPYdn-t05s05-OPN60-long",
+   "key": "54870a7f25dee9d0",
+   "mechanism": "Shallow pullback in an intraday uptrend (EMA spread positive but just narrowed) on quiet volume after SPY gave back its open; tight 0.5R/0.5R scalp of the trend resuming.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-06-EMAdChglem0p05-EMAdiffge0p17-RVolDayle0p62-MID-SPYdn-t05s05-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "spy_fo"
+    ],
+    "min_adv": 150000000,
+    "window": [
+     1100,
+     1300
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "MID",
+      "geom": "t05s05",
+      "min_adv": 150000000.0,
+      "conds": [
+       [
+        "emaDiff",
+        ">=",
+        0.17
+       ],
+       [
+        "emaDiff_chg3",
+        "<=",
+        -0.05
+       ],
+       [
+        "rvol_day",
+        "<=",
+        0.62
+       ],
+       [
+        "spy_fo",
+        "<",
+        0.0
+       ]
+      ]
+     },
+     "key": "54870a7f25dee9d0",
+     "display": "Generated: EMAdChglem0p05 MID long (SPYdn, t05s05) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 11:00-13:00 ET where EMA9 vs EMA21 % (frame column) >= 0.17; emaDiff change over 3 bars <= -0.05; mean volumeRatio since 09:50 (rvol proxy) <= 0.62; SPY's move since its open (%) is below 0 (stocks with 20-day average dollar volume >= $150M). Exit target +0.5R / stop 0.5R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 134,
+     "exp_r": 0.1117,
+     "t": 1.99,
+     "win": 0.664,
+     "days": 7
+    },
+    "valid": {
+     "n": 102,
+     "exp_r": 0.09,
+     "t": 9.17,
+     "win": 0.637,
+     "days": 2
+    },
+    "fwd": {
+     "n": 0,
+     "exp_r": null,
+     "t": null,
+     "win": null,
+     "days": 0
+    },
+    "all": {
+     "n": 236,
+     "days": 9,
+     "avg": 0.1023,
+     "tot": 24.15,
+     "avg_wo_best_day": 0.1063,
+     "best_day_share": 0.406,
+     "avg_wo_top2": 0.0664,
+     "day_t_permean": 0.21,
+     "green_days": 0.667,
+     "shrunk": 0.0237
+    },
+    "excess_vs_random": 0.1311,
+    "trades_per_gated_session": 4.37,
+    "generator_score": 2.24,
+    "tier1": true,
+    "max_overlap": 0.352,
+    "overlap_with": "16522ac36010c9cd",
+    "overlap_sample_symbol_days": 32
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 10849,
+     "days": 276,
+     "avg": -0.0718,
+     "tot": -778.8,
+     "avg_wo_best_day": -0.0771,
+     "best_day_share": null,
+     "avg_wo_top2": -0.0815,
+     "day_t_permean": -3.47,
+     "green_days": 0.438,
+     "shrunk": -0.0722
+    },
+    "train": {
+     "n": 3842,
+     "exp_r": -0.0705,
+     "t": -1.59,
+     "win": 0.489,
+     "days": 137
+    },
+    "valid": {
+     "n": 5579,
+     "exp_r": -0.0691,
+     "t": -3.23,
+     "win": 0.484,
+     "days": 114
+    },
+    "fwd": {
+     "n": 1428,
+     "exp_r": -0.0855,
+     "t": -1.67,
+     "win": 0.471,
+     "days": 25
+    },
+    "excess_vs_random": 0.0391
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 1233,
+     "days": 37,
+     "avg": -0.0068,
+     "tot": -8.34,
+     "avg_wo_best_day": -0.041,
+     "best_day_share": null,
+     "avg_wo_top2": -0.0726,
+     "day_t_permean": -0.38,
+     "green_days": 0.541,
+     "shrunk": -0.0169
+    },
+    "excess_vs_random": 0.0508
+   },
+   "gated_minus_ungated_avg_r": 0.1741,
+   "flags": [
+    "no FWD trades"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-07-VolRatioge1p2-ORHdistlem0p63-SMA20dge0p94-LUNCH-QQQgt0p6-holdtr-OPN60-long",
+   "key": "0ab18a469121431c",
+   "mechanism": "Volume-backed bounce in a laggard on a strong tape: stock flushed > 0.6 ATR below its opening-range high but back above its 5-min SMA20 on 1.2x volume while QQQ is up > 0.6% - catch-up to the tape, trailing stop.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-07-VolRatioge1p2-ORHdistlem0p63-SMA20dge0p94-LUNCH-QQQgt0p6-holdtr-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "qqq_fo",
+     "spy_fo"
+    ],
+    "min_adv": 50000000,
+    "window": [
+     1130,
+     1400
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "LUNCH",
+      "geom": "holdtr",
+      "min_adv": 50000000.0,
+      "conds": [
+       [
+        "or_high_dist_atr",
+        "<=",
+        -0.63
+       ],
+       [
+        "qqq_fo",
+        ">",
+        0.6
+       ],
+       [
+        "sma20_dist_pct",
+        ">=",
+        0.94
+       ],
+       [
+        "volumeRatio",
+        ">=",
+        1.2
+       ]
+      ]
+     },
+     "key": "0ab18a469121431c",
+     "display": "Generated: VolRatioge1p2 LUNCH long (QQQgt0p6, holdtr) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 11:30-14:00 ET where close - opening-range high (09:30-09:50) in daily ATRs <= -0.63; QQQ's move since its open (%) is above 0.6; close vs 5-min SMA20 % (frame column) >= 0.94; bar volume / 20-bar mean (frame column) >= 1.2 (stocks with 20-day average dollar volume >= $50M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 43,
+     "exp_r": 0.7201,
+     "t": 1.79,
+     "win": 0.674,
+     "days": 12
+    },
+    "valid": {
+     "n": 42,
+     "exp_r": 0.3804,
+     "t": 2.36,
+     "win": 0.643,
+     "days": 11
+    },
+    "fwd": {
+     "n": 2,
+     "exp_r": -0.5805,
+     "t": null,
+     "win": 0.5,
+     "days": 1
+    },
+    "all": {
+     "n": 87,
+     "days": 24,
+     "avg": 0.5262,
+     "tot": 45.78,
+     "avg_wo_best_day": 0.3095,
+     "best_day_share": 0.486,
+     "avg_wo_top2": 0.2419,
+     "day_t_permean": 2.58,
+     "green_days": 0.708,
+     "shrunk": 0.1299
+    },
+    "excess_vs_random": 0.3782,
+    "trades_per_gated_session": 1.611,
+    "generator_score": 2.04,
+    "tier1": true,
+    "max_overlap": 0.375,
+    "overlap_with": "ST5-pdbrkup-short-mid-t05s1-FD",
+    "overlap_sample_symbol_days": 14
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 263,
+     "days": 74,
+     "avg": -0.2434,
+     "tot": -64.02,
+     "avg_wo_best_day": -0.2735,
+     "best_day_share": null,
+     "avg_wo_top2": -0.2988,
+     "day_t_permean": -3.83,
+     "green_days": 0.311,
+     "shrunk": -0.1913
+    },
+    "train": {
+     "n": 69,
+     "exp_r": -0.1872,
+     "t": -1.03,
+     "win": 0.435,
+     "days": 22
+    },
+    "valid": {
+     "n": 152,
+     "exp_r": -0.2534,
+     "t": -2.86,
+     "win": 0.382,
+     "days": 43
+    },
+    "fwd": {
+     "n": 42,
+     "exp_r": -0.2998,
+     "t": -1.27,
+     "win": 0.286,
+     "days": 9
+    },
+    "excess_vs_random": -0.2193
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 203,
+     "days": 53,
+     "avg": 0.1175,
+     "tot": 23.85,
+     "avg_wo_best_day": 0.0083,
+     "best_day_share": 0.933,
+     "avg_wo_top2": -0.0278,
+     "day_t_permean": 0.38,
+     "green_days": 0.472,
+     "shrunk": 0.0251
+    },
+    "excess_vs_random": 0.0763
+   },
+   "gated_minus_ungated_avg_r": 0.7696,
+   "flags": [
+    "FWD negative (2 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-08-RSI7le21-Gaplem0p74-VWAPcrossesle1-MID-BRopgt0p65-t1s1-OPN60-long",
+   "key": "45e207859d28a91a",
+   "mechanism": "Gap-down laggard reversion on a broad up day: stock gapped down > 0.74%, RSI7 <= 21 and has not crossed VWAP more than once, while > 65% of stocks are above their open - mean reversion toward the tape; target +1R.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-08-RSI7le21-Gaplem0p74-VWAPcrossesle1-MID-BRopgt0p65-t1s1-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "breadth_open",
+     "spy_fo"
+    ],
+    "min_adv": 95000000,
+    "window": [
+     1100,
+     1300
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "MID",
+      "geom": "t1s1",
+      "min_adv": 95000000.0,
+      "conds": [
+       [
+        "breadth_open",
+        ">",
+        0.65
+       ],
+       [
+        "gap",
+        "<=",
+        -0.74
+       ],
+       [
+        "rsi7",
+        "<=",
+        21.0
+       ],
+       [
+        "vwap_cross_n",
+        "<=",
+        1.0
+       ]
+      ]
+     },
+     "key": "45e207859d28a91a",
+     "display": "Generated: RSI7le21 MID long (BRopgt0p65, t1s1) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 11:00-13:00 ET where the share of stocks above their open is above 0.65; open vs prior close % (frame column) <= -0.74; RSI(7) on in-day 5-min closes <= 21; VWAP side changes since 09:50 <= 1 (stocks with 20-day average dollar volume >= $95M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 412,
+     "exp_r": 0.2013,
+     "t": 1.7,
+     "win": 0.636,
+     "days": 18
+    },
+    "valid": {
+     "n": 261,
+     "exp_r": 0.1908,
+     "t": 2.3,
+     "win": 0.625,
+     "days": 11
+    },
+    "fwd": {
+     "n": 225,
+     "exp_r": -0.1379,
+     "t": -0.68,
+     "win": 0.431,
+     "days": 2
+    },
+    "all": {
+     "n": 898,
+     "days": 31,
+     "avg": 0.1133,
+     "tot": 101.72,
+     "avg_wo_best_day": 0.073,
+     "best_day_share": 0.41,
+     "avg_wo_top2": 0.0329,
+     "day_t_permean": 1.15,
+     "green_days": 0.484,
+     "shrunk": 0.0827
+    },
+    "excess_vs_random": 0.0693,
+    "trades_per_gated_session": 16.63,
+    "generator_score": 1.95,
+    "tier1": true,
+    "max_overlap": 0.25,
+    "overlap_with": "L3-gap-slope-rsi5hi-FD-WB4",
+    "overlap_sample_symbol_days": 223
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 3233,
+     "days": 108,
+     "avg": -0.1374,
+     "tot": -444.14,
+     "avg_wo_best_day": -0.1899,
+     "best_day_share": null,
+     "avg_wo_top2": -0.2134,
+     "day_t_permean": -1.38,
+     "green_days": 0.398,
+     "shrunk": -0.1357
+    },
+    "train": {
+     "n": 1321,
+     "exp_r": -0.2206,
+     "t": -2.31,
+     "win": 0.397,
+     "days": 64
+    },
+    "valid": {
+     "n": 1604,
+     "exp_r": -0.0996,
+     "t": -0.98,
+     "win": 0.474,
+     "days": 33
+    },
+    "fwd": {
+     "n": 308,
+     "exp_r": 0.0226,
+     "t": 0.1,
+     "win": 0.513,
+     "days": 11
+    },
+    "excess_vs_random": 0.0074
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 2503,
+     "days": 67,
+     "avg": -0.0731,
+     "tot": -182.85,
+     "avg_wo_best_day": -0.1321,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1574,
+     "day_t_permean": 0.17,
+     "green_days": 0.433,
+     "shrunk": -0.0746
+    },
+    "excess_vs_random": 0.0077
+   },
+   "gated_minus_ungated_avg_r": 0.2507,
+   "flags": [
+    "FWD negative (225 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-09-LowWickge0p71-Slope6ge0p019-MID-QQQdn-t1s1-OPN60-long",
+   "key": "e9613b32dff0e25c",
+   "mechanism": "Rejected dip in a rising stock: 6-bar slope positive and a long lower wick (>= 71% of the bar) while QQQ dipped below its open - buyers absorb the tape wobble; target +1R.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-09-LowWickge0p71-Slope6ge0p019-MID-QQQdn-t1s1-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "qqq_fo",
+     "spy_fo"
+    ],
+    "min_adv": 50000000,
+    "window": [
+     1100,
+     1300
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "MID",
+      "geom": "t1s1",
+      "min_adv": 50000000.0,
+      "conds": [
+       [
+        "lower_wick",
+        ">=",
+        0.71
+       ],
+       [
+        "qqq_fo",
+        "<",
+        0.0
+       ],
+       [
+        "slope6_atr",
+        ">=",
+        0.019
+       ]
+      ]
+     },
+     "key": "e9613b32dff0e25c",
+     "display": "Generated: LowWickge0p71 MID long (QQQdn, t1s1) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 11:00-13:00 ET where lower wick share of the bar (frame column) >= 0.71; QQQ's move since its open (%) is below 0; least-squares slope of the last 6 closes per bar, in daily ATRs >= 0.019 (stocks with 20-day average dollar volume >= $50M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 1011,
+     "exp_r": 0.2048,
+     "t": 1.87,
+     "win": 0.64,
+     "days": 7
+    },
+    "valid": {
+     "n": 263,
+     "exp_r": 0.0419,
+     "t": 1.3,
+     "win": 0.563,
+     "days": 3
+    },
+    "fwd": {
+     "n": 27,
+     "exp_r": -0.2655,
+     "t": -8072202054270976.0,
+     "win": 0.37,
+     "days": 1
+    },
+    "all": {
+     "n": 1301,
+     "days": 11,
+     "avg": 0.1621,
+     "tot": 210.95,
+     "avg_wo_best_day": 0.112,
+     "best_day_share": 0.492,
+     "avg_wo_top2": 0.0349,
+     "day_t_permean": 0.83,
+     "green_days": 0.636,
+     "shrunk": 0.135
+    },
+    "excess_vs_random": 0.0819,
+    "trades_per_gated_session": 24.093,
+    "generator_score": 1.55,
+    "tier1": true,
+    "max_overlap": 0.35,
+    "overlap_with": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+    "overlap_sample_symbol_days": 630
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 35568,
+     "days": 278,
+     "avg": -0.1264,
+     "tot": -4495.23,
+     "avg_wo_best_day": -0.132,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1374,
+     "day_t_permean": -6.13,
+     "green_days": 0.345,
+     "shrunk": -0.1263
+    },
+    "train": {
+     "n": 17491,
+     "exp_r": -0.1051,
+     "t": -2.67,
+     "win": 0.49,
+     "days": 139
+    },
+    "valid": {
+     "n": 14686,
+     "exp_r": -0.1671,
+     "t": -5.56,
+     "win": 0.444,
+     "days": 115
+    },
+    "fwd": {
+     "n": 3391,
+     "exp_r": -0.0602,
+     "t": -0.79,
+     "win": 0.5,
+     "days": 24
+    },
+    "excess_vs_random": -0.0104
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 3456,
+     "days": 43,
+     "avg": 0.0169,
+     "tot": 58.43,
+     "avg_wo_best_day": -0.0187,
+     "best_day_share": 2.05,
+     "avg_wo_top2": -0.0562,
+     "day_t_permean": 0.12,
+     "green_days": 0.535,
+     "shrunk": 0.012
+    },
+    "excess_vs_random": 0.0097
+   },
+   "gated_minus_ungated_avg_r": 0.2885,
+   "flags": [
+    "FWD negative (27 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-10-BarRngATRge0p079-VolRatioge1p6-RSI14ge74-LUNCH-BRvwlt0p4-t05s05-OPN60-long",
+   "key": "aacf0bb32bd76d50",
+   "mechanism": "Relative-strength breakout on a weak-breadth tape: wide-range bar on 1.6x volume in a stock with RSI14 >= 74 while < 40% of stocks are above VWAP - a leader pushing against the tape; 0.5R scalp.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-10-BarRngATRge0p079-VolRatioge1p6-RSI14ge74-LUNCH-BRvwlt0p4-t05s05-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "breadth",
+     "spy_fo"
+    ],
+    "min_adv": 95000000,
+    "window": [
+     1130,
+     1400
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "LUNCH",
+      "geom": "t05s05",
+      "min_adv": 95000000.0,
+      "conds": [
+       [
+        "bar_range_atr",
+        ">=",
+        0.079
+       ],
+       [
+        "breadth",
+        "<",
+        0.4
+       ],
+       [
+        "rsi",
+        ">=",
+        74.0
+       ],
+       [
+        "volumeRatio",
+        ">=",
+        1.6
+       ]
+      ]
+     },
+     "key": "aacf0bb32bd76d50",
+     "display": "Generated: BarRngATRge0p079, VolRatioge1p6 LUNCH long (BRvwlt0p4, t05s05) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 11:30-14:00 ET where bar high-low in daily ATRs >= 0.079; the share of stocks above their VWAP is below 0.4; RSI(14) (frame column) >= 74; bar volume / 20-bar mean (frame column) >= 1.6 (stocks with 20-day average dollar volume >= $95M). Exit target +0.5R / stop 0.5R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 129,
+     "exp_r": 0.0499,
+     "t": 0.8,
+     "win": 0.643,
+     "days": 12
+    },
+    "valid": {
+     "n": 81,
+     "exp_r": 0.0465,
+     "t": 1.24,
+     "win": 0.605,
+     "days": 4
+    },
+    "fwd": {
+     "n": 4,
+     "exp_r": -0.1574,
+     "t": null,
+     "win": 0.5,
+     "days": 1
+    },
+    "all": {
+     "n": 214,
+     "days": 17,
+     "avg": 0.0447,
+     "tot": 9.57,
+     "avg_wo_best_day": 0.0277,
+     "best_day_share": 0.462,
+     "avg_wo_top2": 0.007,
+     "day_t_permean": -0.52,
+     "green_days": 0.529,
+     "shrunk": -0.0149
+    },
+    "excess_vs_random": 0.1396,
+    "trades_per_gated_session": 3.963,
+    "generator_score": 1.55,
+    "tier1": true,
+    "max_overlap": 0.269,
+    "overlap_with": "GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long",
+    "overlap_sample_symbol_days": 42
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 5072,
+     "days": 240,
+     "avg": -0.1295,
+     "tot": -656.79,
+     "avg_wo_best_day": -0.1329,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1341,
+     "day_t_permean": -6.99,
+     "green_days": 0.263,
+     "shrunk": -0.1286
+    },
+    "train": {
+     "n": 2387,
+     "exp_r": -0.1434,
+     "t": -9.94,
+     "win": 0.467,
+     "days": 122
+    },
+    "valid": {
+     "n": 2263,
+     "exp_r": -0.1197,
+     "t": -7.01,
+     "win": 0.469,
+     "days": 98
+    },
+    "fwd": {
+     "n": 422,
+     "exp_r": -0.1033,
+     "t": -2.48,
+     "win": 0.5,
+     "days": 20
+    },
+    "excess_vs_random": -0.0072
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 958,
+     "days": 59,
+     "avg": -0.1373,
+     "tot": -131.5,
+     "avg_wo_best_day": -0.1462,
+     "best_day_share": null,
+     "avg_wo_top2": -0.153,
+     "day_t_permean": -3.69,
+     "green_days": 0.322,
+     "shrunk": -0.1322
+    },
+    "excess_vs_random": -0.034
+   },
+   "gated_minus_ungated_avg_r": 0.1742,
+   "flags": [
+    "FWD negative (4 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-11-BBpctle0p32-Since950ATRge0p73-LAM-QQQgt0p3-t05s05-OPN60-long",
+   "key": "b90723cb0c1076a0",
+   "mechanism": "First pullback in a strong name on an up tape (the owner's up-continuation thesis): stock up >= 0.73 ATR since 09:50, pulls back to the lower third of its 12-bar band while QQQ is up > 0.3%; 0.5R scalp of the resumption.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-11-BBpctle0p32-Since950ATRge0p73-LAM-QQQgt0p3-t05s05-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "qqq_fo",
+     "spy_fo"
+    ],
+    "min_adv": 95000000,
+    "window": [
+     1030,
+     1200
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "LAM",
+      "geom": "t05s05",
+      "min_adv": 95000000.0,
+      "conds": [
+       [
+        "bb_pctb12",
+        "<=",
+        0.32
+       ],
+       [
+        "qqq_fo",
+        ">",
+        0.3
+       ],
+       [
+        "ret_since950_atr",
+        ">=",
+        0.73
+       ]
+      ]
+     },
+     "key": "b90723cb0c1076a0",
+     "display": "Generated: BBpctle0p32 LAM long (QQQgt0p3, t05s05) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 10:30-12:00 ET where Bollinger %B (12 bars, 2 sd, in-day) <= 0.32; QQQ's move since its open (%) is above 0.3; change since the 09:50 close in daily ATRs >= 0.73 (stocks with 20-day average dollar volume >= $95M). Exit target +0.5R / stop 0.5R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 45,
+     "exp_r": 0.0846,
+     "t": 1.26,
+     "win": 0.644,
+     "days": 10
+    },
+    "valid": {
+     "n": 71,
+     "exp_r": 0.1462,
+     "t": 2.27,
+     "win": 0.704,
+     "days": 12
+    },
+    "fwd": {
+     "n": 16,
+     "exp_r": -0.1961,
+     "t": -2.35,
+     "win": 0.375,
+     "days": 2
+    },
+    "all": {
+     "n": 132,
+     "days": 24,
+     "avg": 0.0837,
+     "tot": 11.05,
+     "avg_wo_best_day": 0.0649,
+     "best_day_share": 0.277,
+     "avg_wo_top2": 0.0512,
+     "day_t_permean": 2.16,
+     "green_days": 0.667,
+     "shrunk": -0.014
+    },
+    "excess_vs_random": 0.1054,
+    "trades_per_gated_session": 2.444,
+    "generator_score": 1.51,
+    "tier1": true,
+    "max_overlap": 0.25,
+    "overlap_with": "CWT04-backside-lh-a25-short",
+    "overlap_sample_symbol_days": 25
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 705,
+     "days": 102,
+     "avg": -0.1428,
+     "tot": -100.7,
+     "avg_wo_best_day": -0.1477,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1522,
+     "day_t_permean": -1.49,
+     "green_days": 0.422,
+     "shrunk": -0.1353
+    },
+    "train": {
+     "n": 418,
+     "exp_r": -0.1263,
+     "t": -2.07,
+     "win": 0.481,
+     "days": 43
+    },
+    "valid": {
+     "n": 227,
+     "exp_r": -0.1524,
+     "t": -1.6,
+     "win": 0.427,
+     "days": 52
+    },
+    "fwd": {
+     "n": 60,
+     "exp_r": -0.222,
+     "t": -5.1,
+     "win": 0.367,
+     "days": 7
+    },
+    "excess_vs_random": 0.0155
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 530,
+     "days": 63,
+     "avg": -0.0979,
+     "tot": -51.89,
+     "avg_wo_best_day": -0.1055,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1131,
+     "day_t_permean": -0.54,
+     "green_days": 0.46,
+     "shrunk": -0.0984
+    },
+    "excess_vs_random": 0.0221
+   },
+   "gated_minus_ungated_avg_r": 0.2265,
+   "flags": [
+    "FWD negative (16 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-12-FlowShiftge1p2-EMAdiffge0p32-PM-QQQgt0p3-t05s1-OPN60-long",
+   "key": "20d9a52aa3f21195",
+   "mechanism": "Trend continuation on renewed buying: strong intraday uptrend (EMA spread >= 0.32) with order flow flipping to buyers while QQQ is up > 0.3% - afternoon continuation of an up-continuation day.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-12-FlowShiftge1p2-EMAdiffge0p32-PM-QQQgt0p3-t05s1-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "qqq_fo",
+     "spy_fo"
+    ],
+    "min_adv": 150000000,
+    "window": [
+     1300,
+     1500
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "PM",
+      "geom": "t05s1",
+      "min_adv": 150000000.0,
+      "conds": [
+       [
+        "emaDiff",
+        ">=",
+        0.32
+       ],
+       [
+        "flow_shift",
+        ">=",
+        1.2
+       ],
+       [
+        "qqq_fo",
+        ">",
+        0.3
+       ]
+      ]
+     },
+     "key": "20d9a52aa3f21195",
+     "display": "Generated: FlowShiftge1p2 PM long (QQQgt0p3, t05s1) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 13:00-15:00 ET where EMA9 vs EMA21 % (frame column) >= 0.32; flow3 - flow9prev >= 1.2; QQQ's move since its open (%) is above 0.3 (stocks with 20-day average dollar volume >= $150M). Exit target +0.5R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 196,
+     "exp_r": 0.0779,
+     "t": 1.19,
+     "win": 0.694,
+     "days": 23
+    },
+    "valid": {
+     "n": 135,
+     "exp_r": 0.0655,
+     "t": 1.22,
+     "win": 0.704,
+     "days": 17
+    },
+    "fwd": {
+     "n": 8,
+     "exp_r": -0.3272,
+     "t": -2.49,
+     "win": 0.25,
+     "days": 3
+    },
+    "all": {
+     "n": 339,
+     "days": 43,
+     "avg": 0.0634,
+     "tot": 21.49,
+     "avg_wo_best_day": 0.0284,
+     "best_day_share": 0.656,
+     "avg_wo_top2": -0.0074,
+     "day_t_permean": -1.29,
+     "green_days": 0.512,
+     "shrunk": 0.0133
+    },
+    "excess_vs_random": 0.0786,
+    "trades_per_gated_session": 6.278,
+    "generator_score": 1.44,
+    "tier1": true,
+    "max_overlap": 0.263,
+    "overlap_with": "GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long",
+    "overlap_sample_symbol_days": 24
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 1587,
+     "days": 153,
+     "avg": -0.0304,
+     "tot": -48.24,
+     "avg_wo_best_day": -0.0749,
+     "best_day_share": null,
+     "avg_wo_top2": -0.0941,
+     "day_t_permean": -3.96,
+     "green_days": 0.425,
+     "shrunk": -0.0364
+    },
+    "train": {
+     "n": 531,
+     "exp_r": -0.0375,
+     "t": -1.16,
+     "win": 0.571,
+     "days": 70
+    },
+    "valid": {
+     "n": 867,
+     "exp_r": -0.0236,
+     "t": -0.28,
+     "win": 0.616,
+     "days": 67
+    },
+    "fwd": {
+     "n": 189,
+     "exp_r": -0.0416,
+     "t": -0.66,
+     "win": 0.503,
+     "days": 16
+    },
+    "excess_vs_random": 0.0164
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 772,
+     "days": 97,
+     "avg": 0.0339,
+     "tot": 26.21,
+     "avg_wo_best_day": 0.0059,
+     "best_day_share": 0.84,
+     "avg_wo_top2": -0.0156,
+     "day_t_permean": -2.69,
+     "green_days": 0.454,
+     "shrunk": 0.0122
+    },
+    "excess_vs_random": 0.0427
+   },
+   "gated_minus_ungated_avg_r": 0.0938,
+   "flags": [
+    "1 day: carried by its best session",
+    "FWD negative (8 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-13-Ret15mge0p34-DayRngVsPrevle0p64-LATE-QQQltm0p3-t05s05-OPN60-long",
+   "key": "409a5cd00c634f79",
+   "mechanism": "Late relative-strength push in a quiet name while QQQ is red: 15-min gain >= 0.34% in a stock whose day range is < 64% of yesterday's - late accumulation; 0.5R scalp.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-13-Ret15mge0p34-DayRngVsPrevle0p64-LATE-QQQltm0p3-t05s05-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "qqq_fo",
+     "spy_fo"
+    ],
+    "min_adv": 50000000,
+    "window": [
+     1400,
+     1500
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "LATE",
+      "geom": "t05s05",
+      "min_adv": 50000000.0,
+      "conds": [
+       [
+        "day_vs_prev_range",
+        "<=",
+        0.64
+       ],
+       [
+        "qqq_fo",
+        "<",
+        -0.3
+       ],
+       [
+        "ret3",
+        ">=",
+        0.34
+       ]
+      ]
+     },
+     "key": "409a5cd00c634f79",
+     "display": "Generated: Ret15mge0p34 LATE long (QQQltm0p3, t05s05) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 14:00-15:00 ET where today's range so far / prior day's range <= 0.64; QQQ's move since its open (%) is below -0.3; 3-bar (15 min) return % >= 0.34 (stocks with 20-day average dollar volume >= $50M). Exit target +0.5R / stop 0.5R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 101,
+     "exp_r": 0.0533,
+     "t": 1.17,
+     "win": 0.594,
+     "days": 4
+    },
+    "valid": {
+     "n": 124,
+     "exp_r": 0.0704,
+     "t": 6.05,
+     "win": 0.613,
+     "days": 2
+    },
+    "fwd": {
+     "n": 0,
+     "exp_r": null,
+     "t": null,
+     "win": null,
+     "days": 0
+    },
+    "all": {
+     "n": 225,
+     "days": 6,
+     "avg": 0.0627,
+     "tot": 14.11,
+     "avg_wo_best_day": 0.0637,
+     "best_day_share": 0.522,
+     "avg_wo_top2": -0.0047,
+     "day_t_permean": 1.42,
+     "green_days": 0.833,
+     "shrunk": -0.0024
+    },
+    "excess_vs_random": 0.0583,
+    "trades_per_gated_session": 4.167,
+    "generator_score": 1.42,
+    "tier1": true,
+    "max_overlap": 0.237,
+    "overlap_with": "39ae27b36eb80b43",
+    "overlap_sample_symbol_days": 20
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 10586,
+     "days": 187,
+     "avg": -0.1173,
+     "tot": -1242.05,
+     "avg_wo_best_day": -0.1246,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1287,
+     "day_t_permean": -6.44,
+     "green_days": 0.289,
+     "shrunk": -0.1171
+    },
+    "train": {
+     "n": 5010,
+     "exp_r": -0.1131,
+     "t": -2.51,
+     "win": 0.451,
+     "days": 88
+    },
+    "valid": {
+     "n": 4468,
+     "exp_r": -0.0986,
+     "t": -5.92,
+     "win": 0.455,
+     "days": 81
+    },
+    "fwd": {
+     "n": 1108,
+     "exp_r": -0.2122,
+     "t": -4.86,
+     "win": 0.334,
+     "days": 18
+    },
+    "excess_vs_random": 0.0062
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 804,
+     "days": 19,
+     "avg": -0.0544,
+     "tot": -43.7,
+     "avg_wo_best_day": -0.0791,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1061,
+     "day_t_permean": -0.41,
+     "green_days": 0.421,
+     "shrunk": -0.0615
+    },
+    "excess_vs_random": 0.0736
+   },
+   "gated_minus_ungated_avg_r": 0.18,
+   "flags": [
+    "trades on only 6 of 54 gated sessions: mostly a day-type bet",
+    "1 day: carried by its best session",
+    "no FWD trades"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  },
+  {
+   "id": "GEN-261219-14-ORBfailDn-Ret15mATRlem0p15-LAM-QQQgt0p3-hold-OPN60-long",
+   "key": "130e35e29bc7bfe0",
+   "mechanism": "Failed opening-range breakdown (trapped shorts) on an orderly up tape: the stock broke under its OR low and failed, after a 15-min dip, while QQQ is up > 0.3% - shorts cover into the up-continuation, held to the close.",
+   "gate": {
+    "rule": "SPY-OPN60",
+    "definition": "every SPY 1-minute close 09:30-10:29 > SPY 09:30 open; entries only at 5-min bar close >= 10:30; no entries 09:30-09:50 ever",
+    "status": "DEBATABLE (Study A 0/240, Study B 0/46)",
+    "live_note": "needs the exact 1-min SPY gate; the 5-min spy_fo proxy (all 5-min closes 09:50-10:30 > 0) admits 137 sessions vs 54 and the picks are much weaker under it"
+   },
+   "config": {
+    "enabled": false,
+    "type": "lab",
+    "module": "research/generator/modules/GEN-261219-14-ORBfailDn-Ret15mATRlem0p15-LAM-QQQgt0p3-hold-OPN60-long.py (not written - gate must be added)",
+    "context": [
+     "qqq_fo",
+     "spy_fo"
+    ],
+    "min_adv": 95000000,
+    "window": [
+     1030,
+     1200
+    ],
+    "refire": false,
+    "scale_out_r": null,
+    "tags": [
+     "generated",
+     "gen-2026-12-19",
+     "up1218",
+     "gate-SPY-OPN60"
+    ],
+    "gen": {
+     "date": "2026-12-19",
+     "spec": {
+      "side": "long",
+      "window": "LAM",
+      "geom": "hold",
+      "min_adv": 95000000.0,
+      "conds": [
+       [
+        "orb_fail_dn",
+        "==",
+        1.0
+       ],
+       [
+        "qqq_fo",
+        ">",
+        0.3
+       ],
+       [
+        "ret3_atr",
+        "<=",
+        -0.15
+       ]
+      ]
+     },
+     "key": "130e35e29bc7bfe0",
+     "display": "Generated: ORBfailDn, Ret15mATRlem0p15 LAM long (QQQgt0p3, hold) [SPY-OPN60]",
+     "what": "SPY-OPN60 day only (gate first). Buy on the first 5-minute bar closing 10:30-12:00 ET where closed below the OR low earlier today, now back above = 1; QQQ's move since its open (%) is above 0.3; 15-min change in daily ATRs <= -0.15 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge."
+    }
+   },
+   "screen_gated_2y": {
+    "engine": "Setup Generator quick screen (2-year screen, lab frames, prod costs)",
+    "train": {
+     "n": 524,
+     "exp_r": 1.2719,
+     "t": 1.11,
+     "win": 0.532,
+     "days": 25
+    },
+    "valid": {
+     "n": 399,
+     "exp_r": 0.125,
+     "t": 1.11,
+     "win": 0.449,
+     "days": 17
+    },
+    "fwd": {
+     "n": 99,
+     "exp_r": -0.2561,
+     "t": -0.73,
+     "win": 0.313,
+     "days": 4
+    },
+    "all": {
+     "n": 1022,
+     "days": 46,
+     "avg": 0.6761,
+     "tot": 691.01,
+     "avg_wo_best_day": 0.0107,
+     "best_day_share": 0.985,
+     "avg_wo_top2": -0.0213,
+     "day_t_permean": 1.18,
+     "green_days": 0.609,
+     "shrunk": 0.5768
+    },
+    "excess_vs_random": 0.1319,
+    "trades_per_gated_session": 18.926,
+    "generator_score": 1.36,
+    "tier1": true,
+    "max_overlap": 0.402,
+    "overlap_with": "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
+    "overlap_sample_symbol_days": 161
+   },
+   "gate_off_2y": {
+    "all": {
+     "n": 4073,
+     "days": 180,
+     "avg": -0.0409,
+     "tot": -166.76,
+     "avg_wo_best_day": -0.1093,
+     "best_day_share": null,
+     "avg_wo_top2": -0.1363,
+     "day_t_permean": -2.96,
+     "green_days": 0.367,
+     "shrunk": -0.043
+    },
+    "train": {
+     "n": 1418,
+     "exp_r": -0.2178,
+     "t": -2.27,
+     "win": 0.38,
+     "days": 84
+    },
+    "valid": {
+     "n": 2314,
+     "exp_r": 0.0034,
+     "t": 0.02,
+     "win": 0.416,
+     "days": 79
+    },
+    "fwd": {
+     "n": 341,
+     "exp_r": 0.3937,
+     "t": 1.94,
+     "win": 0.54,
+     "days": 17
+    },
+    "excess_vs_random": 0.004
+   },
+   "proxy_gate_2y": {
+    "all": {
+     "n": 2349,
+     "days": 111,
+     "avg": 0.3075,
+     "tot": 722.27,
+     "avg_wo_best_day": 0.0182,
+     "best_day_share": 0.943,
+     "avg_wo_top2": -0.0204,
+     "day_t_permean": 0.22,
+     "green_days": 0.477,
+     "shrunk": 0.283
+    },
+    "excess_vs_random": 0.065
+   },
+   "gated_minus_ungated_avg_r": 0.717,
+   "flags": [
+    "1 day: carried by its best session",
+    "FWD negative (99 trades, 4 gated sessions)"
+   ],
+   "admission": "Setup Generator exploration only; debatable gate; not a tested edge (no locked holdout). Educational only - not financial advice."
+  }
+ ]
+}
