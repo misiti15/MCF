@@ -1,0 +1,823 @@
+{
+ "engine": "Live lots, walk-forward re-selection",
+ "configs": 5,
+ "variants": [
+  "V0 top10 (today)",
+  "V1 8 + 2 gated longs",
+  "V2 8 + 2 gated longs, looser bar (comparison only)",
+  "V3 9 + 1 gated long",
+  "V1b 8 + 2, breadth-up gates also count (sensitivity)"
+ ],
+ "strict_gated_longs": 33,
+ "breadth_gated_longs": 24,
+ "universe": [
+  {
+   "setup": "GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261019-01-vwapx-open-long.py: [('breadth', '>', 0.7)]",
+   "n": 65,
+   "total_r": -54.79,
+   "avg_r": -0.843,
+   "exbest_avg_r": -0.921,
+   "c20": -0.568,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261019-06-VWAPxUp-EMAdiffge0p29-PM-SPYgt0p5-holdtr-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261019-06-vwapx-pm-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 36,
+   "total_r": -9.24,
+   "avg_r": -0.2567,
+   "exbest_avg_r": -0.28,
+   "c20": -0.165,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261019-07-VolRatioge2-UpWickge0p59-DayRngVsPrevge1p5-LATE-SPYgt0p5-t05s1-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261019-07-volratio-hi-late-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 48,
+   "total_r": -9.41,
+   "avg_r": -0.196,
+   "exbest_avg_r": -0.4414,
+   "c20": -0.1717,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261020-01-MACDhge0p12-RSI5le25-PM-BRvwgt0p6-t1s05-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261020-01-macdh-hi-pm-long.py: [('breadth', '>', 0.6)]",
+   "n": 55,
+   "total_r": -16.06,
+   "avg_r": -0.2921,
+   "exbest_avg_r": -0.3078,
+   "c20": -0.1265,
+   "gy_origin": true
+  },
+  {
+   "setup": "GEN-261020-05-ORBfailDn-VWAPcrossesge4-SMA20dlem0p31-LUNCH-SPYgt0p25-holdtr-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261020-05-orbfaildn-lunch-long.py: [('spy_fo', '>', 0.25)]",
+   "n": 123,
+   "total_r": -22.12,
+   "avg_r": -0.1799,
+   "exbest_avg_r": -0.2244,
+   "c20": -0.0864,
+   "gy_origin": true
+  },
+  {
+   "setup": "GEN-261020-07-RSIslopege19-LowWickge0p33-ATRdge4p4-AM-BRvwgt0p7-hold-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261020-07-rsislope-hi-am-long.py: [('breadth', '>', 0.7)]",
+   "n": 129,
+   "total_r": -45.62,
+   "avg_r": -0.3536,
+   "exbest_avg_r": -0.5313,
+   "c20": -0.1802,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261020-08-flowshift-lo-open-long.py: [('qqq_fo', '>', 0.0)]",
+   "n": 31,
+   "total_r": -10.9,
+   "avg_r": -0.3517,
+   "exbest_avg_r": -0.3708,
+   "c20": -0.2138,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261021-02-barrngatr-hi-open-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 448,
+   "total_r": -87.44,
+   "avg_r": -0.1952,
+   "exbest_avg_r": -0.3321,
+   "c20": -0.2425,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261021-06-ORBfailUp-Gapge1p2-MID-BRopgt0p5-hold-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261021-06-orbfailup-mid-long.py: [('breadth_open', '>', 0.5)]",
+   "n": 237,
+   "total_r": -48.31,
+   "avg_r": -0.2039,
+   "exbest_avg_r": -0.2872,
+   "c20": -0.0743,
+   "gy_origin": true
+  },
+  {
+   "setup": "GEN-261021-07-VWAPxUp-ORBfailUp-AM-SPYgt0p5-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261021-07-vwapx-am-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 143,
+   "total_r": -33.34,
+   "avg_r": -0.2332,
+   "exbest_avg_r": -0.3776,
+   "c20": -0.1744,
+   "gy_origin": true
+  },
+  {
+   "setup": "GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261021-08-rsi2-lo-lunch-long.py: [('qqq_fo', '>', 0.6)]",
+   "n": 1,
+   "total_r": -0.61,
+   "avg_r": -0.6142,
+   "exbest_avg_r": null,
+   "c20": -0.0292,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261021-09-rsislope-lo-am-long.py: [('breadth', '>', 0.7)]",
+   "n": 34,
+   "total_r": -8.29,
+   "avg_r": -0.2438,
+   "exbest_avg_r": -0.3866,
+   "c20": -0.1535,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261021-10-macdh-hi-open-long.py: [('qqq_fo', '>', 0.0)]",
+   "n": 4,
+   "total_r": -1.29,
+   "avg_r": -0.3236,
+   "exbest_avg_r": -0.9258,
+   "c20": -0.0539,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261022-02-orbfailup-late-long.py: [('breadth', '>', 0.7)]",
+   "n": 62,
+   "total_r": 5.22,
+   "avg_r": 0.0841,
+   "exbest_avg_r": 0.0059,
+   "c20": 0.0713,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261023-02-ret15matr-lo-pm-long.py: [('breadth_open', '>', 0.65)]",
+   "n": 65,
+   "total_r": 3.43,
+   "avg_r": 0.0527,
+   "exbest_avg_r": -0.0063,
+   "c20": 0.0533,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261023-05-newlod-pm-long.py: [('breadth_open', '>', 0.65)]",
+   "n": 32,
+   "total_r": -22.22,
+   "avg_r": -0.6945,
+   "exbest_avg_r": -0.6804,
+   "c20": -0.4416,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261023-07-rsislope-hi-lunch-long.py: [('breadth', '>', 0.7)]",
+   "n": 291,
+   "total_r": 73.92,
+   "avg_r": 0.254,
+   "exbest_avg_r": -0.0696,
+   "c20": 0.1592,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261026-09-bbpct-lo-late-long.py: [('breadth', '>', 0.6)]",
+   "n": 16,
+   "total_r": 10.12,
+   "avg_r": 0.6326,
+   "exbest_avg_r": 0.0045,
+   "c20": 0.2812,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261026-10-ORBfailDn-EMAdChglem0p051-PM-BRopgt0p65-t1s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261026-10-orbfaildn-pm-long.py: [('breadth_open', '>', 0.65)]",
+   "n": 41,
+   "total_r": -10.48,
+   "avg_r": -0.2556,
+   "exbest_avg_r": -0.4587,
+   "c20": -0.1718,
+   "gy_origin": true
+  },
+  {
+   "setup": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261027-01-macdh-hi-late-long.py: [('breadth', '>', 0.5)]",
+   "n": 104,
+   "total_r": 1.02,
+   "avg_r": 0.0098,
+   "exbest_avg_r": -0.0556,
+   "c20": -0.0103,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5",
+   "gate": "breadth",
+   "evidence": "research/workbench/GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long/modules/GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5.py: [('breadth', '>', 0.5)]",
+   "n": 13,
+   "total_r": -3.61,
+   "avg_r": -0.2775,
+   "exbest_avg_r": -0.592,
+   "c20": -0.1093,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261027-02-NewLOD-RSI14le35-Gapge2-PM-SPYup-holdtr-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261027-02-newlod-pm-long.py: [('spy_fo', '>', 0.0)]",
+   "n": 42,
+   "total_r": -16.88,
+   "avg_r": -0.4019,
+   "exbest_avg_r": -0.4184,
+   "c20": -0.2692,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261027-03-newlod-lam-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 50,
+   "total_r": -16.28,
+   "avg_r": -0.3257,
+   "exbest_avg_r": -0.438,
+   "c20": -0.1313,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1",
+   "gate": "index",
+   "evidence": "research/workbench/GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long/modules/GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1.py: [('spy_fo', '>', 0.5)]",
+   "n": 19,
+   "total_r": -11.87,
+   "avg_r": -0.625,
+   "exbest_avg_r": -0.7213,
+   "c20": -0.3045,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2",
+   "gate": "index",
+   "evidence": "research/workbench/GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long/modules/GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py: [('spy_fo', '>', 0.5)]",
+   "n": 15,
+   "total_r": -7.25,
+   "avg_r": -0.4836,
+   "exbest_avg_r": -0.6045,
+   "c20": -0.2072,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261027-05-VolRatioge1p5-ORLdistge0p41-ATRdge6-MID-BRvwgt0p7-t05s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261027-05-volratio-hi-mid-long.py: [('breadth', '>', 0.7)]",
+   "n": 107,
+   "total_r": -24.74,
+   "avg_r": -0.2312,
+   "exbest_avg_r": -0.2934,
+   "c20": -0.1418,
+   "gy_origin": true
+  },
+  {
+   "setup": "GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261027-10-flowshift-lo-lunch-long.py: [('breadth_open', '>', 0.65)]",
+   "n": 310,
+   "total_r": 11.34,
+   "avg_r": 0.0366,
+   "exbest_avg_r": -0.2187,
+   "c20": -0.1521,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261028-01-macdh-hi-late-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 74,
+   "total_r": -10.13,
+   "avg_r": -0.1369,
+   "exbest_avg_r": -0.2092,
+   "c20": -0.1077,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261028-02-VWAPxDn-NewLOD-AM-QQQgt0p6-t1s1-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261028-02-vwapx-am-long.py: [('qqq_fo', '>', 0.6)]",
+   "n": 131,
+   "total_r": -10.92,
+   "avg_r": -0.0834,
+   "exbest_avg_r": -0.1847,
+   "c20": -0.1784,
+   "gy_origin": true
+  },
+  {
+   "setup": "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261028-03-emadchg-hi-lunch-long.py: [('spy_fo', '>', 0.25)]",
+   "n": 9,
+   "total_r": -1.84,
+   "avg_r": -0.2043,
+   "exbest_avg_r": -0.6106,
+   "c20": -0.0634,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261028-04-orbfailup-late-long.py: [('breadth', '>', 0.5)]",
+   "n": 53,
+   "total_r": -3.82,
+   "avg_r": -0.072,
+   "exbest_avg_r": -0.2012,
+   "c20": -0.0523,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3",
+   "gate": "breadth",
+   "evidence": "research/workbench/GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long/modules/GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3.py: [('breadth', '>', 0.5)]",
+   "n": 6,
+   "total_r": -0.79,
+   "avg_r": -0.1322,
+   "exbest_avg_r": -0.2406,
+   "c20": -0.0305,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261028-05-emadchg-hi-lam-long.py: [('qqq_fo', '>', 0.6)]",
+   "n": 56,
+   "total_r": -2.53,
+   "avg_r": -0.0451,
+   "exbest_avg_r": -0.2496,
+   "c20": -0.0332,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261028-10-barrngatr-hi-pm-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 31,
+   "total_r": -4.48,
+   "avg_r": -0.1444,
+   "exbest_avg_r": -0.2668,
+   "c20": -0.0878,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261029-01-orbfailup-lam-long.py: [('qqq_fo', '>', 0.3)]",
+   "n": 129,
+   "total_r": -11.82,
+   "avg_r": -0.0916,
+   "exbest_avg_r": -0.4561,
+   "c20": -0.2087,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
+   "gate": "index",
+   "evidence": "research/workbench/GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long/modules/GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1.py: [('qqq_fo', '>', 0.5)]",
+   "n": 149,
+   "total_r": -19.63,
+   "avg_r": -0.1317,
+   "exbest_avg_r": -0.3575,
+   "c20": -0.1025,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261029-03-MACDhlem0p12-Ret5mlem0p062-Gapge2-PM-QQQup-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261029-03-macdh-lo-pm-long.py: [('qqq_fo', '>', 0.0)]",
+   "n": 88,
+   "total_r": -41.85,
+   "avg_r": -0.4756,
+   "exbest_avg_r": -0.5093,
+   "c20": -0.3959,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261029-04-ret15m-hi-lunch-long.py: [('spy_fo', '>', 0.25)]",
+   "n": 41,
+   "total_r": -14.15,
+   "avg_r": -0.3451,
+   "exbest_avg_r": -0.4264,
+   "c20": -0.232,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261029-05-beardiv-am-long.py: [('breadth_open', '>', 0.5)]",
+   "n": 10,
+   "total_r": 0.32,
+   "avg_r": 0.0324,
+   "exbest_avg_r": -0.0738,
+   "c20": 0.0108,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261125-03-rangeexp-hi-late-long.py: [('breadth_open', '>', 0.65)]",
+   "n": 16,
+   "total_r": -2.71,
+   "avg_r": -0.1691,
+   "exbest_avg_r": -0.3004,
+   "c20": -0.0751,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261125-04-ret15matr-lo-lunch-long.py: [('qqq_fo', '>', 0.3)]",
+   "n": 215,
+   "total_r": -76.25,
+   "avg_r": -0.3546,
+   "exbest_avg_r": -0.3643,
+   "c20": -0.3314,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261125-05-rsi2-hi-lam-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 199,
+   "total_r": 22.9,
+   "avg_r": 0.1151,
+   "exbest_avg_r": -0.0887,
+   "c20": 0.066,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2",
+   "gate": "index",
+   "evidence": "research/workbench/wb_top25_1216/copies/GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long/modules/GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py: [('spy_fo', '>', 0.5)]",
+   "n": 9,
+   "total_r": 2.49,
+   "avg_r": 0.2763,
+   "exbest_avg_r": 0.1348,
+   "c20": 0.0858,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261125-10-orbfailup-pm-long.py: [('qqq_fo', '>', 0.3)]",
+   "n": 85,
+   "total_r": -2.1,
+   "avg_r": -0.0247,
+   "exbest_avg_r": -0.1458,
+   "c20": -0.0379,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261202-01-macdh-lo-pm-long.py: [('breadth_open', '>', 0.65)]",
+   "n": 72,
+   "total_r": -6.36,
+   "avg_r": -0.0883,
+   "exbest_avg_r": -0.2502,
+   "c20": -0.0607,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261202-03-vwapx-lunch-long.py: [('spy_fo', '>', 0.25)]",
+   "n": 185,
+   "total_r": -41.1,
+   "avg_r": -0.2221,
+   "exbest_avg_r": -0.3235,
+   "c20": -0.0848,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261204-02-vwapx-lam-long.py: [('breadth_open', '>', 0.5)]",
+   "n": 22,
+   "total_r": 0.73,
+   "avg_r": 0.0332,
+   "exbest_avg_r": -0.1972,
+   "c20": 0.0174,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261204-03-macdh-hi-pm-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 2,
+   "total_r": -1.43,
+   "avg_r": -0.7128,
+   "exbest_avg_r": -1.265,
+   "c20": -0.0648,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261204-05-orbfailup-mid-long.py: [('spy_fo', '>', 0.25)]",
+   "n": 85,
+   "total_r": -1.21,
+   "avg_r": -0.0143,
+   "exbest_avg_r": -0.2032,
+   "c20": -0.0727,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261205-01-ret15matr-hi-mid-long.py: [('qqq_fo', '>', 0.3)]",
+   "n": 4,
+   "total_r": 1.08,
+   "avg_r": 0.2689,
+   "exbest_avg_r": 0.1459,
+   "c20": 0.0448,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261205-06-flowshift-lo-mid-long.py: [('breadth_open', '>', 0.5)]",
+   "n": 11,
+   "total_r": -4.62,
+   "avg_r": -0.4196,
+   "exbest_avg_r": -0.5046,
+   "c20": -0.1489,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261205-07-rsislope-lo-open-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 42,
+   "total_r": 15.46,
+   "avg_r": 0.368,
+   "exbest_avg_r": -0.4884,
+   "c20": 0.3435,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261205-11-vwapx-pm-long.py: [('spy_fo', '>', 0.25)]",
+   "n": 7,
+   "total_r": -0.53,
+   "avg_r": -0.0751,
+   "exbest_avg_r": -0.5088,
+   "c20": -0.0195,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261205-17-ret5m-hi-lam-long.py: [('spy_fo', '>', 0.25)]",
+   "n": 42,
+   "total_r": -1.36,
+   "avg_r": -0.0324,
+   "exbest_avg_r": -0.6495,
+   "c20": -0.022,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261205-20-orbfailup-lam-long.py: [('breadth_open', '>', 0.5)]",
+   "n": 26,
+   "total_r": 8.09,
+   "avg_r": 0.3112,
+   "exbest_avg_r": -0.3871,
+   "c20": 0.1759,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long",
+   "gate": "breadth",
+   "evidence": "research/generator/modules/GEN-261205-21-rsi7-lo-late-long.py: [('breadth_open', '>', 0.65)]",
+   "n": 64,
+   "total_r": -0.48,
+   "avg_r": -0.0074,
+   "exbest_avg_r": -0.2286,
+   "c20": 0.001,
+   "gy_origin": false
+  },
+  {
+   "setup": "GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long",
+   "gate": "index",
+   "evidence": "research/generator/modules/GEN-261205-22-ret15matr-lo-lunch-long.py: [('spy_fo', '>', 0.5)]",
+   "n": 40,
+   "total_r": -3.17,
+   "avg_r": -0.0792,
+   "exbest_avg_r": -0.4084,
+   "c20": -0.0643,
+   "gy_origin": false
+  }
+ ],
+ "groups_1216_1221": {
+  "V0 top10 (today)": {
+   "2026-12-16": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+   ],
+   "2026-12-17": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+    "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
+   ],
+   "2026-12-18": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+    "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short"
+   ]
+  },
+  "V1 8 + 2 gated longs": {
+   "2026-12-16": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short"
+   ],
+   "2026-12-17": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+   ],
+   "2026-12-18": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short"
+   ]
+  },
+  "V2 8 + 2 gated longs, looser bar (comparison only)": {
+   "2026-12-16": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+    "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+    "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long"
+   ],
+   "2026-12-17": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long"
+   ],
+   "2026-12-18": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long",
+    "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long"
+   ]
+  },
+  "V3 9 + 1 gated long": {
+   "2026-12-16": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short"
+   ],
+   "2026-12-17": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long"
+   ],
+   "2026-12-18": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long"
+   ]
+  },
+  "V1b 8 + 2, breadth-up gates also count (sensitivity)": {
+   "2026-12-16": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+   ],
+   "2026-12-17": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+   ],
+   "2026-12-18": [
+    "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+    "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+    "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+    "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
+    "NM-RWN3-ns3-spyup-early-short",
+    "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+    "NM-RWR4-ns2-up3-qqqup-slopedn-short",
+    "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
+    "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long"
+   ]
+  }
+ },
+ "note": "Educational only \u2014 not financial advice."
+}
