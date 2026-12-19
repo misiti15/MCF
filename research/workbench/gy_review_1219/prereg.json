@@ -1,0 +1,461 @@
+{
+ "NS5-sma50-flush-oversold-long": {
+  "role": "promise",
+  "fit_last": "2026-11-11",
+  "proven": false,
+  "parent_fit": {
+   "n": 44,
+   "days": 17,
+   "avg": 0.1037,
+   "total": 4.56,
+   "wo": -0.0037,
+   "worst": -3.35,
+   "win": 0.568,
+   "best_share": 1.03
+  },
+  "n_configs": 22,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "NS5-sma50-flush-oversold-long-WB1",
+    "pid": "G-spy-noadverse",
+    "text": "skip strongly adverse tape: SPY from open not >= 0.3% against the trade",
+    "spec": {
+     "parent": "NS5-sma50-flush-oversold-long",
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       -0.3
+      ]
+     ]
+    },
+    "fit": {
+     "n": 36,
+     "days": 15,
+     "avg": 0.1927,
+     "total": 6.94,
+     "wo": 0.0984,
+     "worst": -2.09,
+     "win": 0.611,
+     "best_share": 0.67
+    },
+    "parts": [
+     "G-spy-noadverse"
+    ],
+    "display_name": "Big Loser Flush Buy \u2014 WB1: skip strongly adverse tape: SPY from open not >= 0.3% against the trade"
+   },
+   {
+    "id": "NS5-sma50-flush-oversold-long-WB2",
+    "pid": "G-range-lo",
+    "text": "day range so far <= 1.2 daily ATR",
+    "spec": {
+     "parent": "NS5-sma50-flush-oversold-long",
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "fit": {
+     "n": 35,
+     "days": 14,
+     "avg": 0.1727,
+     "total": 6.05,
+     "wo": 0.0623,
+     "worst": -2.13,
+     "win": 0.6,
+     "best_share": 0.77
+    },
+    "parts": [
+     "G-range-lo"
+    ],
+    "display_name": "Big Loser Flush Buy \u2014 WB2: day range so far <= 1.2 daily ATR"
+   }
+  ],
+  "name": "Big Loser Flush Buy"
+ },
+ "CWT13-vwapstretch-z075-short": {
+  "role": "promise",
+  "fit_last": "2026-11-20",
+  "proven": false,
+  "parent_fit": {
+   "n": 111,
+   "days": 18,
+   "avg": 0.0949,
+   "total": 10.54,
+   "wo": 0.0649,
+   "worst": -7.56,
+   "win": 0.577,
+   "best_share": 0.35
+  },
+  "n_configs": 24,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "CWT13-vwapstretch-z075-short-WB1",
+    "pid": "G-spy-noadverse",
+    "text": "skip strongly adverse tape: SPY from open not >= 0.3% against the trade",
+    "spec": {
+     "parent": "CWT13-vwapstretch-z075-short",
+     "gates": [
+      [
+       "spy_fo",
+       "<",
+       0.3
+      ]
+     ]
+    },
+    "fit": {
+     "n": 46,
+     "days": 14,
+     "avg": 0.2449,
+     "total": 11.26,
+     "wo": 0.1885,
+     "worst": -1.83,
+     "win": 0.652,
+     "best_share": 0.33
+    },
+    "parts": [
+     "G-spy-noadverse"
+    ],
+    "display_name": "Stretched Above VWAP Fade (far) \u2014 WB1: skip strongly adverse tape: SPY from open not >= 0.3% against the trade"
+   },
+   {
+    "id": "CWT13-vwapstretch-z075-short-WB2",
+    "pid": "G-atr-lo",
+    "text": "daily ATR <= 4% of price (skip the wildest names)",
+    "spec": {
+     "parent": "CWT13-vwapstretch-z075-short",
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 84,
+     "days": 17,
+     "avg": 0.2385,
+     "total": 20.03,
+     "wo": 0.1932,
+     "worst": -1.83,
+     "win": 0.655,
+     "best_share": 0.24
+    },
+    "parts": [
+     "G-atr-lo"
+    ],
+    "display_name": "Stretched Above VWAP Fade (far) \u2014 WB2: daily ATR <= 4% of price (skip the wildest names)"
+   }
+  ],
+  "name": "Stretched Above VWAP Fade (far)"
+ },
+ "NM-RWR1-exh150-gapdn-spyup-pm-short": {
+  "role": "promise",
+  "fit_last": "2026-11-25",
+  "proven": false,
+  "parent_fit": {
+   "n": 126,
+   "days": 6,
+   "avg": -0.4218,
+   "total": -53.15,
+   "wo": -0.4797,
+   "worst": -58.1,
+   "win": 0.27,
+   "best_share": null
+  },
+  "n_configs": 22,
+  "skipped_parts": [],
+  "copies": [],
+  "name": "Afternoon Exhaustion Short, Gap-Down, SPY Up (near-miss)"
+ },
+ "GEN-261027-09-ORBfailDn-Gapge2-Slope6ge0p03-LAM-BRvwlt0p5-t05s05-short": {
+  "role": "archive",
+  "fit_last": "2026-11-20",
+  "proven": false,
+  "parent_fit": {
+   "n": 70,
+   "days": 9,
+   "avg": 0.1039,
+   "total": 7.27,
+   "wo": -0.1339,
+   "worst": -9.62,
+   "win": 0.586,
+   "best_share": 2.01
+  },
+  "n_configs": 26,
+  "skipped_parts": [
+   "G-slope6_atr-10%",
+   "G-slope6_atr-20%"
+  ],
+  "copies": [
+   {
+    "id": "GEN-261027-09-ORBfailDn-Gapge2-Slope6ge0p03-LAM-BRvwlt0p5-t05s05-short-WB1",
+    "pid": "G-breadth-0.10",
+    "text": "tighten breadth < 0.5 -> 0.4 (0.10)",
+    "spec": {
+     "parent": "GEN-261027-09-ORBfailDn-Gapge2-Slope6ge0p03-LAM-BRvwlt0p5-t05s05-short",
+     "gates": [
+      [
+       "breadth",
+       "<",
+       0.4
+      ]
+     ]
+    },
+    "fit": {
+     "n": 56,
+     "days": 7,
+     "avg": 0.3412,
+     "total": 19.11,
+     "wo": 0.1091,
+     "worst": -2.8,
+     "win": 0.696,
+     "best_share": 0.77
+    },
+    "parts": [
+     "G-breadth-0.10"
+    ],
+    "display_name": "Generated: Late-AM Gap-Up Failed-Break Short \u2014 WB1: tighten breadth < 0.5 -> 0.4 (0.10)"
+   },
+   {
+    "id": "GEN-261027-09-ORBfailDn-Gapge2-Slope6ge0p03-LAM-BRvwlt0p5-t05s05-short-WB2",
+    "pid": "G-gap-20%",
+    "text": "tighten gap >= 2 -> 2.4 (20%)",
+    "spec": {
+     "parent": "GEN-261027-09-ORBfailDn-Gapge2-Slope6ge0p03-LAM-BRvwlt0p5-t05s05-short",
+     "gates": [
+      [
+       "gap",
+       ">=",
+       2.4
+      ]
+     ]
+    },
+    "fit": {
+     "n": 53,
+     "days": 8,
+     "avg": 0.3023,
+     "total": 16.02,
+     "wo": 0.1051,
+     "worst": -2.63,
+     "win": 0.679,
+     "best_share": 0.73
+    },
+    "parts": [
+     "G-gap-20%"
+    ],
+    "display_name": "Generated: Late-AM Gap-Up Failed-Break Short \u2014 WB2: tighten gap >= 2 -> 2.4 (20%)"
+   }
+  ],
+  "name": "Generated: Late-AM Gap-Up Failed-Break Short"
+ },
+ "GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long": {
+  "role": "archive",
+  "fit_last": "2026-12-03",
+  "proven": false,
+  "parent_fit": {
+   "n": 24,
+   "days": 8,
+   "avg": -0.2811,
+   "total": -6.75,
+   "wo": -0.3577,
+   "worst": -2.12,
+   "win": 0.375,
+   "best_share": null
+  },
+  "n_configs": 28,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long-WB1",
+    "pid": "G-spy-strong",
+    "text": "SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)",
+    "spec": {
+     "parent": "GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long",
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.3
+      ]
+     ]
+    },
+    "fit": {
+     "n": 18,
+     "days": 8,
+     "avg": -0.136,
+     "total": -2.45,
+     "wo": -0.2312,
+     "worst": -1.94,
+     "win": 0.444,
+     "best_share": null
+    },
+    "parts": [
+     "G-spy-strong"
+    ],
+    "display_name": "Generated: PM New-Low Buy (strong mkt) \u2014 WB1: SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)"
+   },
+   {
+    "id": "GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long-WB2",
+    "pid": "G-breadth_open-0.05",
+    "text": "tighten breadth_open > 0.65 -> 0.7 (0.05)",
+    "spec": {
+     "parent": "GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long",
+     "gates": [
+      [
+       "breadth_open",
+       ">",
+       0.7000000000000001
+      ]
+     ]
+    },
+    "fit": {
+     "n": 11,
+     "days": 4,
+     "avg": -0.0996,
+     "total": -1.1,
+     "wo": -0.2762,
+     "worst": -1.94,
+     "win": 0.455,
+     "best_share": null
+    },
+    "parts": [
+     "G-breadth_open-0.05"
+    ],
+    "display_name": "Generated: PM New-Low Buy (strong mkt) \u2014 WB2: tighten breadth_open > 0.65 -> 0.7 (0.05)"
+   }
+  ],
+  "name": "Generated: PM New-Low Buy (strong mkt)"
+ },
+ "GEN-261023-03-RSI5le13-VWAPatrlem0p34-OPEN-BRvwgt0p6-holdtr-short": {
+  "role": "archive",
+  "fit_last": "2026-11-23",
+  "proven": false,
+  "parent_fit": {
+   "n": 74,
+   "days": 11,
+   "avg": -0.1547,
+   "total": -11.45,
+   "wo": -0.2105,
+   "worst": -3.04,
+   "win": 0.405,
+   "best_share": null
+  },
+  "n_configs": 26,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "GEN-261023-03-RSI5le13-VWAPatrlem0p34-OPEN-BRvwgt0p6-holdtr-short-WB1",
+    "pid": "G-rsi5-10%",
+    "text": "tighten rsi5 <= 13 -> 11.7 (10%)",
+    "spec": {
+     "parent": "GEN-261023-03-RSI5le13-VWAPatrlem0p34-OPEN-BRvwgt0p6-holdtr-short",
+     "gates": [
+      [
+       "rsi5",
+       "<=",
+       11.7
+      ]
+     ]
+    },
+    "fit": {
+     "n": 69,
+     "days": 11,
+     "avg": -0.1164,
+     "total": -8.03,
+     "wo": -0.1747,
+     "worst": -3.04,
+     "win": 0.42,
+     "best_share": null
+    },
+    "parts": [
+     "G-rsi5-10%"
+    ],
+    "display_name": "Generated: Open Oversold Below-VWAP Short \u2014 WB1: tighten rsi5 <= 13 -> 11.7 (10%)"
+   },
+   {
+    "id": "GEN-261023-03-RSI5le13-VWAPatrlem0p34-OPEN-BRvwgt0p6-holdtr-short-WB2",
+    "pid": "G-notmon",
+    "text": "no Monday entries",
+    "spec": {
+     "parent": "GEN-261023-03-RSI5le13-VWAPatrlem0p34-OPEN-BRvwgt0p6-holdtr-short",
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "fit": {
+     "n": 48,
+     "days": 8,
+     "avg": -0.1237,
+     "total": -5.94,
+     "wo": -0.2097,
+     "worst": -2.31,
+     "win": 0.354,
+     "best_share": null
+    },
+    "parts": [
+     "G-notmon"
+    ],
+    "display_name": "Generated: Open Oversold Below-VWAP Short \u2014 WB2: no Monday entries"
+   }
+  ],
+  "name": "Generated: Open Oversold Below-VWAP Short"
+ },
+ "GEN-261026-06-NewLOD-SMA20slopelem0p28-LATE-SPYltm0p25-t1s1-long": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-11-20",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "GEN-261026-06-NewLOD-SMA20slopelem0p28-LATE-SPYltm0p25-t1s1-long"
+ },
+ "GEN-261019-07-VolRatioge2-UpWickge0p59-DayRngVsPrevge1p5-LATE-SPYgt0p5-t05s1-long": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-12-01",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "GEN-261019-07-VolRatioge2-UpWickge0p59-DayRngVsPrevge1p5-LATE-SPYgt0p5-t05s1-long"
+ },
+ "GEN-261023-04-EMAdChglem0p028-PDHdistle0p074-EMAdifflem0p46-PM-QQQltm0p6-t1s1-long": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-11-20",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "GEN-261023-04-EMAdChglem0p028-PDHdistle0p074-EMAdifflem0p46-PM-QQQltm0p6-t1s1-long"
+ },
+ "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long": {
+  "role": "promise-parent-only",
+  "fit_last": "2026-11-12",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long"
+ },
+ "GEN-261019-06-VWAPxUp-EMAdiffge0p29-PM-SPYgt0p5-holdtr-long": {
+  "role": "promise-parent-only",
+  "fit_last": "2026-11-24",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "GEN-261019-06-VWAPxUp-EMAdiffge0p29-PM-SPYgt0p5-holdtr-long"
+ }
+}
