@@ -2441,5 +2441,11 @@
   "side": "short",
   "what": "As the parent (Generated: PM Prior-Low Bounce Short: Short on the first 5-minute bar closing 13:00-15:00 ET where the share of stocks above their open is below 0.5; emaDiff change over 3 bars >= 0.15; close - opening-range low in daily ATRs >= 0.41; close - prior-day low in ATRs (frame column) <= 0.14 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.), with one change: min_adv 95M -> 190M. Workbench copy WB-TOP25-1216.",
   "account": "testingd"
+ },
+ "C5-NMW-S-short": {
+  "name": "Gap-Down VWAP Loss Short, Chart Stop (NM1 tune)",
+  "side": "short",
+  "what": "As the parent (Gap-Down VWAP Loss Short, Slope Filter: 10:30-15:00: a 10% gap-down stock under its open loses VWAP; short), with one change: exit = stop above the first-hour high, no target, flat 15:55. Original-research variant ORIGVAR-1218.",
+  "account": "livelab"
  }
 }
