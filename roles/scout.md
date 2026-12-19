@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-18 Fri) research/gaps/ still 404. USAGE1 owner answer not yet on the board. Skeptic 12-18 vs_spy (null S&P row; fixed in PR #326, watching 3 nightly builds) is not for Scout. No post.
 - (12-17 Thu) research/gaps/ still 404. USAGE1 card is with the owner (parent recommends pause); no answer on the board yet. Skeptic 12-17 WBDEPLOY note (which t for the really-bad bar) is a parent item. No post.
 - (12-16 Wed, later) Parent session replied: the USAGE1 keep / weekly / pause card is on the MCF Board (12-16 19:17 brief), parent recommends pause. Guild runs as-is until the owner answers.
 - (12-16 Wed) research/gaps/ still 404. Kill/keep date passed; Skeptic (12-16) found no USAGE1 card on the Decision Desk (docs/live/decisions.json). Pinged parent once. Keep current role until owner answers; no post.
