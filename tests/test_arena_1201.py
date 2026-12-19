@@ -96,8 +96,8 @@ def test_map_moves_and_assignments_labels(monkeypatch):
     later |= fri1218
     rotb7 = {m.split(":")[0] for e in led if e.get("code") == "ROT-B7" for m in e.get("moves", [])}   # to the Graveyard 12-21
     later |= rotb7
-    seatfill = {p.split(" -> ")[0] for e in led if str(e.get("code", "")).startswith(("SEATFILL-", "GENMOVE-", "GEN-BATCH-", "WBDEPLOY-"))
-                for p in e.get("placements", [])}   # daily seat fills (owner 2026-12-04), from 12-07; owner Gen moves (GENMOVE-*), from 12-15; owner GEN-BATCH-10 (2026-12-14, one-time), from 12-15; Workbench copies WBDEPLOY-* (rule 5), from 12-17
+    seatfill = {p.split(" -> ")[0] for e in led if str(e.get("code", "")).startswith(("SEATFILL-", "GENMOVE-", "GEN-BATCH-", "WBDEPLOY-", "ORIGVAR-"))
+                for p in e.get("placements", [])}   # daily seat fills (owner 2026-12-04), from 12-07; owner Gen moves (GENMOVE-*), from 12-15; owner GEN-BATCH-10 (2026-12-14, one-time), from 12-15; Workbench copies WBDEPLOY-* (rule 5), from 12-17; original-research variants ORIGVAR-* (owner 2026-12-18), from 12-21
     seatfill_off = {r.split(" (")[0] for e in led if str(e.get("code", "")).startswith("SEATFILL-")
                     for r in e.get("removed", [])}   # SEATFILL-*-FIX: switched off again before trading
     gya1206 = {m.split(":")[0] for e in led if e.get("code") == "GY-ARCHIVE-1206"
