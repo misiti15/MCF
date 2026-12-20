@@ -15,7 +15,7 @@ on:
         default: ""
 
 permissions:
-  contents: write     # docs/live/ report files only (primary_candidates, c20, missed_whatif, solo_spy, vetted_book, new_setups, decisions)
+  contents: write     # docs/live/ report files only (primary_candidates, c20, missed_whatif, solo_spy, vetted_book, new_setups, decisions, expected)
 
 concurrency:
   group: mcf-primary-candidates
@@ -50,14 +50,14 @@ jobs:
       # nightly, so the dashboard (served from this branch) showed them days late. REPORT ONLY; never fatal.
       - name: Research branch (read-only ref, decisions / Solo vs SPY copies)
         run: git fetch -q --depth 1 origin "+claude/charming-mccarthy-i3rhhr:refs/remotes/origin/claude/charming-mccarthy-i3rhhr" || echo "::warning::research branch not fetched"
-      - name: Refresh dashboard data (C20, missed what-if, Solo vs SPY, Vetted book, New this week, decisions)
+      - name: Refresh dashboard data (C20, missed what-if, Solo vs SPY, Vetted book, New this week, decisions, expected / MCF rank)
         run: python -m mcf.report.dash_refresh --no-spy ${{ inputs.day && format('--day {0}', inputs.day) || '' }} || echo "::warning::dashboard refresh failed - files left as they were"
       - name: Save
         run: |
           git config user.name mcf-bot; git config user.email mcf-bot@users.noreply.github.com
           git add docs/live/primary_candidates.json
           git add docs/live/c20.json docs/live/missed_whatif.json docs/live/solo_spy.json docs/live/vetted_book.json \
-                  docs/live/new_setups.json docs/live/decisions.json docs/live/footrace.json 2> /dev/null || true
+                  docs/live/new_setups.json docs/live/decisions.json docs/live/footrace.json docs/live/expected.json 2> /dev/null || true
           git diff --cached --quiet && { echo "no change"; exit 0; }
           git commit -q -m "primary candidates + dashboard data: nightly refresh (report only)"
           for i in 1 2 3; do
