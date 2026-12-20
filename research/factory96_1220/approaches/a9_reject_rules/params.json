@@ -1,0 +1,42 @@
+{
+ "base": 0.0806,
+ "tiers": {
+  "ACCEPT_5": {
+   "n_setups": 9,
+   "n_obs": 9,
+   "good": 4,
+   "p_good": 0.3145,
+   "pred_avg_r": 0.0355,
+   "n_avg": 4,
+   "p_good_oof": 0.17
+  },
+  "REJECT_0": {
+   "n_setups": 25,
+   "n_obs": 51,
+   "good": 0,
+   "p_good": 0.0072,
+   "pred_avg_r": -0.1569,
+   "n_avg": 21,
+   "p_good_oof": 0.027
+  },
+  "REJECT_5": {
+   "n_setups": 60,
+   "n_obs": 48,
+   "good": 0,
+   "p_good": 0.0076,
+   "pred_avg_r": -0.262,
+   "n_avg": 27,
+   "p_good_oof": 0.027
+  },
+  "UNDECIDED": {
+   "n_setups": 168,
+   "n_obs": 103,
+   "good": 13,
+   "p_good": 0.1241,
+   "pred_avg_r": -0.1102,
+   "n_avg": 52,
+   "p_good_oof": 0.1241
+  }
+ },
+ "note": "p_good_oof used by predict.py: rejects from pooled OOF union (2 GOOD in 85 rejected obs, smoothed); ACCEPT_5 midpoint of in-sample 0.31 and OOF 0.03"
+}

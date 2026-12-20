@@ -1,0 +1,13 @@
+approach,configs,live_sessions_used,leakage,test_w30_acc,test_w30_trivial,test_w30_acc_ci_exact,test_w30_gap_ci,test_w30_bal_acc,test_w30_good_recall,test_w30_rej_prec,test_w30_rej_cov,test_w30_rho,test_w40_acc,test_w25_acc,test_w25_rej_cov,test_longest_acc,test_longest_trivial,train_w30_insample_acc,train_w25_insample_acc,prereg_pass_w30,verdict
+a1,13,5,clean,0.889,0.889,0.52-1.00,+0.00..+0.00,0.5,0.0,0.889,1.0,-0.233,1.0,1.0,1.0,1.0,1.0,0.882,0.932,False,ties always-BAD
+a2,150,5,clean (-FD design leak possible),1.0,0.889,0.66-1.00,+0.00..+0.33,1.0,1.0,1.0,0.444,0.151,0.5,0.882,0.529,0.882,1.0,0.824,0.864,True,W30 9/9 on 1 GOOD that fails at 40
+a3,72,0,LEAK: replay overlaps label window,0.889,0.889,0.52-1.00,+0.00..+0.00,0.5,0.0,0.889,1.0,0.833,1.0,1.0,1.0,1.0,1.0,0.882,0.955,False,ties always-BAD
+a4,358,0,LEAK: time leak via reference records,0.889,0.889,0.52-1.00,+0.00..+0.00,0.5,0.0,0.889,1.0,-0.084,1.0,0.882,0.882,0.882,1.0,0.824,0.841,False,ties always-BAD; worse on W25
+a5,93,3,clean,0.889,0.889,0.52-1.00,+0.00..+0.00,0.5,0.0,0.889,1.0,-0.033,1.0,0.882,0.882,0.882,1.0,0.882,0.909,False,ties W30; worse on W25
+a6,16,0,clean,0.889,0.889,0.52-1.00,+0.00..+0.00,0.5,0.0,0.889,1.0,0.767,1.0,1.0,1.0,1.0,1.0,0.882,0.932,False,ties always-BAD
+a7,19,5,clean,0.889,0.889,0.52-1.00,+0.00..+0.00,0.5,0.0,0.875,0.889,0.068,1.0,1.0,0.882,1.0,1.0,0.882,0.932,False,ties always-BAD
+a8,70,5,clean (-FD design leak possible),0.667,0.889,0.30-0.93,-0.67..+0.22,0.8125,1.0,1.0,0.333,0.385,0.5,0.588,0.235,0.588,1.0,0.588,0.636,False,worse than always-BAD
+a9,3327,5,clean,1.0,0.889,0.66-1.00,+0.00..+0.33,1.0,1.0,1.0,0.222,0.837,0.5,0.941,0.353,0.941,1.0,0.941,0.932,True,W30 9/9 on 1 GOOD that fails at 40; reject 100%
+E1,1,5,clean components,0.889,0.889,0.52-1.00,+0.00..+0.00,0.5,0.0,1.0,0.444,0.417,1.0,0.941,0.412,0.941,1.0,0.882,0.886,False,ties W30; worse on W25
+E2,1,5,clean components,1.0,0.889,0.66-1.00,+0.00..+0.33,1.0,1.0,1.0,0.222,0.636,0.5,0.882,0.353,0.882,1.0,0.824,0.864,True,W30 9/9 on the same 1 GOOD; fails at 40
+E3,1,5,clean components,1.0,0.889,0.66-1.00,+0.00..+0.33,1.0,1.0,1.0,0.444,0.644,0.5,0.882,0.588,0.882,1.0,0.824,0.864,True,W30 9/9 on the same 1 GOOD; fails at 40
