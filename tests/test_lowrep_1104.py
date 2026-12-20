@@ -139,10 +139,10 @@ def _rot2(want: set, acct: str) -> set:
 
 
 # Daily seat fills (owner 2026-12-04; ledger code SEATFILL-*, from session 2026-12-07) and owner-requested Gen moves
-# (GENMOVE-*, owner 2026-12-14, from session 2026-12-15): new setup -> account key; original-research variants (ORIGVAR-*, owner 2026-12-18, from 12-21)
+# (GENMOVE-*, owner 2026-12-14, from session 2026-12-15): new setup -> account key; original-research variants (ORIGVAR-*, owner 2026-12-18, from 12-21); weekly generator batches (GEN-WEEKLY-*, owner GEN2, from 12-21)
 SEATFILL = {pl.split(" -> ")[0]: re.findall(r"\((\w+)\)", pl.split(" -> ")[1])[0]
             for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
-            for e in [json.loads(x)] if str(e.get("code", "")).startswith(("SEATFILL-", "GENMOVE-", "GEN-BATCH-", "WBDEPLOY-", "ORIGVAR-")) for pl in e.get("placements", [])}
+            for e in [json.loads(x)] if str(e.get("code", "")).startswith(("SEATFILL-", "GENMOVE-", "GEN-BATCH-", "WBDEPLOY-", "ORIGVAR-", "GEN-WEEKLY-")) for pl in e.get("placements", [])}
 # ... minus setups a SEATFILL-*-FIX entry switched off again before trading (e.g. SEATFILL-1204-FIX, PYR4W2)
 SEATFILL = {k: a for k, a in SEATFILL.items()
             if k not in {r.split(" (")[0] for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()

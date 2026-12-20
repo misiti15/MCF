@@ -86,6 +86,7 @@ live:
     - GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short   # NEW SEATFILL-1204 GENX-FILL generator pick; appended last so existing setups keep their priority
     - GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
     - GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
+    - GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long   # NEW GEN-WEEKLY-1220 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
 strategies:
   GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long:
     # SEATFILL-1206 (owner 2026-12-04 seat fill, Sunday 12-06 reserve; from session 2026-12-07): GENX-FILL (owner 2026-12-04, one-time) generator pick, research/generator/genx_1205 batch05; long (GENX-MIX); block copied unchanged.
@@ -1492,4 +1493,74 @@ strategies:
     scale_out_r: null
     tags: [steady_1201, RESEARCH, "research near-miss (did not pass)", "owner-directed 2026-12-02"]
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
+  GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long:
+    # GEN-WEEKLY-1220 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-20, from session 2026-12-21): generator pick (tier 1, max overlap 0.371 < 0.60 with GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long), research/generator/runs/2026-12-20.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261220-01-flow3-hi-am-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-20
+    gen:
+      date: '2026-12-20'
+      spec:
+        side: long
+        window: AM
+        geom: t1s1
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.6
+        - - emaDiff
+          - <=
+          - -0.46
+        - - flow3
+          - '>='
+          - 0.56
+        - - ret_since950_atr
+          - '>='
+          - 0.44
+      key: 9444d285a338f7a1
+      screen:
+        train:
+          n: 598
+          exp_r: 0.1003
+          t: 0.96
+          win: 0.585
+          days: 65
+        valid:
+          n: 410
+          exp_r: 0.0387
+          t: 0.39
+          win: 0.546
+          days: 75
+        all:
+          n: 1008
+          exp_r: 0.0752
+          t: 0.94
+          win: 0.569
+          days: 140
+        per_day: 2.163
+        per_day_valid: 1.767
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1793
+        exp_down: -0.4602
+        exp_flat: -0.1406
+        excess_train: 0.0446
+        excess_valid: 0.1234
+        tier1: true
+        score: 0.64
+        max_overlap: 0.371
+        overlap_with: GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long
+        n_tried_in_run: 3052
 shadow_setups: []
