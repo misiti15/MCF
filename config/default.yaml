@@ -931,6 +931,10 @@ report:
   winning_levels:                # owner BAR-LEVELS = "30-15" 2026-12-17 (report only): "Winning setups" Rated bar
     rated_trades: 30             # was 20; Contender / Winning / Primary-grade build on Rated
     rated_sessions: 15           # sessions traded (Primary-grade's own >= 10 sessions condition unchanged)
+  # MCF rank session gates (owner 2026-12-20, display only - no trading, seat or C20 / TOP30 effect; re-evaluate ~2027-01-05):
+  # [top N, min sessions]: top 5 needs >= 18 active live days, top 10 >= 10, top 15 >= 5, rank 16+ anyone
+  # (mcf/report/expected.py -> docs/live/expected.json, the leaderboard's '#' column)
+  leaderboard_gates: [[5, 18], [10, 10], [15, 5]]
 
 # Friday 11-27 safety switches (pre-built 2026-11-26, owner decisions HS-SCALE / LATCH-OPEN / B8-SHADOW pending). EVERY
 # switch is OFF: with these defaults nothing changes. None of them ever flattens: they block new entries (B8: logs only).

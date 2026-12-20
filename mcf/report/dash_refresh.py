@@ -10,6 +10,8 @@ or written.
                                         research branch's newer copy is taken instead)
          docs/live/vetted_book.json    (mcf.report.vetted_book: Vetted book weekly forward scorecard)
          docs/live/new_setups.json     (mcf.report.new_setups: "New this week" on the leaderboard)
+         docs/live/expected.json       (mcf.report.expected: expected avg R + MCF rank with the owner's session gates,
+                                        the leaderboard's '#' column; owner 2026-12-20, display only)
          docs/live/decisions.json      (copied from the research branch, where the nightly brief keeps it)
          docs/live/footrace.json       (copied from the research branch when newer: the Graveyard foot-race plan the
                                         session reads before the open; the nightly writes it there - FR-PLAN-SYNC)
@@ -118,6 +120,8 @@ def main(argv=None) -> int:
         run("solo_spy.json", lambda: copy_if_newer("solo_spy.json", a.remote, a.research_branch))
     run("vetted_book.json", lambda: VB.main_from(t, day))
     run("new_setups.json", lambda: NS.main_from(t, asg, day))
+    from . import expected as EXP   # owner 2026-12-20: expected avg R + MCF rank (the leaderboard's '#'), display only
+    run("expected.json", lambda: EXP.main_from(t, asg, day))
     run("decisions.json", lambda: sync_decisions(a.remote, a.research_branch))
     run("footrace.json", lambda: copy_if_newer("footrace.json", a.remote, a.research_branch))
     print("\n".join(msg))

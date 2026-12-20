@@ -43,6 +43,7 @@ IDS = [
     "skill-card", "skill-asof", "skill-body", "skill-rule",   # added 2026-11-18 (LEARN1 Model skill)
     "lb-rank", "lb-missed", "solo-card", "solo-asof", "solo-tab", "solo-more",   # added 2026-12-01 (MCF Board: C20, Solo vs SPY, TOP30)
     "lb-new", "vb-card", "vb-sum", "vb-chart", "vb-tab", "vb-note",   # added 2026-12-04 (New this week, Vetted book)
+    "lb-all", "lb-gy", "lb-chips", "lb-legend", "lb-how",   # added 2026-12-20 (MCF rank + labels default view)
 ]
 
 # card / section titles (h2 text; a title may gain extra words, never lose these). Owner 2026-12-02 (ARENA labels): titles
@@ -138,6 +139,7 @@ SOURCES = [
     "../live/c20.json", "../live/solo_spy.json", "../live/missed_whatif.json",   # added 2026-12-01 (MCF Board)
     "../live/primary_candidates.json",   # added 2026-12-02 (Primary candidates)
     "../live/new_setups.json", "../live/vetted_book.json",   # added 2026-12-04 (New this week, Vetted book)
+    "../live/expected.json",   # added 2026-12-20 (expected avg R + MCF rank)
 ]
 
 
