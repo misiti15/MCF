@@ -8924,4 +8924,340 @@ strategies:
         overlap_with: CWT14-failbrk-orl-p10-long-WB5
         n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
+  GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long:
+    enabled: false   # GEN-WEEKLY-1220 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-20, from session 2026-12-21) pick placed directly in Testing B; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261220-01-flow3-hi-am-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-20
+    gen:
+      date: '2026-12-20'
+      spec:
+        side: long
+        window: AM
+        geom: t1s1
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.6
+        - - emaDiff
+          - <=
+          - -0.46
+        - - flow3
+          - '>='
+          - 0.56
+        - - ret_since950_atr
+          - '>='
+          - 0.44
+      key: 9444d285a338f7a1
+      screen:
+        train:
+          n: 598
+          exp_r: 0.1003
+          t: 0.96
+          win: 0.585
+          days: 65
+        valid:
+          n: 410
+          exp_r: 0.0387
+          t: 0.39
+          win: 0.546
+          days: 75
+        all:
+          n: 1008
+          exp_r: 0.0752
+          t: 0.94
+          win: 0.569
+          days: 140
+        per_day: 2.163
+        per_day_valid: 1.767
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1793
+        exp_down: -0.4602
+        exp_flat: -0.1406
+        excess_train: 0.0446
+        excess_valid: 0.1234
+        tier1: true
+        score: 0.64
+        max_overlap: 0.371
+        overlap_with: GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long
+        n_tried_in_run: 3052
+  GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long:
+    enabled: false   # GEN-WEEKLY-1220 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-20, from session 2026-12-21) pick placed directly in Testing D; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261220-02-bbpct-lo-am-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-20
+    gen:
+      date: '2026-12-20'
+      spec:
+        side: long
+        window: AM
+        geom: hold
+        min_adv: 150000000.0
+        conds:
+        - - bb_pctb12
+          - <=
+          - 0.092
+        - - breadth
+          - <
+          - 0.3
+        - - sma20_slope_pct
+          - '>='
+          - 0.29
+      key: e22c4f88467a70bd
+      screen:
+        train:
+          n: 1453
+          exp_r: 0.3161
+          t: 0.42
+          win: 0.332
+          days: 55
+        valid:
+          n: 1530
+          exp_r: 0.4173
+          t: 0.83
+          win: 0.509
+          days: 32
+        all:
+          n: 2983
+          exp_r: 0.368
+          t: 0.81
+          win: 0.423
+          days: 87
+        per_day: 6.401
+        per_day_valid: 6.595
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 3.4433
+        exp_down: -0.5568
+        exp_flat: 0.0688
+        excess_train: -0.0381
+        excess_valid: 0.2068
+        tier1: true
+        score: 0.42
+        max_overlap: 0.301
+        overlap_with: GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long
+        n_tried_in_run: 3052
+  GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long:
+    enabled: false   # GEN-WEEKLY-1220 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-20, from session 2026-12-21) pick placed directly in Testing G; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261220-03-upwick-hi-pm-long.py
+    context:
+    - qqq_fo
+    min_adv: 95000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-20
+    gen:
+      date: '2026-12-20'
+      spec:
+        side: long
+        window: PM
+        geom: t1s05
+        min_adv: 95000000.0
+        conds:
+        - - emaDiff
+          - '>='
+          - 0.29
+        - - qqq_fo
+          - '>'
+          - 0.6
+        - - upper_wick
+          - '>='
+          - 0.71
+      key: b78b825cc84e6ef1
+      screen:
+        train:
+          n: 2894
+          exp_r: 0.1345
+          t: 1.1
+          win: 0.513
+          days: 66
+        valid:
+          n: 4327
+          exp_r: 0.0071
+          t: 0.12
+          win: 0.431
+          days: 82
+        all:
+          n: 7221
+          exp_r: 0.0582
+          t: 0.9
+          win: 0.464
+          days: 148
+        per_day: 15.496
+        per_day_valid: 18.651
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1133
+        exp_down: -0.13
+        exp_flat: -0.1296
+        excess_train: 0.0711
+        excess_valid: 0.0404
+        tier1: true
+        score: 0.37
+        max_overlap: 0.589
+        overlap_with: GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long
+        n_tried_in_run: 3052
+  GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long:
+    enabled: false   # GEN-WEEKLY-1220 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-20, from session 2026-12-21) pick placed directly in Testing G; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261220-04-ret5m-hi-am-long.py
+    context:
+    - breadth_open
+    min_adv: 95000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-20
+    gen:
+      date: '2026-12-20'
+      spec:
+        side: long
+        window: AM
+        geom: holdtr
+        min_adv: 95000000.0
+        conds:
+        - - bars_since_hod
+          - <=
+          - 0.0
+        - - breadth_open
+          - '>'
+          - 0.65
+        - - ret1
+          - '>='
+          - 0.063
+        - - sma50_dist_pct
+          - <=
+          - -0.56
+      key: 55b7af7e70d1565c
+      screen:
+        train:
+          n: 450
+          exp_r: 0.0673
+          t: 0.29
+          win: 0.453
+          days: 60
+        valid:
+          n: 888
+          exp_r: 0.121
+          t: 0.54
+          win: 0.544
+          days: 55
+        all:
+          n: 1338
+          exp_r: 0.1029
+          t: 0.61
+          win: 0.513
+          days: 115
+        per_day: 2.871
+        per_day_valid: 3.828
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2712
+        exp_down: -0.8093
+        exp_flat: -0.4944
+        excess_train: -0.0405
+        excess_valid: 0.0901
+        tier1: true
+        score: 0.29
+        max_overlap: 0.292
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3052
+  GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long:
+    enabled: false   # GEN-WEEKLY-1220 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-20, from session 2026-12-21) pick placed directly in Testing G; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261220-05-ret5m-hi-mid-long.py
+    context:
+    - breadth_open
+    min_adv: 50000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-20
+    gen:
+      date: '2026-12-20'
+      spec:
+        side: long
+        window: MID
+        geom: hold
+        min_adv: 50000000.0
+        conds:
+        - - breadth_open
+          - '>'
+          - 0.65
+        - - dist_pdl_atr
+          - <=
+          - -0.59
+        - - ret1
+          - '>='
+          - 0.32
+      key: 288d81d0a5739a73
+      screen:
+        train:
+          n: 937
+          exp_r: 0.0823
+          t: 0.43
+          win: 0.402
+          days: 78
+        valid:
+          n: 1300
+          exp_r: 0.0034
+          t: 0.02
+          win: 0.388
+          days: 57
+        all:
+          n: 2237
+          exp_r: 0.0365
+          t: 0.28
+          win: 0.394
+          days: 135
+        per_day: 4.8
+        per_day_valid: 5.603
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1746
+        exp_down: -0.9406
+        exp_flat: -0.3753
+        excess_train: 0.027
+        excess_valid: 0.083
+        tier1: true
+        score: 0.27
+        max_overlap: 0.458
+        overlap_with: GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long
+        n_tried_in_run: 3052
 shadow_setups: []
