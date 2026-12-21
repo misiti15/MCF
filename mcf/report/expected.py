@@ -250,7 +250,125 @@ def build(trades: pd.DataFrame, assign: dict | None, replay: dict | None, bt_pri
                    "with_replay": sum(r["replay"] is not None for r in ar), "with_live": sum(r["trades"] > 0 for r in ar)},
         "top": [s for s, _ in sorted(((s, r["rank"]) for s, r in rows.items() if r["rank"]), key=lambda kv: kv[1])][:30],
         "setups": rows,
+        "simple": simple_view(rows),
     }
+
+
+# Simple leaderboard view (owner 2026-12-21: "I would really just prefer to be able to see setups in their most simplistic
+# form on the leaderboard"). DISPLAY ONLY: five plain groups of the setups live now (pools arena + gen; Graveyard, switched-off
+# and off-board setups left out), a one-line verdict per setup and three "what to watch" lines. Same live record as the
+# columns above (LR8 R after costs, active live days); nothing here feeds the MCF rank, C20, TOP30 / arena_priority or seats.
+SIMPLE_POOLS = ("arena", GEN)
+SIMPLE = {"proven_sessions": 15, "proven_trades": 30, "min_sessions": 5, "min_trades": 10,
+          "retire_sessions": 20, "retire_trades": 150, "retire_wo_best": -0.10, "failing_shown": 10}
+SIMPLE_GROUPS = [
+    ("proven", "Proven winners", "15+ sessions and 30+ trades, positive per trade with AND without its best day."),
+    ("rising", "Rising", "5+ sessions and 10+ trades, positive with and without its best day, not yet 15 sessions / 30 trades."),
+    ("oneday", "One big day", "5+ sessions and 10+ trades, positive overall but not without its best day."),
+    ("failing", "Failing", "At or below zero per trade. 'Failing' at 15+ sessions and 30+ trades, 'Struggling' below that "
+                           "(5+ sessions, 10+ trades). Worst first."),
+    ("early", "Too early", "Under 5 sessions or under 10 trades: no verdict yet."),
+]
+
+
+def simple_group(r: dict, th: dict = SIMPLE) -> str:
+    """Group key for one expected.json setup row (live record only)."""
+    S, N, a, w = r.get("sessions") or 0, r.get("trades") or 0, r.get("live_avg_r"), r.get("live_wo_best_r")
+    if S < th["min_sessions"] or N < th["min_trades"] or a is None:
+        return "early"
+    if a <= 0:
+        return "failing"
+    if w is None or w <= 0:
+        return "oneday"
+    if S >= th["proven_sessions"] and N >= th["proven_trades"]:
+        return "proven"
+    return "rising"
+
+
+def near_retire(r: dict, th: dict = SIMPLE) -> bool:
+    """RETIRE-R3 reps and level (>= 20 sessions, >= 150 trades, avg R w/o best day <= -0.10); the Friday review also
+    needs last-10-session R <= 0, which this file does not carry, so this is 'close to retirement', not a verdict."""
+    w = r.get("live_wo_best_r")
+    return ((r.get("sessions") or 0) >= th["retire_sessions"] and (r.get("trades") or 0) >= th["retire_trades"]
+            and w is not None and w <= th["retire_wo_best"])
+
+
+def simple_verdict(r: dict, g: str, th: dict = SIMPLE) -> str:
+    S, N, t = r.get("sessions") or 0, r.get("trades") or 0, r.get("t_day")
+    if g == "proven":
+        return ("strong, steady winner" if t is not None and t >= 2 else "steady winner" if t is not None and t >= 1
+                else "winning, but its days swing a lot")
+    if g == "rising":
+        return "promising, needs more days" if S < th["proven_sessions"] else "promising, needs more trades"
+    if g == "oneday":
+        bs = r.get("best_share")
+        return ("one great day is carrying it" if bs is None or bs >= 0.5 or (r.get("live_wo_best_r") or 0) < 0
+                else "barely positive once its best day is left out")
+    if g == "failing":
+        if near_retire(r, th):
+            return "losing, close to retirement"
+        if S >= th["proven_sessions"] and N >= th["proven_trades"]:
+            return "losing over a fair sample" if (r.get("live_wo_best_r") or 0) <= th["retire_wo_best"] else "slightly below zero"
+        tot = r.get("total_r") or 0.0
+        if S >= th["proven_sessions"]:
+            return "below zero, still short of 30 trades"
+        return "losing hard, too few days to judge yet" if tot <= -20 or (r.get("live_avg_r") or 0) <= -0.25 \
+            else "struggling early, not judged yet"
+    return "too early to tell"
+
+
+def _acc_txt(r: dict) -> str:
+    return " + ".join(r.get("accounts") or []) or "no account"
+
+
+def simple_view(rows: dict, th: dict = SIMPLE) -> dict:
+    """The `simple` block of docs/live/expected.json: groups (rows sorted by expected avg R, highest first; Failing worst
+    first so the default 10 shown are the worst), one-line verdicts, 3 watch lines, thresholds and counts."""
+    live = {s: r for s, r in rows.items() if r.get("pool") in SIMPLE_POOLS}
+    out = {k: [] for k, _, _ in SIMPLE_GROUPS}
+    for s, r in live.items():
+        g = simple_group(r, th)
+        full = (r.get("sessions") or 0) >= th["proven_sessions"] and (r.get("trades") or 0) >= th["proven_trades"]
+        out[g].append({"setup": s, "name": r.get("name") or s, "accounts": r.get("accounts") or [], "pool": r.get("pool"),
+                       "side": r.get("side"), "sessions": r.get("sessions") or 0, "trades": r.get("trades") or 0,
+                       "avg_r": r.get("live_avg_r"), "wo_best_r": r.get("live_wo_best_r"), "t_day": r.get("t_day"),
+                       "best_share": r.get("best_share"), "total_r": r.get("total_r"), "expected_avg_r": r.get("expected_avg_r"),
+                       "rank": r.get("rank"), "label": ("Failing" if full else "Struggling") if g == "failing" else None,
+                       "near_retire": g == "failing" and near_retire(r, th), "verdict": simple_verdict(r, g, th)})
+    ex = lambda x: x["expected_avg_r"] if x["expected_avg_r"] is not None else -9.0
+    for k, v in out.items():
+        if k == "failing":   # worst first, so the 10 shown by default are the worst
+            v.sort(key=lambda x: (ex(x), x["total_r"] or 0.0, x["setup"]))
+        else:                # highest expected avg R first
+            v.sort(key=lambda x: (-ex(x), -(x["avg_r"] if x["avg_r"] is not None else -9.0), x["setup"]))
+    f2 = lambda v: "–" if v is None else f"{v:+.2f}R"
+
+    def line(kind, x, text, empty):
+        return {"kind": kind, "setup": x["setup"] if x else None, "name": x["name"] if x else None, "text": text if x else empty}
+
+    p = out["proven"][0] if out["proven"] else None
+    ri = out["rising"][0] if out["rising"] else None
+    ret = sorted((x for x in out["failing"] if x["near_retire"]), key=lambda x: (x["total_r"] or 0.0, x["setup"]))
+    fl = ret[0] if ret else (min(out["failing"], key=lambda x: (x["total_r"] or 0.0, x["setup"])) if out["failing"] else None)
+    watch = [
+        line("proven", p, p and f"Strongest proven winner: {p['name']} ({_acc_txt(p)}) — {f2(p['avg_r'])} a trade over "
+             f"{p['trades']} trades in {p['sessions']} sessions, {f2(p['wo_best_r'])} without its best day.",
+             "No proven winner yet (15+ sessions, 30+ trades, positive with and without its best day)."),
+        line("rising", ri, ri and f"Most promising riser: {ri['name']} ({_acc_txt(ri)}) — {f2(ri['avg_r'])} a trade, "
+             f"{ri['trades']} trades in {ri['sessions']} sessions; needs more days before it counts.",
+             "No rising setup right now."),
+        line("failing", fl, fl and (f"Biggest failure{' close to retirement' if fl['near_retire'] else ''}: {fl['name']} "
+             f"({_acc_txt(fl)}) — {f2(fl['avg_r'])} a trade, {fl['total_r']:+.1f}R total over {fl['sessions']} sessions"
+             + ("; at the RETIRE-R3 reps and level (Friday review also checks its last 10 sessions)." if fl['near_retire'] else ".")),
+             "No failing setup right now."),
+    ]
+    return {"note": ("Simple view (owner 2026-12-21): setups live now (Testing A-H + Setup Generator; Graveyard, switched-off "
+                     "and off-board setups left out) in five plain groups from the live record (LR8 R after costs, active "
+                     "live days). Display only: no setup, exit, risk or rank change. " + DISCLAIMER),
+            "pools": list(SIMPLE_POOLS), "thresholds": dict(th),
+            "groups": [{"key": k, "title": t, "rule": d, "count": len(out[k]), "rows": out[k]} for k, t, d in SIMPLE_GROUPS],
+            "counts": {k: len(v) for k, v in out.items()} | {"live": len(live), "left_out": len(rows) - len(live)},
+            "watch": watch}
 
 
 def build_bt_prior(csv_path: str | Path, features_csv: str | Path | None = None, source: str = "") -> dict:
