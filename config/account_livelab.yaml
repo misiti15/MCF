@@ -83,6 +83,8 @@ live:
     - GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
     - GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
     - C5-NMW-S-short   # NEW ORIGVAR-1218 (owner request 2026-12-18; from session 2026-12-21) original-research variant, debatable / derived from NM1-cwt09-g10-vwaploss-short; appended last so existing setups keep their priority
+    - GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
+    - GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
 strategies:
   C5-NMW-S-short:
     # ORIGVAR-1218 (owner request 2026-12-18 "fill half the remaining seats with variants of the original research"; from session 2026-12-21).
@@ -1412,6 +1414,143 @@ strategies:
         score: 0.71
         max_overlap: 0.173
         overlap_with: CWT14-failbrk-orl-p10-long-WB5
+        n_tried_in_run: 3000
+  GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short:
+    # GEN-FILL-1221 (owner one-off generator seat fill 2026-12-20, beyond the weekly 5; from session 2026-12-21): generator pick (batch 2, seed 20261222; tier 1, max overlap 0.258 < 0.60 with LD8-spy-dip030-breadthturn-spxl-holdtr-long), research/generator/genfill_1221/batch02.json; short (--n 5 --min-long 2, GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261221-08-flow3-hi-lam-short.py
+    context:
+    - spy_fo
+    min_adv: 50000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-21
+    gen:
+      date: '2026-12-21'
+      spec:
+        side: short
+        window: LAM
+        geom: t1s1
+        min_adv: 50000000.0
+        conds:
+        - - flow3
+          - '>='
+          - 1.0
+        - - macd_hist
+          - <=
+          - -0.078
+        - - rsi
+          - <=
+          - 28.0
+        - - spy_fo
+          - <
+          - -0.5
+      key: 11d6d1338950fd37
+      screen:
+        train:
+          n: 820
+          exp_r: 0.1065
+          t: 0.76
+          win: 0.577
+          days: 49
+        valid:
+          n: 1004
+          exp_r: 0.066
+          t: 0.62
+          win: 0.555
+          days: 45
+        all:
+          n: 1824
+          exp_r: 0.0842
+          t: 0.98
+          win: 0.565
+          days: 94
+        per_day: 3.914
+        per_day_valid: 4.328
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.5094
+        exp_down: 0.1416
+        exp_flat: 0.1058
+        excess_train: 0.069
+        excess_valid: 0.0662
+        tier1: true
+        score: 0.87
+        max_overlap: 0.258
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short:
+    # GEN-FILL-1221 (owner one-off generator seat fill 2026-12-20, beyond the weekly 5; from session 2026-12-21): generator pick (batch 4, seed 20261224; tier 1, max overlap 0.482 < 0.60 with GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short), research/generator/genfill_1221/batch04.json; short (--n 5 --min-long 2, GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261221-18-macdh-hi-pm-short.py
+    context:
+    - breadth
+    min_adv: 50000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-21
+    gen:
+      date: '2026-12-21'
+      spec:
+        side: short
+        window: PM
+        geom: t05s1
+        min_adv: 50000000.0
+        conds:
+        - - breadth
+          - <
+          - 0.3
+        - - day_vs_prev_range
+          - <=
+          - 0.34
+        - - macd_hist
+          - '>='
+          - 0.043
+      key: 6987140a0f6df4e6
+      screen:
+        train:
+          n: 300
+          exp_r: 0.0923
+          t: 1.04
+          win: 0.707
+          days: 62
+        valid:
+          n: 169
+          exp_r: 0.1034
+          t: 1.96
+          win: 0.692
+          days: 47
+        all:
+          n: 469
+          exp_r: 0.0963
+          t: 1.62
+          win: 0.701
+          days: 109
+        per_day: 1.006
+        per_day_valid: 0.728
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.5277
+        exp_down: 0.1667
+        exp_flat: -0.1224
+        excess_train: 0.1095
+        excess_valid: 0.103
+        tier1: true
+        score: 1.29
+        max_overlap: 0.482
+        overlap_with: GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short
         n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []

@@ -73,6 +73,9 @@ live:
     - GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long   # NEW GEN-WEEKLY-1220 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
     - GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long   # NEW GEN-WEEKLY-1220 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
     - GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long   # NEW GEN-WEEKLY-1220 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
+    - GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
+    - GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
+    - GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
 strategies:
   # ---- Index open-dip bounce V1: QQQ down >= 1.0% from the open by 09:55 (owner 2026-10-15, research/bdi/idxdip1015). Long only.
   IDX1-qqq100-0955-TQQQ-trail:
@@ -1202,4 +1205,214 @@ strategies:
         max_overlap: 0.458
         overlap_with: GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long
         n_tried_in_run: 3052
+  GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short:
+    # GEN-FILL-1221 (owner one-off generator seat fill 2026-12-20, beyond the weekly 5; from session 2026-12-21): generator pick (batch 2, seed 20261222; tier 1, max overlap 0.593 < 0.60 with LD2-qqq-dip015-breadthturn-tqqq-t05s1-long), research/generator/genfill_1221/batch02.json; short (--n 5 --min-long 2, GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261221-09-z12-lo-lam-short.py
+    context:
+    - qqq_fo
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-21
+    gen:
+      date: '2026-12-21'
+      spec:
+        side: short
+        window: LAM
+        geom: t1s05
+        min_adv: 95000000.0
+        conds:
+        - - day_vs_prev_range
+          - <=
+          - 0.34
+        - - qqq_fo
+          - <
+          - -0.6
+        - - vwap_cross_n
+          - <=
+          - 1.0
+        - - z12
+          - <=
+          - -1.2
+      key: 192e0c53a3a7906b
+      screen:
+        train:
+          n: 329
+          exp_r: 0.1386
+          t: 0.58
+          win: 0.48
+          days: 46
+        valid:
+          n: 153
+          exp_r: 0.1171
+          t: 1.45
+          win: 0.464
+          days: 43
+        all:
+          n: 482
+          exp_r: 0.1318
+          t: 0.79
+          win: 0.475
+          days: 89
+        per_day: 1.034
+        per_day_valid: 0.659
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.4939
+        exp_down: 0.2686
+        exp_flat: 0.081
+        excess_train: 0.0118
+        excess_valid: 0.1262
+        tier1: true
+        score: 0.83
+        max_overlap: 0.593
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long:
+    # GEN-FILL-1221 (owner one-off generator seat fill 2026-12-20, beyond the weekly 5; from session 2026-12-21): generator pick (batch 3, seed 20261223; tier 1, max overlap 0.583 < 0.60 with LD8-spy-dip030-breadthturn-spxl-holdtr-long), research/generator/genfill_1221/batch03.json; long (--n 5 --min-long 2, GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261221-11-ret15matr-lo-am-long.py
+    context:
+    - qqq_fo
+    min_adv: 150000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-21
+    gen:
+      date: '2026-12-21'
+      spec:
+        side: long
+        window: AM
+        geom: t1s1
+        min_adv: 150000000.0
+        conds:
+        - - qqq_fo
+          - <
+          - -0.3
+        - - ret3_atr
+          - <=
+          - -0.068
+        - - rsiSlope
+          - '>='
+          - 19.0
+        - - sma20_dist_pct
+          - <=
+          - -0.94
+      key: b0f154a8a1083825
+      screen:
+        train:
+          n: 402
+          exp_r: 0.1981
+          t: 0.81
+          win: 0.624
+          days: 50
+        valid:
+          n: 288
+          exp_r: 0.0817
+          t: 0.57
+          win: 0.549
+          days: 57
+        all:
+          n: 690
+          exp_r: 0.1495
+          t: 0.94
+          win: 0.593
+          days: 107
+        per_day: 1.481
+        per_day_valid: 1.241
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.4268
+        exp_down: 0.1445
+        exp_flat: -0.1108
+        excess_train: 0.1614
+        excess_valid: 0.0958
+        tier1: true
+        score: 1.32
+        max_overlap: 0.583
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short:
+    # GEN-FILL-1221 (owner one-off generator seat fill 2026-12-20, beyond the weekly 5; from session 2026-12-21): generator pick (batch 3, seed 20261223; tier 1, max overlap 0.32 < 0.60 with GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short), research/generator/genfill_1221/batch03.json; short (--n 5 --min-long 2, GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261221-14-rangeexp-hi-open-short.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-21
+    gen:
+      date: '2026-12-21'
+      spec:
+        side: short
+        window: OPEN
+        geom: t1s1
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.5
+        - - day_pos
+          - <=
+          - 0.092
+        - - range_exp
+          - '>='
+          - 1.9
+        - - rsi
+          - <=
+          - 36.0
+      key: 88869d23d28eb86b
+      screen:
+        train:
+          n: 268
+          exp_r: 0.1282
+          t: 0.81
+          win: 0.59
+          days: 83
+        valid:
+          n: 220
+          exp_r: 0.041
+          t: 0.32
+          win: 0.532
+          days: 80
+        all:
+          n: 488
+          exp_r: 0.0889
+          t: 0.84
+          win: 0.564
+          days: 163
+        per_day: 1.047
+        per_day_valid: 0.948
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.2045
+        exp_down: 0.3299
+        exp_flat: 0.2585
+        excess_train: 0.194
+        excess_valid: 0.1077
+        tier1: true
+        score: 0.57
+        max_overlap: 0.32
+        overlap_with: GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short
+        n_tried_in_run: 3000
 shadow_setups: []
