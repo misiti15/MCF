@@ -4,7 +4,7 @@
 
 Every setup / strategy idea lives here until it passes the pre-declared gates (see mcf/research/backlog.py) or is parked. Costs are always in; holdouts are scored once; parked ideas stay listed and are re-tested at the biweekly parked review (PARK1, owner 2026-11-03).
 
-Total ideas: 1296 · coded: 190 · parked: 539 · holdout failed: 23 · configurations tried (all lineages): 32920676
+Total ideas: 1296 · coded: 190 · parked: 540 · holdout failed: 23 · configurations tried (all lineages): 32920677
 
 A failed idea is reworked (parameter neighbourhood, swapped indicator lengths, one condition added or removed, paired tweaks) before it is dropped; reworked versions may be scored on the locked holdouts again, with a higher bar for each extra look (t >= 1.0 / 1.5 / 2.0 / 2.5, max 4 per lineage); a pass on a re-look goes to paper as probation and is confirmed or retired on forward data.
 
@@ -423,7 +423,6 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | idea | wi-vwap-trend-etf | VWAP trend on QQQ/SPY (Zarattini-Aziz) | https://concretumgroup.com/volume-weighted-average-price-vwap-the-holy-grail-for-day-trading-systems/ | – | – | – | – | – | – |
 | idea | wi-lunch-reversal | Lunch-hour reversal of the morning move | https://quantpedia.com/lunch-effect-in-the-u-s-stock-market-indices | – | – | – | – | – | – |
 | idea | wi-williams-volbo | Larry Williams volatility breakout | https://www.whselfinvest.de/en/trading_strategies_56_volatility_break_out_larry_williams_free.php | – | – | – | – | – | – |
-| idea | wi-ib-narrow-extension | Narrow initial balance -> range extension | https://store.traders.com/-v08-c09-princc-pdf.html | – | – | – | – | – | – |
 | idea | wi-overreaction-fade | Intraday overreaction fade (big range, small net move) | https://www.oekonometrie.uni-saarland.de/papers/Intraday%20Overreaction%20of%20Stock%20Prices.pdf | – | – | – | – | – | – |
 | idea | wi-intraday-vcp | Tight flag near the high of day (intraday VCP) | https://retailtradersrepository.substack.com/p/goverdhan-gajjala-intraday-vcp | – | – | – | – | – | – |
 | idea | wi-ema-cross | 9/20 EMA cross on 5-minute bars | https://quantifiedstrategies.substack.com/p/9-ema-trading-strategy-does-it-work | – | – | – | – | – | – |
@@ -750,6 +749,7 @@ Forward re-test: lab entries scored weekly on the 1-minute research cache (open 
 | parked | rw-t4_both_sectormf | RS both sides, sector-ETF filter | rule-18 rework | – | – | – | – | – | – |
 | parked | wi-eod-reversal | End-of-day reversal of intraday losers | https://www3.nd.edu/~zda/EOD.pdf | – | – | – | – | – | – |
 | parked | wi-same-halfhour | Same half-hour continuation (Heston-Korajczyk-Sadka) | https://ar5iv.arxiv.org/html/1005.3535 | – | – | – | – | – | – |
+| parked | wi-ib-narrow-extension | Narrow initial balance -> range extension | https://store.traders.com/-v08-c09-princc-pdf.html | – | – | – | – | – | – |
 | parked | nl-1007-0950-stopout | Delay or filter heat_fade_short's 09:50 entries | nightly loop 2026-10-07 | – | – | – | – | – | – |
 | parked | nl-1007-opposite-side | No opposite-side entry on a symbol after a same-day stop | nightly loop 2026-10-07 | – | – | – | – | – | – |
 | parked | nl-1007-late-holds | Entry cutoffs so 1R targets can still be reached | nightly loop 2026-10-07 | – | – | – | – | – | – |
