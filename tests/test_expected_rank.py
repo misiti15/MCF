@@ -135,3 +135,80 @@ def test_dashboard_default_view():
     assert "#lb-card:not(.all) #lb-tab [data-x]" in html
     # C20 / classic ranks and their columns stay available (display only; seat priority reads C20 elsewhere)
     assert 'rankBy("score", "rank_all"); rankBy("c20_rk", "rank_c20");' in lb and '<option value="c20">' in lb
+
+
+# Simple leaderboard view (owner 2026-12-21): five plain groups + "what to watch", display only.
+def _row(sessions, trades, avg, wo, pool="arena", total=None, exp=-0.1, **k):
+    return {"name": k.get("name", ""), "pool": pool, "accounts": ["Testing A"], "side": "short", "sessions": sessions,
+            "trades": trades, "live_avg_r": avg, "live_wo_best_r": wo, "t_day": k.get("t"), "best_share": k.get("bs"),
+            "total_r": total if total is not None else (avg or 0) * trades, "expected_avg_r": exp, "rank": None}
+
+
+def test_simple_group_edges():
+    g = E.simple_group
+    assert g(_row(15, 30, 0.05, 0.01)) == "proven"            # exactly 15 sessions / 30 trades
+    assert g(_row(14, 30, 0.05, 0.01)) == "rising"
+    assert g(_row(15, 29, 0.05, 0.01)) == "rising"            # not yet 30 trades
+    assert g(_row(5, 10, 0.05, 0.01)) == "rising"             # exactly 5 sessions / 10 trades
+    assert g(_row(15, 30, 0.05, 0.0)) == "oneday"             # avg R w/o best day = 0 -> not positive without it
+    assert g(_row(5, 10, 0.05, -0.2)) == "oneday"
+    assert g(_row(15, 30, 0.0, 0.1)) == "failing"             # avg R = 0 -> failing
+    assert g(_row(4, 50, 0.3, 0.2)) == "early" and g(_row(9, 9, 0.3, 0.2)) == "early"
+    assert g(_row(0, 0, None, None)) == "early"
+
+
+def test_simple_view_excludes_graveyard_off_and_labels():
+    rows = {"P": _row(20, 60, 0.10, 0.05, exp=0.01, name="Proven one", t=2.1),
+            "P2": _row(16, 40, 0.20, 0.02, exp=0.00),
+            "R": _row(6, 12, 0.20, 0.10, pool="gen"),
+            "F": _row(15, 30, -0.05, -0.08),
+            "S": _row(6, 12, -0.30, -0.40, exp=-0.2),
+            "RET": _row(25, 200, -0.15, -0.12, exp=-0.12),
+            "GY": _row(40, 400, -0.5, -0.5, pool="graveyard"), "OFF": _row(40, 400, 0.5, 0.4, pool="off"),
+            "OB": _row(40, 400, 0.5, 0.4, pool="arena-off-board"), "E": _row(2, 3, 0.5, 0.1)}
+    v = E.simple_view(rows)
+    G = {g["key"]: g for g in v["groups"]}
+    assert [g["key"] for g in v["groups"]] == ["proven", "rising", "oneday", "failing", "early"]
+    allrows = {x["setup"] for g in v["groups"] for x in g["rows"]}
+    assert not allrows & {"GY", "OFF", "OB"} and v["counts"]["live"] == 7 and v["counts"]["left_out"] == 3
+    assert [x["setup"] for x in G["proven"]["rows"]] == ["P", "P2"]          # expected avg R, highest first
+    assert G["proven"]["count"] == 2 and G["proven"]["rows"][0]["verdict"] == "strong, steady winner"
+    assert G["rising"]["rows"][0]["setup"] == "R" and "needs more" in G["rising"]["rows"][0]["verdict"]
+    lab = {x["setup"]: x for x in G["failing"]["rows"]}
+    assert lab["F"]["label"] == "Failing" and lab["S"]["label"] == "Struggling" and lab["RET"]["label"] == "Failing"
+    assert lab["RET"]["near_retire"] and lab["RET"]["verdict"] == "losing, close to retirement" and not lab["F"]["near_retire"]
+    assert G["failing"]["rows"][0]["setup"] == "S"                         # failing: worst expected first
+    assert [w["kind"] for w in v["watch"]] == ["proven", "rising", "failing"]
+    assert v["watch"][0]["setup"] == "P" and v["watch"][1]["setup"] == "R"
+    assert v["watch"][2]["setup"] == "RET" and "close to retirement" in v["watch"][2]["text"]   # RETIRE-R3 first
+    assert v["thresholds"]["proven_sessions"] == 15 and "Educational only — not financial advice." in v["note"]
+
+
+def test_simple_view_watch_fallbacks():
+    v = E.simple_view({"F": _row(8, 20, -0.2, -0.3, total=-4.0), "F2": _row(8, 20, -0.1, -0.2, total=-2.0)})
+    w = {x["kind"]: x for x in v["watch"]}
+    assert w["proven"]["setup"] is None and "No proven winner yet" in w["proven"]["text"]
+    assert w["rising"]["setup"] is None
+    assert w["failing"]["setup"] == "F" and "Biggest failure:" in w["failing"]["text"]   # worst by total R
+
+
+def test_committed_expected_json_simple_block():
+    d = json.loads((ROOT / "docs/live/expected.json").read_text())
+    s = d["simple"]
+    assert [g["key"] for g in s["groups"]] == ["proven", "rising", "oneday", "failing", "early"]
+    assert len(s["watch"]) == 3 and all(w["text"] for w in s["watch"])
+    for g in s["groups"]:
+        assert g["count"] == len(g["rows"])
+        for x in g["rows"]:
+            assert d["setups"][x["setup"]]["pool"] in ("arena", "gen") and x["verdict"]
+            assert E.simple_group(d["setups"][x["setup"]], s["thresholds"]) == g["key"]
+
+
+def test_dashboard_simple_view_default():
+    html = (ROOT / "docs/live/index.html").read_text()
+    lb = html[html.index("// Setup leaderboard (owner 2026-10-12)."):]
+    lb = lb[:lb.index("</script>")]
+    assert 'let VIEW = "simple";' in lb and "function drawSimple()" in lb and "EX && EX.simple" in lb
+    assert 'id="lb-view"' in html and 'id="lb-simple"' in html and 'data-v="table"' in html
+    assert "#lb-card.simple .lb-full { display: none !important; }" in html
+    assert "avg R w/o best day" in lb and "Day t" in lb and "Educational only — not financial advice." in lb

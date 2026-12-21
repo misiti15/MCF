@@ -226,7 +226,9 @@ def test_usability_strip_nav_and_collapse():
     assert 'try { return JSON.parse(localStorage.getItem(KEY)' in HTML and 'try { localStorage.setItem(KEY' in HTML
     # + the leaderboard's rank basis (owner 2026-12-04: the classic every-trade view is remembered in this browser)
     assert 'try { const v = localStorage.getItem("mcf.lb.rank")' in HTML and 'try { localStorage.setItem("mcf.lb.rank"' in HTML
-    assert HTML.count("localStorage") == 6
+    # + the leaderboard view (owner 2026-12-21: simple view by default, the full table remembered once chosen)
+    assert 'try { const v = localStorage.getItem("mcf.lb.view")' in HTML and 'try { localStorage.setItem("mcf.lb.view"' in HTML
+    assert HTML.count("localStorage") == 8
     assert 'class="why"' in HTML and ".card.collapsed" in HTML
 
 
