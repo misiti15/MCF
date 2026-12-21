@@ -78,6 +78,8 @@ live:
     - SR-R9F-inplay-momentum-vote   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 9 R9F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
     - GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long   # moved in SEATFILL-1209 (Gen graduate, from session 2026-12-10); appended last so existing setups keep their priority
     - GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long   # NEW GEN-WEEKLY-1220 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
+    - GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
+    - GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
 strategies:
   MF3-open-flowsell-rsi5hi-WB2:
     # WBDEPLOY-1216 (Workbench round WB-TOP25-1216, owner request 2026-12-16; from session 2026-12-17): Workbench copy of MF3-open-flowsell-rsi5hi (Testing C (livelab)); one change: new layer: SPY from open <= 0 (short side).
@@ -1644,4 +1646,141 @@ strategies:
         max_overlap: 0.301
         overlap_with: GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long
         n_tried_in_run: 3052
+  GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long:
+    # GEN-FILL-1221 (owner one-off generator seat fill 2026-12-20, beyond the weekly 5; from session 2026-12-21): generator pick (batch 1, seed 20261221; tier 1, max overlap 0.346 < 0.60 with GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long), research/generator/genfill_1221/batch01.json; long (--n 5 --min-long 2, GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261221-02-rsi5-lo-open-long.py
+    context:
+    - breadth_open
+    min_adv: 50000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-21
+    gen:
+      date: '2026-12-21'
+      spec:
+        side: long
+        window: OPEN
+        geom: hold
+        min_adv: 50000000.0
+        conds:
+        - - breadth_open
+          - '>'
+          - 0.65
+        - - dist_pdl_atr
+          - <=
+          - -0.59
+        - - rsi5
+          - <=
+          - 25.0
+      key: 5e88e6b3cdf9089d
+      screen:
+        train:
+          n: 1208
+          exp_r: 0.129
+          t: 0.74
+          win: 0.396
+          days: 77
+        valid:
+          n: 1674
+          exp_r: 0.086
+          t: 0.45
+          win: 0.38
+          days: 64
+        all:
+          n: 2882
+          exp_r: 0.104
+          t: 0.78
+          win: 0.387
+          days: 141
+        per_day: 6.185
+        per_day_valid: 7.216
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2349
+        exp_down: -0.3642
+        exp_flat: -0.3196
+        excess_train: 0.0987
+        excess_valid: 0.0596
+        tier1: true
+        score: 0.7
+        max_overlap: 0.346
+        overlap_with: GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long
+        n_tried_in_run: 3000
+  GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long:
+    # GEN-FILL-1221 (owner one-off generator seat fill 2026-12-20, beyond the weekly 5; from session 2026-12-21): generator pick (batch 2, seed 20261222; tier 1, max overlap 0.234 < 0.60 with GEN-261026-10-ORBfailDn-EMAdChglem0p051-PM-BRopgt0p65-t1s1-long), research/generator/genfill_1221/batch02.json; long (--n 5 --min-long 2, GENX-MIX); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261221-07-orbfailup-pm-long.py
+    context:
+    - qqq_fo
+    min_adv: 20000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-21
+    gen:
+      date: '2026-12-21'
+      spec:
+        side: long
+        window: PM
+        geom: holdtr
+        min_adv: 20000000.0
+        conds:
+        - - orb_fail_up
+          - ==
+          - 1.0
+        - - qqq_fo
+          - '>'
+          - 0.3
+        - - rvol_day
+          - '>='
+          - 0.88
+        - - sma20_dist_pct
+          - '>='
+          - 0.59
+      key: de8a6cf87d65f459
+      screen:
+        train:
+          n: 1207
+          exp_r: 0.0709
+          t: 0.8
+          win: 0.534
+          days: 108
+        valid:
+          n: 1252
+          exp_r: 0.0489
+          t: 0.7
+          win: 0.491
+          days: 106
+        all:
+          n: 2459
+          exp_r: 0.0597
+          t: 1.06
+          win: 0.512
+          days: 214
+        per_day: 5.277
+        per_day_valid: 5.397
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1516
+        exp_down: -0.1755
+        exp_flat: -0.0987
+        excess_train: 0.0315
+        excess_valid: 0.0733
+        tier1: true
+        score: 0.95
+        max_overlap: 0.234
+        overlap_with: GEN-261026-10-ORBfailDn-EMAdChglem0p051-PM-BRopgt0p65-t1s1-long
+        n_tried_in_run: 3000
 shadow_setups: []
