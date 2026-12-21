@@ -1,0 +1,30 @@
+SCOUT-1221 IBS1 | E2 2-year screen (lab frames + daily bars + gates), production + TOD costs | configs 4 (bar 1.499) | sessions 466 | ETFs 16 | geometry t1s1 long only | locked block not read
+== IBS1|thr0.1|E0: n 769 sessions 239 avg -0.106 day-t -3.51 w/o best day -0.124 w/o top2 -0.135 best-day share nan% total -81.5R
+   TRAIN n 326 avg +0.006 | VALID n 367 avg -0.214 | LATE n 76 avg -0.064
+   by ETF (top/bottom 3 avg): XLU -0.420, XLRE -0.360, XLF -0.260, SPY +0.063, XLY +0.083, IWM +0.278
+   random entry 09:50..15:00 same symbol-days (200): mean -0.137 p90 -0.107 -> pct 90%
+== CTRL-highIBS|thr0.1|E0: n 3909 sessions 444 avg -0.122 day-t -3.59 w/o best day -0.127 w/o top2 -0.131 best-day share nan% total -478.2R
+   TRAIN n 2023 avg -0.122 | VALID n 1511 avg -0.122 | LATE n 375 avg -0.127
+== IBS1|thr0.2|E0: n 1460 sessions 323 avg -0.120 day-t -3.11 w/o best day -0.131 w/o top2 -0.140 best-day share nan% total -175.9R
+   TRAIN n 667 avg -0.078 | VALID n 654 avg -0.164 | LATE n 139 avg -0.116
+   by ETF (top/bottom 3 avg): XLU -0.372, XLRE -0.317, XLF -0.261, IWM -0.016, XLY +0.076, SPY +0.157
+   random entry 09:50..15:00 same symbol-days (200): mean -0.141 p90 -0.117 -> pct 86%
+== CTRL-highIBS|thr0.2|E0: n 3909 sessions 444 avg -0.122 day-t -3.59 w/o best day -0.127 w/o top2 -0.131 best-day share nan% total -478.2R
+   TRAIN n 2023 avg -0.122 | VALID n 1511 avg -0.122 | LATE n 375 avg -0.127
+== IBS1|thr0.1|E1: n 678 sessions 225 avg -0.084 day-t -3.12 w/o best day -0.101 w/o top2 -0.113 best-day share nan% total -57.1R
+   TRAIN n 291 avg -0.037 | VALID n 321 avg -0.129 | LATE n 66 avg -0.074
+   by ETF (top/bottom 3 avg): XLU -0.476, XLRE -0.233, XLB -0.223, XLY +0.237, IWM +0.250, MDY +0.266
+   random entry 09:50..15:00 same symbol-days (200): mean -0.121 p90 -0.086 -> pct 92%
+== CTRL-highIBS|thr0.1|E1: n 3437 sessions 440 avg -0.134 day-t -4.88 w/o best day -0.139 w/o top2 -0.144 best-day share nan% total -459.3R
+   TRAIN n 1797 avg -0.128 | VALID n 1318 avg -0.161 | LATE n 322 avg -0.052
+== IBS1|thr0.2|E1: n 1291 sessions 307 avg -0.108 day-t -3.40 w/o best day -0.118 w/o top2 -0.128 best-day share nan% total -139.5R
+   TRAIN n 593 avg -0.073 | VALID n 577 avg -0.157 | LATE n 121 avg -0.045
+   by ETF (top/bottom 3 avg): XLU -0.442, XLF -0.338, XLB -0.278, XLY +0.129, SPY +0.146, MDY +0.177
+   random entry 09:50..15:00 same symbol-days (200): mean -0.129 p90 -0.098 -> pct 82%
+== CTRL-highIBS|thr0.2|E1: n 3437 sessions 440 avg -0.134 day-t -4.88 w/o best day -0.139 w/o top2 -0.144 best-day share nan% total -459.3R
+   TRAIN n 1797 avg -0.128 | VALID n 1318 avg -0.161 | LATE n 322 avg -0.052
+PASS IBS1|thr0.1|E0 (bar day-t 1.499; high-IBS twin avg -0.122): False
+PASS IBS1|thr0.2|E0 (bar day-t 1.499; high-IBS twin avg -0.122): False
+PASS IBS1|thr0.1|E1 (bar day-t 1.499; high-IBS twin avg -0.134): False
+PASS IBS1|thr0.2|E1 (bar day-t 1.499; high-IBS twin avg -0.134): False
+Educational only - not financial advice.
