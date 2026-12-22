@@ -17,6 +17,20 @@ LOCK = ("2024-11-01", "2025-03-01")
 
 
 KEEP = {}
+# WB-QUEUE-1222: optional global request limiter (FETCH_RPM requests per minute across all threads) so the pull can run
+# before 16:05 ET under the shared-key budget (~60/min); unset = no limit (after 16:05 ET).
+import threading
+_RPM = float(os.environ.get("FETCH_RPM", "0") or 0)
+_LK = threading.Lock(); _NEXT = [0.0]
+
+
+def _pace():
+    if _RPM <= 0:
+        return
+    with _LK:
+        now = time.time(); t = max(now, _NEXT[0]); _NEXT[0] = t + 60.0 / _RPM
+    if t > now:
+        time.sleep(t - now)
 
 
 def fetch(sym, out, ranges):
@@ -32,6 +46,7 @@ def fetch(sym, out, ranges):
             prm = {"symbols": sym, "timeframe": "1Min", "start": a + "T00:00:00Z", "end": b + "T00:00:00Z", "feed": "sip",
                    "adjustment": "split", "limit": 10000}
             while True:
+                _pace()
                 j = _get(s, prm)
                 bars = (j.get("bars") or {}).get(sym, [])
                 ts += [x["t"] for x in bars]; o += [x["o"] for x in bars]; h += [x["h"] for x in bars]

@@ -2,7 +2,7 @@
 variants.jsonl lineage (python -m mcf.research.workbench spawn for the first part the CLI can express; the second part,
 and new gate layers the CLI cannot express, are written into the same files by hand, both parts recorded). Writes
 prereg.json (id, parent, parts, spec, fit stats) for score.py. Engine root = WBT/root (live trunk), WT = a staging tree
-with the repo layout. 1216: copies are written under research/workbench/wb_top25_1216/copies/<parent>/ (research only,
+with the repo layout. WB-QUEUE-1222: copies are written under research/wb_queue_1222/copies/<parent>/ (research only,
 no account loads them; ids <parent>-WB<n>, n = next unused for that parent: none existed, so WB1..).
 Usage: python materialize.py screen.json prereg.json WT. Educational only - not financial advice."""
 import copy, json, re, sys
@@ -13,8 +13,9 @@ import evalx as E
 from mcf.report import blueprint as BP
 from mcf.research import workbench as WB
 
-ROUND = "WB-TOP25-1216"
-TODAY = "2026-12-16"
+ROUND = "WB-QUEUE-1222"
+TODAY = "2026-12-22"
+import mechanism as MX   # WB-QUEUE-1222: every copy carries its pre-registered mechanism
 CLI_KEYS = {"window": "window", "geom": "geom", "r_frac": "r_atr_frac", "spy_exit": "spy_exit_pct", "refire": "refire",
             "min_adv": "min_adv"}
 
@@ -106,7 +107,7 @@ LAYERS = list(globals().get("LAYERS", [])) + {layers!r}
 
 def main(screen, prereg, wt):
     S = json.load(open(screen))
-    wbdir = Path(wt) / "research/workbench/wb_top25_1216/copies"
+    wbdir = Path(wt) / "research/wb_queue_1222/copies"
     PR = {}
     import screen as SC
     for p, r in S.items():
@@ -172,6 +173,10 @@ def main(screen, prereg, wt):
             y = yaml.safe_load(yp.read_text())
             blk = y["strategies"][rid]
             src = mp.read_text()
+            # WB-QUEUE-1222: H5V-style modules choose their leg from the setup-name suffix ("-X"); a copy id ends "-WB<n>",
+            # so the copy would fall back to leg F live and in research. Pin the parent's leg in the copy's module.
+            if "LEG = _leg_from_name(__name__)" in src:
+                src = src.replace("LEG = _leg_from_name(__name__)", f"LEG = _leg_from_name({p!r})   # pinned to the parent's leg (copy id ends -WB<n>)", 1)
             clauses, layers = [], []
             for kind, key, old, new, t in rest:
                 if kind in ("cfg", "cfgx"):
@@ -217,7 +222,9 @@ def main(screen, prereg, wt):
                     lines[i] = json.dumps(rr, default=str)
                     break
             vf.write_text("\n".join(lines) + "\n")
-            out.append(dict(id=rid, pid=pid, text=txt, display_name=disp, spec={k: (list(v) if isinstance(v, tuple) else v) for k, v in spec.items()},
+            mech = [MX.mechanism(pp, m["txt"]) for pp in pid.split("+") for m in r["menu"] if m["pid"] == pp]
+            assert all(mech), f"no mechanism for {pid}"
+            out.append(dict(id=rid, pid=pid, text=txt, mechanism=mech, display_name=disp, spec={k: (list(v) if isinstance(v, tuple) else v) for k, v in spec.items()},
                             parts=[x[4] for x in pts], module=str(mp.relative_to(wt)), config=str(yp.relative_to(wt)), fit=fst))
         PR[p] = dict(fit_last=r["fit_last"], proven=r["proven"], parent_fit=r["parent_fit"], n_configs=r["n_configs"], copies=out)
         print(p[:44], [(c["id"].rsplit("-", 1)[1], c["parts"]) for c in out], flush=True)

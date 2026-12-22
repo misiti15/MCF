@@ -63,6 +63,17 @@ signal. Scoring it would need an engine change (ENG1-A: no new one-off simulator
 - **Target account (twins apart).** A passing copy goes to a testing account that is not the parent's account, and not one that
   holds a twin or derived sibling (same family or symbols). The nightly seat fill places it after the close; this round writes no config.
 
+## 2b. Target accounts (fixed before scoring; twins / family apart; Testing H (ex-Primary) is not used for new copies)
+Source: trunk docs/live/assignments.json (session 2026-12-21) and config twin_group tags. Seats now: A 14, F 19, G 18, H 13,
+E 22, C 23, D 22, B 24.
+| Parent (account) | kept out of | target for a passing copy | alternate |
+|---|---|---|---|
+| NM1-cwt09-g10-vwaploss-short (B) | B parent; C (C5-NMW-S-short, derived from NM1); G (CWT09-gapdn-vwaploss-g10-short); F (its WB4 copy) | Testing A | Testing E |
+| GEN-261028-06-...-MID-...-hold-short (D) | D parent | Testing E | Testing F |
+| ULT-HV1-etf-late-pop-fade-short-X (G) | G parent + ETFDISP; H (NM-ETF-late-dip-di-long: same W list, opposite side); B (its WB1); C (ULT-22 wide ETF long); D (ULT-HV2 ETF snap long) | Testing A | Testing E |
+| GEN-261205-13-...-LUNCH-...-t05s1-short (B) | B parent | Testing F | Testing E |
+| LD7-ns1-idxturn-holdtr-long (C) | C parent (+LD2, LD6); B (LD1 = twin_group LD-NS1, LD3 idxturn); D / E / F (LD4 / LD8 / LD5 breadth-turn longs) | Testing A | Testing G |
+
 ## 3. Engine and data (rebuilt in this container; labels per rule 31)
 The history2y lab frames are not in this container, so they are **rebuilt from GET-only Alpaca SIP 1-minute bars** (after 16:05 ET)
 with the same per-symbol pipeline (research/history2y/build_frames.py == code/build_new.py: 1-minute -> 5-minute ->
