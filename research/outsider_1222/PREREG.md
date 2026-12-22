@@ -86,7 +86,7 @@ BEFORE scoring, in a separate module (`setups2.py`). The same fit/check split, c
   time exit and in the full engine with a 1-ATR stop (R defined). Verdict rules as above.
 - Grand total across rounds: 84 hand-built setups (154 configs) + the screen (3,600 configs).
 
-## Addendum: v2 bug-fix rerun (written 2026-12-22, after the skeptic audit, before the v2 rerun)
+## Addendum: v2 bug-fix rerun (2026-12-22; the fixes below were chosen from the skeptic audit and coded before the v2 rerun, but this text was written just after it)
 The independent audit found engine/data bugs (not rule changes). All 84 setups, the screen and the map were re-run
 with the same rules, configs, selection and verdict criteria; v1 numbers are kept in `results/v1_before_bugfix/`.
 1. Entry-bar gap-through: when the entry bar's open is already beyond the stop (or target), exit at that open (v1
