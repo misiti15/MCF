@@ -52,3 +52,14 @@ total, day-clustered t (t of the per-day mean), cost per trade, gross, and the S
 ## Round 2+ (if run)
 New setups are appended to this file (as an addendum with its own date/time and config count) and committed
 BEFORE scoring, in a separate module (`setups2.py`). The same fit/check split, costs and verdict rules apply.
+
+## Addendum: round 2 (written 2026-12-22, BEFORE round 1 or round 2 was scored)
+- 21 more setups in `code/setups2.py` (r01–r20 + r10b), 34 configs, built from the outside-source scout results
+  (end-of-day reversal, rest-of-day momentum with a gamma proxy, vol-ETP close, lunch clock, next-morning LETF fade,
+  single-stock LETF momentum, VWAP flip, Chan buy/sell-on-gap, IBS, session-extreme reversal, flash-drop rebound,
+  gap-down velocity, attention gap fade, sector turn-of-month, IWM/SPY spread, real relative strength, post-FOMC,
+  lead-lag laggards). Same data, split, costs, selection and verdict rules as round 1.
+- r09 (VWAP flip) is the only multi-trade-per-day setup: its 0.5 ATR catastrophe stop defines R.
+- Grand total across rounds: 72 setups, 130 configs. Multiple-testing note: with 72 independent setups, ~3–4 false
+  "PASS at t >= 2" results are expected by chance even if nothing works; t >= 3 is the robust bar.
+- Smoke tests looked at trade and exit-type counts only.
