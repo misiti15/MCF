@@ -1,0 +1,54 @@
+# PREREG — Outsider intraday study, round 1 (written 2026-12-22, BEFORE any setup was scored)
+
+Educational only — not financial advice.
+
+This file fixes the rules before a single return number is looked at. Code at the commit that adds this file
+(`code/setups.py`, `code/engine.py`, `code/run.py`) is the frozen round-1 definition. A smoke test before this
+commit looked only at trade COUNTS and exit-type counts (to catch crashes), never at returns.
+
+## Data
+- Alpaca SIP 1-minute bars, split/dividend adjusted (`adjustment=all`), regular hours only (09:30–15:59 ET bars).
+- Universe: 159 fixed symbols (52 ETFs incl. sector SPDRs, index, leveraged/inverse, VXX/UVXY, bonds, commodities;
+  107 large/liquid or popular stocks), list in `code/download.py`. **Survivorship bias:** the list is chosen as of
+  2026 (today's liquid names); names that died or got delisted 2021–2026 are absent. This flatters long setups
+  on stocks somewhat. Symbols with no bars on a day simply do not trade that day.
+- Calendar: days where SPY has >= 300 RTH minutes (half days dropped).
+- **FIT period:** 2021-01-04 → 2024-10-31. **CHECK period (untouched):** 2025-03-03 → 2026-12-21.
+- **Locked block 2024-11-01 → 2025-02-28: never downloaded, never used.**
+
+## Trade mechanics (all setups)
+- A setup decides from bars that closed before minute `m`, then enters at the OPEN of bar `m`. No intrabar
+  stop-entry fills (breakouts enter on the next bar's open after a 1-min CLOSE beyond the level).
+- Exits: stop checked first (intrabar low/high touch fills at the stop; a gap through the stop fills at the bar open),
+  then target, then time exit at the CLOSE of the exit bar (15:55 bar unless the setup says otherwise; 15:59 bar for
+  last-half-hour setups). Always flat by the close. One trade per symbol per day per setup (first trigger).
+- R = |entry − stop| / entry (floored at 5 bp). Every setup has a stop.
+- Equal weight per trade (returns are per-trade %, not portfolio P&L). No position-size or capacity limits modelled.
+
+## Costs (always in)
+- Per side: 1 bp slippage + half-spread, half-spread = max($0.005 / price, 0.5 bp), doubled for a high-volatility
+  list (meme/crypto/EV/leveraged names, `HIVOL` in `engine.py`).
+- +1 bp extra on stop exits. +0.25 bp sell-side regulatory fee.
+- Short borrow: 2 bp per short trade (5 bp for leveraged/inverse ETFs, VXX/UVXY and the high-volatility list).
+- Typical round trip: ~3.5 bp for SPY-class ETFs, ~4–6 bp for large caps, 8–15 bp for volatile names.
+
+## Configurations and selection
+- Each setup has 1–3 configs in `GRID` (`setups.py`); config 0 is the source's default. Total configs: 96 for 51 setups.
+- Selection uses the FIT period only: the config with the highest fit day-clustered t (min 30 fit trades).
+- The CHECK period is scored ONCE, for the selected config only. No rule changes after seeing check numbers.
+
+## Reported per setup
+trades, days, avg net return per trade (bp), median, win %, avg R, avg bp without the best day, best day's share of
+total, day-clustered t (t of the per-day mean), cost per trade, gross, and the SPY up/flat/down split
+(SPY open→close > +0.25% / < −0.25% / else; descriptive only, it uses the day's full outcome).
+
+## Verdicts (check period, selected config)
+- **PASS:** fit avg > 0, check avg > 0 after costs, check day-t >= 2, best-day share < 50%, >= 30 check trades.
+- **PROMISING:** fit avg > 0, check avg > 0, check day-t >= 1.
+- **FAIL:** anything else; **TOO FEW:** < 30 check trades.
+- Multiple testing: 96 configs tried in round 1. A check-period t >= 3.0 (Harvey-Liu-Zhu style) is called "robust";
+  a PASS with t between 2 and 3 is flagged "could be luck across 51 setups".
+
+## Round 2+ (if run)
+New setups are appended to this file (as an addendum with its own date/time and config count) and committed
+BEFORE scoring, in a separate module (`setups2.py`). The same fit/check split, costs and verdict rules apply.
