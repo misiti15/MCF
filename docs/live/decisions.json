@@ -3480,5 +3480,35 @@
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/owner_inbox/2026-12-15.md",
   "status": "answered",
   "answered": "owner 2026-12-14: batch of 10 into free testing seats, one-time; applied from 2026-12-15, ledger 2026-12-15-gen-batch-10"
+ },
+ {
+  "code": "SEAT-MIN",
+  "title": "Seat-fill audit: minimum sample before one setup's skips fail a whole account",
+  "what": "Daily seat fill 12-21: 6 of 8 testing accounts failed the equal-opportunity audit, mostly on 1 skip by a setup 1-2 sessions old (Testing G: GEN-261221-11 lost 1 of 2 signals; Testing A: GEN-261026-01 1 of 3). Only 2 seats counted free; ~52 seats sit empty across Testing A-H.",
+  "recommend": "Yes: count a single setup's skip share only once it has >= 10 signals in the 5-session window (account-wide <= 1% test unchanged)",
+  "numbers": [
+   "account skip rates 0.16%-1.01% of signals (H 1.01% fails on its own)",
+   "open seats: G 7, D 3, H 12, A 11, E 3, F 6, C 2, B 1",
+   "free under today's rule: B 1, C 1"
+  ],
+  "why": "Owner 12-04: empty seats mean less testing; one skip out of 1-3 signals is noise, not a lack of opportunity.",
+  "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/owner_inbox/2026-12-21.md",
+  "status": "open",
+  "answered": null
+ },
+ {
+  "code": "FWD-1221",
+  "title": "Dip-day forward log: add the missing scoring step and score it once?",
+  "what": "The dip-day forward log (frozen 11-16) reached its 10 dip days, but its script has no scoring step, so it still prints 'not scored'. Adding the step runs the frozen bar once; report only, nothing trades differently. Same card also flags tonight's forward results: WT1 wide target FAIL at 20 sessions (retired by its rule, journal-only); Compass gate status PASS but log-only until the 40-session re-score (~01-21); inverse-ETF shadow FAIL so far (INV-1214 re-evaluation after 12-23).",
+  "recommend": "Yes: add the step and score it once (report only)",
+  "numbers": [
+   "dip-buy families raw: DIP days -0.03R vs OTHER days +0.33R per trade",
+   "WT1: dR +0.018R per trade, t 1.29, best day 58%",
+   "Compass gate: 20 sessions, -1,163R blocked (log-only)"
+  ],
+  "why": "A frozen forward rule should close by its own score, not by eye.",
+  "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/owner_inbox/2026-12-21.md",
+  "status": "open",
+  "answered": null
  }
 ]
