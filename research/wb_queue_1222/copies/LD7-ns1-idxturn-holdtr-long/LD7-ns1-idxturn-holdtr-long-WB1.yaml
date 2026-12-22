@@ -1,0 +1,30 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent LD7-ns1-idxturn-holdtr-long; WB-QUEUE-1222 copy: time stop: out at entry + 60 min. Educational only - not financial advice.
+strategies:
+  LD7-ns1-idxturn-holdtr-long-WB1:
+    enabled: false
+    type: lab
+    module: research/wb_queue_1222/copies/LD7-ns1-idxturn-holdtr-long/modules/LD7-ns1-idxturn-holdtr-long-WB1.py
+    context:
+    - spy_fo
+    min_adv: 95000000
+    window:
+    - 950
+    - 1130
+    refire: false
+    scale_out_r: null
+    twin_group: LD-NS1
+    tags:
+    - workbench
+    - parent:LD7-ns1-idxturn-holdtr-long
+    time_stop_min: 60
+    time_stop_min_r: 99.0
+    workbench:
+      parent: LD7-ns1-idxturn-holdtr-long
+      round: WB-QUEUE-1222
+      parts:
+      - time_stop_min -> 60
+      - time_stop_min_r -> 99.0
+      date: '2026-12-22'
+      display_name: "* Oversold Pop after an SPY Dip-Turn (trailing) (near-miss) \u2014\
+        \ WB1: time stop: out at entry + 60 min"

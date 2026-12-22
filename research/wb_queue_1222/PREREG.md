@@ -91,4 +91,19 @@ Engine code = WB-TOP25-1216 code/ (copied into code/), with three changes made b
 
 Copies, results and the queue: QUEUE.md, PROPOSALS.md, NOTES.md (after scoring). Configurations are counted in results.
 
+## 4. Pre-registered copies (fixed 2026-12-22 ~16:50 ET, BEFORE scoring; chosen on the FIT half replay only)
+FIT screen = Session replay of the FIT sessions, E menu (exit / frequency parts only; all 5 parents proven). 50 configurations
+were screened: NM1 10, GEN-261028-06 9, ULT-HV1 10, GEN-261205-13 10, LD7 11. The raw output is in screen.json and the copies in prereg.json and copies/.
+
+| parent | FIT parent (n, avg R) | copy | changes (<= 2) | mechanism |
+|---|---|---|---|---|
+| NM1-cwt09-g10-vwaploss-short | 22, +0.288 | none | no menu part passed the FIT screen; best avg t1s05 +0.491 lost w/o-best (0.171 vs 0.236) | - |
+| GEN-261028-06-...-hold-short | 32, +0.715 (best day 91%) | -WB1 | R unit 0.25 -> 0.20 x daily ATR | see prereg.json `mechanism` |
+| ULT-HV1-etf-late-pop-fade-short-X | 3, +0.483 | none | 3 FIT trades: no evidence to pick on | - |
+| GEN-261205-13-...-t05s1-short | 5, +0.153 | none | no part beat the parent | - |
+| LD7-ns1-idxturn-holdtr-long | 13, -0.186 (live FIT was positive; replay disagrees) | -WB1 / -WB2 / -WB3 | WB1 time stop 60 min; WB2 R unit 0.20; WB3 both | see prereg.json |
+
+LD7 has three scored candidates, but ODPREP allows ONE tune per setup: at most one of them is queued, the best by CHECK avg R
+among those that pass, and all three count as configurations. Module/stub parity (verify.py, 2026-09 + 2026-12): 8/8 OK, 0 mismatch.
+
 Educational only — not financial advice

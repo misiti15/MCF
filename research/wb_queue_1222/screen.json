@@ -1,0 +1,1028 @@
+{
+ "NM1-cwt09-g10-vwaploss-short": {
+  "fit_sessions": 19,
+  "fit_first": "2026-10-26",
+  "fit_last": "2026-11-19",
+  "proven": true,
+  "parent_fit": {
+   "n": 22,
+   "days": 9,
+   "avg": 0.2879,
+   "total": 6.33,
+   "wo": 0.2363,
+   "worst": -2.33,
+   "win": 0.636,
+   "best_share": 0.37
+  },
+  "n_configs": 10,
+  "menu": [
+   {
+    "pid": "E-geom-t1s05",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t1s05 (1R target / 0.5R stop)",
+    "delta": {
+     "geom": "t1s05"
+    },
+    "stats": {
+     "n": 11,
+     "days": 6,
+     "avg": 0.4909,
+     "total": 5.4,
+     "wo": 0.1705,
+     "worst": -1.12,
+     "win": 0.545,
+     "best_share": 0.72
+    },
+    "ok": false,
+    "score": 0.1372
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 22,
+     "days": 9,
+     "avg": 0.3008,
+     "total": 6.62,
+     "wo": 0.253,
+     "worst": -2.04,
+     "win": 0.636,
+     "best_share": 0.35
+    },
+    "ok": false,
+    "score": 0.0296
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 22,
+     "days": 9,
+     "avg": 0.3147,
+     "total": 6.92,
+     "wo": 0.2282,
+     "worst": -1.5,
+     "win": 0.682,
+     "best_share": 0.44
+    },
+    "ok": false,
+    "score": 0.0187
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 19,
+     "days": 8,
+     "avg": 0.2847,
+     "total": 5.41,
+     "wo": 0.2028,
+     "worst": -1.65,
+     "win": 0.632,
+     "best_share": 0.36
+    },
+    "ok": false,
+    "score": -0.0367
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 22,
+     "days": 9,
+     "avg": 0.266,
+     "total": 5.85,
+     "wo": 0.1678,
+     "worst": -1.24,
+     "win": 0.727,
+     "best_share": 0.51
+    },
+    "ok": false,
+    "score": -0.0904
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 24,
+     "days": 9,
+     "avg": 0.2342,
+     "total": 5.62,
+     "wo": 0.1657,
+     "worst": -2.06,
+     "win": 0.583,
+     "best_share": 0.35
+    },
+    "ok": false,
+    "score": -0.1243
+   },
+   {
+    "pid": "E-geom-t05s1",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> t05s1 (0.5R target / 1R stop)",
+    "delta": {
+     "geom": "t05s1"
+    },
+    "stats": {
+     "n": 22,
+     "days": 9,
+     "avg": 0.1265,
+     "total": 2.78,
+     "wo": 0.0907,
+     "worst": -1.12,
+     "win": 0.773,
+     "best_share": 0.35
+    },
+    "ok": false,
+    "score": -0.307
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry t1s1 -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 22,
+     "days": 9,
+     "avg": 0.1073,
+     "total": 2.36,
+     "wo": 0.0366,
+     "worst": -2.18,
+     "win": 0.636,
+     "best_share": 0.74
+    },
+    "ok": false,
+    "score": -0.3803
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 41,
+     "days": 9,
+     "avg": 0.1422,
+     "total": 5.83,
+     "wo": -0.0023,
+     "worst": -2.58,
+     "win": 0.561,
+     "best_share": 1.01
+    },
+    "ok": false,
+    "score": -0.3843
+   }
+  ],
+  "picks": [],
+  "combo": null
+ },
+ "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short": {
+  "fit_sessions": 23,
+  "fit_first": "2026-11-05",
+  "fit_last": "2026-12-08",
+  "proven": true,
+  "parent_fit": {
+   "n": 32,
+   "days": 5,
+   "avg": 0.7153,
+   "total": 22.89,
+   "wo": 0.1232,
+   "worst": -4.4,
+   "win": 0.656,
+   "best_share": 0.91
+  },
+  "n_configs": 9,
+  "menu": [
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 29,
+     "days": 5,
+     "avg": 0.8997,
+     "total": 26.09,
+     "wo": 0.3581,
+     "worst": -3.39,
+     "win": 0.621,
+     "best_share": 0.78
+    },
+    "ok": true,
+    "score": 0.4193
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 34,
+     "days": 5,
+     "avg": 0.7002,
+     "total": 23.81,
+     "wo": 0.3186,
+     "worst": -3.43,
+     "win": 0.735,
+     "best_share": 0.76
+    },
+    "ok": false,
+    "score": 0.1803
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 36,
+     "days": 5,
+     "avg": 0.6642,
+     "total": 23.91,
+     "wo": 0.1821,
+     "worst": -5.07,
+     "win": 0.639,
+     "best_share": 0.86
+    },
+    "ok": false,
+    "score": 0.0078
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry hold -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 32,
+     "days": 5,
+     "avg": 0.6745,
+     "total": 21.58,
+     "wo": 0.106,
+     "worst": -4.4,
+     "win": 0.719,
+     "best_share": 0.92
+    },
+    "ok": false,
+    "score": -0.058
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 32,
+     "days": 5,
+     "avg": 0.6792,
+     "total": 21.74,
+     "wo": 0.0553,
+     "worst": -1.57,
+     "win": 0.594,
+     "best_share": 0.96
+    },
+    "ok": false,
+    "score": -0.104
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 32,
+     "days": 5,
+     "avg": 0.6566,
+     "total": 21.01,
+     "wo": 0.0438,
+     "worst": -2.11,
+     "win": 0.625,
+     "best_share": 0.96
+    },
+    "ok": false,
+    "score": -0.1381
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry hold -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 32,
+     "days": 5,
+     "avg": 0.4131,
+     "total": 13.22,
+     "wo": 0.0509,
+     "worst": -3.47,
+     "win": 0.75,
+     "best_share": 0.93
+    },
+    "ok": false,
+    "score": -0.3745
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 32,
+     "days": 5,
+     "avg": 0.2724,
+     "total": 8.72,
+     "wo": 0.0471,
+     "worst": -0.93,
+     "win": 0.656,
+     "best_share": 0.91
+    },
+    "ok": false,
+    "score": -0.519
+   }
+  ],
+  "picks": [
+   "E-r-tight"
+  ],
+  "combo": null
+ },
+ "ULT-HV1-etf-late-pop-fade-short-X": {
+  "fit_sessions": 11,
+  "fit_first": "2026-11-20",
+  "fit_last": "2026-12-07",
+  "proven": true,
+  "parent_fit": {
+   "n": 3,
+   "days": 2,
+   "avg": 0.4829,
+   "total": 1.45,
+   "wo": 0.4858,
+   "worst": 0.49,
+   "win": 1.0,
+   "best_share": 0.66
+  },
+  "n_configs": 10,
+  "menu": [
+   {
+    "pid": "E-geom-t05s05",
+    "fam": "E",
+    "txt": "exit geometry t05s1 -> t05s05 (0.5R target / 0.5R stop)",
+    "delta": {
+     "geom": "t05s05"
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.9657,
+     "total": 2.9,
+     "wo": 0.9717,
+     "worst": 0.97,
+     "win": 1.0,
+     "best_share": 0.66
+    },
+    "ok": false,
+    "score": 0.9687
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry t05s1 -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.8856,
+     "total": 2.66,
+     "wo": 0.6663,
+     "worst": 0.67,
+     "win": 1.0,
+     "best_share": 0.75
+    },
+    "ok": false,
+    "score": 0.5832
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry t05s1 -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.8216,
+     "total": 2.46,
+     "wo": 0.6663,
+     "worst": 0.67,
+     "win": 1.0,
+     "best_share": 0.73
+    },
+    "ok": false,
+    "score": 0.5192
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.4863,
+     "total": 1.46,
+     "wo": 0.4887,
+     "worst": 0.49,
+     "win": 1.0,
+     "best_share": 0.67
+    },
+    "ok": false,
+    "score": 0.0063
+   },
+   {
+    "pid": "E-ts-long",
+    "fam": "E",
+    "txt": "time stop 45 -> 67 min",
+    "delta": {
+     "tstop": 67
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.4829,
+     "total": 1.45,
+     "wo": 0.4858,
+     "worst": 0.49,
+     "win": 1.0,
+     "best_share": 0.66
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-refire-off",
+    "fam": "E",
+    "txt": "refire off (first qualifying bar per symbol-day)",
+    "delta": {
+     "refire": false
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.4829,
+     "total": 1.45,
+     "wo": 0.4858,
+     "worst": 0.49,
+     "win": 1.0,
+     "best_share": 0.66
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.4829,
+     "total": 1.45,
+     "wo": 0.4858,
+     "worst": 0.49,
+     "win": 1.0,
+     "best_share": 0.66
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.4786,
+     "total": 1.44,
+     "wo": 0.4823,
+     "worst": 0.48,
+     "win": 1.0,
+     "best_share": 0.66
+    },
+    "ok": false,
+    "score": -0.0078
+   },
+   {
+    "pid": "E-ts-short",
+    "fam": "E",
+    "txt": "time stop 45 -> 30 min",
+    "delta": {
+     "tstop": 30
+    },
+    "stats": {
+     "n": 3,
+     "days": 2,
+     "avg": 0.4294,
+     "total": 1.29,
+     "wo": 0.3256,
+     "worst": 0.33,
+     "win": 1.0,
+     "best_share": 0.75
+    },
+    "ok": false,
+    "score": -0.2137
+   }
+  ],
+  "picks": [],
+  "combo": null
+ },
+ "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short": {
+  "fit_sessions": 7,
+  "fit_first": "2026-12-08",
+  "fit_last": "2026-12-16",
+  "proven": true,
+  "parent_fit": {
+   "n": 5,
+   "days": 2,
+   "avg": 0.1534,
+   "total": 0.77,
+   "wo": -0.0499,
+   "worst": -0.15,
+   "win": 0.8,
+   "best_share": 1.2
+  },
+  "n_configs": 10,
+  "menu": [
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 5,
+     "days": 2,
+     "avg": 0.1534,
+     "total": 0.77,
+     "wo": -0.0499,
+     "worst": -0.15,
+     "win": 0.8,
+     "best_share": 1.2
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 5,
+     "days": 2,
+     "avg": 0.1534,
+     "total": 0.77,
+     "wo": -0.0499,
+     "worst": -0.15,
+     "win": 0.8,
+     "best_share": 1.2
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 5,
+     "days": 2,
+     "avg": 0.0305,
+     "total": 0.15,
+     "wo": -0.0394,
+     "worst": -0.08,
+     "win": 0.6,
+     "best_share": 1.52
+    },
+    "ok": false,
+    "score": -0.1124
+   },
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 5,
+     "days": 2,
+     "avg": 0.0113,
+     "total": 0.06,
+     "wo": -0.0499,
+     "worst": -0.15,
+     "win": 0.6,
+     "best_share": 3.65
+    },
+    "ok": false,
+    "score": -0.1421
+   },
+   {
+    "pid": "E-geom-t05s05",
+    "fam": "E",
+    "txt": "exit geometry t05s1 -> t05s05 (0.5R target / 0.5R stop)",
+    "delta": {
+     "geom": "t05s05"
+    },
+    "stats": {
+     "n": 2,
+     "days": 1,
+     "avg": -0.0945,
+     "total": -0.19,
+     "wo": null,
+     "worst": -0.19,
+     "win": 0.5,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.2479
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 4,
+     "days": 2,
+     "avg": 0.0694,
+     "total": 0.28,
+     "wo": -0.3091,
+     "worst": -0.62,
+     "win": 0.75,
+     "best_share": 3.23
+    },
+    "ok": false,
+    "score": -0.3432
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry t05s1 -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 5,
+     "days": 2,
+     "avg": -0.2436,
+     "total": -1.22,
+     "wo": -0.3943,
+     "worst": -1.18,
+     "win": 0.4,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.7414
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 5,
+     "days": 2,
+     "avg": -0.2241,
+     "total": -1.12,
+     "wo": -0.5557,
+     "worst": -1.67,
+     "win": 0.6,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.8833
+   },
+   {
+    "pid": "E-geom-holdtr",
+    "fam": "E",
+    "txt": "exit geometry t05s1 -> holdtr (1R stop, no target, 1R trail once +1R)",
+    "delta": {
+     "geom": "holdtr"
+    },
+    "stats": {
+     "n": 5,
+     "days": 2,
+     "avg": -0.4361,
+     "total": -2.18,
+     "wo": -0.7152,
+     "worst": -2.15,
+     "win": 0.2,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -1.2548
+   }
+  ],
+  "picks": [],
+  "combo": null
+ },
+ "LD7-ns1-idxturn-holdtr-long": {
+  "fit_sessions": 20,
+  "fit_first": "2026-10-27",
+  "fit_last": "2026-11-23",
+  "proven": true,
+  "parent_fit": {
+   "n": 13,
+   "days": 7,
+   "avg": -0.1864,
+   "total": -2.42,
+   "wo": -0.3058,
+   "worst": -2.04,
+   "win": 0.385,
+   "best_share": null
+  },
+  "n_configs": 11,
+  "menu": [
+   {
+    "pid": "E-ts60",
+    "fam": "E",
+    "txt": "time stop: out at entry + 60 min",
+    "delta": {
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": 0.1006,
+     "total": 1.31,
+     "wo": -0.0557,
+     "worst": -1.03,
+     "win": 0.462,
+     "best_share": 1.51
+    },
+    "ok": true,
+    "score": 0.5371
+   },
+   {
+    "pid": "E-ts30np",
+    "fam": "E",
+    "txt": "no-progress exit: out at entry + 30 min unless it has reached +0.5R",
+    "delta": {
+     "tstop": 30,
+     "tstop_r": 0.5
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": 0.0347,
+     "total": 0.45,
+     "wo": -0.0662,
+     "worst": -1.14,
+     "win": 0.462,
+     "best_share": 2.76
+    },
+    "ok": true,
+    "score": 0.4607
+   },
+   {
+    "pid": "E-geom-hold",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> hold (1R stop, no target)",
+    "delta": {
+     "geom": "hold"
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": 0.0273,
+     "total": 0.36,
+     "wo": -0.3308,
+     "worst": -2.04,
+     "win": 0.385,
+     "best_share": 8.45
+    },
+    "ok": false,
+    "score": 0.1887
+   },
+   {
+    "pid": "E-r-tight",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "delta": {
+     "r_frac": 0.2
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": -0.089,
+     "total": -1.16,
+     "wo": -0.2515,
+     "worst": -2.05,
+     "win": 0.462,
+     "best_share": null
+    },
+    "ok": true,
+    "score": 0.1517
+   },
+   {
+    "pid": "E-trail-tight",
+    "fam": "E",
+    "txt": "trail 1R -> 0.75R behind the best once +1R (trail_r 0.75)",
+    "delta": {
+     "trail": [
+      1.0,
+      0.75
+     ]
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": -0.1267,
+     "total": -1.65,
+     "wo": -0.2654,
+     "worst": -2.04,
+     "win": 0.385,
+     "best_share": null
+    },
+    "ok": true,
+    "score": 0.1001
+   },
+   {
+    "pid": "E-spyx",
+    "fam": "E",
+    "txt": "SPY exit: out when SPY moves 0.3% against the lot",
+    "delta": {
+     "spy_exit": 0.3
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": -0.2003,
+     "total": -2.6,
+     "wo": -0.2759,
+     "worst": -1.14,
+     "win": 0.231,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.016
+   },
+   {
+    "pid": "E-refire-on",
+    "fam": "E",
+    "txt": "refire on, 30-min cooldown (6 bars) - parent avg R > 0",
+    "delta": {
+     "refire": true,
+     "cooldown": 6
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": -0.1864,
+     "total": -2.42,
+     "wo": -0.3058,
+     "worst": -2.04,
+     "win": 0.385,
+     "best_share": null
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "E-r-wide",
+    "fam": "E",
+    "txt": "R unit 0.25 -> 0.3125 x daily ATR (stop and target x1.25)",
+    "delta": {
+     "r_frac": 0.3125
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": -0.2849,
+     "total": -3.7,
+     "wo": -0.3779,
+     "worst": -2.03,
+     "win": 0.385,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1706
+   },
+   {
+    "pid": "E-geom-t1s1",
+    "fam": "E",
+    "txt": "exit geometry holdtr -> t1s1 (1R target / 1R stop)",
+    "delta": {
+     "geom": "t1s1"
+    },
+    "stats": {
+     "n": 13,
+     "days": 7,
+     "avg": -0.2853,
+     "total": -3.71,
+     "wo": -0.3913,
+     "worst": -2.04,
+     "win": 0.385,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.1844
+   }
+  ],
+  "picks": [
+   "E-ts60",
+   "E-r-tight"
+  ],
+  "combo": {
+   "pids": [
+    "E-ts60",
+    "E-r-tight"
+   ],
+   "spec": {
+    "parent": "LD7-ns1-idxturn-holdtr-long",
+    "tstop": 60,
+    "tstop_r": 99.0,
+    "r_frac": 0.2
+   },
+   "stats": {
+    "n": 13,
+    "days": 7,
+    "avg": 0.1809,
+    "total": 2.35,
+    "wo": -0.0099,
+    "worst": -1.11,
+    "win": 0.538,
+    "best_share": 1.05
+   }
+  }
+ }
+}

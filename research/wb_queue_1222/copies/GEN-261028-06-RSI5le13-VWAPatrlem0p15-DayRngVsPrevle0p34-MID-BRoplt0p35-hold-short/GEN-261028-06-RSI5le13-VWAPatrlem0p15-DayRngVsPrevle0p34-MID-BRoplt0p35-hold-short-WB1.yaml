@@ -1,0 +1,32 @@
+# Workbench variant stub (research only). NOT an account config: no account loads this file.
+# Parent GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short; one change: r_atr_frac 0.25 -> 0.2. Educational only - not financial advice.
+strategies:
+  GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short-WB1:
+    enabled: false
+    benched:
+      from: '2026-11-18'
+      until: '2026-11-24'
+      away: graveyard
+      reason: GY-BENCH guest in the Graveyard; back here 2026-11-25
+    type: lab
+    module: research/wb_queue_1222/copies/GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short/modules/GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short-WB1.py
+    context:
+    - breadth_open
+    min_adv: 150000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - workbench
+    - parent:GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short
+    r_atr_frac: 0.2
+    workbench:
+      parent: GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short
+      round: WB-QUEUE-1222
+      parts:
+      - r_atr_frac 0.25 -> 0.2
+      date: '2026-12-22'
+      display_name: "Generated: Midday Oversold Short (quiet day) \u2014 WB1: R unit\
+        \ 0.25 -> 0.20 x daily ATR (stop and target x0.8)"
