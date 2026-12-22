@@ -85,3 +85,18 @@ BEFORE scoring, in a separate module (`setups2.py`). The same fit/check split, c
   fit day-t ≥ 4.0 (≈ Bonferroni 5% across 3,600), top 10 by fit t. CHECK scored once for those cells, both as a pure
   time exit and in the full engine with a 1-ATR stop (R defined). Verdict rules as above.
 - Grand total across rounds: 84 hand-built setups (154 configs) + the screen (3,600 configs).
+
+## Addendum: v2 bug-fix rerun (2026-12-22; the fixes below were chosen from the skeptic audit and coded before the v2 rerun, but this text was written just after it)
+The independent audit found engine/data bugs (not rule changes). All 84 setups, the screen and the map were re-run
+with the same rules, configs, selection and verdict criteria; v1 numbers are kept in `results/v1_before_bugfix/`.
+1. Entry-bar gap-through: when the entry bar's open is already beyond the stop (or target), exit at that open (v1
+   booked a fill at the stop price = a free profit).
+2. First session after the locked block (2025-03-03): no prior close / gap / prior-day return (v1 used 2024-10-31).
+3. Half days: v1 kept them (Alpaca bars in the 13:00–16:00 clock window are after-hours prints). Dropped when SPY's
+   13:05–15:59 mean minute volume is < 40% of its 09:30–12:59 mean (the 9 known half days score 0.05–0.38; lowest regular
+   day 0.45). PREREG's "half days dropped" intent is now actually met.
+4. No entry on a bar with no trades (halts / missing minutes are forward-filled in the panel); a session counts as
+   traded for a symbol only if it has a real 09:30 bar.
+5. 20-day averages (volume, relative volume) need 20 real prior sessions (no zero-filled pre-listing days).
+The pre-registered verdict metric (t of the per-day mean) is unchanged; the report also shows the t of daily P&L
+(day-sum t), which the audit showed is the right metric for multi-trade-per-day setups (r09).

@@ -33,11 +33,16 @@ class Panel:
             self.dopen = o[:, :, 0]; self.dclose = c[:, :, -1]
             self.dhigh = np.nanmax(h, 2); self.dlow = np.nanmin(l, 2); self.dvol = v.sum(2)
             self.pclose = shift(self.dclose, 1)            # prior RTH close
+            # v2 fix: the first session after the locked block has no real prior session -> no prior close / gap
+            lockgap = np.where((self.dates[1:] - self.dates[:-1]) > pd.Timedelta(days=20))[0] + 1
+            self.pclose[:, lockgap] = np.nan
             self.gap = self.dopen / self.pclose - 1
             tr = np.fmax(self.dhigh, self.pclose) - np.fmin(self.dlow, self.pclose)
             self.atr = shift(rolling_mean(tr, 14), 1)       # prior-day ATR(14), known at the open
             self.atrp = self.atr / self.pclose
-            self.advol = shift(rolling_mean(self.dvol, 20), 1)
+            # v2 fix: 20-day windows need 20 real (traded) sessions; no zero-filled pre-listing days
+            ntr = shift(rolling_mean(self.traded.astype(float), 20), 1)
+            self.advol = np.where(ntr > 0.999, shift(rolling_mean(self.dvol, 20), 1), np.nan)
             self.dret = self.dclose / self.pclose - 1
             tp = (h + l + c) / 3
             self.cumv = np.cumsum(v, 2)
@@ -52,6 +57,7 @@ class Panel:
             for d in range(20, self.nd):
                 a[:, d] = (prev[:, d] - prev[:, d - 20]) / 20.0
             self.avgcumv = a.astype(np.float32)
+            self.avgcumv[~(ntr > 0.999)] = np.nan
         spy = self.idx.get("SPY")
         if spy is not None:
             r = self.dclose[spy] / self.dopen[spy] - 1   # SPY open->close, for the up/flat/down split (descriptive only)
@@ -96,23 +102,23 @@ def _sim(o, h, l, c, sym, day, em, side, stop, target, xm, out_px, out_min, out_
         for t in range(e, xm[i] + 1):
             if sd == 1:
                 if not np.isnan(st):
-                    if t > e and o[s, d, t] <= st:
+                    if o[s, d, t] <= st:
                         out_px[i] = o[s, d, t]; out_min[i] = t; out_kind[i] = 1; done = True; break
                     if l[s, d, t] <= st:
                         out_px[i] = st; out_min[i] = t; out_kind[i] = 1; done = True; break
                 if not np.isnan(tg):
-                    if t > e and o[s, d, t] >= tg:
+                    if o[s, d, t] >= tg:
                         out_px[i] = o[s, d, t]; out_min[i] = t; out_kind[i] = 2; done = True; break
                     if h[s, d, t] >= tg:
                         out_px[i] = tg; out_min[i] = t; out_kind[i] = 2; done = True; break
             else:
                 if not np.isnan(st):
-                    if t > e and o[s, d, t] >= st:
+                    if o[s, d, t] >= st:
                         out_px[i] = o[s, d, t]; out_min[i] = t; out_kind[i] = 1; done = True; break
                     if h[s, d, t] >= st:
                         out_px[i] = st; out_min[i] = t; out_kind[i] = 1; done = True; break
                 if not np.isnan(tg):
-                    if t > e and o[s, d, t] <= tg:
+                    if o[s, d, t] <= tg:
                         out_px[i] = o[s, d, t]; out_min[i] = t; out_kind[i] = 2; done = True; break
                     if l[s, d, t] <= tg:
                         out_px[i] = tg; out_min[i] = t; out_kind[i] = 2; done = True; break
@@ -121,6 +127,8 @@ def _sim(o, h, l, c, sym, day, em, side, stop, target, xm, out_px, out_min, out_
 
 def simulate(P, tr):
     tr = tr.copy()
+    real = P.v[tr.sym.values, tr.day.values, tr.entry_min.values] > 0      # v2 fix: no fills on halted / missing bars
+    tr = tr[real & P.traded[tr.sym.values, tr.day.values]].reset_index(drop=True)
     n = len(tr)
     px = np.zeros(n); mn = np.zeros(n, np.int32); kd = np.zeros(n, np.int8); ep = np.zeros(n)
     if n:

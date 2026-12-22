@@ -47,10 +47,10 @@ def run_python(df):
             if pos:
                 stop = (orh + orl) / 2; hit = None
                 if pos == 1:
-                    if i > eb and o[i] <= stop: hit = o[i]
+                    if o[i] <= stop: hit = o[i]
                     elif l[i] <= stop: hit = stop
                 else:
-                    if i > eb and o[i] >= stop: hit = o[i]
+                    if o[i] >= stop: hit = o[i]
                     elif h[i] >= stop: hit = stop
                 if hit is None and m[i] == EOD: hit = c[i]
                 if hit is not None:
@@ -92,7 +92,7 @@ def run_vectorbt(df):
         ex = g.m.values == EOD
         mid = (gh + gl) / 2
         sl = np.where(le, np.abs(g.open.values - mid) / g.open.values, np.where(se, np.abs(g.open.values - mid) / g.open.values, np.nan))
-        pf = vbt.Portfolio.from_signals(close=g.close, open=g.open, high=g.high, low=g.low, price=g.open, entries=pd.Series(le), exits=pd.Series(ex),
+        pf = vbt.Portfolio.from_signals(close=g.close, open=g.open, high=g.high, low=g.low, price=pd.Series(np.where(ex, g.close.values, g.open.values)), entries=pd.Series(le), exits=pd.Series(ex),
                                         short_entries=pd.Series(se), short_exits=pd.Series(ex), sl_stop=pd.Series(sl), size=1.0, fees=0.0, freq="1min")
         t = pf.trades.records_readable
         side = np.where(t["Direction"] == "Long", 1, -1)
@@ -117,10 +117,10 @@ def run_backtrader(df):
                     stop = (st["orh"] + st["orl"]) / 2; p = st["pos"]; hit = None
                     first_bar = d.open[0] == st["ep"] and st.get("eb") == m
                     if p == 1:
-                        if not first_bar and d.open[0] <= stop: hit = d.open[0]
+                        if d.open[0] <= stop: hit = d.open[0]
                         elif d.low[0] <= stop: hit = stop
                     else:
-                        if not first_bar and d.open[0] >= stop: hit = d.open[0]
+                        if d.open[0] >= stop: hit = d.open[0]
                         elif d.high[0] >= stop: hit = stop
                     if hit is None and m == EOD: hit = d.close[0]
                     if hit is not None: out.append((d._name, day, p, p * (hit / st["ep"] - 1))); st["pos"] = 0

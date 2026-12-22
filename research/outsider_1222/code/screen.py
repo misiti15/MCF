@@ -77,5 +77,21 @@ def main():
         print(name, "side", r.side, f"fit n={r.fit_n} bp={r.fit_avg_bp:.2f} t={r.fit_day_t:.2f} | chk(time-exit) n={len(q)} bp={res[-1]['chk_avg_bp_timeexit']:.2f} t={t:.2f} | engine chk bp={cc.get('avg_bp', np.nan):.2f} t={cc.get('day_t', np.nan):.2f}")
     pd.DataFrame(res).to_csv(f"{OUT}/summary_screen.csv", index=False, float_format="%.4f")
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not os.environ.get("EXPLORE"):
     main()
+
+def explore(top=10):
+    """EXPLORATORY, outside the pre-registered gate (no cell reached fit t >= 4): check-period result of the 10 cells with the
+    highest fit t, to see whether fit ranking carries over at all. Not a verdict."""
+    P = E.Panel(); F = frame(P); S = pd.read_csv(f"{OUT}/screen_fit_cells.csv").head(top)
+    chk = (F.date >= panel.CHECK[0]) & (F.date <= panel.CHECK[1]); keys = ["T", "g", "rv", "mv", "vw", "sp"]; res = []
+    for _, r in S.iterrows():
+        q = F[chk]
+        for kk in keys: q = q[q[kk] == r[kk]]
+        net = r.side * q.ret.values - (q.cl.values if r.side > 0 else q.cs.values)
+        nd, t = daystats(net, q.date) if len(q) > 2 else (len(q), np.nan)
+        res.append(dict(**r.to_dict(), chk_n=len(q), chk_days=nd, chk_avg_bp=net.mean() * 1e4 if len(q) else np.nan, chk_day_t=t))
+    out = pd.DataFrame(res); out.to_csv(f"{OUT}/screen_exploratory_top10.csv", index=False, float_format="%.3f"); print(out.round(2).to_string())
+
+if __name__ == "__main__" and os.environ.get("EXPLORE"):
+    explore()

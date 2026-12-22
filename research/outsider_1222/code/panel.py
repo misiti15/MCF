@@ -12,9 +12,14 @@ def calendar():
     """Trading days = days SPY has >= 300 RTH minutes (half days dropped, see PREREG)."""
     global _cal
     if _cal is None:
-        df = pd.read_parquet(f"{DATA}/m1/SPY.parquet", columns=["ts"])
-        c = df.ts.dt.normalize().value_counts()
-        d = c[c >= 300].index.sort_values()
+        df = pd.read_parquet(f"{DATA}/m1/SPY.parquet", columns=["ts", "volume"])
+        day = df.ts.dt.normalize(); m = df.ts.dt.hour * 60 + df.ts.dt.minute
+        c = day.value_counts()
+        # v2 fix: half days (13:00 close) keep after-hours prints in the 13:00-15:59 clock window -> detect by volume:
+        # SPY's mean 1-min volume 13:05-15:59 below 40% of its 09:30-12:59 mean = early close, dropped (the 9 known half days score 0.05-0.38; the lowest regular day 0.45).
+        am = df[m < 780].groupby(day[m < 780]).volume.mean(); pm = df[m >= 785].groupby(day[m >= 785]).volume.mean()
+        half = (pm / am.reindex(pm.index)) < 0.40
+        d = c[c >= 300].index.difference(half[half].index).sort_values()
         d = d[~((d >= LOCK[0]) & (d <= LOCK[1]))]
         d = d[(d >= FIT[0]) & (d <= CHECK[1])]
         _cal = pd.DatetimeIndex(d)
@@ -34,7 +39,7 @@ def build(sym):
     for k, col in zip(["o", "h", "l", "c", "vw"], ["open", "high", "low", "close", "vwap"]):
         arr[k][di[ok], m[ok]] = df[col].values[ok]
     v[di[ok], m[ok]] = df.volume.values[ok]
-    traded = np.zeros(nd, bool); traded[np.unique(di[ok])] = True
+    traded = np.zeros(nd, bool); traded[np.unique(di[ok & (m == 0)])] = True   # v2 fix: needs a real 09:30 bar
     # forward fill within day for missing minutes; leading gaps filled with first open
     c = arr["c"]
     for d in np.where(traded)[0]:
