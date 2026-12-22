@@ -1,0 +1,203 @@
+{
+ "NM1-cwt09-g10-vwaploss-short": {
+  "fit_last": "2026-11-19",
+  "proven": true,
+  "parent_fit": {
+   "n": 22,
+   "days": 9,
+   "avg": 0.2879,
+   "total": 6.33,
+   "wo": 0.2363,
+   "worst": -2.33,
+   "win": 0.636,
+   "best_share": 0.37
+  },
+  "n_configs": 10,
+  "copies": []
+ },
+ "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short": {
+  "fit_last": "2026-12-08",
+  "proven": true,
+  "parent_fit": {
+   "n": 32,
+   "days": 5,
+   "avg": 0.7153,
+   "total": 22.89,
+   "wo": 0.1232,
+   "worst": -4.4,
+   "win": 0.656,
+   "best_share": 0.91
+  },
+  "n_configs": 9,
+  "copies": [
+   {
+    "id": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short-WB1",
+    "pid": "E-r-tight",
+    "text": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "mechanism": [
+     "winners show small adverse excursion and react quickly, so a 20% tighter R unit raises R per lot without more stop-outs"
+    ],
+    "display_name": "Generated: Midday Oversold Short (quiet day) \u2014 WB1: R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "spec": {
+     "parent": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "r_frac": 0.2
+    },
+    "parts": [
+     "r_atr_frac 0.25 -> 0.2"
+    ],
+    "module": "research/wb_queue_1222/copies/GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short/modules/GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short-WB1.py",
+    "config": "research/wb_queue_1222/copies/GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short/GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short-WB1.yaml",
+    "fit": {
+     "n": 29,
+     "days": 5,
+     "avg": 0.8997,
+     "total": 26.09,
+     "wo": 0.3581,
+     "worst": -3.39,
+     "win": 0.621,
+     "best_share": 0.78
+    }
+   }
+  ]
+ },
+ "ULT-HV1-etf-late-pop-fade-short-X": {
+  "fit_last": "2026-12-07",
+  "proven": true,
+  "parent_fit": {
+   "n": 3,
+   "days": 2,
+   "avg": 0.4829,
+   "total": 1.45,
+   "wo": 0.4858,
+   "worst": 0.49,
+   "win": 1.0,
+   "best_share": 0.66
+  },
+  "n_configs": 10,
+  "copies": []
+ },
+ "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short": {
+  "fit_last": "2026-12-16",
+  "proven": true,
+  "parent_fit": {
+   "n": 5,
+   "days": 2,
+   "avg": 0.1534,
+   "total": 0.77,
+   "wo": -0.0499,
+   "worst": -0.15,
+   "win": 0.8,
+   "best_share": 1.2
+  },
+  "n_configs": 10,
+  "copies": []
+ },
+ "LD7-ns1-idxturn-holdtr-long": {
+  "fit_last": "2026-11-23",
+  "proven": true,
+  "parent_fit": {
+   "n": 13,
+   "days": 7,
+   "avg": -0.1864,
+   "total": -2.42,
+   "wo": -0.3058,
+   "worst": -2.04,
+   "win": 0.385,
+   "best_share": null
+  },
+  "n_configs": 11,
+  "copies": [
+   {
+    "id": "LD7-ns1-idxturn-holdtr-long-WB1",
+    "pid": "E-ts60",
+    "text": "time stop: out at entry + 60 min",
+    "mechanism": [
+     "the edge decays after the first hour (signal information is used up); stale lots drift to costs"
+    ],
+    "display_name": "* Oversold Pop after an SPY Dip-Turn (trailing) (near-miss) \u2014 WB1: time stop: out at entry + 60 min",
+    "spec": {
+     "parent": "LD7-ns1-idxturn-holdtr-long",
+     "tstop": 60,
+     "tstop_r": 99.0
+    },
+    "parts": [
+     "time_stop_min -> 60",
+     "time_stop_min_r -> 99.0"
+    ],
+    "module": "research/wb_queue_1222/copies/LD7-ns1-idxturn-holdtr-long/modules/LD7-ns1-idxturn-holdtr-long-WB1.py",
+    "config": "research/wb_queue_1222/copies/LD7-ns1-idxturn-holdtr-long/LD7-ns1-idxturn-holdtr-long-WB1.yaml",
+    "fit": {
+     "n": 13,
+     "days": 7,
+     "avg": 0.1006,
+     "total": 1.31,
+     "wo": -0.0557,
+     "worst": -1.03,
+     "win": 0.462,
+     "best_share": 1.51
+    }
+   },
+   {
+    "id": "LD7-ns1-idxturn-holdtr-long-WB2",
+    "pid": "E-r-tight",
+    "text": "R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "mechanism": [
+     "winners show small adverse excursion and react quickly, so a 20% tighter R unit raises R per lot without more stop-outs"
+    ],
+    "display_name": "* Oversold Pop after an SPY Dip-Turn (trailing) (near-miss) \u2014 WB2: R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "spec": {
+     "parent": "LD7-ns1-idxturn-holdtr-long",
+     "r_frac": 0.2
+    },
+    "parts": [
+     "r_atr_frac 0.25 -> 0.2"
+    ],
+    "module": "research/wb_queue_1222/copies/LD7-ns1-idxturn-holdtr-long/modules/LD7-ns1-idxturn-holdtr-long-WB2.py",
+    "config": "research/wb_queue_1222/copies/LD7-ns1-idxturn-holdtr-long/LD7-ns1-idxturn-holdtr-long-WB2.yaml",
+    "fit": {
+     "n": 13,
+     "days": 7,
+     "avg": -0.089,
+     "total": -1.16,
+     "wo": -0.2515,
+     "worst": -2.05,
+     "win": 0.462,
+     "best_share": null
+    }
+   },
+   {
+    "id": "LD7-ns1-idxturn-holdtr-long-WB3",
+    "pid": "E-ts60+E-r-tight",
+    "text": "time stop: out at entry + 60 min + R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "mechanism": [
+     "the edge decays after the first hour (signal information is used up); stale lots drift to costs",
+     "winners show small adverse excursion and react quickly, so a 20% tighter R unit raises R per lot without more stop-outs"
+    ],
+    "display_name": "* Oversold Pop after an SPY Dip-Turn (trailing) (near-miss) \u2014 WB3: time stop: out at entry + 60 min + R unit 0.25 -> 0.20 x daily ATR (stop and target x0.8)",
+    "spec": {
+     "parent": "LD7-ns1-idxturn-holdtr-long",
+     "tstop": 60,
+     "tstop_r": 99.0,
+     "r_frac": 0.2
+    },
+    "parts": [
+     "time_stop_min -> 60",
+     "time_stop_min_r -> 99.0",
+     "r_atr_frac 0.25 -> 0.2"
+    ],
+    "module": "research/wb_queue_1222/copies/LD7-ns1-idxturn-holdtr-long/modules/LD7-ns1-idxturn-holdtr-long-WB3.py",
+    "config": "research/wb_queue_1222/copies/LD7-ns1-idxturn-holdtr-long/LD7-ns1-idxturn-holdtr-long-WB3.yaml",
+    "fit": {
+     "n": 13,
+     "days": 7,
+     "avg": 0.1809,
+     "total": 2.35,
+     "wo": -0.0099,
+     "worst": -1.11,
+     "win": 0.538,
+     "best_share": 1.05
+    }
+   }
+  ]
+ }
+}
