@@ -3493,8 +3493,8 @@
   ],
   "why": "Owner 12-04: empty seats mean less testing; one skip out of 1-3 signals is noise, not a lack of opportunity.",
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/owner_inbox/2026-12-21.md",
-  "status": "open",
-  "answered": null
+  "status": "answered",
+  "answered": "YES (owner in chat 2026-12-22 10:05 ET): per-setup 5% skip test counts only setups with >= 10 signals in the 5-session window; applied to the daily seat-fill task from tonight"
  },
  {
   "code": "FWD-1221",
@@ -3508,7 +3508,56 @@
   ],
   "why": "A frozen forward rule should close by its own score, not by eye.",
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/owner_inbox/2026-12-21.md",
-  "status": "open",
-  "answered": null
+  "status": "answered",
+  "answered": "YES (owner in chat 2026-12-22 13:37 ET, \"start all five sessions\"): score once; session MCF: score dip-day forward log"
+ },
+ {
+  "code": "SEATS-30",
+  "title": "Raise the per-account cap from 25 to 30 setups?",
+  "what": "Testing A-H cap 25 -> 30 (seat-fill setting).",
+  "recommend": "Hold at 25: ~54 seats under the 25 cap are still empty, so 30 adds nothing yet; ask again when accounts near 25.",
+  "numbers": "Account-wide skips 0.16%-1.01% of signals (line 5%); ~54 empty seats (seat fill 12-21).",
+  "why": "SEATS-30 was due after a week of room skips under 5%.",
+  "link": "https://claude.ai/artifact/RecunLxyXN8PsscGpDvkZX",
+  "status": "answered",
+  "answered": "HOLD at 25 (owner in chat 2026-12-22 13:25 ET); re-ask when accounts near 25"
+ },
+ {
+  "code": "RANK-BIAS",
+  "title": "MCF rank leans short (longs start from a flat -0.15 guess)",
+  "what": "Keep the rank as is, or give long setups their own backtest starting guess.",
+  "recommend": "Keep: owner 12-22 said 100% shorts is fine if they earn it; live data takes over as trades accrue.",
+  "numbers": "MCF rank top 15: 15 short / 0 long; proven winners 6 short / 2 long.",
+  "why": "Skeptic run 113 flagged the lean (possible SRCV1 tension).",
+  "link": "https://claude.ai/artifact/RecunLxyXN8PsscGpDvkZX",
+  "status": "answered",
+  "answered": "KEEP as is (owner in chat 2026-12-22 13:25 ET)"
+ },
+ {
+  "code": "UPSHORT-HEDGE",
+  "title": "Up-day shorts: try the news-drop short paired with a sector-ETF long",
+  "what": "Research-only round 3 (owner override of the rule 26 hedge guardrail).",
+  "recommend": "Run it; result card on the Board.",
+  "numbers": "Rounds 1-2: 38 configs, none positive; prior-day-drop short beats random by +0.03 to +0.05R (best t 2.52).",
+  "why": "Owner goal 12-22: shorts that profit on up days.",
+  "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/bdi/upshort_1222r2/NOTES.md",
+  "status": "answered",
+  "answered": "YES (owner in chat 2026-12-22 ~10:35 ET): try the hedge pair, research only"
+ },
+ {
+  "code": "DECAY-SHRINK",
+  "title": "Young live records fade: the C3-BAR2 shrink (k=150, prior -0.10) trusts them too much",
+  "what": "Report-only study DECAY-1222. Reply KEEP-RERUN (keep the formula, re-run ~01-06 on three post-ARENA cutoffs), HARDER-500 (k=500, prior -0.10) or POSTFIT (k=530, prior 0). Changing the shrink is a rule-23 / protected-type change and needs your yes.",
+  "recommend": "KEEP-RERUN: keep the formula for now (promotions are on hold), read young records at about a quarter of face value, settle k and the prior on ~01-06 with post-ARENA data",
+  "numbers": [
+   "Pre-ARENA: past avg R vs next 15 sessions slope -0.06 (95% -0.21..+0.09), 540 cases, 175 setups; best fit = ignore the record (k infinite, prior -0.095)",
+   "Good-looking setups at a cutoff: +0.24R -> -0.05R, 40% stayed positive; ~80% of the drop is inside each day type",
+   "Post-ARENA (2 cutoffs, added after scoring): slope +0.28 (SE 0.14), fitted k ~530 (80%: 120-1,650), prior ~0.0; good-looking +0.24 -> +0.18R",
+   "Today's top 10 now +0.20..+0.72R avg; predicted about -0.10R (pre-ARENA fit) or +0.01..+0.10R (post-ARENA fit)"
+  ],
+  "why": "Owner 12-22: old Primary six went +0.22 -> -0.09R; calibrate how hard to shrink young records.",
+  "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/decay_1222/NOTES.md",
+  "status": "answered",
+  "answered": "KEEP-RERUN (owner in chat 2026-12-22 12:24 ET): formula unchanged; re-run on the 11-27/12-04/12-11 cutoffs after the 01-06 close (scheduled)"
  }
 ]
