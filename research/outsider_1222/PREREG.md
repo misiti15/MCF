@@ -75,3 +75,13 @@ BEFORE scoring, in a separate module (`setups2.py`). The same fit/check split, c
 - New informational column (does not change any verdict): `day_sum_t` = t-stat of the per-day SUM of trade returns
   (the P&L view when a setup takes several trades a day), next to the pre-registered `day_t` (t of the per-day mean).
 - Grand total across rounds: 84 setups, 154 configs.
+
+## Addendum: round 4 — systematic condition screen (written 2026-12-22, BEFORE the screen was run)
+- `code/screen.py`. At 10:00, 11:00, 13:00 and 14:30 every liquid symbol-day falls in one cell of a 5×3×5×2×3 grid:
+  gap (≤−3%, −3..−1%, −1..+1%, +1..+3%, ≥+3%) × relative volume (<1, 1–2, ≥2) × move since the open in ATR units
+  (≤−1, −1..−0.3, −0.3..+0.3, +0.3..+1, ≥+1) × above/below VWAP × SPY move since the open (≤−0.3%, between, ≥+0.3%).
+  Trade = decision bar OPEN → 15:55 bar CLOSE, costs per PREREG; the direction of each cell is the sign of its FIT mean.
+- Up to 1,800 cells × 2 directions = **3,600 configs** counted. Selection on FIT only: ≥ 150 trades, ≥ 100 days,
+  fit day-t ≥ 4.0 (≈ Bonferroni 5% across 3,600), top 10 by fit t. CHECK scored once for those cells, both as a pure
+  time exit and in the full engine with a 1-ATR stop (R defined). Verdict rules as above.
+- Grand total across rounds: 84 hand-built setups (154 configs) + the screen (3,600 configs).
