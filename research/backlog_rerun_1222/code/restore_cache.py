@@ -52,12 +52,34 @@ def bucket(syms):
     return pd.concat(orows) if orows else pd.DataFrame()
 
 
+def or_from_cache(sym):
+    g = pd.read_parquet(OUT / f"{sym}.parquet")
+    m = g.index.hour * 60 + g.index.minute
+    o = g[m < 590]
+    mm = m[m < 590]
+    d = pd.Series(o.index.strftime("%Y-%m-%d"), index=o.index)
+    gg = o.groupby(d.to_numpy())
+    r = pd.DataFrame({"open930": gg.open.first(), "or20_h": gg.high.max(), "or20_l": gg.low.min(), "or20_v": gg.volume.sum(),
+                      "or5_h": o[mm < 575].groupby(d[mm < 575].to_numpy()).high.max(),
+                      "or5_l": o[mm < 575].groupby(d[mm < 575].to_numpy()).low.min(),
+                      "or15_h": o[mm < 585].groupby(d[mm < 585].to_numpy()).high.max(),
+                      "or15_l": o[mm < 585].groupby(d[mm < 585].to_numpy()).low.min()})
+    r.index.name = "date"
+    r = r.reset_index(); r.insert(0, "symbol", sym)
+    return r
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); ORT.mkdir(parents=True, exist_ok=True)
-    nb = 8
-    bks = [SYMS[i::nb] for i in range(nb)]
-    with Pool(3) as pool:
-        ors = pool.map(bucket, bks)
+    # resumable: symbols whose cache file exists are skipped (a first run with 3 workers x 8 buckets ran out of memory)
+    todo = [s for s in SYMS if not (OUT / f"{s.replace('/', '_')}.parquet").exists()]
+    nb = max(1, len(todo) // 30)
+    bks = [todo[i::nb] for i in range(nb)]
+    with Pool(2) as pool:
+        pool.map(bucket, bks)
+    done = sorted(p.stem for p in OUT.glob("*.parquet"))
+    with Pool(4) as pool:
+        ors = pool.map(or_from_cache, done)
     o = pd.concat(ors, ignore_index=True)
     assert not o.date.between(*LOCK).any()
     o.to_parquet(ORT / "opening_range.parquet", index=False)
