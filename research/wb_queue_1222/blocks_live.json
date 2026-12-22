@@ -1,0 +1,269 @@
+{
+ "NM1-cwt09-g10-vwaploss-short": {
+  "account": "explore1",
+  "enabled_in": [
+   "explore1"
+  ],
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/swarm1017/final/modules/NM1-cwt09-g10-vwaploss-fodn-slopeup-short.py",
+   "min_adv": 1000000,
+   "window": [
+    1030,
+    1500
+   ],
+   "scale_out_r": null,
+   "tags": [
+    "near-miss",
+    "swarm1017",
+    "forward-observation"
+   ]
+  }
+ },
+ "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short": {
+  "account": "testingd",
+  "enabled_in": [
+   "testingd"
+  ],
+  "block": {
+   "enabled": true,
+   "benched": {
+    "from": "2026-11-18",
+    "until": "2026-11-24",
+    "away": "graveyard",
+    "reason": "GY-BENCH guest in the Graveyard; back here 2026-11-25"
+   },
+   "type": "lab",
+   "module": "research/generator/modules/GEN-261028-06-rsi5-lo-mid-short.py",
+   "context": [
+    "breadth_open"
+   ],
+   "min_adv": 150000000,
+   "window": [
+    1100,
+    1300
+   ],
+   "refire": false,
+   "scale_out_r": null,
+   "tags": [
+    "generated",
+    "gen-2026-10-28"
+   ],
+   "gen": {
+    "date": "2026-10-28",
+    "spec": {
+     "side": "short",
+     "window": "MID",
+     "geom": "hold",
+     "min_adv": 150000000.0,
+     "conds": [
+      [
+       "breadth_open",
+       "<",
+       0.35
+      ],
+      [
+       "day_vs_prev_range",
+       "<=",
+       0.34
+      ],
+      [
+       "rsi5",
+       "<=",
+       13.0
+      ],
+      [
+       "vwap_atr",
+       "<=",
+       -0.15
+      ]
+     ]
+    },
+    "key": "cd7f17aa31365cbc",
+    "screen": {
+     "train": {
+      "n": 1057,
+      "exp_r": 0.6895,
+      "t": 0.75,
+      "win": 0.484,
+      "days": 62
+     },
+     "valid": {
+      "n": 221,
+      "exp_r": 0.4065,
+      "t": 0.97,
+      "win": 0.525,
+      "days": 37
+     },
+     "all": {
+      "n": 1278,
+      "exp_r": 0.6405,
+      "t": 0.84,
+      "win": 0.491,
+      "days": 99
+     },
+     "per_day": 3.0,
+     "per_day_valid": 1.151,
+     "per_day_median60": 0.0,
+     "expected_live_per_day": 0.0,
+     "exp_up": -0.908,
+     "exp_down": 0.7661,
+     "exp_flat": 0.0957,
+     "excess_train": 0.146,
+     "excess_valid": 0.4831,
+     "tier1": true,
+     "score": 1.0,
+     "max_overlap": 0.31,
+     "overlap_with": "LD2-qqq-dip015-breadthturn-tqqq-t05s1-long",
+     "n_tried_in_run": 3000
+    }
+   }
+  }
+ },
+ "ULT-HV1-etf-late-pop-fade-short-X": {
+  "account": "testing",
+  "enabled_in": [
+   "testing"
+  ],
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/ultimate_1119/round5/hunt_volume/H5V.py",
+   "symbols": "module",
+   "min_adv": 95000000,
+   "window": [
+    1400,
+    1500
+   ],
+   "context": [
+    "spy_fo"
+   ],
+   "refire": true,
+   "refire_cooldown": 0,
+   "time_stop_min": 45,
+   "time_stop_min_r": 99,
+   "scale_out_r": null,
+   "tags": [
+    "ultimate_1119",
+    "tierB",
+    "parent:NM-ETF-late-dip / WB4 (mirror, short"
+   ]
+  }
+ },
+ "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short": {
+  "account": "explore1",
+  "enabled_in": [
+   "explore1"
+  ],
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/generator/modules/GEN-261205-13-emadchg-hi-lunch-short.py",
+   "context": [
+    "breadth"
+   ],
+   "min_adv": 150000000,
+   "window": [
+    1130,
+    1400
+   ],
+   "refire": false,
+   "scale_out_r": null,
+   "tags": [
+    "generated",
+    "gen-2026-12-05"
+   ],
+   "gen": {
+    "date": "2026-12-05",
+    "spec": {
+     "side": "short",
+     "window": "LUNCH",
+     "geom": "t05s1",
+     "min_adv": 150000000.0,
+     "conds": [
+      [
+       "breadth",
+       ">",
+       0.6
+      ],
+      [
+       "emaDiff_chg3",
+       ">=",
+       0.05
+      ],
+      [
+       "rsi",
+       "<=",
+       22.0
+      ]
+     ]
+    },
+    "key": "053fb1d08a3f5c00",
+    "screen": {
+     "train": {
+      "n": 456,
+      "exp_r": 0.0199,
+      "t": 0.49,
+      "win": 0.678,
+      "days": 112
+     },
+     "valid": {
+      "n": 647,
+      "exp_r": 0.0216,
+      "t": 0.6,
+      "win": 0.686,
+      "days": 108
+     },
+     "all": {
+      "n": 1103,
+      "exp_r": 0.0209,
+      "t": 0.77,
+      "win": 0.683,
+      "days": 220
+     },
+     "per_day": 2.367,
+     "per_day_valid": 2.789,
+     "per_day_median60": 1.0,
+     "expected_live_per_day": 1.1,
+     "exp_up": 0.0467,
+     "exp_down": 0.0757,
+     "exp_flat": -0.0584,
+     "excess_train": 0.0906,
+     "excess_valid": 0.0937,
+     "tier1": true,
+     "score": 1.24,
+     "max_overlap": 0.5,
+     "overlap_with": "LD8-spy-dip030-breadthturn-spxl-holdtr-long",
+     "n_tried_in_run": 3000
+    }
+   }
+  }
+ },
+ "LD7-ns1-idxturn-holdtr-long": {
+  "account": "livelab",
+  "enabled_in": [
+   "livelab"
+  ],
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/bdi/longs1020/modules/LD7-ns1-idxturn-holdtr-long.py",
+   "context": [
+    "spy_fo"
+   ],
+   "min_adv": 95000000,
+   "window": [
+    950,
+    1130
+   ],
+   "refire": false,
+   "scale_out_r": null,
+   "twin_group": "LD-NS1",
+   "tags": [
+    "observation",
+    "longs1020"
+   ]
+  }
+ }
+}
