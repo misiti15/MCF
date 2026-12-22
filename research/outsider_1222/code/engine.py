@@ -155,12 +155,13 @@ def stats(tr):
     nd = len(byday)
     t = byday.mean() / (byday.std(ddof=1) / np.sqrt(nd)) if nd > 2 and byday.std() > 0 else np.nan
     daysum = tr.groupby("date").net.sum() * 1e4
+    dst = daysum.mean() / (daysum.std(ddof=1) / np.sqrt(nd)) if nd > 2 and daysum.std() > 0 else np.nan
     tot = daysum.sum(); best = daysum.max()
     R = tr.R.values; R = R[np.isfinite(R)]
     out = dict(trades=n, days=nd, avg_bp=x.mean(), med_bp=np.median(x), win=(x > 0).mean(),
                avg_R=R.mean() if len(R) else np.nan,
                avg_bp_wo_best_day=(tot - best) / (n - (tr.date == daysum.idxmax()).sum()) if n > 1 else np.nan,
-               best_day_share=best / tot if tot > 0 else np.nan, day_t=t, cost_bp=tr.cost.mean() * 1e4,
+               best_day_share=best / tot if tot > 0 else np.nan, day_t=t, day_sum_t=dst, cost_bp=tr.cost.mean() * 1e4,
                gross_bp=tr.gross.mean() * 1e4)
     for k in ["up", "flat", "down"]:
         s = tr[tr.daytype == k]

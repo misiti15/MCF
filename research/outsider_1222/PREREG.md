@@ -63,3 +63,15 @@ BEFORE scoring, in a separate module (`setups2.py`). The same fit/check split, c
 - Grand total across rounds: 72 setups, 130 configs. Multiple-testing note: with 72 independent setups, ~3–4 false
   "PASS at t >= 2" results are expected by chance even if nothing works; t >= 3 is the robust bar.
 - Smoke tests looked at trade and exit-type counts only.
+
+## Addendum: round 3 (written 2026-12-22, AFTER rounds 1–2 were scored, BEFORE round 3 was scored)
+- Why a round 3: rounds 1–2 gave 1 PASS and 1 PROMISING out of 72 setups. Costs of 4–10 bp per trade erased the small
+  time-of-day / lead-lag / mean-reversion edges. New angle: **large-move events** (event gaps, in-play stocks, breakouts,
+  big market gaps), where the typical move is many times the cost.
+- 12 setups in `code/setups3.py` (t01–t12), 24 configs. Same data, split, costs, selection and verdict rules.
+- **Contamination flag:** t07, t10 and t12 were designed after seeing that s51 (earnings-type gap drift) passed the check
+  period. t12 is a near-variant of s51 (long side only, different trigger). Their check-period results are therefore NOT
+  independent confirmation of s51 and are labelled "derived after check" in the report.
+- New informational column (does not change any verdict): `day_sum_t` = t-stat of the per-day SUM of trade returns
+  (the P&L view when a setup takes several trades a day), next to the pre-registered `day_t` (t of the per-day mean).
+- Grand total across rounds: 84 setups, 154 configs.
