@@ -1,7 +1,7 @@
 {
  "note": "Expected avg R per setup (owner 2026-12-20: backtests and replays considered on the leaderboard) and the MCF rank with the owner's session gates. Expected = empirical-Bayes blend: prior (shorts with a 2-year backtest: -0.096 + 0.52 x backtest avg R, max +0.05; else the side average of the other setups' live lots) nudged by the live record + half-weight Session replay (minus a 0.05R haircut), weight tau^2 / (tau^2 + 0.61^2 / days), tau 0.04 (2% at 5 days, 11% at 30). Evidence: research/composite_1219, research/factory_tier_1220, research/rank15_1220 (an ordering aid, not a verdict: no method beat 'most setups end below zero' at calling winners). Sessions = active live days; replay, shadow and backtest never count toward the gates. Rule changes inside the live window: LR8 cost basis from 11-12 (all R here on one LR8 basis), shadow mode 11-17, foot-race benching 11-19, ARENA U2 rulebook (-2R per-setup daily stop everywhere) 12-02, HALT-SCALE 12-03. Display only: C20, TOP30 / arena_priority and primary candidates are unchanged. Educational only — not financial advice.",
  "asof": "2026-12-21",
- "generated": "2026-12-21 21:57 ET",
+ "generated": "2026-12-22 12:13 ET",
  "engine": "Live (closed live lots, all accounts, LR8) + 2-year backtest prior (docs/live/bt_prior.json) + Session replay (docs/live/replay.json)",
  "method": {
   "sig": 0.61,
@@ -12598,7 +12598,24 @@
       "rank": 1,
       "label": null,
       "near_retire": false,
-      "verdict": "steady winner"
+      "verdict": "steady winner",
+      "daytype": {
+       "up": {
+        "avg_r": 0.076,
+        "trades": 63
+       },
+       "flat": {
+        "avg_r": -0.141,
+        "trades": 99
+       },
+       "down": {
+        "avg_r": 0.217,
+        "trades": 245
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.08 (63) / Flat -0.14 (99) / Down +0.22 (245)"
+      }
      },
      {
       "setup": "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short",
@@ -12619,7 +12636,24 @@
       "rank": 2,
       "label": null,
       "near_retire": false,
-      "verdict": "winning, but its days swing a lot"
+      "verdict": "winning, but its days swing a lot",
+      "daytype": {
+       "up": {
+        "avg_r": -0.248,
+        "trades": 38
+       },
+       "flat": {
+        "avg_r": 0.027,
+        "trades": 145
+       },
+       "down": {
+        "avg_r": 0.29,
+        "trades": 95
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.25 (38) / Flat +0.03 (145) / Down +0.29 (95)"
+      }
      },
      {
       "setup": "ST3-rsi5up-short-pm-t1s1-FD",
@@ -12640,7 +12674,24 @@
       "rank": 3,
       "label": null,
       "near_retire": false,
-      "verdict": "steady winner"
+      "verdict": "steady winner",
+      "daytype": {
+       "up": {
+        "avg_r": 0.052,
+        "trades": 22
+       },
+       "flat": {
+        "avg_r": 0.122,
+        "trades": 22
+       },
+       "down": {
+        "avg_r": 0.334,
+        "trades": 7
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.05 (22) / Flat +0.12 (22) / Down +0.33 (7)"
+      }
      },
      {
       "setup": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4",
@@ -12661,7 +12712,24 @@
       "rank": 10,
       "label": null,
       "near_retire": false,
-      "verdict": "winning, but its days swing a lot"
+      "verdict": "winning, but its days swing a lot",
+      "daytype": {
+       "up": {
+        "avg_r": -0.536,
+        "trades": 8
+       },
+       "flat": {
+        "avg_r": -0.127,
+        "trades": 46
+       },
+       "down": {
+        "avg_r": 0.39,
+        "trades": 49
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.54 (8) / Flat -0.13 (46) / Down +0.39 (49)"
+      }
      },
      {
       "setup": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
@@ -12682,7 +12750,24 @@
       "rank": 22,
       "label": null,
       "near_retire": false,
-      "verdict": "winning, but its days swing a lot"
+      "verdict": "winning, but its days swing a lot",
+      "daytype": {
+       "up": {
+        "avg_r": -0.343,
+        "trades": 89
+       },
+       "flat": {
+        "avg_r": 0.005,
+        "trades": 151
+       },
+       "down": {
+        "avg_r": 0.451,
+        "trades": 113
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.34 (89) / Flat +0.01 (151) / Down +0.45 (113)"
+      }
      },
      {
       "setup": "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
@@ -12703,7 +12788,24 @@
       "rank": 27,
       "label": null,
       "near_retire": false,
-      "verdict": "winning, but its days swing a lot"
+      "verdict": "winning, but its days swing a lot",
+      "daytype": {
+       "up": {
+        "avg_r": 0.094,
+        "trades": 12
+       },
+       "flat": {
+        "avg_r": 0.426,
+        "trades": 43
+       },
+       "down": {
+        "avg_r": 0.021,
+        "trades": 3
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.09 (12) / Flat +0.43 (43) / Down +0.02 (3)"
+      }
      },
      {
       "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
@@ -12724,7 +12826,24 @@
       "rank": 48,
       "label": null,
       "near_retire": false,
-      "verdict": "winning, but its days swing a lot"
+      "verdict": "winning, but its days swing a lot",
+      "daytype": {
+       "up": {
+        "avg_r": 1.22,
+        "trades": 20
+       },
+       "flat": {
+        "avg_r": 0.667,
+        "trades": 148
+       },
+       "down": {
+        "avg_r": -0.245,
+        "trades": 197
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.22 (20) / Flat +0.67 (148) / Down -0.24 (197)"
+      }
      },
      {
       "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
@@ -12745,7 +12864,24 @@
       "rank": 82,
       "label": null,
       "near_retire": false,
-      "verdict": "winning, but its days swing a lot"
+      "verdict": "winning, but its days swing a lot",
+      "daytype": {
+       "up": {
+        "avg_r": 0.548,
+        "trades": 3
+       },
+       "flat": {
+        "avg_r": 0.069,
+        "trades": 16
+       },
+       "down": {
+        "avg_r": -0.014,
+        "trades": 27
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.55 (3) / Flat +0.07 (16) / Down -0.01 (27)"
+      }
      }
     ]
    },
@@ -12774,7 +12910,24 @@
       "rank": 12,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": 0.115,
+        "trades": 44
+       },
+       "flat": {
+        "avg_r": 0.207,
+        "trades": 8
+       },
+       "down": {
+        "avg_r": 0.877,
+        "trades": 3
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.12 (44) / Flat +0.21 (8) / Down +0.88 (3)"
+      }
      },
      {
       "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
@@ -12795,7 +12948,24 @@
       "rank": 6,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": 0.385,
+        "trades": 20
+       },
+       "flat": {
+        "avg_r": 2.634,
+        "trades": 6
+       },
+       "down": {
+        "avg_r": 0.354,
+        "trades": 13
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.39 (20) / Flat +2.63 (6) / Down +0.35 (13)"
+      }
      },
      {
       "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
@@ -12816,7 +12986,24 @@
       "rank": 13,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -1.141,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": 0.361,
+        "trades": 29
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -1.14 (2) / Down +0.36 (29)"
+      }
      },
      {
       "setup": "NM-RWR4-ns2-up3-qqqup-slopedn-short",
@@ -12837,7 +13024,24 @@
       "rank": 7,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": -0.031,
+        "trades": 3
+       },
+       "flat": {
+        "avg_r": 0.255,
+        "trades": 37
+       },
+       "down": {
+        "avg_r": -0.07,
+        "trades": 5
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.03 (3) / Flat +0.26 (37) / Down -0.07 (5)"
+      }
      },
      {
       "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
@@ -12858,7 +13062,24 @@
       "rank": 8,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": -0.361,
+        "trades": 9
+       },
+       "flat": {
+        "avg_r": 0.375,
+        "trades": 20
+       },
+       "down": {
+        "avg_r": 0.296,
+        "trades": 21
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.36 (9) / Flat +0.38 (20) / Down +0.30 (21)"
+      }
      },
      {
       "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
@@ -12879,7 +13100,24 @@
       "rank": 20,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.118,
+        "trades": 24
+       },
+       "down": {
+        "avg_r": 0.102,
+        "trades": 93
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.12 (24) / Down +0.10 (93)"
+      }
      },
      {
       "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
@@ -12900,7 +13138,24 @@
       "rank": 26,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.328,
+        "trades": 14
+       },
+       "down": {
+        "avg_r": 0.441,
+        "trades": 291
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.33 (14) / Down +0.44 (291)"
+      }
      },
      {
       "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
@@ -12921,7 +13176,24 @@
       "rank": 28,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.502,
+        "trades": 76
+       },
+       "down": {
+        "avg_r": 0.643,
+        "trades": 184
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.50 (76) / Down +0.64 (184)"
+      }
      },
      {
       "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
@@ -12942,7 +13214,24 @@
       "rank": 29,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": 0.148,
+        "trades": 35
+       },
+       "down": {
+        "avg_r": 0.3,
+        "trades": 321
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat +0.15 (35) / Down +0.30 (321)"
+      }
      },
      {
       "setup": "NM1-cwt09-g10-vwaploss-short",
@@ -12963,7 +13252,24 @@
       "rank": 31,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": 1.105,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": 0.413,
+        "trades": 6
+       },
+       "down": {
+        "avg_r": 0.201,
+        "trades": 9
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.10 (1) / Flat +0.41 (6) / Down +0.20 (9)"
+      }
      },
      {
       "setup": "NM-RWN3-ns3-spyup-early-short",
@@ -12984,7 +13290,24 @@
       "rank": 32,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": 0.266,
+        "trades": 10
+       },
+       "flat": {
+        "avg_r": -0.11,
+        "trades": 12
+       },
+       "down": {
+        "avg_r": 0.955,
+        "trades": 7
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.27 (10) / Flat -0.11 (12) / Down +0.95 (7)"
+      }
      },
      {
       "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
@@ -13005,7 +13328,24 @@
       "rank": 33,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": 1.295,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": -0.864,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": 0.658,
+        "trades": 28
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.29 (2) / Flat -0.86 (5) / Down +0.66 (28)"
+      }
      },
      {
       "setup": "ULT-HV1-etf-late-pop-fade-short-X",
@@ -13026,7 +13366,24 @@
       "rank": 37,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": 0.265,
+        "trades": 13
+       },
+       "down": {
+        "avg_r": 0.087,
+        "trades": 10
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat +0.27 (13) / Down +0.09 (10)"
+      }
      },
      {
       "setup": "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short",
@@ -13047,7 +13404,24 @@
       "rank": 49,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": -0.219,
+        "trades": 7
+       },
+       "flat": {
+        "avg_r": 0.393,
+        "trades": 8
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.22 (7) / Flat +0.39 (8) / Down –"
+      }
      },
      {
       "setup": "NM-ETF-late-dip-di-long-WB1",
@@ -13068,7 +13442,24 @@
       "rank": 80,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": 0.217,
+        "trades": 3
+       },
+       "flat": {
+        "avg_r": 0.298,
+        "trades": 7
+       },
+       "down": {
+        "avg_r": -0.025,
+        "trades": 7
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.22 (3) / Flat +0.30 (7) / Down -0.03 (7)"
+      }
      },
      {
       "setup": "LD7-ns1-idxturn-holdtr-long",
@@ -13089,7 +13480,24 @@
       "rank": 85,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": 0.379,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.281,
+        "trades": 8
+       },
+       "down": {
+        "avg_r": -0.42,
+        "trades": 3
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.38 (2) / Flat +0.28 (8) / Down -0.42 (3)"
+      }
      },
      {
       "setup": "ETFDISP-late-dip-hidisp-long",
@@ -13110,7 +13518,24 @@
       "rank": 91,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": 0.08,
+        "trades": 7
+       },
+       "flat": {
+        "avg_r": 0.194,
+        "trades": 8
+       },
+       "down": {
+        "avg_r": -0.243,
+        "trades": 4
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.08 (7) / Flat +0.19 (8) / Down -0.24 (4)"
+      }
      },
      {
       "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
@@ -13131,7 +13556,24 @@
       "rank": 93,
       "label": null,
       "near_retire": false,
-      "verdict": "promising, needs more days"
+      "verdict": "promising, needs more days",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": 0.216,
+        "trades": 19
+       },
+       "down": {
+        "avg_r": 0.314,
+        "trades": 8
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat +0.22 (19) / Down +0.31 (8)"
+      }
      }
     ]
    },
@@ -13160,7 +13602,24 @@
       "rank": 14,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.093,
+        "trades": 18
+       },
+       "flat": {
+        "avg_r": 0.191,
+        "trades": 41
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.09 (18) / Flat +0.19 (41) / Down –"
+      }
      },
      {
       "setup": "GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short",
@@ -13181,7 +13640,24 @@
       "rank": 9,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.399,
+        "trades": 28
+       },
+       "down": {
+        "avg_r": 0.206,
+        "trades": 78
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.40 (28) / Down +0.21 (78)"
+      }
      },
      {
       "setup": "NM-MF3-qqqdn-gapdn-FD",
@@ -13202,7 +13678,24 @@
       "rank": 4,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.802,
+        "trades": 12
+       },
+       "flat": {
+        "avg_r": -0.255,
+        "trades": 37
+       },
+       "down": {
+        "avg_r": 0.378,
+        "trades": 72
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.80 (12) / Flat -0.26 (37) / Down +0.38 (72)"
+      }
      },
      {
       "setup": "L3-gap-slope-fromopen-FD",
@@ -13223,7 +13716,24 @@
       "rank": 5,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.16,
+        "trades": 197
+       },
+       "flat": {
+        "avg_r": 0.157,
+        "trades": 299
+       },
+       "down": {
+        "avg_r": 0.064,
+        "trades": 124
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.16 (197) / Flat +0.16 (299) / Down +0.06 (124)"
+      }
      },
      {
       "setup": "RW3-gapdn-rsi5pop-flowsell-short-FD",
@@ -13244,7 +13754,24 @@
       "rank": 25,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.233,
+        "trades": 71
+       },
+       "flat": {
+        "avg_r": -0.15,
+        "trades": 168
+       },
+       "down": {
+        "avg_r": 0.504,
+        "trades": 126
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.23 (71) / Flat -0.15 (168) / Down +0.50 (126)"
+      }
      },
      {
       "setup": "CWT09-gapdn-vwaploss-g10-short",
@@ -13265,7 +13792,24 @@
       "rank": 34,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 0.254,
+        "trades": 13
+       },
+       "flat": {
+        "avg_r": 0.161,
+        "trades": 14
+       },
+       "down": {
+        "avg_r": 0.011,
+        "trades": 21
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.25 (13) / Flat +0.16 (14) / Down +0.01 (21)"
+      }
      },
      {
       "setup": "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short",
@@ -13286,7 +13830,24 @@
       "rank": 35,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.607,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": -0.356,
+        "trades": 14
+       },
+       "down": {
+        "avg_r": 0.318,
+        "trades": 32
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.61 (2) / Flat -0.36 (14) / Down +0.32 (32)"
+      }
      },
      {
       "setup": "RW6G1-ns2-up3-vwap2sd-short",
@@ -13307,7 +13868,24 @@
       "rank": 38,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.583,
+        "trades": 6
+       },
+       "flat": {
+        "avg_r": 0.346,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": 0.779,
+        "trades": 4
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.58 (6) / Flat +0.35 (5) / Down +0.78 (4)"
+      }
      },
      {
       "setup": "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short",
@@ -13328,7 +13906,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.828,
+        "trades": 23
+       },
+       "flat": {
+        "avg_r": -0.008,
+        "trades": 54
+       },
+       "down": {
+        "avg_r": 1.407,
+        "trades": 30
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.83 (23) / Flat -0.01 (54) / Down +1.41 (30)"
+      }
      },
      {
       "setup": "GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long",
@@ -13349,7 +13944,24 @@
       "rank": 39,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 0.534,
+        "trades": 204
+       },
+       "flat": {
+        "avg_r": -0.395,
+        "trades": 86
+       },
+       "down": {
+        "avg_r": -1.118,
+        "trades": 1
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.53 (204) / Flat -0.40 (86) / Down -1.12 (1)"
+      }
      },
      {
       "setup": "NM-AMS-N1-quiet-morning-short",
@@ -13370,7 +13982,24 @@
       "rank": 45,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.069,
+        "trades": 3
+       },
+       "flat": {
+        "avg_r": -0.123,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": 0.137,
+        "trades": 13
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.07 (3) / Flat -0.12 (3) / Down +0.14 (13)"
+      }
      },
      {
       "setup": "ULT-14-snap-short",
@@ -13391,7 +14020,24 @@
       "rank": 46,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.072,
+        "trades": 13
+       },
+       "down": {
+        "avg_r": 0.247,
+        "trades": 5
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.07 (13) / Down +0.25 (5)"
+      }
      },
      {
       "setup": "ULT-09-failed-vwap-reclaim-short",
@@ -13412,7 +14058,24 @@
       "rank": 53,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": 0.712,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": -0.033,
+        "trades": 14
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat +0.71 (1) / Down -0.03 (14)"
+      }
      },
      {
       "setup": "NM-RWR3-ns3-qqqup-early-short",
@@ -13433,7 +14096,24 @@
       "rank": 55,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.212,
+        "trades": 6
+       },
+       "flat": {
+        "avg_r": -0.182,
+        "trades": 9
+       },
+       "down": {
+        "avg_r": 1.035,
+        "trades": 4
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.21 (6) / Flat -0.18 (9) / Down +1.03 (4)"
+      }
      },
      {
       "setup": "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
@@ -13454,7 +14134,24 @@
       "rank": 57,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.026,
+        "trades": 104
+       },
+       "flat": {
+        "avg_r": 0.104,
+        "trades": 61
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.03 (104) / Flat +0.10 (61) / Down –"
+      }
      },
      {
       "setup": "NS4-pm-vwap-reclaim-oversold-short-FD",
@@ -13475,7 +14172,24 @@
       "rank": 73,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": -0.119,
+        "trades": 28
+       },
+       "flat": {
+        "avg_r": -0.115,
+        "trades": 42
+       },
+       "down": {
+        "avg_r": 0.721,
+        "trades": 13
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.12 (28) / Flat -0.12 (42) / Down +0.72 (13)"
+      }
      },
      {
       "setup": "CWT14-failbrk-orl-p10-long-WB5",
@@ -13496,7 +14210,24 @@
       "rank": 76,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 0.112,
+        "trades": 159
+       },
+       "flat": {
+        "avg_r": 0.026,
+        "trades": 229
+       },
+       "down": {
+        "avg_r": -0.277,
+        "trades": 60
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.11 (159) / Flat +0.03 (229) / Down -0.28 (60)"
+      }
      },
      {
       "setup": "GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long",
@@ -13517,7 +14248,24 @@
       "rank": 84,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 1.329,
+        "trades": 12
+       },
+       "flat": {
+        "avg_r": -0.411,
+        "trades": 18
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.33 (12) / Flat -0.41 (18) / Down –"
+      }
      },
      {
       "setup": "GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long",
@@ -13538,7 +14286,24 @@
       "rank": 88,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": 0.436,
+        "trades": 13
+       },
+       "down": {
+        "avg_r": -0.051,
+        "trades": 52
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat +0.44 (13) / Down -0.05 (52)"
+      }
      },
      {
       "setup": "GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long",
@@ -13559,7 +14324,24 @@
       "rank": 94,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 0.319,
+        "trades": 171
+       },
+       "flat": {
+        "avg_r": -0.305,
+        "trades": 133
+       },
+       "down": {
+        "avg_r": -0.436,
+        "trades": 6
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.32 (171) / Flat -0.30 (133) / Down -0.44 (6)"
+      }
      },
      {
       "setup": "LD1-ns1-breadthup-t05s1-long",
@@ -13580,7 +14362,24 @@
       "rank": 98,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 0.089,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": 0.117,
+        "trades": 10
+       },
+       "down": {
+        "avg_r": -0.26,
+        "trades": 3
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.09 (1) / Flat +0.12 (10) / Down -0.26 (3)"
+      }
      },
      {
       "setup": "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long",
@@ -13601,7 +14400,24 @@
       "rank": 103,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 0.006,
+        "trades": 49
+       },
+       "flat": {
+        "avg_r": 0.042,
+        "trades": 19
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.01 (49) / Flat +0.04 (19) / Down –"
+      }
      },
      {
       "setup": "GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long",
@@ -13622,7 +14438,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 1.197,
+        "trades": 14
+       },
+       "flat": {
+        "avg_r": 0.877,
+        "trades": 27
+       },
+       "down": {
+        "avg_r": -0.578,
+        "trades": 63
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.20 (14) / Flat +0.88 (27) / Down -0.58 (63)"
+      }
      },
      {
       "setup": "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long",
@@ -13643,7 +14476,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 0.26,
+        "trades": 141
+       },
+       "flat": {
+        "avg_r": -0.238,
+        "trades": 58
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.26 (141) / Flat -0.24 (58) / Down –"
+      }
      },
      {
       "setup": "GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long",
@@ -13664,7 +14514,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "one great day is carrying it"
+      "verdict": "one great day is carrying it",
+      "daytype": {
+       "up": {
+        "avg_r": 0.628,
+        "trades": 5
+       },
+       "flat": {
+        "avg_r": -0.164,
+        "trades": 19
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.63 (5) / Flat -0.16 (19) / Down –"
+      }
      }
     ]
    },
@@ -13693,7 +14560,24 @@
       "rank": 154,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.872,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": -0.235,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": -0.725,
+        "trades": 19
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.87 (2) / Flat -0.23 (5) / Down -0.72 (19)"
+      }
      },
      {
       "setup": "GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long",
@@ -13714,7 +14598,24 @@
       "rank": null,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.867,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": -0.679,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": -1.015,
+        "trades": 7
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.87 (1) / Flat -0.68 (2) / Down -1.01 (7)"
+      }
      },
      {
       "setup": "GEN-261021-05-RSIslopelem14-ORHdistge0p42-LAM-BRvwlt0p3-t1s05-long",
@@ -13735,7 +14636,24 @@
       "rank": 153,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": 0.255,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": -0.766,
+        "trades": 17
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat +0.26 (2) / Down -0.77 (17)"
+      }
      },
      {
       "setup": "CWT05-flush-m075-v3-long",
@@ -13756,7 +14674,24 @@
       "rank": 152,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": 0.412,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": -0.07,
+        "trades": 22
+       },
+       "down": {
+        "avg_r": -0.624,
+        "trades": 12
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.41 (2) / Flat -0.07 (22) / Down -0.62 (12)"
+      }
      },
      {
       "setup": "orb20_a-WB3",
@@ -13777,7 +14712,24 @@
       "rank": 151,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.15,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": -0.367,
+        "trades": 7
+       },
+       "down": {
+        "avg_r": -0.71,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.15 (1) / Flat -0.37 (7) / Down -0.71 (2)"
+      }
      },
      {
       "setup": "CWT05-flush-m075-v5-long",
@@ -13798,7 +14750,24 @@
       "rank": 149,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.386,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": -0.317,
+        "trades": 10
+       },
+       "down": {
+        "avg_r": -0.616,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.39 (1) / Flat -0.32 (10) / Down -0.62 (2)"
+      }
      },
      {
       "setup": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5",
@@ -13819,7 +14788,24 @@
       "rank": 142,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.78,
+        "trades": 4
+       },
+       "flat": {
+        "avg_r": -0.079,
+        "trades": 10
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.78 (4) / Flat -0.08 (10) / Down –"
+      }
      },
      {
       "setup": "GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long",
@@ -13840,7 +14826,24 @@
       "rank": null,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.12,
+        "trades": 17
+       },
+       "flat": {
+        "avg_r": -0.513,
+        "trades": 15
+       },
+       "down": {
+        "avg_r": -1.318,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.12 (17) / Flat -0.51 (15) / Down -1.32 (2)"
+      }
      },
      {
       "setup": "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
@@ -13861,7 +14864,24 @@
       "rank": null,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.012,
+        "trades": 116
+       },
+       "flat": {
+        "avg_r": -0.575,
+        "trades": 69
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.01 (116) / Flat -0.57 (69) / Down –"
+      }
      },
      {
       "setup": "GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short",
@@ -13882,7 +14902,24 @@
       "rank": 140,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": -1.181,
+        "trades": 4
+       },
+       "flat": {
+        "avg_r": -0.389,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": -1.156,
+        "trades": 5
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -1.18 (4) / Flat -0.39 (5) / Down -1.16 (5)"
+      }
      },
      {
       "setup": "GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long",
@@ -13903,7 +14940,24 @@
       "rank": null,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.036,
+        "trades": 11
+       },
+       "flat": {
+        "avg_r": -0.462,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.04 (11) / Flat -0.46 (5) / Down –"
+      }
      },
      {
       "setup": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
@@ -13924,7 +14978,24 @@
       "rank": 137,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.253,
+        "trades": 85
+       },
+       "flat": {
+        "avg_r": -0.618,
+        "trades": 44
+       },
+       "down": {
+        "avg_r": -0.696,
+        "trades": 20
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.25 (85) / Flat -0.62 (44) / Down -0.70 (20)"
+      }
      },
      {
       "setup": "BEG-ORB-orb15-inplay-stopOR",
@@ -13945,7 +15016,24 @@
       "rank": 136,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.245,
+        "trades": 6
+       },
+       "flat": {
+        "avg_r": 0.099,
+        "trades": 7
+       },
+       "down": {
+        "avg_r": -0.646,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.24 (6) / Flat +0.10 (7) / Down -0.65 (2)"
+      }
      },
      {
       "setup": "ST7-rsi50dn-long-pm-t1s1-FD",
@@ -13966,7 +15054,24 @@
       "rank": 127,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": 0.188,
+        "trades": 16
+       },
+       "flat": {
+        "avg_r": 0.084,
+        "trades": 34
+       },
+       "down": {
+        "avg_r": -0.44,
+        "trades": 37
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.19 (16) / Flat +0.08 (34) / Down -0.44 (37)"
+      }
      },
      {
       "setup": "GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long",
@@ -13987,7 +15092,24 @@
       "rank": 126,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.06,
+        "trades": 27
+       },
+       "flat": {
+        "avg_r": -0.541,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.06 (27) / Flat -0.54 (5) / Down –"
+      }
      },
      {
       "setup": "ST8-volspikedn-long-pm-t1s1-FD",
@@ -14008,7 +15130,24 @@
       "rank": 124,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": -0.201,
+        "trades": 21
+       },
+       "flat": {
+        "avg_r": 0.186,
+        "trades": 18
+       },
+       "down": {
+        "avg_r": -0.365,
+        "trades": 17
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.20 (21) / Flat +0.19 (18) / Down -0.36 (17)"
+      }
      },
      {
       "setup": "GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long",
@@ -14029,7 +15168,24 @@
       "rank": 120,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.356,
+        "trades": 23
+       },
+       "flat": {
+        "avg_r": -0.25,
+        "trades": 25
+       },
+       "down": {
+        "avg_r": -0.558,
+        "trades": 8
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.36 (23) / Flat -0.25 (25) / Down -0.56 (8)"
+      }
      },
      {
       "setup": "SR-R9F-inplay-momentum-vote",
@@ -14050,7 +15206,24 @@
       "rank": 118,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.109,
+        "trades": 15
+       },
+       "flat": {
+        "avg_r": -0.14,
+        "trades": 14
+       },
+       "down": {
+        "avg_r": -0.067,
+        "trades": 18
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.11 (15) / Flat -0.14 (14) / Down -0.07 (18)"
+      }
      },
      {
       "setup": "LD2-qqq-dip015-breadthturn-tqqq-t05s1-long",
@@ -14071,7 +15244,24 @@
       "rank": 117,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "below zero, still short of 30 trades"
+      "verdict": "below zero, still short of 30 trades",
+      "daytype": {
+       "up": {
+        "avg_r": 0.268,
+        "trades": 7
+       },
+       "flat": {
+        "avg_r": 0.208,
+        "trades": 6
+       },
+       "down": {
+        "avg_r": -1.043,
+        "trades": 5
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.27 (7) / Flat +0.21 (6) / Down -1.04 (5)"
+      }
      },
      {
       "setup": "GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long",
@@ -14092,7 +15282,24 @@
       "rank": 115,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.905,
+        "trades": 15
+       },
+       "flat": {
+        "avg_r": -0.508,
+        "trades": 25
+       },
+       "down": {
+        "avg_r": -1.116,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.91 (15) / Flat -0.51 (25) / Down -1.12 (2)"
+      }
      },
      {
       "setup": "SR-R9D-inplay-sectorstrength-1130",
@@ -14113,7 +15320,24 @@
       "rank": 113,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.894,
+        "trades": 3
+       },
+       "flat": {
+        "avg_r": -0.485,
+        "trades": 10
+       },
+       "down": {
+        "avg_r": 0.09,
+        "trades": 9
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.89 (3) / Flat -0.48 (10) / Down +0.09 (9)"
+      }
      },
      {
       "setup": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long",
@@ -14134,7 +15358,24 @@
       "rank": 112,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": 0.03,
+        "trades": 29
+       },
+       "flat": {
+        "avg_r": -0.205,
+        "trades": 26
+       },
+       "down": {
+        "avg_r": -0.444,
+        "trades": 1
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.03 (29) / Flat -0.20 (26) / Down -0.44 (1)"
+      }
      },
      {
       "setup": "GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long",
@@ -14155,7 +15396,24 @@
       "rank": null,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.164,
+        "trades": 63
+       },
+       "flat": {
+        "avg_r": -0.525,
+        "trades": 22
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.16 (63) / Flat -0.53 (22) / Down –"
+      }
      },
      {
       "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
@@ -14176,7 +15434,24 @@
       "rank": null,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": 0.122,
+        "trades": 52
+       },
+       "flat": {
+        "avg_r": -0.255,
+        "trades": 33
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.12 (52) / Flat -0.26 (33) / Down –"
+      }
      },
      {
       "setup": "BEG-GNG-gap-and-go-long",
@@ -14197,7 +15472,24 @@
       "rank": 110,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.317,
+        "trades": 12
+       },
+       "flat": {
+        "avg_r": 0.319,
+        "trades": 6
+       },
+       "down": {
+        "avg_r": 0.215,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.32 (12) / Flat +0.32 (6) / Down +0.21 (2)"
+      }
      },
      {
       "setup": "NS4-pm-vwap-reclaim-oversold-short",
@@ -14218,7 +15510,24 @@
       "rank": 107,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "slightly below zero"
+      "verdict": "slightly below zero",
+      "daytype": {
+       "up": {
+        "avg_r": -0.17,
+        "trades": 39
+       },
+       "flat": {
+        "avg_r": 0.005,
+        "trades": 40
+       },
+       "down": {
+        "avg_r": 0.68,
+        "trades": 7
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.17 (39) / Flat +0.01 (40) / Down +0.68 (7)"
+      }
      },
      {
       "setup": "ULT-22-wb4-wide-etf-long",
@@ -14239,7 +15548,24 @@
       "rank": 104,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": 0.221,
+        "trades": 26
+       },
+       "flat": {
+        "avg_r": 0.164,
+        "trades": 19
+       },
+       "down": {
+        "avg_r": -0.471,
+        "trades": 33
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.22 (26) / Flat +0.16 (19) / Down -0.47 (33)"
+      }
      },
      {
       "setup": "ST1-ordn-long-pm-t05s1-FD",
@@ -14260,7 +15586,24 @@
       "rank": 101,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": -0.049,
+        "trades": 22
+       },
+       "flat": {
+        "avg_r": -0.033,
+        "trades": 51
+       },
+       "down": {
+        "avg_r": -0.205,
+        "trades": 50
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.05 (22) / Flat -0.03 (51) / Down -0.20 (50)"
+      }
      },
      {
       "setup": "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long",
@@ -14281,7 +15624,24 @@
       "rank": 100,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.01,
+        "trades": 58
+       },
+       "flat": {
+        "avg_r": -0.115,
+        "trades": 14
+       },
+       "down": {
+        "avg_r": 1.272,
+        "trades": 1
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.01 (58) / Flat -0.12 (14) / Down +1.27 (1)"
+      }
      },
      {
       "setup": "ULT-05-withgap-cont-long",
@@ -14302,7 +15662,24 @@
       "rank": 99,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "slightly below zero"
+      "verdict": "slightly below zero",
+      "daytype": {
+       "up": {
+        "avg_r": -0.03,
+        "trades": 524
+       },
+       "flat": {
+        "avg_r": -0.073,
+        "trades": 110
+       },
+       "down": {
+        "avg_r": 0.084,
+        "trades": 28
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.03 (524) / Flat -0.07 (110) / Down +0.08 (28)"
+      }
      },
      {
       "setup": "CWT04-backside-lh-a15-short",
@@ -14323,7 +15700,24 @@
       "rank": 97,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.184,
+        "trades": 5
+       },
+       "flat": {
+        "avg_r": -0.473,
+        "trades": 6
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.18 (5) / Flat -0.47 (6) / Down –"
+      }
      },
      {
       "setup": "GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short",
@@ -14344,7 +15738,24 @@
       "rank": null,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": -1.121,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": -1.131,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": -0.216,
+        "trades": 14
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -1.12 (1) / Flat -1.13 (2) / Down -0.22 (14)"
+      }
      },
      {
       "setup": "NM-ETF-late-dip-di-long",
@@ -14365,7 +15776,24 @@
       "rank": 96,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "slightly below zero"
+      "verdict": "slightly below zero",
+      "daytype": {
+       "up": {
+        "avg_r": 0.405,
+        "trades": 12
+       },
+       "flat": {
+        "avg_r": 0.121,
+        "trades": 19
+       },
+       "down": {
+        "avg_r": -0.233,
+        "trades": 36
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.41 (12) / Flat +0.12 (19) / Down -0.23 (36)"
+      }
      },
      {
       "setup": "NS1-rsidip-rsi5pop-long",
@@ -14386,7 +15814,24 @@
       "rank": 92,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "slightly below zero"
+      "verdict": "slightly below zero",
+      "daytype": {
+       "up": {
+        "avg_r": 0.404,
+        "trades": 9
+       },
+       "flat": {
+        "avg_r": -0.028,
+        "trades": 29
+       },
+       "down": {
+        "avg_r": -0.379,
+        "trades": 11
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.40 (9) / Flat -0.03 (29) / Down -0.38 (11)"
+      }
      },
      {
       "setup": "GEN-261020-04-MACDhge0p12-BullDiv-MID-SPYgt0p25-t05s1-short",
@@ -14407,7 +15852,24 @@
       "rank": null,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.146,
+        "trades": 4
+       },
+       "flat": {
+        "avg_r": -0.267,
+        "trades": 19
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.15 (4) / Flat -0.27 (19) / Down –"
+      }
      },
      {
       "setup": "CWT09-gapdn-vwaploss-g10-short-WB4",
@@ -14428,7 +15890,24 @@
       "rank": 86,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.112,
+        "trades": 12
+       },
+       "flat": {
+        "avg_r": 0.285,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": -0.439,
+        "trades": 8
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.11 (12) / Flat +0.28 (2) / Down -0.44 (8)"
+      }
      },
      {
       "setup": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long",
@@ -14449,7 +15928,24 @@
       "rank": 83,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "slightly below zero"
+      "verdict": "slightly below zero",
+      "daytype": {
+       "up": {
+        "avg_r": 0.052,
+        "trades": 77
+       },
+       "flat": {
+        "avg_r": -0.143,
+        "trades": 31
+       },
+       "down": {
+        "avg_r": 0.065,
+        "trades": 1
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.05 (77) / Flat -0.14 (31) / Down +0.07 (1)"
+      }
      },
      {
       "setup": "CWT05-flush-m05-v5-long",
@@ -14470,7 +15966,24 @@
       "rank": 77,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "slightly below zero"
+      "verdict": "slightly below zero",
+      "daytype": {
+       "up": {
+        "avg_r": 0.398,
+        "trades": 6
+       },
+       "flat": {
+        "avg_r": 0.053,
+        "trades": 26
+       },
+       "down": {
+        "avg_r": -0.458,
+        "trades": 10
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.40 (6) / Flat +0.05 (26) / Down -0.46 (10)"
+      }
      },
      {
       "setup": "GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short",
@@ -14491,7 +16004,24 @@
       "rank": 74,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -1.083,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": -0.567,
+        "trades": 14
+       },
+       "down": {
+        "avg_r": 0.252,
+        "trades": 12
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -1.08 (1) / Flat -0.57 (14) / Down +0.25 (12)"
+      }
      },
      {
       "setup": "CWT12-flag-s1-long",
@@ -14512,7 +16042,24 @@
       "rank": 61,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "slightly below zero"
+      "verdict": "slightly below zero",
+      "daytype": {
+       "up": {
+        "avg_r": -0.209,
+        "trades": 12
+       },
+       "flat": {
+        "avg_r": -0.078,
+        "trades": 17
+       },
+       "down": {
+        "avg_r": 0.213,
+        "trades": 15
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.21 (12) / Flat -0.08 (17) / Down +0.21 (15)"
+      }
      },
      {
       "setup": "GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short",
@@ -14533,7 +16080,24 @@
       "rank": 59,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.306,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.086,
+        "trades": 16
+       },
+       "down": {
+        "avg_r": -0.599,
+        "trades": 6
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.31 (2) / Flat +0.09 (16) / Down -0.60 (6)"
+      }
      },
      {
       "setup": "GEN-261019-09-EMAdChgge0p15-Since950ATRge0p6-PM-SPYltm0p5-t05s1-short",
@@ -14554,7 +16118,24 @@
       "rank": 58,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": -0.157,
+        "trades": 27
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat – / Down -0.16 (27)"
+      }
      },
      {
       "setup": "RW6G1-ns2-up3-vwap2sd-short-FD-WB3",
@@ -14575,7 +16156,24 @@
       "rank": 51,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.58,
+        "trades": 9
+       },
+       "flat": {
+        "avg_r": 0.142,
+        "trades": 15
+       },
+       "down": {
+        "avg_r": 0.495,
+        "trades": 4
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.58 (9) / Flat +0.14 (15) / Down +0.49 (4)"
+      }
      },
      {
       "setup": "GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short",
@@ -14596,7 +16194,24 @@
       "rank": 41,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": -0.715,
+        "trades": 16
+       },
+       "flat": {
+        "avg_r": -0.14,
+        "trades": 34
+       },
+       "down": {
+        "avg_r": 0.639,
+        "trades": 20
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.71 (16) / Flat -0.14 (34) / Down +0.64 (20)"
+      }
      },
      {
       "setup": "ST5-pdbrkup-short-mid-t05s1-FD",
@@ -14617,7 +16232,24 @@
       "rank": 36,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.246,
+        "trades": 43
+       },
+       "flat": {
+        "avg_r": 1.709,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": 0.208,
+        "trades": 9
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.25 (43) / Flat +1.71 (2) / Down +0.21 (9)"
+      }
      },
      {
       "setup": "RW7-gapdn-bounce-early-short-FD",
@@ -14638,7 +16270,24 @@
       "rank": 30,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "slightly below zero"
+      "verdict": "slightly below zero",
+      "daytype": {
+       "up": {
+        "avg_r": -0.474,
+        "trades": 194
+       },
+       "flat": {
+        "avg_r": -0.177,
+        "trades": 593
+       },
+       "down": {
+        "avg_r": 0.266,
+        "trades": 569
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.47 (194) / Flat -0.18 (593) / Down +0.27 (569)"
+      }
      },
      {
       "setup": "L3-gap-slope-rsi5hi-FD-WB4",
@@ -14659,7 +16308,24 @@
       "rank": 24,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet"
+      "verdict": "losing hard, too few days to judge yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.667,
+        "trades": 207
+       },
+       "flat": {
+        "avg_r": 0.031,
+        "trades": 44
+       },
+       "down": {
+        "avg_r": 0.374,
+        "trades": 31
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.67 (207) / Flat +0.03 (44) / Down +0.37 (31)"
+      }
      },
      {
       "setup": "GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short",
@@ -14680,7 +16346,24 @@
       "rank": 23,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": -0.293,
+        "trades": 11
+       },
+       "flat": {
+        "avg_r": -0.06,
+        "trades": 14
+       },
+       "down": {
+        "avg_r": -0.169,
+        "trades": 14
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.29 (11) / Flat -0.06 (14) / Down -0.17 (14)"
+      }
      },
      {
       "setup": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short",
@@ -14701,7 +16384,24 @@
       "rank": 19,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": -0.609,
+        "trades": 32
+       },
+       "flat": {
+        "avg_r": -0.191,
+        "trades": 47
+       },
+       "down": {
+        "avg_r": 0.625,
+        "trades": 29
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.61 (32) / Flat -0.19 (47) / Down +0.62 (29)"
+      }
      },
      {
       "setup": "ST6-volspikeup-short-mid-t1s1-FD",
@@ -14722,7 +16422,24 @@
       "rank": 18,
       "label": "Failing",
       "near_retire": false,
-      "verdict": "losing over a fair sample"
+      "verdict": "losing over a fair sample",
+      "daytype": {
+       "up": {
+        "avg_r": -0.46,
+        "trades": 17
+       },
+       "flat": {
+        "avg_r": 0.106,
+        "trades": 37
+       },
+       "down": {
+        "avg_r": -0.085,
+        "trades": 18
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.46 (17) / Flat +0.11 (37) / Down -0.09 (18)"
+      }
      },
      {
       "setup": "GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short",
@@ -14743,7 +16460,24 @@
       "rank": 15,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.081,
+        "trades": 33
+       },
+       "flat": {
+        "avg_r": 0.038,
+        "trades": 21
+       },
+       "down": {
+        "avg_r": 0.131,
+        "trades": 5
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.08 (33) / Flat +0.04 (21) / Down +0.13 (5)"
+      }
      },
      {
       "setup": "NM-PM-gapdn-above-pdh-rvol-short",
@@ -14764,7 +16498,24 @@
       "rank": 11,
       "label": "Struggling",
       "near_retire": false,
-      "verdict": "struggling early, not judged yet"
+      "verdict": "struggling early, not judged yet",
+      "daytype": {
+       "up": {
+        "avg_r": -0.117,
+        "trades": 26
+       },
+       "flat": {
+        "avg_r": 0.8,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": -0.489,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.12 (26) / Flat +0.80 (2) / Down -0.49 (2)"
+      }
      }
     ]
    },
@@ -14793,7 +16544,24 @@
       "rank": 16,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.352,
+        "trades": 32
+       },
+       "flat": {
+        "avg_r": 0.011,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.35 (32) / Flat +0.01 (3) / Down –"
+      }
      },
      {
       "setup": "GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short",
@@ -14814,7 +16582,24 @@
       "rank": 17,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.925,
+        "trades": 12
+       },
+       "flat": {
+        "avg_r": -0.676,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": 0.568,
+        "trades": 19
+       },
+       "unknown": 0,
+       "down_day_only": true,
+       "text": "Up -0.93 (12) / Flat -0.68 (2) / Down +0.57 (19)"
+      }
      },
      {
       "setup": "IDX1-qqq100-0955-TQQQ-hold",
@@ -14835,7 +16620,24 @@
       "rank": 21,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 4.968,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.586,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +4.97 (2) / Flat +0.59 (1) / Down –"
+      }
      },
      {
       "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
@@ -14856,7 +16658,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 3.081,
+        "trades": 7
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": 0.079,
+        "trades": 4
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +3.08 (7) / Flat – / Down +0.08 (4)"
+      }
      },
      {
       "setup": "GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short",
@@ -14877,7 +16696,24 @@
       "rank": 40,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": 2.801,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat +2.80 (1) / Down –"
+      }
      },
      {
       "setup": "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4",
@@ -14898,7 +16734,24 @@
       "rank": 42,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.249,
+        "trades": 7
+       },
+       "flat": {
+        "avg_r": 0.104,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.25 (7) / Flat +0.10 (2) / Down –"
+      }
      },
      {
       "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
@@ -14919,7 +16772,24 @@
       "rank": 43,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -1.083,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.742,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -1.08 (2) / Flat +0.74 (5) / Down –"
+      }
      },
      {
       "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
@@ -14940,7 +16810,24 @@
       "rank": 44,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": 0.345,
+        "trades": 96
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat – / Down +0.34 (96)"
+      }
      },
      {
       "setup": "GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short",
@@ -14961,7 +16848,24 @@
       "rank": 47,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": 1.079,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat – / Down +1.08 (2)"
+      }
      },
      {
       "setup": "GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short",
@@ -14982,7 +16886,24 @@
       "rank": 50,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": 1.395,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat +1.40 (1) / Down –"
+      }
      },
      {
       "setup": "GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short",
@@ -15003,7 +16924,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.798,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": 0.299,
+        "trades": 12
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.80 (2) / Down +0.30 (12)"
+      }
      },
      {
       "setup": "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1",
@@ -15024,7 +16962,24 @@
       "rank": 52,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.681,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.224,
+        "trades": 6
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.68 (2) / Flat +0.22 (6) / Down –"
+      }
      },
      {
       "setup": "GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short",
@@ -15045,7 +17000,24 @@
       "rank": 54,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": 0.623,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat – / Down +0.62 (2)"
+      }
      },
      {
       "setup": "GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short",
@@ -15066,7 +17038,24 @@
       "rank": 56,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": 0.537,
+        "trades": 8
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat – / Down +0.54 (8)"
+      }
      },
      {
       "setup": "GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long",
@@ -15087,7 +17076,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 4.099,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.142,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": -1.144,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +4.10 (2) / Flat +0.14 (2) / Down -1.14 (2)"
+      }
      },
      {
       "setup": "GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short",
@@ -15108,7 +17114,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.059,
+        "trades": 7
+       },
+       "flat": {
+        "avg_r": 0.36,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.06 (7) / Flat +0.36 (1) / Down –"
+      }
      },
      {
       "setup": "RW6-ns2-up3-short-FD-WB2",
@@ -15129,7 +17152,24 @@
       "rank": 60,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.07,
+        "trades": 20
+       },
+       "flat": {
+        "avg_r": 0.428,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.07 (20) / Flat +0.43 (3) / Down –"
+      }
      },
      {
       "setup": "GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short",
@@ -15150,7 +17190,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.014,
+        "trades": 20
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.01 (20) / Flat – / Down –"
+      }
      },
      {
       "setup": "C5-NMW-S-short",
@@ -15171,7 +17228,8 @@
       "rank": 62,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "CWT04-backside-lh-a25-short",
@@ -15192,7 +17250,8 @@
       "rank": 63,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "CWT04-backside-vwaptest-a25-short",
@@ -15213,7 +17272,8 @@
       "rank": 64,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2",
@@ -15234,7 +17294,8 @@
       "rank": 65,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2",
@@ -15255,7 +17316,8 @@
       "rank": 66,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short",
@@ -15276,7 +17338,8 @@
       "rank": 67,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short",
@@ -15297,7 +17360,8 @@
       "rank": 68,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short",
@@ -15318,7 +17382,8 @@
       "rank": 69,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short",
@@ -15339,7 +17404,8 @@
       "rank": 70,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "IDX1-qqq100-0955-TQQQ-trail",
@@ -15360,7 +17426,24 @@
       "rank": 71,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 1.253,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.256,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.25 (2) / Flat +0.26 (1) / Down –"
+      }
      },
      {
       "setup": "MF3-open-flowsell-rsi5hi-WB2",
@@ -15381,7 +17464,24 @@
       "rank": 72,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.214,
+        "trades": 4
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.21 (4) / Down –"
+      }
      },
      {
       "setup": "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2",
@@ -15402,7 +17502,24 @@
       "rank": 75,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -1.119,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": 0.751,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -1.12 (1) / Flat +0.75 (1) / Down –"
+      }
      },
      {
       "setup": "GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short",
@@ -15423,7 +17540,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.942,
+        "trades": 6
+       },
+       "flat": {
+        "avg_r": -0.084,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": 0.458,
+        "trades": 4
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.94 (6) / Flat -0.08 (3) / Down +0.46 (4)"
+      }
      },
      {
       "setup": "GEN-261021-03-RSI5le34-Ret15mATRge0p12-DayRngVsPrevge1p2-LUNCH-SPYltm0p25-t05s1-short",
@@ -15444,7 +17578,24 @@
       "rank": 78,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.357,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": -1.057,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": -0.229,
+        "trades": 7
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.36 (1) / Flat -1.06 (1) / Down -0.23 (7)"
+      }
      },
      {
       "setup": "IDX3-spy075-0955-3x-trail",
@@ -15465,7 +17616,24 @@
       "rank": 79,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 1.124,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.12 (2) / Flat – / Down –"
+      }
      },
      {
       "setup": "IDX5-spy050-0945-3x-trail",
@@ -15486,7 +17654,24 @@
       "rank": 81,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 1.07,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.07 (2) / Flat – / Down –"
+      }
      },
      {
       "setup": "CWT04-backside-vwaptest-a15-short",
@@ -15507,7 +17692,24 @@
       "rank": 87,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.34,
+        "trades": 5
+       },
+       "flat": {
+        "avg_r": -1.504,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": 1.717,
+        "trades": 1
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.34 (5) / Flat -1.50 (3) / Down +1.72 (1)"
+      }
      },
      {
       "setup": "GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long",
@@ -15528,7 +17730,24 @@
       "rank": 89,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.633,
+        "trades": 16
+       },
+       "flat": {
+        "avg_r": -0.852,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.63 (16) / Flat -0.85 (3) / Down –"
+      }
      },
      {
       "setup": "IDX2-spy075-0945-3x-trail",
@@ -15549,7 +17768,24 @@
       "rank": 90,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.714,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.71 (2) / Flat – / Down –"
+      }
      },
      {
       "setup": "GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short",
@@ -15570,7 +17806,24 @@
       "rank": 95,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.677,
+        "trades": 8
+       },
+       "flat": {
+        "avg_r": -0.51,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.68 (8) / Flat -0.51 (5) / Down –"
+      }
      },
      {
       "setup": "GEN-POD1022-03-wt-bull-flag-bailout-S-long",
@@ -15591,7 +17844,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.232,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": 0.604,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.23 (2) / Flat – / Down +0.60 (2)"
+      }
      },
      {
       "setup": "LD6-spy-dip020atr-breadthturn-spxl-holdtr-long",
@@ -15612,7 +17882,24 @@
       "rank": 102,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.249,
+        "trades": 6
+       },
+       "flat": {
+        "avg_r": -0.198,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": -1.063,
+        "trades": 1
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.25 (6) / Flat -0.20 (1) / Down -1.06 (1)"
+      }
      },
      {
       "setup": "GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long",
@@ -15633,7 +17920,24 @@
       "rank": 105,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.368,
+        "trades": 42
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.37 (42) / Flat – / Down –"
+      }
      },
      {
       "setup": "LD3-st2-idxturn-t05s1-long",
@@ -15654,7 +17958,24 @@
       "rank": 106,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.399,
+        "trades": 7
+       },
+       "flat": {
+        "avg_r": -0.447,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": -0.242,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.40 (7) / Flat -0.45 (3) / Down -0.24 (2)"
+      }
      },
      {
       "setup": "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2",
@@ -15675,7 +17996,24 @@
       "rank": 109,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.276,
+        "trades": 9
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.28 (9) / Flat – / Down –"
+      }
      },
      {
       "setup": "GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long",
@@ -15696,7 +18034,24 @@
       "rank": 108,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.269,
+        "trades": 4
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.27 (4) / Flat – / Down –"
+      }
      },
      {
       "setup": "LD5-st2-breadthup-t05s1-long",
@@ -15717,7 +18072,24 @@
       "rank": 111,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.522,
+        "trades": 5
+       },
+       "flat": {
+        "avg_r": -0.71,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": -0.3,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.52 (5) / Flat -0.71 (2) / Down -0.30 (2)"
+      }
      },
      {
       "setup": "GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long",
@@ -15738,7 +18110,24 @@
       "rank": 114,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.054,
+        "trades": 59
+       },
+       "flat": {
+        "avg_r": -0.737,
+        "trades": 5
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.05 (59) / Flat -0.74 (5) / Down –"
+      }
      },
      {
       "setup": "GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long",
@@ -15759,7 +18148,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.284,
+        "trades": 30
+       },
+       "flat": {
+        "avg_r": 0.354,
+        "trades": 30
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.28 (30) / Flat +0.35 (30) / Down –"
+      }
      },
      {
       "setup": "GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long",
@@ -15780,7 +18186,24 @@
       "rank": 116,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.055,
+        "trades": 9
+       },
+       "flat": {
+        "avg_r": -0.168,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.06 (9) / Flat -0.17 (1) / Down –"
+      }
      },
      {
       "setup": "GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long",
@@ -15801,7 +18224,24 @@
       "rank": 119,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.079,
+        "trades": 40
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.08 (40) / Flat – / Down –"
+      }
      },
      {
       "setup": "GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long",
@@ -15822,7 +18262,24 @@
       "rank": 121,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.075,
+        "trades": 7
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.07 (7) / Flat – / Down –"
+      }
      },
      {
       "setup": "GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long",
@@ -15843,7 +18300,24 @@
       "rank": 123,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.01,
+        "trades": 16
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.01 (16) / Down –"
+      }
      },
      {
       "setup": "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3",
@@ -15864,7 +18338,24 @@
       "rank": 122,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.132,
+        "trades": 6
+       },
+       "flat": {
+        "avg_r": 0.134,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.13 (6) / Flat +0.13 (2) / Down –"
+      }
      },
      {
       "setup": "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long",
@@ -15885,7 +18376,24 @@
       "rank": 125,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 1.218,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": -0.611,
+        "trades": 7
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +1.22 (2) / Flat -0.61 (7) / Down –"
+      }
      },
      {
       "setup": "GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long",
@@ -15906,7 +18414,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.088,
+        "trades": 72
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.09 (72) / Flat – / Down –"
+      }
      },
      {
       "setup": "GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long",
@@ -15927,7 +18452,8 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long",
@@ -15948,7 +18474,8 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long",
@@ -15969,7 +18496,8 @@
       "rank": 128,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long",
@@ -15990,7 +18518,8 @@
       "rank": 129,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long",
@@ -16011,7 +18540,8 @@
       "rank": 130,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long",
@@ -16032,7 +18562,8 @@
       "rank": 131,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long",
@@ -16053,7 +18584,8 @@
       "rank": 132,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long",
@@ -16074,7 +18606,8 @@
       "rank": 133,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long",
@@ -16095,7 +18628,8 @@
       "rank": 134,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "LD4-st4-breadthup-t1s05-long",
@@ -16116,7 +18650,8 @@
       "rank": 135,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": null
      },
      {
       "setup": "ULT-14-snap-long",
@@ -16137,7 +18672,24 @@
       "rank": 138,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.129,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.335,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": -0.543,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.13 (2) / Flat +0.34 (1) / Down -0.54 (2)"
+      }
      },
      {
       "setup": "GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long",
@@ -16158,7 +18710,24 @@
       "rank": 139,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -0.343,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -0.34 (1) / Down –"
+      }
      },
      {
       "setup": "GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long",
@@ -16179,7 +18748,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": -1.24,
+        "trades": 1
+       },
+       "down": {
+        "avg_r": 0.143,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat -1.24 (1) / Down +0.14 (2)"
+      }
      },
      {
       "setup": "GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long",
@@ -16200,7 +18786,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.614,
+        "trades": 1
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.61 (1) / Flat – / Down –"
+      }
      },
      {
       "setup": "GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long",
@@ -16221,7 +18824,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": -0.432,
+        "trades": 3
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat – / Down -0.43 (3)"
+      }
      },
      {
       "setup": "LD8-spy-dip030-breadthturn-spxl-holdtr-long",
@@ -16242,7 +18862,24 @@
       "rank": 141,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.046,
+        "trades": 4
+       },
+       "flat": {
+        "avg_r": 0.059,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": -1.061,
+        "trades": 2
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.05 (4) / Flat +0.06 (2) / Down -1.06 (2)"
+      }
      },
      {
       "setup": "GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long",
@@ -16263,7 +18900,24 @@
       "rank": null,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.713,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.71 (2) / Flat – / Down –"
+      }
      },
      {
       "setup": "GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long",
@@ -16284,7 +18938,24 @@
       "rank": 143,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.474,
+        "trades": 8
+       },
+       "flat": {
+        "avg_r": -0.926,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.47 (8) / Flat -0.93 (3) / Down –"
+      }
      },
      {
       "setup": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2",
@@ -16305,7 +18976,24 @@
       "rank": 144,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.387,
+        "trades": 13
+       },
+       "flat": {
+        "avg_r": -1.111,
+        "trades": 2
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.39 (13) / Flat -1.11 (2) / Down –"
+      }
      },
      {
       "setup": "ULT-HV2-shock-snap-etf-long-K",
@@ -16326,7 +19014,24 @@
       "rank": 145,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": 0.535,
+        "trades": 3
+       },
+       "flat": {
+        "avg_r": -0.863,
+        "trades": 6
+       },
+       "down": {
+        "avg_r": -0.543,
+        "trades": 1
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up +0.54 (3) / Flat -0.86 (6) / Down -0.54 (1)"
+      }
      },
      {
       "setup": "LIQ-pdl-sweep-open15-vwap-long",
@@ -16347,7 +19052,24 @@
       "rank": 146,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "flat": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "down": {
+        "avg_r": -0.72,
+        "trades": 4
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up – / Flat – / Down -0.72 (4)"
+      }
      },
      {
       "setup": "GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long",
@@ -16368,7 +19090,24 @@
       "rank": 147,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.42,
+        "trades": 11
+       },
+       "flat": {
+        "avg_r": -0.486,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.42 (11) / Flat -0.49 (3) / Down –"
+      }
      },
      {
       "setup": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1",
@@ -16389,7 +19128,24 @@
       "rank": 148,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -0.572,
+        "trades": 15
+       },
+       "flat": {
+        "avg_r": -0.824,
+        "trades": 4
+       },
+       "down": {
+        "avg_r": null,
+        "trades": 0
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -0.57 (15) / Flat -0.82 (4) / Down –"
+      }
      },
      {
       "setup": "SR-R10F-inplay-momentum-1100",
@@ -16410,7 +19166,24 @@
       "rank": 150,
       "label": null,
       "near_retire": false,
-      "verdict": "too early to tell"
+      "verdict": "too early to tell",
+      "daytype": {
+       "up": {
+        "avg_r": -1.067,
+        "trades": 2
+       },
+       "flat": {
+        "avg_r": 0.165,
+        "trades": 3
+       },
+       "down": {
+        "avg_r": -0.354,
+        "trades": 3
+       },
+       "unknown": 0,
+       "down_day_only": false,
+       "text": "Up -1.07 (2) / Flat +0.17 (3) / Down -0.35 (3)"
+      }
      }
     ]
    }
@@ -16443,6 +19216,10 @@
     "name": "Gap-Down Rebound Overbought Short (all day) — WB4: no thin-R names, RSI(5) ≤ 90, slope ≤ 1.0",
     "text": "Biggest failure: Gap-Down Rebound Overbought Short (all day) — WB4: no thin-R names, RSI(5) ≤ 90, slope ≤ 1.0 (Testing B) — -0.44R a trade, -125.1R total over 12 sessions."
    }
-  ]
+  ],
+  "daytype": {
+   "note": "Day type = SPY from the 09:50 reference to the close (up > +0.3%, down < -0.3%, flat between; owner anchor rule 11-14). Known only after the close: display only, never a live switch. 'down-day only' = up-day avg R <= -0.10 over >= 10 up-day trades while the down-day avg R is > 0.",
+   "error": null
+  }
  }
 }

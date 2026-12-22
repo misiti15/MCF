@@ -355,13 +355,17 @@ End-of-day reports: <a href="report.html">open</a></div></div></header>
       <th>Green sessions</th><th>W/o best day</th><th class="hs" title="Today's members applied to the whole window (hindsight)">Today's members (hindsight)</th><th class="l">Rule changes in window</th></tr></thead><tbody>${rows}</tbody></table>` +
       (g.picked_before ? `<div class="sm" style="margin-top:4px">Group R = each session scored with the group as it stood the night before it, so no hindsight (${B.recorded || 0} sessions from the published group, ${B.rebuilt || 0} rebuilt from the trades before each session with the same rule). The greyed column applies today's members to the whole window; they were picked using those same results, so it reads high.</div>` : "");
     const S = D.setups.filter(x => g.members.includes(x.setup));
+    // SPY day type (owner 2026-12-22): display only, known after the close, never a live switch
+    const DTC = d => !d ? "–" : ["up", "flat", "down"].map(b => { const c = d[b] || {}; return c.avg_r == null ? "–" : `<span class="${cl(c.avg_r)}">${f(c.avg_r)}</span> <span class="sm">(${c.trades})</span>`; }).join(" / ") +
+      (d.down_day_only ? ' <span class="tag1" title="up-day avg R ≤ −0.10 over ≥ 10 up-day trades while the down-day avg R is > 0">down-day only</span>' : "");
     q("#pc-mem-h").textContent = `Members (top ${g.size} of ${D.excluded.eligible} eligible)`;
     q("#pc-mem").innerHTML = S.length ? `<table><thead><tr><th>#</th><th class="l">Setup</th><th class="l">Account now</th><th>Live trades</th><th>C20</th><th>Avg R</th>
-      <th>Avg R w/o best day</th><th>${last ? "Today" : "Last session"} R</th><th>Week R</th><th>Since ARENA R</th></tr></thead><tbody>${S.map(x => {
+      <th>Avg R w/o best day</th><th title="${e(((D.daytype || {}).note) || "SPY day type, 09:50 to the close")}">Up / Flat / Down<br><span class="sm">avg R (trades)</span></th><th>${last ? "Today" : "Last session"} R</th><th>Week R</th><th>Since ARENA R</th></tr></thead><tbody>${S.map(x => {
         const nm = (NM[x.setup] || {}).name || x.setup, w = x.windows;
         return `<tr><td>${x.rank}</td><td class="l nm" title="${e(x.setup)}">${e(nm)}</td><td class="l">${x.accounts.map(acct).join(", ")}</td>
           <td>${x.trades}</td><td>${f(x.c20, 3)}</td><td class="${cl(x.avg_r)}">${f(x.avg_r, 3)}</td>
           <td class="${cl(x.exbest_avg_r)}" title="best session ${x.best_share != null ? Math.round(x.best_share * 100) + "% of its total R" : "–"}">${f(x.exbest_avg_r, 3)}${x.one_day ? '<span class="tag1">1 day</span>' : ""}</td>
+          <td style="white-space:nowrap">${DTC(x.daytype)}</td>
           <td class="${cl(w.today.r)}">${w.today.trades ? f(w.today.r) : "–"}</td><td class="${cl(w.week.r)}">${w.week.trades ? f(w.week.r) : "–"}</td>
           <td class="${cl(w.arena.r)}">${w.arena.trades ? f(w.arena.r) : "–"}</td></tr>`; }).join("")}</tbody></table>`
       : `<div class="empty" style="padding:10px">No setup meets the rule yet.</div>`;
@@ -1790,11 +1794,12 @@ window.MCF_SHADOW = (() => {
     if (!S) { el.innerHTML = `<div class="empty">The simple view appears once docs/live/expected.json has its nightly <code>simple</code> block. Use “Full table” meanwhile.</div>`; return; }
     const acc = x => (x.accounts || []).map(a => `<span class="lb-ac">${e(a)}</span>`).join("");
     const row = x => `<li class="sr" tabindex="0" title="${e(x.setup)}" data-setup="${e(x.setup)}">` +
-      `<span class="nm">${e(x.name || x.setup)}${acc(x)}${x.label ? ` <span class="lbb sm b-losing">${e(x.label)}</span>` : ""}</span>` +
+      `<span class="nm">${e(x.name || x.setup)}${acc(x)}${x.label ? ` <span class="lbb sm b-losing">${e(x.label)}</span>` : ""}${x.daytype && x.daytype.down_day_only ? ` <span class="lbb sm b-early" title="SPY day type (09:50 to the close): up-day avg R ≤ −0.10 over ≥ 10 up-day trades while the down-day avg R is > 0. Known after the close only, display only.">down-day only</span>` : ""}</span>` +
       `<span class="ar ${cls(x.avg_r)}" title="Avg R per trade (live, after costs)">${f(x.avg_r)}R</span>` +
       `<span class="ss">${x.sessions} session${x.sessions === 1 ? "" : "s"}</span><span class="vd">${e(x.verdict)}</span>` +
       `<span class="more">${e(x.setup)} · ${x.trades} trades · total ${f(x.total_r, 1)}R · avg R w/o best day ${f(x.wo_best_r)} · Day t ${x.t_day == null ? "–" : f(x.t_day, 1, false)}` +
-      ` · expected avg R ${f(x.expected_avg_r, 3)}${x.rank ? " · MCF rank #" + x.rank : ""}</span></li>`;
+      ` · expected avg R ${f(x.expected_avg_r, 3)}${x.rank ? " · MCF rank #" + x.rank : ""}` +
+      (x.daytype ? ` · SPY day (09:50→close) Up / Flat / Down: avg R (trades) ${["up", "flat", "down"].map(b => { const c = x.daytype[b] || {}; return c.avg_r == null ? "–" : `${f(c.avg_r)} (${c.trades})`; }).join(" / ")}` : "") + `</span></li>`;
     const grp = g => {
       const head = `<span class="lbb ${SGC[g.key]}">${e(g.title)}</span><span class="n">${g.count}</span>`;
       if (g.key === "early") return `<details class="sg" data-g="early"><summary><h3 style="display:inline-flex">${head}<span class="n">· no verdict yet, tap to list</span></h3></summary>` +

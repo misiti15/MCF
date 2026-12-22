@@ -33,6 +33,7 @@ import numpy as np
 import pandas as pd
 
 from . import c20 as C20
+from . import daytype as DTY
 from . import winning_setups as WS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -572,6 +573,28 @@ def keep_spy(doc: dict, prev: dict | None, day: str, err: str | None) -> dict:
     return doc
 
 
+def add_daytypes(doc: dict, trades: pd.DataFrame, day: str, buckets: dict | None = None, err: str | None = None) -> dict:
+    """SPY day-type columns (owner 2026-12-22, mcf/report/daytype.py) on each candidate row: 'Up / Flat / Down: avg R
+    (trades)' on the card's own lots (non-Graveyard, LR8 R after costs, identical signals once) + the 'down-day only'
+    flag. DISPLAY ONLY: no ranking, membership or gate reads it; known after the close, never a live switch."""
+    lots = C20.lots_frame(trades) if trades is not None and len(trades) else pd.DataFrame(columns=["setup", "date", "r", "account"])
+    lots = lots[(lots["account"] != GRAVEYARD) & (lots["date"] <= day)]
+    if buckets is None:
+        try:
+            buckets, err = DTY.load(lots["date"].unique(), day)
+        except Exception as e:  # noqa: BLE001 - display only
+            buckets, err = {}, type(e).__name__
+    rows = doc.get("setups") or []
+    split = DTY.split(lots, buckets, only=[r["setup"] for r in rows]) if buckets and len(lots) else {}
+    for r in rows:
+        r["daytype"] = split.get(r["setup"])
+    seen = set(lots["date"])
+    doc["daytype"] = {"note": DTY.NOTE, "error": err,
+                      "sessions": {b: sum(v == b for d, v in buckets.items() if d in seen) for b in DTY.BUCKETS},
+                      "down_day_only": sorted(s for s, v in split.items() if v.get("down_day_only"))}
+    return doc
+
+
 def main_from(trades: pd.DataFrame, day: str, assign: dict | None = None) -> str:
     """Called by mcf.report.c20.main (nightly) with the journals it already read."""
     try:
@@ -588,6 +611,7 @@ def main_from(trades: pd.DataFrame, day: str, assign: dict | None = None) -> str
         spy, err = None, f"{type(e).__name__}: {str(e)[:160]}"
     doc = build(trades, assign if assign is not None else C20._load_assign(), day, prev=prev, n_default=config_n(),
                 spy_close=None if err else spy)
+    add_daytypes(doc, trades, day)
     keep_spy(doc, prev, day, err)
     if err:
         print(f"::warning::SPY daily closes not fetched ({err}); kept the previous S&P 500 side "

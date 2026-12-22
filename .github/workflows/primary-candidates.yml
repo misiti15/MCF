@@ -15,7 +15,7 @@ on:
         default: ""
 
 permissions:
-  contents: write     # docs/live/ report files only (primary_candidates, c20, missed_whatif, solo_spy, vetted_book, new_setups, decisions, expected)
+  contents: write     # docs/live/ report files only (primary_candidates, spy_daytypes, c20, missed_whatif, solo_spy, vetted_book, new_setups, decisions, expected)
 
 concurrency:
   group: mcf-primary-candidates
@@ -51,11 +51,18 @@ jobs:
       - name: Research branch (read-only ref, decisions / Solo vs SPY copies)
         run: git fetch -q --depth 1 origin "+claude/charming-mccarthy-i3rhhr:refs/remotes/origin/claude/charming-mccarthy-i3rhhr" || echo "::warning::research branch not fetched"
       - name: Refresh dashboard data (C20, missed what-if, Solo vs SPY, Vetted book, New this week, decisions, expected / MCF rank)
+        # SPY 5-minute bars for the day-type columns (owner 2026-12-22) if docs/live/spy_daytypes.json lacks a session:
+        # read-only market-data GET only.
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_DATA_FEED: sip
         run: python -m mcf.report.dash_refresh --no-spy ${{ inputs.day && format('--day {0}', inputs.day) || '' }} || echo "::warning::dashboard refresh failed - files left as they were"
       - name: Save
         run: |
           git config user.name mcf-bot; git config user.email mcf-bot@users.noreply.github.com
           git add docs/live/primary_candidates.json
+          git add docs/live/spy_daytypes.json 2> /dev/null || true
           git add docs/live/c20.json docs/live/missed_whatif.json docs/live/solo_spy.json docs/live/vetted_book.json \
                   docs/live/new_setups.json docs/live/decisions.json docs/live/footrace.json docs/live/expected.json 2> /dev/null || true
           git diff --cached --quiet && { echo "no change"; exit 0; }
