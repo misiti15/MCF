@@ -8,8 +8,8 @@ so the locked block 2024-11-01..2025-02-28 is never in range.
 The feed tags many non-US tickers that collide with US symbols (e.g. 'AEP' = Atlas Engineered Products, 'AIR' = Airbus),
 so an article counts for a symbol only when its headline names the company of that universe row (name_ok below).
 An earnings event = a headline that reports results for a period (quarter / half / fiscal year), not a date notice,
-dividend, trial readout or production update. Several headlines within 20 days collapse into the first one.
-    python research/earnings_cal_1222/build_calendar.py <raw_dir> <universe.csv>
+dividend, trial readout or production update. Candidates within 45 days are one event; see pick().
+    python research/earnings_cal_1222/build_calendar.py <raw_dir> <universe.csv> [<daily_bars.parquet>]
 Educational only - not financial advice."""
 import gzip
 import json
@@ -32,7 +32,7 @@ PERIOD_RX = re.compile(PERIOD, re.I)
 NOT_EVENT = re.compile(
     r"\b(to (report|announce|release|host|hold|present)|will (report|announce|release|host)|schedul\w*|release date|"
     r"earnings date|results date|date (for|of)|dates? set|sets? date|conference call|webcast|expected to|prepares|"
-    r"earnings call|results call|preview|ahead of|dividend|distribution|phase [1-3i]+|trial|study|data|drill|assay|production results|"
+    r"earnings call|results call|planned|upcoming|timing|presentation|preliminary|scheduled?|preview|ahead of|dividend|distribution|phase [1-3i]+|trial|study|data|drill|assay|production results|"
     r"operational update|operating update|tender|annual general|meeting|price target|rating|upgrade|downgrade|"
     r"analysts?|estimates? for|investors? (await|eye)|what to expect|options|short interest|insider|stake|holding)\b",
     re.I)
@@ -76,6 +76,25 @@ def session_of(ts: pd.Timestamp) -> tuple[str, str]:
     return "AMC", next_trading_day(d, 1).isoformat()
 
 
+def pick(sym, cl, vr):
+    cands, cnt = {}, {}
+    for r in cl:
+        cands.setdefault(r.session, r)
+        cnt[r.session] = cnt.get(r.session, 0) + 1
+    v = {d: vr.get((sym, d)) for d in cands}
+    have = {d: x for d, x in v.items() if x is not None and x == x}
+    if have:
+        d = max(have, key=have.get); how = "volume"
+    else:
+        d = min(cands, key=lambda k: (-cnt[k], k)); how = "most_headlines"
+    r = cands[d]
+    x = have.get(d)
+    return {"symbol": sym, "event_ts_et": r.ts.strftime("%Y-%m-%d %H:%M"), "timing": r.timing, "reaction_date": d,
+            "headline": r.headline[:160], "n_hl": len(cl), "n_cand_sessions": len(cands), "picked_by": how,
+            "react_vol_ratio": round(float(x), 2) if x is not None else None,
+            "vol_confirmed": bool(x is not None and x >= 1.5)}
+
+
 def main():
     raw, uni = Path(sys.argv[1]), pd.read_csv(sys.argv[2])
     names = dict(zip(uni.symbol.astype(str), uni.name))
@@ -99,18 +118,28 @@ def main():
     tm = A.ts.map(session_of)
     A["timing"], A["session"] = [t for t, _ in tm], [s for _, s in tm]
     assert not ((A.session >= LOCK[0]) & (A.session <= LOCK[1])).any()
-    # earnings events
+    # earnings events: candidates within 45 days of a cluster's first candidate are one quarter's event. The feed has
+    # stale / early items (e.g. a rehash of last quarter), so the event is the candidate whose reaction session has the
+    # biggest volume spike (daily bars, volume / prior 20-session average) when bars exist, else the session with the most
+    # candidate headlines (ties: earliest).
     E = A[A.is_earn & A.name_ok].sort_values(["symbol", "ts"])
+    vr = {}
+    if len(sys.argv) > 3 and Path(sys.argv[3]).exists():
+        D = pd.read_parquet(sys.argv[3]).sort_values(["symbol", "date"])
+        D["date"] = pd.to_datetime(D.date).dt.strftime("%Y-%m-%d")
+        D["vr"] = D.volume / D.groupby("symbol").volume.transform(lambda v: v.shift(1).rolling(20, min_periods=10).mean())
+        vr = dict(zip(zip(D.symbol, D.date), D.vr))
     ev = []
     for s, g in E.groupby("symbol"):
-        last = None
+        cl = []
         for r in g.itertuples():
-            if last is not None and (r.ts - last.ts).days < 20:
-                ev[-1]["n_hl"] += 1
-                continue
-            ev.append({"symbol": s, "event_ts_et": r.ts.strftime("%Y-%m-%d %H:%M"), "timing": r.timing,
-                       "reaction_date": r.session, "headline": r.headline[:160], "n_hl": 1})
-            last = r
+            if cl and (r.ts - cl[0].ts).days < 45:
+                cl.append(r); continue
+            if cl:
+                ev.append(pick(s, cl, vr))
+            cl = [r]
+        if cl:
+            ev.append(pick(s, cl, vr))
     C = pd.DataFrame(ev)
     C.to_csv(HERE / "earnings_calendar.csv", index=False)
     # per symbol-session news counts (name-matched articles only; raw tag counts beside them)
