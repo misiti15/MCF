@@ -26,8 +26,11 @@ from mcf.execution.market_calendar import is_trading_day, next_trading_day  # no
 LOCK = ("2024-11-01", "2025-02-28")
 PERIOD = (r"(\bQ[1-4]\b|\b(first|second|third|fourth)[- ]quarter|\bquarter(ly)?\b|\bH[12]\b|\bhalf[- ]year|\binterim\b"
           r"|\bfiscal\b|\bfull[- ]year\b|\byear[- ]end(ed)?\b|\b20\d\d (financial )?results\b)")
-REPORT = re.compile(r"\b(reports?|announces?|posts?|releases?|delivers?|unveils?|records?|achieves?|beats?|misses?)\b.*"
-                    r"\b(results|earnings|EPS|profit|loss|revenue|sales)\b", re.I)
+REPORT = re.compile(r"(\b(reports?|announces?|posts?|releases?|delivers?|unveils?|records?|achieves?|beats?|misses?)\b.*"
+                    r"\b(results|earnings|EPS|profit|loss|revenue|sales|performance)\b"
+                    r"|\b(raises|lowers|cuts|reaffirms|updates|maintains)\b.*\b(following|after|on|with|amid)\b.*\b(results|earnings)\b"
+                    r"|\b(earnings|EPS|revenue|sales|profit)\b.*\b(rises?|falls?|beats?|miss(es)?|tops?|declines?|grows?|jumps?|"
+                    r"drops?|increases?|decreases?|surges?|slumps?|climbs?)\b|\bearnings (beat|miss)\b)", re.I)
 PERIOD_RX = re.compile(PERIOD, re.I)
 NOT_EVENT = re.compile(
     r"\b(to (report|announce|release|host|hold|present)|will (report|announce|release|host)|schedul\w*|release date|"
@@ -36,7 +39,7 @@ NOT_EVENT = re.compile(
     r"operational update|operating update|tender|annual general|meeting|price target|rating|upgrade|downgrade|"
     r"analysts?|estimates? for|investors? (await|eye)|what to expect|options|short interest|insider|stake|holding)\b",
     re.I)
-SUFFIX = re.compile(r"\b(common stock|ordinary shares?|class [a-z]|american depositary shares?|depositary shares?|ads|"
+SUFFIX = re.compile(r"\b(common stock|capital stock|ordinary shares?|class [a-z]|american depositary shares?|depositary shares?|ads|"
                     r"each representing.*|inc\.?|incorporated|corp\.?|corporation|company|co\.?|ltd\.?|limited|plc|"
                     r"n\.v\.?|s\.a\.?|ag|se|llc|l\.p\.?|lp|holdings?|group|the|new|\(the\)|units?|shares?)\b", re.I)
 GENERIC = {"american", "first", "united", "general", "national", "international", "global", "royal", "western",
@@ -45,7 +48,7 @@ GENERIC = {"american", "first", "united", "general", "national", "international"
 
 
 def name_tokens(name: str) -> list[str]:
-    n = SUFFIX.sub(" ", str(name or "")).replace(",", " ")
+    n = SUFFIX.sub(" ", re.sub(r"\.com\b", "", str(name or ""), flags=re.I)).replace(",", " ")
     return [t.lower() for t in re.findall(r"[A-Za-z0-9&'.\-]+", n) if len(t.strip(".-")) >= 2][:3]
 
 
@@ -141,6 +144,22 @@ def main():
         if cl:
             ev.append(pick(s, cl, vr))
     C = pd.DataFrame(ev)
+    # share classes of one company (same name tokens, e.g. GOOG / GOOGL) share its events when a class has none
+    by_name = {}
+    for sy, t in toks.items():
+        if t and not re.search(r"preferred|depositary shares representing|warrant|notes|rights?\b|units?\b", str(names[sy]), re.I):
+            by_name.setdefault(tuple(t), []).append(sy)
+    extra = []
+    for sibs in (v for v in by_name.values() if len(v) > 1):
+        have = C[C.symbol.isin(sibs)]
+        for sy in sibs:
+            if len(have) and sy not in set(have.symbol):
+                src = have[have.symbol == have.symbol.iloc[0]].copy()
+                src["picked_by"] = src.picked_by + "+sibling:" + src.symbol
+                src["symbol"] = sy
+                extra.append(src)
+    if extra:
+        C = pd.concat([C] + extra, ignore_index=True).sort_values(["symbol", "reaction_date"]).reset_index(drop=True)
     C.to_csv(HERE / "earnings_calendar.csv", index=False)
     # per symbol-session news counts (name-matched articles only; raw tag counts beside them)
     N = (A.groupby(["symbol", "session"]).agg(n_tagged=("name_ok", "size"), n_news=("name_ok", "sum"),

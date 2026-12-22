@@ -1,0 +1,51 @@
+Educational only - not financial advice.
+D. coverage (share of common stocks with >= 1 event): {"Q2 (04-29..06-30)": {"universe_common_stocks": 0.779, "lab_symbols": 0.846}, "Q3 (07-01..09-30)": {"universe_common_stocks": 0.824, "lab_symbols": 0.91}, "Q4 (10-01..12-22)": {"universe_common_stocks": 0.869, "lab_symbols": 0.912}}
+A. Nasdaq recall {'n_ref': 2916, 'within_0d': 0.705, 'within_1d': 0.792, 'within_3d': 0.813}; news precision {'n_news_events': 2615, 'nasdaq_same_date': 0.88, 'nasdaq_within_3d': 0.975}
+   news events with no Nasdaq date within 3 days (sample):
+     ADSK 2026-11-10 06:33 Autodesk Reports Results for the Third Quarter of Fiscal Year 2027
+     ALH 2026-10-27 14:02 Alliance Laundry Announces Third Quarter 2026 Earnings
+     ALNT 2026-10-27 17:31 Allient Inc. Reports Quarterly Earnings Results
+     AMCR 2026-11-09 12:01 Amcor Reports Quarterly Financial Results and Updates Guidance
+     AMTB 2026-11-04 17:32 Amerant Bancorp Inc. Reports Third-Quarter 2026 Financial Results
+     ASTS 2026-11-14 21:02 AST SpaceMobile Reports Q3 2026 Financial Results and Strategic Updates
+     BCML 2026-11-09 17:32 BayCom Corp Reports Third Quarter 2026 Financial Results
+     BCO 2026-10-28 18:02 The Brink's Company Reports Q3 2026 Financial Results and Updates Outlook
+     BILI 2026-11-28 08:02 Bilibili Reports Third Quarter 2026 Financial Results
+     BKE 2026-11-05 09:32 The Buckle, Inc. Reports Q3 Revenue of $329.2 Million
+     BN 2026-11-06 09:31 Brookfield Asset Management Ltd. Reports Third Quarter 2026 Financial Results
+     BNTC 2026-10-28 09:03 Benitec Biopharma Announces Positive Interim Clinical Results for BB-301 in OPMD
+     BRX 2026-11-30 18:01 Brixmor Property Group Announces Fourth Quarter 2026 Earnings Release and Teleconference Dates
+     CIGI 2026-10-29 07:32 Colliers Reports Q3 2026 Investment Sales Performance
+     CRM 2026-11-02 09:31 Salesforce Reports Fiscal 2027 Second-Quarter Results and Announces M&A Activity
+   Nasdaq dates the news calendar missed (sample):
+     AAON 2026-11-05
+     ADIG 2026-11-12
+     ADSK 2026-11-24
+     ADUR 2026-10-15
+     ADUR 2026-10-21
+     AER 2026-10-28
+     AGNC 2026-10-19
+     AGPU 2026-11-13
+     AGYS 2026-10-26
+     ALH 2026-11-10
+     ALNT 2026-11-04
+     ALTG 2026-11-05
+     AMG 2026-11-02
+     AMRO 2026-11-09
+     AMTB 2026-10-22
+C. well-known names: news events (ET) vs Nasdaq dates (Nasdaq lists cover 10-02..12-22 only)
+   AAPL: news ['2026-04-30 06:31 BMO->2026-04-30', '2026-07-30 19:01 AMC->2026-07-31', '2026-09-03 06:31 BMO->2026-09-03', '2026-11-02 19:01 AMC->2026-11-03'] | nasdaq ['2026-11-02']
+   MSFT: news ['2026-04-29 17:01 AMC->2026-04-30', '2026-07-29 17:31 AMC->2026-07-30', '2026-10-28 16:31 AMC->2026-10-29'] | nasdaq ['2026-10-28']
+   NVDA: news ['2026-05-20 17:30 AMC->2026-05-21', '2026-07-10 16:31 AMC->2026-07-13', '2026-08-26 16:31 AMC->2026-08-27', '2026-11-17 19:01 AMC->2026-11-18'] | nasdaq ['2026-11-17']
+   AMZN: news ['2026-04-29 17:01 AMC->2026-04-30', '2026-07-30 16:31 AMC->2026-07-31', '2026-10-29 17:31 AMC->2026-10-30'] | nasdaq ['2026-10-29']
+   META: news ['2026-04-29 17:01 AMC->2026-04-30', '2026-07-07 16:31 AMC->2026-07-08', '2026-10-21 16:31 AMC->2026-10-22'] | nasdaq ['2026-10-21']
+   GOOGL: news [] | nasdaq ['2026-10-28']
+   TSLA: news ['2026-04-30 06:31 BMO->2026-04-30', '2026-07-22 16:31 AMC->2026-07-23', '2026-10-21 19:01 AMC->2026-10-22'] | nasdaq ['2026-10-21']
+   JPM: news ['2026-07-14 07:31 BMO->2026-07-14', '2026-10-13 07:31 BMO->2026-10-13'] | nasdaq ['2026-10-13']
+   WMT: news ['2026-05-21 07:30 BMO->2026-05-21', '2026-08-20 09:31 INTRADAY->2026-08-20', '2026-11-17 11:01 INTRADAY->2026-11-17'] | nasdaq ['2026-11-19']
+   ORCL: news ['2026-06-10 16:31 AMC->2026-06-11', '2026-09-10 16:31 AMC->2026-09-11', '2026-12-14 16:31 AMC->2026-12-15'] | nasdaq ['2026-12-14']
+   NFLX: news ['2026-07-16 16:32 AMC->2026-07-17', '2026-07-23 06:31 BMO->2026-07-23', '2026-10-20 19:01 AMC->2026-10-21'] | nasdaq ['2026-10-20']
+   COST: news ['2026-05-28 16:31 AMC->2026-05-29', '2026-09-24 17:31 AMC->2026-09-25', '2026-12-10 16:31 AMC->2026-12-11'] | nasdaq ['2026-12-10']
+   AVGO: news ['2026-06-03 17:31 AMC->2026-06-04', '2026-09-02 16:31 AMC->2026-09-03', '2026-12-09 17:31 AMC->2026-12-10'] | nasdaq ['2026-12-09']
+   MU: news ['2026-04-29 10:01 INTRADAY->2026-04-29', '2026-06-24 16:31 AMC->2026-06-25', '2026-09-30 16:32 AMC->2026-10-01', '2026-12-17 17:31 AMC->2026-12-18'] | nasdaq ['2026-12-17']
+   NKE: news ['2026-06-30 16:31 AMC->2026-07-01', '2026-10-01 16:31 AMC->2026-10-02', '2026-12-08 11:02 INTRADAY->2026-12-08'] | nasdaq ['2026-12-17']
