@@ -45,6 +45,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import daytype as DTY
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "live" / "expected.json"
 BT_PRIOR = ROOT / "docs" / "live" / "bt_prior.json"
@@ -160,7 +162,7 @@ def _side(s: str, lot_side: float | None, bt: dict, names: dict) -> tuple[str | 
 
 
 def build(trades: pd.DataFrame, assign: dict | None, replay: dict | None, bt_prior: dict | None, names: dict | None,
-          day: str, gates=DEFAULT_GATES) -> dict:
+          day: str, gates=DEFAULT_GATES, daytypes: dict | None = None) -> dict:
     t = trades if trades is not None and len(trades) else pd.DataFrame(columns=["strategy", "date", "r", "side"])
     t = t[t["date"].astype(str).str[:10] <= day].copy()
     t["date"] = t["date"].astype(str).str[:10]
@@ -250,8 +252,17 @@ def build(trades: pd.DataFrame, assign: dict | None, replay: dict | None, bt_pri
                    "with_replay": sum(r["replay"] is not None for r in ar), "with_live": sum(r["trades"] > 0 for r in ar)},
         "top": [s for s, _ in sorted(((s, r["rank"]) for s, r in rows.items() if r["rank"]), key=lambda kv: kv[1])][:30],
         "setups": rows,
-        "simple": simple_view(rows),
+        "simple": simple_view(rows, daytype=_daytype_split(t, rows, daytypes)),
     }
+
+
+def _daytype_split(t: pd.DataFrame, rows: dict, daytypes: dict | None) -> dict:
+    """SPY day-type split (owner 2026-12-22) of the simple view's setups on the same live lots as their avg R.
+    Display only: known after the close, never a live switch."""
+    if not daytypes or not len(t):
+        return {}
+    only = [s for s, r in rows.items() if r.get("pool") in SIMPLE_POOLS]
+    return DTY.split(t, daytypes, key="strategy", only=only)
 
 
 # Simple leaderboard view (owner 2026-12-21: "I would really just prefer to be able to see setups in their most simplistic
@@ -321,7 +332,7 @@ def _acc_txt(r: dict) -> str:
     return " + ".join(r.get("accounts") or []) or "no account"
 
 
-def simple_view(rows: dict, th: dict = SIMPLE) -> dict:
+def simple_view(rows: dict, th: dict = SIMPLE, daytype: dict | None = None) -> dict:
     """The `simple` block of docs/live/expected.json: groups (rows sorted by expected avg R, highest first; Failing worst
     first so the default 10 shown are the worst), one-line verdicts, 3 watch lines, thresholds and counts."""
     live = {s: r for s, r in rows.items() if r.get("pool") in SIMPLE_POOLS}
@@ -334,7 +345,8 @@ def simple_view(rows: dict, th: dict = SIMPLE) -> dict:
                        "avg_r": r.get("live_avg_r"), "wo_best_r": r.get("live_wo_best_r"), "t_day": r.get("t_day"),
                        "best_share": r.get("best_share"), "total_r": r.get("total_r"), "expected_avg_r": r.get("expected_avg_r"),
                        "rank": r.get("rank"), "label": ("Failing" if full else "Struggling") if g == "failing" else None,
-                       "near_retire": g == "failing" and near_retire(r, th), "verdict": simple_verdict(r, g, th)})
+                       "near_retire": g == "failing" and near_retire(r, th), "verdict": simple_verdict(r, g, th),
+                       "daytype": (daytype or {}).get(s)})
     ex = lambda x: x["expected_avg_r"] if x["expected_avg_r"] is not None else -9.0
     for k, v in out.items():
         if k == "failing":   # worst first, so the 10 shown by default are the worst
@@ -408,7 +420,12 @@ def _gates() -> list:
 
 
 def main_from(trades: pd.DataFrame, assign: dict | None, day: str) -> str:
-    doc = build(trades, assign, _load(REPLAY), _load(BT_PRIOR), _load(NAMES), day, _gates())
+    try:
+        dts, dterr = DTY.load(trades["date"] if trades is not None and len(trades) else [], day)
+    except Exception as e:  # noqa: BLE001 - display only
+        dts, dterr = {}, type(e).__name__
+    doc = build(trades, assign, _load(REPLAY), _load(BT_PRIOR), _load(NAMES), day, _gates(), daytypes=dts)
+    doc["simple"]["daytype"] = {"note": DTY.NOTE, "error": dterr}
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     c = doc["counts"]
     return (f"Expected / MCF rank {day}: {c['ranked']} ranked ({c['with_backtest']} with a backtest prior, "
