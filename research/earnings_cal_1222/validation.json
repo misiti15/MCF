@@ -1,35 +1,88 @@
 {
  "nasdaq_recall": {
   "n_ref": 2916,
-  "within_0d": 0.705,
-  "within_1d": 0.792,
-  "within_3d": 0.813
+  "within_0d": 0.716,
+  "within_1d": 0.805,
+  "within_3d": 0.825
  },
  "news_precision": {
-  "n_news_events": 2615,
-  "nasdaq_same_date": 0.88,
-  "nasdaq_within_3d": 0.975
+  "n_news_events": 2633,
+  "nasdaq_same_date": 0.889,
+  "nasdaq_within_3d": 0.983
+ },
+ "price_check_single_candidate_events": {
+  "n": 6705,
+  "react_biggest_vol": 0.709,
+  "react_vol2x": 0.501,
+  "note": "events whose cluster had ONE candidate session: the volume pick played no part"
+ },
+ "price_check_all": {
+  "n": 7738,
+  "react_biggest_vol": 0.722,
+  "react_vol2x": 0.514,
+  "by_timing": {
+   "AMC": {
+    "n": 3563,
+    "med_vr_prev": 1.384,
+    "med_vr_react": 2.042,
+    "med_vr_next": 1.336,
+    "med_move_react": 4.168,
+    "med_move_prev": 1.966,
+    "react_biggest_vol": 0.72,
+    "react_vol2x": 0.516
+   },
+   "BMO": {
+    "n": 3276,
+    "med_vr_prev": 1.29,
+    "med_vr_react": 2.063,
+    "med_vr_next": 1.383,
+    "med_move_react": 4.218,
+    "med_move_prev": 1.656,
+    "react_biggest_vol": 0.736,
+    "react_vol2x": 0.524
+   },
+   "INTRADAY": {
+    "n": 815,
+    "med_vr_prev": 1.286,
+    "med_vr_react": 1.998,
+    "med_vr_next": 1.384,
+    "med_move_react": 4.062,
+    "med_move_prev": 1.645,
+    "react_biggest_vol": 0.71,
+    "react_vol2x": 0.498
+   },
+   "NONTRADING": {
+    "n": 84,
+    "med_vr_prev": 1.287,
+    "med_vr_react": 1.259,
+    "med_vr_next": 1.052,
+    "med_move_react": 3.137,
+    "med_move_prev": 2.168,
+    "react_biggest_vol": 0.393,
+    "react_vol2x": 0.19
+   }
+  }
  },
  "coverage_symbols_with_event": {
   "Q2 (04-29..06-30)": {
-   "universe_common_stocks": 0.779,
-   "lab_symbols": 0.846
+   "universe_common_stocks": 0.778,
+   "lab_symbols": 0.844
   },
   "Q3 (07-01..09-30)": {
-   "universe_common_stocks": 0.824,
-   "lab_symbols": 0.91
+   "universe_common_stocks": 0.829,
+   "lab_symbols": 0.92
   },
   "Q4 (10-01..12-22)": {
-   "universe_common_stocks": 0.869,
-   "lab_symbols": 0.912
+   "universe_common_stocks": 0.872,
+   "lab_symbols": 0.916
   }
  },
- "n_events": 7778,
- "n_symbols": 2935,
+ "n_events": 7750,
+ "n_symbols": 2924,
  "timing_counts": {
-  "AMC": 3558,
-  "BMO": 3282,
-  "INTRADAY": 833,
-  "NONTRADING": 105
+  "AMC": 3564,
+  "BMO": 3283,
+  "INTRADAY": 818,
+  "NONTRADING": 85
  }
 }

@@ -2,7 +2,7 @@
  A. Against the live Nasdaq lists (nasdaq_ref.csv, 2026-10-06..2026-12-18 where the +-4-day lists are dense): recall
     (Nasdaq dates found by the news calendar: same ET date, within 1 and 3 calendar days) and precision (news events
     for symbols the Nasdaq lists cover, in the same window, that have a Nasdaq date within 3 days).
- B. Price check (rebuilt daily table, lab symbols): volume on the reaction session / its 20-day average and |close-to-
+ B. Price check (universe daily bars, fetch_daily.py): volume on the reaction session / its 20-day average and |close-to-
     close| move, vs the session before and after - if the timing (BMO / AMC) is right, the reaction session is the
     biggest of the three.
  C. A few well-known names printed side by side (news event vs Nasdaq date).
@@ -68,7 +68,7 @@ if len(sys.argv) > 1 and Path(sys.argv[1]).exists():
         s = D[(D.symbol == e.symbol) & D.i.between(i0 - 1, i0 + 1)].set_index("i")
         if len(s) < 3:
             continue
-        rows.append({"symbol": e.symbol, "timing": e.timing, "vr_prev": s.vr[i0 - 1], "vr_react": s.vr[i0],
+        rows.append({"symbol": e.symbol, "timing": e.timing, "single": e.n_cand_sessions == 1, "vr_prev": s.vr[i0 - 1], "vr_react": s.vr[i0],
                      "vr_next": s.vr[i0 + 1], "mv_prev": s.absret[i0 - 1], "mv_react": s.absret[i0], "mv_next": s.absret[i0 + 1]})
     P = pd.DataFrame(rows)
     P["react_biggest_vol"] = (P.vr_react >= P.vr_prev) & (P.vr_react >= P.vr_next)
@@ -77,9 +77,14 @@ if len(sys.argv) > 1 and Path(sys.argv[1]).exists():
                                 med_vr_next=("vr_next", "median"), med_move_react=("mv_react", "median"),
                                 med_move_prev=("mv_prev", "median"), react_biggest_vol=("react_biggest_vol", "mean"),
                                 react_vol2x=("react_vol2x", "mean")).round(3)
-    out["price_check_lab_symbols"] = {"n": len(P), "react_biggest_vol": round(float(P.react_biggest_vol.mean()), 3),
+    sg = P[P.single]
+    out["price_check_single_candidate_events"] = {"n": len(sg), "react_biggest_vol": round(float(sg.react_biggest_vol.mean()), 3),
+                                                  "react_vol2x": round(float(sg.react_vol2x.mean()), 3),
+                                                  "note": "events whose cluster had ONE candidate session: the volume pick played no part"}
+    out["price_check_all"] = {"n": len(P), "react_biggest_vol": round(float(P.react_biggest_vol.mean()), 3),
                                       "react_vol2x": round(float(P.react_vol2x.mean()), 3), "by_timing": b.to_dict("index")}
-    txt.append("B. price check (lab symbols, rebuilt daily table; vr = volume / 20-day avg, move = |close-to-close| %)")
+    txt.append("B. price check (universe daily bars, Alpaca SIP 1Day; vr = volume / 20-day avg, move = |close-to-close| %); "
+               f"single-candidate events (no volume pick): {out['price_check_single_candidate_events']}")
     txt.append(b.to_string())
 
 # C. well-known names
