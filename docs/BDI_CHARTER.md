@@ -85,6 +85,9 @@ This is a standing Claude role. It runs every weekday after the close, after the
 - **First studies (research/queue.jsonl, ids mech-*):** (1) Move Hunt on the SPY gap-up sessions (Primary's current six lost -29.8R on 10 of them); (2) a 09:35-09:45 decision-frame harness (64% of tradable top moves decide by 09:45; entries stay >= 09:50 under the owner rule, so the harness studies what is knowable then and acted on at 09:50); (3) an easy-to-borrow short universe in backtests, the generator and promotion screens (L3 shorts 56-60% ETB-blocked live); (4) an L3/RW family lane in one testing account.
 - Guardrails (docs/RESEARCH_RULES.md rule 26) apply: no day-type on/off switches on live setups; a day-type condition is part of a NEW setup's entry, pre-registered.
 
+## Goal: shorts that win on up-market days (owner 2026-12-22)
+- Owner, 2026-12-22: "I am completely fine with having 100% shorts if it means that they can still be efficient and profitable during up market days so lets not confuse what our goal is." Shorts are fine, even 100% of the book. The target is **short setups that are profitable on SPY-up days by catching stock-specific weakness** (relative-strength losers, failed breakouts while the index rallies, bad news on one name, sector-rotation losers, mini corrections inside an up tape). It is NOT more longs, NOT a market-direction switch, and NOT a rule that needs SPY / QQQ down. Score every short idea on SPY-up days separately (09:50 -> close > +0.3%, the anchor rule) and against the same-minute random short, which loses about -0.2R on those days. First study: research/bdi/upshort_1222/NOTES.md.
+
 ## Guard rails
 - No setup or exit change during market hours (09:30–16:00 ET).
 - Two live days are a diagnosis, not evidence. Changes need the full backtest and the gates.
