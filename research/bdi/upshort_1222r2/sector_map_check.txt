@@ -1,0 +1,49 @@
+Educational only - not financial advice.
+sector_map sanity check (fit 2023-10-02..2024-09-30, raw daily-return corr)
+symbol expected -> assigned (corr, runner-up, residual-corr best)
+AAPL   XLK      -> XLK      (0.602, 2nd XLY, resid XLK) OK
+MSFT   XLK/IGV  -> XLK      (0.738, 2nd IGV, resid XLK) OK
+NVDA   SMH      -> SMH      (0.859, 2nd XLK, resid SMH) OK
+AMD    SMH      -> SMH      (0.734, 2nd XLK, resid SMH) OK
+MU     SMH      -> SMH      (0.746, 2nd XLK, resid SMH) OK
+AVGO   SMH      -> SMH      (0.836, 2nd XLK, resid SMH) OK
+JPM    XLF      -> XLF      (0.774, 2nd KRE, resid XLF) OK
+GS     XLF      -> XLF      (0.748, 2nd KRE, resid XLF) OK
+BAC    XLF/KRE  -> XLF      (0.77, 2nd KRE, resid XLF) OK
+ZION   KRE      -> KRE      (0.901, 2nd XLF, resid KRE) OK
+XOM    XLE      -> XLE      (0.901, 2nd XLF, resid XLE) OK
+CVX    XLE      -> XLE      (0.879, 2nd XLF, resid XLE) OK
+OXY    XLE      -> XLE      (0.846, 2nd XLI, resid XLE) OK
+UNH    XLV      -> XLV      (0.411, 2nd XLP, resid XLV) OK
+PFE    XLV      -> XLV      (0.341, 2nd XBI, resid XLV) OK
+LLY    XLV      -> XLV      (0.481, 2nd XLK, resid XLV) OK
+MRNA   XBI      -> XBI      (0.415, 2nd XRT, resid XBI) OK
+CAT    XLI      -> XLI      (0.722, 2nd XHB, resid XLI) OK
+GE     XLI      -> XLI      (0.59, 2nd SMH, resid XLI) OK
+UPS    XLI      -> XLI      (0.448, 2nd XLB, resid XLI) OK
+HD     XLY/XHB  -> XHB      (0.746, 2nd XLI, resid XHB) OK
+DHI    XHB      -> XHB      (0.828, 2nd XLI, resid XHB) OK
+LEN    XHB      -> XHB      (0.85, 2nd XLI, resid XHB) OK
+AMZN   XLY      -> XLY      (0.69, 2nd XLC, resid XLC) OK
+TSLA   XLY      -> XLY      (0.748, 2nd XLK, resid XLY) OK
+PG     XLP      -> XLP      (0.683, 2nd XLV, resid XLP) OK
+KO     XLP      -> XLP      (0.713, 2nd XLU, resid XLP) OK
+WMT    XLP/XRT  -> XLP      (0.526, 2nd XLY, resid XLP) OK
+COST   XLP/XRT  -> XLK      (0.488, 2nd XLP, resid XLP) MISS
+NEE    XLU      -> XLU      (0.822, 2nd XLRE, resid XLU) OK
+DUK    XLU      -> XLU      (0.82, 2nd XLRE, resid XLU) OK
+LIN    XLB      -> XLB      (0.623, 2nd XLI, resid XLB) OK
+FCX    XLB      -> XLB      (0.68, 2nd XLI, resid XLB) OK
+PLD    XLRE     -> XLRE     (0.837, 2nd XHB, resid XLRE) OK
+AMT    XLRE     -> XLRE     (0.759, 2nd XLU, resid XLRE) OK
+META   XLC      -> XLC      (0.768, 2nd XLK, resid XLC) OK
+GOOGL  XLC      -> XLC      (0.764, 2nd XLK, resid XLC) OK
+NFLX   XLC      -> XLK      (0.454, 2nd SMH, resid XLK) MISS
+CRM    IGV      -> IGV      (0.731, 2nd XLK, resid IGV) OK
+NOW    IGV      -> IGV      (0.759, 2nd XLK, resid IGV) OK
+ADBE   IGV      -> IGV      (0.649, 2nd XLK, resid IGV) OK
+TGT    XRT      -> XRT      (0.482, 2nd XLB, resid XRT) OK
+known names in sensible sector: 40/42
+counts per sector: XLI 180, XRT 104, XLB 95, unmapped 84, SMH 76, XLF 65, XLE 61, XHB 59, IGV 58, XLY 58, XLRE 58, XLV 52, XBI 50, XLP 42, XLK 40, KRE 34, XLU 33, XLC 7
+corr quartiles (mapped): [0.458, 0.569, 0.708]
+raw pick == residual pick: 78.11% of names with history
