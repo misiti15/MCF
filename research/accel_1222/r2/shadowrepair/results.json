@@ -1,0 +1,551 @@
+{
+ "label": "Live = run 1 LR8 after costs; Shadow = testing2 run 3 mode only, fills B. Educational only - not financial advice.",
+ "code_commit": "decafa46d41f73092c6810d236d54d3f21fa60d3",
+ "attribution": {
+  "design": {
+   "all": {
+    "live_trades": 651,
+    "matched": 270,
+    "match": 0.4147,
+    "causes": {
+     "matched": [
+      270,
+      0.4147
+     ],
+     "b_unproven": [
+      239,
+      0.3671
+     ],
+     "b_throttle": [
+      89,
+      0.1367
+     ],
+     "skip": [
+      27,
+      0.0415
+     ],
+     "b_no_poll_on_bar": [
+      26,
+      0.0399
+     ]
+    }
+   },
+   "bysetup_test": {
+    "live_trades": 132,
+    "matched": 63,
+    "match": 0.4773,
+    "causes": {
+     "matched": [
+      63,
+      0.4773
+     ],
+     "b_unproven": [
+      52,
+      0.3939
+     ],
+     "b_throttle": [
+      13,
+      0.0985
+     ],
+     "skip": [
+      4,
+      0.0303
+     ]
+    }
+   },
+   "match_by_poll_state": {
+    "no_poll_on_bar": [
+     34,
+     7,
+     0.2059
+    ],
+    "scan_proven": [
+     117,
+     109,
+     0.9316
+    ],
+    "throttle_likely": [
+     89,
+     0,
+     0.0
+    ],
+    "unproven": [
+     411,
+     154,
+     0.3747
+    ]
+   },
+   "multilabel": {
+    "b_unproven": 257,
+    "skip": 27,
+    "scanned_no_signal": 8,
+    "b_throttle": 89,
+    "b_no_poll_on_bar": 27
+   },
+   "extra": 0.2838,
+   "extra_causes": {
+    "e1_burst_or_latch": 71,
+    "e3_other_live_skip": 27,
+    "e5_no_live_signal": 5,
+    "e2_resource": 4
+   },
+   "bias": {
+    "pairs": 270,
+    "mean_trade": -0.0181,
+    "days": 11,
+    "day_mean": 0.0078,
+    "day_t": 0.23,
+    "setups_ge3": 14,
+    "share_setups_optimistic": 0.5
+   },
+   "repair": {
+    "proven_live": 117,
+    "proven_matched": 109,
+    "proven_match": 0.9316,
+    "proven_match_ci": [
+     0.8868,
+     0.974
+    ],
+    "proven_miss_causes": {
+     "skip": 8
+    },
+    "proven_miss_skip": {
+     "spread 45bps > max": 2,
+     "spread 48bps > max": 1,
+     "spread 46bps > max": 1,
+     "crosscheck: ref 40.77 vs quo": 1,
+     "spread is 27% of stop distan": 1,
+     "spread is 30% of stop distan": 1,
+     "spread 32bps > max": 1
+    },
+    "upper_bound_all_poll_fixes": 0.9585,
+    "repaired_extra": 0.106,
+    "extra_removed_e1": 71,
+    "extra_removed_e2": 4,
+    "tier": "below 0"
+   }
+  },
+  "holdout": {
+   "all": {
+    "live_trades": 279,
+    "matched": 31,
+    "match": 0.1111,
+    "causes": {
+     "b_unproven": [
+      201,
+      0.7204
+     ],
+     "b_throttle": [
+      34,
+      0.1219
+     ],
+     "matched": [
+      31,
+      0.1111
+     ],
+     "skip": [
+      7,
+      0.0251
+     ],
+     "b_no_poll_on_bar": [
+      3,
+      0.0108
+     ],
+     "scanned_no_signal": [
+      3,
+      0.0108
+     ]
+    }
+   },
+   "bysetup_test": {
+    "live_trades": 68,
+    "matched": 9,
+    "match": 0.1324,
+    "causes": {
+     "b_unproven": [
+      48,
+      0.7059
+     ],
+     "matched": [
+      9,
+      0.1324
+     ],
+     "skip": [
+      5,
+      0.0735
+     ],
+     "b_throttle": [
+      4,
+      0.0588
+     ],
+     "b_no_poll_on_bar": [
+      1,
+      0.0147
+     ],
+     "scanned_no_signal": [
+      1,
+      0.0147
+     ]
+    }
+   },
+   "match_by_poll_state": {
+    "no_poll_on_bar": [
+     4,
+     1,
+     0.25
+    ],
+    "scan_proven": [
+     24,
+     19,
+     0.7917
+    ],
+    "throttle_likely": [
+     34,
+     0,
+     0.0
+    ],
+    "unproven": [
+     217,
+     11,
+     0.0507
+    ]
+   },
+   "multilabel": {
+    "skip": 7,
+    "b_unproven": 206,
+    "scanned_no_signal": 5,
+    "b_throttle": 34,
+    "b_no_poll_on_bar": 3
+   },
+   "extra": 0.5,
+   "extra_causes": {
+    "e1_burst_or_latch": 18,
+    "e2_resource": 8,
+    "e3_other_live_skip": 3,
+    "e5_no_live_signal": 2
+   },
+   "bias": {
+    "pairs": 31,
+    "mean_trade": -0.0354,
+    "days": 8,
+    "day_mean": 0.0062,
+    "day_t": 0.09,
+    "setups_ge3": 3,
+    "share_setups_optimistic": 0.667
+   },
+   "repair": {
+    "proven_live": 24,
+    "proven_matched": 19,
+    "proven_match": 0.7917,
+    "proven_match_ci": [
+     0.6471,
+     0.92
+    ],
+    "proven_miss_causes": {
+     "scanned_no_signal": 3,
+     "skip": 2
+    },
+    "proven_miss_skip": {
+     "": 3,
+     "spread 71bps > max": 1,
+     "spread 36bps > max": 1
+    },
+    "upper_bound_all_poll_fixes": 0.9642,
+    "repaired_extra": 0.1389,
+    "extra_removed_e1": 18,
+    "extra_removed_e2": 8,
+    "tier": "below 0"
+   }
+  },
+  "all": {
+   "all": {
+    "live_trades": 930,
+    "matched": 301,
+    "match": 0.3237,
+    "causes": {
+     "b_unproven": [
+      440,
+      0.4731
+     ],
+     "matched": [
+      301,
+      0.3237
+     ],
+     "b_throttle": [
+      123,
+      0.1323
+     ],
+     "skip": [
+      34,
+      0.0366
+     ],
+     "b_no_poll_on_bar": [
+      29,
+      0.0312
+     ],
+     "scanned_no_signal": [
+      3,
+      0.0032
+     ]
+    }
+   },
+   "bysetup_test": {
+    "live_trades": 200,
+    "matched": 72,
+    "match": 0.36,
+    "causes": {
+     "b_unproven": [
+      100,
+      0.5
+     ],
+     "matched": [
+      72,
+      0.36
+     ],
+     "b_throttle": [
+      17,
+      0.085
+     ],
+     "skip": [
+      9,
+      0.045
+     ],
+     "b_no_poll_on_bar": [
+      1,
+      0.005
+     ],
+     "scanned_no_signal": [
+      1,
+      0.005
+     ]
+    }
+   },
+   "match_by_poll_state": {
+    "no_poll_on_bar": [
+     38,
+     8,
+     0.2105
+    ],
+    "scan_proven": [
+     141,
+     128,
+     0.9078
+    ],
+    "throttle_likely": [
+     123,
+     0,
+     0.0
+    ],
+    "unproven": [
+     628,
+     165,
+     0.2627
+    ]
+   },
+   "multilabel": {
+    "b_unproven": 463,
+    "skip": 34,
+    "scanned_no_signal": 13,
+    "b_throttle": 123,
+    "b_no_poll_on_bar": 30
+   },
+   "extra": 0.3144,
+   "extra_causes": {
+    "e1_burst_or_latch": 89,
+    "e3_other_live_skip": 30,
+    "e2_resource": 12,
+    "e5_no_live_signal": 7
+   },
+   "bias": {
+    "pairs": 301,
+    "mean_trade": -0.0198,
+    "days": 19,
+    "day_mean": 0.0071,
+    "day_t": 0.22,
+    "setups_ge3": 17,
+    "share_setups_optimistic": 0.529
+   },
+   "repair": {
+    "proven_live": 141,
+    "proven_matched": 128,
+    "proven_match": 0.9078,
+    "proven_match_ci": [
+     0.8544,
+     0.9474
+    ],
+    "proven_miss_causes": {
+     "skip": 10,
+     "scanned_no_signal": 3
+    },
+    "proven_miss_skip": {
+     "": 3,
+     "spread 45bps > max": 2,
+     "spread 48bps > max": 1,
+     "spread 46bps > max": 1,
+     "spread is 27% of stop distan": 1,
+     "crosscheck: ref 40.77 vs quo": 1,
+     "spread is 30% of stop distan": 1,
+     "spread 32bps > max": 1,
+     "spread 71bps > max": 1,
+     "spread 36bps > max": 1
+    },
+    "upper_bound_all_poll_fixes": 0.9602,
+    "repaired_extra": 0.1095,
+    "extra_removed_e1": 89,
+    "extra_removed_e2": 12,
+    "tier": "below 0"
+   }
+  },
+  "holdout_t5": {
+   "all": {
+    "live_trades": 279,
+    "matched": 31,
+    "match": 0.1111,
+    "causes": {
+     "b_unproven": [
+      201,
+      0.7204
+     ],
+     "b_throttle": [
+      34,
+      0.1219
+     ],
+     "matched": [
+      31,
+      0.1111
+     ],
+     "skip": [
+      7,
+      0.0251
+     ],
+     "b_no_poll_on_bar": [
+      3,
+      0.0108
+     ],
+     "scanned_no_signal": [
+      3,
+      0.0108
+     ]
+    }
+   },
+   "bysetup_test": {
+    "live_trades": 68,
+    "matched": 9,
+    "match": 0.1324,
+    "causes": {
+     "b_unproven": [
+      48,
+      0.7059
+     ],
+     "matched": [
+      9,
+      0.1324
+     ],
+     "skip": [
+      5,
+      0.0735
+     ],
+     "b_throttle": [
+      4,
+      0.0588
+     ],
+     "b_no_poll_on_bar": [
+      1,
+      0.0147
+     ],
+     "scanned_no_signal": [
+      1,
+      0.0147
+     ]
+    }
+   },
+   "match_by_poll_state": {
+    "no_poll_on_bar": [
+     4,
+     1,
+     0.25
+    ],
+    "scan_proven": [
+     24,
+     19,
+     0.7917
+    ],
+    "throttle_likely": [
+     34,
+     0,
+     0.0
+    ],
+    "unproven": [
+     217,
+     11,
+     0.0507
+    ]
+   },
+   "multilabel": {
+    "skip": 7,
+    "b_unproven": 206,
+    "scanned_no_signal": 5,
+    "b_throttle": 34,
+    "b_no_poll_on_bar": 3
+   },
+   "extra": 0.5,
+   "extra_causes": {
+    "e1_burst_or_latch": 18,
+    "e2_resource": 8,
+    "e3_other_live_skip": 3,
+    "e5_no_live_signal": 2
+   },
+   "bias": {
+    "pairs": 31,
+    "mean_trade": -0.0354,
+    "days": 8,
+    "day_mean": 0.0062,
+    "day_t": 0.09,
+    "setups_ge3": 3,
+    "share_setups_optimistic": 0.667
+   },
+   "repair": {
+    "proven_live": 24,
+    "proven_matched": 19,
+    "proven_match": 0.7917,
+    "proven_match_ci": [
+     0.6471,
+     0.92
+    ],
+    "proven_miss_causes": {
+     "scanned_no_signal": 3,
+     "skip": 2
+    },
+    "proven_miss_skip": {
+     "": 3,
+     "spread 71bps > max": 1,
+     "spread 36bps > max": 1
+    },
+    "upper_bound_all_poll_fixes": 0.9642,
+    "repaired_extra": 0.1389,
+    "extra_removed_e1": 18,
+    "extra_removed_e2": 8,
+    "tier": "below 0"
+   }
+  }
+ },
+ "params_check": "753 setup-sessions: the only copy's strategy block equals the host block in 736; 17 differ (graveyard block: guest/max_stop_cost_r/tags), none of them on a missed live trade",
+ "etb_check": "319 only ETB skips: 314 were signals live also skipped (281 ETB, 33 burst brake), 5 had no live signal; 0 missed live trades caused by ETB",
+ "phase_lock": "phase_days.csv: decision polls ~4 per 5-min cycle on most days, so with every=2 they sit on one parity (decision-poll parity-1 share 0.15-0.34 on 4-poll days) while scan rows sit on the other (0.6-1.0)",
+ "scan_cost": {
+  "source": "testing2 poll logs, GitHub runner, decision polls only, 9 days with >=2 overrun polls per class",
+  "median_added_s": 70.5,
+  "range_s": [
+   39.5,
+   121.5
+  ],
+  "s_per_only_setup_median": 1.81,
+  "range": [
+   1.1,
+   3.38
+  ],
+  "unscanned_decision_poll_median_s": 185.0,
+  "caveat": "scanned polls are those with signals (quotes+realism add cost): upper-leaning; deferred=0 and every=2 seen in 12-21 status.json history"
+ },
+ "configs_tried": 10
+}

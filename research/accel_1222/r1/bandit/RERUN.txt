@@ -1,0 +1,6 @@
+Educational only - not financial advice. Live run 1, LR8 R after costs.
+Re-run: cd here; python3 -I tune.py (fit setups, sessions < 12-02, ~1 min) ; python3 -I score.py (hold-out, ~4 min).
+Files: PREREG.md (design + tuning pick recorded before scoring), sim.py, tune_results.json, score_results.json,
+wrongkills.txt (not-BAD / POS setups killed by SH-k8-post and SH-k5-naive, with forgone forward Live R).
+Known bug, not fixed after scoring: in score_results.json oot_from_1202 the ttv_* / lost / n_verdicts fields count
+pre-12-02 kills as 'lost'; ignore them. Only the kill, freed-seat and forward-R fields of the OOT block are valid.

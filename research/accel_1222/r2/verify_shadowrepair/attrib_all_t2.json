@@ -1,0 +1,199 @@
+{
+ "part": "all",
+ "tol": 2,
+ "all": {
+  "live_trades": 930,
+  "matched": 301,
+  "match": 0.3237,
+  "causes": {
+   "b_unproven": [
+    440,
+    0.4731
+   ],
+   "matched": [
+    301,
+    0.3237
+   ],
+   "b_throttle": [
+    123,
+    0.1323
+   ],
+   "skip": [
+    34,
+    0.0366
+   ],
+   "b_no_poll_on_bar": [
+    29,
+    0.0312
+   ],
+   "scanned_no_signal": [
+    3,
+    0.0032
+   ]
+  }
+ },
+ "bysetup_test": {
+  "live_trades": 200,
+  "matched": 72,
+  "match": 0.36,
+  "causes": {
+   "b_unproven": [
+    100,
+    0.5
+   ],
+   "matched": [
+    72,
+    0.36
+   ],
+   "b_throttle": [
+    17,
+    0.085
+   ],
+   "skip": [
+    9,
+    0.045
+   ],
+   "b_no_poll_on_bar": [
+    1,
+    0.005
+   ],
+   "scanned_no_signal": [
+    1,
+    0.005
+   ]
+  }
+ },
+ "match_by_poll_state": {
+  "no_poll_on_bar": [
+   38,
+   8,
+   0.2105
+  ],
+  "scan_proven": [
+   141,
+   128,
+   0.9078
+  ],
+  "throttle_likely": [
+   123,
+   0,
+   0.0
+  ],
+  "unproven": [
+   628,
+   165,
+   0.2627
+  ]
+ },
+ "match_by_poll_state_test": {
+  "no_poll_on_bar": [
+   1,
+   0,
+   0.0
+  ],
+  "scan_proven": [
+   61,
+   56,
+   0.918
+  ],
+  "throttle_likely": [
+   17,
+   0,
+   0.0
+  ],
+  "unproven": [
+   121,
+   16,
+   0.1322
+  ]
+ },
+ "only_entries": 439,
+ "extras": 138,
+ "extra": 0.3144,
+ "extra_causes": {
+  "e1_burst_or_latch": 89,
+  "e3_other_live_skip": 30,
+  "e2_resource": 12,
+  "e5_no_live_signal": 7
+ },
+ "extra_detail": {
+  "e1_burst_or_latch": 89,
+  "e2_resource": 12,
+  "e5_no_live_signal": 7,
+  "e3_other_live_skip:spread 40bps > max": 4,
+  "e3_other_live_skip:spread 44bps > max": 3,
+  "e3_other_live_skip:spread 42bps > max": 2,
+  "e3_other_live_skip:size < 1 share after liq": 2,
+  "e3_other_live_skip:spread 30bps > max": 2,
+  "e3_other_live_skip:spread 31bps > max": 2,
+  "e3_other_live_skip:spread 37bps > max": 1,
+  "e3_other_live_skip:spread 49bps > max": 1,
+  "e3_other_live_skip:spread 61bps > max": 1,
+  "e3_other_live_skip:spread 36bps > max": 1,
+  "e3_other_live_skip:spread 45bps > max": 1,
+  "e3_other_live_skip:spread 33bps > max": 1
+ },
+ "skip_detail": {
+  "spread 31bps > max": 5,
+  "spread 48bps > max": 2,
+  "spread 45bps > max": 2,
+  "spread 37bps > max": 2,
+  "spread 38bps > max": 2,
+  "spread is 30% of stop distan": 2,
+  "spread 46bps > max": 2,
+  "missed: triggered at 09:50": 2,
+  "crosscheck: ref 40.77 vs quo": 1,
+  "spread 59bps > max": 1,
+  "spread 47bps > max": 1,
+  "target passed at quote (26.9": 1,
+  "spread 35bps > max": 1,
+  "spread is 25% of stop distan": 1,
+  "spread 33bps > max": 1
+ },
+ "multilabel": {
+  "b_unproven": 463,
+  "skip": 34,
+  "scanned_no_signal": 13,
+  "b_throttle": 123,
+  "b_no_poll_on_bar": 30
+ },
+ "bias": {
+  "pairs": 301,
+  "mean_trade": -0.0198,
+  "days": 19,
+  "day_mean": 0.0071,
+  "day_t": 0.22,
+  "setups_ge3": 17,
+  "share_setups_optimistic": 0.529
+ },
+ "repair": {
+  "proven_live": 141,
+  "proven_matched": 128,
+  "proven_match": 0.9078,
+  "proven_match_ci": [
+   0.8544,
+   0.9474
+  ],
+  "proven_miss_causes": {
+   "skip": 10,
+   "scanned_no_signal": 3
+  },
+  "proven_miss_skip": {
+   "": 3,
+   "spread 45bps > max": 2,
+   "spread 48bps > max": 1,
+   "spread 46bps > max": 1,
+   "spread is 27% of stop distan": 1,
+   "crosscheck: ref 40.77 vs quo": 1,
+   "spread is 30% of stop distan": 1,
+   "spread 32bps > max": 1,
+   "spread 71bps > max": 1,
+   "spread 36bps > max": 1
+  },
+  "upper_bound_all_poll_fixes": 0.9602,
+  "repaired_extra": 0.1095,
+  "extra_removed_e1": 89,
+  "extra_removed_e2": 12,
+  "tier": "below 0"
+ }
+}

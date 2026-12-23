@@ -1,0 +1,493 @@
+{
+ "tag": "2026-10-29",
+ "date": "2026-10-29",
+ "seed": 20261029,
+ "n_tried": 3000,
+ "n_seed": 0,
+ "n_random_regen": 3000,
+ "regen_rej": {
+  "invalid": 288,
+  "seen": 4,
+  "tried_family": 0,
+  "dup": 0
+ },
+ "regen_in_registry": 2375,
+ "registry_that_date": 3000,
+ "picks": [
+  {
+   "name": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "LAM",
+    "geom": "hold",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "adx7",
+      "<=",
+      29.0
+     ],
+     [
+      "orb_fail_up",
+      "==",
+      1.0
+     ],
+     [
+      "qqq_fo",
+      ">",
+      0.3
+     ],
+     [
+      "rsi",
+      "<=",
+      41.0
+     ]
+    ]
+   },
+   "score": 0.79,
+   "train": {
+    "n": 4618,
+    "exp_r": 0.4058,
+    "t": 1.06,
+    "win": 0.493,
+    "days": 103
+   },
+   "valid": {
+    "n": 4303,
+    "exp_r": 0.0708,
+    "t": 0.54,
+    "win": 0.47,
+    "days": 94
+   },
+   "is_seed": false,
+   "key": "88c4ab0d015ccaec",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261029-02-RSI2le0-VWAPcrossesge9-DayRngVsPrevle0p52-MID-BRvwlt0p4-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "MID",
+    "geom": "hold",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "breadth",
+      "<",
+      0.4
+     ],
+     [
+      "day_vs_prev_range",
+      "<=",
+      0.52
+     ],
+     [
+      "rsi2",
+      "<=",
+      0.0
+     ],
+     [
+      "vwap_cross_n",
+      ">=",
+      9.0
+     ]
+    ]
+   },
+   "score": 0.36,
+   "train": {
+    "n": 1330,
+    "exp_r": 0.0542,
+    "t": 0.24,
+    "win": 0.423,
+    "days": 119
+   },
+   "valid": {
+    "n": 768,
+    "exp_r": 0.0199,
+    "t": 0.11,
+    "win": 0.443,
+    "days": 89
+   },
+   "is_seed": false,
+   "key": "3c19e3c7d6771b25",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261029-03-MACDhlem0p12-Ret5mlem0p062-Gapge2-PM-QQQup-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "PM",
+    "geom": "hold",
+    "min_adv": 50000000.0,
+    "conds": [
+     [
+      "gap",
+      ">=",
+      2.0
+     ],
+     [
+      "macd_hist",
+      "<=",
+      -0.12
+     ],
+     [
+      "qqq_fo",
+      ">",
+      0.0
+     ],
+     [
+      "ret1",
+      "<=",
+      -0.062
+     ]
+    ]
+   },
+   "score": 0.3,
+   "train": {
+    "n": 2221,
+    "exp_r": 0.0087,
+    "t": 0.19,
+    "win": 0.5,
+    "days": 151
+   },
+   "valid": {
+    "n": 3767,
+    "exp_r": 0.0036,
+    "t": 0.05,
+    "win": 0.469,
+    "days": 118
+   },
+   "is_seed": false,
+   "key": "b3fc6947e29eb4eb",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "LUNCH",
+    "geom": "hold",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "ret3",
+      ">=",
+      0.54
+     ],
+     [
+      "rvol_day",
+      "<=",
+      0.59
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.25
+     ],
+     [
+      "vwap_cross_n",
+      "<=",
+      1.0
+     ]
+    ]
+   },
+   "score": 0.08,
+   "train": {
+    "n": 491,
+    "exp_r": 0.1442,
+    "t": 0.87,
+    "win": 0.507,
+    "days": 86
+   },
+   "valid": {
+    "n": 773,
+    "exp_r": 0.0071,
+    "t": 0.08,
+    "win": 0.449,
+    "days": 79
+   },
+   "is_seed": false,
+   "key": "e0083ac9ba7f8282",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long",
+   "spec": {
+    "side": "long",
+    "window": "AM",
+    "geom": "t05s05",
+    "min_adv": 50000000.0,
+    "conds": [
+     [
+      "bear_div",
+      "==",
+      1.0
+     ],
+     [
+      "breadth_open",
+      ">",
+      0.5
+     ],
+     [
+      "compress6_atr",
+      "<=",
+      0.091
+     ],
+     [
+      "rsi",
+      ">=",
+      78.0
+     ]
+    ]
+   },
+   "score": 0.73,
+   "train": {
+    "n": 112,
+    "exp_r": 0.1898,
+    "t": 1.48,
+    "win": 0.75,
+    "days": 24
+   },
+   "valid": {
+    "n": 22,
+    "exp_r": 0.1658,
+    "t": 3.36,
+    "win": 0.727,
+    "days": 5
+   },
+   "is_seed": false,
+   "key": "351f6d29b82e5bae",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "spec": {
+    "side": "short",
+    "window": "LATE",
+    "geom": "t1s1",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "day_vs_prev_range",
+      "<=",
+      0.61
+     ],
+     [
+      "emaDiff_chg3",
+      ">=",
+      0.092
+     ],
+     [
+      "qqq_fo",
+      "<",
+      -0.3
+     ]
+    ]
+   },
+   "score": 0.68,
+   "train": {
+    "n": 3811,
+    "exp_r": 0.0469,
+    "t": 0.43,
+    "win": 0.522,
+    "days": 91
+   },
+   "valid": {
+    "n": 2792,
+    "exp_r": 0.0516,
+    "t": 0.96,
+    "win": 0.549,
+    "days": 82
+   },
+   "is_seed": false,
+   "key": "9495d66391e91b79",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+   "spec": {
+    "side": "short",
+    "window": "LATE",
+    "geom": "t05s1",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "day_vs_prev_range",
+      "<=",
+      0.42
+     ],
+     [
+      "spy_fo",
+      "<",
+      -0.5
+     ],
+     [
+      "upper_wick",
+      ">=",
+      0.59
+     ]
+    ]
+   },
+   "score": 0.38,
+   "train": {
+    "n": 645,
+    "exp_r": 0.0106,
+    "t": 0.13,
+    "win": 0.612,
+    "days": 53
+   },
+   "valid": {
+    "n": 361,
+    "exp_r": 0.0066,
+    "t": 0.15,
+    "win": 0.596,
+    "days": 30
+   },
+   "is_seed": false,
+   "key": "29cb3f8b0133e677",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261029-08-Ret15mlem0p36-Flow3lem0p54-RSI14ge65-AM-SPYgt0p5-hold-short",
+   "spec": {
+    "side": "short",
+    "window": "AM",
+    "geom": "hold",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "flow3",
+      "<=",
+      -0.54
+     ],
+     [
+      "ret3",
+      "<=",
+      -0.36
+     ],
+     [
+      "rsi",
+      ">=",
+      65.0
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.5
+     ]
+    ]
+   },
+   "score": 0.28,
+   "train": {
+    "n": 1041,
+    "exp_r": 0.0272,
+    "t": 0.1,
+    "win": 0.453,
+    "days": 27
+   },
+   "valid": {
+    "n": 1202,
+    "exp_r": 0.0056,
+    "t": 0.03,
+    "win": 0.416,
+    "days": 26
+   },
+   "is_seed": false,
+   "key": "604126c1476c59bd",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short",
+   "spec": {
+    "side": "short",
+    "window": "OPEN",
+    "geom": "hold",
+    "min_adv": 50000000.0,
+    "conds": [
+     [
+      "breadth",
+      ">",
+      0.5
+     ],
+     [
+      "range_exp",
+      ">=",
+      1.6
+     ],
+     [
+      "ret_since950_atr",
+      "<=",
+      -0.43
+     ]
+    ]
+   },
+   "score": 0.27,
+   "train": {
+    "n": 487,
+    "exp_r": 0.0035,
+    "t": 0.02,
+    "win": 0.331,
+    "days": 103
+   },
+   "valid": {
+    "n": 417,
+    "exp_r": 0.0323,
+    "t": 0.23,
+    "win": 0.345,
+    "days": 99
+   },
+   "is_seed": false,
+   "key": "1112baa9bedbf199",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+   "spec": {
+    "side": "short",
+    "window": "OPEN",
+    "geom": "t1s1",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "breadth",
+      ">",
+      0.5
+     ],
+     [
+      "emaDiff",
+      ">=",
+      0.29
+     ],
+     [
+      "ret1",
+      "<=",
+      -0.21
+     ],
+     [
+      "rsiSlope",
+      ">=",
+      19.0
+     ]
+    ]
+   },
+   "score": 0.83,
+   "train": {
+    "n": 62,
+    "exp_r": 0.4039,
+    "t": 3.21,
+    "win": 0.71,
+    "days": 35
+   },
+   "valid": {
+    "n": 61,
+    "exp_r": 0.1432,
+    "t": 1.08,
+    "win": 0.607,
+    "days": 41
+   },
+   "is_seed": false,
+   "key": "84dbe7e55f567c2b",
+   "in_regen": true
+  }
+ ]
+}

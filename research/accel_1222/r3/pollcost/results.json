@@ -1,0 +1,1208 @@
+{
+ "educational": "Educational only - not financial advice",
+ "code_commit": "a30fd344327ec636f9a9baecb0faf79dcd7a9b49 (code branch)",
+ "M1_live_poll_logs": {
+  "source": "Live runner poll logs (data branches), 10-06..12-21, 95,489 polls (24,163 decision)",
+  "decision_slope_s_per_setup": {
+   "design_<12-08": {
+    "n_acct_days": 255,
+    "coef": {
+     "N": 1.1396,
+     "Wk": -370.9688
+    },
+    "ci95": {
+     "N": [
+      0.907,
+      1.372
+     ],
+     "Wk": [
+      -3705.882,
+      5928.096
+     ]
+    }
+   },
+   "holdout_12-08..12-21": {
+    "n_acct_days": 100,
+    "coef": {
+     "N": 4.5755,
+     "Wk": 2141.957
+    },
+    "ci95": {
+     "N": [
+      2.284,
+      6.381
+     ],
+     "Wk": [
+      -1258.292,
+      6008.69
+     ]
+    }
+   },
+   "all": {
+    "n_acct_days": 355,
+    "coef": {
+     "N": 1.1043,
+     "Wk": -186.0956
+    },
+    "ci95": {
+     "N": [
+      0.875,
+      1.328
+     ],
+     "Wk": [
+      -3276.246,
+      5910.869
+     ]
+    }
+   },
+   "N_only_and_mixedLM_posthoc": {
+    "dec1_Nonly_design": {
+     "twfe_N": 1.134,
+     "ci95": [
+      0.904,
+      1.364
+     ],
+     "mixed_N": 1.1,
+     "mixed_ci95": [
+      0.886,
+      1.315
+     ],
+     "n": 255
+    },
+    "dec1_Nonly_holdout": {
+     "twfe_N": 4.538,
+     "ci95": [
+      2.3,
+      6.384
+     ],
+     "mixed_N": 2.539,
+     "mixed_ci95": [
+      1.108,
+      3.97
+     ],
+     "n": 100
+    },
+    "dec1_Nonly_all": {
+     "twfe_N": 1.102,
+     "ci95": [
+      0.885,
+      1.318
+     ],
+     "mixed_N": 1.063,
+     "mixed_ci95": [
+      0.858,
+      1.267
+     ],
+     "n": 355
+    },
+    "dec1_Nonly_holdout_pred": {
+     "mae_model": 29.91,
+     "mae_acct_mean": 25.28,
+     "diff_ci95": [
+      2.79,
+      6.51
+     ]
+    },
+    "dec0_Nonly_design": {
+     "twfe_N": 0.024,
+     "ci95": [
+      -0.035,
+      0.057
+     ],
+     "mixed_N": 0.04,
+     "mixed_ci95": [
+      -0.073,
+      0.153
+     ],
+     "n": 255
+    },
+    "dec0_Nonly_holdout": {
+     "twfe_N": 0.332,
+     "ci95": [
+      0.185,
+      0.479
+     ],
+     "mixed_N": 0.241,
+     "mixed_ci95": [
+      0.082,
+      0.4
+     ],
+     "n": 100
+    },
+    "dec0_Nonly_all": {
+     "twfe_N": 0.029,
+     "ci95": [
+      -0.005,
+      0.053
+     ],
+     "mixed_N": 0.052,
+     "mixed_ci95": [
+      -0.006,
+      0.11
+     ],
+     "n": 355
+    },
+    "dec0_Nonly_holdout_pred": {
+     "mae_model": 2.28,
+     "mae_acct_mean": 2.36,
+     "diff_ci95": [
+      -0.12,
+      -0.04
+     ]
+    }
+   },
+   "no_lane_posthoc": {
+    "holdout_no_lane": {
+     "n": 90,
+     "N": 4.24,
+     "ci": [
+      2.197,
+      5.885
+     ]
+    },
+    "design_no_lane": {
+     "n": 243,
+     "N": 1.15,
+     "ci": [
+      0.934,
+      1.381
+     ]
+    },
+    "all_no_lane": {
+     "n": 333,
+     "N": 1.133,
+     "ci": [
+      0.928,
+      1.344
+     ]
+    },
+    "withinacct_sd_N_design": 8.88,
+    "withinacct_range_N_design": {
+     "explore1": 14,
+     "gen": 82,
+     "graveyard": 33,
+     "livelab": 14,
+     "primary": 12,
+     "testing": 23,
+     "testing2": 38,
+     "testingd": 18,
+     "testinge": 18,
+     "testingf": 15
+    },
+    "withinacct_sd_N_holdout": 1.99,
+    "withinacct_range_N_holdout": {
+     "explore1": 1,
+     "gen": 6,
+     "graveyard": 20,
+     "livelab": 5,
+     "primary": 2,
+     "testing": 5,
+     "testing2": 4,
+     "testingd": 6,
+     "testinge": 3,
+     "testingf": 5
+    }
+   }
+  },
+  "nondecision_slope": {
+   "design": {
+    "n_acct_days": 255,
+    "coef": {
+     "N": 0.024,
+     "Wk": -7.6238
+    },
+    "ci95": {
+     "N": [
+      -0.038,
+      0.057
+     ],
+     "Wk": [
+      -209.655,
+      941.0
+     ]
+    }
+   },
+   "holdout": {
+    "n_acct_days": 100,
+    "coef": {
+     "N": 0.332,
+     "Wk": -2.3426
+    },
+    "ci95": {
+     "N": [
+      0.18,
+      0.479
+     ],
+     "Wk": [
+      -289.21,
+      299.427
+     ]
+    }
+   }
+  },
+  "prereg_firm_test": "held-out slope CI excludes 0 and same sign as design: PASS (4.58 [2.28,6.38] vs 1.14 [0.91,1.37]); CIs do NOT overlap; held-out prediction MAE worse than account-mean baseline (29.9 vs 25.3 N-only; 331.8 with Wk) -> magnitude not stable",
+  "ceiling_crosssection": {
+   "med": {
+    "slope": 1.155,
+    "intercept": 68.5,
+    "slope_ci": [
+     0.89,
+     1.454
+    ],
+    "intercept_ci": [
+     62.0,
+     74.3
+    ],
+    "N_at_200": 114.0,
+    "N_at_200_ci": [
+     93.0,
+     145.0
+    ],
+    "N_at_297": 198.0,
+    "N_at_297_ci": [
+     160.0,
+     253.0
+    ]
+   },
+   "p90": {
+    "slope": 1.335,
+    "intercept": 86.8,
+    "slope_ci": [
+     1.018,
+     1.709
+    ],
+    "intercept_ci": [
+     78.6,
+     94.1
+    ],
+    "N_at_200": 85.0,
+    "N_at_200_ci": [
+     68.0,
+     107.0
+    ],
+    "N_at_297": 157.0,
+    "N_at_297_ci": [
+     125.0,
+     203.0
+    ]
+   },
+   "max_N_observed": 93,
+   "acct_days": 333,
+   "share_dec_polls_gt297_at_N_ge60": 0.0096,
+   "share_dec_polls_gt200_at_N_ge60": 0.1832,
+   "testing2_lane_days_dec_D_median": 108.5
+  },
+  "headroom_arena": {
+   "accounts": [
+    {
+     "account": "explore1",
+     "N": 25.0,
+     "med": 113.0,
+     "p90": 134.3
+    },
+    {
+     "account": "gen",
+     "N": 29.0,
+     "med": 123.5,
+     "p90": 151.8
+    },
+    {
+     "account": "graveyard",
+     "N": 44.0,
+     "med": 137.0,
+     "p90": 154.3
+    },
+    {
+     "account": "livelab",
+     "N": 18.0,
+     "med": 54.0,
+     "p90": 94.8
+    },
+    {
+     "account": "primary",
+     "N": 14.0,
+     "med": 103.0,
+     "p90": 124.8
+    },
+    {
+     "account": "testing",
+     "N": 17.0,
+     "med": 100.5,
+     "p90": 110.5
+    },
+    {
+     "account": "testingd",
+     "N": 17.0,
+     "med": 82.5,
+     "p90": 105.8
+    },
+    {
+     "account": "testinge",
+     "N": 22.0,
+     "med": 115.5,
+     "p90": 143.1
+    },
+    {
+     "account": "testingf",
+     "N": 17.0,
+     "med": 118.0,
+     "p90": 133.6
+    }
+   ],
+   "headroom": [
+    {
+     "slope": "pooled_1.104",
+     "limit_s": 200,
+     "basis": "med",
+     "headroom_seats_per_runner": [
+      79.0,
+      69.0,
+      57.0,
+      132.0,
+      88.0,
+      90.0,
+      106.0,
+      77.0,
+      74.0
+     ],
+     "sum_headroom": 772,
+     "proj_reps_arrivals_per_week": 85.0
+    },
+    {
+     "slope": "pooled_1.104",
+     "limit_s": 200,
+     "basis": "p90",
+     "headroom_seats_per_runner": [
+      60.0,
+      44.0,
+      41.0,
+      95.0,
+      68.0,
+      81.0,
+      85.0,
+      52.0,
+      60.0
+     ],
+     "sum_headroom": 586,
+     "proj_reps_arrivals_per_week": 64.5
+    },
+    {
+     "slope": "pooled_1.104",
+     "limit_s": 297,
+     "basis": "med",
+     "headroom_seats_per_runner": [
+      167.0,
+      157.0,
+      145.0,
+      220.0,
+      176.0,
+      178.0,
+      194.0,
+      164.0,
+      162.0
+     ],
+     "sum_headroom": 1563,
+     "proj_reps_arrivals_per_week": 172.0
+    },
+    {
+     "slope": "pooled_1.104",
+     "limit_s": 297,
+     "basis": "p90",
+     "headroom_seats_per_runner": [
+      147.0,
+      132.0,
+      129.0,
+      183.0,
+      156.0,
+      169.0,
+      173.0,
+      139.0,
+      148.0
+     ],
+     "sum_headroom": 1376,
+     "proj_reps_arrivals_per_week": 151.4
+    },
+    {
+     "slope": "pooled_lo_0.875",
+     "limit_s": 200,
+     "basis": "med",
+     "headroom_seats_per_runner": [
+      99.0,
+      87.0,
+      72.0,
+      167.0,
+      111.0,
+      114.0,
+      134.0,
+      97.0,
+      94.0
+     ],
+     "sum_headroom": 974,
+     "proj_reps_arrivals_per_week": 107.2
+    },
+    {
+     "slope": "pooled_lo_0.875",
+     "limit_s": 200,
+     "basis": "p90",
+     "headroom_seats_per_runner": [
+      75.0,
+      55.0,
+      52.0,
+      120.0,
+      86.0,
+      102.0,
+      108.0,
+      65.0,
+      76.0
+     ],
+     "sum_headroom": 739,
+     "proj_reps_arrivals_per_week": 81.3
+    },
+    {
+     "slope": "pooled_lo_0.875",
+     "limit_s": 297,
+     "basis": "med",
+     "headroom_seats_per_runner": [
+      210.0,
+      198.0,
+      183.0,
+      278.0,
+      222.0,
+      225.0,
+      245.0,
+      207.0,
+      205.0
+     ],
+     "sum_headroom": 1972,
+     "proj_reps_arrivals_per_week": 217.0
+    },
+    {
+     "slope": "pooled_lo_0.875",
+     "limit_s": 297,
+     "basis": "p90",
+     "headroom_seats_per_runner": [
+      186.0,
+      166.0,
+      163.0,
+      231.0,
+      197.0,
+      213.0,
+      219.0,
+      176.0,
+      187.0
+     ],
+     "sum_headroom": 1737,
+     "proj_reps_arrivals_per_week": 191.1
+    },
+    {
+     "slope": "pooled_hi_1.328",
+     "limit_s": 200,
+     "basis": "med",
+     "headroom_seats_per_runner": [
+      66.0,
+      58.0,
+      47.0,
+      110.0,
+      73.0,
+      75.0,
+      88.0,
+      64.0,
+      62.0
+     ],
+     "sum_headroom": 642,
+     "proj_reps_arrivals_per_week": 70.7
+    },
+    {
+     "slope": "pooled_hi_1.328",
+     "limit_s": 200,
+     "basis": "p90",
+     "headroom_seats_per_runner": [
+      49.0,
+      36.0,
+      34.0,
+      79.0,
+      57.0,
+      67.0,
+      71.0,
+      43.0,
+      50.0
+     ],
+     "sum_headroom": 487,
+     "proj_reps_arrivals_per_week": 53.6
+    },
+    {
+     "slope": "pooled_hi_1.328",
+     "limit_s": 297,
+     "basis": "med",
+     "headroom_seats_per_runner": [
+      139.0,
+      131.0,
+      120.0,
+      183.0,
+      146.0,
+      148.0,
+      162.0,
+      137.0,
+      135.0
+     ],
+     "sum_headroom": 1299,
+     "proj_reps_arrivals_per_week": 143.0
+    },
+    {
+     "slope": "pooled_hi_1.328",
+     "limit_s": 297,
+     "basis": "p90",
+     "headroom_seats_per_runner": [
+      123.0,
+      109.0,
+      107.0,
+      152.0,
+      130.0,
+      140.0,
+      144.0,
+      116.0,
+      123.0
+     ],
+     "sum_headroom": 1144,
+     "proj_reps_arrivals_per_week": 125.9
+    },
+    {
+     "slope": "holdout_4.58",
+     "limit_s": 200,
+     "basis": "med",
+     "headroom_seats_per_runner": [
+      19.0,
+      17.0,
+      14.0,
+      32.0,
+      21.0,
+      22.0,
+      26.0,
+      18.0,
+      18.0
+     ],
+     "sum_headroom": 186,
+     "proj_reps_arrivals_per_week": 20.5
+    },
+    {
+     "slope": "holdout_4.58",
+     "limit_s": 200,
+     "basis": "p90",
+     "headroom_seats_per_runner": [
+      14.0,
+      11.0,
+      10.0,
+      23.0,
+      16.0,
+      20.0,
+      21.0,
+      12.0,
+      14.0
+     ],
+     "sum_headroom": 141,
+     "proj_reps_arrivals_per_week": 15.5
+    },
+    {
+     "slope": "holdout_4.58",
+     "limit_s": 297,
+     "basis": "med",
+     "headroom_seats_per_runner": [
+      40.0,
+      38.0,
+      35.0,
+      53.0,
+      42.0,
+      43.0,
+      47.0,
+      40.0,
+      39.0
+     ],
+     "sum_headroom": 376,
+     "proj_reps_arrivals_per_week": 41.5
+    },
+    {
+     "slope": "holdout_4.58",
+     "limit_s": 297,
+     "basis": "p90",
+     "headroom_seats_per_runner": [
+      36.0,
+      32.0,
+      31.0,
+      44.0,
+      38.0,
+      41.0,
+      42.0,
+      34.0,
+      36.0
+     ],
+     "sum_headroom": 331,
+     "proj_reps_arrivals_per_week": 36.5
+    }
+   ],
+   "note": "PROJECTION, Live poll logs; assumes added seats behave like the account's current mix and that setup supply exists"
+  }
+ },
+ "M2_session_replay_profile": {
+  "engine": "Session replay exact=True, dev day 12-11, pooled setups, to 10:06, shared 4-core box",
+  "sweep": {
+   "20": {
+    "dec_cpu_total_med": 125.9,
+    "dec_wall_med": 153.2,
+    "nd_cpu_total_med": 10.26,
+    "n_dec": 4
+   },
+   "40": {
+    "dec_cpu_total_med": 145.1,
+    "dec_wall_med": 162.7,
+    "nd_cpu_total_med": 9.72,
+    "n_dec": 4
+   },
+   "60": {
+    "dec_cpu_total_med": 150.7,
+    "dec_wall_med": 174.9,
+    "nd_cpu_total_med": 9.35,
+    "n_dec": 4
+   },
+   "80": {
+    "dec_cpu_total_med": 149.7,
+    "dec_wall_med": 150.9,
+    "nd_cpu_total_med": 9.48,
+    "n_dec": 4
+   }
+  },
+  "marginal_dec_cpu": {
+   "slope": 0.385,
+   "intercept": 123.9,
+   "ci95_poll_bootstrap": [
+    0.18,
+    0.578
+   ],
+   "n_polls": 16
+  },
+  "marginal_nd_cpu": {
+   "slope": -0.007,
+   "intercept": 11.9,
+   "ci95_poll_bootstrap": [
+    -0.061,
+    0.04
+   ],
+   "n_polls": 48
+  },
+  "top3_hotspots_cprofile_N20": [
+   "lab feature frame build heat_frame+extra_features: ~55% of CPU (533+240 s of 1,392 s profiled), shared per symbol, fixed per decision poll",
+   "per-poll symbol contexts (_contexts, rvol): ~11% (153 s)",
+   "add_context/context_table ~8% (113 s) and SR- top_gap/_mos in eligible() ~8% (111 s)"
+  ],
+  "machine_calibration": "not done (asis replay skipped for memory/time); replay decision intercept 124 s CPU vs live compute intercept ~63 s"
+ },
+ "step2_holdout": {
+  "2026-12-17": {
+   "runs": [
+    {
+     "file": "ho_2026-12-17_r1_old.json",
+     "variant": "old",
+     "sig_sha": "c5b0b40248aaf5486c417a20603510f10a0094ad219cfc89d8f27b3b547aa7ae",
+     "trades_sha": "b0888c161bfcaaf3918c77c45af63e505dae8824c4c0c0d571e7c24067d07889",
+     "signals": 26,
+     "trades": 3,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 130.2,
+     "dec_cpu_parent_med": 125.5,
+     "dec_cpu_total_med": 125.5,
+     "nd_wall_med": 9.58,
+     "nd_cpu_total_med": 8.86,
+     "session_wall_sum": 967.3,
+     "session_cpu_total_sum": 878.2,
+     "maxrss_mb": 2669
+    },
+    {
+     "file": "ho_2026-12-17_r2_new.json",
+     "variant": "new",
+     "sig_sha": "c5b0b40248aaf5486c417a20603510f10a0094ad219cfc89d8f27b3b547aa7ae",
+     "trades_sha": "b0888c161bfcaaf3918c77c45af63e505dae8824c4c0c0d571e7c24067d07889",
+     "signals": 26,
+     "trades": 3,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 154.8,
+     "dec_cpu_parent_med": 99.0,
+     "dec_cpu_total_med": 158.4,
+     "nd_wall_med": 11.43,
+     "nd_cpu_total_med": 12.12,
+     "session_wall_sum": 1050.2,
+     "session_cpu_total_sum": 1167.4,
+     "maxrss_mb": 1005
+    },
+    {
+     "file": "ho_2026-12-17_r3_new.json",
+     "variant": "new",
+     "sig_sha": "c5b0b40248aaf5486c417a20603510f10a0094ad219cfc89d8f27b3b547aa7ae",
+     "trades_sha": "b0888c161bfcaaf3918c77c45af63e505dae8824c4c0c0d571e7c24067d07889",
+     "signals": 26,
+     "trades": 3,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 104.5,
+     "dec_cpu_parent_med": 92.2,
+     "dec_cpu_total_med": 143.4,
+     "nd_wall_med": 10.31,
+     "nd_cpu_total_med": 11.22,
+     "session_wall_sum": 773.9,
+     "session_cpu_total_sum": 1053.9,
+     "maxrss_mb": 1002
+    },
+    {
+     "file": "ho_2026-12-17_r4_old.json",
+     "variant": "old",
+     "sig_sha": "c5b0b40248aaf5486c417a20603510f10a0094ad219cfc89d8f27b3b547aa7ae",
+     "trades_sha": "b0888c161bfcaaf3918c77c45af63e505dae8824c4c0c0d571e7c24067d07889",
+     "signals": 26,
+     "trades": 3,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 122.3,
+     "dec_cpu_parent_med": 121.7,
+     "dec_cpu_total_med": 121.7,
+     "nd_wall_med": 9.77,
+     "nd_cpu_total_med": 9.76,
+     "session_wall_sum": 850.7,
+     "session_cpu_total_sum": 848.0,
+     "maxrss_mb": 947
+    },
+    {
+     "file": "ho_2026-12-17_r5_old.json",
+     "variant": "old",
+     "sig_sha": "c5b0b40248aaf5486c417a20603510f10a0094ad219cfc89d8f27b3b547aa7ae",
+     "trades_sha": "b0888c161bfcaaf3918c77c45af63e505dae8824c4c0c0d571e7c24067d07889",
+     "signals": 26,
+     "trades": 3,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 119.1,
+     "dec_cpu_parent_med": 118.8,
+     "dec_cpu_total_med": 118.8,
+     "nd_wall_med": 8.22,
+     "nd_cpu_total_med": 8.21,
+     "session_wall_sum": 828.1,
+     "session_cpu_total_sum": 826.6,
+     "maxrss_mb": 966
+    },
+    {
+     "file": "ho_2026-12-17_r6_new.json",
+     "variant": "new",
+     "sig_sha": "c5b0b40248aaf5486c417a20603510f10a0094ad219cfc89d8f27b3b547aa7ae",
+     "trades_sha": "b0888c161bfcaaf3918c77c45af63e505dae8824c4c0c0d571e7c24067d07889",
+     "signals": 26,
+     "trades": 3,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 110.6,
+     "dec_cpu_parent_med": 88.6,
+     "dec_cpu_total_med": 140.2,
+     "nd_wall_med": 9.58,
+     "nd_cpu_total_med": 10.8,
+     "session_wall_sum": 842.7,
+     "session_cpu_total_sum": 1020.1,
+     "maxrss_mb": 1008
+    }
+   ],
+   "identical_all_runs": true,
+   "n_distinct_streams": 1,
+   "old": {
+    "dec_wall_med": {
+     "median": 122.3,
+     "range": [
+      119.1,
+      130.2
+     ],
+     "reps": 3
+    },
+    "dec_cpu_parent_med": {
+     "median": 121.7,
+     "range": [
+      118.8,
+      125.5
+     ],
+     "reps": 3
+    },
+    "dec_cpu_total_med": {
+     "median": 121.7,
+     "range": [
+      118.8,
+      125.5
+     ],
+     "reps": 3
+    },
+    "nd_wall_med": {
+     "median": 9.58,
+     "range": [
+      8.22,
+      9.77
+     ],
+     "reps": 3
+    },
+    "nd_cpu_total_med": {
+     "median": 8.86,
+     "range": [
+      8.21,
+      9.76
+     ],
+     "reps": 3
+    },
+    "session_wall_sum": {
+     "median": 850.7,
+     "range": [
+      828.1,
+      967.3
+     ],
+     "reps": 3
+    },
+    "session_cpu_total_sum": {
+     "median": 848.0,
+     "range": [
+      826.6,
+      878.2
+     ],
+     "reps": 3
+    }
+   },
+   "new": {
+    "dec_wall_med": {
+     "median": 110.6,
+     "range": [
+      104.5,
+      154.8
+     ],
+     "reps": 3
+    },
+    "dec_cpu_parent_med": {
+     "median": 92.2,
+     "range": [
+      88.6,
+      99.0
+     ],
+     "reps": 3
+    },
+    "dec_cpu_total_med": {
+     "median": 143.4,
+     "range": [
+      140.2,
+      158.4
+     ],
+     "reps": 3
+    },
+    "nd_wall_med": {
+     "median": 10.31,
+     "range": [
+      9.58,
+      11.43
+     ],
+     "reps": 3
+    },
+    "nd_cpu_total_med": {
+     "median": 11.22,
+     "range": [
+      10.8,
+      12.12
+     ],
+     "reps": 3
+    },
+    "session_wall_sum": {
+     "median": 842.7,
+     "range": [
+      773.9,
+      1050.2
+     ],
+     "reps": 3
+    },
+    "session_cpu_total_sum": {
+     "median": 1053.9,
+     "range": [
+      1020.1,
+      1167.4
+     ],
+     "reps": 3
+    }
+   }
+  },
+  "2026-12-18": {
+   "runs": [
+    {
+     "file": "ho_2026-12-18_r1_old.json",
+     "variant": "old",
+     "sig_sha": "0eb54b094290ae4cd6eb6bb0bb189393697e0ee121a403554829d0812246bb09",
+     "trades_sha": "232d609407107f053414052050c8151cdcb3580ecfa8b68af6ced50581d03b82",
+     "signals": 104,
+     "trades": 9,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 127.4,
+     "dec_cpu_parent_med": 120.4,
+     "dec_cpu_total_med": 120.4,
+     "nd_wall_med": 9.84,
+     "nd_cpu_total_med": 9.38,
+     "session_wall_sum": 961.0,
+     "session_cpu_total_sum": 876.1,
+     "maxrss_mb": 2606
+    },
+    {
+     "file": "ho_2026-12-18_r2_new.json",
+     "variant": "new",
+     "sig_sha": "0eb54b094290ae4cd6eb6bb0bb189393697e0ee121a403554829d0812246bb09",
+     "trades_sha": "232d609407107f053414052050c8151cdcb3580ecfa8b68af6ced50581d03b82",
+     "signals": 104,
+     "trades": 9,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 150.6,
+     "dec_cpu_parent_med": 99.0,
+     "dec_cpu_total_med": 159.3,
+     "nd_wall_med": 12.6,
+     "nd_cpu_total_med": 12.73,
+     "session_wall_sum": 1061.7,
+     "session_cpu_total_sum": 1177.6,
+     "maxrss_mb": 1162
+    },
+    {
+     "file": "ho_2026-12-18_r3_p23.json",
+     "variant": "p23",
+     "sig_sha": "0eb54b094290ae4cd6eb6bb0bb189393697e0ee121a403554829d0812246bb09",
+     "trades_sha": "232d609407107f053414052050c8151cdcb3580ecfa8b68af6ced50581d03b82",
+     "signals": 104,
+     "trades": 9,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 118.3,
+     "dec_cpu_parent_med": 117.9,
+     "dec_cpu_total_med": 117.9,
+     "nd_wall_med": 9.07,
+     "nd_cpu_total_med": 9.05,
+     "session_wall_sum": 829.3,
+     "session_cpu_total_sum": 827.0,
+     "maxrss_mb": 1071
+    },
+    {
+     "file": "ho_2026-12-18_r4_old.json",
+     "variant": "old",
+     "sig_sha": "0eb54b094290ae4cd6eb6bb0bb189393697e0ee121a403554829d0812246bb09",
+     "trades_sha": "232d609407107f053414052050c8151cdcb3580ecfa8b68af6ced50581d03b82",
+     "signals": 104,
+     "trades": 9,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 125.4,
+     "dec_cpu_parent_med": 124.9,
+     "dec_cpu_total_med": 124.9,
+     "nd_wall_med": 9.07,
+     "nd_cpu_total_med": 9.04,
+     "session_wall_sum": 877.5,
+     "session_cpu_total_sum": 874.5,
+     "maxrss_mb": 964
+    },
+    {
+     "file": "ho_2026-12-18_r5_p23.json",
+     "variant": "p23",
+     "sig_sha": "0eb54b094290ae4cd6eb6bb0bb189393697e0ee121a403554829d0812246bb09",
+     "trades_sha": "232d609407107f053414052050c8151cdcb3580ecfa8b68af6ced50581d03b82",
+     "signals": 104,
+     "trades": 9,
+     "n_dec": 5,
+     "n_nd": 16,
+     "dec_wall_med": 114.1,
+     "dec_cpu_parent_med": 113.7,
+     "dec_cpu_total_med": 113.7,
+     "nd_wall_med": 8.81,
+     "nd_cpu_total_med": 8.8,
+     "session_wall_sum": 821.3,
+     "session_cpu_total_sum": 819.2,
+     "maxrss_mb": 1072
+    }
+   ],
+   "identical_all_runs": true,
+   "n_distinct_streams": 1,
+   "old": {
+    "dec_wall_med": {
+     "median": 126.4,
+     "range": [
+      125.4,
+      127.4
+     ],
+     "reps": 2
+    },
+    "dec_cpu_parent_med": {
+     "median": 122.65,
+     "range": [
+      120.4,
+      124.9
+     ],
+     "reps": 2
+    },
+    "dec_cpu_total_med": {
+     "median": 122.65,
+     "range": [
+      120.4,
+      124.9
+     ],
+     "reps": 2
+    },
+    "nd_wall_med": {
+     "median": 9.455,
+     "range": [
+      9.07,
+      9.84
+     ],
+     "reps": 2
+    },
+    "nd_cpu_total_med": {
+     "median": 9.21,
+     "range": [
+      9.04,
+      9.38
+     ],
+     "reps": 2
+    },
+    "session_wall_sum": {
+     "median": 919.25,
+     "range": [
+      877.5,
+      961.0
+     ],
+     "reps": 2
+    },
+    "session_cpu_total_sum": {
+     "median": 875.3,
+     "range": [
+      874.5,
+      876.1
+     ],
+     "reps": 2
+    }
+   },
+   "new": {
+    "dec_wall_med": {
+     "median": 150.6,
+     "range": [
+      150.6,
+      150.6
+     ],
+     "reps": 1
+    },
+    "dec_cpu_parent_med": {
+     "median": 99.0,
+     "range": [
+      99.0,
+      99.0
+     ],
+     "reps": 1
+    },
+    "dec_cpu_total_med": {
+     "median": 159.3,
+     "range": [
+      159.3,
+      159.3
+     ],
+     "reps": 1
+    },
+    "nd_wall_med": {
+     "median": 12.6,
+     "range": [
+      12.6,
+      12.6
+     ],
+     "reps": 1
+    },
+    "nd_cpu_total_med": {
+     "median": 12.73,
+     "range": [
+      12.73,
+      12.73
+     ],
+     "reps": 1
+    },
+    "session_wall_sum": {
+     "median": 1061.7,
+     "range": [
+      1061.7,
+      1061.7
+     ],
+     "reps": 1
+    },
+    "session_cpu_total_sum": {
+     "median": 1177.6,
+     "range": [
+      1177.6,
+      1177.6
+     ],
+     "reps": 1
+    }
+   },
+   "p23": {
+    "dec_wall_med": {
+     "median": 116.19999999999999,
+     "range": [
+      114.1,
+      118.3
+     ],
+     "reps": 2
+    },
+    "dec_cpu_parent_med": {
+     "median": 115.80000000000001,
+     "range": [
+      113.7,
+      117.9
+     ],
+     "reps": 2
+    },
+    "dec_cpu_total_med": {
+     "median": 115.80000000000001,
+     "range": [
+      113.7,
+      117.9
+     ],
+     "reps": 2
+    },
+    "nd_wall_med": {
+     "median": 8.940000000000001,
+     "range": [
+      8.81,
+      9.07
+     ],
+     "reps": 2
+    },
+    "nd_cpu_total_med": {
+     "median": 8.925,
+     "range": [
+      8.8,
+      9.05
+     ],
+     "reps": 2
+    },
+    "session_wall_sum": {
+     "median": 825.3,
+     "range": [
+      821.3,
+      829.3
+     ],
+     "reps": 2
+    },
+    "session_cpu_total_sum": {
+     "median": 823.1,
+     "range": [
+      819.2,
+      827.0
+     ],
+     "reps": 2
+    }
+   }
+  }
+ },
+ "configs_tried": {
+  "M1": 11,
+  "M2_sweep": 4,
+  "speedup_variants": 4,
+  "total": 21,
+  "detail": "M1: primary + lab-split x {dec,nondec} pre-registered (4 models x 3 periods), N-only/MixedLM post-hoc (2), no-lane sensitivity (3); sweep N20/40/60/80; speedups P1(W=1)+P2+P3 [pre-registered 'new'], P1 dev variant, P2+P3 only [post-hoc], cProfile run"
+ },
+ "OOM": "4 cgroup OOM kills during this run, all other swarms' (nightlye2e) processes; none of mine. Earlier attempt's N80 sweep was lost to a machine reboot."
+}

@@ -1,0 +1,258 @@
+{
+ "tag": "2026-12-02",
+ "date": "2026-12-02",
+ "seed": 20261202,
+ "n_tried": 3076,
+ "n_seed": 76,
+ "n_random_regen": 3000,
+ "regen_rej": {
+  "invalid": 269,
+  "seen": 8,
+  "tried_family": 0,
+  "dup": 0
+ },
+ "regen_in_registry": 2325,
+ "registry_that_date": 3076,
+ "picks": [
+  {
+   "name": "GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long",
+   "spec": {
+    "side": "long",
+    "window": "PM",
+    "geom": "t1s1",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "atr_d_pct",
+      ">=",
+      4.4
+     ],
+     [
+      "breadth_open",
+      ">",
+      0.65
+     ],
+     [
+      "macd_hist",
+      "<=",
+      -0.12
+     ],
+     [
+      "or_high_dist_atr",
+      ">=",
+      0.26
+     ]
+    ]
+   },
+   "score": 0.54,
+   "train": {
+    "n": 1229,
+    "exp_r": 0.0558,
+    "t": 0.8,
+    "win": 0.554,
+    "days": 79
+   },
+   "valid": {
+    "n": 822,
+    "exp_r": 0.0238,
+    "t": 0.29,
+    "win": 0.53,
+    "days": 39
+   },
+   "is_seed": false,
+   "key": "ff19d14fe01e9574",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "MID",
+    "geom": "holdtr",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "bar_range_atr",
+      ">=",
+      0.088
+     ],
+     [
+      "bars_since_lod",
+      "<=",
+      8.0
+     ],
+     [
+      "breadth_open",
+      "<",
+      0.35
+     ],
+     [
+      "sma50_dist_pct",
+      "<=",
+      -1.7
+     ]
+    ]
+   },
+   "score": 0.46,
+   "train": {
+    "n": 2412,
+    "exp_r": 0.0334,
+    "t": 0.21,
+    "win": 0.487,
+    "days": 83
+   },
+   "valid": {
+    "n": 2065,
+    "exp_r": 0.0283,
+    "t": 0.24,
+    "win": 0.477,
+    "days": 51
+   },
+   "is_seed": false,
+   "key": "a4aa64526e780316",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "LUNCH",
+    "geom": "hold",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "orb_fail_dn",
+      "==",
+      1.0
+     ],
+     [
+      "sma20_dist_pct",
+      "<=",
+      -0.17
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.25
+     ],
+     [
+      "vwapReclaim",
+      "==",
+      -1.0
+     ]
+    ]
+   },
+   "score": 0.37,
+   "train": {
+    "n": 4730,
+    "exp_r": 0.1236,
+    "t": 0.78,
+    "win": 0.509,
+    "days": 110
+   },
+   "valid": {
+    "n": 4797,
+    "exp_r": 0.0095,
+    "t": 0.12,
+    "win": 0.468,
+    "days": 101
+   },
+   "is_seed": false,
+   "key": "ac7645db87ff7ab7",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long",
+   "spec": {
+    "side": "long",
+    "window": "OPEN",
+    "geom": "t1s05",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "new_lod",
+      "==",
+      1.0
+     ],
+     [
+      "spy_fo",
+      "<",
+      -0.5
+     ],
+     [
+      "vwapReclaim",
+      "==",
+      -1.0
+     ]
+    ]
+   },
+   "score": 0.33,
+   "train": {
+    "n": 410,
+    "exp_r": 0.0065,
+    "t": 0.08,
+    "win": 0.407,
+    "days": 30
+   },
+   "valid": {
+    "n": 297,
+    "exp_r": 0.1078,
+    "t": 0.73,
+    "win": 0.475,
+    "days": 21
+   },
+   "is_seed": false,
+   "key": "c5bafd69df39bb75",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long",
+   "spec": {
+    "side": "long",
+    "window": "AM",
+    "geom": "t1s1",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "breadth",
+      "<",
+      0.5
+     ],
+     [
+      "flow_shift",
+      ">=",
+      0.96
+     ],
+     [
+      "gap",
+      ">=",
+      0.38
+     ],
+     [
+      "ret_since950_atr",
+      "<=",
+      -0.61
+     ]
+    ]
+   },
+   "score": 0.73,
+   "train": {
+    "n": 329,
+    "exp_r": -0.0024,
+    "t": -0.02,
+    "win": 0.544,
+    "days": 78
+   },
+   "valid": {
+    "n": 526,
+    "exp_r": 0.0818,
+    "t": 0.76,
+    "win": 0.572,
+    "days": 90
+   },
+   "is_seed": false,
+   "key": "3230fd733c005348",
+   "in_regen": true
+  }
+ ]
+}

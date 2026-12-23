@@ -1,0 +1,717 @@
+{
+ "a": {
+  "configs": 1,
+  "a_lab_grid": {
+   "all": {
+    "acct_days": 355,
+    "share": [
+     0.0163,
+     [
+      0.0077,
+      0.0281
+     ]
+    ],
+    "skip_share": 0.0018,
+    "stall_share": 0.0141
+   },
+   "design": {
+    "acct_days": 255,
+    "share": [
+     0.0197,
+     [
+      0.0075,
+      0.0351
+     ]
+    ],
+    "skip_share": 0.0021,
+    "stall_share": 0.0171
+   },
+   "holdout": {
+    "acct_days": 100,
+    "share": [
+     0.0076,
+     [
+      0.004,
+      0.0114
+     ]
+    ],
+    "skip_share": 0.0011,
+    "stall_share": 0.0065
+   },
+   "pre": {
+    "acct_days": 215,
+    "share": [
+     0.0207,
+     [
+      0.0072,
+      0.0388
+     ]
+    ],
+    "skip_share": 0.0025,
+    "stall_share": 0.0177
+   },
+   "arena": {
+    "acct_days": 140,
+    "share": [
+     0.0095,
+     [
+      0.0037,
+      0.0183
+     ]
+    ],
+    "skip_share": 0.0008,
+    "stall_share": 0.0087
+   }
+  },
+  "a_by_account": {
+   "explore1": {
+    "days": 32,
+    "share_design": 0.0261,
+    "share_holdout": 0.0127,
+    "ppc_med": 3.58
+   },
+   "gen": {
+    "days": 42,
+    "share_design": 0.0532,
+    "share_holdout": 0.0048,
+    "ppc_med": 3.15
+   },
+   "graveyard": {
+    "days": 42,
+    "share_design": 0.015,
+    "share_holdout": 0.0127,
+    "ppc_med": 3.13
+   },
+   "livelab": {
+    "days": 32,
+    "share_design": 0.0074,
+    "share_holdout": 0.0032,
+    "ppc_med": 3.9
+   },
+   "primary": {
+    "days": 42,
+    "share_design": 0.014,
+    "share_holdout": 0.0048,
+    "ppc_med": 4.27
+   },
+   "testing": {
+    "days": 42,
+    "share_design": 0.0115,
+    "share_holdout": 0.0032,
+    "ppc_med": 3.98
+   },
+   "testing2": {
+    "days": 42,
+    "share_design": 0.0284,
+    "share_holdout": 0.0238,
+    "ppc_med": 3.65
+   },
+   "testingd": {
+    "days": 27,
+    "share_design": 0.0077,
+    "share_holdout": 0.0032,
+    "ppc_med": 3.98
+   },
+   "testinge": {
+    "days": 27,
+    "share_design": 0.0077,
+    "share_holdout": 0.0048,
+    "ppc_med": 3.48
+   },
+   "testingf": {
+    "days": 27,
+    "share_design": 0.0068,
+    "share_holdout": 0.0032,
+    "ppc_med": 3.81
+   }
+  },
+  "a_by_regime": {
+   "design|<=3": {
+    "n": 99,
+    "share": 0.0348,
+    "skip": 0.003
+   },
+   "design|>=4": {
+    "n": 156,
+    "share": 0.0101,
+    "skip": 0.0015
+   },
+   "holdout|<=3": {
+    "n": 45,
+    "share": 0.012,
+    "skip": 0.0014
+   },
+   "holdout|>=4": {
+    "n": 55,
+    "share": 0.004,
+    "skip": 0.0009
+   }
+  }
+ },
+ "bc": {
+  "seat_sessions_lab": 8220,
+  "nonlab_seat_sessions": 486,
+  "nonlab_minute_coverage_lost_share_EXPOSURE_ONLY": 0.2773,
+  "by_set": {
+   "design|testing": {
+    "seat_sessions": 5115,
+    "days": 32,
+    "silent_share": 0.5943,
+    "lost_bar_share_seatweighted": 0.0267,
+    "ci": [
+     0.0074,
+     0.0524
+    ],
+    "lab_lost_bar_share": 0.0267,
+    "nonlab_lost_bar_share": 0.0,
+    "b_silent_with_lost_bar": 0.1961,
+    "b_ci": [
+     0.1148,
+     0.2862
+    ],
+    "b_silent_with_lost_bar_lab": 0.1961,
+    "entries_obs": 20830,
+    "lost_entries_lower": 621.8,
+    "lost_entries_upper": 1442.9,
+    "lost_entries_lower_ci": [
+     133.1072,
+     1331.8649
+    ],
+    "lost_entries_upper_ci": [
+     409.6094,
+     2782.5571
+    ],
+    "active_rate_obs": 0.4057,
+    "active_rate_proj_lower": 0.4286,
+    "active_rate_proj_upper": 0.4436,
+    "rel_gain_lower": 0.0566,
+    "rel_gain_upper": 0.0935,
+    "PROJECTION_reps_per_week_lower": 20.39,
+    "PROJECTION_reps_per_week_upper": 21.1,
+    "avg_R_per_trade_cells_with_lost": -0.1267
+   },
+   "design|graveyard": {
+    "seat_sessions": 973,
+    "days": 32,
+    "silent_share": 0.3217,
+    "lost_bar_share_seatweighted": 0.0136,
+    "ci": [
+     0.007,
+     0.0229
+    ],
+    "lab_lost_bar_share": 0.0136,
+    "nonlab_lost_bar_share": 0.0,
+    "b_silent_with_lost_bar": 0.1629,
+    "b_ci": [
+     0.0584,
+     0.2897
+    ],
+    "b_silent_with_lost_bar_lab": 0.1629,
+    "entries_obs": 11581,
+    "lost_entries_lower": 172.8,
+    "lost_entries_upper": 523.4,
+    "lost_entries_lower_ci": [
+     79.6072,
+     316.2211
+    ],
+    "lost_entries_upper_ci": [
+     245.1714,
+     926.1616
+    ],
+    "active_rate_obs": 0.6783,
+    "active_rate_proj_lower": 0.6882,
+    "active_rate_proj_upper": 0.6966,
+    "rel_gain_lower": 0.0145,
+    "rel_gain_upper": 0.0269,
+    "PROJECTION_reps_per_week_lower": 19.58,
+    "PROJECTION_reps_per_week_upper": 19.82,
+    "avg_R_per_trade_cells_with_lost": -0.1141
+   },
+   "holdout|testing": {
+    "seat_sessions": 1665,
+    "days": 10,
+    "silent_share": 0.6228,
+    "lost_bar_share_seatweighted": 0.007,
+    "ci": [
+     0.0035,
+     0.0109
+    ],
+    "lab_lost_bar_share": 0.007,
+    "nonlab_lost_bar_share": 0.0,
+    "b_silent_with_lost_bar": 0.1302,
+    "b_ci": [
+     0.0461,
+     0.2287
+    ],
+    "b_silent_with_lost_bar_lab": 0.1302,
+    "entries_obs": 4345,
+    "lost_entries_lower": 32.3,
+    "lost_entries_upper": 94.5,
+    "lost_entries_lower_ci": [
+     16.6286,
+     47.7837
+    ],
+    "lost_entries_upper_ci": [
+     45.9087,
+     139.0547
+    ],
+    "active_rate_obs": 0.3772,
+    "active_rate_proj_lower": 0.3828,
+    "active_rate_proj_upper": 0.3892,
+    "rel_gain_lower": 0.0148,
+    "rel_gain_upper": 0.0319,
+    "PROJECTION_reps_per_week_lower": 19.59,
+    "PROJECTION_reps_per_week_upper": 19.91,
+    "avg_R_per_trade_cells_with_lost": -0.0412
+   },
+   "holdout|graveyard": {
+    "seat_sessions": 467,
+    "days": 10,
+    "silent_share": 0.439,
+    "lost_bar_share_seatweighted": 0.015,
+    "ci": [
+     0.0039,
+     0.0279
+    ],
+    "lab_lost_bar_share": 0.015,
+    "nonlab_lost_bar_share": 0.0,
+    "b_silent_with_lost_bar": 0.2878,
+    "b_ci": [
+     0.0933,
+     0.4867
+    ],
+    "b_silent_with_lost_bar_lab": 0.2878,
+    "entries_obs": 2229,
+    "lost_entries_lower": 37.0,
+    "lost_entries_upper": 73.7,
+    "lost_entries_lower_ci": [
+     10.1228,
+     71.6704
+    ],
+    "lost_entries_upper_ci": [
+     15.3638,
+     147.7464
+    ],
+    "active_rate_obs": 0.561,
+    "active_rate_proj_lower": 0.5861,
+    "active_rate_proj_upper": 0.5996,
+    "rel_gain_lower": 0.0447,
+    "rel_gain_upper": 0.0688,
+    "PROJECTION_reps_per_week_lower": 20.16,
+    "PROJECTION_reps_per_week_upper": 20.63,
+    "avg_R_per_trade_cells_with_lost": -0.2955
+   },
+   "all|testing": {
+    "seat_sessions": 6780,
+    "days": 42,
+    "silent_share": 0.6013,
+    "lost_bar_share_seatweighted": 0.0221,
+    "ci": [
+     0.0077,
+     0.0436
+    ],
+    "lab_lost_bar_share": 0.0221,
+    "nonlab_lost_bar_share": 0.0,
+    "b_silent_with_lost_bar": 0.1793,
+    "b_ci": [
+     0.1131,
+     0.2469
+    ],
+    "b_silent_with_lost_bar_lab": 0.1793,
+    "entries_obs": 25175,
+    "lost_entries_lower": 654.9,
+    "lost_entries_upper": 1544.1,
+    "lost_entries_lower_ci": [
+     167.4896,
+     1350.6371
+    ],
+    "lost_entries_upper_ci": [
+     489.3422,
+     2988.0371
+    ],
+    "active_rate_obs": 0.3987,
+    "active_rate_proj_lower": 0.4176,
+    "active_rate_proj_upper": 0.4309,
+    "rel_gain_lower": 0.0475,
+    "rel_gain_upper": 0.0807,
+    "PROJECTION_reps_per_week_lower": 20.22,
+    "PROJECTION_reps_per_week_upper": 20.86,
+    "avg_R_per_trade_cells_with_lost": -0.1137
+   },
+   "all|graveyard": {
+    "seat_sessions": 1440,
+    "days": 42,
+    "silent_share": 0.3597,
+    "lost_bar_share_seatweighted": 0.014,
+    "ci": [
+     0.0079,
+     0.0213
+    ],
+    "lab_lost_bar_share": 0.014,
+    "nonlab_lost_bar_share": 0.0,
+    "b_silent_with_lost_bar": 0.2124,
+    "b_ci": [
+     0.1057,
+     0.3363
+    ],
+    "b_silent_with_lost_bar_lab": 0.2124,
+    "entries_obs": 13810,
+    "lost_entries_lower": 209.9,
+    "lost_entries_upper": 594.9,
+    "lost_entries_lower_ci": [
+     110.171,
+     342.3215
+    ],
+    "lost_entries_upper_ci": [
+     310.9865,
+     982.5093
+    ],
+    "active_rate_obs": 0.6403,
+    "active_rate_proj_lower": 0.6555,
+    "active_rate_proj_upper": 0.6654,
+    "rel_gain_lower": 0.0238,
+    "rel_gain_upper": 0.0392,
+    "PROJECTION_reps_per_week_lower": 19.76,
+    "PROJECTION_reps_per_week_upper": 20.06,
+    "avg_R_per_trade_cells_with_lost": -0.1353
+   }
+  },
+  "holdout_top2_days_trade_share": 0.2671,
+  "holdout_top2_days": [
+   "2026-12-17",
+   "2026-12-16"
+  ],
+  "holdout_top2_days_lostbar_share": 0.4414,
+  "holdout_top2_lost_days": [
+   "2026-12-18",
+   "2026-12-17"
+  ],
+  "holdout_lost_by_day": {
+   "2026-12-18": 82,
+   "2026-12-17": 65,
+   "2026-12-14": 60,
+   "2026-12-10": 57,
+   "2026-12-11": 30,
+   "2026-12-09": 20,
+   "2026-12-08": 19,
+   "2026-12-15": 0,
+   "2026-12-16": 0,
+   "2026-12-21": 0
+  }
+ },
+ "tod": {
+  "share_of_lab_entries_at_0949_bar": 0.0272,
+  "design|testing": {
+   "obs_lab_market_entries": 20516,
+   "lost_entries_tod_lower": 603.7,
+   "lost_signals_tod_upper": 1483.1,
+   "lower_rel": 0.0294,
+   "upper_rel": 0.0723,
+   "lower_rel_ci": [
+    0.0076,
+    0.0646
+   ],
+   "upper_rel_ci": [
+    0.0227,
+    0.1461
+   ]
+  },
+  "design|graveyard": {
+   "obs_lab_market_entries": 11496,
+   "lost_entries_tod_lower": 257.8,
+   "lost_signals_tod_upper": 678.5,
+   "lower_rel": 0.0224,
+   "upper_rel": 0.059,
+   "lower_rel_ci": [
+    0.0028,
+    0.0588
+   ],
+   "upper_rel_ci": [
+    0.0104,
+    0.1525
+   ]
+  },
+  "holdout|testing": {
+   "obs_lab_market_entries": 4294,
+   "lost_entries_tod_lower": 33.6,
+   "lost_signals_tod_upper": 134.2,
+   "lower_rel": 0.0078,
+   "upper_rel": 0.0313,
+   "lower_rel_ci": [
+    0.0018,
+    0.0176
+   ],
+   "upper_rel_ci": [
+    0.0052,
+    0.0809
+   ]
+  },
+  "holdout|graveyard": {
+   "obs_lab_market_entries": 2210,
+   "lost_entries_tod_lower": 22.1,
+   "lost_signals_tod_upper": 59.6,
+   "lower_rel": 0.01,
+   "upper_rel": 0.0269,
+   "lower_rel_ci": [
+    0.0021,
+    0.0237
+   ],
+   "upper_rel_ci": [
+    0.005,
+    0.0583
+   ]
+  }
+ },
+ "symbol": {
+  "design|testing": {
+   "symbol_bars": 26710374,
+   "hit": 0.9278,
+   "lost_proven": 0.00973,
+   "lost_proven_ci": [
+    0.00229,
+    0.02322
+   ],
+   "ambig": 0.0531,
+   "unk": 0.0094,
+   "absent_share_of_all": 0.0864
+  },
+  "design|graveyard": {
+   "symbol_bars": 4917722,
+   "hit": 0.9173,
+   "lost_proven": 0.00569,
+   "lost_proven_ci": [
+    0.00296,
+    0.00852
+   ],
+   "ambig": 0.0682,
+   "unk": 0.0088,
+   "absent_share_of_all": 0.0703
+  },
+  "holdout|testing": {
+   "symbol_bars": 10587534,
+   "hit": 0.9266,
+   "lost_proven": 0.00267,
+   "lost_proven_ci": [
+    0.00101,
+    0.0046
+   ],
+   "ambig": 0.0672,
+   "unk": 0.0035,
+   "absent_share_of_all": 0.0896
+  },
+  "holdout|graveyard": {
+   "symbol_bars": 1555374,
+   "hit": 0.8993,
+   "lost_proven": 0.00644,
+   "lost_proven_ci": [
+    2e-05,
+    0.01572
+   ],
+   "ambig": 0.0908,
+   "unk": 0.0035,
+   "absent_share_of_all": 0.07
+  }
+ },
+ "a_run1": {
+  "configs": 1,
+  "a_lab_grid": {
+   "all": {
+    "acct_days": 355,
+    "share": [
+     0.0265,
+     [
+      0.0083,
+      0.0544
+     ]
+    ],
+    "skip_share": 0.0018,
+    "stall_share": 0.0247
+   },
+   "design": {
+    "acct_days": 255,
+    "share": [
+     0.0339,
+     [
+      0.0088,
+      0.071
+     ]
+    ],
+    "skip_share": 0.0021,
+    "stall_share": 0.0318
+   },
+   "holdout": {
+    "acct_days": 100,
+    "share": [
+     0.0076,
+     [
+      0.004,
+      0.0114
+     ]
+    ],
+    "skip_share": 0.0011,
+    "stall_share": 0.0065
+   },
+   "pre": {
+    "acct_days": 215,
+    "share": [
+     0.0375,
+     [
+      0.0082,
+      0.0818
+     ]
+    ],
+    "skip_share": 0.0024,
+    "stall_share": 0.0351
+   },
+   "arena": {
+    "acct_days": 140,
+    "share": [
+     0.0095,
+     [
+      0.0037,
+      0.0183
+     ]
+    ],
+    "skip_share": 0.0008,
+    "stall_share": 0.0087
+   }
+  },
+  "a_by_account": {
+   "explore1": {
+    "days": 32,
+    "share_design": 0.0426,
+    "share_holdout": 0.0127,
+    "ppc_med": 3.58
+   },
+   "gen": {
+    "days": 42,
+    "share_design": 0.0645,
+    "share_holdout": 0.0048,
+    "ppc_med": 3.15
+   },
+   "graveyard": {
+    "days": 42,
+    "share_design": 0.0263,
+    "share_holdout": 0.0127,
+    "ppc_med": 3.13
+   },
+   "livelab": {
+    "days": 32,
+    "share_design": 0.0238,
+    "share_holdout": 0.0032,
+    "ppc_med": 3.9
+   },
+   "primary": {
+    "days": 42,
+    "share_design": 0.0253,
+    "share_holdout": 0.0048,
+    "ppc_med": 4.27
+   },
+   "testing": {
+    "days": 42,
+    "share_design": 0.0228,
+    "share_holdout": 0.0032,
+    "ppc_med": 3.98
+   },
+   "testing2": {
+    "days": 42,
+    "share_design": 0.0397,
+    "share_holdout": 0.0238,
+    "ppc_med": 3.65
+   },
+   "testingd": {
+    "days": 27,
+    "share_design": 0.0289,
+    "share_holdout": 0.0032,
+    "ppc_med": 3.98
+   },
+   "testinge": {
+    "days": 27,
+    "share_design": 0.0289,
+    "share_holdout": 0.0048,
+    "ppc_med": 3.48
+   },
+   "testingf": {
+    "days": 27,
+    "share_design": 0.028,
+    "share_holdout": 0.0032,
+    "ppc_med": 3.81
+   }
+  },
+  "a_by_regime": {
+   "design|<=3": {
+    "n": 99,
+    "share": 0.0713,
+    "skip": 0.0029
+   },
+   "design|>=4": {
+    "n": 156,
+    "share": 0.0101,
+    "skip": 0.0015
+   },
+   "holdout|<=3": {
+    "n": 45,
+    "share": 0.012,
+    "skip": 0.0014
+   },
+   "holdout|>=4": {
+    "n": 55,
+    "share": 0.004,
+    "skip": 0.0009
+   }
+  }
+ },
+ "validation": {
+  "live_run1_market_signals_on_evaluated_minute": 0.9877,
+  "n": 114746,
+  "shadow_of_live": 0.9854,
+  "stale_poll_share": 2e-05,
+  "bar": 0.97,
+  "pass": true
+ },
+ "minute_coverage_all_accounts_ex_1127": {
+  "lab_decision_bars_x4_x9_lost": 0.0153,
+  "other_minutes_0950_1459_lost": 0.325,
+  "note": "slow polls skip ~1/3 of non-decision minutes but almost never the 5-minute decision bar"
+ },
+ "holdout_lost_bar_causes_testing_accounts": {
+  "before_first_poll": 18,
+  "gap4-10min": 11,
+  "gap>10min": 4,
+  "skip<=3min": 7,
+  "after_last_poll": 0,
+  "note": "18 = the 09:49 bar (09:50 bucket) on 12-17 and 12-18 in all 9 testing accounts: jobs started 09:53-09:54; Testing A (testing2) = 15 of 40, lab lost share 2.38% vs 0.32-1.27% elsewhere"
+ },
+ "design_lost_bar_causes_testing_accounts": {
+  "before_first_poll": 93,
+  "gap4-10min": 68,
+  "gap>10min": 70,
+  "skip<=3min": 26,
+  "after_last_poll": 18
+ },
+ "unproven_attribution": {
+  "status_json_history": "testing2 data-branch history starts 2026-12-21 13:37 ET (squashed); health.shadow exists only for 12-21 (and 12-22, outside window)",
+  "2026-12-21": "extras_deferred 0, extras_cut 0 over the job's 267 polls; only_every_n_polls toggled 2<->1 (adaptive)",
+  "unproven_trades_covered": "7 of 201 held-out unproven Live trades (3.5%) -> on that day deferral/cut ruled out (throttle or scanned-no-row remain)",
+  "unattributable": "194 of 201 (96.5%): no status history exists for 12-08..12-18"
+ },
+ "concentration": {
+  "holdout_top2_days_trade_share_testing": 0.2671,
+  "days": [
+   "2026-12-17",
+   "2026-12-16"
+  ],
+  "holdout_top2_days_lost_seatbar_share": 0.4414,
+  "lost_days": [
+   "2026-12-18",
+   "2026-12-17"
+  ]
+ },
+ "configs_tried": 4,
+ "firm_bar": {
+  "validation>=97%": true,
+  "holdout_ci_excludes_0_same_sign": true,
+  "material_holdout": false,
+  "material_rule": "held-out lab lost share >= 5% OR LOWER projected active-rate gain >= 2% relative; held-out: 0.70% and +1.48% -> not material; design: 2.67% and +5.66% (outage-driven) -> material on design only"
+ }
+}

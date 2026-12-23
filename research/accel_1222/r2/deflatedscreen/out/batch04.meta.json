@@ -1,0 +1,253 @@
+{
+ "tag": "batch04",
+ "date": "2026-12-21",
+ "seed": 20261224,
+ "n_tried": 3000,
+ "n_seed": 0,
+ "n_random_regen": 3000,
+ "regen_rej": {
+  "invalid": 298,
+  "seen": 8,
+  "tried_family": 0,
+  "dup": 0
+ },
+ "regen_in_registry": 2348,
+ "registry_that_date": 12000,
+ "picks": [
+  {
+   "name": "GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "LUNCH",
+    "geom": "hold",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "breadth",
+      "<",
+      0.5
+     ],
+     [
+      "compress6_atr",
+      "<=",
+      0.13
+     ],
+     [
+      "macd_hist",
+      "<=",
+      -0.12
+     ],
+     [
+      "rvol_day",
+      "<=",
+      0.6
+     ]
+    ]
+   },
+   "score": 0.9,
+   "train": {
+    "n": 407,
+    "exp_r": 0.0643,
+    "t": 0.65,
+    "win": 0.521,
+    "days": 88
+   },
+   "valid": {
+    "n": 1096,
+    "exp_r": 0.0525,
+    "t": 0.76,
+    "win": 0.479,
+    "days": 143
+   },
+   "is_seed": false,
+   "key": "90b9017516da4281",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261221-17-MACDhge0p079-RSI2le0-ATRdge6-PM-BRopgt0p65-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "PM",
+    "geom": "hold",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "atr_d_pct",
+      ">=",
+      6.0
+     ],
+     [
+      "breadth_open",
+      ">",
+      0.65
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.079
+     ],
+     [
+      "rsi2",
+      "<=",
+      0.0
+     ]
+    ]
+   },
+   "score": 0.88,
+   "train": {
+    "n": 2307,
+    "exp_r": 0.2503,
+    "t": 0.98,
+    "win": 0.509,
+    "days": 85
+   },
+   "valid": {
+    "n": 2151,
+    "exp_r": 0.0553,
+    "t": 0.63,
+    "win": 0.518,
+    "days": 49
+   },
+   "is_seed": false,
+   "key": "2d6b0e5d59496739",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short",
+   "spec": {
+    "side": "short",
+    "window": "PM",
+    "geom": "t05s1",
+    "min_adv": 50000000.0,
+    "conds": [
+     [
+      "breadth",
+      "<",
+      0.3
+     ],
+     [
+      "day_vs_prev_range",
+      "<=",
+      0.34
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.043
+     ]
+    ]
+   },
+   "score": 1.29,
+   "train": {
+    "n": 300,
+    "exp_r": 0.0923,
+    "t": 1.04,
+    "win": 0.707,
+    "days": 62
+   },
+   "valid": {
+    "n": 169,
+    "exp_r": 0.1034,
+    "t": 1.96,
+    "win": 0.692,
+    "days": 47
+   },
+   "is_seed": false,
+   "key": "6987140a0f6df4e6",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261221-19-MACDhge0p079-Gapge0p38-PM-SPYgt0p25-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "PM",
+    "geom": "hold",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "gap",
+      ">=",
+      0.38
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.079
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.25
+     ]
+    ]
+   },
+   "score": 0.84,
+   "train": {
+    "n": 4070,
+    "exp_r": 0.058,
+    "t": 0.59,
+    "win": 0.468,
+    "days": 110
+   },
+   "valid": {
+    "n": 6199,
+    "exp_r": 0.0567,
+    "t": 0.6,
+    "win": 0.483,
+    "days": 100
+   },
+   "is_seed": false,
+   "key": "d53483fd1469e4c2",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261221-20-MACDhge0p12-FlowShiftlem0p96-FromOpenATRge0p36-LATE-SPYgt0p5-t05s1-short",
+   "spec": {
+    "side": "short",
+    "window": "LATE",
+    "geom": "t05s1",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "flow_shift",
+      "<=",
+      -0.96
+     ],
+     [
+      "fromOpen_atr",
+      ">=",
+      0.36
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.12
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.5
+     ]
+    ]
+   },
+   "score": 0.83,
+   "train": {
+    "n": 706,
+    "exp_r": 0.082,
+    "t": 0.58,
+    "win": 0.737,
+    "days": 45
+   },
+   "valid": {
+    "n": 547,
+    "exp_r": 0.0814,
+    "t": 2.28,
+    "win": 0.704,
+    "days": 46
+   },
+   "is_seed": false,
+   "key": "b59d9df4b2c48aeb",
+   "in_regen": true
+  }
+ ]
+}

@@ -1,0 +1,526 @@
+diff -ruN a/mcf/research/generator/data.py b/mcf/research/generator/data.py
+--- a/mcf/research/generator/data.py	2026-12-23 05:10:53.593284638 +0000
++++ b/mcf/research/generator/data.py	2026-12-23 05:10:53.595870255 +0000
+@@ -138,8 +138,10 @@
+                                  "h": ht["h"].astype(float), "l": ht["l"].astype(float), "c": ht["c"].astype(float),
+                                  "_fi": -1})], ignore_index=True)
+     P = P.sort_values(["symbol", "date", "tod"], kind="mergesort").reset_index(drop=True)
+-    seg = pd.MultiIndex.from_arrays([P["symbol"].to_numpy(), pd.Index(P["date"]).astype(str)]).factorize()[0]
+-    new = np.r_[True, seg[1:] != seg[:-1]]
++    # integer codes instead of str keys (identical segment starts; computestack K2)
++    _sc = pd.factorize(P["symbol"].to_numpy())[0]
++    _dc = pd.factorize(P["date"].to_numpy())[0]
++    new = np.r_[True, (_sc[1:] != _sc[:-1]) | (_dc[1:] != _dc[:-1])]
+     last = np.r_[np.flatnonzero(new)[1:] - 1, len(P) - 1]
+     dend = last[np.cumsum(new) - 1].astype(np.int64)
+     fi = P["_fi"].to_numpy()
+@@ -158,7 +160,9 @@
+     tod = df["tod"].to_numpy()
+     uni = (tod >= 950) & (tod <= 1500) & ~_blackout(df["symbol"].to_numpy(), df["date"].to_numpy())
+     codes, snames = pd.factorize(df["symbol"].to_numpy()[uni])
+-    dint = pd.to_datetime(pd.Series(df["date"].to_numpy()[uni]).astype(str)).dt.strftime("%Y%m%d").astype(np.int32)
++    _dcodes, _du = pd.factorize(df["date"].to_numpy()[uni])      # yyyymmdd once per unique date (K2)
++    _dv = np.array([d.year * 10000 + d.month * 100 + d.day for d in _du], np.int32)
++    dint = pd.Series(_dv[_dcodes], dtype=np.int32)
+     res = {"sym_names": np.asarray(snames, dtype=object), "sym": codes.astype(np.int32), "date": dint.to_numpy(),
+            "tod": tod[uni].astype(np.int16), "adv20": df["adv20"].to_numpy(np.float32)[uni]}
+     for k in OUTS:
+@@ -174,6 +178,13 @@
+     return m, build_month(m)
+ 
+ 
++def _job_cached(arg):
++    """K5: one month through the per-month cache (panelcache.py); exact (key = code + source-file stats)."""
++    m, cache_dir = arg
++    from . import panelcache as PC
++    return m, PC.get_month(m, cache_dir, ROOT, build_month, PANEL_NAMES)[0]
++
++
+ class Panel:
+     """All open months concatenated. Rows ordered by month, symbol, date, tod (each symbol-day contiguous)."""
+ 
+@@ -229,15 +240,31 @@
+     ms = list(months or AD.months("all"))
+     assert not set(ms) & set(AD.LOCKED_MONTHS)
+     parts = {}
+-    if workers > 1:
++    import os
++    cache_dir = os.environ.get("MCF_GEN_PANEL_CACHE")      # K5 (optional): gitignored dir, ~200 MB per month
++    if cache_dir:
++        from . import panelcache as PC
++        todo = []
++        for m in ms:
++            x, hit = PC.get_month(m, cache_dir, ROOT, lambda _m: None, PANEL_NAMES) if PC.has_month(m, cache_dir, ROOT, PANEL_NAMES) else (None, False)
++            if hit:
++                parts[m] = x
++                log(f"generator: {m} {len(x['tod'])} rows (cached)")
++            else:
++                todo.append(m)
++        job, items = _job_cached, [(m, cache_dir) for m in todo]
++    else:
++        job, items = _job, ms
++    if workers > 1 and items:
+         from multiprocessing import get_context
+ 
+         with get_context("spawn").Pool(workers) as pool:
+-            for m, x in pool.imap_unordered(_job, ms):
++            for m, x in pool.imap_unordered(job, items):
+                 parts[m] = x
+                 log(f"generator: {m} {len(x['tod'])} rows")
+     else:
+-        for m in ms:
+-            parts[m] = build_month(m)
+-            log(f"generator: {m} {len(parts[m]['tod'])} rows")
++        for it in items:
++            m, x = job(it)
++            parts[m] = x
++            log(f"generator: {m} {len(x['tod'])} rows")
+     return Panel([parts[m] for m in ms], ms)
+diff -ruN a/mcf/research/generator/ekcache.py b/mcf/research/generator/ekcache.py
+--- a/mcf/research/generator/ekcache.py	1970-01-01 00:00:00.000000000 +0000
++++ b/mcf/research/generator/ekcache.py	2026-12-23 05:10:53.595890036 +0000
+@@ -0,0 +1,215 @@
++"""(4) Persistent existing_keys cache with DYNAMIC dependency recording (computestack r2). Educational only - not
++financial advice.
++
++Each (setup, month) entry stores the hits (symbol, date) AND the sha256 of every file the setup's module touched while
++it ran: the module's whole folder (all files), every research file opened (Python audit hook 'open') and every research
++module imported (its source file). Before an entry is computed, research modules (not mcf) are dropped from
++sys.modules so their import-time reads are seen again. A lookup is a hit only if every recorded file still has the same
++hash; mcf/*.py + history2y/lib.py (code_sig) and the month's frame files (month_sig) are in the key, as in r1.
++Static guard: a quoted data-file name in the module or its imported research sources (.parquet .csv .json .npz .npy
++.pkl .feather .txt .yaml) that was never seen by the hook is recorded as an unresolved literal and that entry is NOT
++cached (pyarrow/C readers bypass the audit hook)."""
++import hashlib, json, os, re, sys
++from pathlib import Path
++import numpy as np
++import yaml
++
++ACCOUNTS = ("primary", "testing", "testing2", "gen", "livelab", "explore1", "testingd", "testinge", "testingf")
++_REC = {"on": False, "open": set()}
++
++
++def _hook(ev, args):
++    if _REC["on"] and ev == "open" and args and isinstance(args[0], (str, bytes, os.PathLike)):
++        try:
++            _REC["open"].add(os.path.realpath(os.fsdecode(args[0])))
++        except Exception:
++            pass
++
++
++sys.addaudithook(_hook)
++
++
++def lab_specs(root):
++    specs = {}
++    base = yaml.safe_load((root / "config/default.yaml").read_text())["strategies"]
++    for acct in ACCOUNTS:
++        st = dict(base) if acct == "primary" else {}
++        f = root / "config" / f"account_{acct}.yaml"
++        if acct != "primary":
++            if not f.exists():
++                continue
++            st = (yaml.safe_load(f.read_text()) or {}).get("strategies") or {}
++        for k, v in st.items():
++            if isinstance(v, dict) and v.get("enabled") and not k.startswith("GEN-"):
++                specs.setdefault(k, v)
++    return specs, {k: v for k, v in specs.items() if v.get("type") == "lab"}
++
++
++def key_of(P):
++    first = np.flatnonzero(np.r_[True, P.sd[1:] != P.sd[:-1]])
++    sym = P.sym_names[P.sym_codes[first]]
++    dates = P.days[P.day[first]]
++    return {(s, d): int(k) for s, d, k in zip(sym, dates, P.sd[first])}
++
++
++def _hits(f, name, v):
++    from mcf.strategies.setups import LabStrategy
++    st = LabStrategy(name, v["module"], window=v.get("window"))
++    g = f[f["adv20"].to_numpy(float) >= float(v.get("min_adv") or 0)]
++    if st.symbols is not None:
++        g = g[g["symbol"].isin(st.symbols)]
++    g = g.reset_index(drop=True)
++    lo, hi = v.get("window") or (950, 1500)
++    tod = g["tod"].to_numpy()
++    msk = np.asarray(st.mod.mask(g), bool) & (tod >= max(950, lo)) & (tod <= min(1500, hi))
++    hit = g.loc[msk, ["symbol", "date"]].drop_duplicates()
++    return list(zip(hit["symbol"], hit["date"].astype(str)))
++
++
++def reference(P, months, root):
++    """= screen.existing_keys (code branch) for this tree; files are the root's."""
++    specs, lab = lab_specs(root)
++    skipped = sorted(set(specs) - set(lab))
++    lib = __import__("mcf.research.arena.data", fromlist=["_lib"])._lib()
++    ko = key_of(P)
++    out = {k: set() for k in lab}
++    for m in months:
++        f = lib.load_month(m, context=True)
++        f["symbol"] = f["symbol"].astype(str)
++        for name, v in lab.items():
++            try:
++                for s, d in _hits(f, name, v):
++                    k = ko.get((s, d))
++                    if k is not None:
++                        out[name].add(k)
++            except Exception as e:  # noqa: BLE001
++                skipped.append(f"{name} ({type(e).__name__})")
++    return {k: np.array(sorted(v), np.int64) for k, v in out.items()}, sorted(set(skipped))
++
++
++_SIG = {}
++
++
++def code_sig(root):
++    if root not in _SIG:
++        h = hashlib.sha256()
++        for p in sorted((root / "mcf").rglob("*.py")) + [root / "research/history2y/lib.py"]:
++            h.update(str(p.relative_to(root)).encode()); h.update(p.read_bytes())
++        _SIG[root] = h.hexdigest()
++    return _SIG[root]
++
++
++def month_sig(root, m):
++    d = root / "research/history2y/data"
++    fs = sorted((d / "frames" / f"month={m}").glob("*")) + [d / "context" / f"month={m}.parquet"]
++    return hashlib.sha256(json.dumps([(p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in fs]).encode()).hexdigest()
++
++
++def _fhash(p):
++    try:
++        return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++    except OSError:
++        return None
++
++
++DATA_EXT = r"\.(?:parquet|csv|json|npz|npy|pkl|feather|txt|yaml|yml)"
++
++
++def _literals(src):
++    return set(re.findall(r"[\"']([^\"'\n]*?" + DATA_EXT + r")[\"']", src))
++
++
++def _purge(root):
++    r = str((root / "research").resolve())
++    for k, m in list(sys.modules.items()):
++        f = getattr(m, "__file__", None)
++        if f and os.path.realpath(f).startswith(r):
++            del sys.modules[k]
++
++
++def _compute(f, name, v, root):
++    rr = str(root.resolve())
++    data_dir = str((root / "research/history2y/data").resolve())
++    mcf_dir = str((root / "mcf").resolve())
++    _purge(root)
++    before = set(sys.modules)
++    _REC["open"] = set(); _REC["on"] = True
++    try:
++        rec = {"hits": _hits(f, name, v)}
++    except Exception as e:  # noqa: BLE001
++        rec = {"error": type(e).__name__}
++    finally:
++        _REC["on"] = False
++    files = set()
++    executed = {str((root / v["module"]).resolve())}
++    for p in _REC["open"]:
++        if p.startswith(rr) and not p.startswith(data_dir) and not p.startswith(mcf_dir) and "__pycache__" not in p:
++            files.add(p)
++    for k in set(sys.modules) - before:
++        fl = getattr(sys.modules[k], "__file__", None)
++        if fl:
++            fl = os.path.realpath(fl)
++            if fl.startswith(rr) and not fl.startswith(mcf_dir):
++                files.add(fl); executed.add(fl)
++    mp = (root / v["module"]).resolve()
++    if mp.parent.is_dir():
++        files |= {str(q.resolve()) for q in mp.parent.iterdir() if q.is_file()}
++    # static guard: data-file literals in the module + imported research sources must have been seen
++    seen_names = {Path(x).name for x in files}
++    unresolved = []
++    for src in sorted(executed):      # only code that ran (module + research modules it imported)
++        try:
++            for lit in _literals(Path(src).read_text(errors="ignore")):
++                if Path(lit).name not in seen_names:
++                    unresolved.append(lit)
++        except OSError:
++            pass
++    rec["deps"] = {os.path.relpath(x, rr): _fhash(x) for x in sorted(files)}
++    rec["unresolved_literals"] = sorted(set(unresolved))
++    rec["executed"] = [os.path.relpath(x, rr) for x in sorted(executed)]
++    return rec
++
++
++def cached(P, months, root, cache_dir):
++    root = Path(root); cache_dir = Path(cache_dir); cache_dir.mkdir(parents=True, exist_ok=True)
++    specs, lab = lab_specs(root)
++    skipped = sorted(set(specs) - set(lab))
++    ko = key_of(P)
++    out = {k: set() for k in lab}
++    st = {"hit": 0, "miss_new": 0, "miss_dep_changed": 0, "not_cacheable": 0, "missed": []}
++    lib = None
++    for m in months:
++        ms = month_sig(root, m)
++        f = None
++        for name, v in lab.items():
++            ck = hashlib.sha256(json.dumps([code_sig(root), ms, m, name, v], sort_keys=True, default=str).encode()).hexdigest()
++            cf = cache_dir / f"{ck}.json"
++            rec = None
++            if cf.exists():
++                r0 = json.loads(cf.read_text())
++                if all(_fhash(root / p) == h for p, h in r0["deps"].items()):
++                    rec = r0; st["hit"] += 1
++                else:
++                    st["miss_dep_changed"] += 1; st["missed"].append(f"{name}@{m}")
++            else:
++                st["miss_new"] += 1
++            if rec is None:
++                if f is None:
++                    lib = lib or __import__("mcf.research.arena.data", fromlist=["_lib"])._lib()
++                    f = lib.load_month(m, context=True)
++                    f["symbol"] = f["symbol"].astype(str)
++                rec = _compute(f, name, v, root)
++                if rec["unresolved_literals"]:
++                    st["not_cacheable"] += 1
++                    if cf.exists():
++                        cf.unlink()
++                else:
++                    cf.write_text(json.dumps(rec))
++            if "error" in rec:
++                skipped.append(f"{name} ({rec['error']})")
++                continue
++            for s, d in rec["hits"]:
++                k = ko.get((s, d))
++                if k is not None:
++                    out[name].add(k)
++    return {k: np.array(sorted(v), np.int64) for k, v in out.items()}, sorted(set(skipped)), st
+diff -ruN a/mcf/research/generator/panelcache.py b/mcf/research/generator/panelcache.py
+--- a/mcf/research/generator/panelcache.py	1970-01-01 00:00:00.000000000 +0000
++++ b/mcf/research/generator/panelcache.py	2026-12-23 05:10:53.595935471 +0000
+@@ -0,0 +1,60 @@
++"""K5 draft: exact incremental panel build = per-month cache of data.build_month (nightlye2e part 3).
++Educational only - not financial advice. Engine: 2-year screen panel (open months only; build_month refuses locked).
++Key = sha256(source of every mcf/**/*.py + research/history2y/lib.py, month, panel names, (name, size, mtime_ns) of the
++month's frame files + context file + headtail + earnings + daily). A changed key rebuilds that month only."""
++import hashlib, json, os
++from pathlib import Path
++import numpy as np
++
++_CS = {}
++
++
++def code_sig(root: Path) -> str:
++    root = Path(root)
++    if root not in _CS:
++        h = hashlib.sha256()
++        for p in sorted((root / "mcf").rglob("*.py")) + [root / "research/history2y/lib.py"]:
++            h.update(str(p.relative_to(root)).encode()); h.update(p.read_bytes())
++        _CS[root] = h.hexdigest()
++    return _CS[root]
++
++
++def src_files(root: Path, month: str, data_dir=None):
++    d = Path(data_dir) if data_dir else root / "research/history2y/data"
++    fs = sorted((d / "frames" / f"month={month}").glob("*")) + [d / "context" / f"month={month}.parquet", d / "daily.parquet",
++         root / "research/bdi/cwt/test_b/data/headtail.parquet", root / "research/bdi/earnings/data/earnings_yf.parquet"]
++    return fs
++
++
++def month_key(root, month, names, data_dir=None) -> str:
++    st = []
++    for p in src_files(Path(root), month, data_dir):
++        try:
++            s = p.stat(); st.append((str(p), s.st_size, s.st_mtime_ns))
++        except FileNotFoundError:
++            st.append((str(p), None, None))
++    return hashlib.sha256(json.dumps([code_sig(root), month, list(names), st]).encode()).hexdigest()
++
++
++def get_month(month, cache_dir, root, build, names, data_dir=None):
++    """(dict, hit) for one month; build(month) on a miss, then stored (old entries of the month removed)."""
++    cache_dir = Path(cache_dir); cache_dir.mkdir(parents=True, exist_ok=True)
++    k = month_key(root, month, names, data_dir)
++    f = cache_dir / f"{month}-{k[:24]}.npz"
++    if f.exists():
++        z = np.load(f, allow_pickle=False)
++        res = {n: z[n] for n in z.files}
++        res["sym_names"] = np.asarray(res["sym_names"].tolist(), dtype=object)
++        return res, True
++    res = build(month)
++    for old in cache_dir.glob(f"{month}-*.npz"):
++        old.unlink()
++    tmp = cache_dir / f".{month}-{k[:24]}.tmp.npz"
++    np.savez(tmp, **{n: (np.asarray(v, dtype=str) if n == "sym_names" else v) for n, v in res.items()})
++    os.replace(tmp, f)
++    return res, False
++
++
++def has_month(month, cache_dir, root, names, data_dir=None) -> bool:
++    k = month_key(root, month, names, data_dir)
++    return (Path(cache_dir) / f"{month}-{k[:24]}.npz").exists()
+diff -ruN a/mcf/research/generator/screen.py b/mcf/research/generator/screen.py
+--- a/mcf/research/generator/screen.py	2026-12-23 05:10:53.591218537 +0000
++++ b/mcf/research/generator/screen.py	2026-12-23 05:10:53.595777187 +0000
+@@ -23,6 +23,7 @@
+ import time
+ from pathlib import Path
+ 
++import numba
+ import numpy as np
+ import pandas as pd
+ 
+@@ -85,6 +86,71 @@
+     return idx
+ 
+ 
++def _base_rows(P, window: str, min_adv: float) -> np.ndarray:
++    """Rows inside a window with adv20 >= min_adv, cached on the panel (built once; shared with forked workers)."""
++    c = P.__dict__.setdefault("_winidx", {})
++    k = (window, float(min_adv))
++    if k not in c:
++        lo, hi = WINDOWS[window]
++        tod = P.a["tod"]
++        idx = np.flatnonzero((tod >= lo) & (tod <= hi) & (P.a["adv20"] >= min_adv))
++        c[k] = idx.astype(np.int32 if P.n < 2**31 else np.int64)     # 28 window x floor lists: int32 halves memory
++    return c[k]
++
++
++_F16 = np.arange(65536, dtype=np.uint16).view(np.float16).astype(np.float32)   # exact float16 -> float32
++_OPS = {"<=": 0, "<": 1, ">=": 2, ">": 3, "==": 4}
++
++
++@numba.njit(cache=True)
++def _pass(v, op, th):
++    if op == 0:
++        return v <= th
++    if op == 1:
++        return v < th
++    if op == 2:
++        return v >= th
++    if op == 3:
++        return v > th
++    return v == th
++
++
++@numba.njit(cache=True)
++def _first_hits(base, sd, cols, ops, ths, lut):
++    """First row of each symbol-day (ascending) where every condition holds; NaN fails every comparison."""
++    out = np.empty(base.shape[0], np.int64)
++    m = 0
++    skip_sd = -1
++    for q in range(base.shape[0]):
++        i = base[q]
++        s = sd[i]
++        if s == skip_sd:
++            continue
++        ok = True
++        for c in range(len(cols)):
++            if not _pass(lut[cols[c][i]], ops[c], ths[c]):
++                ok = False
++                break
++        if ok:
++            out[m] = i
++            m += 1
++            skip_sd = s
++    return out[:m]
++
++
++def spec_first_idx(P, spec: Spec) -> np.ndarray:
++    """= first_rows(P.sd, spec_mask_idx(P, spec)), in one compiled pass (computestack K1; identical result: the
++    float16 values and thresholds are compared as exact float32, as spec_mask_idx does)."""
++    if any(P.a[c[0]].dtype != np.float16 for c in spec.conds):
++        return first_rows(P.sd, spec_mask_idx(P, spec))
++    base = _base_rows(P, spec.window, spec.min_adv)
++    cs = [c for c in spec.conds if c[0] in CONTEXT] + [c for c in spec.conds if c[0] not in CONTEXT]
++    cols = tuple(P.a[c[0]].view(np.uint16) for c in cs)
++    ops = np.array([_OPS[c[1]] for c in cs], np.int64)
++    ths = np.array([np.float32(np.float16(c[2])) for c in cs], np.float32)
++    return _first_hits(base, P.sd, cols, ops, ths, _F16)
++
++
+ def first_rows(sd: np.ndarray, idx: np.ndarray) -> np.ndarray:
+     if not len(idx):
+         return idx
+@@ -107,7 +173,7 @@
+ 
+ def evaluate(P, spec: Spec, keep_keys: bool = False) -> dict:
+     out = f"{spec.side}_{spec.geom}"
+-    idx = first_rows(P.sd, spec_mask_idx(P, spec))
++    idx = spec_first_idx(P, spec)
+     r = P.a["r_" + out][idx].astype(np.float64)
+     ok = np.isfinite(r)
+     idx, r = idx[ok], r[ok]
+@@ -184,6 +250,8 @@
+     _P = P
+     for o in {f"{s.side}_{s.geom}" for s in specs}:      # build the random baselines once, before forking
+         P.control(o, np.empty(0, np.int64))
++    for w, a in {(s.window, float(s.min_adv)) for s in specs}:   # window row caches too (K1), shared after fork
++        _base_rows(P, w, a)
+     t0 = time.time()
+     chunks = [specs[i:i + 50] for i in range(0, len(specs), 50)]
+     res = []
+@@ -229,8 +297,63 @@
+ 
+ 
+ # ------------------------------------------------------------------------------------------------ overlap
++_EK_MEMO: dict = {}
++_EK_STATS: list = []
++_EK_ACCOUNTS = ("primary", "testing", "testing2", "gen", "livelab", "explore1", "testingd", "testinge", "testingf")
++
++
++def _ek_sig(P, months, accounts, exclude_prefix) -> str:
++    """Content key of an existing_keys call (computestack K3): the config files read, every enabled lab module's
++    folder (all files) and the call arguments, for this panel object. Used only inside one process."""
++    import hashlib
++
++    import yaml
++
++    h = hashlib.sha256(repr((id(P), P.n, tuple(months), tuple(accounts), exclude_prefix)).encode())
++    files = [ROOT / "config/default.yaml"] + [ROOT / "config" / f"account_{a}.yaml" for a in accounts if a != "primary"]
++    mods = set()
++    for f in files:
++        if not f.exists():
++            h.update(b"-missing-" + str(f).encode())
++            continue
++        b = f.read_bytes()
++        h.update(str(f).encode() + b)
++        st = (yaml.safe_load(b) or {}).get("strategies") or {}
++        mods |= {str(v["module"]) for v in st.values() if isinstance(v, dict) and v.get("type") == "lab" and v.get("module")}
++    for m in sorted(mods):
++        d = (ROOT / m).parent
++        for q in sorted(d.iterdir()) if d.is_dir() else []:
++            if q.is_file():
++                h.update(str(q).encode() + q.read_bytes())
++    return h.hexdigest()
++
++
+ def existing_keys(P, months=("2025-06", "2026-03"), log=print, accounts=("primary", "testing", "testing2", "gen", "livelab", "explore1", "testingd", "testinge", "testingf"),
+                   exclude_prefix="GEN-") -> tuple[dict, list]:
++    """In-process memo of _existing_keys (K3): a multi-batch driver computes it once while nothing it reads changed.
++    K4 (optional): with MCF_GEN_EKCACHE_DIR set, a persistent per-(setup, month) cache that records every file each lab
++    module touched (ekcache.py); only for the default accounts / exclude_prefix."""
++    import os
++    cdir = os.environ.get("MCF_GEN_EKCACHE_DIR")
++    if cdir and tuple(accounts) == _EK_ACCOUNTS and exclude_prefix == "GEN-":
++        from . import ekcache
++        keys, skipped, st = ekcache.cached(P, months, ROOT, cdir)
++        log(f"overlap: persistent cache {st['hit']} hits, {st['miss_new']} new, {st['miss_dep_changed']} changed, "
++            f"{st['not_cacheable']} not cacheable")
++        _EK_STATS.append({k: v for k, v in st.items()})
++        return keys, skipped
++    k = _ek_sig(P, months, accounts, exclude_prefix)
++    if k not in _EK_MEMO:
++        _EK_MEMO.clear()
++        _EK_MEMO[k] = _existing_keys(P, months, log, accounts, exclude_prefix)
++    else:
++        log("overlap: existing setups unchanged since the last batch (in-process memo)")
++    keys, skipped = _EK_MEMO[k]
++    return {n: v.copy() for n, v in keys.items()}, list(skipped)
++
++
++def _existing_keys(P, months=("2025-06", "2026-03"), log=print, accounts=("primary", "testing", "testing2", "gen", "livelab", "explore1", "testingd", "testinge", "testingf"),
++                  exclude_prefix="GEN-") -> tuple[dict, list]:
+     """Enabled lab setups of every account -> set of panel symbol-day ids where they would trade (first qualifying
+     bar, its window and liquidity floor), on sample months. Non-lab setups and modules that fail are listed."""
+     import yaml

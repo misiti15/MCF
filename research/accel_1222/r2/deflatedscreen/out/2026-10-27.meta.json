@@ -1,0 +1,488 @@
+{
+ "tag": "2026-10-27",
+ "date": "2026-10-27",
+ "seed": 20261027,
+ "n_tried": 3082,
+ "n_seed": 82,
+ "n_random_regen": 3000,
+ "regen_rej": {
+  "invalid": 283,
+  "seen": 2,
+  "tried_family": 0,
+  "dup": 1
+ },
+ "regen_in_registry": 2304,
+ "registry_that_date": 3082,
+ "picks": [
+  {
+   "name": "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long",
+   "spec": {
+    "side": "long",
+    "window": "LATE",
+    "geom": "t05s1",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "breadth",
+      ">",
+      0.5
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.12
+     ],
+     [
+      "ret3_atr",
+      "<=",
+      -0.069
+     ]
+    ]
+   },
+   "score": 1.2,
+   "train": {
+    "n": 3155,
+    "exp_r": 0.068,
+    "t": 0.78,
+    "win": 0.72,
+    "days": 146
+   },
+   "valid": {
+    "n": 1997,
+    "exp_r": 0.0226,
+    "t": 0.45,
+    "win": 0.662,
+    "days": 119
+   },
+   "is_seed": false,
+   "key": "3ba50fbde24cbf23",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261027-02-NewLOD-RSI14le35-Gapge2-PM-SPYup-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "PM",
+    "geom": "holdtr",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "gap",
+      ">",
+      2.0
+     ],
+     [
+      "new_lod",
+      "==",
+      1.0
+     ],
+     [
+      "rsi",
+      "<",
+      35.0
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.0
+     ]
+    ]
+   },
+   "score": 0.64,
+   "train": {
+    "n": 207,
+    "exp_r": 0.0412,
+    "t": 0.44,
+    "win": 0.517,
+    "days": 87
+   },
+   "valid": {
+    "n": 397,
+    "exp_r": 0.0268,
+    "t": 0.39,
+    "win": 0.476,
+    "days": 96
+   },
+   "is_seed": true,
+   "key": "063067d2aabf2b86",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "LAM",
+    "geom": "hold",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "day_pos",
+      "<=",
+      0.19
+     ],
+     [
+      "new_lod",
+      "==",
+      1.0
+     ],
+     [
+      "sma20_dist_pct",
+      "<=",
+      -0.59
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.5
+     ]
+    ]
+   },
+   "score": 0.62,
+   "train": {
+    "n": 490,
+    "exp_r": 0.2263,
+    "t": 0.65,
+    "win": 0.412,
+    "days": 45
+   },
+   "valid": {
+    "n": 681,
+    "exp_r": 0.0099,
+    "t": 0.12,
+    "win": 0.457,
+    "days": 40
+   },
+   "is_seed": false,
+   "key": "c2360bbea772cff0",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short",
+   "spec": {
+    "side": "short",
+    "window": "PM",
+    "geom": "t1s1",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "fromOpen",
+      "<",
+      -2.0
+     ],
+     [
+      "gap",
+      "<",
+      -2.0
+     ],
+     [
+      "spy_fo",
+      "<",
+      0.0
+     ],
+     [
+      "vwap_atr",
+      ">",
+      0.0
+     ]
+    ]
+   },
+   "score": 0.61,
+   "train": {
+    "n": 943,
+    "exp_r": 0.1123,
+    "t": 1.13,
+    "win": 0.574,
+    "days": 84
+   },
+   "valid": {
+    "n": 590,
+    "exp_r": 0.0249,
+    "t": 0.36,
+    "win": 0.532,
+    "days": 92
+   },
+   "is_seed": true,
+   "key": "be5a353c9b9b3321",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261027-05-VolRatioge1p5-ORLdistge0p41-ATRdge6-MID-BRvwgt0p7-t05s1-long",
+   "spec": {
+    "side": "long",
+    "window": "MID",
+    "geom": "t05s1",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "atr_d_pct",
+      ">=",
+      6.0
+     ],
+     [
+      "breadth",
+      ">",
+      0.7
+     ],
+     [
+      "or_low_dist_atr",
+      ">=",
+      0.41
+     ],
+     [
+      "volumeRatio",
+      ">=",
+      1.5
+     ]
+    ]
+   },
+   "score": 0.36,
+   "train": {
+    "n": 1130,
+    "exp_r": 0.0518,
+    "t": 1.09,
+    "win": 0.691,
+    "days": 90
+   },
+   "valid": {
+    "n": 998,
+    "exp_r": 0.0049,
+    "t": 0.11,
+    "win": 0.656,
+    "days": 54
+   },
+   "is_seed": false,
+   "key": "dffa3b5c4bb5d570",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261027-06-ORBfailUp-BarsSinceLODle5-MID-BRoplt0p35-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "MID",
+    "geom": "holdtr",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "bars_since_lod",
+      "<=",
+      5.0
+     ],
+     [
+      "breadth_open",
+      "<",
+      0.35
+     ],
+     [
+      "orb_fail_up",
+      "==",
+      1.0
+     ]
+    ]
+   },
+   "score": 0.33,
+   "train": {
+    "n": 2154,
+    "exp_r": 0.0425,
+    "t": 0.29,
+    "win": 0.498,
+    "days": 84
+   },
+   "valid": {
+    "n": 958,
+    "exp_r": 0.0084,
+    "t": 0.08,
+    "win": 0.51,
+    "days": 48
+   },
+   "is_seed": false,
+   "key": "fafa22f6a76610b3",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261027-07-RSI14le35-FromOpenge2-AM-BRvwlt0p5-t1s1-short",
+   "spec": {
+    "side": "short",
+    "window": "AM",
+    "geom": "t1s1",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "breadth",
+      "<",
+      0.5
+     ],
+     [
+      "fromOpen",
+      ">",
+      2.0
+     ],
+     [
+      "rsi",
+      "<",
+      35.0
+     ]
+    ]
+   },
+   "score": 0.28,
+   "train": {
+    "n": 482,
+    "exp_r": 0.1164,
+    "t": 1.74,
+    "win": 0.591,
+    "days": 131
+   },
+   "valid": {
+    "n": 676,
+    "exp_r": 0.0025,
+    "t": 0.03,
+    "win": 0.537,
+    "days": 141
+   },
+   "is_seed": true,
+   "key": "cd793e360709658d",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261027-08-ORBfailDn-FromPCATRlem0p96-LUNCH-QQQltm0p6-hold-short",
+   "spec": {
+    "side": "short",
+    "window": "LUNCH",
+    "geom": "hold",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "from_pc_atr",
+      "<=",
+      -0.96
+     ],
+     [
+      "orb_fail_dn",
+      "==",
+      1.0
+     ],
+     [
+      "qqq_fo",
+      "<",
+      -0.6
+     ]
+    ]
+   },
+   "score": 0.04,
+   "train": {
+    "n": 890,
+    "exp_r": 0.0096,
+    "t": 0.04,
+    "win": 0.387,
+    "days": 58
+   },
+   "valid": {
+    "n": 497,
+    "exp_r": 0.0085,
+    "t": 0.04,
+    "win": 0.427,
+    "days": 53
+   },
+   "is_seed": false,
+   "key": "3ff5cc36f1c208d1",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261027-09-ORBfailDn-Gapge2-Slope6ge0p03-LAM-BRvwlt0p5-t05s05-short",
+   "spec": {
+    "side": "short",
+    "window": "LAM",
+    "geom": "t05s05",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "breadth",
+      "<",
+      0.5
+     ],
+     [
+      "gap",
+      ">=",
+      2.0
+     ],
+     [
+      "orb_fail_dn",
+      "==",
+      1.0
+     ],
+     [
+      "slope6_atr",
+      ">=",
+      0.03
+     ]
+    ]
+   },
+   "score": 0.52,
+   "train": {
+    "n": 996,
+    "exp_r": 0.0293,
+    "t": 0.55,
+    "win": 0.59,
+    "days": 136
+   },
+   "valid": {
+    "n": 1408,
+    "exp_r": -0.006,
+    "t": -0.23,
+    "win": 0.552,
+    "days": 137
+   },
+   "is_seed": false,
+   "key": "0ec26a3ca545be3b",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "LUNCH",
+    "geom": "holdtr",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "breadth_open",
+      ">",
+      0.65
+     ],
+     [
+      "flow_shift",
+      "<=",
+      -1.2
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.079
+     ],
+     [
+      "sma20_dist_pct",
+      ">=",
+      0.59
+     ]
+    ]
+   },
+   "score": 0.2,
+   "train": {
+    "n": 2484,
+    "exp_r": -0.0061,
+    "t": -0.05,
+    "win": 0.511,
+    "days": 84
+   },
+   "valid": {
+    "n": 1583,
+    "exp_r": 0.0061,
+    "t": 0.05,
+    "win": 0.491,
+    "days": 47
+   },
+   "is_seed": false,
+   "key": "573474d25fbec92f",
+   "in_regen": true
+  }
+ ]
+}

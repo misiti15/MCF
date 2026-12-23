@@ -1,0 +1,174 @@
+{
+ "part": "holdout",
+ "tol": 2,
+ "all": {
+  "live_trades": 279,
+  "matched": 31,
+  "match": 0.1111,
+  "causes": {
+   "b_unproven": [
+    201,
+    0.7204
+   ],
+   "b_throttle": [
+    34,
+    0.1219
+   ],
+   "matched": [
+    31,
+    0.1111
+   ],
+   "skip": [
+    7,
+    0.0251
+   ],
+   "b_no_poll_on_bar": [
+    3,
+    0.0108
+   ],
+   "scanned_no_signal": [
+    3,
+    0.0108
+   ]
+  }
+ },
+ "bysetup_test": {
+  "live_trades": 68,
+  "matched": 9,
+  "match": 0.1324,
+  "causes": {
+   "b_unproven": [
+    48,
+    0.7059
+   ],
+   "matched": [
+    9,
+    0.1324
+   ],
+   "skip": [
+    5,
+    0.0735
+   ],
+   "b_throttle": [
+    4,
+    0.0588
+   ],
+   "b_no_poll_on_bar": [
+    1,
+    0.0147
+   ],
+   "scanned_no_signal": [
+    1,
+    0.0147
+   ]
+  }
+ },
+ "match_by_poll_state": {
+  "no_poll_on_bar": [
+   4,
+   1,
+   0.25
+  ],
+  "scan_proven": [
+   24,
+   19,
+   0.7917
+  ],
+  "throttle_likely": [
+   34,
+   0,
+   0.0
+  ],
+  "unproven": [
+   217,
+   11,
+   0.0507
+  ]
+ },
+ "match_by_poll_state_test": {
+  "no_poll_on_bar": [
+   1,
+   0,
+   0.0
+  ],
+  "scan_proven": [
+   6,
+   5,
+   0.8333
+  ],
+  "throttle_likely": [
+   4,
+   0,
+   0.0
+  ],
+  "unproven": [
+   57,
+   4,
+   0.0702
+  ]
+ },
+ "only_entries": 62,
+ "extras": 31,
+ "extra": 0.5,
+ "extra_causes": {
+  "e1_burst_or_latch": 18,
+  "e2_resource": 8,
+  "e3_other_live_skip": 3,
+  "e5_no_live_signal": 2
+ },
+ "extra_detail": {
+  "e1_burst_or_latch": 18,
+  "e2_resource": 8,
+  "e5_no_live_signal": 2,
+  "e3_other_live_skip:spread is 29% of stop di": 1,
+  "e3_other_live_skip:spread is 26% of stop di": 1,
+  "e3_other_live_skip:spread 31bps > max": 1
+ },
+ "skip_detail": {
+  "missed: triggered at 09:50": 2,
+  "missed: triggered at 09:52": 1,
+  "spread 71bps > max": 1,
+  "missed: triggered at 09:56": 1,
+  "spread 36bps > max": 1,
+  "missed: triggered at 10:02": 1
+ },
+ "multilabel": {
+  "skip": 7,
+  "b_unproven": 206,
+  "scanned_no_signal": 5,
+  "b_throttle": 34,
+  "b_no_poll_on_bar": 3
+ },
+ "bias": {
+  "pairs": 31,
+  "mean_trade": -0.0354,
+  "days": 8,
+  "day_mean": 0.0062,
+  "day_t": 0.09,
+  "setups_ge3": 3,
+  "share_setups_optimistic": 0.667
+ },
+ "repair": {
+  "proven_live": 24,
+  "proven_matched": 19,
+  "proven_match": 0.7917,
+  "proven_match_ci": [
+   0.6471,
+   0.92
+  ],
+  "proven_miss_causes": {
+   "scanned_no_signal": 3,
+   "skip": 2
+  },
+  "proven_miss_skip": {
+   "": 3,
+   "spread 71bps > max": 1,
+   "spread 36bps > max": 1
+  },
+  "upper_bound_all_poll_fixes": 0.9642,
+  "repaired_extra": 0.1389,
+  "extra_removed_e1": 18,
+  "extra_removed_e2": 8,
+  "tier": "below 0"
+ }
+}

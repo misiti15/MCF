@@ -1,0 +1,222 @@
+diff -ru code_old/mcf/research/generator/data.py code_new/mcf/research/generator/data.py
+--- code_old/mcf/research/generator/data.py	2026-12-22 17:39:33.000000000 +0000
++++ code_new/mcf/research/generator/data.py	2026-12-22 20:28:38.741477028 +0000
+@@ -138,8 +138,10 @@
+                                  "h": ht["h"].astype(float), "l": ht["l"].astype(float), "c": ht["c"].astype(float),
+                                  "_fi": -1})], ignore_index=True)
+     P = P.sort_values(["symbol", "date", "tod"], kind="mergesort").reset_index(drop=True)
+-    seg = pd.MultiIndex.from_arrays([P["symbol"].to_numpy(), pd.Index(P["date"]).astype(str)]).factorize()[0]
+-    new = np.r_[True, seg[1:] != seg[:-1]]
++    # integer codes instead of str keys (identical segment starts; computestack K2)
++    _sc = pd.factorize(P["symbol"].to_numpy())[0]
++    _dc = pd.factorize(P["date"].to_numpy())[0]
++    new = np.r_[True, (_sc[1:] != _sc[:-1]) | (_dc[1:] != _dc[:-1])]
+     last = np.r_[np.flatnonzero(new)[1:] - 1, len(P) - 1]
+     dend = last[np.cumsum(new) - 1].astype(np.int64)
+     fi = P["_fi"].to_numpy()
+@@ -158,7 +160,9 @@
+     tod = df["tod"].to_numpy()
+     uni = (tod >= 950) & (tod <= 1500) & ~_blackout(df["symbol"].to_numpy(), df["date"].to_numpy())
+     codes, snames = pd.factorize(df["symbol"].to_numpy()[uni])
+-    dint = pd.to_datetime(pd.Series(df["date"].to_numpy()[uni]).astype(str)).dt.strftime("%Y%m%d").astype(np.int32)
++    _dcodes, _du = pd.factorize(df["date"].to_numpy()[uni])      # yyyymmdd once per unique date (K2)
++    _dv = np.array([d.year * 10000 + d.month * 100 + d.day for d in _du], np.int32)
++    dint = pd.Series(_dv[_dcodes], dtype=np.int32)
+     res = {"sym_names": np.asarray(snames, dtype=object), "sym": codes.astype(np.int32), "date": dint.to_numpy(),
+            "tod": tod[uni].astype(np.int16), "adv20": df["adv20"].to_numpy(np.float32)[uni]}
+     for k in OUTS:
+diff -ru code_old/mcf/research/generator/screen.py code_new/mcf/research/generator/screen.py
+--- code_old/mcf/research/generator/screen.py	2026-12-22 17:39:33.000000000 +0000
++++ code_new/mcf/research/generator/screen.py	2026-12-22 20:51:51.367322667 +0000
+@@ -23,6 +23,7 @@
+ import time
+ from pathlib import Path
+ 
++import numba
+ import numpy as np
+ import pandas as pd
+ 
+@@ -85,6 +86,71 @@
+     return idx
+ 
+ 
++def _base_rows(P, window: str, min_adv: float) -> np.ndarray:
++    """Rows inside a window with adv20 >= min_adv, cached on the panel (built once; shared with forked workers)."""
++    c = P.__dict__.setdefault("_winidx", {})
++    k = (window, float(min_adv))
++    if k not in c:
++        lo, hi = WINDOWS[window]
++        tod = P.a["tod"]
++        idx = np.flatnonzero((tod >= lo) & (tod <= hi) & (P.a["adv20"] >= min_adv))
++        c[k] = idx.astype(np.int32 if P.n < 2**31 else np.int64)     # 28 window x floor lists: int32 halves memory
++    return c[k]
++
++
++_F16 = np.arange(65536, dtype=np.uint16).view(np.float16).astype(np.float32)   # exact float16 -> float32
++_OPS = {"<=": 0, "<": 1, ">=": 2, ">": 3, "==": 4}
++
++
++@numba.njit(cache=True)
++def _pass(v, op, th):
++    if op == 0:
++        return v <= th
++    if op == 1:
++        return v < th
++    if op == 2:
++        return v >= th
++    if op == 3:
++        return v > th
++    return v == th
++
++
++@numba.njit(cache=True)
++def _first_hits(base, sd, cols, ops, ths, lut):
++    """First row of each symbol-day (ascending) where every condition holds; NaN fails every comparison."""
++    out = np.empty(base.shape[0], np.int64)
++    m = 0
++    skip_sd = -1
++    for q in range(base.shape[0]):
++        i = base[q]
++        s = sd[i]
++        if s == skip_sd:
++            continue
++        ok = True
++        for c in range(len(cols)):
++            if not _pass(lut[cols[c][i]], ops[c], ths[c]):
++                ok = False
++                break
++        if ok:
++            out[m] = i
++            m += 1
++            skip_sd = s
++    return out[:m]
++
++
++def spec_first_idx(P, spec: Spec) -> np.ndarray:
++    """= first_rows(P.sd, spec_mask_idx(P, spec)), in one compiled pass (computestack K1; identical result: the
++    float16 values and thresholds are compared as exact float32, as spec_mask_idx does)."""
++    if any(P.a[c[0]].dtype != np.float16 for c in spec.conds):
++        return first_rows(P.sd, spec_mask_idx(P, spec))
++    base = _base_rows(P, spec.window, spec.min_adv)
++    cs = [c for c in spec.conds if c[0] in CONTEXT] + [c for c in spec.conds if c[0] not in CONTEXT]
++    cols = tuple(P.a[c[0]].view(np.uint16) for c in cs)
++    ops = np.array([_OPS[c[1]] for c in cs], np.int64)
++    ths = np.array([np.float32(np.float16(c[2])) for c in cs], np.float32)
++    return _first_hits(base, P.sd, cols, ops, ths, _F16)
++
++
+ def first_rows(sd: np.ndarray, idx: np.ndarray) -> np.ndarray:
+     if not len(idx):
+         return idx
+@@ -107,7 +173,7 @@
+ 
+ def evaluate(P, spec: Spec, keep_keys: bool = False) -> dict:
+     out = f"{spec.side}_{spec.geom}"
+-    idx = first_rows(P.sd, spec_mask_idx(P, spec))
++    idx = spec_first_idx(P, spec)
+     r = P.a["r_" + out][idx].astype(np.float64)
+     ok = np.isfinite(r)
+     idx, r = idx[ok], r[ok]
+@@ -184,6 +250,8 @@
+     _P = P
+     for o in {f"{s.side}_{s.geom}" for s in specs}:      # build the random baselines once, before forking
+         P.control(o, np.empty(0, np.int64))
++    for w, a in {(s.window, float(s.min_adv)) for s in specs}:   # window row caches too (K1), shared after fork
++        _base_rows(P, w, a)
+     t0 = time.time()
+     chunks = [specs[i:i + 50] for i in range(0, len(specs), 50)]
+     res = []
+@@ -229,8 +297,50 @@
+ 
+ 
+ # ------------------------------------------------------------------------------------------------ overlap
++_EK_MEMO: dict = {}
++
++
++def _ek_sig(P, months, accounts, exclude_prefix) -> str:
++    """Content key of an existing_keys call (computestack K3): the config files read, every enabled lab module's
++    folder (all files) and the call arguments, for this panel object. Used only inside one process."""
++    import hashlib
++
++    import yaml
++
++    h = hashlib.sha256(repr((id(P), P.n, tuple(months), tuple(accounts), exclude_prefix)).encode())
++    files = [ROOT / "config/default.yaml"] + [ROOT / "config" / f"account_{a}.yaml" for a in accounts if a != "primary"]
++    mods = set()
++    for f in files:
++        if not f.exists():
++            h.update(b"-missing-" + str(f).encode())
++            continue
++        b = f.read_bytes()
++        h.update(str(f).encode() + b)
++        st = (yaml.safe_load(b) or {}).get("strategies") or {}
++        mods |= {str(v["module"]) for v in st.values() if isinstance(v, dict) and v.get("type") == "lab" and v.get("module")}
++    for m in sorted(mods):
++        d = (ROOT / m).parent
++        for q in sorted(d.iterdir()) if d.is_dir() else []:
++            if q.is_file():
++                h.update(str(q).encode() + q.read_bytes())
++    return h.hexdigest()
++
++
+ def existing_keys(P, months=("2025-06", "2026-03"), log=print, accounts=("primary", "testing", "testing2", "gen", "livelab", "explore1", "testingd", "testinge", "testingf"),
+                   exclude_prefix="GEN-") -> tuple[dict, list]:
++    """In-process memo of _existing_keys (K3): a multi-batch driver computes it once while nothing it reads changed."""
++    k = _ek_sig(P, months, accounts, exclude_prefix)
++    if k not in _EK_MEMO:
++        _EK_MEMO.clear()
++        _EK_MEMO[k] = _existing_keys(P, months, log, accounts, exclude_prefix)
++    else:
++        log("overlap: existing setups unchanged since the last batch (in-process memo)")
++    keys, skipped = _EK_MEMO[k]
++    return {n: v.copy() for n, v in keys.items()}, list(skipped)
++
++
++def _existing_keys(P, months=("2025-06", "2026-03"), log=print, accounts=("primary", "testing", "testing2", "gen", "livelab", "explore1", "testingd", "testinge", "testingf"),
++                  exclude_prefix="GEN-") -> tuple[dict, list]:
+     """Enabled lab setups of every account -> set of panel symbol-day ids where they would trade (first qualifying
+     bar, its window and liquidity floor), on sample months. Non-lab setups and modules that fail are listed."""
+     import yaml
+--- /dev/null	2026-12-22 14:01:56.028847599 +0000
++++ tests/test_generator_screen_identity.py	2026-12-22 20:57:13.252253645 +0000
+@@ -0,0 +1,40 @@
++"""computestack K1/K3 draft test: the compiled first-hit pass equals first_rows(spec_mask_idx) on a synthetic panel,
++and the existing_keys memo returns equal copies. Educational only - not financial advice."""
++import numpy as np
++
++from mcf.research.generator import screen as S
++from mcf.research.generator.spec import ADV_FLOORS, CONTEXT, WINDOWS, Spec
++
++
++class _P:
++    def __init__(self, n=200_000, seed=0):
++        rng = np.random.default_rng(seed)
++        self.n = n
++        sd = np.sort(rng.integers(0, n // 40, n)).astype(np.int32)
++        self.sd = sd
++        tod = np.empty(n, np.int16)
++        for s in np.unique(sd):                       # each symbol-day contiguous, ascending tod
++            m = np.flatnonzero(sd == s)
++            tod[m] = np.sort(rng.integers(950, 1501, len(m)))
++        self.a = {"tod": tod, "adv20": rng.choice([1e7, 3e7, 6e7, 1e8, 2e8], n).astype(np.float32)}
++        for k in ("rsi5", "gap", "x3"):
++            v = rng.normal(0, 30, n).astype(np.float16)
++            v[rng.random(n) < 0.05] = np.nan
++            self.a[k] = v
++        ctx = next(iter(CONTEXT))
++        self.a[ctx] = rng.normal(0, 1, n).astype(np.float16)
++        self.ctx = ctx
++
++
++def test_first_hits_identical():
++    P = _P()
++    rng = np.random.default_rng(1)
++    ops = ("<=", "<", ">=", ">", "==")
++    for _ in range(300):
++        conds = [(P.ctx, ops[rng.integers(5)], float(np.round(rng.normal(), 2)))]
++        for k in rng.choice(["rsi5", "gap", "x3"], rng.integers(0, 4), replace=False):
++            conds.append((str(k), ops[rng.integers(4)], float(np.round(rng.normal(0, 30), 3))))
++        sp = Spec("long", str(rng.choice(list(WINDOWS))), "t1s1", float(rng.choice(ADV_FLOORS)), conds)
++        ref = S.first_rows(P.sd, S.spec_mask_idx(P, sp))
++        got = S.spec_first_idx(P, sp)
++        assert ref.dtype == got.dtype and np.array_equal(ref, got)

@@ -1,0 +1,261 @@
+{
+ "track": "computestack r2",
+ "asof": "2026-12-23",
+ "engine": "Setup Generator 2-year screen (open months only; locked block never read)",
+ "code_commit": "decafa46d41f73092c6810d236d54d3f21fa60d3",
+ "patch": "draft_pr.diff (K1 screen V2 + K2 build V3 + K3 existing_keys once per process) + draft_tests/",
+ "identity": {
+  "pairs": 7,
+  "differences": 0,
+  "spec_results_compared": 21000,
+  "panel_arrays_full_panel": "80/80 sha256 identical (30,274,538 rows)"
+ },
+ "E1_full_panel_cold_process": {
+  "rows": 30274538,
+  "seed": 20261231,
+  "reps": 1,
+  "order": "old first",
+  "build_workers": 1,
+  "screen_workers": 4,
+  "old_s": 1138.94,
+  "new_s": 647.61,
+  "speedup": 1.76,
+  "old_stages": {
+   "quantile_table": 0.9,
+   "tried_families": 0.66,
+   "generate": 0.84,
+   "screen": 260.8,
+   "rank": 0.0,
+   "existing_keys": 297.89,
+   "prior_eval": 21.48,
+   "pick": 3.61,
+   "panel_load": 551.24,
+   "other": 1.05
+  },
+  "new_stages": {
+   "quantile_table": 0.8,
+   "tried_families": 0.56,
+   "generate": 0.67,
+   "screen": 69.16,
+   "rank": 0.0,
+   "existing_keys": 292.88,
+   "prior_eval": 6.96,
+   "pick": 0.77,
+   "panel_load": 273.97,
+   "other": 1.04
+  },
+  "loadavg_start": [
+   2.57373046875,
+   1.2802734375
+  ],
+  "rep2": "reversed-order rep OOM-killed (new at 00:29, old at 00:37; shared 14.3 GB cgroup)"
+ },
+ "E2_warm_panel_multibatch": {
+  "rows": 8180444,
+  "months": "2025-05,2025-06,2025-08,2025-11,2026-03,2026-06",
+  "by_workers": {
+   "1": {
+    "all_identical": true,
+    "median_batch_old_s": 573.8,
+    "median_batch_new_s": 55.3,
+    "batch_speedup_median": 10.37,
+    "run_of_3_batches_old_s": 1579.1,
+    "run_of_3_batches_new_s": 575.1,
+    "run_speedup": 2.75,
+    "first_batch_new_s (incl. one existing_keys)": [
+     476.09
+    ],
+    "stage_median_s": {
+     "existing_keys": {
+      "old": 380.89,
+      "new": 1.61
+     },
+     "generate": {
+      "old": 0.76,
+      "new": 0.68
+     },
+     "other": {
+      "old": 0.78,
+      "new": 0.89
+     },
+     "pick": {
+      "old": 0.89,
+      "new": 0.3
+     },
+     "prior_eval": {
+      "old": 6.57,
+      "new": 1.96
+     },
+     "quantile_table": {
+      "old": 0.86,
+      "new": 0.8
+     },
+     "rank": {
+      "old": 0.01,
+      "new": 0.0
+     },
+     "screen": {
+      "old": 154.25,
+      "new": 48.44
+     },
+     "tried_families": {
+      "old": 0.77,
+      "new": 0.62
+     }
+    }
+   },
+   "4": {
+    "all_identical": true,
+    "median_batch_old_s": 374.5,
+    "median_batch_new_s": 43.5,
+    "batch_speedup_median": 8.6,
+    "run_of_3_batches_old_s": 1105.4,
+    "run_of_3_batches_new_s": 357.9,
+    "run_speedup": 3.09,
+    "first_batch_new_s (incl. one existing_keys)": [
+     289.38
+    ],
+    "stage_median_s": {
+     "existing_keys": {
+      "old": 274.81,
+      "new": 1.38
+     },
+     "generate": {
+      "old": 0.54,
+      "new": 0.54
+     },
+     "other": {
+      "old": 0.57,
+      "new": 0.6
+     },
+     "pick": {
+      "old": 0.71,
+      "new": 0.25
+     },
+     "prior_eval": {
+      "old": 5.28,
+      "new": 1.55
+     },
+     "quantile_table": {
+      "old": 0.61,
+      "new": 0.63
+     },
+     "rank": {
+      "old": 0.0,
+      "new": 0.0
+     },
+     "screen": {
+      "old": 72.59,
+      "new": 19.84
+     },
+     "tried_families": {
+      "old": 0.13,
+      "new": 0.13
+     }
+    }
+   }
+  },
+  "kills": "attempt 1 OOM-killed after 8 batches; 4-worker seeds 20270101/20270102 rerun in a new process (1 more kill)"
+ },
+ "E3_numba_jit": {
+  "cold_compile_total_s": [
+   1.361,
+   1.723,
+   1.385
+  ],
+  "warm_cache_total_s": [
+   0.325,
+   0.311,
+   0.306
+  ]
+ },
+ "configs_tried": [
+  "K1+K2+K3 stack (pre-registered)",
+  "K1 window lists int32 (dev change before hold-out)",
+  "(4) ekcache2 v1 (literal guard over whole folder)",
+  "(4) ekcache2 v2 (guard over executed code)"
+ ],
+ "k4_persistent_cache": {
+  "file": "ekcache2.py (= draft_k4_ekcache2.py)",
+  "sample_months": [
+   "2025-06",
+   "2026-03"
+  ],
+  "lab_setups": 60,
+  "deps_audit": "out/deps_summary.json: r1 key misses 7 setups (ULT-22, ULT-HV1, ULT-HV2, ETFDISP, C5-NMW-S, NM1-cwt09, CWT09-WB4); whole-folder key still misses C5-NMW-S, NM1-cwt09, CWT09-WB4 (cross-folder)",
+  "warm_vs_ref_setups_differ": [],
+  "warm_vs_ref_skipped_same": true,
+  "after_edit_cached_vs_ref_differ": [],
+  "after_skipped_same": true,
+  "edit_changed_results_setups": [],
+  "missed_after_edit": [
+   "C5-NMW-S-short",
+   "CWT04-backside-lh-a15-short",
+   "CWT04-backside-lh-a25-short",
+   "CWT04-backside-vwaptest-a15-short",
+   "CWT04-backside-vwaptest-a25-short",
+   "CWT05-flush-m05-v5-long",
+   "CWT05-flush-m075-v3-long",
+   "CWT05-flush-m075-v5-long",
+   "CWT09-gapdn-vwaploss-g10-short",
+   "CWT09-gapdn-vwaploss-g10-short-WB4",
+   "CWT12-flag-s1-long",
+   "CWT14-failbrk-orl-p10-long-WB5",
+   "ETFDISP-late-dip-hidisp-long",
+   "NM1-cwt09-g10-vwaploss-short",
+   "ULT-05-withgap-cont-long",
+   "ULT-09-failed-vwap-reclaim-short",
+   "ULT-14-snap-long",
+   "ULT-14-snap-short",
+   "ULT-22-wb4-wide-etf-long",
+   "ULT-HV1-etf-late-pop-fade-short-X",
+   "ULT-HV2-shock-snap-etf-long-K"
+  ],
+  "n_setups": 60,
+  "n_keys_ref": 49861,
+  "n_keys_ref_after": 49861,
+  "times": {
+   "cold_fill_s": 428.7,
+   "reference_s": 302.1,
+   "warm_s": 1.4,
+   "after_edit_cached_s": 147.4,
+   "after_edit_reference_s": 325.8
+  },
+  "stats": {
+   "cold": {
+    "hit": 0,
+    "miss_new": 120,
+    "miss_dep_changed": 0,
+    "not_cacheable": 0,
+    "missed": []
+   },
+   "warm": {
+    "hit": 120,
+    "miss_new": 0,
+    "miss_dep_changed": 0,
+    "not_cacheable": 0,
+    "missed": []
+   },
+   "after": {
+    "hit": 78,
+    "miss_new": 0,
+    "miss_dep_changed": 42,
+    "not_cacheable": 0
+   }
+  },
+  "required_misses_covered": [
+   "C5-NMW-S-short",
+   "CWT09-gapdn-vwaploss-g10-short-WB4",
+   "ETFDISP-late-dip-hidisp-long",
+   "NM1-cwt09-g10-vwaploss-short",
+   "ULT-22-wb4-wide-etf-long",
+   "ULT-HV1-etf-late-pop-fade-short-X",
+   "ULT-HV2-shock-snap-etf-long-K"
+  ],
+  "required_misses_NOT_covered": [],
+  "changed_but_not_missed": [],
+  "edit_note": "the 4 JSON edits (first symbol dropped) and the cwt_live_lib comment did not change any result on these 2 months, so the test shows correct invalidation (misses) and identity, not a demonstrated stale-result case",
+  "v1_note": "v1 refused 64/120 entries (literal guard over whole folder): exact but only 47% cached; v2 scans executed code only: 120/120 cacheable"
+ },
+ "projection_not_measured": "nightly single-batch run with K1+K2 (measured 648 s) plus a warm K4 cache: ~648 - 291 = ~357 s (existing_keys 293 s -> ~1.4 s + hashing); not measured end to end"
+}

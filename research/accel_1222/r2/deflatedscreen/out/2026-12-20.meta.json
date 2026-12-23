@@ -1,0 +1,248 @@
+{
+ "tag": "2026-12-20",
+ "date": "2026-12-20",
+ "seed": 20261220,
+ "n_tried": 3052,
+ "n_seed": 52,
+ "n_random_regen": 3000,
+ "regen_rej": {
+  "invalid": 295,
+  "seen": 11,
+  "tried_family": 0,
+  "dup": 0
+ },
+ "regen_in_registry": 2523,
+ "registry_that_date": 3052,
+ "picks": [
+  {
+   "name": "GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long",
+   "spec": {
+    "side": "long",
+    "window": "AM",
+    "geom": "t1s1",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "breadth",
+      ">",
+      0.6
+     ],
+     [
+      "emaDiff",
+      "<=",
+      -0.46
+     ],
+     [
+      "flow3",
+      ">=",
+      0.56
+     ],
+     [
+      "ret_since950_atr",
+      ">=",
+      0.44
+     ]
+    ]
+   },
+   "score": 0.64,
+   "train": {
+    "n": 598,
+    "exp_r": 0.1003,
+    "t": 0.96,
+    "win": 0.585,
+    "days": 65
+   },
+   "valid": {
+    "n": 410,
+    "exp_r": 0.0387,
+    "t": 0.39,
+    "win": 0.546,
+    "days": 75
+   },
+   "is_seed": false,
+   "key": "9444d285a338f7a1",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "AM",
+    "geom": "hold",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "bb_pctb12",
+      "<=",
+      0.092
+     ],
+     [
+      "breadth",
+      "<",
+      0.3
+     ],
+     [
+      "sma20_slope_pct",
+      ">=",
+      0.29
+     ]
+    ]
+   },
+   "score": 0.42,
+   "train": {
+    "n": 1453,
+    "exp_r": 0.3161,
+    "t": 0.42,
+    "win": 0.332,
+    "days": 55
+   },
+   "valid": {
+    "n": 1530,
+    "exp_r": 0.4173,
+    "t": 0.83,
+    "win": 0.509,
+    "days": 32
+   },
+   "is_seed": false,
+   "key": "e22c4f88467a70bd",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long",
+   "spec": {
+    "side": "long",
+    "window": "PM",
+    "geom": "t1s05",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "emaDiff",
+      ">=",
+      0.29
+     ],
+     [
+      "qqq_fo",
+      ">",
+      0.6
+     ],
+     [
+      "upper_wick",
+      ">=",
+      0.71
+     ]
+    ]
+   },
+   "score": 0.37,
+   "train": {
+    "n": 2894,
+    "exp_r": 0.1345,
+    "t": 1.1,
+    "win": 0.513,
+    "days": 66
+   },
+   "valid": {
+    "n": 4327,
+    "exp_r": 0.0071,
+    "t": 0.12,
+    "win": 0.431,
+    "days": 82
+   },
+   "is_seed": false,
+   "key": "b78b825cc84e6ef1",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "AM",
+    "geom": "holdtr",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "bars_since_hod",
+      "<=",
+      0.0
+     ],
+     [
+      "breadth_open",
+      ">",
+      0.65
+     ],
+     [
+      "ret1",
+      ">=",
+      0.063
+     ],
+     [
+      "sma50_dist_pct",
+      "<=",
+      -0.56
+     ]
+    ]
+   },
+   "score": 0.29,
+   "train": {
+    "n": 450,
+    "exp_r": 0.0673,
+    "t": 0.29,
+    "win": 0.453,
+    "days": 60
+   },
+   "valid": {
+    "n": 888,
+    "exp_r": 0.121,
+    "t": 0.54,
+    "win": 0.544,
+    "days": 55
+   },
+   "is_seed": false,
+   "key": "55b7af7e70d1565c",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "MID",
+    "geom": "hold",
+    "min_adv": 50000000.0,
+    "conds": [
+     [
+      "breadth_open",
+      ">",
+      0.65
+     ],
+     [
+      "dist_pdl_atr",
+      "<=",
+      -0.59
+     ],
+     [
+      "ret1",
+      ">=",
+      0.32
+     ]
+    ]
+   },
+   "score": 0.27,
+   "train": {
+    "n": 937,
+    "exp_r": 0.0823,
+    "t": 0.43,
+    "win": 0.402,
+    "days": 78
+   },
+   "valid": {
+    "n": 1300,
+    "exp_r": 0.0034,
+    "t": 0.02,
+    "win": 0.388,
+    "days": 57
+   },
+   "is_seed": false,
+   "key": "288d81d0a5739a73",
+   "in_regen": true
+  }
+ ]
+}

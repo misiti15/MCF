@@ -1,0 +1,11 @@
+ADDENDUM-DEV (before hold-out, 20:51Z): K1 window row lists stored as int32 (memory; full panel would hold ~28 lists); kernel output stays int64. Smoke dev run started before this edit used int64.
+ADDENDUM-MEM (21:03Z, before any hold-out run): the shared bash memory cgroup (14.3 GB) is held at 10.5-12.9 GB RSS by
+other agents' jobs; my dev smoke was OOM-killed twice at 2.5-3.1 GB. Rule fixed now: E2 runs on the FULL open panel if other
+agents' RSS is < 5.5 GB by 21:40 UTC; otherwise E2 runs on a 6-month open panel 2025-05, 2025-06, 2025-08, 2025-11, 2026-03,
+2026-06 (contains both overlap sample months 2025-06 / 2026-03; none of the locked block), same seeds / specs / identity bar,
+started as soon as other RSS < 8.5 GB. E1 (cold production CLI, full panel, build workers=3) is attempted only if memory allows
+and is otherwise reported as not run. Screen workers tested: 1 and 4 (default_workers()).
+ADDENDUM-E1 (23:45Z, before E1 runs): memory freed (other RSS 3.1 GB) -> E1 run NOW on the FULL open panel, 1 rep old then 1 rep new (not 3: memory windows are rare), seed 20261231, panel build workers=1 instead of the CLI default 3 (3 spawned month builds + the accumulating panel would exceed the shared 14.3 GB cgroup); screen workers = default_workers() = 4.
+ADDENDUM-E1b (00:16Z): E1 rep 1 (old first) done; a 2nd rep with REVERSED order (new first, then old), seed 20270101, same settings, run to balance the disk-cache order effect on panel load. Results of rep 1 already seen (old 1139 s, new 648 s, 0 differences).
+ADDENDUM-K4 (01:15Z): ekcache2 v1 scanned data-file literals in EVERY .py of the module folder, so 64/120 entries were refused (not cacheable; results still exact). v2 scans only the code that ran (module + research modules it imported). Identity bar unchanged; cold phase rerun from an empty cache. Counted as a 2nd configuration of (4).
+ADDENDUM-K4b (01:39Z): reference phase OOM-killed twice; from here the (4) test maps symbol-days with a light map built from the frames' (symbol,date) pairs instead of the generator panel (a superset of panel symbol-days: a stricter identity check). The cold phase (real panel map) is used for timing only; identity = warm cache vs reference, and after-edit cache vs after-edit reference, both on the light map.

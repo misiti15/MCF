@@ -1,0 +1,258 @@
+{
+ "tag": "genx_b04",
+ "date": "2026-12-05",
+ "seed": 20261208,
+ "n_tried": 3000,
+ "n_seed": 0,
+ "n_random_regen": 3000,
+ "regen_rej": {
+  "invalid": 262,
+  "seen": 5,
+  "tried_family": 0,
+  "dup": 1
+ },
+ "regen_in_registry": 2462,
+ "registry_that_date": 14994,
+ "picks": [
+  {
+   "name": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+   "spec": {
+    "side": "long",
+    "window": "LATE",
+    "geom": "t1s1",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "breadth",
+      "<",
+      0.5
+     ],
+     [
+      "ret3",
+      "<=",
+      -0.19
+     ],
+     [
+      "sma50_dist_pct",
+      "<=",
+      -1.7
+     ],
+     [
+      "vwapReclaim",
+      "==",
+      -1.0
+     ]
+    ]
+   },
+   "score": 1.48,
+   "train": {
+    "n": 290,
+    "exp_r": 0.0749,
+    "t": 0.8,
+    "win": 0.586,
+    "days": 74
+   },
+   "valid": {
+    "n": 404,
+    "exp_r": 0.0474,
+    "t": 0.73,
+    "win": 0.54,
+    "days": 94
+   },
+   "is_seed": false,
+   "key": "bb1bb92a0cde2474",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "LAM",
+    "geom": "hold",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "from_pc_atr",
+      "<=",
+      -0.96
+     ],
+     [
+      "ret1",
+      ">=",
+      0.21
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.25
+     ]
+    ]
+   },
+   "score": 0.73,
+   "train": {
+    "n": 1180,
+    "exp_r": 0.1172,
+    "t": 0.5,
+    "win": 0.373,
+    "days": 91
+   },
+   "valid": {
+    "n": 2436,
+    "exp_r": 0.0531,
+    "t": 0.48,
+    "win": 0.412,
+    "days": 105
+   },
+   "is_seed": false,
+   "key": "056fd86cc0624a85",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short",
+   "spec": {
+    "side": "short",
+    "window": "AM",
+    "geom": "t1s1",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "flow3",
+      ">=",
+      0.56
+     ],
+     [
+      "or_low_dist_atr",
+      "<=",
+      -0.42
+     ],
+     [
+      "qqq_fo",
+      "<",
+      -0.3
+     ],
+     [
+      "sma20_slope_pct",
+      "<=",
+      -0.29
+     ]
+    ]
+   },
+   "score": 0.78,
+   "train": {
+    "n": 273,
+    "exp_r": 0.08,
+    "t": 0.6,
+    "win": 0.575,
+    "days": 46
+   },
+   "valid": {
+    "n": 426,
+    "exp_r": 0.0565,
+    "t": 0.53,
+    "win": 0.547,
+    "days": 68
+   },
+   "is_seed": false,
+   "key": "edaeacf22b1f9d6f",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short",
+   "spec": {
+    "side": "short",
+    "window": "MID",
+    "geom": "t1s1",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "ret3_atr",
+      ">=",
+      0.07
+     ],
+     [
+      "rsi7",
+      "<=",
+      30.0
+     ],
+     [
+      "sma20_slope_pct",
+      "<=",
+      -0.29
+     ],
+     [
+      "spy_fo",
+      "<",
+      -0.25
+     ]
+    ]
+   },
+   "score": 0.73,
+   "train": {
+    "n": 2334,
+    "exp_r": 0.0521,
+    "t": 0.53,
+    "win": 0.564,
+    "days": 84
+   },
+   "valid": {
+    "n": 2634,
+    "exp_r": 0.0486,
+    "t": 0.48,
+    "win": 0.56,
+    "days": 88
+   },
+   "is_seed": false,
+   "key": "286dc6c2b656db23",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "LAM",
+    "geom": "holdtr",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "breadth_open",
+      ">",
+      0.5
+     ],
+     [
+      "eff6",
+      "<=",
+      0.068
+     ],
+     [
+      "gap",
+      "<=",
+      -2.0
+     ],
+     [
+      "orb_fail_up",
+      "==",
+      1.0
+     ]
+    ]
+   },
+   "score": 0.73,
+   "train": {
+    "n": 1441,
+    "exp_r": 0.0689,
+    "t": 0.58,
+    "win": 0.507,
+    "days": 128
+   },
+   "valid": {
+    "n": 2005,
+    "exp_r": 0.1107,
+    "t": 0.48,
+    "win": 0.486,
+    "days": 141
+   },
+   "is_seed": false,
+   "key": "814c3c2b628a052a",
+   "in_regen": false
+  }
+ ]
+}

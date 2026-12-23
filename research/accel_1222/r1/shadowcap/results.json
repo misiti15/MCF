@@ -1,0 +1,233 @@
+{
+ "educational": "Educational only - not financial advice",
+ "s1_of_live_trust": {
+  "ALL": {
+   "days": 24,
+   "live_entries": 22178,
+   "shadow_entries": 27684,
+   "matched": 21776,
+   "missing": 402,
+   "extra": 3967,
+   "resource_blocked": 1941,
+   "match": 0.9819,
+   "extra_rate": 0.1541,
+   "r_pairs": 21776,
+   "bias_r": -0.0501,
+   "bias_t": -33.39,
+   "daily_r_corr": 0.911,
+   "optimistic": false,
+   "tier": "partial",
+   "weight": 0.2,
+   "daily_corr": 0.9113776211036939,
+   "live_r_sum": -3085.7150635541725,
+   "shadow_r_sum_comparable": -4797.2617961828255
+  },
+  "bysetup_TEST": {
+   "days": 24,
+   "live_entries": 6492,
+   "shadow_entries": 7735,
+   "matched": 6444,
+   "missing": 48,
+   "extra": 952,
+   "resource_blocked": 339,
+   "match": 0.9926,
+   "extra_rate": 0.1287,
+   "r_pairs": 6444,
+   "bias_r": -0.0594,
+   "bias_t": -19.82,
+   "daily_r_corr": 0.939,
+   "optimistic": false,
+   "tier": "partial",
+   "weight": 0.2,
+   "daily_corr": 0.9388953527460911,
+   "live_r_sum": -623.4026148932124,
+   "shadow_r_sum_comparable": -977.609016916448
+  },
+  "oot_TEST_1202_1221": {
+   "days": 14,
+   "live_entries": 9626,
+   "shadow_entries": 11952,
+   "matched": 9389,
+   "missing": 237,
+   "extra": 1980,
+   "resource_blocked": 583,
+   "match": 0.9754,
+   "extra_rate": 0.1742,
+   "r_pairs": 9389,
+   "bias_r": -0.066,
+   "bias_t": -27.31,
+   "daily_r_corr": 0.852,
+   "optimistic": false,
+   "tier": "partial",
+   "weight": 0.2,
+   "daily_corr": 0.8519479705155361,
+   "live_r_sum": -510.1956126884645,
+   "shadow_r_sum_comparable": -1192.9932048158494
+  },
+  "oot_TEST_x_bysetup_TEST": {
+   "days": 14,
+   "live_entries": 2939,
+   "shadow_entries": 3698,
+   "matched": 2907,
+   "missing": 32,
+   "extra": 712,
+   "resource_blocked": 79,
+   "match": 0.9891,
+   "extra_rate": 0.1967,
+   "r_pairs": 2907,
+   "bias_r": -0.0694,
+   "bias_t": -15.46,
+   "daily_r_corr": 0.847,
+   "optimistic": false,
+   "tier": "partial",
+   "weight": 0.2,
+   "daily_corr": 0.8466324015968887,
+   "live_r_sum": -40.257708510602114,
+   "shadow_r_sum_comparable": -185.9687495230421
+  }
+ },
+ "s1_extras_explained": "every extra shadow-of-live entry matches a live signal skipped by the burst brake or the per-setup daily-loss latch (pre-12-02: 1,986/1,988; 12-02+: 1,981/1,981); excluding those, extra = 0.01% / 0.0%",
+ "s1b_only_mode": {
+  "all": {
+   "setup_sessions": 753,
+   "live_trades": 930,
+   "only_trades": 439,
+   "matched": 301,
+   "match": 0.324,
+   "extra": 0.314,
+   "bias_r": -0.0198,
+   "live_r": -209.1,
+   "only_r": -151.4
+  },
+  "bysetup_TEST": {
+   "setup_sessions": 244,
+   "live_trades": 200,
+   "only_trades": 90,
+   "matched": 72,
+   "match": 0.36,
+   "extra": 0.2,
+   "bias_r": -0.0968,
+   "live_r": 3.3,
+   "only_r": -3.0
+  },
+  "bysetup_fit": {
+   "setup_sessions": 509,
+   "live_trades": 730,
+   "only_trades": 349,
+   "matched": 229,
+   "match": 0.314,
+   "extra": 0.344,
+   "bias_r": 0.0044,
+   "live_r": -212.3,
+   "only_r": -148.3
+  },
+  "oot_TEST_1202+": {
+   "setup_sessions": 525,
+   "live_trades": 468,
+   "only_trades": 164,
+   "matched": 113,
+   "match": 0.241,
+   "extra": 0.311,
+   "bias_r": -0.0364,
+   "live_r": -74.0,
+   "only_r": -11.4
+  },
+  "oot_fit_<1202": {
+   "setup_sessions": 228,
+   "live_trades": 462,
+   "only_trades": 275,
+   "matched": 188,
+   "match": 0.407,
+   "extra": 0.316,
+   "bias_r": -0.0099,
+   "live_r": -135.1,
+   "only_r": -140.0
+  }
+ },
+ "s2": {
+  "window_1117_1221": {
+   "all": {
+    "setups": 115,
+    "live_bad": 82,
+    "live_notbad": 33,
+    "agree": 0.939,
+    "bad_recall": 1.0,
+    "notbad_called_bad": "7/33",
+    "spearman_avg": 0.97,
+    "mean_diff_avgR": -0.04,
+    "shadow_trades_per_live": 1.218,
+    "shadow_act_per_live": 1.01
+   },
+   "fit": {
+    "setups": 77,
+    "live_bad": 57,
+    "live_notbad": 20,
+    "agree": 0.935,
+    "bad_recall": 1.0,
+    "notbad_called_bad": "5/20",
+    "spearman_avg": 0.972,
+    "mean_diff_avgR": -0.0368,
+    "shadow_trades_per_live": 1.234,
+    "shadow_act_per_live": 1.008
+   },
+   "TEST": {
+    "setups": 38,
+    "live_bad": 25,
+    "live_notbad": 13,
+    "agree": 0.947,
+    "bad_recall": 1.0,
+    "notbad_called_bad": "2/13",
+    "spearman_avg": 0.958,
+    "mean_diff_avgR": -0.0465,
+    "shadow_trades_per_live": 1.178,
+    "shadow_act_per_live": 1.014,
+    "disagree_list": [
+     [
+      "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
+      0.025,
+      -0.089
+     ],
+     [
+      "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4",
+      0.087,
+      -0.004
+     ]
+    ]
+   }
+  },
+  "oot_prediction": {
+   "all": {
+    "setups": 108,
+    "rho_live_fit_to_live_test": 0.139,
+    "rho_shadow_fit_to_live_test": 0.085
+   },
+   "TEST": {
+    "setups": 32,
+    "rho_live_fit_to_live_test": 0.115,
+    "rho_shadow_fit_to_live_test": 0.005
+   },
+   "fit": {
+    "setups": 76,
+    "rho_live_fit_to_live_test": 0.155,
+    "rho_shadow_fit_to_live_test": 0.129
+   }
+  }
+ },
+ "s2_offset_test": "offset -0.0368 (fit part): test agree 0.974, BAD caught 25/25, not-BAD called BAD 1/13; fit 0.961, 56/57, 2/20",
+ "s3_capacity": {
+  "poll_cadence_s": 60,
+  "live_loop_ms_tip_1222": {
+   "primary": 35334,
+   "testing": 40625,
+   "testing2": 48899,
+   "explore1": 53334,
+   "livelab": 38362,
+   "testingd": 67872
+  },
+  "of_live_shadow_ms_per_poll": "9-32 ms (<0.1% of poll)",
+  "only_scan": "testing2 29 only-setups: 12,511 ms/poll avg (~0.43 s per setup per scanned poll), throttled to every 2nd poll, 2 deferred, 1 cut",
+  "polls_09:55-15:45": "350 possible; accounts got 124-350; 18-54% of gaps > 75 s; p90 gap 86-312 s (sampled 8 days)",
+  "decide_ms_per_live_setup": "~1.1 s/setup/poll + ~21 s fixed (6 accounts, 1 snapshot, corr 0.43 -> rough)"
+ },
+ "configs_tried": 8
+}

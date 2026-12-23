@@ -1,0 +1,483 @@
+{
+ "tag": "2026-10-20",
+ "date": "2026-10-20",
+ "seed": 20261020,
+ "n_tried": 3146,
+ "n_seed": 146,
+ "n_random_regen": 3000,
+ "regen_rej": {
+  "invalid": 282,
+  "seen": 1,
+  "tried_family": 0,
+  "dup": 0
+ },
+ "regen_in_registry": 2307,
+ "registry_that_date": 3146,
+ "picks": [
+  {
+   "name": "GEN-261020-01-MACDhge0p12-RSI5le25-PM-BRvwgt0p6-t1s05-long",
+   "spec": {
+    "side": "long",
+    "window": "PM",
+    "geom": "t1s05",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "breadth",
+      ">",
+      0.6
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.12
+     ],
+     [
+      "rsi5",
+      "<=",
+      25.0
+     ]
+    ]
+   },
+   "score": 1.43,
+   "train": {
+    "n": 626,
+    "exp_r": 0.0715,
+    "t": 0.83,
+    "win": 0.473,
+    "days": 110
+   },
+   "valid": {
+    "n": 739,
+    "exp_r": 0.0934,
+    "t": 0.68,
+    "win": 0.475,
+    "days": 91
+   },
+   "is_seed": false,
+   "key": "2521f549435e2fa2",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short",
+   "spec": {
+    "side": "short",
+    "window": "LATE",
+    "geom": "t05s1",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "bar_range_atr",
+      ">=",
+      0.14
+     ],
+     [
+      "breadth",
+      ">",
+      0.7
+     ],
+     [
+      "buyPressure",
+      ">=",
+      0.17
+     ],
+     [
+      "rsiSlope",
+      "<=",
+      -19.0
+     ]
+    ]
+   },
+   "score": 1.43,
+   "train": {
+    "n": 919,
+    "exp_r": 0.1533,
+    "t": 2.52,
+    "win": 0.787,
+    "days": 49
+   },
+   "valid": {
+    "n": 114,
+    "exp_r": 0.041,
+    "t": 0.68,
+    "win": 0.702,
+    "days": 26
+   },
+   "is_seed": false,
+   "key": "2982ab525ee84809",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261020-03-MACDhge0p079-BarsSinceLODle5-MID-BRvwlt0p3-t05s05-long",
+   "spec": {
+    "side": "long",
+    "window": "MID",
+    "geom": "t05s05",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "bars_since_lod",
+      "<=",
+      5.0
+     ],
+     [
+      "breadth",
+      "<",
+      0.3
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.079
+     ]
+    ]
+   },
+   "score": 0.94,
+   "train": {
+    "n": 875,
+    "exp_r": 0.0582,
+    "t": 0.72,
+    "win": 0.625,
+    "days": 72
+   },
+   "valid": {
+    "n": 429,
+    "exp_r": 0.0098,
+    "t": 0.19,
+    "win": 0.571,
+    "days": 47
+   },
+   "is_seed": false,
+   "key": "466cc15de28859a2",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261020-04-MACDhge0p12-BullDiv-MID-SPYgt0p25-t05s1-short",
+   "spec": {
+    "side": "short",
+    "window": "MID",
+    "geom": "t05s1",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "bull_div",
+      "==",
+      1.0
+     ],
+     [
+      "macd_hist",
+      ">=",
+      0.12
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.25
+     ]
+    ]
+   },
+   "score": 0.76,
+   "train": {
+    "n": 211,
+    "exp_r": 0.0005,
+    "t": 0.01,
+    "win": 0.692,
+    "days": 71
+   },
+   "valid": {
+    "n": 399,
+    "exp_r": 0.0368,
+    "t": 0.78,
+    "win": 0.707,
+    "days": 75
+   },
+   "is_seed": false,
+   "key": "918c62dbcc8b3f34",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261020-05-ORBfailDn-VWAPcrossesge4-SMA20dlem0p31-LUNCH-SPYgt0p25-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "LUNCH",
+    "geom": "holdtr",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "orb_fail_dn",
+      "==",
+      1.0
+     ],
+     [
+      "sma20_dist_pct",
+      "<=",
+      -0.31
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.25
+     ],
+     [
+      "vwap_cross_n",
+      ">=",
+      4.0
+     ]
+    ]
+   },
+   "score": 0.48,
+   "train": {
+    "n": 2026,
+    "exp_r": 0.0624,
+    "t": 0.98,
+    "win": 0.536,
+    "days": 109
+   },
+   "valid": {
+    "n": 2611,
+    "exp_r": 0.0232,
+    "t": 0.23,
+    "win": 0.491,
+    "days": 91
+   },
+   "is_seed": false,
+   "key": "c8921a1cebf2db50",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "MID",
+    "geom": "holdtr",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "bars_since_hod",
+      ">=",
+      35.0
+     ],
+     [
+      "breadth_open",
+      "<",
+      0.5
+     ],
+     [
+      "slope6_atr",
+      "<=",
+      -0.011
+     ],
+     [
+      "vwapReclaim",
+      "==",
+      -1.0
+     ]
+    ]
+   },
+   "score": 0.32,
+   "train": {
+    "n": 264,
+    "exp_r": 0.0091,
+    "t": 0.07,
+    "win": 0.515,
+    "days": 80
+   },
+   "valid": {
+    "n": 250,
+    "exp_r": 0.1571,
+    "t": 1.06,
+    "win": 0.508,
+    "days": 79
+   },
+   "is_seed": false,
+   "key": "631017691aca6b29",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261020-07-RSIslopege19-LowWickge0p33-ATRdge4p4-AM-BRvwgt0p7-hold-long",
+   "spec": {
+    "side": "long",
+    "window": "AM",
+    "geom": "hold",
+    "min_adv": 50000000.0,
+    "conds": [
+     [
+      "atr_d_pct",
+      ">=",
+      4.4
+     ],
+     [
+      "breadth",
+      ">",
+      0.7
+     ],
+     [
+      "lower_wick",
+      ">=",
+      0.33
+     ],
+     [
+      "rsiSlope",
+      ">=",
+      19.0
+     ]
+    ]
+   },
+   "score": 0.14,
+   "train": {
+    "n": 2052,
+    "exp_r": 0.0321,
+    "t": 0.18,
+    "win": 0.45,
+    "days": 100
+   },
+   "valid": {
+    "n": 1783,
+    "exp_r": 0.0263,
+    "t": 0.14,
+    "win": 0.424,
+    "days": 53
+   },
+   "is_seed": false,
+   "key": "5828b3b5cee09223",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long",
+   "spec": {
+    "side": "long",
+    "window": "OPEN",
+    "geom": "t05s05",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "compress6_atr",
+      "<=",
+      0.077
+     ],
+     [
+      "flow_shift",
+      "<=",
+      -0.41
+     ],
+     [
+      "qqq_fo",
+      ">",
+      0.0
+     ]
+    ]
+   },
+   "score": 0.77,
+   "train": {
+    "n": 183,
+    "exp_r": 0.2032,
+    "t": 2.27,
+    "win": 0.76,
+    "days": 49
+   },
+   "valid": {
+    "n": 58,
+    "exp_r": 0.1048,
+    "t": 1.02,
+    "win": 0.621,
+    "days": 31
+   },
+   "is_seed": false,
+   "key": "f12ec428c28bbc53",
+   "in_regen": true
+  },
+  {
+   "name": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+   "spec": {
+    "side": "long",
+    "window": "MID",
+    "geom": "holdtr",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "emaDiff_chg3",
+      ">=",
+      0.093
+     ],
+     [
+      "qqq_fo",
+      "<",
+      -0.3
+     ],
+     [
+      "vwap_cross_n",
+      "<=",
+      0.0
+     ],
+     [
+      "z12",
+      "<=",
+      -0.82
+     ]
+    ]
+   },
+   "score": 0.55,
+   "train": {
+    "n": 1328,
+    "exp_r": 0.1112,
+    "t": 0.66,
+    "win": 0.51,
+    "days": 86
+   },
+   "valid": {
+    "n": 1455,
+    "exp_r": -0.0162,
+    "t": -0.2,
+    "win": 0.499,
+    "days": 77
+   },
+   "is_seed": false,
+   "key": "1df5d64c250b53b5",
+   "in_regen": false
+  },
+  {
+   "name": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+   "spec": {
+    "side": "short",
+    "window": "AM",
+    "geom": "hold",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "bb_pctb12",
+      ">=",
+      0.81
+     ],
+     [
+      "breadth",
+      "<",
+      0.3
+     ],
+     [
+      "orb_fail_dn",
+      "==",
+      1.0
+     ]
+    ]
+   },
+   "score": 0.52,
+   "train": {
+    "n": 1618,
+    "exp_r": -0.0219,
+    "t": -0.16,
+    "win": 0.388,
+    "days": 56
+   },
+   "valid": {
+    "n": 727,
+    "exp_r": -0.0428,
+    "t": -0.23,
+    "win": 0.381,
+    "days": 25
+   },
+   "is_seed": false,
+   "key": "6602033baaaa71a0",
+   "in_regen": true
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "asof": "2026-12-22",
+ "source": "GitHub Actions REST (runs created >= 2026-11-23, completed) + research/generator/runs/*.json runtime_s on the code branch",
+ "workflows": {
+  "discover": {
+   "runs": 7,
+   "median_min": 28.6,
+   "p90_min": 40.8,
+   "note": "weekly Setup lab scan (feeds generator seeds)"
+  },
+  "eod": {
+   "runs": 100,
+   "median_min": 0.2,
+   "p90_min": 1.5
+  },
+  "primary-candidates": {
+   "runs": 28,
+   "median_min": 2.4,
+   "p90_min": 2.8
+  },
+  "store-bars": {
+   "runs": 33,
+   "median_min": 1.2,
+   "p90_min": 2.3
+  },
+  "trade": {
+   "note": "live session runs (matrix of 10 account jobs; morning run ~09:30-15:06 ET + an afternoon continuation run); short runs (<10 min) are post-close/no-op",
+   "session_runs": 42,
+   "median_min_morning": 338.0,
+   "median_min_afternoon": 104.3,
+   "jobs_per_run": 10
+  }
+ },
+ "generator": {
+  "runs": 13,
+  "median_runtime_min": 14.1,
+  "range_min": [
+   8.9,
+   23.1
+  ],
+  "median_specs_screened": 3000,
+  "sec_per_spec_screened": 0.274,
+  "min_per_pick": 1.4,
+  "genfill_1221": {
+   "batches": 4,
+   "specs": 12000,
+   "runtime_min": 41.1,
+   "picked": 20,
+   "placed": 9,
+   "min_per_placed_setup": 4.6
+  },
+  "note": "the generator is run from Claude sessions (no Actions workflow); runtime_s is the CLI's own timer (panel load + 2-year screen of ~3,000 specs). The 2-year screen is the only automated pre-live test; bench10 / 2-year backtest timings are not logged anywhere in the repo."
+ },
+ "live_compute": {
+  "runner_minutes_per_session_approx": 4423,
+  "median_seated_setups_per_session_all_accounts": 205.0,
+  "runner_minutes_per_seat_session_approx": 21.6,
+  "note": "wall clock is set by the market (one session per trading day); compute is not the bottleneck: ~14 min generator per batch vs ~21 live seat-sessions (calendar sessions) per setup to reach the reps gate."
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "track": "compute r1",
+ "asof": "2026-12-22",
+ "source": "2-year screen (generator panel, open months only; locked block never read); wall-clock on a shared 4-core / 15 GB machine (load 5-9 from other swarms) - before/after runs interleaved so both see the same load",
+ "prototypes_tried": [
+  {
+   "id": "V1 winidx",
+   "file": "fastscreen.py",
+   "what": "cache rows per (window, min_adv); context condition evaluated only on those rows",
+   "holdout": "ho_v1_s22.json",
+   "speedup": 1.82,
+   "specs_differing": "0/3000",
+   "verdict": "pass, superseded by V2"
+  },
+  {
+   "id": "V2 fused numba",
+   "file": "fastscreen2.py",
+   "what": "V1 + one numba pass per spec, exact float16->float32 lookup, first hit per symbol-day then skip the rest of that symbol-day",
+   "holdout": [
+    "ho_v2_s22.json",
+    "ho_v2_s23.json"
+   ],
+   "speedup": [
+    2.98,
+    3.15
+   ],
+   "extra_scaling_8_months_10.7M_rows": 3.55,
+   "specs_differing": "0/6000 (+0/1500 extra)",
+   "verdict": "pass"
+  },
+  {
+   "id": "V3 fastbuild",
+   "file": "fastbuild.py",
+   "what": "panel month build: 2 string date conversions -> integer codes",
+   "holdout": "ho_build.jsonl",
+   "before_after_s": {
+    "2025-10": [
+     20.29,
+     16.38
+    ],
+    "2026-04": [
+     17.12,
+     11.94
+    ]
+   },
+   "identical": true,
+   "verdict": "pass (-19% / -30%)"
+  },
+  {
+   "id": "MC month cache",
+   "file": "bench_build.py",
+   "what": "uncompressed npz of each built month",
+   "load_s": 0.12,
+   "build_s": "17-20",
+   "MB_per_month": "205-213 (~4.9 GB for 23 months)",
+   "identical": true,
+   "verdict": "pass; needs ~5 GB disk (not available on this machine)"
+  },
+  {
+   "id": "EK overlap cache",
+   "file": "existcache.py",
+   "what": "incremental content-keyed cache of existing_keys per (setup, month)",
+   "holdout": "ho_exist.json",
+   "reference_s": 243.2,
+   "incremental_s": 11.2,
+   "fully_warm_s": 5.8,
+   "identical": true,
+   "verdict": "pass"
+  }
+ ],
+ "not_measured": [
+  "full 23-month panel end to end: OOM-killed at 8.2 GB (shared machine) - ho_full_v2.json",
+  "bench10 walk1 / t2: 1-minute caches not on this machine"
+ ],
+ "projection_not_measured": "per generator batch on a warm panel (1 worker, genfill 12-21 log: screen ~380 s + overlap/pick ~220 s = ~600 s) -> ~130 s screen + ~10 s overlap = ~140-150 s (~4x); cold run panel load ~440 s single-worker -> ~320 s (V3) or seconds (month cache, 5 GB disk)",
+ "error_introduced": "none measured: 0 differing spec results in 7,500 hold-out specs, rank and tier-1 identical; overlap keys identical for 60 setups; panel arrays bit-identical. Residual risk: cache staleness if a lab module depends on files outside mcf/ or its own folder (keys cover module + sibling .py + all mcf/*.py + frame file stats)."
+}

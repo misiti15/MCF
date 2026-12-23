@@ -3575,5 +3575,50 @@
     "link": "research/fastval_1222/REPORT.md",
     "status": "open",
     "answered": null
+  },
+  {
+    "code": "ACCEL-K12",
+    "title": "Merge the generator speed-up (K1+K2)",
+    "what": "Code PR to the Setup Generator's 2-year screen: a compiled first-hit screen pass (K1) and integer date codes in the panel build (K2). Same output, faster run. No setup, rule or config change.",
+    "recommend": "Yes, with a memory guard (fall back to the old path above a memory limit) and an identity test, merged outside 09:30-16:00 ET",
+    "numbers": [
+      "real CLI 760 s -> 512 s under load (3 interleaved reps), 527 s -> 392 s quiet box: about 1.35-1.5x",
+      "0 differences in >30,000 hold-out spec results, picks, overlap keys and 80 panel arrays",
+      "cost: about +0.8-0.9 GB peak memory; saves about 2-4 min per weekly run; time to verdict unchanged (median 21 seat-sessions)"
+    ],
+    "why": "The only firm accelerator found by ACCEL-1222; exact identity, small gain. If the saved time is spent screening more specs, n_tried must keep being reported (RESEARCH_RULES). The persistent caches K4/K5 are NOT proposed (weekly code changes make them slower).",
+    "link": "research/accel_1222/REPORT.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "ACCEL-LEDGER",
+    "title": "Publish the prediction-ledger hash and add a nightly ledger step",
+    "what": "Publish the frozen 12-21 prediction ledger hash (d36f5a71...6519) in a dated research-branch commit, and add a ~1-minute isolated nightly step (after the footrace commit) that writes and scores frozen predictions so every future 7-session block becomes clean out-of-time evidence.",
+    "recommend": "Yes, record-only (it never feeds rotation, FOOTRACE, retire or any kill/bench rule)",
+    "numbers": [
+      "leak test 8/8 byte-identical; nightly chain 40.5 s on 1 CPU",
+      "post-ARENA early-read rank 0.19-0.26 over only 2 blocks (3 needed; earliest firm read about 01-11)",
+      "genfreq rows need 3 fixes first (copy leak, publication path, all.days field)"
+    ],
+    "why": "The single 12-02 cutoff confounds every out-of-time result; only a dated forward ledger can settle whether early reads carry signal. Rule 26: predictions only, no early-kill use without asking; no new evening message.",
+    "link": "research/accel_1222/REPORT.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "ACCEL-LATESTART",
+    "title": "Watchdog FYI when a live job starts late",
+    "what": "Add a notify-only watchdog check: alert when a live job's first poll comes after 09:49 ET (a system fault; no act-mode action).",
+    "recommend": "Yes, notify-only",
+    "numbers": [
+      "12-17 and 12-18: every account's first poll at 09:53-09:54, the 09:50 bucket lost everywhere",
+      "held-out lab decision bars never evaluated: 0.70% [0.32, 1.08] overall",
+      "Testing A shows 4-10 min mid-day poll gaps (2.4-2.6% lost)"
+    ],
+    "why": "Lost bars are not why seats are silent (firm negative), but late starts are a real system fault. Monitors may message on system faults (owner 2026-11-23); the watchdog runs in act mode (BRAKE-WATCHDOG), so this check must not act; any job-start change needs a rule-27 review.",
+    "link": "research/accel_1222/REPORT.md",
+    "status": "open",
+    "answered": null
   }
 ]
