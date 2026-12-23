@@ -30,7 +30,7 @@ Status: `open` / `claimed <id>` / `done <folder> — verdict` / `dup <folder>`
 
 | # | Topic | Status |
 |---|---|---|
-| B1 | Up-day short edge: only 6 of 200 pool shorts were profitable on up days. What separates them (time of day, relative strength, sector, gap) and can that mechanism seed new up-day-robust shorts? | open |
+| B1 | Up-day short edge: only 6 of 200 pool shorts were profitable on up days. What separates them (time of day, relative strength, sector, gap) and can that mechanism seed new up-day-robust shorts? | claimed 2026-12-23-10ET |
 | B2 | Long-side drought: why do longs underperform since ARENA? Test long setups anchored after 09:50 on up-day-confirmed sessions (direction research anchor rule) | open |
 | B3 | Best-day dependence: 179/200 pool setups have best-day share ≥ 50%. Can a pre-registered "spread across days" filter in the generator find setups whose R is spread out? | open |
 | B4 | Sector / ETF rotation intraday: which sector ETFs lead or lag SPY after 09:50, and does the leader's strength persist into the afternoon on enough days to trade it? | open |
