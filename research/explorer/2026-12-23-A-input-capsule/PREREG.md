@@ -56,7 +56,7 @@ the leak fastval found. The honest use of the capsule is the **clock**: which se
 
 Planned configurations: T3 4 (K0, K1, K2, K*), T4 4 arms, T1 2 layouts = 10. Every extra is labelled [added] and counted.
 
-## AMENDMENTS (critic, 2026-12-23 ~17:50 ET, before any match / gate / R figure was computed)
+## AMENDMENTS (critic, 2026-12-23 ~17:35 ET, before any match / gate / R figure was computed)
 Structure only was read (code, columns, counts, pack metadata, published fastval files). Where these differ from the text above, these bind.
 
 **A1. TEST is not all fresh (correction).** fastval r4 DID score 12-02 and 12-15 (they are in `r4/knownanswer/out/sig_by_day_*`; its
@@ -93,7 +93,7 @@ rows, 5.6% on non-Graveyard TEST). Those rows stay in; K* agreement is also show
 - Between two anchors: evenly spaced by the number of the replay's OWN predicted signals between them (T3 treats each row alone: midpoint).
   Only an earlier anchor: anchor + s. Only a later anchor: anchor − s, not below t. s = CAL median gap between consecutive quoted rows of a
   poll. No anchor: K1. No other tuning.
-- Coverage limits K2: only 40% of all TEST quoted rows (Graveyard included) share a poll with another family. Report gate agreement and lots
+- Coverage limits K2: only 40% of non-Graveyard TEST quoted rows (25-48% by day; CAL 56%) share a poll with another family. Report gate agreement and lots
   separately for "anchored" and "fallback" rows, with their shares.
 - **Never-seated caveat:** these setups WERE live, so their own orders (~4.7 s each) already sit inside the neighbours' recorded times.
   K2 is therefore an optimistic proxy for a setup that was not live. Report the share of K2 rows with a live own-family quoted row between
