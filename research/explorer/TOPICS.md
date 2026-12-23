@@ -15,7 +15,7 @@ Status: `open` / `claimed <id>` / `done <folder> — verdict` / `dup <folder>`
 
 | # | Topic | Status |
 |---|---|---|
-| A1 | Live-information yield: which accounts / setup families turn seat-sessions into active days fastest; can seat placement (account, family mix) raise active days per seat without crowding? (accel_1222 found live info is the bottleneck: 58% of seat-sessions are silent) | open |
+| A1 | Live-information yield: which accounts / setup families turn seat-sessions into active days fastest; can seat placement (account, family mix) raise active days per seat without crowding? (accel_1222 found live info is the bottleneck: 58% of seat-sessions are silent) | claimed 2026-12-23-10 |
 | A2 | Session-input capsule pilot: design and dry-run a nightly archive of every input live used (quotes at decision, spread checks, universe, borrow), measure its size and cost, and prove FASTSIG-KA replay match rises above 95% on archived days (FASTVAL-1222) | open |
 | A3 | Spread-check gap: live fetches its quote ~51 s after the decision. Measure how much R this lag costs or saves per setup family (fastval_1222 found most of the replay-vs-live trade gap is here) | open |
 | A4 | Exit-side efficiency: across all live trades, how much R is left between exit and the best later price, by exit type (stop, target, time); is any exit class systematically early or late after costs? (watch rule 26 / STOP2: report only) | open |
