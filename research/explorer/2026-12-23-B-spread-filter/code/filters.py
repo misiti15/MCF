@@ -1,11 +1,13 @@
 """B3 step 2: do the six FIT concentration filters predict VALID? (PREREG Q1-Q5). 2-year screen.
 Educational only - not financial advice.   filters.py <score dir> <results dir>"""
-import json, pickle, sys
+import json, pickle, sys, warnings
+from multiprocessing import get_context
 import numpy as np, pandas as pd
 from pathlib import Path
 from scipy.stats import spearmanr, rankdata
 from common import day_stats, CONTEXT
 
+warnings.filterwarnings('ignore')
 D, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(exist_ok=True)
 z = np.load(D / "days.npz"); o = np.argsort(z["days"]); o = o[z["keep"][o]]          # calendar order, usable days
 days = z["days"][o]; N, S, C = (z[k][:, o].astype(np.float32) for k in "NSC"); X = S - C
@@ -13,6 +15,7 @@ specs = pickle.load(open(D / "specs.pkl", "rb"))
 side = np.array([s[1]["side"] for s in specs]); geom = np.array([s[4] for s in specs])
 ctx = np.array([next(c[1] for c in s[1]["conds"] if c[0] in CONTEXT) for s in specs])
 cell = np.char.add(np.char.add(np.where(side == "long", "L-", "S-"), np.where(np.isin(geom, ["t05s1", "t1s1", "t05s05"]), "cap-", "open-")), np.where(ctx == ">", "up", "dn"))
+POSS = np.flatnonzero((N[:, days <= "2025-12-31"].sum(1) >= 40) & (N[:, days <= "2025-12-31"].sum(1) <= 60 * (days <= "2025-12-31").sum()))
 FIT, VAL = days <= "2025-12-31", days > "2025-12-31"
 rng = np.random.default_rng(20261223)
 
@@ -29,7 +32,7 @@ def make(fs, nf):
 def okout(n): return (n.sum(1) >= 15) & ((n > 0).sum(1) >= 10)
 
 
-def q1w(base, f):
+def q1w(base, f, cell=cell):
     """spec weights of the cell-stratified lift (passers +, failers -); weights sum to +1 and -1."""
     w = np.zeros(len(base)); tot = used = 0
     cs = []
@@ -97,18 +100,22 @@ def run(sel, out, W):
     return R, fs, base, F
 
 
+def wide_draw(b):
+    g = np.random.default_rng([20261223, b]); fi, va = np.flatnonzero(FIT), np.flatnonzero(VAL)
+    a = g.integers(0, len(fi), len(fi)); q = g.integers(0, len(va), len(va)); L = POSS                      # only specs that can be eligible
+    f2 = day_stats(N[L][:, fi[a]], S[L][:, fi[a]]); _, b2, F2 = make(f2, len(fi)); nn = N[L][:, va[q]]; b2 = b2 & okout(nn); xx = X[L][:, va[q]]
+    return {k: value(q1w(b2, F2[k], cell[L])[0], nn, xx) for k in F2}
+
+
 if __name__ == "__main__":
     WV, WF = day_draws(VAL.sum(), 4000), day_draws(FIT.sum(), 4000)
     fwd, fs, base, F = run(FIT, VAL, WV)
     fwd["Q1_SE_F6_X"], fwd["min_detect"] = fwd["F6"]["Q1_X"]["se"], 2.8 * fwd["F6"]["Q1_X"]["se"]
     rev, vs, _, _ = run(VAL, FIT, WF)
+    json.dump({"forward": fwd, "reverse": rev}, open(OUT / "filters.json", "w"), indent=1); print("Q1-Q5 done", flush=True)
     # wider interval: resample FIT and VALID days, redo eligibility and filters
-    wide = {k: [] for k in F}; fi, va = np.flatnonzero(FIT), np.flatnonzero(VAL)
-    for b in range(500):
-        a = rng.integers(0, len(fi), len(fi)); q = rng.integers(0, len(va), len(va))
-        f2 = day_stats(N[:, fi[a]], S[:, fi[a]]); _, b2, F2 = make(f2, len(fi)); nn = N[:, va[q]]; b2 = b2 & okout(nn); xx = X[:, va[q]]
-        for k in F2: wide[k].append(value(q1w(b2, F2[k])[0], nn, xx))
-        if b % 50 == 0: print("wide", b, flush=True)
+    with get_context("fork").Pool(4) as p: res = p.map(wide_draw, range(500), chunksize=5)
+    wide = {k: [r[k] for r in res] for k in F}
     for k in F: fwd[k]["wide_X"] = {"lo5": float(np.percentile(wide[k], 5)), "mean": float(np.mean(wide[k])), "p1": float((np.array(wide[k]) <= 0).mean())}
     # Q3
     j = base & (fs.share.notna() & vs.share.notna()).to_numpy(); q3 = {"n": int(j.sum()), "share_rho": float(spearmanr(fs.share[j], vs.share[j])[0]), "eff_rho": float(spearmanr(fs.eff[base], vs.eff[base])[0]), "partial": {}}
