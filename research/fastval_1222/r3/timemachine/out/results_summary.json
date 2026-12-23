@@ -1,0 +1,1533 @@
+{
+ "engine": "FASTSIG v1.1 (r2) on capsule inputs + T2g + E3r; primary pricing VA (-0.036R); data source: Session replay via FASTSIG vs Live run 1; LR8 costs",
+ "crosstime_prereg_primary": {
+  "window": "10-22..11-16 (18 sessions, 355 setup-account-sessions, 20 of 24 setups live)",
+  "all/all": {
+   "live_trades": 2020,
+   "pred_trades": 2606,
+   "match": 0.8406,
+   "extra": 0.4495,
+   "r_bias": -0.0277,
+   "r_bias_ci": [
+    -0.05819233117444082,
+    0.0026960568935010913
+   ],
+   "level_bias_trade_weighted": -0.0809,
+   "setup_level_bias": -0.0346,
+   "setup_pearson": 0.9283,
+   "setup_spearman": 0.9023,
+   "setup_sign_agree": 0.9,
+   "setup_n": 20,
+   "verdicts": {
+    "avg": {
+     "n": 19,
+     "agree": 0.8947368421052632,
+     "false_pass": 1,
+     "live_bad": 7,
+     "false_fail": 1
+    },
+    "wob": {
+     "n": 19,
+     "agree": 0.8421052631578947,
+     "false_pass": 0,
+     "live_bad": 11,
+     "false_fail": 3
+    },
+    "shrunk": {
+     "n": 19,
+     "agree": 0.9473684210526315,
+     "false_pass": 0,
+     "live_bad": 14,
+     "false_fail": 1
+    }
+   }
+  },
+  "pass_test": {
+   "match>=90%": false,
+   "pearson>=0.9": true,
+   "setup_bias<=0": true,
+   "sign>=90%": true
+  },
+  "holdout/all": {
+   "live_trades": 556,
+   "pred_trades": 650,
+   "match": 0.8669,
+   "extra": 0.3022,
+   "r_bias": 0.0098,
+   "r_bias_ci": [
+    -0.07777684256658689,
+    0.09736113609590745
+   ],
+   "level_bias_trade_weighted": 0.0289,
+   "setup_level_bias": -0.0212,
+   "setup_pearson": 0.9672,
+   "setup_spearman": 0.9429,
+   "setup_sign_agree": 0.8333,
+   "setup_n": 6,
+   "verdicts": {
+    "avg": {
+     "n": 6,
+     "agree": 0.8333333333333334,
+     "false_pass": 0,
+     "live_bad": 1,
+     "false_fail": 1
+    },
+    "wob": {
+     "n": 6,
+     "agree": 0.8333333333333334,
+     "false_pass": 0,
+     "live_bad": 4,
+     "false_fail": 1
+    },
+    "shrunk": {
+     "n": 6,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 4,
+     "false_fail": 0
+    }
+   }
+  },
+  "all/clean": {
+   "live_trades": 1034,
+   "pred_trades": 1389,
+   "match": 0.8888,
+   "extra": 0.4545,
+   "r_bias": -0.0072,
+   "r_bias_ci": [
+    -0.058845793482748904,
+    0.04448378589790923
+   ],
+   "level_bias_trade_weighted": -0.0299,
+   "setup_level_bias": 0.0274,
+   "setup_pearson": 0.9444,
+   "setup_spearman": 0.9519,
+   "setup_sign_agree": 0.9,
+   "setup_n": 20,
+   "verdicts": {
+    "avg": {
+     "n": 19,
+     "agree": 0.8947368421052632,
+     "false_pass": 1,
+     "live_bad": 7,
+     "false_fail": 1
+    },
+    "wob": {
+     "n": 19,
+     "agree": 0.8421052631578947,
+     "false_pass": 0,
+     "live_bad": 11,
+     "false_fail": 3
+    },
+    "shrunk": {
+     "n": 19,
+     "agree": 0.9473684210526315,
+     "false_pass": 0,
+     "live_bad": 14,
+     "false_fail": 1
+    }
+   }
+  },
+  "Q1_all/all": {
+   "live_trades": 2020,
+   "pred_trades": 2606,
+   "match": 0.8406,
+   "extra": 0.4495,
+   "r_bias": 0.0036,
+   "r_bias_ci": [
+    -0.01832469317054442,
+    0.025498969562777193
+   ],
+   "level_bias_trade_weighted": -0.0692,
+   "setup_level_bias": -0.0266,
+   "setup_pearson": 0.9418,
+   "setup_spearman": 0.9218,
+   "setup_sign_agree": 0.95,
+   "setup_n": 20,
+   "verdicts": {
+    "avg": {
+     "n": 19,
+     "agree": 0.9473684210526315,
+     "false_pass": 1,
+     "live_bad": 7,
+     "false_fail": 0
+    },
+    "wob": {
+     "n": 19,
+     "agree": 0.6842105263157895,
+     "false_pass": 2,
+     "live_bad": 11,
+     "false_fail": 4
+    },
+    "shrunk": {
+     "n": 19,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 14,
+     "false_fail": 0
+    }
+   }
+  }
+ },
+ "by_era": {
+  "E1_prereg_10-22..10-30": {
+   "all/all": {
+    "live_trades": 605,
+    "pred_trades": 857,
+    "match": 0.8942,
+    "extra": 0.5223,
+    "r_bias": -0.0494,
+    "r_bias_ci": [
+     -0.08906688308508617,
+     -0.009688070609035489
+    ],
+    "level_bias_trade_weighted": -0.1022,
+    "setup_level_bias": -0.0494,
+    "setup_pearson": 0.9555,
+    "setup_spearman": 0.9794,
+    "setup_sign_agree": 0.9375,
+    "setup_n": 16,
+    "verdicts": {
+     "avg": {
+      "n": 12,
+      "agree": 0.9166666666666666,
+      "false_pass": 0,
+      "live_bad": 7,
+      "false_fail": 1
+     },
+     "wob": {
+      "n": 12,
+      "agree": 0.9166666666666666,
+      "false_pass": 0,
+      "live_bad": 10,
+      "false_fail": 1
+     },
+     "shrunk": {
+      "n": 12,
+      "agree": 0.75,
+      "false_pass": 0,
+      "live_bad": 9,
+      "false_fail": 3
+     }
+    }
+   },
+   "holdout/all": {
+    "live_trades": 140,
+    "pred_trades": 173,
+    "match": 0.8857,
+    "extra": 0.35,
+    "r_bias": -0.0445,
+    "r_bias_ci": [
+     -0.09959455923178485,
+     0.01050779799418404
+    ],
+    "level_bias_trade_weighted": -0.0689,
+    "setup_level_bias": -0.0311,
+    "setup_pearson": 0.9446,
+    "setup_spearman": 1.0,
+    "setup_sign_agree": 1.0,
+    "setup_n": 5,
+    "verdicts": {
+     "avg": {
+      "n": 4,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 2,
+      "false_fail": 0
+     },
+     "wob": {
+      "n": 4,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 4,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 4,
+      "agree": 0.75,
+      "false_pass": 0,
+      "live_bad": 3,
+      "false_fail": 1
+     }
+    }
+   }
+  },
+  "E2_prereg_11-02..11-16": {
+   "all/all": {
+    "live_trades": 1415,
+    "pred_trades": 1749,
+    "match": 0.8177,
+    "extra": 0.4184,
+    "r_bias": -0.0176,
+    "r_bias_ci": [
+     -0.05650001656379568,
+     0.021231007246150183
+    ],
+    "level_bias_trade_weighted": -0.0666,
+    "setup_level_bias": -0.0195,
+    "setup_pearson": 0.9253,
+    "setup_spearman": 0.9113,
+    "setup_sign_agree": 0.9,
+    "setup_n": 20,
+    "verdicts": {
+     "avg": {
+      "n": 19,
+      "agree": 0.8947368421052632,
+      "false_pass": 0,
+      "live_bad": 5,
+      "false_fail": 2
+     },
+     "wob": {
+      "n": 19,
+      "agree": 0.7894736842105263,
+      "false_pass": 2,
+      "live_bad": 14,
+      "false_fail": 2
+     },
+     "shrunk": {
+      "n": 19,
+      "agree": 0.8947368421052632,
+      "false_pass": 1,
+      "live_bad": 15,
+      "false_fail": 1
+     }
+    }
+   },
+   "holdout/all": {
+    "live_trades": 416,
+    "pred_trades": 477,
+    "match": 0.8606,
+    "extra": 0.2861,
+    "r_bias": 0.0286,
+    "r_bias_ci": [
+     -0.0835633000491224,
+     0.14078784718486262
+    ],
+    "level_bias_trade_weighted": 0.0677,
+    "setup_level_bias": -0.0183,
+    "setup_pearson": 0.9678,
+    "setup_spearman": 0.9429,
+    "setup_sign_agree": 1.0,
+    "setup_n": 6,
+    "verdicts": {
+     "avg": {
+      "n": 6,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 2,
+      "false_fail": 0
+     },
+     "wob": {
+      "n": 6,
+      "agree": 0.6666666666666666,
+      "false_pass": 1,
+      "live_bad": 4,
+      "false_fail": 1
+     },
+     "shrunk": {
+      "n": 6,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 4,
+      "false_fail": 0
+     }
+    }
+   }
+  },
+  "L1_pre-clockgate_10-22..10-26": {
+   "all/all": {
+    "live_trades": 278,
+    "pred_trades": 472,
+    "match": 0.8813,
+    "extra": 0.8165,
+    "r_bias": -0.0829,
+    "r_bias_ci": [
+     -0.12119884389270108,
+     -0.044508332757963114
+    ],
+    "level_bias_trade_weighted": -0.1608,
+    "setup_level_bias": -0.1455,
+    "setup_pearson": 0.9565,
+    "setup_spearman": 1.0,
+    "setup_sign_agree": 0.9,
+    "setup_n": 10,
+    "verdicts": {
+     "avg": {
+      "n": 9,
+      "agree": 0.8888888888888888,
+      "false_pass": 0,
+      "live_bad": 4,
+      "false_fail": 1
+     },
+     "wob": {
+      "n": 9,
+      "agree": 0.8888888888888888,
+      "false_pass": 0,
+      "live_bad": 7,
+      "false_fail": 1
+     },
+     "shrunk": {
+      "n": 9,
+      "agree": 0.8888888888888888,
+      "false_pass": 0,
+      "live_bad": 7,
+      "false_fail": 1
+     }
+    }
+   },
+   "holdout/all": {
+    "live_trades": 78,
+    "pred_trades": 110,
+    "match": 0.859,
+    "extra": 0.5513,
+    "r_bias": -0.0731,
+    "r_bias_ci": [
+     -0.1098715725849519,
+     -0.03622963575637344
+    ],
+    "level_bias_trade_weighted": -0.1185,
+    "setup_level_bias": -0.1127,
+    "setup_pearson": 0.9991,
+    "setup_spearman": 1.0,
+    "setup_sign_agree": 1.0,
+    "setup_n": 3,
+    "verdicts": {
+     "avg": {
+      "n": 3,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 1,
+      "false_fail": 0
+     },
+     "wob": {
+      "n": 3,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 2,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 3,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 2,
+      "false_fail": 0
+     }
+    }
+   }
+  },
+  "L2_gate+latch_10-27..11-11": {
+   "all/all": {
+    "live_trades": 1023,
+    "pred_trades": 1359,
+    "match": 0.8377,
+    "extra": 0.4907,
+    "r_bias": -0.0401,
+    "r_bias_ci": [
+     -0.06519918039634898,
+     -0.014926511151873895
+    ],
+    "level_bias_trade_weighted": -0.0791,
+    "setup_level_bias": -0.0489,
+    "setup_pearson": 0.8447,
+    "setup_spearman": 0.8088,
+    "setup_sign_agree": 0.6842,
+    "setup_n": 19,
+    "verdicts": {
+     "avg": {
+      "n": 19,
+      "agree": 0.6842105263157895,
+      "false_pass": 3,
+      "live_bad": 12,
+      "false_fail": 3
+     },
+     "wob": {
+      "n": 19,
+      "agree": 0.8947368421052632,
+      "false_pass": 0,
+      "live_bad": 15,
+      "false_fail": 2
+     },
+     "shrunk": {
+      "n": 19,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 19,
+      "false_fail": 0
+     }
+    }
+   },
+   "holdout/all": {
+    "live_trades": 290,
+    "pred_trades": 316,
+    "match": 0.8241,
+    "extra": 0.2655,
+    "r_bias": -0.0353,
+    "r_bias_ci": [
+     -0.0627724303750582,
+     -0.007740397916807425
+    ],
+    "level_bias_trade_weighted": -0.0339,
+    "setup_level_bias": -0.0774,
+    "setup_pearson": 0.6906,
+    "setup_spearman": 0.4857,
+    "setup_sign_agree": 0.3333,
+    "setup_n": 6,
+    "verdicts": {
+     "avg": {
+      "n": 6,
+      "agree": 0.3333333333333333,
+      "false_pass": 2,
+      "live_bad": 4,
+      "false_fail": 2
+     },
+     "wob": {
+      "n": 6,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 6,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 6,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 6,
+      "false_fail": 0
+     }
+    }
+   }
+  },
+  "L3_LR8+halt_11-12..11-16": {
+   "all/all": {
+    "live_trades": 719,
+    "pred_trades": 775,
+    "match": 0.8289,
+    "extra": 0.249,
+    "r_bias": 0.0126,
+    "r_bias_ci": [
+     -0.0493219014994827,
+     0.07454556292096609
+    ],
+    "level_bias_trade_weighted": 0.0028,
+    "setup_level_bias": 0.0277,
+    "setup_pearson": 0.8799,
+    "setup_spearman": 0.8842,
+    "setup_sign_agree": 0.8421,
+    "setup_n": 19,
+    "verdicts": {
+     "avg": {
+      "n": 13,
+      "agree": 0.8461538461538461,
+      "false_pass": 0,
+      "live_bad": 1,
+      "false_fail": 2
+     },
+     "wob": {
+      "n": 13,
+      "agree": 0.9230769230769231,
+      "false_pass": 1,
+      "live_bad": 8,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 13,
+      "agree": 0.8461538461538461,
+      "false_pass": 1,
+      "live_bad": 9,
+      "false_fail": 1
+     }
+    }
+   },
+   "holdout/all": {
+    "live_trades": 188,
+    "pred_trades": 224,
+    "match": 0.9362,
+    "extra": 0.2553,
+    "r_bias": 0.1025,
+    "r_bias_ci": [
+     -0.09238724908283628,
+     0.29739279682009306
+    ],
+    "level_bias_trade_weighted": 0.153,
+    "setup_level_bias": 0.1332,
+    "setup_pearson": 0.8849,
+    "setup_spearman": 0.8286,
+    "setup_sign_agree": 1.0,
+    "setup_n": 6,
+    "verdicts": {
+     "avg": {
+      "n": 5,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 1,
+      "false_fail": 0
+     },
+     "wob": {
+      "n": 5,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 3,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 5,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 3,
+      "false_fail": 0
+     }
+    }
+   }
+  },
+  "G_postgate_10-27..11-16": {
+   "all/all": {
+    "live_trades": 1742,
+    "pred_trades": 2134,
+    "match": 0.8341,
+    "extra": 0.3909,
+    "r_bias": -0.0185,
+    "r_bias_ci": [
+     -0.050138658533016356,
+     0.01322577797580857
+    ],
+    "level_bias_trade_weighted": -0.0661,
+    "setup_level_bias": -0.0256,
+    "setup_pearson": 0.9228,
+    "setup_spearman": 0.9188,
+    "setup_sign_agree": 0.95,
+    "setup_n": 20,
+    "verdicts": {
+     "avg": {
+      "n": 19,
+      "agree": 0.9473684210526315,
+      "false_pass": 0,
+      "live_bad": 7,
+      "false_fail": 1
+     },
+     "wob": {
+      "n": 19,
+      "agree": 0.8947368421052632,
+      "false_pass": 0,
+      "live_bad": 12,
+      "false_fail": 2
+     },
+     "shrunk": {
+      "n": 19,
+      "agree": 0.8947368421052632,
+      "false_pass": 1,
+      "live_bad": 15,
+      "false_fail": 1
+     }
+    }
+   },
+   "holdout/all": {
+    "live_trades": 478,
+    "pred_trades": 540,
+    "match": 0.8682,
+    "extra": 0.2615,
+    "r_bias": 0.0232,
+    "r_bias_ci": [
+     -0.07442109407767396,
+     0.12075461321020724
+    ],
+    "level_bias_trade_weighted": 0.0554,
+    "setup_level_bias": -0.0232,
+    "setup_pearson": 0.9694,
+    "setup_spearman": 1.0,
+    "setup_sign_agree": 1.0,
+    "setup_n": 6,
+    "verdicts": {
+     "avg": {
+      "n": 6,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 2,
+      "false_fail": 0
+     },
+     "wob": {
+      "n": 6,
+      "agree": 0.8333333333333334,
+      "false_pass": 0,
+      "live_bad": 4,
+      "false_fail": 1
+     },
+     "shrunk": {
+      "n": 6,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 4,
+      "false_fail": 0
+     }
+    }
+   }
+  }
+ },
+ "known_good_capsule": {
+  "K10_all": {
+   "live_trades": 2596,
+   "pred_trades": 2739,
+   "match": 0.9542,
+   "extra": 0.1009,
+   "r_bias": -0.0104,
+   "r_bias_ci": [
+    -0.022032371946055326,
+    0.0012947143043854394
+   ],
+   "level_bias_trade_weighted": 0.0103,
+   "setup_level_bias": -0.0026,
+   "setup_pearson": 0.9658,
+   "setup_spearman": 0.98,
+   "setup_sign_agree": 0.9583,
+   "setup_n": 24,
+   "verdicts": {
+    "avg": {
+     "n": 22,
+     "agree": 0.9545454545454546,
+     "false_pass": 1,
+     "live_bad": 16,
+     "false_fail": 0
+    },
+    "wob": {
+     "n": 22,
+     "agree": 0.9545454545454546,
+     "false_pass": 0,
+     "live_bad": 19,
+     "false_fail": 1
+    },
+    "shrunk": {
+     "n": 22,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 21,
+     "false_fail": 0
+    }
+   }
+  },
+  "K10_all_clean": {
+   "live_trades": 987,
+   "pred_trades": 1003,
+   "match": 0.9676,
+   "extra": 0.0486,
+   "r_bias": -0.0128,
+   "r_bias_ci": [
+    -0.03282908801715125,
+    0.007262165761980438
+   ],
+   "level_bias_trade_weighted": -0.0137,
+   "setup_level_bias": -0.0443,
+   "setup_pearson": 0.9691,
+   "setup_spearman": 0.9729,
+   "setup_sign_agree": 0.9545,
+   "setup_n": 22,
+   "verdicts": {
+    "avg": {
+     "n": 22,
+     "agree": 0.9545454545454546,
+     "false_pass": 1,
+     "live_bad": 16,
+     "false_fail": 0
+    },
+    "wob": {
+     "n": 22,
+     "agree": 0.9545454545454546,
+     "false_pass": 0,
+     "live_bad": 19,
+     "false_fail": 1
+    },
+    "shrunk": {
+     "n": 22,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 21,
+     "false_fail": 0
+    }
+   }
+  },
+  "K10_holdout": {
+   "live_trades": 750,
+   "pred_trades": 789,
+   "match": 0.9707,
+   "extra": 0.0813,
+   "r_bias": -0.0161,
+   "r_bias_ci": [
+    -0.038641340753169384,
+    0.006378583693308185
+   ],
+   "level_bias_trade_weighted": 0.0155,
+   "setup_level_bias": 0.0099,
+   "setup_pearson": 0.9506,
+   "setup_spearman": 0.9762,
+   "setup_sign_agree": 1.0,
+   "setup_n": 8,
+   "verdicts": {
+    "avg": {
+     "n": 7,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 5,
+     "false_fail": 0
+    },
+    "wob": {
+     "n": 7,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 7,
+     "false_fail": 0
+    },
+    "shrunk": {
+     "n": 7,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 7,
+     "false_fail": 0
+    }
+   }
+  },
+  "K10_holdout_clean": {
+   "live_trades": 280,
+   "pred_trades": 280,
+   "match": 0.9893,
+   "extra": 0.0107,
+   "r_bias": -0.0261,
+   "r_bias_ci": [
+    -0.04974428918831669,
+    -0.0023788628792962875
+   ],
+   "level_bias_trade_weighted": -0.0193,
+   "setup_level_bias": -0.0493,
+   "setup_pearson": 0.9855,
+   "setup_spearman": 0.9643,
+   "setup_sign_agree": 1.0,
+   "setup_n": 7,
+   "verdicts": {
+    "avg": {
+     "n": 7,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 5,
+     "false_fail": 0
+    },
+    "wob": {
+     "n": 7,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 7,
+     "false_fail": 0
+    },
+    "shrunk": {
+     "n": 7,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 7,
+     "false_fail": 0
+    }
+   }
+  },
+  "K4_prereg_ablation_days_A0_holdout": {
+   "live_trades": 309,
+   "pred_trades": 322,
+   "match": 0.9968,
+   "extra": 0.0453,
+   "r_bias": -0.0233,
+   "r_bias_ci": [
+    -0.05213235790259928,
+    0.005548699673562099
+   ],
+   "level_bias_trade_weighted": -0.0004,
+   "setup_level_bias": -0.0038,
+   "setup_pearson": 0.9866,
+   "setup_spearman": 0.9643,
+   "setup_sign_agree": 1.0,
+   "setup_n": 7
+  },
+  "K4_A0_all": {
+   "live_trades": 959,
+   "pred_trades": 972,
+   "match": 0.9917,
+   "extra": 0.0219,
+   "r_bias": -0.0104,
+   "r_bias_ci": [
+    -0.026146436810579154,
+    0.005292783210255747
+   ],
+   "level_bias_trade_weighted": 0.0031,
+   "setup_level_bias": 0.0096,
+   "setup_pearson": 0.987,
+   "setup_spearman": 0.9669,
+   "setup_sign_agree": 1.0,
+   "setup_n": 20
+  },
+  "K2_6more_all": {
+   "live_trades": 1637,
+   "pred_trades": 1767,
+   "match": 0.9322,
+   "extra": 0.1472,
+   "r_bias": -0.0103,
+   "r_bias_ci": [
+    -0.027653424514298974,
+    0.006988055310820106
+   ],
+   "level_bias_trade_weighted": 0.0207,
+   "setup_level_bias": -0.0285,
+   "setup_pearson": 0.8727,
+   "setup_spearman": 0.8792,
+   "setup_sign_agree": 0.7727,
+   "setup_n": 22,
+   "verdicts": {
+    "avg": {
+     "n": 21,
+     "agree": 0.7619047619047619,
+     "false_pass": 1,
+     "live_bad": 15,
+     "false_fail": 4
+    },
+    "wob": {
+     "n": 21,
+     "agree": 0.9523809523809523,
+     "false_pass": 0,
+     "live_bad": 18,
+     "false_fail": 1
+    },
+    "shrunk": {
+     "n": 21,
+     "agree": 1.0,
+     "false_pass": 0,
+     "live_bad": 20,
+     "false_fail": 0
+    }
+   }
+  },
+  "R2_fastsig_same10days_all": {
+   "live_trades": 2596,
+   "match": 0.9268104776579353,
+   "extra": 0.09745762711864407,
+   "r_bias": -0.00883089000589578,
+   "level_bias_trade_weighted": 0.0010461107379873824,
+   "setup_level_bias": -0.026684829089973116,
+   "setup_pearson": 0.8461453291699632,
+   "setup_sign_agree": 1.0,
+   "setup_n": 24
+  },
+  "R2_fastsig_same10days_holdout": {
+   "live_trades": 750,
+   "match": 0.96,
+   "extra": 0.072,
+   "r_bias": -0.011726463583096633,
+   "level_bias_trade_weighted": 0.0070719595274842395,
+   "setup_level_bias": -0.012238919710426649,
+   "setup_pearson": 0.7301041329984266,
+   "setup_sign_agree": 1.0,
+   "setup_n": 8
+  }
+ },
+ "ablation_4days_all_all": {
+  "A0": {
+   "live_trades": 959,
+   "pred_trades": 972,
+   "match": 0.9917,
+   "extra": 0.0219,
+   "r_bias": -0.0104,
+   "r_bias_ci": [
+    -0.026146436810579154,
+    0.005292783210255747
+   ],
+   "level_bias_trade_weighted": 0.0031,
+   "setup_level_bias": 0.0096,
+   "setup_pearson": 0.987,
+   "setup_spearman": 0.9669,
+   "setup_sign_agree": 1.0,
+   "setup_n": 20
+  },
+  "A2": {
+   "live_trades": 959,
+   "pred_trades": 956,
+   "match": 0.9718,
+   "extra": 0.025,
+   "r_bias": -0.0109,
+   "r_bias_ci": [
+    -0.024515357915391344,
+    0.0026571688255584563
+   ],
+   "level_bias_trade_weighted": 0.007,
+   "setup_level_bias": 0.0108,
+   "setup_pearson": 0.9811,
+   "setup_spearman": 0.9489,
+   "setup_sign_agree": 1.0,
+   "setup_n": 20
+  },
+  "A3": {
+   "live_trades": 959,
+   "pred_trades": 1062,
+   "match": 0.8749,
+   "extra": 0.2325,
+   "r_bias": -0.0101,
+   "r_bias_ci": [
+    -0.022748030283209552,
+    0.0025576533003391633
+   ],
+   "level_bias_trade_weighted": -0.024,
+   "setup_level_bias": -0.0039,
+   "setup_pearson": 0.9202,
+   "setup_spearman": 0.8932,
+   "setup_sign_agree": 0.9,
+   "setup_n": 20
+  },
+  "A5": {
+   "live_trades": 959,
+   "pred_trades": 757,
+   "match": 0.7675,
+   "extra": 0.0219,
+   "r_bias": -0.0043,
+   "r_bias_ci": [
+    -0.018497822951175226,
+    0.009823590279420197
+   ],
+   "level_bias_trade_weighted": 0.0288,
+   "setup_level_bias": -0.0073,
+   "setup_pearson": 0.9646,
+   "setup_spearman": 0.9654,
+   "setup_sign_agree": 0.95,
+   "setup_n": 20
+  }
+ },
+ "ablation_3days": {
+  "A0": {
+   "score": {
+    "live_trades": 612,
+    "pred_trades": 627,
+    "match": 0.9951,
+    "extra": 0.0294,
+    "r_bias": -0.0073,
+    "r_bias_ci": [
+     -0.032859034496934496,
+     0.018162461565327748
+    ],
+    "level_bias_trade_weighted": 0.0091,
+    "setup_level_bias": 0.0,
+    "setup_pearson": 0.987,
+    "setup_spearman": 0.9681,
+    "setup_sign_agree": 0.9412,
+    "setup_n": 17,
+    "verdicts": {
+     "avg": {
+      "n": 16,
+      "agree": 0.9375,
+      "false_pass": 0,
+      "live_bad": 9,
+      "false_fail": 1
+     },
+     "wob": {
+      "n": 16,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 14,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 16,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 15,
+      "false_fail": 0
+     }
+    }
+   },
+   "vs_A0": null
+  },
+  "A1": {
+   "score": {
+    "live_trades": 612,
+    "pred_trades": 627,
+    "match": 0.9951,
+    "extra": 0.0294,
+    "r_bias": -0.0073,
+    "r_bias_ci": [
+     -0.032859034496934496,
+     0.018162461565327748
+    ],
+    "level_bias_trade_weighted": 0.0091,
+    "setup_level_bias": 0.0,
+    "setup_pearson": 0.987,
+    "setup_spearman": 0.9681,
+    "setup_sign_agree": 0.9412,
+    "setup_n": 17,
+    "verdicts": {
+     "avg": {
+      "n": 16,
+      "agree": 0.9375,
+      "false_pass": 0,
+      "live_bad": 9,
+      "false_fail": 1
+     },
+     "wob": {
+      "n": 16,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 14,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 16,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 15,
+      "false_fail": 0
+     }
+    }
+   },
+   "vs_A0": {
+    "A0_trades": 627,
+    "variant_trades": 627,
+    "matched": 627,
+    "match": 1.0,
+    "extra": 0.0,
+    "mean_r_A0": 0.01570053758843001,
+    "mean_r_variant": 0.01570053758843001
+   }
+  },
+  "A2": {
+   "score": {
+    "live_trades": 612,
+    "pred_trades": 610,
+    "match": 0.9624,
+    "extra": 0.0343,
+    "r_bias": -0.0079,
+    "r_bias_ci": [
+     -0.029964584214915137,
+     0.014174395563913483
+    ],
+    "level_bias_trade_weighted": 0.0152,
+    "setup_level_bias": 0.0045,
+    "setup_pearson": 0.9509,
+    "setup_spearman": 0.8995,
+    "setup_sign_agree": 0.8824,
+    "setup_n": 17,
+    "verdicts": {
+     "avg": {
+      "n": 15,
+      "agree": 0.8666666666666667,
+      "false_pass": 1,
+      "live_bad": 9,
+      "false_fail": 1
+     },
+     "wob": {
+      "n": 15,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 14,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 15,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 14,
+      "false_fail": 0
+     }
+    }
+   },
+   "vs_A0": {
+    "A0_trades": 627,
+    "variant_trades": 610,
+    "matched": 606,
+    "match": 0.9665071770334929,
+    "extra": 0.006379585326953748,
+    "mean_r_A0": 0.01570053758843001,
+    "mean_r_variant": 0.021856810424892348
+   }
+  },
+  "A3": {
+   "score": {
+    "live_trades": 612,
+    "pred_trades": 656,
+    "match": 0.8627,
+    "extra": 0.2092,
+    "r_bias": -0.0065,
+    "r_bias_ci": [
+     -0.02625880299227677,
+     0.013297280947208463
+    ],
+    "level_bias_trade_weighted": -0.029,
+    "setup_level_bias": -0.0191,
+    "setup_pearson": 0.8811,
+    "setup_spearman": 0.8382,
+    "setup_sign_agree": 0.8824,
+    "setup_n": 17,
+    "verdicts": {
+     "avg": {
+      "n": 16,
+      "agree": 0.875,
+      "false_pass": 1,
+      "live_bad": 9,
+      "false_fail": 1
+     },
+     "wob": {
+      "n": 16,
+      "agree": 0.9375,
+      "false_pass": 0,
+      "live_bad": 14,
+      "false_fail": 1
+     },
+     "shrunk": {
+      "n": 16,
+      "agree": 0.9375,
+      "false_pass": 0,
+      "live_bad": 15,
+      "false_fail": 1
+     }
+    }
+   },
+   "vs_A0": {
+    "A0_trades": 627,
+    "variant_trades": 656,
+    "matched": 544,
+    "match": 0.8676236044657097,
+    "extra": 0.17862838915470494,
+    "mean_r_A0": 0.01570053758843001,
+    "mean_r_variant": -0.02232569719071677
+   }
+  },
+  "A5": {
+   "score": {
+    "live_trades": 612,
+    "pred_trades": 547,
+    "match": 0.8644,
+    "extra": 0.0294,
+    "r_bias": -0.0033,
+    "r_bias_ci": [
+     -0.0240555629886134,
+     0.017451085949547935
+    ],
+    "level_bias_trade_weighted": 0.0083,
+    "setup_level_bias": -0.0184,
+    "setup_pearson": 0.963,
+    "setup_spearman": 0.9657,
+    "setup_sign_agree": 0.9412,
+    "setup_n": 17,
+    "verdicts": {
+     "avg": {
+      "n": 16,
+      "agree": 0.9375,
+      "false_pass": 0,
+      "live_bad": 9,
+      "false_fail": 1
+     },
+     "wob": {
+      "n": 16,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 14,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 16,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 15,
+      "false_fail": 0
+     }
+    }
+   },
+   "vs_A0": {
+    "A0_trades": 627,
+    "variant_trades": 547,
+    "matched": 547,
+    "match": 0.8724082934609251,
+    "extra": 0.0,
+    "mean_r_A0": 0.01570053758843001,
+    "mean_r_variant": 0.014940163610094523
+   }
+  },
+  "A4": {
+   "score": {
+    "live_trades": 612,
+    "pred_trades": 635,
+    "match": 0.9918,
+    "extra": 0.0458,
+    "r_bias": -0.0073,
+    "r_bias_ci": [
+     -0.03387087061643657,
+     0.0192313107898151
+    ],
+    "level_bias_trade_weighted": 0.0148,
+    "setup_level_bias": 0.0085,
+    "setup_pearson": 0.9909,
+    "setup_spearman": 0.9779,
+    "setup_sign_agree": 0.9412,
+    "setup_n": 17,
+    "verdicts": {
+     "avg": {
+      "n": 16,
+      "agree": 0.9375,
+      "false_pass": 1,
+      "live_bad": 9,
+      "false_fail": 0
+     },
+     "wob": {
+      "n": 16,
+      "agree": 1.0,
+      "false_pass": 0,
+      "live_bad": 14,
+      "false_fail": 0
+     },
+     "shrunk": {
+      "n": 16,
+      "agree": 0.9375,
+      "false_pass": 1,
+      "live_bad": 15,
+      "false_fail": 0
+     }
+    }
+   },
+   "vs_A0": null
+  }
+ },
+ "speed": {
+  "per_setup": [
+   {
+    "setup": "CWT05-flush-m05-v5-long",
+    "n": 24,
+    "wall_mean": 23.0,
+    "wall_p90": 31.6,
+    "cpu_mean": 8.5,
+    "min_per_60_sessions_wall": 23.0,
+    "min_per_60_sessions_cpu": 8.5
+   },
+   {
+    "setup": "CWT09-gapdn-vwaploss-g10-short",
+    "n": 24,
+    "wall_mean": 125.4,
+    "wall_p90": 158.2,
+    "cpu_mean": 103.3,
+    "min_per_60_sessions_wall": 125.4,
+    "min_per_60_sessions_cpu": 103.3
+   },
+   {
+    "setup": "CWT14-failbrk-orl-p10-long-WB5",
+    "n": 6,
+    "wall_mean": 22.4,
+    "wall_p90": 25.9,
+    "cpu_mean": 19.8,
+    "min_per_60_sessions_wall": 22.4,
+    "min_per_60_sessions_cpu": 19.8
+   },
+   {
+    "setup": "CWT14-failbrk-pdl-p10-lowvol-long-WB3",
+    "n": 6,
+    "wall_mean": 17.8,
+    "wall_p90": 23.7,
+    "cpu_mean": 14.6,
+    "min_per_60_sessions_wall": 17.8,
+    "min_per_60_sessions_cpu": 14.6
+   },
+   {
+    "setup": "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short",
+    "n": 24,
+    "wall_mean": 39.9,
+    "wall_p90": 64.1,
+    "cpu_mean": 15.2,
+    "min_per_60_sessions_wall": 39.9,
+    "min_per_60_sessions_cpu": 15.2
+   },
+   {
+    "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+    "n": 24,
+    "wall_mean": 27.3,
+    "wall_p90": 38.3,
+    "cpu_mean": 11.5,
+    "min_per_60_sessions_wall": 27.3,
+    "min_per_60_sessions_cpu": 11.5
+   },
+   {
+    "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+    "n": 19,
+    "wall_mean": 47.8,
+    "wall_p90": 75.7,
+    "cpu_mean": 24.5,
+    "min_per_60_sessions_wall": 47.8,
+    "min_per_60_sessions_cpu": 24.5
+   },
+   {
+    "setup": "L3-gap-slope-fromopen-FD",
+    "n": 24,
+    "wall_mean": 47.5,
+    "wall_p90": 104.9,
+    "cpu_mean": 21.6,
+    "min_per_60_sessions_wall": 47.5,
+    "min_per_60_sessions_cpu": 21.6
+   },
+   {
+    "setup": "L3-gap-slope-lowdist-FD",
+    "n": 22,
+    "wall_mean": 31.8,
+    "wall_p90": 81.3,
+    "cpu_mean": 14.4,
+    "min_per_60_sessions_wall": 31.8,
+    "min_per_60_sessions_cpu": 14.4
+   },
+   {
+    "setup": "L3-gap-slope-rsi5hi-FD",
+    "n": 22,
+    "wall_mean": 29.8,
+    "wall_p90": 48.6,
+    "cpu_mean": 17.0,
+    "min_per_60_sessions_wall": 29.8,
+    "min_per_60_sessions_cpu": 17.0
+   },
+   {
+    "setup": "MF2-open-rsimidhi-flowsell-FD-WB3",
+    "n": 6,
+    "wall_mean": 4.2,
+    "wall_p90": 5.6,
+    "cpu_mean": 2.5,
+    "min_per_60_sessions_wall": 4.2,
+    "min_per_60_sessions_cpu": 2.5
+   },
+   {
+    "setup": "MF3-open-flowsell-rsi5hi",
+    "n": 24,
+    "wall_mean": 8.6,
+    "wall_p90": 13.5,
+    "cpu_mean": 2.6,
+    "min_per_60_sessions_wall": 8.6,
+    "min_per_60_sessions_cpu": 2.6
+   },
+   {
+    "setup": "MF4-h40-open-flowsell",
+    "n": 24,
+    "wall_mean": 9.0,
+    "wall_p90": 12.9,
+    "cpu_mean": 3.0,
+    "min_per_60_sessions_wall": 9.0,
+    "min_per_60_sessions_cpu": 3.0
+   },
+   {
+    "setup": "NM-AR-AM-gapdown-capitulation-long",
+    "n": 24,
+    "wall_mean": 19.1,
+    "wall_p90": 31.8,
+    "cpu_mean": 8.0,
+    "min_per_60_sessions_wall": 19.1,
+    "min_per_60_sessions_cpu": 8.0
+   },
+   {
+    "setup": "NS4-pm-vwap-reclaim-oversold-short",
+    "n": 24,
+    "wall_mean": 6.1,
+    "wall_p90": 12.9,
+    "cpu_mean": 2.0,
+    "min_per_60_sessions_wall": 6.1,
+    "min_per_60_sessions_cpu": 2.0
+   },
+   {
+    "setup": "NS5-sma50-flush-oversold-long",
+    "n": 24,
+    "wall_mean": 5.5,
+    "wall_p90": 11.0,
+    "cpu_mean": 2.0,
+    "min_per_60_sessions_wall": 5.5,
+    "min_per_60_sessions_cpu": 2.0
+   },
+   {
+    "setup": "RW1-gapdn-bounce-flowsell-short-FD",
+    "n": 22,
+    "wall_mean": 8.6,
+    "wall_p90": 11.9,
+    "cpu_mean": 3.1,
+    "min_per_60_sessions_wall": 8.6,
+    "min_per_60_sessions_cpu": 3.1
+   },
+   {
+    "setup": "RW3-gapdn-rsi5pop-flowsell-short-FD",
+    "n": 24,
+    "wall_mean": 9.3,
+    "wall_p90": 14.7,
+    "cpu_mean": 3.4,
+    "min_per_60_sessions_wall": 9.3,
+    "min_per_60_sessions_cpu": 3.4
+   },
+   {
+    "setup": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
+    "n": 24,
+    "wall_mean": 7.3,
+    "wall_p90": 12.9,
+    "cpu_mean": 2.6,
+    "min_per_60_sessions_wall": 7.3,
+    "min_per_60_sessions_cpu": 2.6
+   },
+   {
+    "setup": "RW6-ns2-up3-short-FD",
+    "n": 24,
+    "wall_mean": 13.4,
+    "wall_p90": 22.5,
+    "cpu_mean": 4.3,
+    "min_per_60_sessions_wall": 13.4,
+    "min_per_60_sessions_cpu": 4.3
+   },
+   {
+    "setup": "RW7-gapdn-bounce-early-short-FD",
+    "n": 24,
+    "wall_mean": 22.7,
+    "wall_p90": 33.3,
+    "cpu_mean": 9.5,
+    "min_per_60_sessions_wall": 22.7,
+    "min_per_60_sessions_cpu": 9.5
+   },
+   {
+    "setup": "ST4-emadn-long-am-t1s05-FD",
+    "n": 24,
+    "wall_mean": 7.8,
+    "wall_p90": 14.9,
+    "cpu_mean": 2.6,
+    "min_per_60_sessions_wall": 7.8,
+    "min_per_60_sessions_cpu": 2.6
+   },
+   {
+    "setup": "ST7-rsi50dn-long-pm-t1s1-FD",
+    "n": 24,
+    "wall_mean": 6.1,
+    "wall_p90": 9.7,
+    "cpu_mean": 2.2,
+    "min_per_60_sessions_wall": 6.1,
+    "min_per_60_sessions_cpu": 2.2
+   },
+   {
+    "setup": "ULT-05-withgap-cont-long",
+    "n": 5,
+    "wall_mean": 26.5,
+    "wall_p90": 33.8,
+    "cpu_mean": 23.1,
+    "min_per_60_sessions_wall": 26.5,
+    "min_per_60_sessions_cpu": 23.1
+   }
+  ],
+  "all_tasks": {
+   "n": 492,
+   "wall_mean": 24.2,
+   "wall_median": 13.0,
+   "cpu_mean": 13.0
+  },
+  "frame_store_build_s": {
+   "n": 24,
+   "mean": 118.9,
+   "min": 40,
+   "max": 233
+  },
+  "priors_build_s": {
+   "n": 15,
+   "mean": 220.1,
+   "min": 118,
+   "max": 408
+  },
+  "cwt09_1M_store_11-18": {
+   "store_build_s": 327,
+   "store_mb": 52.7,
+   "rows": 314530,
+   "cwt09_wall_s": 48.1,
+   "cwt09_cpu_s": 25.5,
+   "r2_20M_store_wall_s": 115
+  },
+  "note": "walls measured on a 4-core box shared with other agents (load average 7-25); cpu = worker CPU-s. 'min per 60 sessions' = seconds per setup-session (x60/60)."
+ }
+}

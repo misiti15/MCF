@@ -1,0 +1,34 @@
+{
+ "seed": 20261222,
+ "draw": 2103,
+ "rule": "random 8 of 24, accepted when: 3 long, 3 with avg R>0, no family with more than half its members in hold-out, hold-out share of replay-window trades 25-40%, of all trades >= 20%. First accepted draw.",
+ "calibration": [
+  "RW7-gapdn-bounce-early-short-FD",
+  "L3-gap-slope-fromopen-FD",
+  "RW3-gapdn-rsi5pop-flowsell-short-FD",
+  "L3-gap-slope-rsi5hi-FD",
+  "MF3-open-flowsell-rsi5hi",
+  "MF4-h40-open-flowsell",
+  "NM-AR-AM-gapdown-capitulation-long",
+  "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short",
+  "CWT14-failbrk-pdl-p10-lowvol-long-WB3",
+  "ST7-rsi50dn-long-pm-t1s1-FD",
+  "ULT-05-withgap-cont-long",
+  "NS5-sma50-flush-oversold-long",
+  "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+  "CWT09-gapdn-vwaploss-g10-short",
+  "CWT05-flush-m05-v5-long",
+  "RW6-ns2-up3-short-FD"
+ ],
+ "holdout": [
+  "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
+  "RW1-gapdn-bounce-flowsell-short-FD",
+  "ST4-emadn-long-am-t1s05-FD",
+  "CWT14-failbrk-orl-p10-long-WB5",
+  "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+  "NS4-pm-vwap-reclaim-oversold-short",
+  "MF2-open-rsimidhi-flowsell-FD-WB3",
+  "L3-gap-slope-lowdist-FD"
+ ],
+ "note": "Nobody may tune, fit or select on the hold-out setups. Score hold-out once per method, after its PREREG."
+}

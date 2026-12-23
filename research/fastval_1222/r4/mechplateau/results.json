@@ -1,0 +1,1720 @@
+{
+ "note": "Educational only - not financial advice. Forward test on LATER Live lots (D+1..12-21), LR8. Kill / admission uses are rule-26 guardrail + testing-admission items: owner's yes first.",
+ "selection": {
+  "rows": 287,
+  "base_T1": 0.13937282229965156,
+  "kappa": {
+   "i": 0.25,
+   "i0": 0.25,
+   "ii": 2.0,
+   "iii": 1.0,
+   "iiiL": 1.0,
+   "iiiT": 1.0,
+   "iv": 0.25,
+   "v": 1.0
+  },
+  "brier_by_kappa": {
+   "i": {
+    "0.25": 0.19235502303365248,
+    "0.5": 0.1960190390912359,
+    "1.0": 0.2161374766579292,
+    "2.0": 0.24537638693782224
+   },
+   "i0": {
+    "0.25": 0.21346766123787383,
+    "0.5": 0.22715344758639952,
+    "1.0": 0.24357244435287323,
+    "2.0": 0.25809934020685155
+   },
+   "ii": {
+    "0.25": 0.12719868122850914,
+    "0.5": 0.12384272957101723,
+    "1.0": 0.12051580860853249,
+    "2.0": 0.1190944483211113
+   },
+   "iii": {
+    "0.25": 0.1910229788380256,
+    "0.5": 0.1647918026213508,
+    "1.0": 0.15305603886687102,
+    "2.0": 0.16072581693049626
+   },
+   "iiiL": {
+    "0.25": 0.19108135202944293,
+    "0.5": 0.16488129724822842,
+    "1.0": 0.15317663501512035,
+    "2.0": 0.160890435948618
+   },
+   "iiiT": {
+    "0.25": 0.16758173927143452,
+    "0.5": 0.1452376393744617,
+    "1.0": 0.1430295338589635,
+    "2.0": 0.14892336843795573
+   },
+   "iv": {
+    "0.25": 0.1275955951516416,
+    "0.5": 0.12904956082673116,
+    "1.0": 0.1315982490437574,
+    "2.0": 0.13335260053536413
+   },
+   "v": {
+    "0.25": 0.19289386436068437,
+    "0.5": 0.1680293881956555,
+    "1.0": 0.15810341336147898,
+    "2.0": 0.1681115776886616
+   }
+  }
+ },
+ "table": "forward_table.csv",
+ "pass_test": {
+  "population": "POP-P scored, stacked k, T1",
+  "rows": 45,
+  "positives": 9,
+  "auc_v": 0.6635802469135802,
+  "auc_i": 0.5354938271604939,
+  "fp_v": 0.19444444444444445,
+  "fp_i": 0.16666666666666666,
+  "day_boot": {
+   "i0": {
+    "mean": 0.01974039461478408,
+    "lo": -0.15005555555555558,
+    "hi": 0.25,
+    "n_draws": 959
+   },
+   "ii": {
+    "mean": -0.10341336105743844,
+    "lo": -0.5,
+    "hi": 0.41838383838383825,
+    "n_draws": 959
+   },
+   "iii": {
+    "mean": 0.0068012998912542815,
+    "lo": -0.26420376121463074,
+    "hi": 0.3422619047619046,
+    "n_draws": 959
+   },
+   "iiiL": {
+    "mean": 0.00421643305283713,
+    "lo": -0.2623188405797101,
+    "hi": 0.3358403361344537,
+    "n_draws": 959
+   },
+   "iiiT": {
+    "mean": 0.06743221774057967,
+    "lo": -0.2857142857142857,
+    "hi": 0.5,
+    "n_draws": 959
+   },
+   "iv": {
+    "mean": 0.07678624151299328,
+    "lo": -0.35035714285714287,
+    "hi": 0.5,
+    "n_draws": 959
+   },
+   "v": {
+    "mean": 0.05984323326424299,
+    "lo": -0.3333333333333333,
+    "hi": 0.4202499999999998,
+    "n_draws": 959
+   }
+  },
+  "setup_boot": {
+   "i0": {
+    "mean": 0.11363559280415285,
+    "lo": 0.03692764037433155,
+    "hi": 0.1964368386243387,
+    "n_draws": 1000
+   },
+   "ii": {
+    "mean": -0.07671517906474264,
+    "lo": -0.31159749423963123,
+    "hi": 0.1429041353383458,
+    "n_draws": 1000
+   },
+   "iii": {
+    "mean": 0.01700141824111276,
+    "lo": -0.2467523773773774,
+    "hi": 0.24852272727272723,
+    "n_draws": 1000
+   },
+   "iiiL": {
+    "mean": 0.013620544584373527,
+    "lo": -0.2467523773773774,
+    "hi": 0.24306024774774776,
+    "n_draws": 1000
+   },
+   "iiiT": {
+    "mean": 0.03857342832734601,
+    "lo": -0.2949107142857143,
+    "hi": 0.36326388888888866,
+    "n_draws": 1000
+   },
+   "iv": {
+    "mean": 0.14092356043182397,
+    "lo": -0.17949346405228755,
+    "hi": 0.472263356562137,
+    "n_draws": 1000
+   },
+   "v": {
+    "mean": 0.13132583029217768,
+    "lo": -0.19050831980519478,
+    "hi": 0.44049369747899164,
+    "n_draws": 1000
+   }
+  },
+  "PASS": false
+ },
+ "secondary_iii_vs_i_popM": {
+  "rows": 228,
+  "positives": 34,
+  "auc_iii": 0.5134172225591267,
+  "auc_i": 0.5136446331109763,
+  "day_boot": {
+   "iii": {
+    "mean": -0.025660526299328815,
+    "lo": -0.17932643801197862,
+    "hi": 0.11363582936405366,
+    "n_draws": 1000
+   },
+   "iiiL": {
+    "mean": -0.02564184695618655,
+    "lo": -0.17992483293879588,
+    "hi": 0.11375797302044859,
+    "n_draws": 1000
+   },
+   "iiiT": {
+    "mean": -0.0074982681802118105,
+    "lo": -0.16013745445730743,
+    "hi": 0.13169363959172745,
+    "n_draws": 1000
+   },
+   "ii": {
+    "mean": 0.020600406952575003,
+    "lo": -0.11611054814231067,
+    "hi": 0.15538200498132004,
+    "n_draws": 1000
+   }
+  }
+ },
+ "funnel": [
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "kill everything",
+   "thr": null,
+   "admitted_not": 33,
+   "R_freed": 106.21200376030117,
+   "slots_freed": 154,
+   "winners_missed": 5,
+   "precision": 0.8484848484848485
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "v",
+   "thr": -0.05,
+   "admitted_not": 21,
+   "R_freed": 125.50009904509122,
+   "slots_freed": 105,
+   "winners_missed": 3,
+   "precision": 0.8571428571428571,
+   "winners_list": [
+    {
+     "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "later_avg": 0.345,
+     "later_wo": 0.161,
+     "best_share": 0.75,
+     "day_t": 1.68
+    },
+    {
+     "setup": "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short",
+     "later_avg": 0.107,
+     "later_wo": 0.008,
+     "best_share": 0.94,
+     "day_t": 0.47
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "v",
+   "thr": -0.1,
+   "admitted_not": 18,
+   "R_freed": 159.72932265361894,
+   "slots_freed": 92,
+   "winners_missed": 1,
+   "precision": 0.9444444444444444,
+   "winners_list": [
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "v",
+   "thr": -0.15,
+   "admitted_not": 15,
+   "R_freed": 139.76723528580433,
+   "slots_freed": 78,
+   "winners_missed": 1,
+   "precision": 0.9333333333333333,
+   "winners_list": [
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "iii",
+   "thr": -0.05,
+   "admitted_not": 32,
+   "R_freed": 106.10095804431792,
+   "slots_freed": 151,
+   "winners_missed": 5,
+   "precision": 0.84375,
+   "winners_list": [
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "later_avg": 0.345,
+     "later_wo": 0.161,
+     "best_share": 0.75,
+     "day_t": 1.68
+    },
+    {
+     "setup": "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short",
+     "later_avg": 0.107,
+     "later_wo": 0.008,
+     "best_share": 0.94,
+     "day_t": 0.47
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "iii",
+   "thr": -0.1,
+   "admitted_not": 27,
+   "R_freed": 69.91865236176012,
+   "slots_freed": 131,
+   "winners_missed": 5,
+   "precision": 0.8148148148148148,
+   "winners_list": [
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "later_avg": 0.345,
+     "later_wo": 0.161,
+     "best_share": 0.75,
+     "day_t": 1.68
+    },
+    {
+     "setup": "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short",
+     "later_avg": 0.107,
+     "later_wo": 0.008,
+     "best_share": 0.94,
+     "day_t": 0.47
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "iii",
+   "thr": -0.15,
+   "admitted_not": 17,
+   "R_freed": 84.39180348029103,
+   "slots_freed": 91,
+   "winners_missed": 2,
+   "precision": 0.8823529411764706,
+   "winners_list": [
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "iv",
+   "thr": -0.05,
+   "admitted_not": 13,
+   "R_freed": 38.80069246346169,
+   "slots_freed": 57,
+   "winners_missed": 2,
+   "precision": 0.8461538461538461,
+   "winners_list": [
+    {
+     "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "later_avg": 0.345,
+     "later_wo": 0.161,
+     "best_share": 0.75,
+     "day_t": 1.68
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "iv",
+   "thr": -0.1,
+   "admitted_not": 10,
+   "R_freed": 59.583045187651976,
+   "slots_freed": 44,
+   "winners_missed": 1,
+   "precision": 0.9,
+   "winners_list": [
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "iv",
+   "thr": -0.15,
+   "admitted_not": 9,
+   "R_freed": 18.4873019298208,
+   "slots_freed": 38,
+   "winners_missed": 1,
+   "precision": 0.8888888888888888,
+   "winners_list": [
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "ii",
+   "thr": -0.05,
+   "admitted_not": 13,
+   "R_freed": 110.17850373298157,
+   "slots_freed": 71,
+   "winners_missed": 2,
+   "precision": 0.8461538461538461,
+   "winners_list": [
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "ii",
+   "thr": -0.1,
+   "admitted_not": 11,
+   "R_freed": 107.60535234131656,
+   "slots_freed": 58,
+   "winners_missed": 2,
+   "precision": 0.8181818181818182,
+   "winners_list": [
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    }
+   ]
+  },
+  {
+   "screen": "POP-P k=0 (all judged)",
+   "predictor": "ii",
+   "thr": -0.15,
+   "admitted_not": 9,
+   "R_freed": 107.86187587636978,
+   "slots_freed": 49,
+   "winners_missed": 1,
+   "precision": 0.8888888888888888,
+   "winners_list": [
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "kill everything",
+   "thr": null,
+   "admitted_not": 161,
+   "R_freed": 2421.485905626762,
+   "slots_freed": 1713,
+   "winners_missed": 23,
+   "precision": 0.8571428571428571
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iii",
+   "thr": -0.05,
+   "admitted_not": 139,
+   "R_freed": 1574.4913368651062,
+   "slots_freed": 1419,
+   "winners_missed": 19,
+   "precision": 0.8633093525179856,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+     "later_avg": 0.052,
+     "later_wo": 0.019,
+     "best_share": 0.66,
+     "day_t": 0.28
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "later_avg": 0.108,
+     "later_wo": 0.06,
+     "best_share": 0.5,
+     "day_t": 1.39
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+     "later_avg": 0.221,
+     "later_wo": 0.009,
+     "best_share": 0.97,
+     "day_t": 0.7
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "later_avg": 0.345,
+     "later_wo": 0.161,
+     "best_share": 0.75,
+     "day_t": 1.68
+    },
+    {
+     "setup": "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short",
+     "later_avg": 0.107,
+     "later_wo": 0.008,
+     "best_share": 0.94,
+     "day_t": 0.47
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    },
+    {
+     "setup": "ULT-HV1-etf-late-pop-fade-short-X",
+     "later_avg": 0.188,
+     "later_wo": 0.119,
+     "best_share": 0.61,
+     "day_t": 1.29
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iii",
+   "thr": -0.1,
+   "admitted_not": 133,
+   "R_freed": 1538.0214538277605,
+   "slots_freed": 1396,
+   "winners_missed": 19,
+   "precision": 0.8571428571428571,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+     "later_avg": 0.052,
+     "later_wo": 0.019,
+     "best_share": 0.66,
+     "day_t": 0.28
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "later_avg": 0.108,
+     "later_wo": 0.06,
+     "best_share": 0.5,
+     "day_t": 1.39
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+     "later_avg": 0.221,
+     "later_wo": 0.009,
+     "best_share": 0.97,
+     "day_t": 0.7
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "later_avg": 0.345,
+     "later_wo": 0.161,
+     "best_share": 0.75,
+     "day_t": 1.68
+    },
+    {
+     "setup": "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short",
+     "later_avg": 0.107,
+     "later_wo": 0.008,
+     "best_share": 0.94,
+     "day_t": 0.47
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    },
+    {
+     "setup": "ULT-HV1-etf-late-pop-fade-short-X",
+     "later_avg": 0.188,
+     "later_wo": 0.119,
+     "best_share": 0.61,
+     "day_t": 1.29
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iii",
+   "thr": -0.15,
+   "admitted_not": 85,
+   "R_freed": 1006.5955207000526,
+   "slots_freed": 834,
+   "winners_missed": 12,
+   "precision": 0.8588235294117647,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iiiL",
+   "thr": -0.05,
+   "admitted_not": 139,
+   "R_freed": 1574.4913368651062,
+   "slots_freed": 1419,
+   "winners_missed": 19,
+   "precision": 0.8633093525179856,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+     "later_avg": 0.052,
+     "later_wo": 0.019,
+     "best_share": 0.66,
+     "day_t": 0.28
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "later_avg": 0.108,
+     "later_wo": 0.06,
+     "best_share": 0.5,
+     "day_t": 1.39
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+     "later_avg": 0.221,
+     "later_wo": 0.009,
+     "best_share": 0.97,
+     "day_t": 0.7
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "later_avg": 0.345,
+     "later_wo": 0.161,
+     "best_share": 0.75,
+     "day_t": 1.68
+    },
+    {
+     "setup": "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short",
+     "later_avg": 0.107,
+     "later_wo": 0.008,
+     "best_share": 0.94,
+     "day_t": 0.47
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    },
+    {
+     "setup": "ULT-HV1-etf-late-pop-fade-short-X",
+     "later_avg": 0.188,
+     "later_wo": 0.119,
+     "best_share": 0.61,
+     "day_t": 1.29
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iiiL",
+   "thr": -0.1,
+   "admitted_not": 133,
+   "R_freed": 1538.0214538277605,
+   "slots_freed": 1396,
+   "winners_missed": 19,
+   "precision": 0.8571428571428571,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+     "later_avg": 0.052,
+     "later_wo": 0.019,
+     "best_share": 0.66,
+     "day_t": 0.28
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "later_avg": 0.108,
+     "later_wo": 0.06,
+     "best_share": 0.5,
+     "day_t": 1.39
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+     "later_avg": 0.221,
+     "later_wo": 0.009,
+     "best_share": 0.97,
+     "day_t": 0.7
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+     "later_avg": 0.345,
+     "later_wo": 0.161,
+     "best_share": 0.75,
+     "day_t": 1.68
+    },
+    {
+     "setup": "GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short",
+     "later_avg": 0.107,
+     "later_wo": 0.008,
+     "best_share": 0.94,
+     "day_t": 0.47
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    },
+    {
+     "setup": "ULT-HV1-etf-late-pop-fade-short-X",
+     "later_avg": 0.188,
+     "later_wo": 0.119,
+     "best_share": 0.61,
+     "day_t": 1.29
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iiiL",
+   "thr": -0.15,
+   "admitted_not": 85,
+   "R_freed": 1006.5955207000526,
+   "slots_freed": 834,
+   "winners_missed": 12,
+   "precision": 0.8588235294117647,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iiiT",
+   "thr": -0.05,
+   "admitted_not": 137,
+   "R_freed": 1647.5055009934613,
+   "slots_freed": 1442,
+   "winners_missed": 18,
+   "precision": 0.8686131386861314,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+     "later_avg": 0.052,
+     "later_wo": 0.019,
+     "best_share": 0.66,
+     "day_t": 0.28
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4",
+     "later_avg": 0.217,
+     "later_wo": 0.147,
+     "best_share": 0.47,
+     "day_t": 1.47
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "later_avg": 0.108,
+     "later_wo": 0.06,
+     "best_share": 0.5,
+     "day_t": 1.39
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+     "later_avg": 0.221,
+     "later_wo": 0.009,
+     "best_share": 0.97,
+     "day_t": 0.7
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    },
+    {
+     "setup": "ULT-HV1-etf-late-pop-fade-short-X",
+     "later_avg": 0.188,
+     "later_wo": 0.119,
+     "best_share": 0.61,
+     "day_t": 1.29
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iiiT",
+   "thr": -0.1,
+   "admitted_not": 110,
+   "R_freed": 1234.9832486162654,
+   "slots_freed": 1107,
+   "winners_missed": 16,
+   "precision": 0.8545454545454545,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long",
+     "later_avg": 0.052,
+     "later_wo": 0.019,
+     "best_share": 0.66,
+     "day_t": 0.28
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+     "later_avg": 0.108,
+     "later_wo": 0.06,
+     "best_share": 0.5,
+     "day_t": 1.39
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+     "later_avg": 0.221,
+     "later_wo": 0.009,
+     "best_share": 0.97,
+     "day_t": 0.7
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    }
+   ]
+  },
+  {
+   "screen": "POP-M k=0 (all judged)",
+   "predictor": "iiiT",
+   "thr": -0.15,
+   "admitted_not": 81,
+   "R_freed": 806.993710326887,
+   "slots_freed": 777,
+   "winners_missed": 14,
+   "precision": 0.8271604938271605,
+   "winners_list": [
+    {
+     "setup": "ETFDISP-late-dip-hidisp-long",
+     "later_avg": 0.06,
+     "later_wo": 0.008,
+     "best_share": 0.88,
+     "day_t": 0.95
+    },
+    {
+     "setup": "GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long",
+     "later_avg": 0.205,
+     "later_wo": 0.008,
+     "best_share": 0.97,
+     "day_t": 0.41
+    },
+    {
+     "setup": "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "later_avg": 0.308,
+     "later_wo": 0.139,
+     "best_share": 0.61,
+     "day_t": 2.26
+    },
+    {
+     "setup": "GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short",
+     "later_avg": 0.209,
+     "later_wo": 0.145,
+     "best_share": 0.45,
+     "day_t": -0.2
+    },
+    {
+     "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+     "later_avg": 0.405,
+     "later_wo": 0.012,
+     "best_share": 0.98,
+     "day_t": 0.72
+    },
+    {
+     "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+     "later_avg": 0.72,
+     "later_wo": 0.346,
+     "best_share": 0.54,
+     "day_t": 0.65
+    },
+    {
+     "setup": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+     "later_avg": 0.285,
+     "later_wo": 0.026,
+     "best_share": 0.93,
+     "day_t": 0.98
+    },
+    {
+     "setup": "GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short",
+     "later_avg": 0.477,
+     "later_wo": 0.201,
+     "best_share": 0.66,
+     "day_t": 1.62
+    },
+    {
+     "setup": "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
+     "later_avg": 0.057,
+     "later_wo": 0.021,
+     "best_share": 0.68,
+     "day_t": -0.06
+    },
+    {
+     "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+     "later_avg": 0.221,
+     "later_wo": 0.009,
+     "best_share": 0.97,
+     "day_t": 0.7
+    },
+    {
+     "setup": "GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long",
+     "later_avg": 1.99,
+     "later_wo": 0.079,
+     "best_share": 0.99,
+     "day_t": 0.99
+    },
+    {
+     "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+     "later_avg": 0.245,
+     "later_wo": 0.303,
+     "best_share": 0.59,
+     "day_t": 1.78
+    },
+    {
+     "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+     "later_avg": 0.264,
+     "later_wo": 0.14,
+     "best_share": 0.69,
+     "day_t": 0.28
+    },
+    {
+     "setup": "LD7-ns1-idxturn-holdtr-long",
+     "later_avg": 0.135,
+     "later_wo": 0.049,
+     "best_share": 0.72,
+     "day_t": 1.32
+    }
+   ]
+  }
+ ],
+ "plateau_stats_vs_T1": {
+  "NB_MED": {
+   "auc": 0.6285714285714286,
+   "spearman_vs_later_avg": 0.2581188751847449
+  },
+  "NB_POS": {
+   "auc": 0.5357142857142857,
+   "spearman_vs_later_avg": 0.10412546750030369
+  },
+  "NB_SLOPE": {
+   "auc": 0.5214285714285715,
+   "spearman_vs_later_avg": -0.10795219551716446
+  },
+  "NB_CURV": {
+   "auc": 0.5714285714285714,
+   "spearman_vs_later_avg": 0.019751505804402332
+  },
+  "NB_RANK": {
+   "auc": 0.39285714285714285,
+   "spearman_vs_later_avg": 0.015525055716419933
+  },
+  "NB_ISO": {
+   "auc": 0.4714285714285714,
+   "spearman_vs_later_avg": -0.09638340824441188
+  },
+  "centre_avg": {
+   "auc": 0.5642857142857143,
+   "spearman_vs_later_avg": 0.18253115708895948
+  }
+ }
+}

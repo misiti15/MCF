@@ -1,0 +1,206 @@
+{
+ "Session replay (as-traded, calibrated)": {
+  "causes": [
+   {
+    "kind": "extra",
+    "why": "live never signalled (data / poll timing / universe)",
+    "n": 57,
+    "sum_r": -6.9657,
+    "avg_r": -0.1222,
+    "share_of_live": 0.0166
+   },
+   {
+    "kind": "extra",
+    "why": "live skipped: ARENA latch / halt",
+    "n": 214,
+    "sum_r": 9.7675,
+    "avg_r": 0.0456,
+    "share_of_live": 0.0622
+   },
+   {
+    "kind": "extra",
+    "why": "live skipped: ARENA slots / caps / burst",
+    "n": 15,
+    "sum_r": -4.2994,
+    "avg_r": -0.2866,
+    "share_of_live": 0.0044
+   },
+   {
+    "kind": "extra",
+    "why": "live skipped: shortability (ETB / split-tape)",
+    "n": 121,
+    "sum_r": -4.0337,
+    "avg_r": -0.0333,
+    "share_of_live": 0.0352
+   },
+   {
+    "kind": "extra",
+    "why": "live skipped: size / price limits",
+    "n": 2,
+    "sum_r": -0.137,
+    "avg_r": -0.0685,
+    "share_of_live": 0.0006
+   },
+   {
+    "kind": "extra",
+    "why": "live skipped: spread / quote at decision",
+    "n": 38,
+    "sum_r": 8.0989,
+    "avg_r": 0.2131,
+    "share_of_live": 0.011
+   },
+   {
+    "kind": "extra",
+    "why": "live submitted, no fill / other lot",
+    "n": 104,
+    "sum_r": -6.9183,
+    "avg_r": -0.0665,
+    "share_of_live": 0.0302
+   },
+   {
+    "kind": "extra",
+    "why": "timing: live signalled on another bar",
+    "n": 118,
+    "sum_r": -11.7965,
+    "avg_r": -0.1,
+    "share_of_live": 0.0343
+   },
+   {
+    "kind": "missing",
+    "why": "method entered, no lot / other bar",
+    "n": 40,
+    "sum_r": -8.8455,
+    "avg_r": -0.2211,
+    "share_of_live": 0.0116
+   },
+   {
+    "kind": "missing",
+    "why": "method never signalled (data / features / universe / poll)",
+    "n": 46,
+    "sum_r": -17.0746,
+    "avg_r": -0.3712,
+    "share_of_live": 0.0134
+   },
+   {
+    "kind": "missing",
+    "why": "method skipped: ARENA latch / halt",
+    "n": 13,
+    "sum_r": -6.0886,
+    "avg_r": -0.4684,
+    "share_of_live": 0.0038
+   },
+   {
+    "kind": "missing",
+    "why": "method skipped: ARENA slots / caps / burst",
+    "n": 35,
+    "sum_r": -11.8154,
+    "avg_r": -0.3376,
+    "share_of_live": 0.0102
+   },
+   {
+    "kind": "missing",
+    "why": "method skipped: shortability (ETB / split-tape)",
+    "n": 31,
+    "sum_r": -8.4177,
+    "avg_r": -0.2715,
+    "share_of_live": 0.009
+   },
+   {
+    "kind": "missing",
+    "why": "method skipped: spread / quote at decision",
+    "n": 15,
+    "sum_r": 7.5331,
+    "avg_r": 0.5022,
+    "share_of_live": 0.0044
+   },
+   {
+    "kind": "missing",
+    "why": "timing: method signalled on another bar",
+    "n": 156,
+    "sum_r": -23.0785,
+    "avg_r": -0.1479,
+    "share_of_live": 0.0454
+   }
+  ],
+  "matched_gap": {
+   "pairs": 3103,
+   "mean_gap": 0.02987459192783563,
+   "entry_fill_R": 0.013175835232202678,
+   "exit_reason_differs_share": 0.02255881405091842,
+   "gap_from_exit_reason_mismatch_R": 0.006353897312517314,
+   "gap_same_exit_reason_R": 0.02352069461531831,
+   "exit_mix": {
+    "flatten->flatten": 916,
+    "target->target": 867,
+    "stop->stop": 685,
+    "timestop->timestop": 565,
+    "flatten->target": 28,
+    "stop->flatten": 9,
+    "target->flatten": 9,
+    "timestop->flatten": 8
+   }
+  }
+ },
+ "Shadow (of_live, fills B)": {
+  "causes": [
+   {
+    "kind": "extra",
+    "why": "live skipped: ARENA latch / halt",
+    "n": 470,
+    "sum_r": 8.0576,
+    "avg_r": 0.0171,
+    "share_of_live": 0.1268
+   },
+   {
+    "kind": "extra",
+    "why": "live skipped: ARENA slots / caps / burst",
+    "n": 915,
+    "sum_r": -341.6779,
+    "avg_r": -0.3734,
+    "share_of_live": 0.2468
+   },
+   {
+    "kind": "extra",
+    "why": "live submitted, no fill / other lot",
+    "n": 240,
+    "sum_r": -51.1594,
+    "avg_r": -0.2132,
+    "share_of_live": 0.0647
+   },
+   {
+    "kind": "missing",
+    "why": "method skipped: ARENA latch / halt",
+    "n": 12,
+    "sum_r": -2.372,
+    "avg_r": -0.1977,
+    "share_of_live": 0.0032
+   },
+   {
+    "kind": "missing",
+    "why": "timing: method signalled on another bar",
+    "n": 240,
+    "sum_r": -38.5704,
+    "avg_r": -0.1607,
+    "share_of_live": 0.0647
+   }
+  ],
+  "matched_gap": {
+   "pairs": 3455,
+   "mean_gap": -0.04502713675875043,
+   "entry_fill_R": -0.05627650649602846,
+   "exit_reason_differs_share": 0.021418234442836415,
+   "gap_from_exit_reason_mismatch_R": -9.487944102572817e-05,
+   "gap_same_exit_reason_R": -0.0449322573177247,
+   "exit_mix": {
+    "flatten->flatten": 1029,
+    "target->target": 973,
+    "stop->stop": 777,
+    "timestop->timestop": 602,
+    "target->flatten": 39,
+    "flatten->target": 15,
+    "stop->flatten": 11,
+    "stop->target": 5
+   }
+  }
+ }
+}
