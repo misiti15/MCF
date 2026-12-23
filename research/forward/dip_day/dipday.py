@@ -87,7 +87,20 @@ def day_type(a: np.ndarray | None) -> dict:
     return dict(out, day_type="OTHER", status="ok (drop_no_rebound)")
 
 
+_FETCHED = False
+
+
+def _fetch_data_branches() -> None:
+    """Refresh origin/<state branch> refs once per run (FWD-LOG-UNDERCOUNT 12-23: stale refs under-counted trades)."""
+    global _FETCHED
+    if not _FETCHED:
+        subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", *[f"{b}:refs/remotes/origin/{b}" for b in BRANCHES.values()]],
+                       capture_output=True)
+        _FETCHED = True
+
+
 def trades(day: str, dtype: str) -> list[dict]:
+    _fetch_data_branches()
     out = []
     for acct, br in BRANCHES.items():
         fd, p = tempfile.mkstemp(suffix=".db")
