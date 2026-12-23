@@ -15,7 +15,7 @@ Status: `open` / `claimed <id>` / `done <folder> — verdict` / `dup <folder>`
 
 | # | Topic | Status |
 |---|---|---|
-| A1 | Live-information yield: which accounts / setup families turn seat-sessions into active days fastest; can seat placement (account, family mix) raise active days per seat without crowding? (accel_1222 found live info is the bottleneck: 58% of seat-sessions are silent) | claimed 2026-12-23-10 |
+| A1 | Live-information yield: which accounts / setup families turn seat-sessions into active days fastest; can seat placement (account, family mix) raise active days per seat without crowding? (accel_1222 found live info is the bottleneck: 58% of seat-sessions are silent) | done 2026-12-23-A-live-info-yield — FAIL: account placement can add at most ~1.5% active days (83% of silent setup-days have no signal at all); busy-family seats mostly repeat the same trades |
 | A2 | Session-input capsule pilot: design and dry-run a nightly archive of every input live used (quotes at decision, spread checks, universe, borrow), measure its size and cost, and prove FASTSIG-KA replay match rises above 95% on archived days (FASTVAL-1222) | open |
 | A3 | Spread-check gap: live fetches its quote ~51 s after the decision. Measure how much R this lag costs or saves per setup family (fastval_1222 found most of the replay-vs-live trade gap is here) | open |
 | A4 | Exit-side efficiency: across all live trades, how much R is left between exit and the best later price, by exit type (stop, target, time); is any exit class systematically early or late after costs? (watch rule 26 / STOP2: report only) | open |
@@ -25,6 +25,11 @@ Status: `open` / `claimed <id>` / `done <folder> — verdict` / `dup <folder>`
 | A8 | Verdict-clock forecast: per setup, project the date it reaches 15 active days / 30 trades at its current rate; flag the ones that will never get there without a move | open |
 | A9 | Signal-to-fill funnel: signals → filters (cost, spread, borrow, burst, latch, halt) → fills, per family; which filter removes the most positive-R signals (corrected what-if, never raw sums) | open |
 | A10 | Generator pipeline throughput: time and attrition per stage from spec to seated setup; where do good specs die? | open |
+| A11 | What is a no-signal day? Split the 1,363 no-signal setup-days (12-02..12-22) using recorded bars into: day gate off, gate on but pattern absent, pattern present but never journaled. The last group would be a fault and would reopen A1 (from A1) | open |
+| A12 | Silence journal (design only): list every place the live runner drops a setup without writing a row (ineligible, stale data, repeat borrow skip, missed poll) and specify one end-of-day reason per silent seat, with its size and cost (from A1) | open |
+| A13 | Generator signal parity: run the same Generator setups on the same dates through the Generator's and another testing account's settings in the existing Session replay. Signal-day rate is 0.305 vs 0.412 Live: selection, or an operational cause? (from A1) | open |
+| A14 | Overlap before the seat: can shared trigger conditions and 2-year-screen symbol-day overlap predict two setups' Live daily correlation before they share 5 active days? Freeze the prediction, score it on new arrivals; report only (from A1) | open |
+| A15 | Day-type coverage of reps: for setups that reached 15 active days, how many kinds of day (09:50 SPY tag) did they see, and how often did one short market stretch supply most of them? Audit only, no on/off switch (rule 26) (from A1) | open |
 
 ## Track B — edge and setups
 
