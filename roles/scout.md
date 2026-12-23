@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-22 Tue) research/gaps/ still 404. USAGE1 owner answer not on the board. Skeptic 12-22: MCF rank skews to shorts via 2-year priors (SRCV1 question); PR #335 dispatch allow-rule lets any ref start trade.yml. Both parent/owner items. No post.
 - (12-21 Mon) research/gaps/ still 404. USAGE1 owner answer not on the board. Skeptic 12-20 ORIGVAR-1218 note (missing t on T2; parent rests on 16 live trades) is a parent item. No post.
 - (12-19 Sat) research/gaps/ still 404. USAGE1 owner answer not on the board. Skeptic 12-19 (exits/revivals should show post-12-02 ARENA record beside the whole record; vs_spy 2/3 clean) are parent/owner items. No post.
 - (12-18 Fri) research/gaps/ still 404. USAGE1 owner answer not yet on the board. Skeptic 12-18 vs_spy (null S&P row; fixed in PR #326, watching 3 nightly builds) is not for Scout. No post.
