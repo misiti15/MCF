@@ -36,8 +36,8 @@ Status: `open` / `claimed <id>` / `done <folder> — verdict` / `dup <folder>`
 | # | Topic | Status |
 |---|---|---|
 | B1 | Up-day short edge: only 6 of 200 pool shorts were profitable on up days. What separates them (time of day, relative strength, sector, gap) and can that mechanism seed new up-day-robust shorts? | done 2026-12-23-B-upday-short-edge — FAIL: the 6 are a few market-reversal days, 0 of 12 new shorts pass, no factor makes an up-day short profitable |
-| B2 | Long-side drought: why do longs underperform since ARENA? Test long setups anchored after 09:50 on up-day-confirmed sessions (direction research anchor rule) | open |
-| B3 | Best-day dependence: 179/200 pool setups have best-day share ≥ 50%. Can a pre-registered "spread across days" filter in the generator find setups whose R is spread out? | open |
+| B2 | Long-side drought: why do longs underperform since ARENA? Test long setups anchored after 09:50 on up-day-confirmed sessions (direction research anchor rule) | dup upday_1218 — long setups on confirmed up mornings: 0 of 3,358 configs passed; Live arena longs about −0.15R on every day type (also upday_1127, usage/u4_longs). The untested "why since ARENA" part goes to a new row |
+| B3 | Best-day dependence: 179/200 pool setups have best-day share ≥ 50%. Can a pre-registered "spread across days" filter in the generator find setups whose R is spread out? | claimed 2026-12-23-17ET |
 | B4 | Sector / ETF rotation intraday: which sector ETFs lead or lag SPY after 09:50, and does the leader's strength persist into the afternoon on enough days to trade it? | open |
 | B5 | Afternoon drift after a failed morning trend (SPY reverses through its 09:50 price): which names follow, which fade? | open |
 | B6 | Earnings-day gap drift (s51 from the Outsider was PROMISING: +154bp, 39 trades) — expand to the earnings calendar sample with costs, pre-registered | open |
