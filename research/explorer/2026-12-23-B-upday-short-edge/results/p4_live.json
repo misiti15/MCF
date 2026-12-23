@@ -1,0 +1,282 @@
+{
+ "shorts_all_accounts": 16001,
+ "shorts_dedup": 15983,
+ "not_in_config": [],
+ "spy_missing": 421,
+ "symbols": 1751,
+ "symbols_in_cache": 1116,
+ "own_move_coverage": 0.8403303509979353,
+ "own_move_coverage_up": 0.8282654427232741,
+ "left_out_no_SPY_bar": {
+  "2026-12-02": {
+   "daytype": "flat",
+   "n": 159,
+   "days": 1,
+   "avg": -0.1924355765841839,
+   "t": null,
+   "wo_best": null,
+   "wo_top2": null,
+   "best_share": null
+  },
+  "2026-12-15": {
+   "daytype": "down",
+   "n": 262,
+   "days": 1,
+   "avg": 0.46731408530703034,
+   "t": null,
+   "wo_best": null,
+   "wo_top2": null,
+   "best_share": 1.0
+  }
+ },
+ "all_shorts_incl_left_out": {
+  "n": 15983,
+  "days": 55,
+  "avg": -0.13237578598285885,
+  "t": -1.6013838414117436,
+  "wo_best": -0.16329841810415102,
+  "wo_top2": -0.17519905815757253,
+  "best_share": null
+ },
+ "up_minus_not": {
+  "all": {
+   "raw": [
+    -0.13727208567130758,
+    -1.0841926679415386
+   ],
+   "same_session": [
+    0.3321934617594844,
+    3.944298161450546,
+    26
+   ],
+   "setup_fixed_effects": [
+    0.008684108937522418,
+    0.13312820723461385
+   ],
+   "setup_FE_plus_daytype(hindsight)": [
+    0.20622145759668956,
+    2.7721236332773227
+   ]
+  },
+  "no_tape_rule": {
+   "raw": [
+    -0.09377712133618288,
+    -0.6551682097097818
+   ],
+   "same_session": [
+    0.39701150965241633,
+    4.235367055886793,
+    25
+   ],
+   "setup_fixed_effects": [
+    0.02762552557557971,
+    0.40960166482059845
+   ],
+   "setup_FE_plus_daytype(hindsight)": [
+    0.22995481058076958,
+    3.1653766726262456
+   ]
+  },
+  "up_days_only": [
+   -0.0328114067260555,
+   -0.2259354937624497
+  ]
+ },
+ "drift_(hindsight: SPY entry->close)": {
+  "up tape": {
+   "n": 5207,
+   "R_per_+1%_SPY_after_entry": [
+    -0.6771381704478537,
+    -7.243808624894994
+   ],
+   "avg_R_at_zero_SPY_move": [
+    -0.20334560782006847,
+    -3.5115072386201986
+   ]
+  },
+  "not up": {
+   "n": 10103,
+   "R_per_+1%_SPY_after_entry": [
+    -0.3649317251816257,
+    -7.631210039648542
+   ],
+   "avg_R_at_zero_SPY_move": [
+    -0.1189965783163126,
+    -3.5740601362119033
+   ]
+  },
+  "up tape, own move >= 0.5 ATR": {
+   "n": 1337,
+   "R_per_+1%_SPY_after_entry": [
+    -0.7984278959130662,
+    -6.876927574453059
+   ],
+   "avg_R_at_zero_SPY_move": [
+    -0.1240753402658492,
+    -1.563754147150994
+   ]
+  }
+ },
+ "up_tape_worst_day_share_of_loss": 0.7943145890820233,
+ "up_tape_stretch_ge0.5_minus_rest": [
+  -0.019228550991355852,
+  -0.1684032653243932
+ ],
+ "up_tape_best_worst_days": [
+  {
+   "date": "2026-11-25",
+   "sum": -967.8,
+   "size": 1352,
+   "daytype": "up"
+  },
+  {
+   "date": "2026-10-15",
+   "sum": -174.8,
+   "size": 261,
+   "daytype": "up"
+  },
+  {
+   "date": "2026-11-04",
+   "sum": -162.4,
+   "size": 257,
+   "daytype": "flat"
+  },
+  {
+   "date": "2026-11-24",
+   "sum": 37.7,
+   "size": 305,
+   "daytype": "flat"
+  },
+  {
+   "date": "2026-12-09",
+   "sum": 49.9,
+   "size": 109,
+   "daytype": "flat"
+  },
+  {
+   "date": "2026-11-12",
+   "sum": 92.6,
+   "size": 470,
+   "daytype": "flat"
+  }
+ ],
+ "sessions": {
+  "n": 55,
+  "by_type": {
+   "flat": 24,
+   "down": 16,
+   "up": 15
+  },
+  "with_up_tape_shorts": 34,
+  "up_tape_by_type": {
+   "flat": 16,
+   "up": 12,
+   "down": 6
+  },
+  "span": [
+   "2026-10-06",
+   "2026-12-22"
+  ]
+ },
+ "sensitivity": {
+  "up tape > 0.15": {
+   "n": 5973,
+   "days": 41,
+   "avg": -0.2151993977325994,
+   "t": -1.6437157167924241,
+   "wo_best": -0.2504068778127175,
+   "wo_top2": -0.27211801865283425,
+   "best_share": null
+  },
+  "up tape > 0.35": {
+   "n": 4590,
+   "days": 31,
+   "avg": -0.2438919453232987,
+   "t": -1.573887369380927,
+   "wo_best": -0.2937839312668361,
+   "wo_top2": -0.3128507710222038,
+   "best_share": null
+  },
+  "up tape > 0.5": {
+   "n": 3290,
+   "days": 23,
+   "avg": -0.2696214826591754,
+   "t": -1.4437791797388049,
+   "wo_best": -0.3422822335611016,
+   "wo_top2": -0.3673349881451071,
+   "best_share": null
+  },
+  "up tape w/o WORST day": {
+   "n": 3877,
+   "days": 33,
+   "avg": -0.06463872069459423,
+   "t": -0.8571751052942304,
+   "wo_best": -0.1007359454298534,
+   "wo_top2": -0.11920562384168529,
+   "best_share": null
+  },
+  "up tape non-GEN": {
+   "n": 4339,
+   "days": 34,
+   "avg": -0.23256850329470766,
+   "t": -1.3789154957781977,
+   "wo_best": -0.28306528451086277,
+   "wo_top2": -0.30027593016197773,
+   "best_share": null
+  },
+  "up tape, own move >= 0.5 ATR, first per symbol-day": {
+   "n": 496,
+   "days": 32,
+   "avg": -0.1465209984178599,
+   "t": -1.3516440343568208,
+   "wo_best": -0.19344596044006093,
+   "wo_top2": -0.24275819571977267,
+   "best_share": null
+  }
+ },
+ "setups_in_uptape_n>=10": {
+  "n": 79,
+  "avg>0": 24,
+  "avg>0 and w/o best>0": 10,
+  "and >=15 sessions": 1
+ },
+ "longs_with_uptape_rule": [
+  "GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long: qqq_fo > 0.6",
+  "GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long: breadth > 0.7",
+  "GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long: qqq_fo > 0.0",
+  "GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long: breadth > 0.7",
+  "GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long: breadth_open > 0.65",
+  "GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long: breadth > 0.7",
+  "GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long: breadth > 0.6",
+  "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long: breadth > 0.5",
+  "GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long: breadth_open > 0.65",
+  "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long: spy_fo > 0.25",
+  "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long: breadth > 0.5",
+  "GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long: qqq_fo > 0.6",
+  "GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long: spy_fo > 0.5",
+  "GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long: breadth_open > 0.5",
+  "GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long: qqq_fo > 0.6",
+  "GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long: breadth_open > 0.65",
+  "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long: spy_fo > 0.5",
+  "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long: qqq_fo > 0.3",
+  "GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long: breadth_open > 0.65",
+  "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long: spy_fo > 0.25",
+  "GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long: breadth_open > 0.5",
+  "GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long: spy_fo > 0.5",
+  "GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long: spy_fo > 0.25",
+  "GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long: qqq_fo > 0.3",
+  "GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long: breadth_open > 0.5",
+  "GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long: spy_fo > 0.5",
+  "GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long: spy_fo > 0.25",
+  "GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long: spy_fo > 0.25",
+  "GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long: breadth_open > 0.5",
+  "GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long: breadth_open > 0.65",
+  "GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long: spy_fo > 0.5",
+  "GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long: breadth > 0.6",
+  "GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long: qqq_fo > 0.6",
+  "GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long: breadth_open > 0.65",
+  "GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long: breadth_open > 0.65",
+  "GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long: breadth_open > 0.65",
+  "GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long: qqq_fo > 0.3"
+ ]
+}

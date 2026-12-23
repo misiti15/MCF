@@ -35,7 +35,7 @@ Status: `open` / `claimed <id>` / `done <folder> — verdict` / `dup <folder>`
 
 | # | Topic | Status |
 |---|---|---|
-| B1 | Up-day short edge: only 6 of 200 pool shorts were profitable on up days. What separates them (time of day, relative strength, sector, gap) and can that mechanism seed new up-day-robust shorts? | claimed 2026-12-23-10ET |
+| B1 | Up-day short edge: only 6 of 200 pool shorts were profitable on up days. What separates them (time of day, relative strength, sector, gap) and can that mechanism seed new up-day-robust shorts? | done 2026-12-23-B-upday-short-edge — FAIL: the 6 are a few market-reversal days, 0 of 12 new shorts pass, no factor makes an up-day short profitable |
 | B2 | Long-side drought: why do longs underperform since ARENA? Test long setups anchored after 09:50 on up-day-confirmed sessions (direction research anchor rule) | open |
 | B3 | Best-day dependence: 179/200 pool setups have best-day share ≥ 50%. Can a pre-registered "spread across days" filter in the generator find setups whose R is spread out? | open |
 | B4 | Sector / ETF rotation intraday: which sector ETFs lead or lag SPY after 09:50, and does the leader's strength persist into the afternoon on enough days to trade it? | open |
@@ -45,3 +45,7 @@ Status: `open` / `claimed <id>` / `done <folder> — verdict` / `dup <folder>`
 | B8 | Mechanism map of the current top-30: for each, write the plain-English mechanism and test one falsifiable prediction it implies | open |
 | B9 | Missed big moves: of the day's top 50 movers (Move Hunt), which ones could a simple rule have caught by 10:30 without hindsight? | open |
 | B10 | Graveyard salvage: Graveyard setups with positive avg R in one regime (day type) only — is there a regime gate worth a testing copy (C3-WB rules apply; no losing parents with 100+ trades) | open |
+| B11 | Spike-reversal mornings as ONE market trade: on 2025-04-07 and 2026-04-02 an early index spike reversed and carried most "up-day short" profit. Count such mornings in the longer SPY/QQQ history (after 09:50, locked block excluded): how often does a spike of a pre-set size reverse vs keep going, costs in? (from B1) | open |
+| B12 | Signal pile-ups as information: when one setup fires on 50+ names in the same 5-minute bar (006 fired 279), what does the market do over the next 30-60 minutes, and does it differ by setup side? Study the burst itself, not a cap (from B1; see BURST-1222 first) | open |
+| B13 | Tradable-short re-check of the pool: re-score the 111 pool shorts on easy-to-borrow common stocks with next-minute fills and equal-day averages. Which mechanisms survive, and how much of the pool's short edge was ETFs? (from B1) | open |
+| B14 | Flat days: about 47% of sessions are flat from 09:50 and the pool loses on them on both sides. Which stock-level behaviour (range fade, failed break, peer catch-up) pays on such days, using only what is known at entry? (from B1) | open |
