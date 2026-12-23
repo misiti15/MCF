@@ -82,3 +82,8 @@ The other exits: S1 with a 1R target FAILs (+0.323R, t 1.48, w/o best day +0.042
 - Related dead ends: upshort_1222 r1-r3 and NNGF (weakness shorts, hedge pair), CWT13 VWAP-stretch fade, CWT01 gapper fade.
 
 Files: PREREG.md, PROPOSALS.md, code/ (p0-p5 analysis, sk_* skeptics; needs the generator panel, B1_PANEL), results/, charts/.
+
+## Handoff to the coordinating session (send_message was not available in this run)
+- B1 is done: FAIL. No testing-admission candidates and no DECISION on any setup.
+- Three process proposals and two backlog lines are waiting in PROPOSALS.md. Most urgent: the 12-02 and 12-15 bar packs are cut short.
+- New topics B11-B14 are in TOPICS.md. Commits: PREREG 7da6548d, results 3b2934bd.
