@@ -3443,11 +3443,11 @@
   "what": "The journal-only inverse shadow (owner 'Inv yes' 11-19) reached its score date and failed; close it and adopt no rule.",
   "recommend": "Yes — close it",
   "numbers": [
-   "11 sessions (bar 10)",
-   "kept inverse longs −35.5R over 425 trades (bar ≥ 0)",
-   "blocked inverse shorts 26 trades, −10.1R"
+   "23 sessions to 12-23 (bar 10)",
+   "kept inverse longs −114.3R over 841 trades (bar ≥ 0): FAIL",
+   "blocked inverse shorts 28 trades, −7.1R; only 57% of setups not worse (bar 60%)"
   ],
-  "why": "Pass bar missed on the kept-longs leg; journal-only, nothing live changes either way.",
+  "why": "Pass bar missed on the kept-longs leg; journal-only, nothing live changes either way. 12-23 nightly: the 12-14 PASS (kept longs +2.6R) did not hold; the forward log now fails the kept-longs leg by a wide margin, so the recommendation stays close.",
   "link": "research/owner1120/inverse/RULE.md",
   "status": "open",
   "answered": null
@@ -3515,8 +3515,10 @@
   "code": "SEATS-30",
   "title": "Raise the per-account cap from 25 to 30 setups?",
   "what": "Testing A-H cap 25 -> 30 (seat-fill setting).",
-  "recommend": "Hold at 25: ~54 seats under the 25 cap are still empty, so 30 adds nothing yet; ask again when accounts near 25.",
-  "numbers": "Account-wide skips 0.16%-1.01% of signals (line 5%); ~54 empty seats (seat fill 12-21).",
+  "recommend": "No — hold at 25: ~54 seats under the 25 cap are still empty, so 30 adds nothing yet; ask again when accounts near 25.",
+  "numbers": [
+   "Account-wide skips 0.16%-1.01% of signals (line 5%); ~54 empty seats (seat fill 12-21)."
+  ],
   "why": "SEATS-30 was due after a week of room skips under 5%.",
   "link": "https://claude.ai/artifact/RecunLxyXN8PsscGpDvkZX",
   "status": "answered",
@@ -3526,8 +3528,10 @@
   "code": "RANK-BIAS",
   "title": "MCF rank leans short (longs start from a flat -0.15 guess)",
   "what": "Keep the rank as is, or give long setups their own backtest starting guess.",
-  "recommend": "Keep: owner 12-22 said 100% shorts is fine if they earn it; live data takes over as trades accrue.",
-  "numbers": "MCF rank top 15: 15 short / 0 long; proven winners 6 short / 2 long.",
+  "recommend": "No change — keep: owner 12-22 said 100% shorts is fine if they earn it; live data takes over as trades accrue.",
+  "numbers": [
+   "MCF rank top 15: 15 short / 0 long; proven winners 6 short / 2 long."
+  ],
   "why": "Skeptic run 113 flagged the lean (possible SRCV1 tension).",
   "link": "https://claude.ai/artifact/RecunLxyXN8PsscGpDvkZX",
   "status": "answered",
@@ -3537,8 +3541,10 @@
   "code": "UPSHORT-HEDGE",
   "title": "Up-day shorts: try the news-drop short paired with a sector-ETF long",
   "what": "Research-only round 3 (owner override of the rule 26 hedge guardrail).",
-  "recommend": "Run it; result card on the Board.",
-  "numbers": "Rounds 1-2: 38 configs, none positive; prior-day-drop short beats random by +0.03 to +0.05R (best t 2.52).",
+  "recommend": "Yes — run it; result card on the Board.",
+  "numbers": [
+   "Rounds 1-2: 38 configs, none positive; prior-day-drop short beats random by +0.03 to +0.05R (best t 2.52)."
+  ],
   "why": "Owner goal 12-22: shorts that profit on up days.",
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/bdi/upshort_1222r2/NOTES.md",
   "status": "answered",
@@ -3548,16 +3554,75 @@
   "code": "DECAY-SHRINK",
   "title": "Young live records fade: the C3-BAR2 shrink (k=150, prior -0.10) trusts them too much",
   "what": "Report-only study DECAY-1222. Reply KEEP-RERUN (keep the formula, re-run ~01-06 on three post-ARENA cutoffs), HARDER-500 (k=500, prior -0.10) or POSTFIT (k=530, prior 0). Changing the shrink is a rule-23 / protected-type change and needs your yes.",
-  "recommend": "KEEP-RERUN: keep the formula for now (promotions are on hold), read young records at about a quarter of face value, settle k and the prior on ~01-06 with post-ARENA data",
+  "recommend": "No change — KEEP-RERUN: keep the formula for now (promotions are on hold), read young records at about a quarter of face value, settle k and the prior on ~01-06 with post-ARENA data",
   "numbers": [
    "Pre-ARENA: past avg R vs next 15 sessions slope -0.06 (95% -0.21..+0.09), 540 cases, 175 setups; best fit = ignore the record (k infinite, prior -0.095)",
    "Good-looking setups at a cutoff: +0.24R -> -0.05R, 40% stayed positive; ~80% of the drop is inside each day type",
-   "Post-ARENA (2 cutoffs, added after scoring): slope +0.28 (SE 0.14), fitted k ~530 (80%: 120-1,650), prior ~0.0; good-looking +0.24 -> +0.18R",
-   "Today's top 10 now +0.20..+0.72R avg; predicted about -0.10R (pre-ARENA fit) or +0.01..+0.10R (post-ARENA fit)"
+   "Post-ARENA (2 cutoffs, added after scoring): slope +0.28 (SE 0.14), fitted k ~530 (80%: 120-1,650), prior ~0.0; good-looking +0.24 -> +0.18R; Today's top 10 now +0.20..+0.72R avg; predicted about -0.10R (pre-ARENA fit) or +0.01..+0.10R (post-ARENA fit)"
   ],
   "why": "Owner 12-22: old Primary six went +0.22 -> -0.09R; calibrate how hard to shrink young records.",
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/decay_1222/NOTES.md",
   "status": "answered",
   "answered": "KEEP-RERUN (owner in chat 2026-12-22 12:24 ET): formula unchanged; re-run on the 11-27/12-04/12-11 cutoffs after the 01-06 close (scheduled)"
+ },
+ {
+  "code": "FASTVAL-1222",
+  "title": "Fast setup testing: 100x faster and close to live on the same days, but it can't tell which new setups will win later",
+  "what": "Research blitz FASTVAL-1222 (4 rounds, 12 methods, ~1,400 configs, report only). Reply ARCHIVE+SCORE (start the nightly session-input archive and a research-only nightly FASTSIG-KA score of new generator setups: dead / duplicate flags only, no kills, replay weight stays 0), ARCHIVE-ONLY, or NOTHING. Add a condition to any pick. Both builds are repo changes that need your yes; no trading change.",
+  "recommend": "Yes — ARCHIVE+SCORE: archive each session's inputs from now on (only 23 faithful sessions exist; 60 by ~mid-Feb 2027 only if archived) and use the fast scorer for throughput and duplicate checks, never as a kill or promotion verdict",
+  "numbers": [
+   "FASTSIG-KA (leak-free, 73 hold-out setups, same 23 sessions as Live): setup r 0.96, sign right 95%, bias -0.006R (upper CI +0.011); signal match 98.2% / 1.2% extra, trade match 89.6% / 11.6% extra",
+   "Speed: one setup alone ~13 s per session (60 sessions ~15-25 min) vs ~11 h for today's Session replay; $0 vendor spend",
+   "Forward: live before vs after a date r 0.14; adding replay dAUC +0.010 (CI -0.027..+0.087); ~90% of new GEN setups later lose, kill screens tie kill-everything (+118R vs +121R); Effective-sessions rule: 89.6% trade match < 95%, so replay weight stays 0 (no change proposed)"
+  ],
+  "why": "Owner 12-22: find a way to test generator setups much faster with near-100% accuracy to live.",
+  "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/fastval_1222/REPORT.md",
+  "status": "open",
+  "answered": null
+ },
+ {
+  "code": "ACCEL-K12",
+  "title": "Merge the generator speed-up (K1+K2)",
+  "what": "Code PR to the Setup Generator's 2-year screen: a compiled first-hit screen pass (K1) and integer date codes in the panel build (K2). Same output, faster run. No setup, rule or config change.",
+  "recommend": "Yes, with a memory guard (fall back to the old path above a memory limit) and an identity test, merged outside 09:30-16:00 ET",
+  "numbers": [
+   "real CLI 760 s -> 512 s under load (3 interleaved reps), 527 s -> 392 s quiet box: about 1.35-1.5x",
+   "0 differences in >30,000 hold-out spec results, picks, overlap keys and 80 panel arrays",
+   "cost: about +0.8-0.9 GB peak memory; saves about 2-4 min per weekly run; time to verdict unchanged (median 21 seat-sessions)"
+  ],
+  "why": "The only firm accelerator found by ACCEL-1222; exact identity, small gain. If the saved time is spent screening more specs, n_tried must keep being reported (RESEARCH_RULES). The persistent caches K4/K5 are NOT proposed (weekly code changes make them slower).",
+  "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/accel_1222/REPORT.md",
+  "status": "open",
+  "answered": null
+ },
+ {
+  "code": "ACCEL-LEDGER",
+  "title": "Publish the prediction-ledger hash and add a nightly ledger step",
+  "what": "Publish the frozen 12-21 prediction ledger hash (d36f5a71...6519) in a dated research-branch commit, and add a ~1-minute isolated nightly step (after the footrace commit) that writes and scores frozen predictions so every future 7-session block becomes clean out-of-time evidence.",
+  "recommend": "Yes, record-only (it never feeds rotation, FOOTRACE, retire or any kill/bench rule)",
+  "numbers": [
+   "leak test 8/8 byte-identical; nightly chain 40.5 s on 1 CPU",
+   "post-ARENA early-read rank 0.19-0.26 over only 2 blocks (3 needed; earliest firm read about 01-11)",
+   "genfreq rows need 3 fixes first (copy leak, publication path, all.days field)"
+  ],
+  "why": "The single 12-02 cutoff confounds every out-of-time result; only a dated forward ledger can settle whether early reads carry signal. Rule 26: predictions only, no early-kill use without asking; no new evening message.",
+  "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/accel_1222/REPORT.md",
+  "status": "open",
+  "answered": null
+ },
+ {
+  "code": "ACCEL-LATESTART",
+  "title": "Watchdog FYI when a live job starts late",
+  "what": "Add a notify-only watchdog check: alert when a live job's first poll comes after 09:49 ET (a system fault; no act-mode action).",
+  "recommend": "Yes, notify-only",
+  "numbers": [
+   "12-17 and 12-18: every account's first poll at 09:53-09:54, the 09:50 bucket lost everywhere",
+   "held-out lab decision bars never evaluated: 0.70% [0.32, 1.08] overall",
+   "Testing A shows 4-10 min mid-day poll gaps (2.4-2.6% lost)"
+  ],
+  "why": "Lost bars are not why seats are silent (firm negative), but late starts are a real system fault. Monitors may message on system faults (owner 2026-11-23); the watchdog runs in act mode (BRAKE-WATCHDOG), so this check must not act; any job-start change needs a rule-27 review.",
+  "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/accel_1222/REPORT.md",
+  "status": "open",
+  "answered": null
  }
 ]
