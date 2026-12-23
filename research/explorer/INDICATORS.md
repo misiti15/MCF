@@ -1,0 +1,37 @@
+# Indicator Explorer — one swarm per indicator (owner 2026-12-23)
+
+Owner, 2026-12-23: "add an additional swarm to investigate the efficiency of every indicator that we use. One at a time, one swarm per indicator ... to know what's the most reliable or the top 3 or 4 reliable in terms of intraday setups. Then use that information to give to the hunch project in order to be more efficient at guessing the next bar over time ... It's not a matter of full conviction ... It's a matter of the likelihood of what the next bar is. And then when you combine that with other factors, we're able to pinpoint that accuracy a little bit more."
+
+Same test for every indicator (fixed, so results compare):
+1. Next-bar likelihood: on Hunch's own bars (3-min, Hunch universe; read mcf/hunch/), the indicator's out-of-sample lift in P(next bar up) over the base rate, walk-forward by date, measured by log-loss / Brier skill and calibration, by time of day (after 09:50) and by day type. Day-clustered CIs.
+2. Incremental value: the same lift ON TOP of Hunch v2's current features (does it add anything Hunch doesn't already know?).
+3. Setup value: in live trades of setups that use it (Live) and the 2-year screen (separate columns), does the indicator's reading at entry separate winners from losers after costs?
+4. Stability: lift in each calendar month; decay with horizon (1, 2, 3 bars).
+Every parameter variant counted; multiple-testing control across the whole queue (keep a running count in this file). Locked block never read.
+
+Each run takes the first `open` row (claim and push first), may take a second if time allows, writes research/explorer/ind-<name>/NOTES.md, adds any indicator it finds in the code that is missing here, and updates the scoreboard below. When every row is done, the next run writes research/explorer/ind-SYNTHESIS.md: the top 3-4 by incremental next-bar lift, how they combine, and a concrete Hunch proposal (a side-by-side shadow variant; Hunch v2 is not changed without the owner).
+
+| # | Indicator (family) | Status |
+|---|---|---|
+| I1 | VWAP distance and VWAP std bands | open |
+| I2 | RSI (2, 5, 14; level and turn) | open |
+| I3 | Relative volume / cumulative volume profile vs normal | open |
+| I4 | Opening range (15/30 min) position and breaks | open |
+| I5 | Relative strength vs SPY / QQQ (since 09:50) | open |
+| I6 | Order-flow proxies used by setups (flowsell / flowbuy, heat) | open |
+| I7 | Gap size and gap fill progress | open |
+| I8 | ATR-scaled range and intraday volatility (incl. range expansion) | open |
+| I9 | Slope / trend (EMA slopes, slope-from-open) | open |
+| I10 | New high / low of day and count-since events | open |
+| I11 | Market context: Market Compass reading, SPY day type, QQQ up/down | open |
+| I12 | Bar micro-structure: last bars' body/wick, close location, streaks | open |
+| I13 | Sector / ETF leadership (sector ETF vs SPY) | open |
+| I14 | Bollinger / mean-reversion bands and z-scores | open |
+| I15 | MACD / momentum oscillators | open |
+
+## Scoreboard (filled as runs finish)
+
+| Indicator | Lift vs base (Brier skill) | Incremental over Hunch v2 | Setup separation (Live) | Stable months | Configs | Verdict |
+|---|---|---|---|---|---|---|
+
+Running config count across the queue: 0
