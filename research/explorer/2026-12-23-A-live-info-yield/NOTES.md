@@ -66,3 +66,10 @@ setups graduate out. This study did not measure whether the halt helps or hurts 
 
 ## Files
 PREREG.md, build.py, data/, t1_silence .. t5_newinfo (tracks), verify_* (checks), skeptic/, charts/ (5 PNG), PROPOSALS.md.
+
+## Summary for the coordinating session (send_message was not available in this run)
+- **A1 = FAIL.** Moving setups between accounts can add at most about 1.5% active days on the hold-out (bar +5%). 83% of silent setup-days had no signal at all (Live, 12-02..12-22).
+- **Busy families (RW3 / RW5 / L3):** +31% raw (PROJECTION), but only +1.7% when repeated symbols are not counted, and weak records. Not a lever.
+- **PROPOSALS: none.** Nothing for the owner to decide.
+- **Topics:** A1 marked done; A11-A15 added. A11 (what is a no-signal day?) is the natural follow-up.
+- **Commits:** f301168f (pre-registration), 7ba9550ab (results).
