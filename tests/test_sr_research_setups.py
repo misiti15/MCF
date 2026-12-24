@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DAY = date(2026, 12, 2)
 SR_SETUPS = {"SR-R10F-inplay-momentum-1100": ("sr_r10f", "explore1"),
              "SR-R9D-inplay-sectorstrength-1130": ("sr_r9d", "livelab"),
-             "SR-R9F-inplay-momentum-vote": ("sr_r9f", "testingd")}
+             "SR-R9F-inplay-momentum-vote": ("sr_r9f", "graveyard")}   # ROT-B8 2026-12-24 (GYH V1 Graveyard floor, from 12-28): Testing D -> Graveyard
 TESTING = ("testing2", "explore1", "livelab", "testingd", "testinge", "testingf")
 
 
