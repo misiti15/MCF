@@ -1,0 +1,44 @@
+{
+ "source": "Backtester on 10-year ETF bars",
+ "setup": "0.5 x ATR stop, 15:55 exit, no target (PREREG T5); the event-study finalists hold 60 minutes",
+ "unit": "1R = entry fill to stop, about 0.5 x ATR",
+ "note": "Educational only - not financial advice.",
+ "finalists": {
+  "13:00|laggard|out|strong|60|follow": {
+   "planned": 621,
+   "traded": 620,
+   "skips": [
+    {
+     "date": "2020-03-18",
+     "sym": "XLI",
+     "why": "no entry bar"
+    }
+   ],
+   "max_entry_diff_bp": 0.0,
+   "not_stopped": 540,
+   "max_eod_return_diff_bp": 0.0,
+   "max_spy_eod_diff_bp": 0.0,
+   "r_check": 0.0,
+   "median_1R_bp": 77.5,
+   "median_1R_over_T1_unit": 2.06
+  },
+  "13:00|leader|out|strong|60|fade": {
+   "planned": 565,
+   "traded": 564,
+   "skips": [
+    {
+     "date": "2020-03-18",
+     "sym": "XLU",
+     "why": "no entry bar"
+    }
+   ],
+   "max_entry_diff_bp": 0.0,
+   "not_stopped": 497,
+   "max_eod_return_diff_bp": 0.0,
+   "max_spy_eod_diff_bp": 0.0,
+   "r_check": 0.0,
+   "median_1R_bp": 75.9,
+   "median_1R_over_T1_unit": 2.06
+  }
+ }
+}
