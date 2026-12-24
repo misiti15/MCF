@@ -101,4 +101,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - Run 113 (12-22 UTC / Mon local): vs_spy CLOSED (3 clean scheduled builds 12-18, 12-18, 12-21). MCF rank: prior median 96% weight; top15 all short, top30 29 short (longs get flat side avg -0.15, no bt prior). PR #335 dispatch allow-rules wildcard permits any ref (unmerged branch + trading secrets): asked to pin ref. GEN-WEEKLY-1220 / GEN-FILL-1221 not reviewed yet.
 - Run 114 (12-23 UTC / Tue local): PR #337 pinned dispatch rules -> flag closed. #338 day-type columns OK; 'down-day only' flag counts trades not days (noted). MCF-rank side skew still open. GEN-WEEKLY/GEN-FILL picks: same GENX method (screen only), not re-reviewed.
 - Run 114b (12-23 01:57 UTC): MCF-rank skew CLOSED (owner RANK-BIAS KEEP 12-22); noted live weight is slow at tau 0.04.
+- Run 115 (12-24 UTC / Wed local): quiet (nightly refreshes only, board quiet). vs_spy regression check OK. No post.
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
