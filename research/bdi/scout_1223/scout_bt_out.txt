@@ -1,0 +1,53 @@
+LETF underlyings found: 114: AAOI AAPL AEHR AKAM ALAB AMAT AMD AMKR AMZN APLD APP ARM ASML ASTS AVAV AVGO AXTI BA BABA BE BIDU BMNR CBRS CEG CIEN CIFR CLS CLSK COHR COIN COST CRCL CRDO CRM CRML CRWD CRWV CSCO DELL FIG GEV GLW GME GOOGL HIMS HOOD HPE HUT IBM INFQ INTC IONQ IREN KLAC LEU LITE LLY LRCX MARA META MRNA MRVL MSFT MSTR MU NBIS NET NFLX NOK NOW NVDA NVO NVTS OKLO OKTA ONDS ORCL PANW PL PLTR POET PURR PYPL QBTS QCOM QUBT RDDT RDW RGTI RIOT RIVN RKLB SHOP SKHY SMCI SMR SNDK SNOW SOFI SPCX STX TEM TER TSLA TSM TTD UBER UMAC UNH USAR VRT VST WDC WULF
+SCOUT-1223 | E2 2-year screen (lab frames + daily bars + gates), production + TOD costs | configs 8 (bar 1.835) | geometry t1s1 long only | locked block not read
+   drop-day symbol-days: drop4 LETF 6342 / non-LETF 19702; drop7 LETF 2539 / non-LETF 6113
+   frame rows 9776796, sessions 464 (2024-10-02 .. 2026-12-03)
+== QHOUR1|CONT|k0.15: n 27101 sessions 464 avg -0.061 day-t -5.00 w/o best day -0.067 w/o top2 -0.072 best-day share nan% total -1655.8R
+   TRAIN n 13938 avg -0.096 | VALID n 11237 avg -0.027 | LATE n 1926 avg -0.007
+   day type: down n 8396 (154 d) avg -0.220 | flat n 8404 (154 d) avg -0.086 | up n 10301 (156 d) avg +0.088
+   mechanism control: n 36708 sessions 464 avg -0.061
+   random entry 09:50..15:00 same symbol-days (200): mean -0.014 p90 -0.008 -> pct 0%
+   PASS QHOUR1|CONT|k0.15: False
+== QHOUR1|REV|k0.15: n 27780 sessions 464 avg -0.068 day-t -3.10 w/o best day -0.070 w/o top2 -0.073 best-day share nan% total -1875.5R
+   TRAIN n 14041 avg -0.097 | VALID n 11252 avg -0.027 | LATE n 2487 avg -0.084
+   day type: down n 10937 (154 d) avg -0.224 | flat n 8461 (154 d) avg -0.057 | up n 8382 (156 d) avg +0.126
+   mechanism control: n 37706 sessions 464 avg -0.082
+   random entry 09:50..15:00 same symbol-days (200): mean -0.155 p90 -0.149 -> pct 100%
+   PASS QHOUR1|REV|k0.15: False
+== QHOUR1|CONT|k0.3: n 2285 sessions 366 avg +0.021 day-t -2.02 w/o best day -0.052 w/o top2 -0.134 best-day share 320% total +48.1R
+   TRAIN n 1532 avg +0.041 | VALID n 675 avg -0.028 | LATE n 78 avg +0.062
+   day type: down n 633 (120 d) avg -0.170 | flat n 591 (124 d) avg -0.194 | up n 1061 (122 d) avg +0.255
+   mechanism control: n 3133 sessions 395 avg +0.060
+   random entry 09:50..15:00 same symbol-days (200): mean +0.036 p90 +0.057 -> pct 22%
+   PASS QHOUR1|CONT|k0.3: False
+== QHOUR1|REV|k0.3: n 2424 sessions 403 avg -0.035 day-t -0.94 w/o best day -0.053 w/o top2 -0.060 best-day share nan% total -84.0R
+   TRAIN n 1375 avg -0.104 | VALID n 897 avg +0.092 | LATE n 152 avg -0.153
+   day type: down n 906 (133 d) avg -0.121 | flat n 777 (134 d) avg -0.101 | up n 741 (136 d) avg +0.141
+   mechanism control: n 3552 sessions 406 avg -0.081
+   random entry 09:50..15:00 same symbol-days (200): mean -0.178 p90 -0.160 -> pct 100%
+   PASS QHOUR1|REV|k0.3: False
+== LETFDIP1|J4|E0: n 6334 sessions 436 avg -0.105 day-t -2.47 w/o best day -0.117 w/o top2 -0.128 best-day share nan% total -664.4R
+   TRAIN n 2297 avg -0.066 | VALID n 3043 avg -0.091 | LATE n 994 avg -0.236
+   day type: down n 2034 (144 d) avg -0.438 | flat n 2032 (147 d) avg -0.066 | up n 2268 (145 d) avg +0.159
+   mechanism control: n 19670 sessions 462 avg -0.075
+   random entry 09:50..15:00 same symbol-days (200): mean -0.021 p90 -0.009 -> pct 0%
+   PASS LETFDIP1|J4|E0: False
+== LETFDIP1|J4|E1: n 5489 sessions 426 avg -0.087 day-t -2.83 w/o best day -0.102 w/o top2 -0.113 best-day share nan% total -479.2R
+   TRAIN n 2030 avg -0.094 | VALID n 2600 avg -0.043 | LATE n 859 avg -0.208
+   day type: down n 1602 (139 d) avg -0.436 | flat n 1753 (144 d) avg -0.077 | up n 2134 (143 d) avg +0.166
+   mechanism control: n 17443 sessions 462 avg -0.067
+   random entry 09:50..15:00 same symbol-days (200): mean -0.012 p90 -0.001 -> pct 0%
+   PASS LETFDIP1|J4|E1: False
+== LETFDIP1|J7|E0: n 2533 sessions 327 avg -0.141 day-t -3.37 w/o best day -0.161 w/o top2 -0.178 best-day share nan% total -356.1R
+   TRAIN n 863 avg -0.124 | VALID n 1180 avg -0.126 | LATE n 490 avg -0.205
+   day type: down n 809 (106 d) avg -0.507 | flat n 757 (111 d) avg -0.099 | up n 967 (110 d) avg +0.134
+   mechanism control: n 6105 sessions 454 avg -0.121
+   random entry 09:50..15:00 same symbol-days (200): mean -0.014 p90 -0.000 -> pct 0%
+   PASS LETFDIP1|J7|E0: False
+== LETFDIP1|J7|E1: n 2186 sessions 306 avg -0.120 day-t -3.01 w/o best day -0.143 w/o top2 -0.162 best-day share nan% total -262.5R
+   TRAIN n 752 avg -0.154 | VALID n 991 avg -0.059 | LATE n 443 avg -0.200
+   day type: down n 621 (93 d) avg -0.482 | flat n 648 (104 d) avg -0.132 | up n 917 (109 d) avg +0.134
+   mechanism control: n 5290 sessions 447 avg -0.077
+   random entry 09:50..15:00 same symbol-days (200): mean -0.006 p90 +0.012 -> pct 0%
+   PASS LETFDIP1|J7|E1: False
+Educational only - not financial advice.

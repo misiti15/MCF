@@ -1,0 +1,19 @@
+"""SKEPTIC sk_repro5: Live side of task 5 from the arena journals (read only), own lot selection and statistics; LR8 R from mcf.costs.
+Live and 2-year screen side by side, never blended. Educational only - not financial advice."""
+import os, sys, sqlite3, json, numpy as np, pandas as pd; sys.path.insert(0, os.environ["MCF_ROOT"]); J, RES = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.chdir(os.environ["MCF_ROOT"])
+from mcf.config import load_config; from mcf.costs import cost_r_lr8; from scipy.stats import spearmanr
+L = []
+for a in ["mcf-data", "mcf-data-testing", "mcf-data-testing2", "mcf-data-gen", "mcf-data-livelab", "mcf-data-explore1", "mcf-data-testingd", "mcf-data-testinge", "mcf-data-testingf"]:
+    c = sqlite3.connect(f"file:{J}/{a}.db?mode=ro", uri=True); x = pd.read_sql("select t.* from trades t where run_id in (select id from runs where kind='paper') and exit_time is not null", c); x["acct"] = a; print(a, len(x), x.date.min(), x.date.max(), sorted(x.run_id.unique())); L.append(x)
+T = pd.concat(L, ignore_index=True); T["et"] = pd.to_datetime(T.entry_time, utc=True, format="mixed").dt.tz_convert("America/New_York"); T["date"] = T.et.dt.strftime("%Y-%m-%d"); T = T[T.date <= "2026-12-22"].reset_index(drop=True); T["r"] = cost_r_lr8(T, load_config()).astype(float); T = T[T.r.notna()]
+T["k"] = T.strategy + T.symbol + T.date + T.et.dt.strftime("%H%M"); print("lots before dedupe", len(T), "dup rows", T.k.duplicated().sum()); U = T.drop_duplicates("k")
+D = pd.read_csv(RES + "/live_link_setups.csv"); H = lambda U: U.groupby("strategy").agg(n=("r", "size"), days=("date", "nunique"), avg=("r", "mean"))
+h = H(U).reindex(D.setup); print("all lots", len(U), "setups", U.strategy.nunique(), "avg", U.r.mean()); g = H(U[U.strategy.str.startswith("GEN-")]); g = g[(g.n >= 30) & (g.days >= 8)]; print("GEN 30x8 (any)", len(g), "in csv", len(D), "not in csv:", sorted(set(g.index) - set(D.setup)))
+print("csv vs own: n equal", (h.n.to_numpy() == D.live_n).sum(), "max|avg diff|", np.nanmax(abs(h.avg.to_numpy() - D.live_avg)), "lots", h.n.sum(), "span", U[U.strategy.isin(D.setup)].date.agg(["min", "max"]).tolist())
+def day(q): s = q.groupby("date").r.agg(["sum", "size"]); n = s["size"].sum(); m = s["sum"].sum() / n; t = s["sum"].sum() / np.sqrt(((s["sum"] - s["size"] * m) ** 2).sum()); b = s["sum"].idxmax(); return dict(n=int(n), avg=round(m, 4), t=round(t, 2), wo=round((s["sum"].sum() - s["sum"][b]) / (n - s["size"][b]), 4), share=round(s["sum"][b] / s["sum"].sum(), 2))
+print("pooled live", day(U[U.strategy.isin(D.setup)])); k = D.setup[D.fit_share < .5]; print("FIT share<50%", len(k), day(U[U.strategy.isin(k)]), {q: day(U[U.strategy == q]) for q in k})
+P = {q: day(U[U.strategy == q]) for q in D.setup}; pos = [q for q in P if P[q]["avg"] > 0]; print("live positive", len(pos), "share>=.5", sum(P[q]["share"] >= .5 for q in pos), "min share", min(P[q]["share"] for q in pos)); print("fit pooled avg", (D.fit_n * D.fit_avg).sum() / D.fit_n.sum(), int(D.fit_n.sum()))
+rg = np.random.default_rng(3); av = h.avg.to_numpy()
+for c in ("fit_share", "fit_eff", "fit_eq", "fit_wo2", "fit_t"):
+    j = np.flatnonzero(D[c].notna()); v = D[c].to_numpy(); bs = [spearmanr(v[i], av[i])[0] for i in rg.choice(j, (3000, len(j)))]; print(c, len(j), round(spearmanr(v[j], av[j])[0], 3), np.percentile(bs, [2.5, 97.5]).round(2), "| vs live-minus-arena", round(spearmanr(v[j], D.live_x_all[j])[0], 3), {s: round(spearmanr(v[i], av[i])[0], 2) for s in ("long", "short") for i in [[q for q in j if D.side[q] == s]]})
+A = U.groupby("strategy"); tot = U.groupby("date").r.agg(["sum", "size"]); xo = [(lambda q: (q.r - (q.date.map(tot["sum"]) - q.groupby("date").r.transform("sum")) / (q.date.map(tot["size"]) - q.groupby("date").r.transform("size"))).mean())(A.get_group(s)) for s in D.setup]; print("own live-minus-arena vs csv max diff", np.abs(np.array(xo) - D.live_x_all).max())
