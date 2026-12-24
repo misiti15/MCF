@@ -75,7 +75,6 @@ live:
     - NS4-pm-vwap-reclaim-oversold-short   # 16 traded sessions / 52 trades (live, all accounts, to 11-19)
     - CWT14-failbrk-orl-p10-long-WB5   # workbench copy, owner 2026-11-16 "CWT14 WB5 yes": normal priority, last (~58 trades/session isolated)
     - ULT-HV2-shock-snap-etf-long-K   # NEW 2026-11-20 ultimate_1119 (Tier A); appended last so existing setups keep their priority
-    - SR-R9F-inplay-momentum-vote   # NEW 2026-12-02 SR- research near-miss (steady_1201 round 9 R9F; did NOT pass; owner-directed live paper test); appended last so existing setups keep their priority
     - GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long   # moved in SEATFILL-1209 (Gen graduate, from session 2026-12-10); appended last so existing setups keep their priority
     - GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long   # NEW GEN-WEEKLY-1220 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
     - GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
@@ -1575,7 +1574,7 @@ strategies:
     # Configurations tried: round 9 7,170; cumulative steady_1201 about 3,133,615. Port differences (universe, sector ETF by today's
     # 1-minute returns, beta 1, 0.5-unit hard stop -> 1 MCF R = 0.5 research R unit): mcf/strategies/steady_research.py docstring
     # and ledger 2026-12-02-sr-steady1201-live-test. Placed in Testing D: the busiest of the three (~7 trades/session) goes to a full-universe testing account with no in-play ORB / gap-and-go setup (Testing F holds BEG-ORB on the same kind of names; Testing A has a top-N universe cap and runs lab setups only).
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-24 after the close (ROT-B8 Graveyard floor); from session 2026-12-28
     class: sr_r9f
     scale_out_r: null
     tags: [steady_1201, RESEARCH, "research near-miss (did not pass)", "owner-directed 2026-12-02"]

@@ -164,6 +164,9 @@ live:
     - RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230   # moved in 2026-12-18 (ROT-B7 Graveyard floor; to 12-18: 71 tr, 19/19 traded/active days, -10.2R, avg -0.144, shrunk -0.112, w/o best day -0.266, last-5 -0.394); appended last
     - L3-gap-slope-rsi5hi-FD-WB5   # moved in 2026-12-18 (ROT-B7 Graveyard floor; to 12-18: 288 tr, 17/21 traded/active days, -169.9R, avg -0.590, shrunk -0.552, w/o best day -0.664, last-5 -0.138); appended last
     - NM-HL-T75-pm-long   # moved in 2026-12-18 (ROT-B7 Graveyard floor; to 12-18: 106 tr, 29/44 traded/active days, -13.5R, avg -0.127, shrunk -0.107, w/o best day -0.164, last-5 -0.495); appended last
+    - SR-R9F-inplay-momentum-vote   # moved in 2026-12-24 (ROT-B8 Graveyard floor; to 12-24: 61 tr, 17/17 traded/active days, -11.4R, avg -0.188, shrunk -0.141, w/o best day -0.249, last-5 -0.370); appended last
+    - GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short   # moved in 2026-12-24 (ROT-B8 Graveyard floor; to 12-24: 41 tr, 17/45 traded/active days, -6.3R, avg -0.154, shrunk -0.104, w/o best day -0.202, last-5 -0.207); appended last
+    - GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long   # moved in 2026-12-24 (ROT-B8 Graveyard floor; to 12-24: 247 tr, 8/16 traded/active days, -49.4R, avg -0.200, shrunk -0.185, w/o best day -0.268, last-5 -0.087); appended last
 strategies:
   # ---- from Testing 2 (there since 2026-10-20, moved from Testing 1)
   heat_fade_long:   # ex-primary "Midday Gap-Up Dip Buy" (default.yaml block, enabled here)
@@ -4952,5 +4955,156 @@ strategies:
     - near-miss
     - swarm1017
     - forward-observation
+  SR-R9F-inplay-momentum-vote:   # moved from Testing D 2026-12-24 after the close (ROT-B8 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-28
+    enabled: true   # ROT-B8 Graveyard floor: block copied unchanged from Testing D (merged). live to 12-24 (all accounts, run 1, LR8 R after costs, identical signals once): 61 tr, 17 traded / 17 active days, -11.4R, avg -0.188, shrunk -0.141, w/o best day -0.249 (best-day share n/a), w/o top 2 -0.290, day t -0.67, last-5 -0.370; 12-24 alone -0.6R
+    class: sr_r9f
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing D 2026-12-24 (ROT-B8 Graveyard floor, GYH V1)
+    - steady_1201
+    - RESEARCH
+    - research near-miss (did not pass)
+    - owner-directed 2026-12-02
+  GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short:   # moved from Testing F 2026-12-24 after the close (ROT-B8 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-28
+    enabled: true   # ROT-B8 Graveyard floor: block copied unchanged from Testing F (merged). live to 12-24 (all accounts, run 1, LR8 R after costs, identical signals once): 41 tr, 17 traded / 45 active days, -6.3R, avg -0.154, shrunk -0.104, w/o best day -0.202 (best-day share n/a), w/o top 2 -0.258, day t -0.76, last-5 -0.207; 12-24 alone +0.0R
+    type: lab
+    module: research/generator/modules/GEN-261022-03-newhod-late-short.py
+    context:
+    - qqq_fo
+    min_adv: 95000000
+    window:
+    - 1400
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Testing F 2026-12-24 (ROT-B8 Graveyard floor, GYH V1)
+    - generated
+    - gen-2026-10-22
+    gen:
+      date: '2026-10-22'
+      spec:
+        side: short
+        window: LATE
+        geom: t05s1
+        min_adv: 95000000.0
+        conds:
+        - - new_hod
+          - ==
+          - 1.0
+        - - qqq_fo
+          - <
+          - 0.0
+        - - ret3_atr
+          - '>='
+          - 0.12
+        - - sma20_dist_pct
+          - '>='
+          - 0.59
+      key: 677ae06b0e2ce5de
+      screen:
+        train:
+          n: 642
+          exp_r: 0.0399
+          t: 0.48
+          win: 0.682
+          days: 90
+        valid:
+          n: 681
+          exp_r: 0.0174
+          t: 0.55
+          win: 0.675
+          days: 96
+        all:
+          n: 1323
+          exp_r: 0.0283
+          t: 0.64
+          win: 0.679
+          days: 186
+        per_day: 3.106
+        per_day_valid: 3.547
+        exp_up: -0.048
+        exp_down: 0.0446
+        exp_flat: 0.0665
+        excess_train: 0.0749
+        excess_valid: 0.0478
+        tier1: true
+        score: 0.73
+        max_overlap: 0.58
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long:   # moved from Setup Generator 2026-12-24 after the close (ROT-B8 Graveyard floor; GYH V1, >= 15 active days); from session 2026-12-28
+    enabled: true   # ROT-B8 Graveyard floor: block copied unchanged from Setup Generator (merged). live to 12-24 (all accounts, run 1, LR8 R after costs, identical signals once): 247 tr, 8 traded / 16 active days, -49.4R, avg -0.200, shrunk -0.185, w/o best day -0.268 (best-day share n/a), w/o top 2 -0.317, day t -1.68, last-5 -0.087; 12-24 alone -4.5R
+    type: lab
+    module: research/generator/modules/GEN-261202-03-vwapx-lunch-long.py
+    context:
+    - spy_fo
+    min_adv: 20000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - graveyard
+    - moved from Setup Generator 2026-12-24 (ROT-B8 Graveyard floor, GYH V1)
+    - generated
+    - gen-2026-12-02
+    gen:
+      date: '2026-12-02'
+      spec:
+        side: long
+        window: LUNCH
+        geom: hold
+        min_adv: 20000000.0
+        conds:
+        - - orb_fail_dn
+          - ==
+          - 1.0
+        - - sma20_dist_pct
+          - <=
+          - -0.17
+        - - spy_fo
+          - '>'
+          - 0.25
+        - - vwapReclaim
+          - ==
+          - -1.0
+      key: ac7645db87ff7ab7
+      screen:
+        train:
+          n: 4730
+          exp_r: 0.1236
+          t: 0.78
+          win: 0.509
+          days: 110
+        valid:
+          n: 4797
+          exp_r: 0.0095
+          t: 0.12
+          win: 0.468
+          days: 101
+        all:
+          n: 9527
+          exp_r: 0.0661
+          t: 0.75
+          win: 0.489
+          days: 211
+        per_day: 21.361
+        per_day_valid: 22.627
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2703
+        exp_down: -0.5932
+        exp_flat: -0.197
+        excess_train: 0.0427
+        excess_valid: 0.041
+        tier1: true
+        score: 0.37
+        max_overlap: 0.583
+        overlap_with: GEN-261020-05-ORBfailDn-VWAPcrossesge4-SMA20dlem0p31-LUNCH-SPYgt0p25-holdtr-long
+        n_tried_in_run: 3076
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []

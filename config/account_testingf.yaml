@@ -64,7 +64,6 @@ live:
     - LD5-st2-breadthup-t05s1-long   # 0 traded sessions / 0 trades
     - GEN-261021-05-RSIslopelem14-ORHdistge0p42-LAM-BRvwlt0p3-t1s05-long   # 2 traded sessions / 10 trades
     - NM-AMS-N1-quiet-morning-short   # 3 traded sessions / 3 trades
-    - GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short   # 5 traded sessions / 11 trades
     - GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short   # 6 traded sessions / 14 trades
     - GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short   # 10 traded sessions / 85 trades
     - NS4-pm-vwap-reclaim-oversold-short-FD   # 15 traded sessions / 50 trades
@@ -552,7 +551,7 @@ strategies:
         overlap_with: exhaustion_short-FD
         n_tried_in_run: 3000
   GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short:   # moved from Setup Generator 2026-11-15 (arena rotation ROT1 block 1, 2026-11-16..11-19, rebalance); from session 2026-11-16
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-24 after the close (ROT-B8 Graveyard floor); from session 2026-12-28
     type: lab
     module: research/generator/modules/GEN-261022-03-newhod-late-short.py
     context:

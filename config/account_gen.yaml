@@ -65,7 +65,6 @@ live:
   - GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
   - GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
-  - GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
   - GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
   - GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
   - GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long   # NEW 2026-12-04 GEN extra batch (owner 2026-12-04 "double output for this week"; from session 2026-12-04); appended last so existing setups keep their priority
@@ -7100,7 +7099,7 @@ strategies:
         overlap_with: GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short
         n_tried_in_run: 3076
   GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long:
-    enabled: true
+    enabled: false   # moved to Graveyard 2026-12-24 after the close (ROT-B8 Graveyard floor); from session 2026-12-28
     type: lab
     module: research/generator/modules/GEN-261202-03-vwapx-lunch-long.py
     context:
