@@ -63,7 +63,7 @@ Rule changes inside the window: 11-19 target-quote check, 11-20 stop rounding, 1
 - 11 agents: critic, builder, 4 tracks, 4 verifiers with their own code, 1 skeptic. The coordinating run recomputed the pooled number, range and day count (same result).
 - **Configurations: 132 tried (32 tracks, 49 verifiers, 51 skeptic) against 11 planned.** Everything beyond the 11 is [added] and carries no verdict.
 - Where a track's NOTES.md differs from this page, this page and verify_*/ and skeptic/ hold the corrected wording. The t2 chart title was toned down after verification; its numbers did not change.
-- 27,908 trades were priced against the tape with GET-only calls, 01:45-03:05 ET. Scratch data stayed under 1 GB and was deleted.
+- 27,908 trades were priced against the tape with GET-only calls, between 01:30 and 02:05 ET. Scratch data stayed under 1 GB and was deleted.
 
 ## Files
 PREREG.md, AMENDMENTS.md, pull_events.py, pull_bars.py, build/, t1_stops .. t4_verdict, verify_*, skeptic/, charts/ (4 PNG), PROPOSALS.md.
