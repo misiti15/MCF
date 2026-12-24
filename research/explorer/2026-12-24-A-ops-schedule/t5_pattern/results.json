@@ -1,0 +1,1181 @@
+{
+ "label": "Actual = measured (Live, GitHub records). All other rows = SIMULATED from the T3 landing times and T4 dispatch record.",
+ "n_sessions": 17,
+ "seed": 20261224,
+ "draws": 5000,
+ "replay_17": {
+  "Actual (measured)": {
+   "start": {
+    "k": 12,
+    "n": 17,
+    "exact95": [
+     0.44,
+     0.897
+    ],
+    "missed": [
+     "12-03",
+     "12-04",
+     "12-17",
+     "12-18",
+     "12-21"
+    ]
+   },
+   "start50": {
+    "k": 14,
+    "n": 17,
+    "exact95": [
+     0.566,
+     0.962
+    ],
+    "missed": [
+     "12-03",
+     "12-17",
+     "12-18"
+    ]
+   },
+   "eve": {
+    "k": 14,
+    "n": 17,
+    "exact95": [
+     0.566,
+     0.962
+    ],
+    "missed": [
+     "12-01",
+     "12-02",
+     "12-15"
+    ]
+   }
+  },
+  "P0 cron only": {
+   "start": {
+    "k": 0,
+    "n": 17,
+    "exact95": [
+     0.0,
+     0.195
+    ],
+    "missed": [
+     "12-01",
+     "12-02",
+     "12-03",
+     "12-04",
+     "12-07",
+     "12-08",
+     "12-09",
+     "12-10",
+     "12-11",
+     "12-14",
+     "12-15",
+     "12-16",
+     "12-17",
+     "12-18",
+     "12-21",
+     "12-22",
+     "12-23"
+    ]
+   },
+   "start50": {
+    "k": 0,
+    "n": 17,
+    "exact95": [
+     0.0,
+     0.195
+    ],
+    "missed": [
+     "12-01",
+     "12-02",
+     "12-03",
+     "12-04",
+     "12-07",
+     "12-08",
+     "12-09",
+     "12-10",
+     "12-11",
+     "12-14",
+     "12-15",
+     "12-16",
+     "12-17",
+     "12-18",
+     "12-21",
+     "12-22",
+     "12-23"
+    ]
+   },
+   "eve": {
+    "k": 1,
+    "n": 17,
+    "exact95": [
+     0.001,
+     0.287
+    ],
+    "missed": [
+     "12-01",
+     "12-02",
+     "12-04",
+     "12-07",
+     "12-08",
+     "12-09",
+     "12-10",
+     "12-11",
+     "12-14",
+     "12-15",
+     "12-16",
+     "12-17",
+     "12-18",
+     "12-21",
+     "12-22",
+     "12-23"
+    ]
+   }
+  },
+  "P1 strict: + guard, watchdog, compass landings, runs wait": {
+   "start": {
+    "k": 7,
+    "n": 17,
+    "exact95": [
+     0.184,
+     0.671
+    ],
+    "missed": [
+     "12-03",
+     "12-07",
+     "12-08",
+     "12-09",
+     "12-14",
+     "12-17",
+     "12-18",
+     "12-21",
+     "12-22",
+     "12-23"
+    ]
+   },
+   "start50": {
+    "k": 7,
+    "n": 17,
+    "exact95": [
+     0.184,
+     0.671
+    ],
+    "missed": [
+     "12-03",
+     "12-07",
+     "12-08",
+     "12-09",
+     "12-14",
+     "12-17",
+     "12-18",
+     "12-21",
+     "12-22",
+     "12-23"
+    ]
+   },
+   "eve": {
+    "k": 9,
+    "n": 17,
+    "exact95": [
+     0.278,
+     0.77
+    ],
+    "missed": [
+     "12-01",
+     "12-07",
+     "12-08",
+     "12-09",
+     "12-10",
+     "12-11",
+     "12-14",
+     "12-21"
+    ]
+   }
+  },
+  "P1 generous [added]: any cron landing of any workflow, runs wait": {
+   "start": {
+    "k": 9,
+    "n": 17,
+    "exact95": [
+     0.278,
+     0.77
+    ],
+    "missed": [
+     "12-03",
+     "12-07",
+     "12-14",
+     "12-17",
+     "12-18",
+     "12-21",
+     "12-22",
+     "12-23"
+    ]
+   },
+   "start50": {
+    "k": 9,
+    "n": 17,
+    "exact95": [
+     0.278,
+     0.77
+    ],
+    "missed": [
+     "12-03",
+     "12-07",
+     "12-14",
+     "12-17",
+     "12-18",
+     "12-21",
+     "12-22",
+     "12-23"
+    ]
+   },
+   "eve": {
+    "k": 11,
+    "n": 17,
+    "exact95": [
+     0.383,
+     0.858
+    ],
+    "missed": [
+     "12-07",
+     "12-09",
+     "12-10",
+     "12-11",
+     "12-14",
+     "12-21"
+    ]
+   }
+  },
+  "P2 replay with the December record (no relay failure happened)": {
+   "start": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   },
+   "start50": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   },
+   "eve": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   }
+  },
+  "P3 replay with the December record (no relay failure happened)": {
+   "start": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   },
+   "start50": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   },
+   "eve": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   }
+  },
+  "P4 replay with the December record (no relay failure happened)": {
+   "start": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   },
+   "start50": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   },
+   "eve": {
+    "k": 17,
+    "n": 17,
+    "exact95": [
+     0.805,
+     1.0
+    ],
+    "missed": []
+   }
+  }
+ },
+ "cron_detail": {
+  "P0 cron only": {
+   "2026-12-01": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": true,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-02": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-03": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "09:59:24",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-04": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": true,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-07": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-08": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-09": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-10": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-11": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-14": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-15": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-16": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": true,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-17": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": "12:52:50",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-18": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": "12:39:14",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-21": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": true,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-22": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": "14:10:01",
+    "parts": {
+     "eod": true,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-23": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": "13:56:06",
+    "parts": {
+     "eod": true,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   }
+  },
+  "P1 strict: + guard, watchdog, compass landings, runs wait": {
+   "2026-12-01": {
+    "start": true,
+    "start50": true,
+    "eve": false,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": false,
+     "primary": true,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-02": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-03": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "09:59:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-04": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-07": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-08": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-09": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-10": {
+    "start": true,
+    "start50": true,
+    "eve": false,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-11": {
+    "start": true,
+    "start50": true,
+    "eve": false,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-14": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-15": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-16": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-17": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "12:52:26",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-18": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "12:38:50",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-21": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-22": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "14:09:37",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-23": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "13:55:42",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   }
+  },
+  "P1 generous [added]: any cron landing of any workflow, runs wait": {
+   "2026-12-01": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-02": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-03": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "09:59:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-04": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-07": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-08": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-09": {
+    "start": true,
+    "start50": true,
+    "eve": false,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-10": {
+    "start": true,
+    "start50": true,
+    "eve": false,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-11": {
+    "start": true,
+    "start50": true,
+    "eve": false,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-14": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": false,
+     "primary": false,
+     "bars": false,
+     "tags": false
+    }
+   },
+   "2026-12-15": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-16": {
+    "start": true,
+    "start50": true,
+    "eve": true,
+    "trade_from": "08:00:00",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-17": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "12:52:26",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-18": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "12:38:50",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-21": {
+    "start": false,
+    "start50": false,
+    "eve": false,
+    "trade_from": null,
+    "parts": {
+     "eod": false,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-22": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "14:09:37",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   },
+   "2026-12-23": {
+    "start": false,
+    "start50": false,
+    "eve": true,
+    "trade_from": "13:55:42",
+    "parts": {
+     "eod": true,
+     "compass": true,
+     "primary": true,
+     "bars": true,
+     "tags": true
+    }
+   }
+  }
+ },
+ "P1_hourly_lines_by_bound": {
+  "best": {
+   "start_k": 15,
+   "n": 17,
+   "exact95": [
+    0.636,
+    0.985
+   ],
+   "missed": [
+    "12-07",
+    "12-14"
+   ]
+  },
+  "shortest": {
+   "start_k": 16,
+   "n": 17,
+   "exact95": [
+    0.713,
+    0.999
+   ],
+   "missed": [
+    "12-14"
+   ]
+  },
+  "in_order": {
+   "start_k": 15,
+   "n": 17,
+   "exact95": [
+    0.636,
+    0.985
+   ],
+   "missed": [
+    "12-07",
+    "12-14"
+   ]
+  }
+ },
+ "any_cron_landing_0430_0924_since_1105 [added]": {
+  "k": 11,
+  "n": 34
+ },
+ "upper_bounds_95_one_sided": {
+  "relay_day": 0.171,
+  "relay_trade_only": 0.259,
+  "relay_all_records": 0.14,
+  "run_fault_session": 0.326,
+  "hop_all": 0.059,
+  "user_session": 0.162
+ },
+ "simulated_5000": {
+  "P2 measured, December relay record (0 failures)": {
+   "start_pct": 99.9,
+   "start50_pct": 99.9,
+   "evening_pct": 100.0,
+   "bars_met": true
+  },
+  "P2 measured, all records (1 failed hop of 79)": {
+   "start_pct": 94.7,
+   "start50_pct": 99.8,
+   "evening_pct": 98.9,
+   "bars_met": false
+  },
+  "P2 stress (relay 17.1% a day, faults 32.6% a session, all long)": {
+   "start_pct": 78.5,
+   "start50_pct": 98.6,
+   "evening_pct": 96.6,
+   "bars_met": false
+  },
+  "P2 stress, trade relay only (25.9%)": {
+   "start_pct": 68.8,
+   "start50_pct": 98.3,
+   "evening_pct": 95.0,
+   "bars_met": false
+  },
+  "[added] P2 with successor queued 3 h early and re-sent until seen: relay break ASSUMED away, measured faults": {
+   "start_pct": 99.9,
+   "start50_pct": 99.9,
+   "evening_pct": 100.0,
+   "bars_met": true
+  },
+  "[added] same, stress faults only (32.6% a session, all long)": {
+   "start_pct": 98.9,
+   "start50_pct": 98.9,
+   "evening_pct": 100.0,
+   "bars_met": false
+  },
+  "P3 timer ASSUMED exact, December record": {
+   "start_pct": 99.8,
+   "start50_pct": 99.9,
+   "evening_pct": 100.0,
+   "bars_met": true
+  },
+  "P3 timer ASSUMED exact, parking fails 1 of 32 sessions": {
+   "start_pct": 96.8,
+   "start50_pct": 98.9,
+   "evening_pct": 100.0,
+   "bars_met": false
+  },
+  "P3 stress": {
+   "start_pct": 81.9,
+   "start50_pct": 93.7,
+   "evening_pct": 100.0,
+   "bars_met": false
+  },
+  "P4 caller ASSUMED punctual, 0 of 244 user dispatches failed": {
+   "start_pct": 99.8,
+   "start50_pct": 99.9,
+   "evening_pct": 100.0,
+   "bars_met": true
+  },
+  "P4 stress": {
+   "start_pct": 82.8,
+   "start50_pct": 93.9,
+   "evening_pct": 100.0,
+   "bars_met": false
+  },
+  "Actual (measured)": {
+   "start_pct": 71.7,
+   "stress_start_pct": 47.8,
+   "start50_pct": 82.6,
+   "stress_start50_pct": 60.4,
+   "eve_pct": 82.3,
+   "stress_eve_pct": 60.4
+  },
+  "P0 cron only": {
+   "start_pct": 0.0,
+   "stress_start_pct": 0.0,
+   "start50_pct": 0.0,
+   "stress_start50_pct": 0.0,
+   "eve_pct": 5.6,
+   "stress_eve_pct": 0.3
+  },
+  "P1 strict: + guard, watchdog, compass landings, runs wait": {
+   "start_pct": 40.3,
+   "stress_start_pct": 21.2,
+   "start50_pct": 41.2,
+   "stress_start50_pct": 21.2,
+   "eve_pct": 52.7,
+   "stress_eve_pct": 31.1
+  },
+  "P1 generous [added]: any cron landing of any workflow, runs wait": {
+   "start_pct": 53.5,
+   "stress_start_pct": 31.1,
+   "start50_pct": 53.2,
+   "stress_start50_pct": 31.1,
+   "eve_pct": 64.0,
+   "stress_eve_pct": 42.0
+  }
+ },
+ "cost": {
+  "hop_every": "3-5.5 h, 5 a day",
+  "clock_minutes_per_day": 1440,
+  "measured_job_minutes_per_session": 4864,
+  "clock_week_vs_measured_week_pct": 41.4,
+  "P1_ten_waiting_trade_jobs_minutes_if_landing_0430": 3000,
+  "slots": {
+   "clock": 1,
+   "P1_waiting": 10,
+   "P3": 0,
+   "P4": 0
+  }
+ },
+ "one_line_fix_evening": {
+  "k": 15,
+  "n": 17,
+  "exact95": [
+   0.636,
+   0.985
+  ],
+  "missed": [
+   "12-01",
+   "12-02"
+  ],
+  "partial_packs_before": 2,
+  "partial_packs_after": 0
+ }
+}
