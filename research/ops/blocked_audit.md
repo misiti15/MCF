@@ -34,7 +34,86 @@ poll evaluated, *including* bars before a late start; "own" = from the account's
 
 | **2026-12-17** | 12-15 Tue, 12-16 Wed, 12-17 Thu (10 accounts by display name; ledger: from 12-15 GENMOVE-1214, ROT-B6, OPS-POLL-A1214 in-scan shadow cut (PR #315), GEN-BATCH-10 (A 4 / F 4 / C 2); from 12-17 ST1-REVIVE (GY → G), WBDEPLOY-1216 (5 WB copies to A / C / D ×2 / F) + reporting-only MARKS-DROP3 / BAR-LEVELS-30-15; HALT-SCALE-1202 all period; **12-17 late start: trade run 50080164037 created 09:48 ET, first polls 09:53-09:55 (OPS-SCHED-0847, owner asked)**) | decision minutes of 77: 12-15 77 ×9, **Graveyard 76** (15:00 bucket at the 14:55:30 → 15:01:03 hand-over, 5.5 min; 7 GY signals at that minute on the other two days) · 12-16 **77 ×10** · 12-17 **72 ×9, Testing A 71** — 5 lost in every account to the late start (the 09:30-09:50 buckets; only the 09:50 bucket is inside the lab windows: 13 signals at that minute across the ten accounts over 12-15 / 12-16, GY 9), Testing A also the 15:25 bucket (15:20 bar) at the 15:23 → 15:26 hand-over (run 50080164037 → 50133281760; 0 Testing A signals at that minute on the other days) (2,258 / 2,310 = 97.7%; without the late start 2,308 / 2,310 = 99.9%; per account 95.2-95.7%, nothing < 90%); longest gap 5.5 min (GY 12-15 hand-over), 12-17 GY 5.3 min (14:05); stale polls 0; polls vs Testing H below 90% (non-decision minutes, OPS-POLL): GY 74% / 66% (12-15 / 12-17), B 77% 12-17, Gen 84% / 82%, A 81% / 89%, F 88% 12-17 | 25 of 234 enabled (H 1, G 3, A 1, GY 1, Gen 4, B 2, C 2, D 4, E 4, F 3); **broken 0** — every audit load failure (29 GEN-261202 / -261204 / -261205 modules) is a worktree artifact: each module is on the code branch and each of those setups fired; 3 are 1-session WBDEPLOY arrivals (12-17, late start); NM-RWN5 / -WB3 are Monday-only (no Monday in the window); IDX1 / IDX2 / IDX3 / IDX5, LD4 / LD5 index-dip / breadth-turn, CWT04 ×2 crash-day, POD breadth thrust, QQQgt / BRop-gated GEN; watch LIQ-pdl-sweep-open15-vwap-long (E, 0 in 20 sessions; 2 live trades ever, 11-05 in C) and RW6G1-…-FD-WB3 (A, 0 since 12-10 after 46 signals; GY's RW6G1 sibling fired) — rare, not broken | 37 signals: missed-triggered 31 (−6.5R gross / −9.6R net: F BEG-ORB 20, GY orb20_a 10, C orb20_a-WB3 1; 26 of 31 at the first 09:50-09:57 polls = known first-poll timing), crosscheck 4 (+0.1R: GY XENE / NN 2.7-2.8% off, Gen BCPC / C SGP stale quotes 515 / 340 s), U9-TGT 2 (−0.9R, GY 12-17); broker rejects / buying power / no quote / mismatch / flatten_failed / unbooked 0; + 52 lost decision minutes (late start 50, hand-overs 2; not priceable); 12-17 hand-over dropped two −2R latches fired on open marks (H GEN-261028-05, E GEN-261023-09; neither re-entered = OPS-LATCH-HANDOFF, owner) | unintended **−7.0R gross / −10.4R net** (37, nothing lost); place in line 43, −11.9R (GY 28 −7.0R), no change; costliest intended: per-setup stop on open R 710 skips +98.0R net (H ULT-05 12-16 91 skips +78.8R vs live −7.7R that day; G GEN-261029-06 12-15 134 +62.2R vs live +7.7R) against the closed-R stop's −100.5R saved (GY 226 −99.6R); ETB 570 +63.7R (H L3-fromopen-FD +18.6R, G CWT09 +11.9R, GY L3 copies +34.0R on 12-16 / 12-17 within GY's +11.0R); saved: cost filter 650 −205.6R, burst brake −30.9R (E GEN-261023-09 12-16 153 −59.0R), spread vs stop −29.0R; SHOCK-V / backstop 0; no fix, no decision |
 | **2026-12-21** | 12-18 Fri, 12-21 Mon (10 accounts by display name; ledger: nothing effective 12-18; from 12-21 FRIDAY-1218 (FOOTRACE-EXIT 8 to GY, RETIRE-R3 6), ROT-B7 (6 to GY), ORIGVAR-1218 (C5-NMW-S-short, C), GEN-WEEKLY-1220 (G 3 / D 1 / B 1), GEN-FILL-1221 (G 3 / D 2 / B 2 / C 2); HALT-SCALE-1202 all period; **both sessions started by dispatch after GitHub missed the pre-open schedules: 12-18 run 50319542007 created 09:49:50 ET (first polls 09:53-09:55), 12-21 run 50822753345 created 09:30:21 ET (first polls 09:33-09:35) — OPS-SCHED-0847**; 12-21 low-range holiday lull) | decision minutes of 77: 12-18 **71 ×7 (H, A, GY, Gen, C, D, F), 72 ×2 (G, B), Testing E 69** — 5 lost everywhere to the late start (09:30-09:50 buckets; only 09:50 is in the lab windows: 7 signals at that minute on 12-21, GY 5), the 15:25 bucket in H / A / GY / C / D / E / F (slow ~25-s fetch at 15:25-15:26 near the end of run 50319542007; outside the lab windows, 0 signals at that minute on 12-21), Gen 13:35 and E 13:55 (64.5-s fetches; 0 signals there on 12-21), E 15:10 (6.2-min gap 15:05 → 15:11) · 12-21 **76 ×9** (09:30 bucket only, late start; outside the lab windows), **Graveyard 71** — also lost 10:35, 11:05, 13:25, 14:05 (lab) and 15:05 (6.8-min 14:57-15:06 relay 50822753345 → 50886137434): GY's post-decision poll gap went from 2.7 min median (12-18) to **4.9 min (p90 5.4; 43 of 66 decision polls > 4.5 min)** after the 12-21 moves took it from 51 to 60 enabled setups (fetch also 3.4 → 6.9 s), so any cycle over 5 min skips the next bucket (GX1 has no catch-up); 0 GY signals at those minutes on 12-21 vs 26 on 12-18 → ≈ 5-15 signals lost on the lull, not priceable; no other account > 3.5 min (OPS-POLL-GY1221, housekeeping) (1,465 / 1,540 = 95.1%; 1,465 / 1,480 = 99.0% without the late-start buckets; per account 92.2% GY - 96.1%, nothing < 90%); longest gap 6.8 min (GY 12-21 relay), E 12-18 6.2 min; stale polls 0; polls vs Testing H below 90%: **GY 52% (150 / 286) 12-21**, F 80% 12-18 | 78 of 262 enabled (H 2, G 6, A 4, GY 10, Gen 11, B 9, C 7, D 11, E 12, F 6); **broken 0** — all 44 audit load failures are worktree artifacts (every module on the code branch); 16 are 1-session 12-21 arrivals (10 GEN-WEEKLY-1220 / GEN-FILL-1221 picks, p0 0.54-0.81 each; 6 FRIDAY-1218 / ROT-B7 moves into GY); the rest context-gated GEN on two quiet days, IDX1 ×2 / IDX2 / IDX3 / IDX5, LD1 / LD3 / LD4 / LD5 / LD6, CWT04 crash-day, POD breadth thrust, ULT-14 / ULT-HV2 / NM-RWN4; watch LIQ-pdl-sweep-open15-vwap-long (E, 0 in 22 sessions; min_adv $95M) and the two WBDEPLOY copies GEN-261022-05-…-WB2 (C) / GEN-261022-10-…-WB2 (D), 0 in their 3 sessions (PM BRoplt-gated; parent GEN-261022-05 also 0 since 12-15); RW6G1-…-FD-WB3 fired again (watch closed) | 15 signals: missed-triggered 14 (−0.2R gross / −1.1R net: F BEG-ORB 12, GY orb20_a 2 (+2.1R); 12 of 14 at the first 09:50-09:57 polls, 2 at 10:06 / 10:11 F; 12-21 F 3 = nightly), U9-TGT 1 (G FWD 12-18, unpriced); crosscheck / broker rejects / no quote / mismatch / flatten_failed / unbooked 0; + 75 lost decision minutes (late starts 60, GY slow cycles 4, hand-over / fetch 11; not priceable) | unintended **−0.2R gross / −1.1R net** (15, nothing lost); place in line 47, +10.9R net (+0.23 avg; GY 36 +5.0R, GEN-261029-01 6 +7.4R; scattered, max 8 per setup) — no change; costliest intended: opposite side held 46 +10.5R (GY 34 on 12-18), size < 1 share +1.6R, burst brake +0.9R; everything else saved: closed-R per-setup stop 1,113 −605.4R (H L3-gap-slope-fromopen-FD 572 on 12-18 −324.8R, GY L3 copies 505 −277R), ETB 460 −208.8R, cost filter 380 −145.5R, spread filter −85.3R, open-R per-setup stop 303 −58.4R, spread vs stop −53.8R, lot cap −31.7R; SHOCK-V / backstop / Gen −20R 0; no fix tonight, no decision (OPS-POLL-GY1221 housekeeping) |
-Last audit: **2026-12-21**. Next: Thu 2026-12-24 (sessions 12-22, 12-23, 12-24 half day).
+| **2026-12-24** | 12-22 Tue, 12-23 Wed, 12-24 Thu **half day** (close 13:00, flatten 12:55: 41 decision minutes 09:30-12:50) (10 accounts by display name; ledger: no setup / rule change effective 12-22..12-24 — the 12-24 entries ACCEL-K12 / ACCEL-LEDGER / FASTVAL-1222 / INV-1214-close are generator speed, record-only or research; ACCEL-LATESTART from 12-28; HALT-SCALE-1202 all period; **all three trade runs dispatched 08:51 ET (no scheduled pre-open run any day, OPS-SCHED-0847) — no late start: first poll 09:30:00-02 in all 30 account-sessions**) | decision minutes (exact-minute measure of every earlier audit): **1,948 / 1,950 (99.9%)** — 77 ×20 on 12-22 / 12-23 except **Graveyard 12-22 76** (14:30 bucket at the 14:25 hand-over, first poll inside it 14:31:26), 41 ×10 on 12-24 except **Gen 40** (11:10 bucket: 434-s gap 11:05:13 → 11:12:27 from two 135-s `git push` connect timeouts = OPS-GEN-PUSH-1224). **New bucket measure: 1,950 / 1,950 evaluated (100%)** — both buckets were decided late (1.4 / 2.5 min), not lost (GX1 decides the latest completed 5-min bucket at any poll inside the next 5 minutes). Longest gap 2.5-4.6 min elsewhere (14:25 hand-over); stale polls 0; nothing < 90% | 75 of 242 enabled (H 2, G 6, A 6, GY 11, Gen 12, B 9, C 9, D 6, E 11, F 3); **broken 0** (load failures 0 against the code branch; context gates (BR / SPY / QQQ) fired every day); half day removed 1 of 3 sessions for PM / LATE windows | missed-triggered 14 (GY orb20_a 7, F BEG-ORB 5, C orb20_a-WB3 2; 13 at the first 09:50-10:08 polls), U9-TGT 2; broker rejects / crosscheck / no quote / mismatch / flatten_failed / unbooked 0; in-session push failures 12-22 8 + 12-23 2 were fast rejects (no gap) | unintended **16 signals, −7.9R gross / −9.3R net** (would have lost); place in line 27 −8.1R, no change; costliest intended: spread filter 298 +6.8R (GY 106 +10.2R), max positions per setup 41 +5.3R (GY GEN-261029-01); saved: cost filter −118.8R, ETB −116.9R |
+Last audit: **2026-12-24**. Next: Mon 2026-12-28 (session 12-28; 12-25 market closed).
+
+## 2026-12-24 — answer first (sessions 12-22 Tue, 12-23 Wed, 12-24 Thu half day; 10 accounts by display name)
+
+Script `research/ops/blocked1224_audit.py` (= blocked1221_audit.py with the dates set, 12-24 as a half day (41 decision
+minutes 09:30-12:50, flatten 12:55, close 13:00), strategy modules read from the code branch (`MCF_CODE`), plus a bucket
+measure and the post-decision cycle per account-session; one account per run, merged into `blocked1224_results.json`).
+Same fixed audit cost model as every earlier audit (not LR8). **Rule changes inside the window** (research/ledger.jsonl on
+the code branch): none that touch setups, exits, rosters or caps — the 12-24 entries ACCEL-K12 (generator speed, identical
+picks), ACCEL-LEDGER (record only), FASTVAL-1222 (research only) and INV-1214-close; ACCEL-LATESTART starts 12-28.
+Rosters = the 12-21 moves (FRIDAY-1218 / ROT-B7 / ORIGVAR-1218 / GEN-WEEKLY-1220 / GEN-FILL-1221). HALT-SCALE-1202 all period.
+Holiday-week tape; 12-24 a half day.
+
+- **Coverage: 1,948 of 1,950 decision minutes (99.9%) on the exact-minute measure; every bucket evaluated (100%) on the
+  new bucket measure. No late start, nothing below 90%.**
+  - **Starts:** all three trade runs (51074339998, 51348532953, 51598553252) were dispatched at 08:51 ET — GitHub ran no
+    scheduled pre-open trade run on any of the three days (OPS-SCHED-0847, already with the owner; ACCEL-LATESTART alert
+    from 12-28). Because 08:51 is before the open, every account polled from 09:30:00-02 in all 30 account-sessions: 0
+    buckets lost to a start. Hand-over 12-22 / 12-23 at ~14:25 (2.9-4.6 min, standby runs 51147136877 / 51416380800); no
+    hand-over on the half day; last polls 15:54 / 12:54 everywhere.
+  - **Gen 12-24 (known, OPS-GEN-PUSH-1224):** 434-s gap 11:05:13 → 11:12:27 from two in-session `git push` attempts that each
+    failed after ~135 s ("Failed to connect to github.com port 443", log 11:09:17 / 11:11:32). The 11:10 decision minute was
+    never polled, but the 11:12:27 poll (latest bar 11:11) still decided the 11:05-11:10 bucket under GX1 → evaluated 2.5 min
+    late, not lost (0 Gen signals 11:04-11:20 on 12-24; 3 at 11:10 on 12-22 / 12-23).
+  - **Did it recur? Not as a gap.** In-session push failures on the other days were fast server-side rejects with no
+    poll gap: 12-22 eight "remote: fatal error in commit_refs_rules" (H 2, G 3, Gen 2, B 1), each followed by a failed
+    `pull --rebase` ("unstaged changes"); 12-23 one in H and one HTTP 403 in Testing D (12:21 ET). Longest gap on 12-22 /
+    12-23 in any account 4.6 min (at the hand-over). Later pushes and every final push succeeded (all journals and poll
+    logs complete on the data branches). Only the 12-24 connect timeouts blocked the loop.
+  - Graveyard 12-22: the 14:30 decision minute was not polled at the 14:25 hand-over (4.4-min gap); first poll inside the
+    bucket 14:31:26 → decided 1.4 min late, not lost.
+  - **Method note (new):** every earlier audit counted a decision minute as missed when no poll saw that exact minute. GX1
+    decides the latest completed 5-minute bucket at any later poll inside the next 5 minutes, so a bucket is lost only when
+    no poll lands in [k, k+4]. Earlier "lost" buckets from slow cycles / hand-overs may partly have been late instead;
+    earlier figures are left as published. Both measures are in the results JSON (`decision_missed`, `bucket_lost`, `bucket_late`).
+  - **OPS-POLL-GY1221 stays closed:** Graveyard post-decision cycle median 2.9 / 3.1 / 3.3 min (p90 3.5 / 3.6 / 3.5) on
+    12-22 / 12-23 / 12-24 vs 4.9 on 12-21; decision polls > 4.5 min 1 / 1 / 0 (12-21: 43).
+  - Polls vs Testing H below 90% (non-decision minutes only, OPS-POLL): Graveyard 83% / 86% (12-22 / 12-23), Testing F 83% /
+    88%, Testing D 88% 12-22, Testing A 89% 12-22. Stale polls 0; data-stale pauses / outages 0; bar-fetch "connection
+    aborted" batches (12-22: B 4 at 10:13, D 1 at 10:04, C 1 at 14:14; 12-24: B 2 at 11:14) were retried in the poll (no gap).
+- **Never fired: 75 of 242 enabled, broken 0** (H 2, G 6, A 6, GY 11, Gen 12, B 9, C 9, D 6, E 11, F 3).
+  - Load failures 0 (modules read from `claude/intraday-trading-system-witis4`; every module exists). Context gates work:
+    BR / SPY / QQQ-gated setups fired on each of the three days (e.g. 12-24 BRopgt 10, BRvwgt 9, SPYgt 7, QQQgt 5).
+  - The half day closed at 13:00, so setups with PM / LATE windows (13:00-15:00 starts) had 2 chances, not 3: 25 of the 75.
+  - Rare by design: IDX1 (B hold / C trail), IDX2 (G, 0 live ever in 31 sessions), IDX3 (F), IDX5 (E) index-dip; LD3 (B),
+    LD4 (D), LD5 (F), LD7 (C) breadth-turn; CWT04 backside (A a15-vwaptest, B lh-a15, E lh-a25, G vwaptest-a25) crash-day;
+    GEN-POD1022-01 / -02 / -03 (Gen); ULT-HV1 (G), ULT-HV2 (D), ETFDISP (G), NM-RWN4 / RWN5 (D), RWN5-WB3 (G), NM-RWR4 (E),
+    NM-PM-gapdn (C), NM-ETF-late-dip-WB1 (B), CWT12-flag-s1 (C), RW6G1 (B). The GEN setups are context-gated with own-screen
+    3-session chance of zero 0.14-0.88.
+  - Recent arrivals (in their first 4 sessions): GEN-261220-02 (D), GEN-261221-08 / -18 (C), GEN-261221-14 (G); in the
+    Graveyard since 12-21: GEN-261023-10 (0 in its 4 sessions there; lunch, breadth-gated), ST7Q (1 signal 12-21).
+  - Watch (rare, not broken): **LIQ-pdl-sweep-open15-vwap-long** (Testing E, now 0 in 25 sessions there; min_adv $95M,
+    no context gate) and **GEN-261022-05-…-WB2** (Testing C, 0 in its 6 sessions; parent GEN-261022-05 in Testing B
+    0 since 12-15; both PM BRoplt-gated, only 2 PM sessions this period). GEN-261022-10-…-WB2 (D) fired — watch closed.
+- **Unintended blocks: 16 signals, −7.9R gross / −9.3R net what-if (would have lost).**
+  - missed-triggered 14, −8.7R gross / −10.1R net: Graveyard orb20_a 7 (−7.6R), Testing F BEG-ORB-orb15-inplay-stopOR 5
+    (−1.1R), Testing C orb20_a-WB3 2 (−1.4R); 13 of 14 at the first 09:50-09:58 polls (known first-poll timing), GY HUBG
+    10:08 (10:05 trigger).
+  - U9-TGT quote guard 2, +0.8R gross / +0.8R net: Testing C CWT05-flush-m075-v3-long CDNA 12-23, Testing D
+    CWT14-failbrk-orl-p10-long-WB5 PAYX 12-22 (target passed at quote).
+  - Broker rejects (bracket, qty, buying power, not tradable, dropped connection), crosscheck, no quote, position mismatch,
+    flatten_failed, unbooked orders, job crashes / exceptions in the session logs: 0. Lost decision buckets: 0 (2 late).
+- **Place in line:** 27 signals lost to another setup, −8.1R net (worse than the accounts' live averages) — Graveyard 21
+  −7.3R (L3-gap-slope-fromopen-FD-RQa-1230 5 −5.5R behind GEN-261020-07; GEN-261029-01 5 +3.0R, n = 5), others 0-2 each
+  → no order or cap change.
+- **Intended blocks that cost the most (one line each, no change):**
+  1. **Spread filter** — 298 skips, +6.8R net what-if (Graveyard 106 +10.2R: ULT-05-withgap-cont-short 20, GEN-261029-01 13;
+     Testing H 22 +6.9R; Gen −8.6R). The costliest intended block, small per skip (+0.02R).
+  2. **Max positions per setup** — 41 skips, +5.3R (all Graveyard GEN-261029-01-ORBfailUp-…-QQQgt0p3-hold-long, 12-23 26 /
+     12-24 15; the same setup also took 66 burst-brake skips that saved −18.6R).
+  Saved: cost filter 379 −118.8R (H GEN-261029-05 68), not shortable / ETB 425 −116.9R, spread vs stop 124 −44.4R, burst
+  brake 67 −18.6R, closed-R per-setup stop 39 −12.8R, price below minimum 9 −8.3R, opposite side 24 −5.7R, lot cap 8 −5.5R,
+  size < 1 share 30 −4.0R, open-R per-setup stop 74 −2.4R. SHOCK-V, the 2.5R × setups backstop and Gen's −20R halt blocked 0.
+- **No bug fix tonight, no owner decision.** OPS-GEN-PUSH-1224 (housekeeping watch) updated: the blocking connect timeout
+  did not recur on 12-22 / 12-23; the other push failures were fast rejects (fix question unchanged: non-blocking or
+  short-timeout in-session push). OPS-SCHED-0847 (pre-open schedule dropped 3 of 3 days, dispatch 08:51 covered it) stays
+  with the owner.
+
+*Educational only — not financial advice. What-if prices are not live results.*
 
 ## 2026-12-21 — answer first (sessions 12-18 Fri, 12-21 Mon; 10 accounts by display name)
 
