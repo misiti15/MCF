@@ -1,0 +1,303 @@
+{
+ "note": "Educational only - not financial advice. FASTSIG vs Live. Port check on CAL; TEST scored once after t3_clock/frozen.json (file time 2026-12-23 17:47 ET; not committed first).",
+ "engine": "FASTSIG-KA port, K0, fastval input rules (root fv)",
+ "port_check": {
+  "setup_sessions": 140,
+  "days": [
+   "2026-12-16",
+   "2026-12-17 [added: the two registered days give only 93]",
+   "2026-12-18"
+  ],
+  "max_abs_d_match_pt": 0.20619,
+  "max_abs_d_extra_pt": 0.63291,
+  "pass_within_1pt": true
+ },
+ "input_faults_found_[added]": {
+  "partial 12-15 pack in the 12-16 priors": {
+   "partial (fastval)": {
+    "signals": {
+     "live": 790,
+     "eng": 829,
+     "both": 626,
+     "match": 0.7924050632911392,
+     "extra": 0.2569620253164557,
+     "gate_n": 409,
+     "gate_identity": 0.9290953545232273
+    },
+    "lots": {
+     "live_trades": 275,
+     "pred_trades": 302,
+     "matched": 194,
+     "match": 0.7054545454545454,
+     "extra": 0.3927272727272727
+    }
+   },
+   "full pack": {
+    "signals": {
+     "live": 790,
+     "eng": 782,
+     "both": 777,
+     "match": 0.9835443037974684,
+     "extra": 0.006329113924050633,
+     "gate_n": 549,
+     "gate_identity": 0.9289617486338798
+    },
+    "lots": {
+     "live_trades": 275,
+     "pred_trades": 296,
+     "matched": 254,
+     "match": 0.9236363636363636,
+     "extra": 0.15272727272727274
+    }
+   }
+  },
+  "account_primary.yaml never merged by harness.config_at": {
+   "tasks": 21,
+   "without (fastval)": {
+    "live_trades": 116,
+    "pred_trades": 188,
+    "matched": 85,
+    "match": 0.7327586206896551,
+    "extra": 0.8879310344827587,
+    "r_bias": -0.012653148845911264,
+    "r_bias_ci": [
+     -0.035970897296980234,
+     0.010664599605157702
+    ],
+    "level_bias_trade_weighted": 0.027358163502726324,
+    "setup_n": 4,
+    "setup_pearson": 0.9267425347211521,
+    "setup_sign_agree": 0.75
+   },
+   "with": {
+    "live_trades": 116,
+    "pred_trades": 130,
+    "matched": 87,
+    "match": 0.75,
+    "extra": 0.3706896551724138,
+    "r_bias": -0.013218252110462422,
+    "r_bias_ci": [
+     -0.036047052056252187,
+     0.009610547835327344
+    ],
+    "level_bias_trade_weighted": -0.05849027032782966,
+    "setup_n": 4,
+    "setup_pearson": 0.9027820243756742,
+    "setup_sign_agree": 0.75
+   }
+  },
+  "12-17, 47 parents": {
+   "fastval inputs": {
+    "signals": {
+     "live": 505,
+     "eng": 506,
+     "both": 505,
+     "match": 1.0,
+     "extra": 0.0019801980198019802,
+     "gate_n": 336,
+     "gate_identity": 0.9166666666666666
+    },
+    "lots": {
+     "live_trades": 149,
+     "pred_trades": 208,
+     "matched": 141,
+     "match": 0.9463087248322147,
+     "extra": 0.44966442953020136
+    }
+   },
+   "capsule inputs": {
+    "signals": {
+     "live": 505,
+     "eng": 505,
+     "both": 505,
+     "match": 1.0,
+     "extra": 0.0,
+     "gate_n": 336,
+     "gate_identity": 0.9375
+    },
+    "lots": {
+     "live_trades": 149,
+     "pred_trades": 159,
+     "matched": 141,
+     "match": 0.9463087248322147,
+     "extra": 0.12080536912751678
+    }
+   }
+  }
+ },
+ "determinism": {
+  "same root twice": "47 setup-sessions, 188 files, 0 different",
+  "capsule vs root built from the live branches (same bars + priors files)": "47 setup-sessions, 188 files, 0 different"
+ },
+ "configs_scored_CAL": 4,
+ "test": {
+  "verdict": "PROMISING (not PASS)",
+  "chosen_arm": "K2",
+  "detail": "test_scores.json, test_daily.csv",
+  "headline_match_extra": {
+   "K0": {
+    "TEST": [
+     91.91,
+     11.18
+    ],
+    "TEST-FRESH": [
+     93.77,
+     13.66
+    ],
+    "TEST w/o 12-02": [
+     92.61,
+     12.63
+    ]
+   },
+   "K1": {
+    "TEST": [
+     93.58,
+     9.14
+    ],
+    "TEST-FRESH": [
+     95.09,
+     10.34
+    ],
+    "TEST w/o 12-02": [
+     94.5,
+     10.22
+    ]
+   },
+   "K2": {
+    "TEST": [
+     94.19,
+     8.96
+    ],
+    "TEST-FRESH": [
+     95.49,
+     10.34
+    ],
+    "TEST w/o 12-02": [
+     94.59,
+     10.05
+    ]
+   },
+   "LEAK": {
+    "TEST": [
+     98.64,
+     4.08
+    ],
+    "TEST-FRESH": [
+     99.34,
+     4.64
+    ],
+    "TEST w/o 12-02": [
+     98.63,
+     5.07
+    ]
+   },
+   "LEAKSIP": {
+    "TEST": [
+     98.64,
+     4.2
+    ],
+    "TEST-FRESH": [
+     99.34,
+     5.04
+    ],
+    "TEST w/o 12-02": [
+     98.63,
+     5.24
+    ]
+   },
+   "K3a": {
+    "TEST": [
+     94.63,
+     7.35
+    ],
+    "TEST-FRESH": [
+     95.36,
+     8.36
+    ],
+    "TEST w/o 12-02": [
+     95.19,
+     8.33
+    ]
+   },
+   "K3b": {
+    "TEST": [
+     95.68,
+     6.98
+    ],
+    "TEST-FRESH": [
+     95.89,
+     8.09
+    ],
+    "TEST w/o 12-02": [
+     95.88,
+     7.9
+    ]
+   }
+  },
+  "compare": {
+   "K1-K0": {
+    "TEST": 3.7059913526868438,
+    "FRESH": 4.641909814323597,
+    "w/o 12-02": 4.295532646048105,
+    "days_better": 5
+   },
+   "K2-K0": {
+    "TEST": 4.508956145768995,
+    "FRESH": 5.039787798408479,
+    "w/o 12-02": 4.553264604810991,
+    "days_better": 5
+   },
+   "K2-K1": {
+    "TEST": 0.8029647930821504,
+    "FRESH": 0.3978779840848823,
+    "w/o 12-02": 0.2577319587628857,
+    "days_better": 3
+   },
+   "K3a-K0": {
+    "TEST": 6.547251389746755,
+    "FRESH": 6.896551724137923,
+    "w/o 12-02": 6.872852233676962,
+    "days_better": 5
+   },
+   "K3b-K0": {
+    "TEST": 7.967881408276711,
+    "FRESH": 7.692307692307687,
+    "w/o 12-02": 7.989690721649478,
+    "days_better": 5
+   },
+   "K3a-K2": {
+    "TEST": 2.0382952439777613,
+    "FRESH": 1.8567639257294433,
+    "w/o 12-02": 2.319587628865971,
+    "days_better": 3
+   },
+   "K3b-K3a": {
+    "TEST": 1.4206300185299559,
+    "FRESH": 0.7957559681697646,
+    "w/o 12-02": 1.1168384879725157,
+    "days_better": 5
+   },
+   "LEAK-K2": {
+    "TEST": 9.326744904261897,
+    "FRESH": 9.549071618037141,
+    "w/o 12-02": 9.020618556701033,
+    "days_better": 5
+   },
+   "LEAKSIP-K2": {
+    "TEST": 9.203211859172333,
+    "FRESH": 9.151193633952259,
+    "w/o 12-02": 8.848797250859109,
+    "days_better": 5
+   }
+  },
+  "added_arms": [
+   "LEAKSIP",
+   "K3a",
+   "K3b"
+  ],
+  "sip_points_K2": 3177,
+  "sip_bytes_raw_K2": 276000,
+  "determinism_12-22": "36 setup-sessions, 144 files, 0 different: capsule vs root from live branches (own bars pack; priors copied from capsule), and capsule twice"
+ },
+ "configs_scored_TEST": 7
+}

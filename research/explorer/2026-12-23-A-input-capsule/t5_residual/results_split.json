@@ -1,0 +1,203 @@
+{
+ "TEST": {
+  "K2": {
+   "extra": {
+    "spread gate": 67,
+    "book: setup daily stop": 62,
+    "book: burst brake": 10,
+    "timing (other poll)": 2,
+    "borrow": 2,
+    "other: position mismatch": 1,
+    "timing (same poll, entry > 2 min)": 1
+   },
+   "missing": {
+    "spread gate": 69,
+    "no signal": 14,
+    "book: setup daily stop": 5,
+    "timing (other poll)": 2,
+    "borrow": 2,
+    "timing (same poll, entry > 2 min)": 1,
+    "book: burst brake": 1
+   }
+  },
+  "LEAK": {
+   "extra": {
+    "book: setup daily stop": 54,
+    "book: burst brake": 7,
+    "borrow": 2,
+    "other: position mismatch": 1,
+    "timing (other poll)": 1,
+    "timing (same poll, entry > 2 min)": 1
+   },
+   "missing": {
+    "no signal": 14,
+    "book: setup daily stop": 3,
+    "timing (other poll)": 2,
+    "borrow": 2,
+    "timing (same poll, entry > 2 min)": 1
+   }
+  },
+  "LEAKSIP": {
+   "extra": {
+    "book: setup daily stop": 56,
+    "book: burst brake": 6,
+    "timing (other poll)": 2,
+    "borrow": 2,
+    "other: position mismatch": 1,
+    "timing (same poll, entry > 2 min)": 1
+   },
+   "missing": {
+    "no signal": 14,
+    "book: setup daily stop": 3,
+    "timing (other poll)": 2,
+    "borrow": 2,
+    "timing (same poll, entry > 2 min)": 1
+   }
+  }
+ },
+ "TEST-FRESH": {
+  "K2": {
+   "extra": {
+    "book: setup daily stop": 45,
+    "spread gate": 30,
+    "book: burst brake": 2,
+    "timing (other poll)": 1
+   },
+   "missing": {
+    "spread gate": 27,
+    "book: setup daily stop": 3,
+    "no signal": 2,
+    "timing (other poll)": 1,
+    "book: burst brake": 1
+   }
+  },
+  "LEAK": {
+   "extra": {
+    "book: setup daily stop": 35
+   },
+   "missing": {
+    "no signal": 2,
+    "book: setup daily stop": 2,
+    "timing (other poll)": 1
+   }
+  },
+  "LEAKSIP": {
+   "extra": {
+    "book: setup daily stop": 37,
+    "timing (other poll)": 1
+   },
+   "missing": {
+    "no signal": 2,
+    "book: setup daily stop": 2,
+    "timing (other poll)": 1
+   }
+  }
+ },
+ "TEST w/o 12-02": {
+  "K2": {
+   "extra": {
+    "book: setup daily stop": 59,
+    "spread gate": 44,
+    "book: burst brake": 10,
+    "borrow": 2,
+    "timing (other poll)": 1,
+    "timing (same poll, entry > 2 min)": 1
+   },
+   "missing": {
+    "spread gate": 45,
+    "no signal": 12,
+    "book: setup daily stop": 3,
+    "timing (same poll, entry > 2 min)": 1,
+    "timing (other poll)": 1,
+    "book: burst brake": 1
+   }
+  },
+  "LEAK": {
+   "extra": {
+    "book: setup daily stop": 49,
+    "book: burst brake": 7,
+    "borrow": 2,
+    "timing (same poll, entry > 2 min)": 1
+   },
+   "missing": {
+    "no signal": 12,
+    "book: setup daily stop": 2,
+    "timing (same poll, entry > 2 min)": 1,
+    "timing (other poll)": 1
+   }
+  },
+  "LEAKSIP": {
+   "extra": {
+    "book: setup daily stop": 51,
+    "book: burst brake": 6,
+    "borrow": 2,
+    "timing (other poll)": 1,
+    "timing (same poll, entry > 2 min)": 1
+   },
+   "missing": {
+    "no signal": 12,
+    "book: setup daily stop": 2,
+    "timing (same poll, entry > 2 min)": 1,
+    "timing (other poll)": 1
+   }
+  }
+ },
+ "also_in_LEAKSIP_K2": {
+  "extra | book: burst brake": [
+   10,
+   6
+  ],
+  "extra | book: setup daily stop": [
+   62,
+   54
+  ],
+  "extra | borrow": [
+   2,
+   2
+  ],
+  "extra | other: position mismatch": [
+   1,
+   1
+  ],
+  "extra | spread gate": [
+   67,
+   0
+  ],
+  "extra | timing (other poll)": [
+   2,
+   2
+  ],
+  "extra | timing (same poll, entry > 2 min)": [
+   1,
+   1
+  ],
+  "missing | book: burst brake": [
+   1,
+   0
+  ],
+  "missing | book: setup daily stop": [
+   5,
+   3
+  ],
+  "missing | borrow": [
+   2,
+   2
+  ],
+  "missing | no signal": [
+   14,
+   14
+  ],
+  "missing | spread gate": [
+   69,
+   0
+  ],
+  "missing | timing (other poll)": [
+   2,
+   2
+  ],
+  "missing | timing (same poll, entry > 2 min)": [
+   1,
+   1
+  ]
+ }
+}
