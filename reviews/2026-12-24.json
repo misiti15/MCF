@@ -1,0 +1,163 @@
+{
+ "date": "2026-12-24",
+ "disclaimer": "Educational only \u2014 not financial advice.",
+ "today": {
+  "trades": 1,
+  "win_rate": 0.0,
+  "exp_r": -0.393,
+  "total_r": -0.39,
+  "pnl": -2.16,
+  "stop_exit_share": 0.0,
+  "pnl_adj": -2.26,
+  "slip_bps": 11.4
+ },
+ "yesterday": {
+  "trades": 5,
+  "win_rate": 1.0,
+  "exp_r": 0.565,
+  "total_r": 2.83,
+  "pnl": 14.1,
+  "stop_exit_share": 0.0,
+  "pnl_adj": 13.41,
+  "slip_bps": 0.9
+ },
+ "rolling5": {
+  "exp_r": -0.018,
+  "win_rate": 0.544,
+  "pnl": -22.086,
+  "slip_bps": 5.1,
+  "stop_exit_share": 0.193
+ },
+ "rolling20": {
+  "exp_r": -0.082,
+  "win_rate": 0.46,
+  "pnl": -114.725,
+  "slip_bps": 4.98,
+  "stop_exit_share": 0.257
+ },
+ "beat_rolling5": {
+  "exp_r": false,
+  "win_rate": false,
+  "slip_bps": false,
+  "stop_exit_share": true
+ },
+ "by_setup": {
+  "ST7-rsi50dn-long-pm-t1s1-FD": {
+   "trades": 1,
+   "win_rate": 0.0,
+   "exp_r": -0.393,
+   "total_r": -0.39,
+   "pnl": -2.16,
+   "stop_exit_share": 0.0,
+   "pnl_adj": -2.26,
+   "slip_bps": 11.4
+  }
+ },
+ "decisions": [],
+ "signals": {
+  "submitted": 1
+ },
+ "health": {
+  "polls": 163,
+  "last_poll_s": 3.4,
+  "symbols_last_bar": 3505,
+  "last_bar": "12:53",
+  "data_stale": null,
+  "data_outages": [],
+  "outage_actions": [],
+  "earnings_excluded": 50,
+  "earnings_source": "alpaca-news",
+  "earnings_complete": false,
+  "session_close": "13:00",
+  "flatten_at": "12:55",
+  "early_close": true,
+  "risk_state": {
+   "halted": false,
+   "setup_stopped": [],
+   "trades_today": 1,
+   "realized_r": -0.393,
+   "r_basis": "R after costs",
+   "open_r": 0.0,
+   "halt_counts_open": true,
+   "realized_r_after_costs": -0.393,
+   "safety": {
+    "latch_counts_open": {
+     "enabled": true,
+     "latch_open_r": null,
+     "hits": {},
+     "open_r_by_strategy": {},
+     "unmarked_setups": [],
+     "open_marks_ok": true,
+     "fallbacks": {},
+     "fallbacks_total": 0,
+     "carried_marks": 0,
+     "carried_marks_total": 0
+    },
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 14,
+     "x_r": 35.0,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-24 12:54:17.330474-05:00",
+      "r": -0.195,
+      "drop_v1": 0.003,
+      "drop_v2": 0.003,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "netbeta_shadow": {
+     "enabled": false,
+     "budget_r_per_pct": 8.0,
+     "beta_source": "off",
+     "evaluated": 0,
+     "would_block": 0,
+     "would_block_by_setup": {},
+     "last": null
+    }
+   }
+  },
+  "kill": null,
+  "borrow_list": {
+   "symbols": 14467,
+   "at": "2026-12-24 12:30:15.231242-05:00"
+  },
+  "shadow": {
+   "run_id": 3,
+   "of_live": true,
+   "only_setups": 29,
+   "open_lots": 3,
+   "entered": 3,
+   "closed": 0,
+   "polls": 163,
+   "avg_ms": 5125.1,
+   "live_avg_ms": 23990.6,
+   "share_of_poll": 0.214,
+   "only_every_n_polls": 2,
+   "quote_calls": 4,
+   "extras_deferred": 0,
+   "extras_cut": 0,
+   "errors": 0
+  },
+  "position_mismatch": [],
+  "position_check": {
+   "at": "2026-12-24 12:54:17.330474-05:00",
+   "symbols": 1,
+   "blocked": []
+  },
+  "partial_lots": [],
+  "flatten_failed": []
+ },
+ "findings": [
+  "Entry slippage averaged 11.4 bps against the signal price. Candidates: resting stop-entry orders at the broker, or streaming bars to cut polling latency."
+ ]
+}
