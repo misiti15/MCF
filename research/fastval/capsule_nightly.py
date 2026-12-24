@@ -288,6 +288,7 @@ def main(argv=None):
     b.add_argument("--day", required=True)
     b.add_argument("--out", type=Path, required=True)
     b.add_argument("--record", type=Path, default=HERE / "archive", help="where the small manifest/size record goes")
+    b.add_argument("--force", action="store_true", help="rebuild a session that already has a capsule (default: keep it)")
     v = sp.add_parser("verify")
     v.add_argument("file")
     u = sp.add_parser("unpack")
@@ -295,6 +296,14 @@ def main(argv=None):
     u.add_argument("dest", type=Path)
     a = A.parse_args(argv)
     if a.c == "build":
+        old, rec = a.out / f"capsule-{a.day}.tar.xz", a.record / f"{a.day}.json"
+        if old.exists() and rec.exists() and not a.force:     # write-once: a built session is never rebuilt silently
+            S = json.loads(rec.read_text())
+            M, bad = verify(old)
+            m = S["manifest"]
+            print(json.dumps({k: S[k] for k in ("session", "capsule_mb", "raw_mb", "files", "seconds")}
+                             | {"verify_bad": bad, "missing": m["missing"], "partial": m["partial"], "kept": True}, indent=1))
+            return 1 if bad or sha(old.read_bytes()) != S["capsule_sha256"] else 0
         S = build(a.day, a.out)
         M, bad = verify(a.out / S["capsule"])
         S["verify_bad"] = bad

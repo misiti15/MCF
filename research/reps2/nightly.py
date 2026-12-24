@@ -22,6 +22,11 @@ Steps
   7. PRED LEDGER    research/accel/ledger/nightly.py --day <day> -> research/accel/ledger/rows/<day>.jsonl + manifest +
                     SHA256SUMS (owner ACCEL-LEDGER 2026-12-24, record only: append-only, hash-locked early signs per seated
                     setup; never benches / kills / gates anything, rule 26; commit the rows; research/accel/ledger/NIGHTLY.md)
+  8. FASTVAL        research/fastval/capsule_nightly.py build --day <day> --out research/fastval/archive, then
+                    research/fastval/fastcheck.py -> research/fastval/archive/capsule-<day>.tar.xz + <day>.json and
+                    research/fastval/fastcheck/<day>.json (owner FASTVAL-1222 2026-12-24 "archive + score": session-input
+                    capsule + dead / duplicate flags for generator setups, weight 0, never kills; commit all three;
+                    research/fastval/NIGHTLY.md)
 Writes research/reps2/nightly/<day>.md (the block) and appends research/reps2/nightly/history.jsonl. Alerts (in the
 block) when the rolling numbers miss the targets. Research only: never edits config, setups or accounts.
 Educational only - not financial advice."""
@@ -233,6 +238,29 @@ def ledger_step(day: str) -> str:
         return f"- ALERT | prediction ledger not written ({type(e).__name__}: {e})."
 
 
+def fastval_step(day: str) -> str:
+    """Step 8 (owner FASTVAL-1222 2026-12-24, "archive + score"): pack the session's live inputs into one checked capsule
+    (research/fastval/archive/capsule-<day>.tar.xz + <day>.json) and run the fast check of generator setups (dead /
+    duplicate flags, weight 0: never benches, kills or gates anything, rule 26). Separate processes; never fatal."""
+    fv = ROOT / "research/fastval"
+    try:
+        r = subprocess.run([sys.executable, str(fv / "capsule_nightly.py"), "build", "--day", day, "--out", str(fv / "archive")],
+                           capture_output=True, text=True, timeout=1800, cwd=ROOT)
+        d = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {}
+        if r.returncode or not d:
+            return f"- ALERT | session-input capsule not built (exit {r.returncode}: {r.stderr.strip()[-200:]})."
+        f = subprocess.run([sys.executable, str(fv / "fastcheck.py"), "--archive", str(fv / "archive"), "--out", str(fv / "fastcheck"),
+                            "--day", day], capture_output=True, text=True, timeout=900, cwd=ROOT)
+        fl = json.loads(f.stdout[:f.stdout.index("\n}") + 2]) if f.returncode == 0 and "\n}" in f.stdout else {}
+        miss = f" missing {d['missing']}" if d.get("missing") else ""
+        part = f" partial {d['partial']}" if d.get("partial") else ""
+        chk = (f"; fast check: {fl.get('gen_setups')} generator setups, flags {fl.get('flags')} (weight 0, FYI)" if fl
+               else f"; fast check not run (exit {f.returncode})")
+        return f"- FYI | Session-input capsule {day}: {d.get('capsule_mb')} MB, {d.get('files')} files, verify ok{miss}{part}{chk}."
+    except Exception as e:
+        return f"- ALERT | session-input capsule / fast check not run ({type(e).__name__}: {e})."
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--day")
@@ -251,7 +279,7 @@ def main(argv=None):
     fastlane.write(fl, HERE / "fastlane", day)
     sp = sprt.main(["--verdicts-only"])
     txt = block(day, sh, rq, roll, fl, sp)
-    txt = txt.replace("\n\nEducational only", "\n" + footrace_step(day) + "\n" + c20_step(day) + "\n" + ledger_step(day) + "\n\nEducational only", 1)
+    txt = txt.replace("\n\nEducational only", "\n" + footrace_step(day) + "\n" + c20_step(day) + "\n" + ledger_step(day) + "\n" + fastval_step(day) + "\n\nEducational only", 1)
     nd = HERE / "nightly"
     nd.mkdir(exist_ok=True)
     (nd / f"{day}.md").write_text(txt)
