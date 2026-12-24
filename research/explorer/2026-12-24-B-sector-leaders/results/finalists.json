@@ -1,0 +1,199 @@
+{
+ "source": "10-year ETF bars, event-study returns, FIT 2016-04..2021-12 only",
+ "configs_considered": 124,
+ "finalists": [
+  {
+   "id": "13:00|laggard|out|strong|60|follow",
+   "test": "T1",
+   "c": "13:00",
+   "c_minutes": 780,
+   "leg": "laggard",
+   "form": "outright",
+   "strength": "z <= -2",
+   "names": "CORE",
+   "min_names": 8,
+   "condition": null,
+   "direction": "follow",
+   "position": "short",
+   "side": -1,
+   "entry": "open of the bar starting at c + 5 minutes; missing bar = no trade",
+   "exit": "60 minutes after entry",
+   "cost": "lib.leg_cost, column cost",
+   "lib_call": "pick(d[c==780], 'laggard') with |z|>=2; -1 * gross(form='out', hold='60', entry='e') - cost",
+   "warning": "MARKET DRIFT risk: FIT gain is mostly SPY falling and 2020; about zero or negative in R",
+   "before_cost": {
+    "bp": 7.33,
+    "day_t": 3.06,
+    "R": 0.1518,
+    "R_day_t": 2.61
+   },
+   "spread_fees_only": {
+    "bp": 5.22,
+    "day_t": 2.18,
+    "R": 0.0882,
+    "R_day_t": 1.52
+   },
+   "full_cost": {
+    "bp": 2.34,
+    "day_t": 0.98,
+    "R": 0.001,
+    "R_day_t": 0.02
+   },
+   "fit": {
+    "days": 339,
+    "se_bp": 2.4,
+    "wo_best_day_bp": 1.58,
+    "wo_best_2_days_bp": 1.05,
+    "best_day_share": 0.326,
+    "R_wo_best_day": -0.0178,
+    "R_wo_best_2_days": -0.0321,
+    "year_bp": {
+     "2016": -1.56,
+     "2017": -0.71,
+     "2018": 0.26,
+     "2019": -0.51,
+     "2020": 15.91,
+     "2021": -3.25
+    },
+    "year_days": {
+     "2016": 39,
+     "2017": 58,
+     "2018": 70,
+     "2019": 56,
+     "2020": 67,
+     "2021": 49
+    },
+    "unseen_2016_20_bp": 3.29,
+    "hedged_twin": {
+     "before_cost": {
+      "bp": 2.45,
+      "day_t": 1.88
+     },
+     "full_cost": {
+      "bp": -4.95,
+      "day_t": -3.77
+     }
+    }
+   }
+  },
+  {
+   "id": "13:00|leader|out|strong|60|fade",
+   "test": "T1",
+   "c": "13:00",
+   "c_minutes": 780,
+   "leg": "leader",
+   "form": "outright",
+   "strength": "z >= 2",
+   "names": "CORE",
+   "min_names": 8,
+   "condition": null,
+   "direction": "fade",
+   "position": "short",
+   "side": -1,
+   "entry": "open of the bar starting at c + 5 minutes; missing bar = no trade",
+   "exit": "60 minutes after entry",
+   "cost": "lib.leg_cost, column cost",
+   "lib_call": "pick(d[c==780], 'leader') with |z|>=2; -1 * gross(form='out', hold='60', entry='e') - cost",
+   "warning": "MARKET DRIFT risk: FIT gain is mostly SPY falling and 2020; about zero or negative in R",
+   "before_cost": {
+    "bp": 7.95,
+    "day_t": 3.06,
+    "R": 0.117,
+    "R_day_t": 2.28
+   },
+   "spread_fees_only": {
+    "bp": 5.83,
+    "day_t": 2.25,
+    "R": 0.054,
+    "R_day_t": 1.05
+   },
+   "full_cost": {
+    "bp": 2.95,
+    "day_t": 1.14,
+    "R": -0.0325,
+    "R_day_t": -0.63
+   },
+   "fit": {
+    "days": 314,
+    "se_bp": 2.59,
+    "wo_best_day_bp": 1.86,
+    "wo_best_2_days_bp": 1.08,
+    "best_day_share": 0.371,
+    "R_wo_best_day": -0.0451,
+    "R_wo_best_2_days": -0.0574,
+    "year_bp": {
+     "2016": -3.43,
+     "2017": -2.85,
+     "2018": 6.22,
+     "2019": -9.16,
+     "2020": 21.86,
+     "2021": -2.56
+    },
+    "year_days": {
+     "2016": 34,
+     "2017": 50,
+     "2018": 58,
+     "2019": 49,
+     "2020": 65,
+     "2021": 58
+    },
+    "unseen_2016_20_bp": 4.19,
+    "hedged_twin": {
+     "before_cost": {
+      "bp": 2.44,
+      "day_t": 1.68
+     },
+     "full_cost": {
+      "bp": -4.81,
+      "day_t": -3.34
+     }
+    }
+   }
+  }
+ ],
+ "t2_survivors": [],
+ "best_fit_config_if_none": null,
+ "best_per_cell": [
+  {
+   "test": "T1",
+   "config": "10:30|laggard|hed|strong|eod|fade",
+   "leg": "laggard",
+   "form": "hed",
+   "mean": -6.28,
+   "t": -1.74,
+   "min_days": 55,
+   "qualifies": false
+  },
+  {
+   "test": "T1",
+   "config": "13:00|laggard|out|strong|60|follow",
+   "leg": "laggard",
+   "form": "out",
+   "mean": 2.34,
+   "t": 0.98,
+   "min_days": 49,
+   "qualifies": true
+  },
+  {
+   "test": "T1",
+   "config": "11:30|leader|hed|strong|eod|follow",
+   "leg": "leader",
+   "form": "hed",
+   "mean": -5.41,
+   "t": -2.12,
+   "min_days": 48,
+   "qualifies": false
+  },
+  {
+   "test": "T1",
+   "config": "13:00|leader|out|strong|60|fade",
+   "leg": "leader",
+   "form": "out",
+   "mean": 2.95,
+   "t": 1.14,
+   "min_days": 49,
+   "qualifies": true
+  }
+ ],
+ "note": "PREREG rule applied as written, in bp: best FIT day t after full cost per leg x form over T1 + T3 + T3b, FIT mean > 0, >= 40 days in every full FIT year (2017-2021). Both hedged cells have no finalist. best_fit_config_if_none is null because finalists exist. t2_survivors: 10% false-discovery control on FIT, none passed. Frozen before any VALID / TEST outcome was scored. Educational only - not financial advice."
+}
