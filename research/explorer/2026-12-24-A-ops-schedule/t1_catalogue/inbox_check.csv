@@ -1,0 +1,30 @@
+session,source,verdict,written,api_shows
+2026-12-02,2026-12-02.md:69,confirmed,primary-candidates had 0 runs ever at 17:16,"first run ever was a dispatch at 17:17:15; saved 17:19, on time"
+2026-12-03,"2026-12-03.md:6,33,70",confirmed,late start 09:59 via session-guard,"guard cron 09:59:00 -> trade created 09:59:24; first polls 10:02:58-10:04:29. ""09:59"" is the dispatch, trading began about 4 min later"
+2026-12-03,2026-12-03.md:33,wrong,GitHub schedules silent 21:21 ET 12-02 to about 11:00 ET 12-03,"API: last scheduled run 16:26 ET 12-02, next 09:59 ET 12-03 (then 10:15, 10:19, 10:48). The outage began about 5 h earlier and ended about 1 h earlier than written"
+2026-12-03,2026-12-03.md:35,confirmed,"options watch ran only 13:31 / 13:33 / 15:35, no morning scan",same three runs
+2026-12-04,2026-12-04.md:6,confirmed,session started by hand 09:43,"run created 09:43:01, first polls 09:46:05-09:47:58"
+2026-12-04,2026-12-04.md:54,confirmed,primary-candidates dispatched 17:18,"run 17:18:42, saved 17:20"
+2026-12-07,2026-12-07.md:13,confirmed,"watchdog 14:11 startup failure, 14:21 stuck, 15:33 catch-up fine","confirmed; what the note leaves out: accounts had no check 14:17-15:34 (77 min) and 15:34-16:05 (30 min); the stuck run is still ""queued"" on 12-24"
+2026-12-08,2026-12-08.md:6,confirmed,"trade started by dispatch 08:48, 08:35 schedule absent","run 08:48:57; ""skipped"" lines landed 18:44 and 19:45, too late to use"
+2026-12-09,2026-12-09.md:6,confirmed,"trade started by dispatch 08:47, borrow + longhold catch-up 09:33",run 08:47:55; borrow saved 09:33:45
+2026-12-09,2026-12-09.md:6,wrong,"""guard started hunch (09:47)""","run 48328224889 was a user dispatch (Claude task or person), not a bot; the session-guard had no run in its window that day"
+2026-12-10,2026-12-10.md:28,confirmed,trade 08:51 and hunch 09:51 by dispatch,"trade 08:51:11; hunch loop 09:51:58, 2 min past the deadline"
+2026-12-14,2026-12-14.md:38,confirmed,primary-candidates had not run by 17:02,"dispatched 17:33:43, saved 17:36"
+2026-12-15,2026-12-15.md:8,confirmed,trade dispatched 09:21,"run 09:21:38, first polls 09:30:01-02: on time"
+2026-12-15,2026-12-15.md:39,wrong,"run 49529767247 ""06:29 ET dispatch""",it was a GitHub schedule run that landed 06:29 and stopped at its time window (no trading)
+2026-12-17,2026-12-17.md:6,wrong,"""dispatched 09:36 ... runners only picked them up at 09:48""","run created 09:48:33, jobs on runners 2-5 s later. No runner queue: the start itself came late. 2026-12-17.md:72 has the right time"
+2026-12-17,2026-12-17.md:32,wrong,"""decision minutes 09:50-15:45 covered in all 10""","first polls 09:53:21-09:54:50, so the 09:50 bar was missed; 2026-12-17.md:72 says so"
+2026-12-17,2026-12-17.md:72,confirmed,"trade created 08:51 / 09:21 / 09:48; primary-candidates schedule 10:49, 04:38, 20:57","all match. Guard runs on 12-16 were 2 (00:51 and 15:58 ET), the note says 1; neither was in the window"
+2026-12-18,"2026-12-18.md:6,38,45",confirmed,"trade dispatched 09:49:50, 09:50 bar missed again",first polls 09:53:20-09:54:36
+2026-12-21,"2026-12-21.md:6,30,32,71",wrong,"""started by hand 09:23""","GitHub created the run at 09:30:21, first polls 09:33:46-09:35:43. Right that both pre-open schedules were absent and that the 09:50 bar was live"
+2026-12-21,2026-12-21.md:35,confirmed,primary-candidates and store-bars had not run by 17:02,both dispatched 17:33
+2026-12-22,2026-12-22.md:42,confirmed,"08:51 dispatch, relay 14:28, scheduled run closing only, duplicate EOD skipped",all match
+2026-12-23,"2026-12-23.md:34,72",confirmed,08:51 dispatch; 12-22 primary-candidates schedule at 20:50,both match; the 12-23 one was dispatched 17:33:33
+12-04..12-23,none,not written down,options watch: every scan inside its window was a dry run,"29 scans on 14 sessions, 0 saved, 0 mailed; 19 of them, on 13 sessions, printed an alert that was not sent"
+"12-01,02,10,11,15",none,not written down,borrow record missing for 5 sessions; 12-16 only at 16:40,no session was saved by 09:30
+12-01,none,not written down,compass: no mark at all on 12-01; 12-02 ends at 12:30,"38 marks lost for good, 333 of the other 387 filled in later"
+"12-01,02",none,not written down,longhold: no evening mark,"12-02 run landed 16:27, 3 min before the evening phase starts"
+11 sessions,none,not written down,watchdog reached its cap of 45 dispatches a day before 16:05,"no checks at the end of the day: 12-01,02,08,10,11,14,15,16,17,18,21; worst 12-02 (177 min) and 12-16 (167 min)"
+12-02,none,not written down,9 trade dispatches within 4 min at the hand-over,"14:08:23-14:12:26, 8 cancelled while waiting, one took over; no double trading"
+"12-02,15",none (known to research: 2026-12-23-A-input-capsule),not written down,bar packs and tags built mid-session and never rebuilt,12:04 ET (6.2 MB) and 10:44 ET (3.3 MB) against 14.4-16.0 MB on a full day

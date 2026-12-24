@@ -1,0 +1,41 @@
+{
+ "note": "Educational only - not financial advice. Independent recount, Live records only (GitHub Actions, live polls), 17 sessions 12-01..12-23. No R used.",
+ "matches": {
+  "start_bar_0931": "12/17",
+  "start_0950": "14/17",
+  "evening_bar": "14/17",
+  "once_a_session": "107/152 (user 67, bot 20, cron 11, outside 8, chained 1)",
+  "guard": "5/697",
+  "watchdog_acct_sessions_no_gap": "40/170, 4/17 sessions",
+  "watchdog_blind_min_after_cap": 860,
+  "watchdog_blind_min_total": 1008,
+  "hunch": "8/17",
+  "compass_marks": "54 on time, 333 filled later, 38 lost (57 if flag ignored)",
+  "options": "29 dry-run scans on 14 sessions, 19 with alert on 13 sessions, 0 saved",
+  "eod": "170/170",
+  "borrow": "0/17, 12 late, 5 missing"
+ },
+ "differences": {
+  "watchdog_sessions_with_45_dispatches_before_16:00": {
+   "author": 11,
+   "right": 14,
+   "extra": [
+    "12-04 15:46",
+    "12-09 15:54",
+    "12-22 15:53"
+   ],
+   "why": "author counted only sessions with a gap over 20 min after the cap"
+  },
+  "watchdog_12-02_dispatches": {
+   "value": 129,
+   "45th": "11:43",
+   "last": "13:07",
+   "why": "cap did not hold that day; blind stretch starts after the 129th"
+  },
+  "trade_successor_shortest_lead_min": {
+   "author": 4.6,
+   "right": 5.2,
+   "why": "author cuts the end time 14:17:37 to 14:17"
+  }
+ }
+}
