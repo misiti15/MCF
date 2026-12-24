@@ -1,0 +1,28 @@
+SCOUT-1224 | E2 2-year screen (lab frames + daily bars + gates), production + TOD costs | configs 4 (bar 1.499) | geometry t1s1 long only | locked block not read
+   symbol-days: brk2 5835 | ctl2 24247 | brk4 2579 | ctl4 6905
+   frame rows 1889340, sessions 426 (2024-10-29 .. 2026-12-03)
+== BRKGAP1|g2|E0: n 2112 sessions 354 avg -0.104 day-t -0.62 w/o best day -0.116 w/o top2 -0.125 best-day share nan% total -220.1R
+   TRAIN n 866 avg -0.165 | VALID n 1086 avg -0.080 | LATE n 160 avg +0.061
+   day type: down n 559 (109 d) avg -0.155 | flat n 875 (120 d) avg -0.212 | up n 678 (125 d) avg +0.077
+   mechanism control (gap-up inside the 20-day range): n 9209 sessions 421 avg -0.085
+   random entry 09:50..15:00 same symbol-days (200): mean -0.061 p90 -0.037 -> pct 0%
+   PASS BRKGAP1|g2|E0: False
+== BRKGAP1|g2|E1: n 1342 sessions 303 avg -0.007 day-t -1.20 w/o best day -0.027 w/o top2 -0.046 best-day share nan% total -9.9R
+   TRAIN n 519 avg -0.012 | VALID n 669 avg -0.060 | LATE n 154 avg +0.235
+   day type: down n 316 (91 d) avg -0.219 | flat n 462 (109 d) avg -0.028 | up n 564 (103 d) avg +0.128
+   mechanism control (gap-up inside the 20-day range): n 6069 sessions 407 avg -0.070
+   random entry 09:50..15:00 same symbol-days (200): mean +0.065 p90 +0.091 -> pct 0%
+   PASS BRKGAP1|g2|E1: False
+== BRKGAP1|g4|E0: n 938 sessions 268 avg -0.109 day-t -1.17 w/o best day -0.118 w/o top2 -0.126 best-day share nan% total -102.7R
+   TRAIN n 406 avg -0.148 | VALID n 488 avg -0.069 | LATE n 44 avg -0.204
+   day type: down n 260 (85 d) avg -0.029 | flat n 408 (91 d) avg -0.214 | up n 270 (92 d) avg -0.028
+   mechanism control (gap-up inside the 20-day range): n 2493 sessions 346 avg -0.141
+   random entry 09:50..15:00 same symbol-days (200): mean -0.056 p90 -0.019 -> pct 4%
+   PASS BRKGAP1|g4|E0: False
+== BRKGAP1|g4|E1: n 559 sessions 212 avg -0.013 day-t -0.78 w/o best day -0.031 w/o top2 -0.046 best-day share nan% total -7.1R
+   TRAIN n 215 avg +0.097 | VALID n 295 avg -0.141 | LATE n 49 avg +0.279
+   day type: down n 145 (62 d) avg -0.171 | flat n 214 (78 d) avg -0.039 | up n 200 (72 d) avg +0.130
+   mechanism control (gap-up inside the 20-day range): n 1600 sessions 287 avg -0.081
+   random entry 09:50..15:00 same symbol-days (200): mean +0.087 p90 +0.130 -> pct 0%
+   PASS BRKGAP1|g4|E1: False
+Educational only - not financial advice.
