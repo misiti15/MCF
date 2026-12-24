@@ -1,0 +1,12 @@
+HALFHOLD-1224 (Live, 10 journals run 1, dedup, LR8 basis): lots 47822, sessions 57 (2026-10-06..2026-12-24); configs 3
+2026-11-27: lots 672 (classified 622); LONG-HOLD setups 49 (traded today 18); skipped lots 217 R -65.46 avg -0.302; other lots 455 avg -0.078; flatten share skipped 84% / others 38%; same setups on full days avg -0.017 (n 3377)
+2026-12-24: lots 296 (classified 288); LONG-HOLD setups 89 (traded today 24); skipped lots 231 R -68.31 avg -0.296; other lots 65 avg -0.366; flatten share skipped 79% / others 38%; same setups on full days avg -0.055 (n 4650)
+A skip LONG-HOLD on half days: n 448, R -133.77, avg -0.299 (saved +133.77R); by day 2026-11-27 n 217 -65.46R, 2026-12-24 n 231 -68.31R -> bar 1 PASS
+   vs the same setups on full days (lot-weighted): half-day minus full-day -0.271R -> bar 2 PASS
+   breadth: setups improved 26 (saved +141.13R) / worse 8 (lost +7.36R); largest GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold -29.16R (84); w/o it avg -0.287 -> bar 3 PASS
+   by account: gen -13.75/46, gy -45.59/167, od -3.89/12, p -4.64/12, ta -31.87/108, tb -11.43/28, tc -0.18/2, td +0.71/11, te -17.78/43, tf -5.36/19
+   top setups: GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQ -29.16 (84); NS3V1-am-widestop-short -24.14 (85); NS3-failed-vwap-reclaim-short -18.25 (33); GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OP -13.80 (20); GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQ -11.20 (27); GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-A -6.16 (6) | best: GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dg +1.42 (4); RW5-heat30-flowsell-rsi5pop-gapdn-short-FD +1.52 (6); GEN-261022-08-EMAdChglem0p094-Flow3ge1-RVolDayle0p +1.80 (15)
+B half size (descriptive): saved +66.89R
+T full days, LONG-HOLD setups with >= 5 lots each side (23 setups): late (<= 175 min left) n 1288 on 52 sessions avg +0.046 vs early n 4366 avg -0.103; within-setup excess +0.113R, day t +1.82; w/o worst day +0.139; setups late-worse 7 / better 16 -> bar 4 FAIL
+HALFHOLD-1224 PASS False; NEAR-MISS False
+Educational only - not financial advice.
