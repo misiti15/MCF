@@ -3447,10 +3447,10 @@
    "kept inverse longs −114.3R over 841 trades (bar ≥ 0): FAIL",
    "blocked inverse shorts 28 trades, −7.1R; only 57% of setups not worse (bar 60%)"
   ],
-  "why": "Pass bar missed on the kept-longs leg; journal-only, nothing live changes either way. 12-23 nightly: the 12-14 PASS (kept longs +2.6R) did not hold; the forward log now fails the kept-longs leg by a wide margin, so the recommendation stays close.",
+  "why": "Pass bar missed on the kept-longs leg; journal-only, nothing live changes either way. 12-23 nightly: the 12-14 PASS (kept longs +2.6R) did not hold; the forward log now fails the kept-longs leg by a wide margin, so the recommendation stays close. Applied 2026-12-24: forward shadow stopped (removed from the nightly forward-logs routine); research/owner1120/inverse/RULE.md marked CLOSED; backlog inv-longside-1224 (tags inv-long-side); ledger 2026-12-24-inv-1214-close.",
   "link": "research/owner1120/inverse/RULE.md",
-  "status": "open",
-  "answered": null
+  "status": "answered",
+  "answered": "yes, close, 2026-12-24 (owner, chat ~11:00 ET): INV-1214 closed; long-side study as a separate backlog idea"
  },
  {
   "code": "GENMOVE-1214",
@@ -3575,10 +3575,10 @@
    "Speed: one setup alone ~13 s per session (60 sessions ~15-25 min) vs ~11 h for today's Session replay; $0 vendor spend",
    "Forward: live before vs after a date r 0.14; adding replay dAUC +0.010 (CI -0.027..+0.087); ~90% of new GEN setups later lose, kill screens tie kill-everything (+118R vs +121R); Effective-sessions rule: 89.6% trade match < 95%, so replay weight stays 0 (no change proposed)"
   ],
-  "why": "Owner 12-22: find a way to test generator setups much faster with near-100% accuracy to live.",
+  "why": "Owner 12-22: find a way to test generator setups much faster with near-100% accuracy to live. Applied 2026-12-24: nightly session-input capsule (research/fastval/NIGHTLY.md; 12-23 = 3.19 MB) + research-only fast check of generator setups (dead / duplicate flags, weight 0, never kills); ledger 2026-12-24-fastval-1222.",
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/fastval_1222/REPORT.md",
-  "status": "open",
-  "answered": null
+  "status": "answered",
+  "answered": "ARCHIVE+SCORE, 2026-12-24 (owner, chat ~11:00 ET)"
  },
  {
   "code": "ACCEL-K12",
@@ -3590,10 +3590,10 @@
    "0 differences in >30,000 hold-out spec results, picks, overlap keys and 80 panel arrays",
    "cost: about +0.8-0.9 GB peak memory; saves about 2-4 min per weekly run; time to verdict unchanged (median 21 seat-sessions)"
   ],
-  "why": "The only firm accelerator found by ACCEL-1222; exact identity, small gain. If the saved time is spent screening more specs, n_tried must keep being reported (RESEARCH_RULES). The persistent caches K4/K5 are NOT proposed (weekly code changes make them slower).",
+  "why": "The only firm accelerator found by ACCEL-1222; exact identity, small gain. If the saved time is spent screening more specs, n_tried must keep being reported (RESEARCH_RULES). The persistent caches K4/K5 are NOT proposed (weekly code changes make them slower). Applied 2026-12-24: PR #339 (memory guard MCF_GEN_FAST_MAX_MB / MIN_FREE_MB with fallback to the old path; identity test: picks identical to the current generator on a fixed input); ledger 2026-12-24-accel-k12.",
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/accel_1222/REPORT.md",
-  "status": "open",
-  "answered": null
+  "status": "answered",
+  "answered": "yes, 2026-12-24 (owner, chat ~11:00 ET): merge K1+K2 with the memory guard and an identity test - PR #339, merged after 16:00 ET"
  },
  {
   "code": "ACCEL-LEDGER",
@@ -3605,10 +3605,10 @@
    "post-ARENA early-read rank 0.19-0.26 over only 2 blocks (3 needed; earliest firm read about 01-11)",
    "genfreq rows need 3 fixes first (copy leak, publication path, all.days field)"
   ],
-  "why": "The single 12-02 cutoff confounds every out-of-time result; only a dated forward ledger can settle whether early reads carry signal. Rule 26: predictions only, no early-kill use without asking; no new evening message.",
+  "why": "The single 12-02 cutoff confounds every out-of-time result; only a dated forward ledger can settle whether early reads carry signal. Rule 26: predictions only, no early-kill use without asking; no new evening message. Applied 2026-12-24: research/accel/ledger (NIGHTLY.md; step 7 of research/reps2/nightly.py after the foot race); first rows 12-23 (182, sha256 311fdfd1...); 12-21 hash d36f5a71...6519 republished; first block matures ~12-31; ledger 2026-12-24-accel-ledger.",
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/accel_1222/REPORT.md",
-  "status": "open",
-  "answered": null
+  "status": "answered",
+  "answered": "yes, record only, 2026-12-24 (owner, chat ~11:00 ET; condition: update the owner as soon as there is anything substantial)"
  },
  {
   "code": "ACCEL-LATESTART",
@@ -3620,9 +3620,9 @@
    "held-out lab decision bars never evaluated: 0.70% [0.32, 1.08] overall",
    "Testing A shows 4-10 min mid-day poll gaps (2.4-2.6% lost)"
   ],
-  "why": "Lost bars are not why seats are silent (firm negative), but late starts are a real system fault. Monitors may message on system faults (owner 2026-11-23); the watchdog runs in act mode (BRAKE-WATCHDOG), so this check must not act; any job-start change needs a rule-27 review.",
+  "why": "Lost bars are not why seats are silent (firm negative), but late starts are a real system fault. Monitors may message on system faults (owner 2026-11-23); the watchdog runs in act mode (BRAKE-WATCHDOG), so this check must not act; any job-start change needs a rule-27 review. Applied 2026-12-24: PR #340, its own read-only workflow late-start.yml (10:08 / 10:23 ET): first poll at/after 09:50 ET or no job / poll by 10:05 -> system-fault alert; never restarts anything; ledger 2026-12-24-accel-latestart, effective 12-28.",
   "link": "https://github.com/misiti15/MCF/blob/claude/charming-mccarthy-i3rhhr/research/accel_1222/REPORT.md",
-  "status": "open",
-  "answered": null
+  "status": "answered",
+  "answered": "yes, alert only, 2026-12-24 (owner, chat ~11:00 ET: \"this should never happen. It should always start automatically\" - backstop only; root fix OPS-SCHED-0847) - PR #340, merged after 16:00 ET"
  }
 ]
