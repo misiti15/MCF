@@ -1,0 +1,1099 @@
+{
+ "note": "Educational only - not financial advice. Live paper unless stated; candidate counts from nightly notes and ledger; pool = 2-year screen.",
+ "rules_in_window": "SEATS-25 12-07, ROT-B5 12-09, GEN-BATCH-10 + ROT-B6 12-15, WBDEPLOY 12-17, FRIDAY-1218 / ROT-B7 / GEN-WEEKLY / GEN-FILL 12-21, SEAT-MIN from the 12-22 evening audit",
+ "precedence": "T3 supply track: one cause per empty seat-day, nightly supply table, arena flow. Educational only - not financial advice.\nUsage: python3 t3_supply.py <scratchpad root>     (read-only on inputs; writes results.json + seat_ledger.csv beside this file)\n\nPRECEDENCE, STATED BEFORE COUNTING (AMENDMENTS items 2-10; first match wins):\n a  not audited (G, H for 12-17)\n b1 audit fail, account share > 1% | b2 a setup with >= 10 signals > 5% | b3 only a setup with < 10 signals > 5%\n c  audit pass but held: borderline halving, or Testing G \"keep changes minimal\"\n d1 cadence: generator picks that already existed unplaced, or the weekly batch of 5 allowed but not run\n d2 hold: copies that passed the copy rule but are held by the skeptic bar / open card WB-HELD-IN (9 Tier B; upper bound)\n e  candidate existed, rejected for that account (crowding, opposite side, look-alike, mix)\n f  supply: no eligible candidate\nSecond column (what BOUND): free seats served first (d1, d2, e, f as above); a / b / c seats count as binding only while eligible\nunplaced candidates (d1 pool, not holds) are left over; every other a / b / c seat is supply.\n",
+ "empty_by_session": {
+  "2026-12-07": 53,
+  "2026-12-08": 53,
+  "2026-12-09": 57,
+  "2026-12-10": 55,
+  "2026-12-11": 55,
+  "2026-12-14": 58,
+  "2026-12-15": 52,
+  "2026-12-16": 52,
+  "2026-12-17": 46,
+  "2026-12-18": 46,
+  "2026-12-21": 45,
+  "2026-12-22": 45,
+  "2026-12-23": 45,
+  "2026-12-24": 45
+ },
+ "empty_by_account": {
+  "H": 161,
+  "G": 123,
+  "A": 132,
+  "B": 4,
+  "C": 60,
+  "D": 89,
+  "E": 32,
+  "F": 106
+ },
+ "causes": {
+  "all": {
+   "n": 707,
+   "gate": {
+    "a": 23,
+    "b1": 176,
+    "b2": 198,
+    "b3": 92,
+    "c": 32,
+    "d1": 95,
+    "d2": 56,
+    "e": 2,
+    "f": 33
+   },
+   "binding": {
+    "b1": 54,
+    "b2": 8,
+    "b3": 16,
+    "d1": 95,
+    "d2": 56,
+    "e": 2,
+    "f": 476
+   }
+  },
+  "all_ex_1224": {
+   "n": 662,
+   "gate": {
+    "a": 23,
+    "b1": 176,
+    "b2": 180,
+    "b3": 92,
+    "c": 32,
+    "d1": 84,
+    "d2": 47,
+    "e": 2,
+    "f": 26
+   },
+   "binding": {
+    "b1": 54,
+    "b2": 8,
+    "b3": 16,
+    "d1": 84,
+    "d2": 47,
+    "e": 2,
+    "f": 451
+   }
+  },
+  "fit": {
+   "n": 435,
+   "gate": {
+    "b1": 128,
+    "b2": 134,
+    "b3": 56,
+    "c": 28,
+    "d1": 61,
+    "d2": 18,
+    "f": 10
+   },
+   "binding": {
+    "b1": 45,
+    "b2": 8,
+    "b3": 16,
+    "d1": 61,
+    "d2": 18,
+    "f": 287
+   }
+  },
+  "holdout": {
+   "n": 272,
+   "gate": {
+    "a": 23,
+    "b1": 48,
+    "b2": 64,
+    "b3": 36,
+    "c": 4,
+    "d1": 34,
+    "d2": 38,
+    "e": 2,
+    "f": 23
+   },
+   "binding": {
+    "b1": 9,
+    "d1": 34,
+    "d2": 38,
+    "e": 2,
+    "f": 189
+   }
+  },
+  "holdout_ex_1224": {
+   "n": 227,
+   "gate": {
+    "a": 23,
+    "b1": 48,
+    "b2": 46,
+    "b3": 36,
+    "c": 4,
+    "d1": 23,
+    "d2": 29,
+    "e": 2,
+    "f": 16
+   },
+   "binding": {
+    "b1": 9,
+    "d1": 23,
+    "d2": 29,
+    "e": 2,
+    "f": 164
+   }
+  }
+ },
+ "by_session": {
+  "2026-12-07": {
+   "gate": {
+    "b1": 20,
+    "b2": 25,
+    "b3": 8
+   },
+   "binding": {
+    "b1": 12,
+    "b3": 8,
+    "f": 33
+   }
+  },
+  "2026-12-08": {
+   "gate": {
+    "b1": 20,
+    "b2": 8,
+    "b3": 25
+   },
+   "binding": {
+    "b1": 12,
+    "b3": 8,
+    "f": 33
+   }
+  },
+  "2026-12-09": {
+   "gate": {
+    "b1": 30,
+    "b2": 25,
+    "b3": 2
+   },
+   "binding": {
+    "b1": 12,
+    "b2": 8,
+    "f": 37
+   }
+  },
+  "2026-12-10": {
+   "gate": {
+    "b1": 11,
+    "b2": 25,
+    "b3": 2,
+    "d1": 17
+   },
+   "binding": {
+    "b1": 3,
+    "d1": 17,
+    "f": 35
+   }
+  },
+  "2026-12-11": {
+   "gate": {
+    "b1": 11,
+    "b2": 17,
+    "b3": 10,
+    "d1": 17
+   },
+   "binding": {
+    "b1": 3,
+    "d1": 17,
+    "f": 35
+   }
+  },
+  "2026-12-14": {
+   "gate": {
+    "b1": 12,
+    "b2": 20,
+    "b3": 9,
+    "d1": 17
+   },
+   "binding": {
+    "b1": 3,
+    "d1": 17,
+    "f": 38
+   }
+  },
+  "2026-12-15": {
+   "gate": {
+    "b1": 12,
+    "b2": 11,
+    "c": 12,
+    "d1": 5,
+    "d2": 9,
+    "f": 3
+   },
+   "binding": {
+    "d1": 5,
+    "d2": 9,
+    "f": 38
+   }
+  },
+  "2026-12-16": {
+   "gate": {
+    "b1": 12,
+    "b2": 3,
+    "c": 16,
+    "d1": 5,
+    "d2": 9,
+    "f": 7
+   },
+   "binding": {
+    "d1": 5,
+    "d2": 9,
+    "f": 38
+   }
+  },
+  "2026-12-17": {
+   "gate": {
+    "a": 23,
+    "b2": 3,
+    "d1": 5,
+    "d2": 9,
+    "f": 6
+   },
+   "binding": {
+    "d1": 5,
+    "d2": 9,
+    "f": 32
+   }
+  },
+  "2026-12-18": {
+   "gate": {
+    "b1": 12,
+    "b2": 3,
+    "b3": 7,
+    "d1": 5,
+    "d2": 9,
+    "f": 10
+   },
+   "binding": {
+    "d1": 5,
+    "d2": 9,
+    "f": 32
+   }
+  },
+  "2026-12-21": {
+   "gate": {
+    "b1": 12,
+    "b2": 9,
+    "b3": 11,
+    "c": 2,
+    "d2": 9,
+    "e": 2
+   },
+   "binding": {
+    "d2": 9,
+    "e": 2,
+    "f": 34
+   }
+  },
+  "2026-12-22": {
+   "gate": {
+    "b1": 12,
+    "b2": 12,
+    "b3": 18,
+    "c": 1,
+    "d1": 2
+   },
+   "binding": {
+    "b1": 9,
+    "d1": 2,
+    "f": 34
+   }
+  },
+  "2026-12-23": {
+   "gate": {
+    "b1": 12,
+    "b2": 19,
+    "c": 1,
+    "d1": 11,
+    "d2": 2
+   },
+   "binding": {
+    "d1": 11,
+    "d2": 2,
+    "f": 32
+   }
+  },
+  "2026-12-24": {
+   "gate": {
+    "b2": 18,
+    "d1": 11,
+    "d2": 9,
+    "f": 7
+   },
+   "binding": {
+    "d1": 11,
+    "d2": 9,
+    "f": 25
+   }
+  }
+ },
+ "account_empty_spells": 8,
+ "account_cause_spells": {
+  "b1": 4,
+  "a": 2,
+  "d2": 10,
+  "d1": 8,
+  "b3": 7,
+  "b2": 12,
+  "c": 3,
+  "f": 5,
+  "e": 1
+ },
+ "d1_seat_days_on_silent_notes": 24,
+ "sensitivity": {
+  "no_holds": {
+   "all": {
+    "n": 707,
+    "gate": {
+     "a": 23,
+     "b1": 176,
+     "b2": 198,
+     "b3": 92,
+     "c": 32,
+     "d1": 95,
+     "e": 11,
+     "f": 80
+    },
+    "binding": {
+     "b1": 54,
+     "b2": 8,
+     "b3": 16,
+     "d1": 95,
+     "e": 11,
+     "f": 523
+    }
+   },
+   "holdout": {
+    "n": 272,
+    "gate": {
+     "a": 23,
+     "b1": 48,
+     "b2": 64,
+     "b3": 36,
+     "c": 4,
+     "d1": 34,
+     "e": 11,
+     "f": 52
+    },
+    "binding": {
+     "b1": 9,
+     "d1": 34,
+     "e": 11,
+     "f": 218
+    }
+   },
+   "holdout_ex_1224": {
+    "n": 227,
+    "gate": {
+     "a": 23,
+     "b1": 48,
+     "b2": 46,
+     "b3": 36,
+     "c": 4,
+     "d1": 23,
+     "e": 11,
+     "f": 36
+    },
+    "binding": {
+     "b1": 9,
+     "d1": 23,
+     "e": 11,
+     "f": 184
+    }
+   }
+  },
+  "existing_picks_only_no_unrun_batch": {
+   "all": {
+    "n": 707,
+    "gate": {
+     "a": 23,
+     "b1": 176,
+     "b2": 198,
+     "b3": 92,
+     "c": 32,
+     "d1": 89,
+     "d2": 62,
+     "e": 2,
+     "f": 33
+    },
+    "binding": {
+     "b1": 40,
+     "b2": 4,
+     "b3": 10,
+     "d1": 89,
+     "d2": 62,
+     "e": 2,
+     "f": 500
+    }
+   },
+   "holdout": {
+    "n": 272,
+    "gate": {
+     "a": 23,
+     "b1": 48,
+     "b2": 64,
+     "b3": 36,
+     "c": 4,
+     "d1": 34,
+     "d2": 38,
+     "e": 2,
+     "f": 23
+    },
+    "binding": {
+     "b1": 9,
+     "d1": 34,
+     "d2": 38,
+     "e": 2,
+     "f": 189
+    }
+   },
+   "holdout_ex_1224": {
+    "n": 227,
+    "gate": {
+     "a": 23,
+     "b1": 48,
+     "b2": 46,
+     "b3": 36,
+     "c": 4,
+     "d1": 23,
+     "d2": 29,
+     "e": 2,
+     "f": 16
+    },
+    "binding": {
+     "b1": 9,
+     "d1": 23,
+     "d2": 29,
+     "e": 2,
+     "f": 164
+    }
+   }
+  },
+  "drop_picks_the_notes_are_silent_on": {
+   "all": {
+    "n": 707,
+    "gate": {
+     "a": 23,
+     "b1": 176,
+     "b2": 198,
+     "b3": 92,
+     "c": 32,
+     "d1": 71,
+     "d2": 65,
+     "e": 2,
+     "f": 48
+    },
+    "binding": {
+     "b1": 45,
+     "b2": 8,
+     "b3": 16,
+     "d1": 71,
+     "d2": 65,
+     "e": 2,
+     "f": 500
+    }
+   },
+   "holdout": {
+    "n": 272,
+    "gate": {
+     "a": 23,
+     "b1": 48,
+     "b2": 64,
+     "b3": 36,
+     "c": 4,
+     "d1": 10,
+     "d2": 47,
+     "e": 2,
+     "f": 38
+    },
+    "binding": {
+     "d1": 10,
+     "d2": 47,
+     "e": 2,
+     "f": 213
+    }
+   },
+   "holdout_ex_1224": {
+    "n": 227,
+    "gate": {
+     "a": 23,
+     "b1": 48,
+     "b2": 46,
+     "b3": 36,
+     "c": 4,
+     "d1": 10,
+     "d2": 38,
+     "e": 2,
+     "f": 20
+    },
+    "binding": {
+     "d1": 10,
+     "d2": 38,
+     "e": 2,
+     "f": 177
+    }
+   }
+  },
+  "if_pool1222_had_been_approved": {
+   "all": {
+    "n": 707,
+    "gate": {
+     "a": 23,
+     "b1": 176,
+     "b2": 198,
+     "b3": 92,
+     "c": 32,
+     "d1": 95,
+     "d1p": 18,
+     "d2": 45,
+     "e": 2,
+     "f": 26
+    },
+    "binding": {
+     "b1": 66,
+     "b2": 45,
+     "b3": 16,
+     "c": 1,
+     "d1": 95,
+     "d1p": 18,
+     "d2": 45,
+     "e": 2,
+     "f": 419
+    }
+   },
+   "holdout": {
+    "n": 272,
+    "gate": {
+     "a": 23,
+     "b1": 48,
+     "b2": 64,
+     "b3": 36,
+     "c": 4,
+     "d1": 34,
+     "d1p": 18,
+     "d2": 27,
+     "e": 2,
+     "f": 16
+    },
+    "binding": {
+     "b1": 21,
+     "b2": 37,
+     "c": 1,
+     "d1": 34,
+     "d1p": 18,
+     "d2": 27,
+     "e": 2,
+     "f": 132
+    }
+   },
+   "holdout_ex_1224": {
+    "n": 227,
+    "gate": {
+     "a": 23,
+     "b1": 48,
+     "b2": 46,
+     "b3": 36,
+     "c": 4,
+     "d1": 23,
+     "d1p": 2,
+     "d2": 27,
+     "e": 2,
+     "f": 16
+    },
+    "binding": {
+     "b1": 21,
+     "b2": 19,
+     "c": 1,
+     "d1": 23,
+     "d1p": 2,
+     "d2": 27,
+     "e": 2,
+     "f": 132
+    }
+   }
+  }
+ },
+ "nightly": [
+  {
+   "evening": "12-06",
+   "session": "12-07",
+   "free_before_fill": "6 (B2 E4)",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 21,
+    "workbench_held": 9
+   },
+   "seated": "6 generator picks",
+   "bound": "seats (audit): 15 picks left over"
+  },
+  {
+   "evening": "12-07",
+   "session": "12-08",
+   "free_before_fill": "0",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 15,
+    "weekly_batch_not_run": 5,
+    "workbench_held": 9
+   },
+   "seated": "0",
+   "bound": "seats (audit): 20 at most waiting"
+  },
+  {
+   "evening": "12-08",
+   "session": "12-09",
+   "free_before_fill": "0",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 15,
+    "weekly_batch_not_run": 5,
+    "workbench_held": 9
+   },
+   "seated": "0",
+   "bound": "seats (audit)"
+  },
+  {
+   "evening": "12-09",
+   "session": "12-10",
+   "free_before_fill": "19 (A10 D9)",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 2,
+    "graveyard": 0,
+    "generator_unplaced": 15,
+    "weekly_batch_not_run": 5,
+    "workbench_held": 9
+   },
+   "seated": "2 Gen graduates",
+   "bound": "cadence: weekly batch allowed, not run"
+  },
+  {
+   "evening": "12-10",
+   "session": "12-11",
+   "free_before_fill": "17 (A9 D8)",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 15,
+    "weekly_batch_not_run": 5,
+    "workbench_held": 9
+   },
+   "seated": "0",
+   "bound": "cadence: batch allowed, not run (no 2-year data in that session; Gen failing its audit)"
+  },
+  {
+   "evening": "12-11 / 12-13",
+   "session": "12-14",
+   "free_before_fill": "17 (A10 C7)",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 15,
+    "weekly_batch_not_run": 5,
+    "workbench_held": 9
+   },
+   "seated": "0",
+   "bound": "cadence: batch HELD, GEN-BATCH card open"
+  },
+  {
+   "evening": "12-14",
+   "session": "12-15",
+   "free_before_fill": "27 (A12 F10 C5) + G12 reserved",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 2,
+    "graveyard": 0,
+    "generator_unplaced": 15,
+    "workbench_held": 9
+   },
+   "seated": "10 generator picks (owner one-time) + 2 Gen moves to C (owner, GENMOVE-1214)",
+   "bound": "batch size 10, then supply"
+  },
+  {
+   "evening": "12-15",
+   "session": "12-16",
+   "free_before_fill": "21 (A8 F6 D4 C3) + G12 reserved",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 5,
+    "workbench_held": 9
+   },
+   "seated": "0",
+   "bound": "cadence (week's intake used), hold, then supply"
+  },
+  {
+   "evening": "12-16",
+   "session": "12-17",
+   "free_before_fill": "20 after fills (A7 D6 F5 C2); 25 before",
+   "eligible_by_source": {
+    "workbench": 5,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 1,
+    "generator_unplaced": 5,
+    "workbench_held": 9
+   },
+   "seated": "5 Workbench copies + ST1 revival (owner)",
+   "bound": "cadence, hold, then supply"
+  },
+  {
+   "evening": "12-17",
+   "session": "12-18",
+   "free_before_fill": "24 (G11 D6 F5 C2)",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 5,
+    "workbench_held": 9
+   },
+   "seated": "0",
+   "bound": "cadence, hold, then supply"
+  },
+  {
+   "evening": "12-18 / 12-20",
+   "session": "12-21",
+   "free_before_fill": "25 (G13 D6 B4 C2) after C5",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "original_variant": 1,
+    "weekly_batch": 5,
+    "generator_fill_picks": 20,
+    "workbench_held": 9
+   },
+   "seated": "1 original variant + 5 weekly picks + 9 owner one-off picks",
+   "bound": "crowding: 11 picks rejected for the 11 seats left (holds also open)"
+  },
+  {
+   "evening": "12-21",
+   "session": "12-22",
+   "free_before_fill": "2 (B1 C1)",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 11,
+    "workbench_held": 9
+   },
+   "seated": "0",
+   "bound": "seats (audit) and cadence"
+  },
+  {
+   "evening": "12-22",
+   "session": "12-23",
+   "free_before_fill": "13 (A11 B1 C1)",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 11,
+    "workbench_held": 9,
+    "pool1222_not_approved": 200
+   },
+   "seated": "0",
+   "bound": "cadence / approval: 200 screened pool picks not an approved source"
+  },
+  {
+   "evening": "12-23",
+   "session": "12-24",
+   "free_before_fill": "27 (H12 A11 E3 B1)",
+   "eligible_by_source": {
+    "workbench": 0,
+    "backlog": 0,
+    "gen_graduates": 0,
+    "graveyard": 0,
+    "generator_unplaced": 11,
+    "workbench_held": 9,
+    "pool1222_not_approved": 200
+   },
+   "seated": "0",
+   "bound": "cadence / approval, then supply"
+  }
+ ],
+ "flow": {
+  "seated": {
+   "2026-12-02": 145,
+   "2026-12-03": 139,
+   "2026-12-04": 139,
+   "2026-12-07": 147,
+   "2026-12-08": 147,
+   "2026-12-09": 143,
+   "2026-12-10": 145,
+   "2026-12-11": 145,
+   "2026-12-14": 142,
+   "2026-12-15": 148,
+   "2026-12-16": 148,
+   "2026-12-17": 154,
+   "2026-12-18": 154,
+   "2026-12-21": 155,
+   "2026-12-22": 155,
+   "2026-12-23": 155,
+   "2026-12-24": 155
+  },
+  "weeks": {
+   "wk 12-02 (3 sess)": {
+    "arrivals": 0,
+    "departures": 6,
+    "net": -6,
+    "arrivals_by_source": {},
+    "departures_by_reason": {
+     "rotation floor to Graveyard": 6
+    },
+    "new_to_arena": 0
+   },
+   "wk 12-07 (5)": {
+    "arrivals": 17,
+    "departures": 11,
+    "net": 6,
+    "arrivals_by_source": {
+     "generator pick (new)": 9,
+     "Workbench copy (new)": 5,
+     "from Setup Generator (move)": 3
+    },
+    "departures_by_reason": {
+     "review exit to Graveyard": 4,
+     "rotation floor to Graveyard": 4,
+     "losing-copy exit to Graveyard": 3
+    },
+    "new_to_arena": 14
+   },
+   "wk 12-14 (5)": {
+    "arrivals": 18,
+    "departures": 9,
+    "net": 9,
+    "arrivals_by_source": {
+     "generator pick (new)": 10,
+     "Workbench copy (new)": 5,
+     "from Setup Generator (move)": 2,
+     "Graveyard revival (move)": 1
+    },
+    "departures_by_reason": {
+     "rotation floor to Graveyard": 6,
+     "review exit to Graveyard": 2,
+     "retired": 1
+    },
+    "new_to_arena": 15
+   },
+   "wk 12-21 (4, half day)": {
+    "arrivals": 15,
+    "departures": 14,
+    "net": 1,
+    "arrivals_by_source": {
+     "generator pick (new)": 14,
+     "original-research variant (new)": 1
+    },
+    "departures_by_reason": {
+     "review exit to Graveyard": 7,
+     "rotation floor to Graveyard": 6,
+     "retired": 1
+    },
+    "new_to_arena": 15
+   }
+  },
+  "since_1207": {
+   "arrivals": 50,
+   "departures": 34,
+   "seated_1204": 139,
+   "seated_1224": 155,
+   "departures_per_seated_session": 0.0162,
+   "departures_per_week_avg_3wk": 11.3,
+   "standing_arrivals": 13,
+   "arrivals_by_ledger": {
+    "GEN-BATCH-10": 10,
+    "SEATFILL-1204": 9,
+    "GEN-FILL-1221": 9,
+    "SEATFILL-1206": 6,
+    "WBDEPLOY-1216": 5,
+    "GEN-WEEKLY-1220": 5,
+    "SEATFILL-1209": 2,
+    "GENMOVE-1214": 2,
+    "ST1-REVIVE": 1,
+    "ORIGVAR-1218": 1
+   },
+   "departures_by_ledger": {
+    "FRIDAY-1218": 8,
+    "ROT-B6": 6,
+    "ROT-B7": 6,
+    "FRIDAY-1204": 4,
+    "ROT-B5": 4,
+    "L3-COPIES": 3,
+    "FRIDAY-1211": 3
+   }
+  },
+  "inside_moves": 2
+ },
+ "supply_cap_for_t4": {
+  "holdout": {
+   "audit_free": 97,
+   "with_eligible_candidate": 34,
+   "plus_held_copies": 72
+  },
+  "holdout_ex_1224": {
+   "audit_free": 70,
+   "with_eligible_candidate": 23,
+   "plus_held_copies": 52
+  }
+ },
+ "audit_cells_rechecked": 94,
+ "audit_label_recheck_mismatches": [
+  {
+   "session": "2026-12-09",
+   "account": "G",
+   "published": "b2",
+   "recomputed": "b3",
+   "share_pct": 0.57,
+   "setups_over_5pct": [
+    [
+     "ETFDISP-late-dip-hidisp-long",
+     1,
+     6
+    ],
+    [
+     "NM-HL-T75-pm-long",
+     1,
+     8
+    ]
+   ]
+  },
+  {
+   "session": "2026-12-17",
+   "account": "H",
+   "published": "n/a",
+   "recomputed": "b1",
+   "share_pct": 2.99,
+   "setups_over_5pct": [
+    [
+     "L3-gap-slope-fromopen-FD",
+     24,
+     265
+    ]
+   ]
+  },
+  {
+   "session": "2026-12-17",
+   "account": "G",
+   "published": "n/a",
+   "recomputed": "pass",
+   "share_pct": 0.0,
+   "setups_over_5pct": []
+  }
+ ],
+ "notes": [
+  "The b1/b2/b3 split of the binding column depends on account order; only its total means anything.",
+  "Held copies (d2) are an upper bound: 9 Tier B copies passed the copy rule but still lost on one test leg; the card recommends keeping them held.",
+  "Supply here means no candidate allowed by the rules then; the generator itself made 200 screened picks on 12-22 (2-year screen, not an approved source)."
+ ],
+ "owner_decisions": [
+  {
+   "date": "2026-11-25",
+   "code": "GEN2",
+   "decision": "Start it but do 10 initially then 5 a week after that ... don't be too quick to change up its generation process",
+   "source": "docs/live/decisions.json"
+  },
+  {
+   "date": "2026-12-04 11:55 ET",
+   "code": "SEATS-25",
+   "decision": "yes: testing accounts to 25 each; SEATS-30 after a week if blocked signals < 5%",
+   "source": "owner_inbox/2026-12-04.md"
+  },
+  {
+   "date": "2026-12-04 13:00 ET",
+   "code": "GENX-FILL / free-seat rule",
+   "decision": "one-time fill; normally 5 GEN a week and only when >= 5 conservative free seats. \"Slots should only be deemed free if all setups in those slots in that corresponding account have equal opportunity to trade that day.\"",
+   "source": "owner_inbox/2026-12-04.md; ledger 2026-12-07-seatfill-1204"
+  },
+  {
+   "date": "2026-12-04 13:10 ET",
+   "code": "GENX-MIX",
+   "decision": "this fill only: --n 5 --min-long 2, roughly 60/40 short/long; weekly runs keep --min-long 5",
+   "source": "owner_inbox/2026-12-04.md"
+  },
+  {
+   "date": "2026-12-14",
+   "code": "GEN-BATCH",
+   "decision": "\"approve the Gen batch of 10\", \"before today's open\", \"Free testing seats\" - one-time, overrides cadence and hold; effective 12-15",
+   "source": "decisions.json; ledger 2026-12-15-gen-batch-10"
+  },
+  {
+   "date": "2026-12-14",
+   "code": "GENMOVE-1214",
+   "decision": "move if the -2R keeps their numbers similar to other testing setups (2 Gen setups to C)",
+   "source": "ledger 2026-12-15-genmove-1214"
+  },
+  {
+   "date": "2026-12-16",
+   "code": "ST1-REVIVE",
+   "decision": "Promote after close (Graveyard to G, from 12-17)",
+   "source": "ledger 2026-12-17-st1-revive"
+  },
+  {
+   "date": "2026-12-18",
+   "code": "ORIGVAR request",
+   "decision": "fill half the remaining seats with variants of the original research (1 of 13 seats filled)",
+   "source": "ledger 2026-12-21-origvar-1218"
+  },
+  {
+   "date": "2026-12-20",
+   "code": "GEN-FILL-1221",
+   "decision": "We also need to fill those remaining seats with generated setups. Empty seats means less testing. Fill enough seats with generated setups that every setup still has a chance to be signaled. Do not over crowd and be conscious of similar setups in the same account.",
+   "source": "ledger 2026-12-21-gen-fill-1221"
+  },
+  {
+   "date": "2026-12-22 10:05 ET",
+   "code": "SEAT-MIN",
+   "decision": "YES: per-setup 5% test counts only setups with >= 10 signals in the 5-session window; from that evening's audit (session 12-23)",
+   "source": "decisions.json; owner_inbox/2026-12-22.md"
+  },
+  {
+   "date": "2026-12-22 13:25 ET",
+   "code": "SEATS-30",
+   "decision": "HOLD at 25; re-ask when accounts near 25",
+   "source": "decisions.json; owner_inbox/2026-12-22.md"
+  },
+  {
+   "date": "open since 2026-12-04",
+   "code": "WB-HELD-IN",
+   "decision": "no confirmed answer: 9 Tier B copies held by the skeptic bar + 11 barred / other; recommendation on card = keep held",
+   "source": "decisions.json"
+  }
+ ],
+ "configurations": {
+  "planned": 1,
+  "exploratory": 5,
+  "list": [
+   "T3 main ledger (gate + binding columns)",
+   "no_holds",
+   "existing_picks_only_no_unrun_batch",
+   "drop_picks_the_notes_are_silent_on",
+   "if_pool1222_had_been_approved",
+   "arena flow / leak rate"
+  ]
+ }
+}
