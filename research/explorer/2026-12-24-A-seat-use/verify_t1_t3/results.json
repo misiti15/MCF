@@ -1,0 +1,329 @@
+{
+ "note": "Live unless stated. Educational only - not financial advice",
+ "empty": {
+  "all": 707,
+  "ex1224": 662,
+  "holdout": 272,
+  "holdout_ex1224": 227,
+  "only1224": 45
+ },
+ "empty_by_session": {
+  "2026-12-07": 53,
+  "2026-12-08": 53,
+  "2026-12-09": 57,
+  "2026-12-10": 55,
+  "2026-12-11": 55,
+  "2026-12-14": 58,
+  "2026-12-15": 52,
+  "2026-12-16": 52,
+  "2026-12-17": 46,
+  "2026-12-18": 46,
+  "2026-12-21": 45,
+  "2026-12-22": 45,
+  "2026-12-23": 45,
+  "2026-12-24": 45
+ },
+ "empty_by_account": {
+  "H": 161,
+  "G": 123,
+  "A": 132,
+  "B": 4,
+  "C": 60,
+  "D": 89,
+  "E": 32,
+  "F": 106
+ },
+ "bench_entries": 0,
+ "split_blind": {
+  "all": {
+   "b1": 176,
+   "b2": 198,
+   "b3": 92,
+   "borderline": 8,
+   "free": 186,
+   "not_audited": 23,
+   "reserved": 24
+  },
+  "ex1224": {
+   "b1": 176,
+   "b2": 180,
+   "b3": 92,
+   "borderline": 8,
+   "free": 159,
+   "not_audited": 23,
+   "reserved": 24
+  },
+  "holdout": {
+   "b1": 48,
+   "b2": 64,
+   "b3": 36,
+   "borderline": 4,
+   "free": 97,
+   "not_audited": 23
+  },
+  "holdout_ex1224": {
+   "b1": 48,
+   "b2": 46,
+   "b3": 36,
+   "borderline": 4,
+   "free": 70,
+   "not_audited": 23
+  },
+  "only1224": {
+   "b2": 18,
+   "free": 27
+  }
+ },
+ "blind_label": {
+  "account_sessions_with_empty_seats": 100,
+  "t1_state_agree": 100,
+  "t1_diff_type": [
+   [
+    "2026-12-09",
+    "G",
+    {
+     "b2": 8
+    },
+    {
+     "b3": 8
+    }
+   ]
+  ],
+  "t3_diff": []
+ },
+ "audit": {
+  "n": 110,
+  "passfail_agree": 110,
+  "type_mismatch": [
+   {
+    "date": "2026-12-09",
+    "a": "G",
+    "pub": "b2",
+    "mine": "b3",
+    "skips": 3,
+    "signals": 524,
+    "bad": [
+     [
+      "ETFDISP-late-dip-hidisp-lo",
+      1,
+      6
+     ],
+     [
+      "NM-HL-T75-pm-long",
+      1,
+      8
+     ]
+    ]
+   }
+  ],
+  "not_audited": [
+   {
+    "date": "2026-12-17",
+    "a": "H",
+    "pub": "N",
+    "mine": "b1",
+    "skips": 24,
+    "signals": 803,
+    "bad": [
+     [
+      "L3-gap-slope-fromopen-FD",
+      24,
+      265
+     ]
+    ]
+   },
+   {
+    "date": "2026-12-17",
+    "a": "G",
+    "pub": "N",
+    "mine": "P",
+    "skips": 0,
+    "signals": 614,
+    "bad": []
+   }
+  ]
+ },
+ "room_skips_since_1207": {},
+ "max_positions_this_setup_since_1207": {},
+ "open_or_missing_exit": {
+  "H": 0,
+  "G": 0,
+  "A": 0,
+  "B": 0,
+  "C": 0,
+  "D": 0,
+  "E": 0,
+  "F": 0,
+  "Gen": 0
+ },
+ "room_A-H": {
+  "lots_median": 25.0,
+  "lots_max": 83,
+  "bp_median": 6.74,
+  "bp_max": 22.1,
+  "argmax": [
+   "2026-12-17",
+   "B"
+  ]
+ },
+ "room_A-H_ex1224": {
+  "lots_median": 25.5,
+  "lots_max": 83,
+  "bp_median": 6.99,
+  "bp_max": 22.1,
+  "argmax": [
+   "2026-12-17",
+   "B"
+  ]
+ },
+ "room_Gen": {
+  "lots_median": 52.0,
+  "lots_max": 162,
+  "bp_median": 13.62,
+  "bp_max": 43.6,
+  "argmax": [
+   "2026-12-11",
+   "Gen"
+  ]
+ },
+ "flow": {
+  "by_session": {
+   "2026-12-07": [
+    15,
+    7
+   ],
+   "2026-12-09": [
+    0,
+    4
+   ],
+   "2026-12-10": [
+    2,
+    0
+   ],
+   "2026-12-14": [
+    0,
+    3
+   ],
+   "2026-12-15": [
+    12,
+    6
+   ],
+   "2026-12-17": [
+    6,
+    0
+   ],
+   "2026-12-21": [
+    15,
+    14
+   ]
+  },
+  "in": 50,
+  "out": 34,
+  "seated": [
+   139,
+   155
+  ]
+ },
+ "binding": {
+  "as_T3 (15 leftovers + unrun batch; 12-21 rejects reusable later)": {
+   "all": {
+    "audit_or_gate": 78,
+    "none": 478,
+    "cadence": 95,
+    "hold": 56
+   },
+   "ex1224": {
+    "audit_or_gate": 78,
+    "none": 453,
+    "cadence": 84,
+    "hold": 47
+   },
+   "holdout": {
+    "cadence": 34,
+    "hold": 38,
+    "none": 191,
+    "audit_or_gate": 9
+   },
+   "holdout_ex1224": {
+    "cadence": 23,
+    "hold": 29,
+    "none": 166,
+    "audit_or_gate": 9
+   }
+  },
+  "leftovers only after a fill was approved: unrun weekly batch of 5 only": {
+   "all": {
+    "audit_or_gate": 15,
+    "none": 677,
+    "cadence": 15
+   },
+   "ex1224": {
+    "audit_or_gate": 15,
+    "none": 632,
+    "cadence": 15
+   },
+   "holdout": {
+    "none": 272
+   },
+   "holdout_ex1224": {
+    "none": 227
+   }
+  },
+  "as_T3 without the 12-21 rejects (not registered, no longer placeable)": {
+   "all": {
+    "audit_or_gate": 69,
+    "none": 502,
+    "cadence": 71,
+    "hold": 65
+   },
+   "ex1224": {
+    "audit_or_gate": 69,
+    "none": 466,
+    "cadence": 71,
+    "hold": 56
+   },
+   "holdout": {
+    "cadence": 10,
+    "hold": 47,
+    "none": 215
+   },
+   "holdout_ex1224": {
+    "cadence": 10,
+    "hold": 38,
+    "none": 179
+   }
+  },
+  "elastic generator (any audited-free seat could be filled on demand)": {
+   "all": {
+    "audit_or_gate": 521,
+    "cadence": 186
+   },
+   "ex1224": {
+    "audit_or_gate": 503,
+    "cadence": 159
+   },
+   "holdout": {
+    "cadence": 97,
+    "audit_or_gate": 175
+   },
+   "holdout_ex1224": {
+    "cadence": 70,
+    "audit_or_gate": 157
+   }
+  }
+ },
+ "configurations": {
+  "planned": 0,
+  "exploratory": 3,
+  "note": "three alternative candidate readings; the rest is re-computation"
+ },
+ "verdict": "weaker",
+ "corrections": [
+  "T1 b2/b3 split 190/100 uses recomputed types; the published verdicts (binding under amendment 13) give 198/92, as T3 has. Whole gap = Testing G, session 12-09, 8 seats: the note counted a 'position mismatch' row (RW1-FD 2/29, 4/524 = 0.76%); by resource skips alone it is 3/524 and only small-sample setups. FAIL either way.",
+  "T3 'cadence' 95 rests on generator leftovers no rule allowed at the time. GENX-FILL was one-time and 'not repeated' (12-10 note), so 12-10/11/14 had at most 5 allowed candidates a session: 15 seat-days, not 51.",
+  "24 of the 95 (12-22..12-24) reuse picks rejected on 12-21 from a one-off fill; that ledger entry says they keep no name, module or account block. Without them cadence is 71, no candidate + crowding 502.",
+  "T4 supply cap: 34 of 97 falls to 10 of 97 without those rejects (12-24 in or out) and to 0 when only the un-run weekly batch counts.",
+  "T3 'supply' is what approval and cadence allowed, not generator output: both owner fills returned as many picks as seats asked for. If picks could be made on demand (upper bound; 11 of 20 were rejected on 12-21) the gates close 521 of 707, audit fail alone 466.",
+  "So 'no candidate allowed' is 476 as published, 500 (+2 crowding) to 677 on stricter readings; audit binding 78, 69, 15. It stays the largest cause on every reading that needs an approved candidate; its size is not a measured number."
+ ]
+}
