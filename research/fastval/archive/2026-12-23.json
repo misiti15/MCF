@@ -1,0 +1,728 @@
+{
+ "capsule": "capsule-2026-12-23.tar.xz",
+ "capsule_mb": 3.19,
+ "capsule_sha256": "2f812e5cb36b2c47790358d67ac75312c4552373b28676374e7f6ca29659d031",
+ "files": 74,
+ "manifest": {
+  "built_from": {
+   "code_branch": "claude/intraday-trading-system-witis4",
+   "data_branch_heads": {
+    "explore1": "d78084d9b62a4120a449065682568d4b1d2b15ee",
+    "gen": "8f9659fa58bbafdd2307190b22ad3e28388e227d",
+    "graveyard": "0e867c542499e48db2fdaceffb4b1128aa378e24",
+    "livelab": "e0a509b4146c233d061cad702339a6492ec5d174",
+    "primary": "9749c737972892cde066aa8bb08ab1ea097ef767",
+    "testing": "8b50b603214aa19845e00b247ff669411581f21d",
+    "testing2": "472a134c835c2aea2312111cf7fd627728c454ca",
+    "testingd": "90335efcaff89a240017308ff3534ec120873a14",
+    "testinge": "1bf0b30b448490790b5e641847d8334f629da92d",
+    "testingf": "2d91225da1bf6724a413358c9be7650acc2a2f67"
+   }
+  },
+  "built_utc": "2026-12-24T16:26:06Z",
+  "facts": {
+   "bars": {
+    "assets": [
+     "1min-2026-12-23.parquet",
+     "1day-2026-12-23.parquet"
+    ],
+    "mb_1day": 4.37,
+    "mb_1min": 14.37,
+    "release": "bars-2026-12",
+    "rows_1min": 1160695,
+    "stored": true,
+    "symbols": 5224
+   },
+   "borrow": {
+    "note": "by reference only (Explorer-A: stale / late on every session; replays use universe.csv flags)",
+    "sha256": "879b7519e967c3eae590a1021fc55fc948a50e9d1bfcd1ea8b1d1460cddd16ee",
+    "snapshot": "borrow/2026-12-23.csv.gz",
+    "stale": false
+   },
+   "journal": {
+    "explore1": {
+     "orders": 136,
+     "run1_lots": 68,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 298,
+     "trades": 205
+    },
+    "gen": {
+     "orders": 110,
+     "run1_lots": 55,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 249,
+     "trades": 166
+    },
+    "graveyard": {
+     "orders": 410,
+     "run1_lots": 190,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 696,
+     "trades": 538
+    },
+    "livelab": {
+     "orders": 14,
+     "run1_lots": 7,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 63,
+     "trades": 27
+    },
+    "primary": {
+     "orders": 48,
+     "run1_lots": 24,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 149,
+     "trades": 92
+    },
+    "testing": {
+     "orders": 70,
+     "run1_lots": 35,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 190,
+     "trades": 121
+    },
+    "testing2": {
+     "orders": 13,
+     "run1_lots": 5,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 85,
+     "trades": 27
+    },
+    "testingd": {
+     "orders": 58,
+     "run1_lots": 29,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 158,
+     "trades": 97
+    },
+    "testinge": {
+     "orders": 36,
+     "run1_lots": 18,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 98,
+     "trades": 56
+    },
+    "testingf": {
+     "orders": 38,
+     "run1_lots": 18,
+     "run1_open": 0,
+     "runs": 3,
+     "signals": 109,
+     "trades": 65
+    }
+   },
+   "polls": {
+    "explore1": {
+     "chunks": 30,
+     "first": "09:30:01",
+     "last": "15:54:15",
+     "max_gap_from": "14:25:25",
+     "max_gap_s": 242,
+     "rows": 273
+    },
+    "gen": {
+     "chunks": 31,
+     "first": "09:30:01",
+     "last": "15:54:14",
+     "max_gap_from": "14:25:10",
+     "max_gap_s": 211,
+     "rows": 316
+    },
+    "graveyard": {
+     "chunks": 29,
+     "first": "09:30:02",
+     "last": "15:54:21",
+     "max_gap_from": "14:25:19",
+     "max_gap_s": 275,
+     "rows": 254
+    },
+    "livelab": {
+     "chunks": 32,
+     "first": "09:30:01",
+     "last": "15:54:16",
+     "max_gap_from": "14:25:23",
+     "max_gap_s": 257,
+     "rows": 310
+    },
+    "primary": {
+     "chunks": 30,
+     "first": "09:30:01",
+     "last": "15:54:10",
+     "max_gap_from": "14:25:17",
+     "max_gap_s": 241,
+     "rows": 294
+    },
+    "testing": {
+     "chunks": 30,
+     "first": "09:30:01",
+     "last": "15:54:12",
+     "max_gap_from": "14:25:16",
+     "max_gap_s": 253,
+     "rows": 267
+    },
+    "testing2": {
+     "chunks": 31,
+     "first": "09:30:01",
+     "last": "15:54:12",
+     "max_gap_from": "11:40:22",
+     "max_gap_s": 242,
+     "rows": 299
+    },
+    "testingd": {
+     "chunks": 32,
+     "first": "09:30:01",
+     "last": "15:54:17",
+     "max_gap_from": "14:25:19",
+     "max_gap_s": 217,
+     "rows": 326
+    },
+    "testinge": {
+     "chunks": 31,
+     "first": "09:30:00",
+     "last": "15:54:16",
+     "max_gap_from": "14:25:17",
+     "max_gap_s": 263,
+     "rows": 284
+    },
+    "testingf": {
+     "chunks": 30,
+     "first": "09:30:01",
+     "last": "15:54:17",
+     "max_gap_from": "14:25:20",
+     "max_gap_s": 275,
+     "rows": 260
+    }
+   },
+   "quotes": {
+    "explore1": {
+     "chunks": 13,
+     "rows": 137
+    },
+    "gen": {
+     "chunks": 12,
+     "rows": 111
+    },
+    "graveyard": {
+     "chunks": 22,
+     "rows": 318
+    },
+    "livelab": {
+     "chunks": 8,
+     "rows": 20
+    },
+    "primary": {
+     "chunks": 16,
+     "rows": 68
+    },
+    "testing": {
+     "chunks": 13,
+     "rows": 86
+    },
+    "testing2": {
+     "chunks": 8,
+     "rows": 19
+    },
+    "testingd": {
+     "chunks": 19,
+     "rows": 68
+    },
+    "testinge": {
+     "chunks": 8,
+     "rows": 38
+    },
+    "testingf": {
+     "chunks": 16,
+     "rows": 45
+    }
+   },
+   "universe": {
+    "explore1": {
+     "built_at_utc": "2026-12-23T13:52:43+00:00",
+     "commit": "f799b8d32116129d6a343d4350dabb1174e059f7",
+     "committed": "2026-12-23T19:28:17+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "e1628600f0fb00cd754afef6628ebddac2e5cce52edfe00bd3e3e042cb65404e"
+    },
+    "gen": {
+     "built_at_utc": "2026-12-23T13:52:40+00:00",
+     "commit": "71f6cb4484ad140d5af34882d95b3665ecfa0108",
+     "committed": "2026-12-23T19:27:31+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "bde45d3c9e6ba7828049e5bf61f189d3f8e2590a8d7152c5f9202c3cdbcfcf1f"
+    },
+    "graveyard": {
+     "built_at_utc": "2026-12-23T13:53:02+00:00",
+     "commit": "981424a03ed75d4652f64816af70a0ea84d29776",
+     "committed": "2026-12-23T19:28:41+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "add191de90d2a61f6272df79b9483d25aab9821463250a991ce2d8319f6bcb21"
+    },
+    "livelab": {
+     "built_at_utc": "2026-12-23T13:52:41+00:00",
+     "commit": "899d69899536e038f6d2710c269928ff0679b129",
+     "committed": "2026-12-23T19:28:35+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "76a908a77685d68e3ac042eae6ae0da50baccb1b490ce02942f8a14461a39634"
+    },
+    "primary": {
+     "built_at_utc": "2026-12-23T13:53:11+00:00",
+     "commit": "c89ca9e80d0f25d91731bff78237a37353d8c67c",
+     "committed": "2026-12-23T19:27:50+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "2d286058b9d102857445d0428a1693909081b60283cf6b7e5436c98fa0fb5aec"
+    },
+    "testing": {
+     "built_at_utc": "2026-12-23T13:52:52+00:00",
+     "commit": "68be7a050c66a2dc487c8dab166934290eab1d03",
+     "committed": "2026-12-23T19:28:19+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "72cc6e08614439a2927180283b81ec7fc28d0c2a55cdbc9e678af453e19762f6"
+    },
+    "testing2": {
+     "built_at_utc": "2026-12-23T13:52:49+00:00",
+     "commit": "30f48d73fd70e88b4c4080c09bf54a54f7d014ef",
+     "committed": "2026-12-23T19:27:34+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "905ec0bc6d3f8ddaac35a1298f2acd21e939a47168b7124355919cd249e0d252"
+    },
+    "testingd": {
+     "built_at_utc": "2026-12-23T13:52:35+00:00",
+     "commit": "923ee04baaa009fe1d02d9f71525bc9dc01d3e5c",
+     "committed": "2026-12-23T19:27:37+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "95b8778832c1532708ea00d0ac1547fa2c0a046c448579e94d78a1454f0373bd"
+    },
+    "testinge": {
+     "built_at_utc": "2026-12-23T13:52:52+00:00",
+     "commit": "e68140e3ee5838bdf13b1097b2b0b125b314fae4",
+     "committed": "2026-12-23T19:28:39+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "72cc6e08614439a2927180283b81ec7fc28d0c2a55cdbc9e678af453e19762f6"
+    },
+    "testingf": {
+     "built_at_utc": "2026-12-23T13:52:51+00:00",
+     "commit": "f640ba7f9f0a9ead37401170ff641296186fa2f3",
+     "committed": "2026-12-23T19:28:35+00:00",
+     "rows": 5191,
+     "rule": "built on the morning of D",
+     "sha256": "63de08f5a1456270e75ee649dbafe9cb6d51813c4686059b6c192ef16be0ab73"
+    }
+   }
+  },
+  "files": {
+   "code.json": {
+    "bytes": 206,
+    "item": "config",
+    "sha256": "3b9745111854a85d3bf97007b2bbafe0bb29b6db9804b61c0c16a950258b2f04"
+   },
+   "config/raw/account_explore1.yaml": {
+    "bytes": 64686,
+    "item": "config",
+    "sha256": "5fc0e046510ae80744b081ab5c22e589471b9c9b8f5dfddef51d74db8d63b543"
+   },
+   "config/raw/account_gen.yaml": {
+    "bytes": 241190,
+    "item": "config",
+    "sha256": "60c523ec650a39da9dcb51899a0d53221ebef75dc622f105f8d4ff3fc467fcdc"
+   },
+   "config/raw/account_graveyard.yaml": {
+    "bytes": 215313,
+    "item": "config",
+    "sha256": "22f960d6b47cb2173f0a2276bfe30d9871e76af677db9bebded002a6bc685f2f"
+   },
+   "config/raw/account_livelab.yaml": {
+    "bytes": 59834,
+    "item": "config",
+    "sha256": "29cccf497643e8e2c86a35de9a83eceed281ae12ff0ea8d228fed9379e5b9dc8"
+   },
+   "config/raw/account_primary.yaml": {
+    "bytes": 3890,
+    "item": "config",
+    "sha256": "75d089c915e36a645b8b73a946c0ba9b57414fd4806683bb54bf77382a69a8a8"
+   },
+   "config/raw/account_testing.yaml": {
+    "bytes": 63985,
+    "item": "config",
+    "sha256": "ed253dedf39ccb17056d1b0ecfe73a4ca0b9e9c1925688cfb60613d3cbf0a788"
+   },
+   "config/raw/account_testing2.yaml": {
+    "bytes": 91505,
+    "item": "config",
+    "sha256": "c1e263ddc0aa70b8024809536129714af09e27f38117061ec0ffbd65b7276c84"
+   },
+   "config/raw/account_testingd.yaml": {
+    "bytes": 64451,
+    "item": "config",
+    "sha256": "294f4f844ebcfba108afe2c3d41aacb01d53872d6d7a938ce9282c5837e7d7bb"
+   },
+   "config/raw/account_testinge.yaml": {
+    "bytes": 66831,
+    "item": "config",
+    "sha256": "137d169599b9467b3066a98adcf588f32c21da84044a89c28ccb990034153515"
+   },
+   "config/raw/account_testingf.yaml": {
+    "bytes": 54537,
+    "item": "config",
+    "sha256": "4121db5081dff72097eb4154750e3a49af15ecc12bb016c9b1c3635401ea555d"
+   },
+   "config/raw/default.yaml": {
+    "bytes": 59612,
+    "item": "config",
+    "sha256": "3887db6e5f5c4c010d4a7bbd3d7183f99979b7f37d5a10077695c2fad4033e92"
+   },
+   "config/raw/longhold.yaml": {
+    "bytes": 1624,
+    "item": "config",
+    "sha256": "9608992c5df28dced5424cce26e8a1b8ffc6f00e47b216ef4c0330110e099172"
+   },
+   "config/raw/setup_names.yaml": {
+    "bytes": 138199,
+    "item": "config",
+    "sha256": "2601268c71cea684cc4e499ddceb1a381a127d90d4612f8d1530c8fc81abeddd"
+   },
+   "earnings/explore1.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/gen.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/graveyard.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/livelab.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/primary.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/testing.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/testing2.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/testingd.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/testinge.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "earnings/testingf.json": {
+    "bytes": 1851,
+    "item": "earnings",
+    "sha256": "3ae26ee9b20045297683c3bbf43c61d80a8139be9144f06d7f1db7e7f37da6ad"
+   },
+   "journal/explore1.db": {
+    "bytes": 479232,
+    "item": "journal",
+    "sha256": "21c7d75455c1cc757077b61d6da84856ca31ab95ed00939882b3532a0c4ee041"
+   },
+   "journal/gen.db": {
+    "bytes": 397312,
+    "item": "journal",
+    "sha256": "fd5bf2c4dcd91c5ef30d578b025d82d186dac9f806c6d00ded2c8d689b816e40"
+   },
+   "journal/graveyard.db": {
+    "bytes": 1224704,
+    "item": "journal",
+    "sha256": "86aa63d68f2860da4383d6623618fd77802729a65399764e892f42c4c85c4646"
+   },
+   "journal/livelab.db": {
+    "bytes": 86016,
+    "item": "journal",
+    "sha256": "76682043eea5b15afd2c4519e4354eff8a044f8f418b4c43608f02e7b5e07aba"
+   },
+   "journal/primary.db": {
+    "bytes": 200704,
+    "item": "journal",
+    "sha256": "9d4aebc9bcad33a88a64fb1ca4569aaad3bcf394b406d07c8497cc878dac331a"
+   },
+   "journal/testing.db": {
+    "bytes": 286720,
+    "item": "journal",
+    "sha256": "c19c0848aa222e52c014da7893888ab82bd59f406bdce5134c120bb55066a8ad"
+   },
+   "journal/testing2.db": {
+    "bytes": 94208,
+    "item": "journal",
+    "sha256": "e2f2c4d07e7ae1545228e5f612d644b8b01167426d7a40ba713075a618986de0"
+   },
+   "journal/testingd.db": {
+    "bytes": 237568,
+    "item": "journal",
+    "sha256": "2647e5b2fc736d776d9b225acc78e62b4bc570b69a03be20ba8f059e829c3326"
+   },
+   "journal/testinge.db": {
+    "bytes": 151552,
+    "item": "journal",
+    "sha256": "7b634a5587ae2ebe2c889441fd0299b5c946032a596e5f36d1fb2d9027f0b67b"
+   },
+   "journal/testingf.db": {
+    "bytes": 155648,
+    "item": "journal",
+    "sha256": "820527c5e95ca86778ebb33ee28452dcd177f991bf9c607c97051b2e12706b95"
+   },
+   "polls/explore1.jsonl": {
+    "bytes": 14066941,
+    "item": "polls",
+    "sha256": "b801e6093cdf2dd2feaf41cdf89403782ae7e700cb43ed56dd60384b2b3e4ddf"
+   },
+   "polls/gen.jsonl": {
+    "bytes": 15795361,
+    "item": "polls",
+    "sha256": "cef6cf52da44f3f99df6a4056cf7ee012148d7243d219b23abce7483d209ac13"
+   },
+   "polls/graveyard.jsonl": {
+    "bytes": 14477282,
+    "item": "polls",
+    "sha256": "d09413030317554d00ba3b9d959c6f3ba64a0ada9078c974b2ecb67236676496"
+   },
+   "polls/livelab.jsonl": {
+    "bytes": 14730376,
+    "item": "polls",
+    "sha256": "21c1cbeb91b6976f4ee30683d34a6ea97320c443d142aab8c00d1d99f499cc95"
+   },
+   "polls/primary.jsonl": {
+    "bytes": 14312003,
+    "item": "polls",
+    "sha256": "c491cfa1e9b0fa092170f76eb0ac6a20945fe7573120d2c8b4a525ded271aab5"
+   },
+   "polls/testing.jsonl": {
+    "bytes": 12984814,
+    "item": "polls",
+    "sha256": "84355f09fb0fcdc0767a7365c8b872c940ec461e0a4669d97f9afcba1a64618f"
+   },
+   "polls/testing2.jsonl": {
+    "bytes": 14263037,
+    "item": "polls",
+    "sha256": "f3d610d4af8b4ce5319ed317d2e4c46e2ff32534aed581a0d206aa54a08c0636"
+   },
+   "polls/testingd.jsonl": {
+    "bytes": 15880744,
+    "item": "polls",
+    "sha256": "f0d705cfc977b5870d92d0094a190158d12c5257e6394159f21a70ea2e29ab6e"
+   },
+   "polls/testinge.jsonl": {
+    "bytes": 13658313,
+    "item": "polls",
+    "sha256": "af14471655f109af6a1570f5b93fdb6c0e82d43f82d69bd00894d8586d796de7"
+   },
+   "polls/testingf.jsonl": {
+    "bytes": 12470948,
+    "item": "polls",
+    "sha256": "f06854ed964f985c63b22c00a755c58021cf76dcdd22704638a2fe60f7a31ef4"
+   },
+   "quotes/explore1.jsonl": {
+    "bytes": 44664,
+    "item": "quotes",
+    "sha256": "1330dd617b5ada0ae5ae24c5c358c6758a4ddeea7a103f592ea263bce9959d0a"
+   },
+   "quotes/gen.jsonl": {
+    "bytes": 36947,
+    "item": "quotes",
+    "sha256": "e57d2dc804f505ce9737f72f29a06df8a5f9c50fa0ba13d85ef88a1ee70d4466"
+   },
+   "quotes/graveyard.jsonl": {
+    "bytes": 91134,
+    "item": "quotes",
+    "sha256": "3c0851da00b3c07a0eb52f71b5db57c48aa07f8452b50690c21b36eb11cdb8c8"
+   },
+   "quotes/livelab.jsonl": {
+    "bytes": 5270,
+    "item": "quotes",
+    "sha256": "b9a8a29d630671c925a77efa25a8e8fcbe157153539427cc54f39638858e5a54"
+   },
+   "quotes/primary.jsonl": {
+    "bytes": 17267,
+    "item": "quotes",
+    "sha256": "65f231a665fed7d76835946a97b7b9ee8871934122339df0be4e61e03dc2581c"
+   },
+   "quotes/testing.jsonl": {
+    "bytes": 28781,
+    "item": "quotes",
+    "sha256": "2b8171de6be8e110096b3d6e05e774f4265be92c7764368de59eac898dbbb2f5"
+   },
+   "quotes/testing2.jsonl": {
+    "bytes": 6341,
+    "item": "quotes",
+    "sha256": "3f06d02050b9f51d9e8a1c3dcaf6700b504541eb2506194f5bd71d01a5a23120"
+   },
+   "quotes/testingd.jsonl": {
+    "bytes": 21862,
+    "item": "quotes",
+    "sha256": "f94c185e8d0e644fbde610cb5bbc8124d676b66b4e81de930c5354f684050108"
+   },
+   "quotes/testinge.jsonl": {
+    "bytes": 12731,
+    "item": "quotes",
+    "sha256": "c552054e83032a1d60296c5007804add5ae23d3f92b8e9818536c8ec9966960e"
+   },
+   "quotes/testingf.jsonl": {
+    "bytes": 11707,
+    "item": "quotes",
+    "sha256": "4e112760db757775ddb00e45d448c237d28536de6ec04f2901b5dab27c7b633c"
+   },
+   "setups/explore1.json": {
+    "bytes": 63077,
+    "item": "setups",
+    "sha256": "fb196fad1831e205e8d138b6930564de9b196b72d51da4f1615f2cb82d329f44"
+   },
+   "setups/gen.json": {
+    "bytes": 251162,
+    "item": "setups",
+    "sha256": "169eca4b73ace59acb94bfd577a4ed6de417174510b68818dfa5be52845c9b51"
+   },
+   "setups/graveyard.json": {
+    "bytes": 181667,
+    "item": "setups",
+    "sha256": "e6a86fa5ffaaa4fc5b796be36fca05696956391e12ac9246a9f75fd1656f30e5"
+   },
+   "setups/livelab.json": {
+    "bytes": 59071,
+    "item": "setups",
+    "sha256": "1e24877c66efa71153d55fa54f89d124867f0cad0d5c3c8fc05c980b9b24e8b6"
+   },
+   "setups/primary.json": {
+    "bytes": 22958,
+    "item": "setups",
+    "sha256": "dd2c20ec952bc882c2286c8ba68d18cd4c988c2da9bd589a6ae20949da37f2c5"
+   },
+   "setups/testing.json": {
+    "bytes": 59223,
+    "item": "setups",
+    "sha256": "fed68bab10e060f705b2053f4881c07f707685db632896322945cc251ce8845a"
+   },
+   "setups/testing2.json": {
+    "bytes": 78241,
+    "item": "setups",
+    "sha256": "c925e9d95e908e687ce643c38a6d640ffa4f12459f28f19d09cc55157a8a6d89"
+   },
+   "setups/testingd.json": {
+    "bytes": 64081,
+    "item": "setups",
+    "sha256": "b0aa289c6af318dea998099a43678681ae1b4932a05c9ede015846b53ff9bf36"
+   },
+   "setups/testinge.json": {
+    "bytes": 70836,
+    "item": "setups",
+    "sha256": "27ebde2be6f2796d6019ba24437b3b3db9329a94f7fb5763554368bbd6294d0d"
+   },
+   "setups/testingf.json": {
+    "bytes": 56083,
+    "item": "setups",
+    "sha256": "135ab2819eaa7bcb844195de6562720f7af72843289d88b9c13db00f2886955f"
+   },
+   "universe/explore1.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "e1628600f0fb00cd754afef6628ebddac2e5cce52edfe00bd3e3e042cb65404e"
+   },
+   "universe/gen.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "bde45d3c9e6ba7828049e5bf61f189d3f8e2590a8d7152c5f9202c3cdbcfcf1f"
+   },
+   "universe/graveyard.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "add191de90d2a61f6272df79b9483d25aab9821463250a991ce2d8319f6bcb21"
+   },
+   "universe/livelab.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "76a908a77685d68e3ac042eae6ae0da50baccb1b490ce02942f8a14461a39634"
+   },
+   "universe/primary.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "2d286058b9d102857445d0428a1693909081b60283cf6b7e5436c98fa0fb5aec"
+   },
+   "universe/testing.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "72cc6e08614439a2927180283b81ec7fc28d0c2a55cdbc9e678af453e19762f6"
+   },
+   "universe/testing2.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "905ec0bc6d3f8ddaac35a1298f2acd21e939a47168b7124355919cd249e0d252"
+   },
+   "universe/testingd.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "95b8778832c1532708ea00d0ac1547fa2c0a046c448579e94d78a1454f0373bd"
+   },
+   "universe/testinge.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "72cc6e08614439a2927180283b81ec7fc28d0c2a55cdbc9e678af453e19762f6"
+   },
+   "universe/testingf.csv": {
+    "bytes": 891585,
+    "item": "universe",
+    "sha256": "63de08f5a1456270e75ee649dbafe9cb6d51813c4686059b6c192ef16be0ab73"
+   }
+  },
+  "missing": [],
+  "not_in_capsule": [
+   "priors object live used (Actions cache only)",
+   "SIP quotes at arbitrary seconds",
+   "broker account state",
+   "bars (by release reference)"
+  ],
+  "partial": [],
+  "replay_ready_without_priors": true,
+  "schema": "fastval-capsule/v1",
+  "session": "2026-12-23"
+ },
+ "raw_mb": 157.2,
+ "raw_mb_by_item": {
+  "config": 1.127,
+  "earnings": 0.02,
+  "journal": 3.315,
+  "polls": 142.639,
+  "quotes": 0.277,
+  "setups": 0.906,
+  "universe": 8.92
+ },
+ "seconds": 288.9,
+ "session": "2026-12-23",
+ "verify_bad": []
+}

@@ -1,5 +1,15 @@
 Educational only — not financial advice
 
+> **CLOSED 2026-12-24 (owner INV-CLOSE, confirmed in chat 2026-12-24; INV-1214).** The forward shadow stops: it was
+> removed from the nightly forward-logs routine and is no longer scored. Final record (Live journals, verdict columns,
+> 23 sessions 2026-11-20..2026-12-23, LR8 R after costs): **kept inverse / long-vol longs −114.3R over 841 trades (bar
+> ≥ 0): FAIL** — GEN family −135.6R / 562, NM +25.1R, ULT +9.8R; worst setup GEN-261029-03 −31.3R / 44. Blocked inverse
+> shorts 28 trades, −7.1R, but only 57% of affected setup × accounts not worse (bar 60%). The 12-14 PASS (kept longs
+> +2.6R) did not hold. **No rule adopted; nothing in trading changes.** The long side goes to a separate study:
+> research/backlog.jsonl `inv-longside-1224` (status idea, tags ["inv-long-side"]). Rule changes inside the window:
+> 12-02 ARENA-1201 (1R = 0.125% equity, −2R per-setup stop everywhere), 12-03 HALT-SCALE-1202. The text below is the
+> frozen rule as it ran; it is kept unchanged as the record.
+
 # Inverse-direction shadow: frozen rule (2026-11-20, journal-only)
 
 Frozen file: research/owner1120/inverse/shadow.py (classes, underlying map, SHORT_KEEP, LONG_BLOCK, verdict()). Do not

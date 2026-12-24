@@ -19,6 +19,9 @@ Steps
   6. C20 BOARD      python -m mcf.report.c20 --day <day> -> docs/live/c20.json (leaderboard C20 rank + pile-up columns),
                     docs/live/solo_spy.json (Solo vs SPY card), docs/live/missed_whatif.json + research/missed_top30/<day>.csv
                     (TOP30 "Missed (what-if)", SIMULATED) (owner MCF Board 2026-12-01; commit all)
+  7. PRED LEDGER    research/accel/ledger/nightly.py --day <day> -> research/accel/ledger/rows/<day>.jsonl + manifest +
+                    SHA256SUMS (owner ACCEL-LEDGER 2026-12-24, record only: append-only, hash-locked early signs per seated
+                    setup; never benches / kills / gates anything, rule 26; commit the rows; research/accel/ledger/NIGHTLY.md)
 Writes research/reps2/nightly/<day>.md (the block) and appends research/reps2/nightly/history.jsonl. Alerts (in the
 block) when the rolling numbers miss the targets. Research only: never edits config, setups or accounts.
 Educational only - not financial advice."""
@@ -211,6 +214,25 @@ def c20_step(day: str) -> str:
         return f"- ALERT | C20 board / Solo vs SPY / Missed (what-if) not refreshed ({type(e).__name__}: {e})."
 
 
+def ledger_step(day: str) -> str:
+    """Step 7 (owner ACCEL-LEDGER 2026-12-24, "yes, record only"): after the foot race, write the dated, append-only,
+    hash-locked prediction-ledger rows for the session (research/accel/ledger/rows/<day>.jsonl; NIGHTLY.md there).
+    Evidence only: it never benches, kills, ranks or gates a setup (rule 26). Separate process; never fatal."""
+    try:
+        r = subprocess.run([sys.executable, str(ROOT / "research/accel/ledger/nightly.py"), "--day", day],
+                           capture_output=True, text=True, timeout=900)
+        d = json.loads(r.stdout) if r.returncode == 0 else {}
+        if not d:
+            return f"- ALERT | prediction ledger not written (exit {r.returncode}: {r.stderr.strip()[-200:]})."
+        mb = d.get("matured_block")
+        tail = (f" Block from {mb['anchor']} matured ({len(mb['sessions'])} sessions): score it and tell the owner "
+                f"(research/accel/ledger/NIGHTLY.md)." if mb else "")
+        return (f"- FYI | Prediction ledger (ACCEL-LEDGER, record only): {d.get('rows')} rows, {d.get('status')}, "
+                f"file sha256 {str(d.get('file_sha256'))[:12]}.{tail}")
+    except Exception as e:
+        return f"- ALERT | prediction ledger not written ({type(e).__name__}: {e})."
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--day")
@@ -229,7 +251,7 @@ def main(argv=None):
     fastlane.write(fl, HERE / "fastlane", day)
     sp = sprt.main(["--verdicts-only"])
     txt = block(day, sh, rq, roll, fl, sp)
-    txt = txt.replace("\n\nEducational only", "\n" + footrace_step(day) + "\n" + c20_step(day) + "\n\nEducational only", 1)
+    txt = txt.replace("\n\nEducational only", "\n" + footrace_step(day) + "\n" + c20_step(day) + "\n" + ledger_step(day) + "\n\nEducational only", 1)
     nd = HERE / "nightly"
     nd.mkdir(exist_ok=True)
     (nd / f"{day}.md").write_text(txt)
