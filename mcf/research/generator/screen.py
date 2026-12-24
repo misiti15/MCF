@@ -14,7 +14,10 @@ rules for GEN setups, so this only orders candidates):
   ranked by (tier 1, score); a candidate needs >= 30 train and >= 15 valid trades and <= 100 trades/day to be ranked.
 Overlap: a pick is skipped when its symbol-day trades overlap > 60% (|A and B| / min(|A|, |B|)) with an enabled
 setup of any account (lab modules evaluated on sample months) or with another GEN setup (on the full history).
-Every spec scored is counted (n_tried) and its key goes to the registry. Educational only - not financial advice.
+Every spec scored is counted (n_tried) and its key goes to the registry.
+Speed (ACCEL-K12, owner 2026-12-24): evaluate() finds the first qualifying row per symbol-day in one compiled pass
+(spec_first_idx, exact same rows as first_rows(spec_mask_idx), which stays as the test oracle) over cached window row
+lists (memory-guarded, see _base_rows). Educational only - not financial advice.
 """
 from __future__ import annotations
 
@@ -23,6 +26,7 @@ import os
 import time
 from pathlib import Path
 
+import numba
 import numpy as np
 import pandas as pd
 
@@ -85,6 +89,118 @@ def spec_mask_idx(P, spec: Spec) -> np.ndarray:
     return idx
 
 
+# Memory guard (ACCEL-K12, owner 2026-12-24): the window row lists cost up to ~0.8-0.9 GB on the full panel. A list
+# is cached only while the total stays under MCF_GEN_FAST_MAX_MB (default 1500) and the machine keeps at least
+# MCF_GEN_FAST_MIN_FREE_MB (default 1024) available after it; otherwise that spec uses the old path (identical
+# result, just slower). MCF_GEN_FAST_SCREEN=0 switches the fast path off entirely.
+def _env_mb(name: str, default: float) -> float:
+    try:
+        return float(os.environ.get(name, default)) * 1e6
+    except ValueError:
+        return default * 1e6
+
+
+def _mem_available() -> float | None:
+    """Bytes still available to this process: min of /proc/meminfo MemAvailable and the cgroup v2 limit headroom."""
+    vals = []
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                vals.append(float(line.split()[1]) * 1024)
+                break
+    except OSError:
+        pass
+    try:
+        mx = Path("/sys/fs/cgroup/memory.max").read_text().strip()
+        if mx != "max":
+            vals.append(float(mx) - float(Path("/sys/fs/cgroup/memory.current").read_text().strip()))
+    except (OSError, ValueError):
+        pass
+    return min(vals) if vals else None
+
+
+def fast_screen_enabled() -> bool:
+    return os.environ.get("MCF_GEN_FAST_SCREEN", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _base_rows(P, window: str, min_adv: float) -> np.ndarray | None:
+    """Rows inside a window with adv20 >= min_adv, cached on the panel (built once; shared with forked workers).
+    None when the memory guard refuses a new list (the caller then uses the old path)."""
+    c = P.__dict__.setdefault("_winidx", {})
+    k = (window, float(min_adv))
+    if k not in c:
+        if not fast_screen_enabled() or P.__dict__.get("_winidx_off"):
+            return None
+        lo, hi = WINDOWS[window]
+        tod = P.a["tod"]
+        m = (tod >= lo) & (tod <= hi) & (P.a["adv20"] >= min_adv)
+        need = int(m.sum()) * (4 if P.n < 2**31 else 8)
+        used = sum(v.nbytes for v in c.values())
+        avail = _mem_available()
+        if (used + need > _env_mb("MCF_GEN_FAST_MAX_MB", 1500)
+                or (avail is not None and avail - need < _env_mb("MCF_GEN_FAST_MIN_FREE_MB", 1024))):
+            P.__dict__["_winidx_off"] = True        # stop trying for this panel; cached lists stay in use
+            P.__dict__["_winidx_refused"] = P.__dict__.get("_winidx_refused", 0) + 1
+            return None
+        c[k] = np.flatnonzero(m).astype(np.int32 if P.n < 2**31 else np.int64)   # 28 window x floor lists: int32 halves memory
+    return c[k]
+
+
+_F16 = np.arange(65536, dtype=np.uint16).view(np.float16).astype(np.float32)   # exact float16 -> float32
+_OPS = {"<=": 0, "<": 1, ">=": 2, ">": 3, "==": 4}
+
+
+@numba.njit(cache=True)
+def _pass(v, op, th):
+    if op == 0:
+        return v <= th
+    if op == 1:
+        return v < th
+    if op == 2:
+        return v >= th
+    if op == 3:
+        return v > th
+    return v == th
+
+
+@numba.njit(cache=True)
+def _first_hits(base, sd, cols, ops, ths, lut):
+    """First row of each symbol-day (ascending) where every condition holds; NaN fails every comparison."""
+    out = np.empty(base.shape[0], np.int64)
+    m = 0
+    skip_sd = -1
+    for q in range(base.shape[0]):
+        i = base[q]
+        s = sd[i]
+        if s == skip_sd:
+            continue
+        ok = True
+        for c in range(len(cols)):
+            if not _pass(lut[cols[c][i]], ops[c], ths[c]):
+                ok = False
+                break
+        if ok:
+            out[m] = i
+            m += 1
+            skip_sd = s
+    return out[:m]
+
+
+def spec_first_idx(P, spec: Spec) -> np.ndarray:
+    """= first_rows(P.sd, spec_mask_idx(P, spec)), in one compiled pass (computestack K1; identical result: the
+    float16 values and thresholds are compared as exact float32, as spec_mask_idx does)."""
+    if any(P.a[c[0]].dtype != np.float16 for c in spec.conds):
+        return first_rows(P.sd, spec_mask_idx(P, spec))
+    base = _base_rows(P, spec.window, spec.min_adv)
+    if base is None:                                   # memory guard / switched off: the old path
+        return first_rows(P.sd, spec_mask_idx(P, spec))
+    cs = [c for c in spec.conds if c[0] in CONTEXT] + [c for c in spec.conds if c[0] not in CONTEXT]
+    cols = tuple(P.a[c[0]].view(np.uint16) for c in cs)
+    ops = np.array([_OPS[c[1]] for c in cs], np.int64)
+    ths = np.array([np.float32(np.float16(c[2])) for c in cs], np.float32)
+    return _first_hits(base, P.sd, cols, ops, ths, _F16)
+
+
 def first_rows(sd: np.ndarray, idx: np.ndarray) -> np.ndarray:
     if not len(idx):
         return idx
@@ -107,7 +223,7 @@ def _dstats(r, day):
 
 def evaluate(P, spec: Spec, keep_keys: bool = False) -> dict:
     out = f"{spec.side}_{spec.geom}"
-    idx = first_rows(P.sd, spec_mask_idx(P, spec))
+    idx = spec_first_idx(P, spec)
     r = P.a["r_" + out][idx].astype(np.float64)
     ok = np.isfinite(r)
     idx, r = idx[ok], r[ok]
@@ -184,6 +300,10 @@ def screen(P, specs: list[Spec], workers: int = 4, log=print) -> list[dict]:
     _P = P
     for o in {f"{s.side}_{s.geom}" for s in specs}:      # build the random baselines once, before forking
         P.control(o, np.empty(0, np.int64))
+    for w, a in {(s.window, float(s.min_adv)) for s in specs}:   # window row caches too (K1), shared after fork
+        _base_rows(P, w, a)
+    if P.__dict__.get("_winidx_refused"):
+        log("screen: memory guard - fast path off for some windows (old path, identical result, slower)")
     t0 = time.time()
     chunks = [specs[i:i + 50] for i in range(0, len(specs), 50)]
     res = []

@@ -138,8 +138,10 @@ def build_month(month: str, names=PANEL_NAMES) -> dict:
                                  "h": ht["h"].astype(float), "l": ht["l"].astype(float), "c": ht["c"].astype(float),
                                  "_fi": -1})], ignore_index=True)
     P = P.sort_values(["symbol", "date", "tod"], kind="mergesort").reset_index(drop=True)
-    seg = pd.MultiIndex.from_arrays([P["symbol"].to_numpy(), pd.Index(P["date"]).astype(str)]).factorize()[0]
-    new = np.r_[True, seg[1:] != seg[:-1]]
+    # integer codes instead of str keys (identical segment starts; computestack K2)
+    _sc = pd.factorize(P["symbol"].to_numpy())[0]
+    _dc = pd.factorize(P["date"].to_numpy())[0]
+    new = np.r_[True, (_sc[1:] != _sc[:-1]) | (_dc[1:] != _dc[:-1])]
     last = np.r_[np.flatnonzero(new)[1:] - 1, len(P) - 1]
     dend = last[np.cumsum(new) - 1].astype(np.int64)
     fi = P["_fi"].to_numpy()
@@ -158,7 +160,9 @@ def build_month(month: str, names=PANEL_NAMES) -> dict:
     tod = df["tod"].to_numpy()
     uni = (tod >= 950) & (tod <= 1500) & ~_blackout(df["symbol"].to_numpy(), df["date"].to_numpy())
     codes, snames = pd.factorize(df["symbol"].to_numpy()[uni])
-    dint = pd.to_datetime(pd.Series(df["date"].to_numpy()[uni]).astype(str)).dt.strftime("%Y%m%d").astype(np.int32)
+    _dcodes, _du = pd.factorize(df["date"].to_numpy()[uni])      # yyyymmdd once per unique date (K2)
+    _dv = np.array([d.year * 10000 + d.month * 100 + d.day for d in _du], np.int32)
+    dint = pd.Series(_dv[_dcodes], dtype=np.int32)
     res = {"sym_names": np.asarray(snames, dtype=object), "sym": codes.astype(np.int32), "date": dint.to_numpy(),
            "tod": tod[uni].astype(np.int16), "adv20": df["adv20"].to_numpy(np.float32)[uni]}
     for k in OUTS:
