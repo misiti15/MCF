@@ -37,9 +37,9 @@ poll gap, universe built_at, journal counts) and the size. `verify` re-hashes ev
 | session | capsule (tar.xz) | raw inputs | members | build time | verify | missing / partial |
 |---|---|---|---|---|---|---|
 | 2026-12-23 | **3.19 MB** | 157.2 MB (polls 142.6, universe 8.9, journal 3.3, config 1.1, setups 0.9, quotes 0.3) | 74 | 289 s (191 s on a re-run; xz -9e, 1 CPU) | ok | none |
-| 2026-12-24 (half day) | not built today: the 13:00 close + EOD data arrives after this session's work ended | | | | | |
+| 2026-12-24 (half day, close 13:00) | **1.85 MB** | 82.6 MB (polls 68.9, universe 8.9, journal 2.6, config 1.1, setups 0.9, quotes 0.2) | 74 | 311 s | ok | partial: Setup Generator account had no poll for 434 s from 11:05:13 ET (a fact of the session, recorded as is); the bar pack was not on the release yet when the capsule was built at 13:4x ET (store-bars runs ~16:40 ET). Bars are by reference only, so the name `bars-2026-12/1min-2026-12-24.parquet` resolves once it is published |
 
-At ~3.2 MB a night that comes to roughly 0.8 GB a year, which is under Explorer-A's 4.6 MB estimate (xz instead of zstd,
+At ~3.2 MB a full night (1.85 MB on the half day) that comes to roughly 0.8 GB a year, which is under Explorer-A's 4.6 MB estimate (xz instead of zstd,
 polls decompressed before packing). Disk note: the build streams one member at a time and needs about 160 MB of scratch
 space at most.
 
@@ -62,6 +62,7 @@ It needs no simulator and runs in under 1 s.
 | session | window | GEN setups seated | fired | signals | dead? | dup? | note |
 |---|---|---|---|---|---|---|---|
 | 2026-12-23 | 12-23 only (1 session) | 109 | 36 | 417 | 0 | 0 | No flag can fire before 5 archived sessions. Highest overlap: GEN-261125-10 / GEN-261221-07 (both ORBfailUp PM QQQ longs), 5 shared keys = 45% / 29%. Below the bar; watch it. |
+| 2026-12-24 | 12-23..12-24 (2 sessions) | 109 | 46 | 709 (both sessions) | 0 | 0 | Still below the 5-session minimum for `dead?`. |
 
 **FASTSIG-KA engine stage: blocked tonight, not run.** The engine is the fastval_1222 r4 lone-setup replay as ported by
 Explorer-A (t4_replay/engine.py). It is the one tool that can score generator setups before or without live seats. It
