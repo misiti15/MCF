@@ -1,0 +1,811 @@
+{
+ "busiest": {
+  "SPREAD": [
+   "CWT14-failbrk-orl-p10-long-WB5",
+   0.089
+  ],
+  "SPREAD-STOP": [
+   "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long",
+   0.068
+  ],
+  "COST": [
+   "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
+   0.078
+  ],
+  "DAILY-STOP": [
+   "RW7-gapdn-bounce-early-short-FD",
+   0.158
+  ]
+ },
+ "variants": {
+  "base (plain symbols)": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1697,
+    "t": -3.5,
+    "p": 0.00356,
+    "n": 518,
+    "holm": 0.0178
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.3009,
+    "t": -6.15,
+    "p": 6e-05,
+    "n": 515,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.075,
+    "t": -1.42,
+    "p": 0.17767,
+    "n": 2328,
+    "holm": 0.7107
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1845,
+    "mean": -0.0636,
+    "t": -1.02,
+    "p": 0.33228,
+    "n": 2154,
+    "holm": 0.9968
+   }
+  },
+  "entry one bar later": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 435,
+    "mean": -0.1759,
+    "t": -3.46,
+    "p": 0.00381,
+    "n": 517,
+    "holm": 0.019
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 423,
+    "mean": -0.3099,
+    "t": -6.83,
+    "p": 6e-05,
+    "n": 514,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.0729,
+    "t": -1.38,
+    "p": 0.19066,
+    "n": 2326,
+    "holm": 0.7626
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1845,
+    "mean": -0.0737,
+    "t": -1.18,
+    "p": 0.26929,
+    "n": 2154,
+    "holm": 0.8079
+   }
+  },
+  "entry at own quoted ask/bid": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1809,
+    "t": -3.61,
+    "p": 0.00286,
+    "n": 518,
+    "holm": 0.0143
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.3036,
+    "t": -5.97,
+    "p": 6e-05,
+    "n": 515,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.0741,
+    "t": -1.4,
+    "p": 0.18465,
+    "n": 2328,
+    "holm": 0.7386
+   },
+   "DAILY-STOP": {
+    "sess": 0,
+    "symdays": 0,
+    "holm": 1
+   }
+  },
+  "own quote or <=30min only (no fallback)": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1697,
+    "t": -3.5,
+    "p": 0.00356,
+    "n": 518,
+    "holm": 0.0178
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.3009,
+    "t": -6.15,
+    "p": 6e-05,
+    "n": 515,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.075,
+    "t": -1.42,
+    "p": 0.17767,
+    "n": 2328,
+    "holm": 0.533
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 414,
+    "mean": -0.147,
+    "t": -1.95,
+    "p": 0.07642,
+    "n": 480,
+    "holm": 0.3057
+   }
+  },
+  "quotes not after the signal only": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1697,
+    "t": -3.5,
+    "p": 0.00356,
+    "n": 518,
+    "holm": 0.0178
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.3009,
+    "t": -6.15,
+    "p": 6e-05,
+    "n": 515,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.075,
+    "t": -1.42,
+    "p": 0.17767,
+    "n": 2328,
+    "holm": 0.533
+   },
+   "DAILY-STOP": {
+    "sess": 12,
+    "symdays": 247,
+    "mean": -0.1357,
+    "t": -1.67,
+    "p": 0.1234,
+    "n": 288,
+    "holm": 0.4936
+   }
+  },
+  "first signal per symbol-day": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1765,
+    "t": -3.47,
+    "p": 0.00374,
+    "n": 518,
+    "holm": 0.0187
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.3085,
+    "t": -5.79,
+    "p": 6e-05,
+    "n": 515,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.0843,
+    "t": -1.67,
+    "p": 0.117,
+    "n": 2328,
+    "holm": 0.468
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1845,
+    "mean": -0.0833,
+    "t": -1.36,
+    "p": 0.2019,
+    "n": 2154,
+    "holm": 0.6057
+   }
+  },
+  "no session floor": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1697,
+    "t": -3.5,
+    "p": 0.00356,
+    "n": 518,
+    "holm": 0.0178
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.3009,
+    "t": -6.15,
+    "p": 6e-05,
+    "n": 515,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.075,
+    "t": -1.42,
+    "p": 0.17767,
+    "n": 2328,
+    "holm": 0.7107
+   },
+   "DAILY-STOP": {
+    "sess": 14,
+    "symdays": 1845,
+    "mean": -0.0792,
+    "t": -1.33,
+    "p": 0.21021,
+    "n": 2154,
+    "holm": 0.7107
+   }
+  },
+  "w/o busiest setup": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 394,
+    "mean": -0.1754,
+    "t": -2.92,
+    "p": 0.01109,
+    "n": 472,
+    "holm": 0.0554
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 392,
+    "mean": -0.2775,
+    "t": -4.64,
+    "p": 0.00055,
+    "n": 480,
+    "holm": 0.0033
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1546,
+    "mean": -0.0533,
+    "t": -1.09,
+    "p": 0.29599,
+    "n": 2147,
+    "holm": 1
+   },
+   "DAILY-STOP": {
+    "sess": 12,
+    "symdays": 1596,
+    "mean": -0.0242,
+    "t": -0.38,
+    "p": 0.71368,
+    "n": 1814,
+    "holm": 1
+   }
+  },
+  "w/o most frequent symbol": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 426,
+    "mean": -0.1791,
+    "t": -3.56,
+    "p": 0.00311,
+    "n": 503,
+    "holm": 0.0156
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 422,
+    "mean": -0.3044,
+    "t": -6.1,
+    "p": 6e-05,
+    "n": 507,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1686,
+    "mean": -0.0747,
+    "t": -1.41,
+    "p": 0.1814,
+    "n": 2305,
+    "holm": 0.7256
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1837,
+    "mean": -0.0649,
+    "t": -1.04,
+    "p": 0.32422,
+    "n": 2141,
+    "holm": 0.9727
+   }
+  },
+  "w/o symbol-days already filled same side": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 327,
+    "mean": -0.1755,
+    "t": -3.1,
+    "p": 0.0078,
+    "n": 376,
+    "holm": 0.039
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 349,
+    "mean": -0.3166,
+    "t": -5.21,
+    "p": 0.00037,
+    "n": 411,
+    "holm": 0.0022
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1664,
+    "mean": -0.0818,
+    "t": -1.56,
+    "p": 0.14088,
+    "n": 2282,
+    "holm": 0.5635
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1386,
+    "mean": -0.067,
+    "t": -1.0,
+    "p": 0.34644,
+    "n": 1563,
+    "holm": 1
+   }
+  },
+  "clip at +/-2R": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1704,
+    "t": -3.51,
+    "p": 0.00344,
+    "n": 518,
+    "holm": 0.0172
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.3232,
+    "t": -6.99,
+    "p": 6e-05,
+    "n": 515,
+    "holm": 0.0004
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.0954,
+    "t": -1.83,
+    "p": 0.0896,
+    "n": 2328,
+    "holm": 0.3584
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1845,
+    "mean": -0.0651,
+    "t": -1.05,
+    "p": 0.31934,
+    "n": 2154,
+    "holm": 0.958
+   }
+  },
+  "exit spread narrowed by V1 ratio": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1517,
+    "t": -3.15,
+    "p": 0.00715,
+    "n": 518,
+    "holm": 0.0358
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.2734,
+    "t": -5.69,
+    "p": 0.00012,
+    "n": 515,
+    "holm": 0.0007
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.075,
+    "t": -1.42,
+    "p": 0.17767,
+    "n": 2328,
+    "holm": 0.7107
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1845,
+    "mean": -0.0636,
+    "t": -1.02,
+    "p": 0.33228,
+    "n": 2154,
+    "holm": 0.9968
+   }
+  },
+  "exit narrowed + bias added back": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.1414,
+    "t": -2.93,
+    "p": 0.01093,
+    "n": 518,
+    "holm": 0.0546
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": -0.2688,
+    "t": -5.6,
+    "p": 0.00012,
+    "n": 515,
+    "holm": 0.0007
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": -0.075,
+    "t": -1.42,
+    "p": 0.17767,
+    "n": 2328,
+    "holm": 0.7107
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1845,
+    "mean": -0.0636,
+    "t": -1.02,
+    "p": 0.33228,
+    "n": 2154,
+    "holm": 0.9968
+   }
+  },
+  "before costs": {
+   "SPREAD": {
+    "sess": 15,
+    "symdays": 436,
+    "mean": -0.0121,
+    "t": -0.26,
+    "p": 0.79773,
+    "n": 518,
+    "holm": 1
+   },
+   "SPREAD-STOP": {
+    "sess": 15,
+    "symdays": 424,
+    "mean": 0.0459,
+    "t": 1.03,
+    "p": 0.31823,
+    "n": 515,
+    "holm": 1
+   },
+   "COST": {
+    "sess": 15,
+    "symdays": 1697,
+    "mean": 0.0956,
+    "t": 1.91,
+    "p": 0.07629,
+    "n": 2328,
+    "holm": 0.4577
+   },
+   "DAILY-STOP": {
+    "sess": 13,
+    "symdays": 1845,
+    "mean": 0.0727,
+    "t": 1.2,
+    "p": 0.27588,
+    "n": 2154,
+    "holm": 1
+   }
+  }
+ },
+ "leave_one_day": {
+  "SPREAD": {
+   "mean_min": -0.1959,
+   "mean_max": -0.141,
+   "worst_p": [
+    0.00808,
+    "2026-12-17"
+   ],
+   "worst_holm": [
+    0.0404,
+    "2026-12-17"
+   ],
+   "days_failing_holm": []
+  },
+  "SPREAD-STOP": {
+   "mean_min": -0.3208,
+   "mean_max": -0.2792,
+   "worst_p": [
+    0.00012,
+    "2026-12-24"
+   ],
+   "worst_holm": [
+    0.0007,
+    "2026-12-24"
+   ],
+   "days_failing_holm": []
+  },
+  "COST": {
+   "mean_min": -0.1087,
+   "mean_max": -0.0543,
+   "worst_p": [
+    0.31723,
+    "2026-12-11"
+   ],
+   "worst_holm": [
+    1,
+    "2026-12-24"
+   ],
+   "days_failing_holm": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ]
+  },
+  "DAILY-STOP": {
+   "mean_min": -0.1091,
+   "mean_max": -0.0302,
+   "worst_p": [
+    0.62695,
+    "2026-12-09"
+   ],
+   "worst_holm": [
+    1,
+    "2026-12-24"
+   ],
+   "days_failing_holm": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ]
+  }
+ },
+ "leave_one_setup": {
+  "SPREAD": {
+   "worst": "CWT14-failbrk-orl-p10-long-WB5",
+   "sess": 15,
+   "symdays": 394,
+   "mean": -0.1754,
+   "t": -2.92,
+   "p": 0.01109,
+   "n": 472,
+   "holm": 0.0554,
+   "n_fail": [
+    "CWT14-failbrk-orl-p10-long-WB5"
+   ],
+   "setups": 110
+  },
+  "SPREAD-STOP": {
+   "worst": "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long",
+   "sess": 15,
+   "symdays": 392,
+   "mean": -0.2775,
+   "t": -4.64,
+   "p": 0.00055,
+   "n": 480,
+   "holm": 0.0033,
+   "n_fail": [],
+   "setups": 102
+  }
+ },
+ "halves": {
+  "SPREAD": [
+   {
+    "sess": 8,
+    "symdays": 272,
+    "mean": -0.1045,
+    "t": -3.03,
+    "p": 0.02344,
+    "n": 329
+   },
+   {
+    "sess": 7,
+    "symdays": 164,
+    "mean": -0.2443,
+    "t": -2.65,
+    "p": 0.0625,
+    "n": 189
+   }
+  ],
+  "SPREAD-STOP": [
+   {
+    "sess": 8,
+    "symdays": 267,
+    "mean": -0.2431,
+    "t": -3.09,
+    "p": 0.01747,
+    "n": 327
+   },
+   {
+    "sess": 7,
+    "symdays": 157,
+    "mean": -0.367,
+    "t": -7.5,
+    "p": 0.01562,
+    "n": 188
+   }
+  ],
+  "COST": [
+   {
+    "sess": 8,
+    "symdays": 846,
+    "mean": -0.0113,
+    "t": -0.14,
+    "p": 0.89062,
+    "n": 1157
+   },
+   {
+    "sess": 7,
+    "symdays": 851,
+    "mean": -0.1478,
+    "t": -2.36,
+    "p": 0.07812,
+    "n": 1171
+   }
+  ],
+  "DAILY-STOP": [
+   {
+    "sess": 8,
+    "symdays": 1253,
+    "mean": -0.0532,
+    "t": -0.52,
+    "p": 0.61708,
+    "n": 1445
+   },
+   {
+    "sess": 5,
+    "symdays": 592,
+    "mean": -0.0804,
+    "t": -2.31,
+    "p": 0.125,
+    "n": 709
+   }
+  ]
+ },
+ "minus_taken_same_day": {
+  "SPREAD r": [
+   -0.1234,
+   -3.7,
+   0.0024,
+   15
+  ],
+  "SPREAD-STOP r": [
+   -0.2546,
+   -5.93,
+   0.0,
+   15
+  ],
+  "COST r": [
+   -0.0287,
+   -0.69,
+   0.5014,
+   15
+  ],
+  "DAILY-STOP r": [
+   -0.0112,
+   -0.16,
+   0.8782,
+   13
+  ],
+  "SPREAD r_gross": [
+   -0.0775,
+   -2.43,
+   0.0292,
+   15
+  ],
+  "SPREAD-STOP r_gross": [
+   -0.0196,
+   -0.51,
+   0.6174,
+   15
+  ],
+  "COST r_gross": [
+   0.0302,
+   0.76,
+   0.4595,
+   15
+  ],
+  "DAILY-STOP r_gross": [
+   0.0141,
+   0.21,
+   0.8395,
+   13
+  ]
+ },
+ "median_charge": {
+  "SPREAD": {
+   "spread_bps": 37.7,
+   "charge_R": 0.139
+  },
+  "SPREAD-STOP": {
+   "spread_bps": 22.6,
+   "charge_R": 0.299
+  },
+  "COST": {
+   "spread_bps": 6.5,
+   "charge_R": 0.073
+  },
+  "DAILY-STOP": {
+   "spread_bps": 11.6,
+   "charge_R": 0.106
+  },
+  "TAKEN": {
+   "spread_bps": 9.4,
+   "charge_R": 0.076
+  }
+ },
+ "n_tests": 212
+}

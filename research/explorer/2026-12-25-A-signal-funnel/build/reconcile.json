@@ -1,0 +1,454 @@
+{
+ "source": "Live journals, run 1",
+ "raw_rows": 29580,
+ "raw_status": {
+  "skipped": 18657,
+  "submitted": 10922,
+  "rejected": 1
+ },
+ "sessions": 17,
+ "quote_records": 29580,
+ "quote_key_duplicates": 0,
+ "rows_with_quote_record": 29580,
+ "bid_ask_rows_journal": 18197,
+ "bid_ask_rows_quote_log": 18197,
+ "bid_ask_disagree": 0,
+ "trades": 10922,
+ "trade_order_id_duplicates": 0,
+ "trades_without_signal": 0,
+ "submitted_rows": 10922,
+ "submitted_matched_to_trade": 10922,
+ "trade_stop_differs_from_signal_stop": 0,
+ "accounts": {
+  "arena": {
+   "raw_rows": 20948,
+   "opportunities": 19073,
+   "taken": 6749,
+   "delayed": 22,
+   "delayed_by_first_gate": {
+    "SPREAD": 22
+   },
+   "opps_by_gate": {
+    "TAKEN": 6749,
+    "DAILY-STOP": 3275,
+    "BORROW": 2628,
+    "COST": 2623,
+    "SPREAD": 1844,
+    "SPREAD-STOP": 733,
+    "HALTED": 504,
+    "BURST": 391,
+    "MISSED": 110,
+    "SIZE": 94,
+    "HELD": 71,
+    "MIN-PRICE": 28,
+    "PASSED": 13,
+    "XCHECK": 10
+   },
+   "taken_with_live_r": 6749,
+   "taken_with_live_r_ref": 6749,
+   "quoted_share_by_gate": {
+    "BORROW": 0.0,
+    "BURST": 0.0,
+    "COST": 1.0,
+    "DAILY-STOP": 0.0,
+    "HALTED": 0.0,
+    "HELD": 0.0,
+    "MIN-PRICE": 0.0,
+    "MISSED": 0.0,
+    "PASSED": 0.462,
+    "SIZE": 1.0,
+    "SPREAD": 1.0,
+    "SPREAD-STOP": 1.0,
+    "TAKEN": 1.0,
+    "XCHECK": 0.9
+   },
+   "rows": {
+    "BORROW/borrow": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 2628,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 2628
+    },
+    "BURST/burst": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 391,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 391
+    },
+    "COST/cost": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 2623,
+     "opp_taken": 0,
+     "repeat_block": 217,
+     "raw_rows": 2840
+    },
+    "DAILY-STOP/daily_stop_closed": {
+     "blocked_after_own_fill": 161,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 751,
+     "opp_taken": 0,
+     "repeat_block": 550,
+     "raw_rows": 1462
+    },
+    "DAILY-STOP/daily_stop_open": {
+     "blocked_after_own_fill": 144,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 2524,
+     "opp_taken": 0,
+     "repeat_block": 219,
+     "raw_rows": 2887
+    },
+    "HALTED/account_daily_loss": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 6,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 6
+    },
+    "HALTED/halted": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 498,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 498
+    },
+    "HELD/lot_cap": {
+     "blocked_after_own_fill": 106,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 2,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 108
+    },
+    "HELD/opposite": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 69,
+     "opp_taken": 0,
+     "repeat_block": 2,
+     "raw_rows": 71
+    },
+    "MIN-PRICE/min_price": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 28,
+     "opp_taken": 0,
+     "repeat_block": 11,
+     "raw_rows": 39
+    },
+    "MISSED/missed": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 110,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 110
+    },
+    "PASSED/target_at_quote": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 6,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 6
+    },
+    "PASSED/through_at_ref": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 7,
+     "opp_taken": 0,
+     "repeat_block": 1,
+     "raw_rows": 8
+    },
+    "SIZE/size": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 94,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 94
+    },
+    "SPREAD/spread": {
+     "blocked_after_own_fill": 61,
+     "blocked_before_own_fill": 59,
+     "extra_fill": 0,
+     "opp_blocked": 1844,
+     "opp_taken": 0,
+     "repeat_block": 123,
+     "raw_rows": 2087
+    },
+    "SPREAD-STOP/spread_stop": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 733,
+     "opp_taken": 0,
+     "repeat_block": 2,
+     "raw_rows": 735
+    },
+    "TAKEN/taken": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 217,
+     "opp_blocked": 0,
+     "opp_taken": 6749,
+     "repeat_block": 0,
+     "raw_rows": 6966
+    },
+    "XCHECK/crosscheck": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 9,
+     "opp_taken": 0,
+     "repeat_block": 2,
+     "raw_rows": 11
+    },
+    "XCHECK/mismatch": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 1,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 1
+    }
+   },
+   "taken_live_r_mean": -0.0244,
+   "taken_live_r_ref_mean": -0.0299
+  },
+  "graveyard": {
+   "raw_rows": 8632,
+   "opportunities": 7827,
+   "taken": 3858,
+   "delayed": 24,
+   "delayed_by_first_gate": {
+    "SPREAD": 22,
+    "SPREAD-STOP": 2
+   },
+   "opps_by_gate": {
+    "TAKEN": 3858,
+    "DAILY-STOP": 934,
+    "SPREAD": 885,
+    "BORROW": 883,
+    "BURST": 515,
+    "SPREAD-STOP": 320,
+    "HELD": 232,
+    "SIZE": 156,
+    "MISSED": 20,
+    "PASSED": 9,
+    "MIN-PRICE": 8,
+    "XCHECK": 6,
+    "REJECTED": 1
+   },
+   "taken_with_live_r": 3858,
+   "taken_with_live_r_ref": 3858,
+   "quoted_share_by_gate": {
+    "BORROW": 0.0,
+    "BURST": 0.0,
+    "DAILY-STOP": 0.0,
+    "HELD": 0.0,
+    "MIN-PRICE": 0.0,
+    "MISSED": 0.0,
+    "PASSED": 1.0,
+    "REJECTED": 1.0,
+    "SIZE": 1.0,
+    "SPREAD": 1.0,
+    "SPREAD-STOP": 1.0,
+    "TAKEN": 1.0,
+    "XCHECK": 1.0
+   },
+   "rows": {
+    "BORROW/borrow": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 883,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 883
+    },
+    "BURST/burst": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 515,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 515
+    },
+    "DAILY-STOP/daily_stop_closed": {
+     "blocked_after_own_fill": 209,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 934,
+     "opp_taken": 0,
+     "repeat_block": 243,
+     "raw_rows": 1386
+    },
+    "HELD/lot_cap": {
+     "blocked_after_own_fill": 105,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 7,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 112
+    },
+    "HELD/max_positions": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 94,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 94
+    },
+    "HELD/opposite": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 131,
+     "opp_taken": 0,
+     "repeat_block": 19,
+     "raw_rows": 150
+    },
+    "MIN-PRICE/min_price": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 8,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 8
+    },
+    "MISSED/missed": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 20,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 20
+    },
+    "PASSED/stop_at_quote": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 2,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 2
+    },
+    "PASSED/target_at_quote": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 7,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 7
+    },
+    "PASSED/through_at_ref": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 0,
+     "opp_taken": 0,
+     "repeat_block": 6,
+     "raw_rows": 6
+    },
+    "REJECTED/rejected": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 1,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 1
+    },
+    "SIZE/size": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 156,
+     "opp_taken": 0,
+     "repeat_block": 2,
+     "raw_rows": 158
+    },
+    "SPREAD/spread": {
+     "blocked_after_own_fill": 12,
+     "blocked_before_own_fill": 50,
+     "extra_fill": 0,
+     "opp_blocked": 885,
+     "opp_taken": 0,
+     "repeat_block": 59,
+     "raw_rows": 1006
+    },
+    "SPREAD-STOP/spread_stop": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 2,
+     "extra_fill": 0,
+     "opp_blocked": 320,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 322
+    },
+    "TAKEN/taken": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 98,
+     "opp_blocked": 0,
+     "opp_taken": 3858,
+     "repeat_block": 0,
+     "raw_rows": 3956
+    },
+    "XCHECK/crosscheck": {
+     "blocked_after_own_fill": 0,
+     "blocked_before_own_fill": 0,
+     "extra_fill": 0,
+     "opp_blocked": 6,
+     "opp_taken": 0,
+     "repeat_block": 0,
+     "raw_rows": 6
+    }
+   },
+   "taken_live_r_mean": -0.101,
+   "taken_live_r_ref_mean": -0.0975
+  }
+ },
+ "stop_cost_r_vs_journal": {
+  "compared": 9472,
+  "max_abs_diff": 0.0005,
+  "over_0.001": 0
+ },
+ "opps_in_more_than_one_account": 0,
+ "unmapped_rows": 0,
+ "zero_risk_opps": 0,
+ "ts_offsets": {
+  "-05:00": 29580
+ },
+ "bar_time_missing": 0,
+ "setup_symbol_date_both_sides": 0
+}

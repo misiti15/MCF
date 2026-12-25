@@ -1,0 +1,2345 @@
+{
+ "label": "mask only, no R; Educational only - not financial advice",
+ "source": "Live journals run 1 (runs 2 / 3 never read), 17 sessions 2026-12-02..12-24",
+ "masked_flag": [
+  "borrow",
+  "min_price",
+  "passed_ref",
+  "spread",
+  "spread_stop",
+  "cost",
+  "passed_quote",
+  "size"
+ ],
+ "state_flag_adds": [
+  "halted",
+  "daily_stop",
+  "held"
+ ],
+ "configs_tried": 5,
+ "configs": [
+  "quote proxy nearest (used)",
+  "quote proxy past-first (validated only)",
+  "same-day quotes allowed (loose)",
+  "passed-at-quote from bar price (used)",
+  "passed-at-quote from ref (validated only)"
+ ],
+ "validation": {
+  "own_quote_reproduces_SPREAD": {
+   "n": 17278,
+   "true": 2729,
+   "pred": 2729,
+   "tp": 2729,
+   "precision": 1.0,
+   "recall": 1.0,
+   "accuracy": 1.0
+  },
+  "own_quote_reproduces_SPREAD-STOP": {
+   "n": 14549,
+   "true": 1053,
+   "pred": 1053,
+   "tp": 1053,
+   "precision": 1.0,
+   "recall": 1.0,
+   "accuracy": 1.0
+  },
+  "COST_formula_vs_actual": {
+   "n": 13496,
+   "true": 2623,
+   "pred": 2623,
+   "tp": 2623,
+   "precision": 1.0,
+   "recall": 1.0,
+   "accuracy": 1.0
+  },
+  "PASSED-QUOTE_own_quote": {
+   "n": 10873,
+   "true": 15,
+   "pred": 15,
+   "tp": 15,
+   "precision": 1.0,
+   "recall": 1.0,
+   "accuracy": 1.0
+  },
+  "PASSED-QUOTE_bar_price": {
+   "n": 10873,
+   "true": 15,
+   "pred": 13,
+   "tp": 8,
+   "precision": 0.615,
+   "recall": 0.533,
+   "accuracy": 0.999
+  },
+  "PASSED-QUOTE_ref_price": {
+   "n": 10873,
+   "true": 15,
+   "pred": 0,
+   "tp": 0,
+   "precision": null,
+   "recall": 0.0,
+   "accuracy": 0.999
+  },
+  "SIZE_estimate_vs_actual": {
+   "n": 10858,
+   "true": 250,
+   "pred": 250,
+   "tp": 250,
+   "precision": 1.0,
+   "recall": 1.0,
+   "accuracy": 1.0
+  },
+  "liquidity_cap_bars_over_journal": {
+   "n": 10151,
+   "median": 1.0,
+   "p05": 1.0,
+   "p95": 1.0
+  },
+  "share_count_estimate_exact_match": 0.998,
+  "equity_estimates_range": {
+   "primary": [
+    79385,
+    81435
+   ],
+   "testing": [
+    88488,
+    90672
+   ],
+   "testing2": [
+    89646,
+    91894
+   ],
+   "explore1": [
+    98747,
+    100205
+   ],
+   "livelab": [
+    97100,
+    98119
+   ],
+   "testingd": [
+    99032,
+    100863
+   ],
+   "testinge": [
+    97505,
+    98703
+   ],
+   "testingf": [
+    96634,
+    97862
+   ],
+   "gen": [
+    87983,
+    89504
+   ],
+   "graveyard": [
+    89128,
+    89785
+   ]
+  },
+  "quote_proxy_near": {
+   "0-1min": {
+    "SPREAD": {
+     "n": 4588,
+     "true": 646,
+     "pred": 660,
+     "tp": 573,
+     "precision": 0.868,
+     "recall": 0.887,
+     "accuracy": 0.965
+    },
+    "SPREAD-STOP": {
+     "n": 4588,
+     "true": 732,
+     "pred": 733,
+     "tp": 662,
+     "precision": 0.903,
+     "recall": 0.904,
+     "accuracy": 0.969
+    },
+    "either": {
+     "n": 4588,
+     "true": 944,
+     "pred": 951,
+     "tp": 847,
+     "precision": 0.891,
+     "recall": 0.897,
+     "accuracy": 0.956
+    }
+   },
+   "1-5min": {
+    "SPREAD": {
+     "n": 328,
+     "true": 64,
+     "pred": 69,
+     "tp": 37,
+     "precision": 0.536,
+     "recall": 0.578,
+     "accuracy": 0.82
+    },
+    "SPREAD-STOP": {
+     "n": 328,
+     "true": 60,
+     "pred": 56,
+     "tp": 38,
+     "precision": 0.679,
+     "recall": 0.633,
+     "accuracy": 0.878
+    },
+    "either": {
+     "n": 328,
+     "true": 86,
+     "pred": 86,
+     "tp": 56,
+     "precision": 0.651,
+     "recall": 0.651,
+     "accuracy": 0.817
+    }
+   },
+   "5-30min": {
+    "SPREAD": {
+     "n": 2092,
+     "true": 312,
+     "pred": 314,
+     "tp": 185,
+     "precision": 0.589,
+     "recall": 0.593,
+     "accuracy": 0.878
+    },
+    "SPREAD-STOP": {
+     "n": 2092,
+     "true": 299,
+     "pred": 308,
+     "tp": 193,
+     "precision": 0.627,
+     "recall": 0.645,
+     "accuracy": 0.894
+    },
+    "either": {
+     "n": 2092,
+     "true": 430,
+     "pred": 437,
+     "tp": 284,
+     "precision": 0.65,
+     "recall": 0.66,
+     "accuracy": 0.857
+    }
+   },
+   "sameday>30min": {
+    "SPREAD": {
+     "n": 4045,
+     "true": 658,
+     "pred": 643,
+     "tp": 360,
+     "precision": 0.56,
+     "recall": 0.547,
+     "accuracy": 0.856
+    },
+    "SPREAD-STOP": {
+     "n": 4045,
+     "true": 547,
+     "pred": 570,
+     "tp": 314,
+     "precision": 0.551,
+     "recall": 0.574,
+     "accuracy": 0.879
+    },
+    "either": {
+     "n": 4045,
+     "true": 851,
+     "pred": 850,
+     "tp": 509,
+     "precision": 0.599,
+     "recall": 0.598,
+     "accuracy": 0.831
+    }
+   },
+   "strict<=30min": {
+    "SPREAD": {
+     "n": 7008,
+     "true": 1022,
+     "pred": 1043,
+     "tp": 795,
+     "precision": 0.762,
+     "recall": 0.778,
+     "accuracy": 0.932
+    },
+    "SPREAD-STOP": {
+     "n": 7008,
+     "true": 1091,
+     "pred": 1097,
+     "tp": 893,
+     "precision": 0.814,
+     "recall": 0.819,
+     "accuracy": 0.943
+    },
+    "either": {
+     "n": 7008,
+     "true": 1460,
+     "pred": 1474,
+     "tp": 1187,
+     "precision": 0.805,
+     "recall": 0.813,
+     "accuracy": 0.92
+    }
+   },
+   "SPREAD_weighted_to_target_gap_mix": {
+    "precision": 0.697,
+    "recall": 0.711,
+    "true_rate": 0.15,
+    "pred_rate": 0.153
+   },
+   "SPREAD-STOP_weighted_to_target_gap_mix": {
+    "precision": 0.755,
+    "recall": 0.761,
+    "true_rate": 0.154,
+    "pred_rate": 0.155
+   },
+   "either_weighted_to_target_gap_mix": {
+    "precision": 0.752,
+    "recall": 0.76,
+    "true_rate": 0.211,
+    "pred_rate": 0.213
+   },
+   "target_gap_mix_0-1_1-5_5-30min": [
+    0.434,
+    0.088,
+    0.478
+   ],
+   "rows_without_any_other_quote": 6240
+  },
+  "quote_proxy_past": {
+   "0-1min": {
+    "SPREAD": {
+     "n": 4260,
+     "true": 605,
+     "pred": 609,
+     "tp": 533,
+     "precision": 0.875,
+     "recall": 0.881,
+     "accuracy": 0.965
+    },
+    "SPREAD-STOP": {
+     "n": 4260,
+     "true": 690,
+     "pred": 686,
+     "tp": 621,
+     "precision": 0.905,
+     "recall": 0.9,
+     "accuracy": 0.969
+    },
+    "either": {
+     "n": 4260,
+     "true": 887,
+     "pred": 884,
+     "tp": 791,
+     "precision": 0.895,
+     "recall": 0.892,
+     "accuracy": 0.956
+    }
+   },
+   "1-5min": {
+    "SPREAD": {
+     "n": 377,
+     "true": 73,
+     "pred": 75,
+     "tp": 44,
+     "precision": 0.587,
+     "recall": 0.603,
+     "accuracy": 0.841
+    },
+    "SPREAD-STOP": {
+     "n": 377,
+     "true": 70,
+     "pred": 63,
+     "tp": 46,
+     "precision": 0.73,
+     "recall": 0.657,
+     "accuracy": 0.891
+    },
+    "either": {
+     "n": 377,
+     "true": 98,
+     "pred": 96,
+     "tp": 67,
+     "precision": 0.698,
+     "recall": 0.684,
+     "accuracy": 0.841
+    }
+   },
+   "5-30min": {
+    "SPREAD": {
+     "n": 2371,
+     "true": 344,
+     "pred": 373,
+     "tp": 212,
+     "precision": 0.568,
+     "recall": 0.616,
+     "accuracy": 0.876
+    },
+    "SPREAD-STOP": {
+     "n": 2371,
+     "true": 331,
+     "pred": 352,
+     "tp": 219,
+     "precision": 0.622,
+     "recall": 0.662,
+     "accuracy": 0.897
+    },
+    "either": {
+     "n": 2371,
+     "true": 475,
+     "pred": 511,
+     "tp": 324,
+     "precision": 0.634,
+     "recall": 0.682,
+     "accuracy": 0.857
+    }
+   },
+   "sameday>30min": {
+    "SPREAD": {
+     "n": 4045,
+     "true": 658,
+     "pred": 643,
+     "tp": 360,
+     "precision": 0.56,
+     "recall": 0.547,
+     "accuracy": 0.856
+    },
+    "SPREAD-STOP": {
+     "n": 4045,
+     "true": 547,
+     "pred": 570,
+     "tp": 314,
+     "precision": 0.551,
+     "recall": 0.574,
+     "accuracy": 0.879
+    },
+    "either": {
+     "n": 4045,
+     "true": 851,
+     "pred": 850,
+     "tp": 509,
+     "precision": 0.599,
+     "recall": 0.598,
+     "accuracy": 0.831
+    }
+   },
+   "strict<=30min": {
+    "SPREAD": {
+     "n": 7008,
+     "true": 1022,
+     "pred": 1057,
+     "tp": 789,
+     "precision": 0.746,
+     "recall": 0.772,
+     "accuracy": 0.929
+    },
+    "SPREAD-STOP": {
+     "n": 7008,
+     "true": 1091,
+     "pred": 1101,
+     "tp": 886,
+     "precision": 0.805,
+     "recall": 0.812,
+     "accuracy": 0.94
+    },
+    "either": {
+     "n": 7008,
+     "true": 1460,
+     "pred": 1491,
+     "tp": 1182,
+     "precision": 0.793,
+     "recall": 0.81,
+     "accuracy": 0.916
+    }
+   },
+   "SPREAD_weighted_to_target_gap_mix": {
+    "precision": 0.688,
+    "recall": 0.721,
+    "true_rate": 0.148,
+    "pred_rate": 0.155
+   },
+   "SPREAD-STOP_weighted_to_target_gap_mix": {
+    "precision": 0.754,
+    "recall": 0.766,
+    "true_rate": 0.153,
+    "pred_rate": 0.155
+   },
+   "either_weighted_to_target_gap_mix": {
+    "precision": 0.745,
+    "recall": 0.769,
+    "true_rate": 0.209,
+    "pred_rate": 0.215
+   },
+   "target_gap_mix_0-1_1-5_5-30min": [
+    0.417,
+    0.084,
+    0.499
+   ],
+   "rows_without_any_other_quote": 6240
+  },
+  "BORROW_from_other_setups": {
+   "n": 9634,
+   "true": 3013,
+   "pred": 3013,
+   "tp": 3013,
+   "precision": 1.0,
+   "recall": 1.0,
+   "accuracy": 1.0,
+   "unknown_share": 0.321
+  },
+  "BORROW_symbol_days_with_both_answers": {
+   "symbol_days": 2925,
+   "mixed": 0
+  },
+  "HELD_from_trade_times": {
+   "n": 17603,
+   "true": 303,
+   "pred": 199,
+   "tp": 196,
+   "precision": 0.985,
+   "recall": 0.647,
+   "accuracy": 0.994
+  }
+ },
+ "arena": {
+  "BORROW": {
+   "n": 2628,
+   "masked": 0.253,
+   "unknown": 0.671,
+   "masked_upper_if_all_unknown_blocked": 0.924,
+   "masked_known_quote_rows_only": 0.24,
+   "masked_loose": 0.281,
+   "unknown_loose": 0.491,
+   "masked_plus_state": 0.363,
+   "masked_by_exact_gate": 0.243,
+   "masked_only_by_quote_proxy": 0.011,
+   "by_later_gate": {
+    "min_price": {
+     "applies": 2628,
+     "yes": 62,
+     "no": 2566,
+     "unknown": 0
+    },
+    "passed_ref": {
+     "applies": 2628,
+     "yes": 3,
+     "no": 2625,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 2628,
+     "yes": 25,
+     "no": 237,
+     "unknown": 2366
+    },
+    "spread_stop": {
+     "applies": 2628,
+     "yes": 1,
+     "no": 261,
+     "unknown": 2366
+    },
+    "cost": {
+     "applies": 2628,
+     "yes": 618,
+     "no": 2010,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 2628,
+     "yes": 12,
+     "no": 2616,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 2628,
+     "yes": 0,
+     "no": 2628,
+     "unknown": 0
+    },
+    "halted": {
+     "applies": 2628,
+     "yes": 26,
+     "no": 2573,
+     "unknown": 29
+    },
+    "daily_stop": {
+     "applies": 2628,
+     "yes": 342,
+     "no": 1846,
+     "unknown": 440
+    },
+    "held": {
+     "applies": 2628,
+     "yes": 32,
+     "no": 2596,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 1766,
+    "sameday": 600,
+    "near30": 262
+   },
+   "r_sessions_15": {
+    "n": 2178,
+    "masked": 0.257,
+    "unmasked_opps": 1618,
+    "unmasked_symbol_days": 742,
+    "sessions_with_5plus_unmasked_symbol_days": 15,
+    "known_unmasked_opps": 172,
+    "known_unmasked_symbol_days": 99,
+    "known_sessions_with_5plus": 11
+   }
+  },
+  "BURST": {
+   "n": 391,
+   "masked": 0.197,
+   "unknown": 0.734,
+   "masked_upper_if_all_unknown_blocked": 0.931,
+   "masked_known_quote_rows_only": 0.307,
+   "masked_loose": 0.253,
+   "unknown_loose": 0.55,
+   "masked_plus_state": 0.197,
+   "masked_by_exact_gate": 0.169,
+   "masked_only_by_quote_proxy": 0.028,
+   "by_later_gate": {
+    "borrow": {
+     "applies": 391,
+     "yes": 6,
+     "no": 213,
+     "unknown": 172
+    },
+    "min_price": {
+     "applies": 391,
+     "yes": 1,
+     "no": 390,
+     "unknown": 0
+    },
+    "passed_ref": {
+     "applies": 391,
+     "yes": 1,
+     "no": 390,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 391,
+     "yes": 8,
+     "no": 67,
+     "unknown": 316
+    },
+    "spread_stop": {
+     "applies": 391,
+     "yes": 8,
+     "no": 67,
+     "unknown": 316
+    },
+    "cost": {
+     "applies": 391,
+     "yes": 57,
+     "no": 334,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 391,
+     "yes": 1,
+     "no": 390,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 391,
+     "yes": 5,
+     "no": 386,
+     "unknown": 0
+    },
+    "halted": {
+     "applies": 391,
+     "yes": 0,
+     "no": 391,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 391,
+     "yes": 0,
+     "no": 375,
+     "unknown": 16
+    },
+    "held": {
+     "applies": 391,
+     "yes": 0,
+     "no": 391,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 201,
+    "sameday": 115,
+    "near30": 75
+   },
+   "r_sessions_15": {
+    "n": 345,
+    "masked": 0.183,
+    "unmasked_opps": 282,
+    "unmasked_symbol_days": 281,
+    "sessions_with_5plus_unmasked_symbol_days": 6,
+    "known_unmasked_opps": 24,
+    "known_unmasked_symbol_days": 24,
+    "known_sessions_with_5plus": 3
+   }
+  },
+  "COST": {
+   "n": 2623,
+   "masked": 0.003,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.003,
+   "masked_known_quote_rows_only": 0.003,
+   "masked_loose": 0.003,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.003,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "passed_quote": {
+     "applies": 2623,
+     "yes": 7,
+     "no": 2616,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 2623,
+     "yes": 0,
+     "no": 2623,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 2623
+   },
+   "r_sessions_15": {
+    "n": 2346,
+    "masked": 0.002,
+    "unmasked_opps": 2342,
+    "unmasked_symbol_days": 1705,
+    "sessions_with_5plus_unmasked_symbol_days": 15,
+    "known_unmasked_opps": 2342,
+    "known_unmasked_symbol_days": 1705,
+    "known_sessions_with_5plus": 15
+   }
+  },
+  "DAILY-STOP": {
+   "n": 3275,
+   "masked": 0.277,
+   "unknown": 0.57,
+   "masked_upper_if_all_unknown_blocked": 0.847,
+   "masked_known_quote_rows_only": 0.404,
+   "masked_loose": 0.323,
+   "unknown_loose": 0.346,
+   "masked_plus_state": 0.279,
+   "masked_by_exact_gate": 0.232,
+   "masked_only_by_quote_proxy": 0.044,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 3275,
+     "yes": 0,
+     "no": 3275,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 3275,
+     "yes": 119,
+     "no": 722,
+     "unknown": 2434
+    },
+    "spread_stop": {
+     "applies": 3275,
+     "yes": 90,
+     "no": 751,
+     "unknown": 2434
+    },
+    "cost": {
+     "applies": 3275,
+     "yes": 718,
+     "no": 2557,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 3275,
+     "yes": 3,
+     "no": 3272,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 3275,
+     "yes": 43,
+     "no": 3232,
+     "unknown": 0
+    },
+    "held": {
+     "applies": 3275,
+     "yes": 9,
+     "no": 3266,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 1529,
+    "sameday": 905,
+    "near30": 841
+   },
+   "r_sessions_15": {
+    "n": 3057,
+    "masked": 0.28,
+    "unmasked_opps": 2200,
+    "unmasked_symbol_days": 1887,
+    "sessions_with_5plus_unmasked_symbol_days": 13,
+    "known_unmasked_opps": 482,
+    "known_unmasked_symbol_days": 416,
+    "known_sessions_with_5plus": 13
+   }
+  },
+  "HALTED": {
+   "n": 504,
+   "masked": 0.276,
+   "unknown": 0.645,
+   "masked_upper_if_all_unknown_blocked": 0.921,
+   "masked_known_quote_rows_only": 0.481,
+   "masked_loose": 0.377,
+   "unknown_loose": 0.337,
+   "masked_plus_state": 0.29,
+   "masked_by_exact_gate": 0.248,
+   "masked_only_by_quote_proxy": 0.028,
+   "by_later_gate": {
+    "min_price": {
+     "applies": 504,
+     "yes": 1,
+     "no": 503,
+     "unknown": 0
+    },
+    "passed_ref": {
+     "applies": 504,
+     "yes": 0,
+     "no": 504,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 504,
+     "yes": 10,
+     "no": 67,
+     "unknown": 427
+    },
+    "spread_stop": {
+     "applies": 504,
+     "yes": 10,
+     "no": 67,
+     "unknown": 427
+    },
+    "cost": {
+     "applies": 504,
+     "yes": 121,
+     "no": 383,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 504,
+     "yes": 2,
+     "no": 502,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 504,
+     "yes": 4,
+     "no": 500,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 504,
+     "yes": 12,
+     "no": 0,
+     "unknown": 492
+    },
+    "held": {
+     "applies": 504,
+     "yes": 0,
+     "no": 504,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 238,
+    "sameday": 189,
+    "near30": 77
+   },
+   "r_sessions_15": {
+    "n": 491,
+    "masked": 0.267,
+    "unmasked_opps": 360,
+    "unmasked_symbol_days": 339,
+    "sessions_with_5plus_unmasked_symbol_days": 4,
+    "known_unmasked_opps": 40,
+    "known_unmasked_symbol_days": 35,
+    "known_sessions_with_5plus": 2
+   }
+  },
+  "HELD": {
+   "n": 71,
+   "masked": 0.099,
+   "unknown": 0.211,
+   "masked_upper_if_all_unknown_blocked": 0.31,
+   "masked_known_quote_rows_only": 0.125,
+   "masked_loose": 0.099,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.099,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.099,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 71,
+     "yes": 0,
+     "no": 71,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 71,
+     "yes": 3,
+     "no": 53,
+     "unknown": 15
+    },
+    "spread_stop": {
+     "applies": 71,
+     "yes": 5,
+     "no": 51,
+     "unknown": 15
+    },
+    "cost": {
+     "applies": 71,
+     "yes": 0,
+     "no": 71,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 71,
+     "yes": 1,
+     "no": 70,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 71,
+     "yes": 0,
+     "no": 71,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "near30": 56,
+    "sameday": 15
+   },
+   "r_sessions_15": {
+    "n": 59,
+    "masked": 0.102,
+    "unmasked_opps": 53,
+    "unmasked_symbol_days": 50,
+    "sessions_with_5plus_unmasked_symbol_days": 3,
+    "known_unmasked_opps": 40,
+    "known_unmasked_symbol_days": 37,
+    "known_sessions_with_5plus": 1
+   }
+  },
+  "MIN-PRICE": {
+   "n": 28,
+   "masked": 0.75,
+   "unknown": 0.25,
+   "masked_upper_if_all_unknown_blocked": 1.0,
+   "masked_known_quote_rows_only": 1.0,
+   "masked_loose": 0.75,
+   "unknown_loose": 0.071,
+   "masked_plus_state": 0.75,
+   "masked_by_exact_gate": 0.75,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 28,
+     "yes": 0,
+     "no": 28,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 28,
+     "yes": 0,
+     "no": 2,
+     "unknown": 26
+    },
+    "spread_stop": {
+     "applies": 28,
+     "yes": 0,
+     "no": 2,
+     "unknown": 26
+    },
+    "cost": {
+     "applies": 28,
+     "yes": 21,
+     "no": 7,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 28,
+     "yes": 0,
+     "no": 28,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 28,
+     "yes": 0,
+     "no": 28,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 28,
+     "yes": 5,
+     "no": 21,
+     "unknown": 2
+    },
+    "held": {
+     "applies": 28,
+     "yes": 0,
+     "no": 28,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 21,
+    "sameday": 5,
+    "near30": 2
+   },
+   "r_sessions_15": {
+    "n": 28,
+    "masked": 0.75,
+    "unmasked_opps": 7,
+    "unmasked_symbol_days": 3,
+    "sessions_with_5plus_unmasked_symbol_days": 0,
+    "known_unmasked_opps": 0,
+    "known_unmasked_symbol_days": 0,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "MISSED": {
+   "n": 110,
+   "masked": 0.282,
+   "unknown": 0.509,
+   "masked_upper_if_all_unknown_blocked": 0.791,
+   "masked_known_quote_rows_only": 0.324,
+   "masked_loose": 0.309,
+   "unknown_loose": 0.3,
+   "masked_plus_state": 0.282,
+   "masked_by_exact_gate": 0.182,
+   "masked_only_by_quote_proxy": 0.1,
+   "by_later_gate": {
+    "borrow": {
+     "applies": 110,
+     "yes": 2,
+     "no": 77,
+     "unknown": 31
+    },
+    "min_price": {
+     "applies": 110,
+     "yes": 0,
+     "no": 110,
+     "unknown": 0
+    },
+    "passed_ref": {
+     "applies": 110,
+     "yes": 1,
+     "no": 109,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 110,
+     "yes": 11,
+     "no": 23,
+     "unknown": 76
+    },
+    "spread_stop": {
+     "applies": 110,
+     "yes": 2,
+     "no": 32,
+     "unknown": 76
+    },
+    "cost": {
+     "applies": 110,
+     "yes": 17,
+     "no": 93,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 110,
+     "yes": 1,
+     "no": 109,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 110,
+     "yes": 0,
+     "no": 110,
+     "unknown": 0
+    },
+    "halted": {
+     "applies": 110,
+     "yes": 0,
+     "no": 110,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 110,
+     "yes": 0,
+     "no": 77,
+     "unknown": 33
+    },
+    "held": {
+     "applies": 110,
+     "yes": 0,
+     "no": 110,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 49,
+    "near30": 34,
+    "sameday": 27
+   },
+   "r_sessions_15": {
+    "n": 101,
+    "masked": 0.248,
+    "unmasked_opps": 76,
+    "unmasked_symbol_days": 65,
+    "sessions_with_5plus_unmasked_symbol_days": 7,
+    "known_unmasked_opps": 22,
+    "known_unmasked_symbol_days": 18,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "PASSED": {
+   "n": 13,
+   "masked": 0.538,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.538,
+   "masked_known_quote_rows_only": 0.25,
+   "masked_loose": 0.538,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.538,
+   "masked_by_exact_gate": 0.077,
+   "masked_only_by_quote_proxy": 0.462,
+   "by_later_gate": {
+    "spread": {
+     "applies": 7,
+     "yes": 2,
+     "no": 0,
+     "unknown": 5
+    },
+    "spread_stop": {
+     "applies": 7,
+     "yes": 0,
+     "no": 2,
+     "unknown": 5
+    },
+    "cost": {
+     "applies": 7,
+     "yes": 1,
+     "no": 6,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 7,
+     "yes": 7,
+     "no": 0,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 13,
+     "yes": 0,
+     "no": 13,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 6,
+    "none": 3,
+    "near30": 2,
+    "sameday": 2
+   },
+   "r_sessions_15": {
+    "n": 13,
+    "masked": 0.538,
+    "unmasked_opps": 6,
+    "unmasked_symbol_days": 6,
+    "sessions_with_5plus_unmasked_symbol_days": 0,
+    "known_unmasked_opps": 6,
+    "known_unmasked_symbol_days": 6,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "SIZE": {
+   "n": 94,
+   "masked": 0.0,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.0,
+   "masked_known_quote_rows_only": 0.0,
+   "masked_loose": 0.0,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.0,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {},
+   "quote_source": {
+    "own": 94
+   },
+   "r_sessions_15": {
+    "n": 76,
+    "masked": 0.0,
+    "unmasked_opps": 76,
+    "unmasked_symbol_days": 58,
+    "sessions_with_5plus_unmasked_symbol_days": 6,
+    "known_unmasked_opps": 76,
+    "known_unmasked_symbol_days": 58,
+    "known_sessions_with_5plus": 6
+   }
+  },
+  "SPREAD": {
+   "n": 1844,
+   "masked": 0.661,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.661,
+   "masked_known_quote_rows_only": 0.661,
+   "masked_loose": 0.661,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.661,
+   "masked_by_exact_gate": 0.051,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "spread_stop": {
+     "applies": 1844,
+     "yes": 1190,
+     "no": 654,
+     "unknown": 0
+    },
+    "cost": {
+     "applies": 1844,
+     "yes": 78,
+     "no": 1766,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 1844,
+     "yes": 53,
+     "no": 1791,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 1844,
+     "yes": 16,
+     "no": 1828,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 1844
+   },
+   "r_sessions_15": {
+    "n": 1599,
+    "masked": 0.665,
+    "unmasked_opps": 535,
+    "unmasked_symbol_days": 450,
+    "sessions_with_5plus_unmasked_symbol_days": 15,
+    "known_unmasked_opps": 535,
+    "known_unmasked_symbol_days": 450,
+    "known_sessions_with_5plus": 15
+   }
+  },
+  "SPREAD-STOP": {
+   "n": 733,
+   "masked": 0.198,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.198,
+   "masked_known_quote_rows_only": 0.198,
+   "masked_loose": 0.198,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.198,
+   "masked_by_exact_gate": 0.192,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "cost": {
+     "applies": 733,
+     "yes": 114,
+     "no": 619,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 733,
+     "yes": 8,
+     "no": 725,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 733,
+     "yes": 27,
+     "no": 706,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 733
+   },
+   "r_sessions_15": {
+    "n": 647,
+    "masked": 0.176,
+    "unmasked_opps": 533,
+    "unmasked_symbol_days": 441,
+    "sessions_with_5plus_unmasked_symbol_days": 15,
+    "known_unmasked_opps": 533,
+    "known_unmasked_symbol_days": 441,
+    "known_sessions_with_5plus": 15
+   }
+  },
+  "XCHECK": {
+   "n": 10,
+   "masked": 0.7,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.7,
+   "masked_known_quote_rows_only": 0.7,
+   "masked_loose": 0.7,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.7,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "borrow": {
+     "applies": 1,
+     "yes": 0,
+     "no": 1,
+     "unknown": 0
+    },
+    "min_price": {
+     "applies": 1,
+     "yes": 0,
+     "no": 1,
+     "unknown": 0
+    },
+    "passed_ref": {
+     "applies": 1,
+     "yes": 0,
+     "no": 1,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 10,
+     "yes": 6,
+     "no": 4,
+     "unknown": 0
+    },
+    "spread_stop": {
+     "applies": 10,
+     "yes": 4,
+     "no": 6,
+     "unknown": 0
+    },
+    "cost": {
+     "applies": 10,
+     "yes": 0,
+     "no": 10,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 10,
+     "yes": 5,
+     "no": 5,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 10,
+     "yes": 0,
+     "no": 10,
+     "unknown": 0
+    },
+    "halted": {
+     "applies": 1,
+     "yes": 0,
+     "no": 1,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 1,
+     "yes": 0,
+     "no": 1,
+     "unknown": 0
+    },
+    "held": {
+     "applies": 1,
+     "yes": 0,
+     "no": 1,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 9,
+    "near30": 1
+   },
+   "r_sessions_15": {
+    "n": 6,
+    "masked": 0.833,
+    "unmasked_opps": 1,
+    "unmasked_symbol_days": 1,
+    "sessions_with_5plus_unmasked_symbol_days": 0,
+    "known_unmasked_opps": 1,
+    "known_unmasked_symbol_days": 1,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "DAILY-STOP/daily_stop_closed": {
+   "n": 751,
+   "masked": 0.31,
+   "unknown": 0.555,
+   "masked_upper_if_all_unknown_blocked": 0.866,
+   "masked_known_quote_rows_only": 0.423,
+   "masked_loose": 0.358,
+   "unknown_loose": 0.318,
+   "masked_plus_state": 0.314,
+   "masked_by_exact_gate": 0.282,
+   "masked_only_by_quote_proxy": 0.028,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 751,
+     "yes": 0,
+     "no": 751,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 751,
+     "yes": 17,
+     "no": 158,
+     "unknown": 576
+    },
+    "spread_stop": {
+     "applies": 751,
+     "yes": 18,
+     "no": 157,
+     "unknown": 576
+    },
+    "cost": {
+     "applies": 751,
+     "yes": 205,
+     "no": 546,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 751,
+     "yes": 1,
+     "no": 750,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 751,
+     "yes": 7,
+     "no": 744,
+     "unknown": 0
+    },
+    "held": {
+     "applies": 751,
+     "yes": 3,
+     "no": 748,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 335,
+    "sameday": 241,
+    "near30": 175
+   },
+   "r_sessions_15": {
+    "n": 695,
+    "masked": 0.317,
+    "unmasked_opps": 475,
+    "unmasked_symbol_days": 445,
+    "sessions_with_5plus_unmasked_symbol_days": 11,
+    "known_unmasked_opps": 90,
+    "known_unmasked_symbol_days": 83,
+    "known_sessions_with_5plus": 6
+   }
+  },
+  "DAILY-STOP/daily_stop_open": {
+   "n": 2524,
+   "masked": 0.267,
+   "unknown": 0.575,
+   "masked_upper_if_all_unknown_blocked": 0.842,
+   "masked_known_quote_rows_only": 0.399,
+   "masked_loose": 0.312,
+   "unknown_loose": 0.354,
+   "masked_plus_state": 0.269,
+   "masked_by_exact_gate": 0.218,
+   "masked_only_by_quote_proxy": 0.049,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 2524,
+     "yes": 0,
+     "no": 2524,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 2524,
+     "yes": 102,
+     "no": 564,
+     "unknown": 1858
+    },
+    "spread_stop": {
+     "applies": 2524,
+     "yes": 72,
+     "no": 594,
+     "unknown": 1858
+    },
+    "cost": {
+     "applies": 2524,
+     "yes": 513,
+     "no": 2011,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 2524,
+     "yes": 2,
+     "no": 2522,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 2524,
+     "yes": 36,
+     "no": 2488,
+     "unknown": 0
+    },
+    "held": {
+     "applies": 2524,
+     "yes": 6,
+     "no": 2518,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 1194,
+    "near30": 666,
+    "sameday": 664
+   },
+   "r_sessions_15": {
+    "n": 2362,
+    "masked": 0.27,
+    "unmasked_opps": 1725,
+    "unmasked_symbol_days": 1511,
+    "sessions_with_5plus_unmasked_symbol_days": 12,
+    "known_unmasked_opps": 392,
+    "known_unmasked_symbol_days": 346,
+    "known_sessions_with_5plus": 12
+   }
+  }
+ },
+ "graveyard": {
+  "BORROW": {
+   "n": 883,
+   "masked": 0.022,
+   "unknown": 0.933,
+   "masked_upper_if_all_unknown_blocked": 0.955,
+   "masked_known_quote_rows_only": 0.07,
+   "masked_loose": 0.053,
+   "unknown_loose": 0.709,
+   "masked_plus_state": 0.18,
+   "masked_by_exact_gate": 0.017,
+   "masked_only_by_quote_proxy": 0.005,
+   "by_later_gate": {
+    "min_price": {
+     "applies": 883,
+     "yes": 15,
+     "no": 868,
+     "unknown": 0
+    },
+    "passed_ref": {
+     "applies": 883,
+     "yes": 1,
+     "no": 882,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 883,
+     "yes": 3,
+     "no": 40,
+     "unknown": 840
+    },
+    "spread_stop": {
+     "applies": 883,
+     "yes": 0,
+     "no": 43,
+     "unknown": 840
+    },
+    "cost": {
+     "applies": 883,
+     "yes": 0,
+     "no": 883,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 883,
+     "yes": 2,
+     "no": 881,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 883,
+     "yes": 0,
+     "no": 883,
+     "unknown": 0
+    },
+    "halted": {
+     "applies": 883,
+     "yes": 0,
+     "no": 883,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 883,
+     "yes": 110,
+     "no": 681,
+     "unknown": 92
+    },
+    "held": {
+     "applies": 883,
+     "yes": 43,
+     "no": 840,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 641,
+    "sameday": 199,
+    "near30": 43
+   },
+   "r_sessions_15": {
+    "n": 821,
+    "masked": 0.022,
+    "unmasked_opps": 803,
+    "unmasked_symbol_days": 523,
+    "sessions_with_5plus_unmasked_symbol_days": 15,
+    "known_unmasked_opps": 37,
+    "known_unmasked_symbol_days": 35,
+    "known_sessions_with_5plus": 3
+   }
+  },
+  "BURST": {
+   "n": 515,
+   "masked": 0.062,
+   "unknown": 0.81,
+   "masked_upper_if_all_unknown_blocked": 0.872,
+   "masked_known_quote_rows_only": 0.205,
+   "masked_loose": 0.08,
+   "unknown_loose": 0.647,
+   "masked_plus_state": 0.08,
+   "masked_by_exact_gate": 0.039,
+   "masked_only_by_quote_proxy": 0.023,
+   "by_later_gate": {
+    "borrow": {
+     "applies": 515,
+     "yes": 0,
+     "no": 515,
+     "unknown": 0
+    },
+    "min_price": {
+     "applies": 515,
+     "yes": 2,
+     "no": 513,
+     "unknown": 0
+    },
+    "passed_ref": {
+     "applies": 515,
+     "yes": 0,
+     "no": 515,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 515,
+     "yes": 9,
+     "no": 74,
+     "unknown": 432
+    },
+    "spread_stop": {
+     "applies": 515,
+     "yes": 10,
+     "no": 73,
+     "unknown": 432
+    },
+    "cost": {
+     "applies": 515,
+     "yes": 0,
+     "no": 515,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 515,
+     "yes": 0,
+     "no": 515,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 515,
+     "yes": 18,
+     "no": 497,
+     "unknown": 0
+    },
+    "halted": {
+     "applies": 515,
+     "yes": 0,
+     "no": 515,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 515,
+     "yes": 0,
+     "no": 515,
+     "unknown": 0
+    },
+    "held": {
+     "applies": 515,
+     "yes": 9,
+     "no": 506,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 342,
+    "sameday": 90,
+    "near30": 83
+   },
+   "r_sessions_15": {
+    "n": 453,
+    "masked": 0.064,
+    "unmasked_opps": 424,
+    "unmasked_symbol_days": 422,
+    "sessions_with_5plus_unmasked_symbol_days": 7,
+    "known_unmasked_opps": 60,
+    "known_unmasked_symbol_days": 60,
+    "known_sessions_with_5plus": 3
+   }
+  },
+  "DAILY-STOP": {
+   "n": 934,
+   "masked": 0.102,
+   "unknown": 0.649,
+   "masked_upper_if_all_unknown_blocked": 0.751,
+   "masked_known_quote_rows_only": 0.221,
+   "masked_loose": 0.133,
+   "unknown_loose": 0.375,
+   "masked_plus_state": 0.15,
+   "masked_by_exact_gate": 0.04,
+   "masked_only_by_quote_proxy": 0.062,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 934,
+     "yes": 0,
+     "no": 934,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 934,
+     "yes": 49,
+     "no": 250,
+     "unknown": 635
+    },
+    "spread_stop": {
+     "applies": 934,
+     "yes": 32,
+     "no": 267,
+     "unknown": 635
+    },
+    "cost": {
+     "applies": 934,
+     "yes": 0,
+     "no": 934,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 934,
+     "yes": 4,
+     "no": 930,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 934,
+     "yes": 37,
+     "no": 897,
+     "unknown": 0
+    },
+    "held": {
+     "applies": 934,
+     "yes": 45,
+     "no": 889,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 361,
+    "near30": 299,
+    "sameday": 274
+   },
+   "r_sessions_15": {
+    "n": 918,
+    "masked": 0.102,
+    "unmasked_opps": 824,
+    "unmasked_symbol_days": 745,
+    "sessions_with_5plus_unmasked_symbol_days": 12,
+    "known_unmasked_opps": 227,
+    "known_unmasked_symbol_days": 200,
+    "known_sessions_with_5plus": 7
+   }
+  },
+  "HELD": {
+   "n": 232,
+   "masked": 0.017,
+   "unknown": 0.414,
+   "masked_upper_if_all_unknown_blocked": 0.431,
+   "masked_known_quote_rows_only": 0.029,
+   "masked_loose": 0.039,
+   "unknown_loose": 0.172,
+   "masked_plus_state": 0.017,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.017,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 232,
+     "yes": 0,
+     "no": 232,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 232,
+     "yes": 2,
+     "no": 134,
+     "unknown": 96
+    },
+    "spread_stop": {
+     "applies": 232,
+     "yes": 3,
+     "no": 133,
+     "unknown": 96
+    },
+    "cost": {
+     "applies": 232,
+     "yes": 0,
+     "no": 232,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 232,
+     "yes": 0,
+     "no": 232,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 232,
+     "yes": 0,
+     "no": 232,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "near30": 136,
+    "sameday": 56,
+    "none": 40
+   },
+   "r_sessions_15": {
+    "n": 204,
+    "masked": 0.02,
+    "unmasked_opps": 200,
+    "unmasked_symbol_days": 186,
+    "sessions_with_5plus_unmasked_symbol_days": 7,
+    "known_unmasked_opps": 111,
+    "known_unmasked_symbol_days": 104,
+    "known_sessions_with_5plus": 4
+   }
+  },
+  "MIN-PRICE": {
+   "n": 8,
+   "masked": 0.0,
+   "unknown": 1.0,
+   "masked_upper_if_all_unknown_blocked": 1.0,
+   "masked_known_quote_rows_only": null,
+   "masked_loose": 0.0,
+   "unknown_loose": 1.0,
+   "masked_plus_state": 0.0,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 8,
+     "yes": 0,
+     "no": 8,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 8,
+     "yes": 0,
+     "no": 0,
+     "unknown": 8
+    },
+    "spread_stop": {
+     "applies": 8,
+     "yes": 0,
+     "no": 0,
+     "unknown": 8
+    },
+    "cost": {
+     "applies": 8,
+     "yes": 0,
+     "no": 8,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 8,
+     "yes": 0,
+     "no": 8,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 8,
+     "yes": 0,
+     "no": 8,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 8,
+     "yes": 0,
+     "no": 7,
+     "unknown": 1
+    },
+    "held": {
+     "applies": 8,
+     "yes": 0,
+     "no": 8,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 8
+   },
+   "r_sessions_15": {
+    "n": 6,
+    "masked": 0.0,
+    "unmasked_opps": 6,
+    "unmasked_symbol_days": 5,
+    "sessions_with_5plus_unmasked_symbol_days": 0,
+    "known_unmasked_opps": 0,
+    "known_unmasked_symbol_days": 0,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "MISSED": {
+   "n": 20,
+   "masked": 0.25,
+   "unknown": 0.55,
+   "masked_upper_if_all_unknown_blocked": 0.8,
+   "masked_known_quote_rows_only": 0.429,
+   "masked_loose": 0.3,
+   "unknown_loose": 0.4,
+   "masked_plus_state": 0.25,
+   "masked_by_exact_gate": 0.1,
+   "masked_only_by_quote_proxy": 0.15,
+   "by_later_gate": {
+    "borrow": {
+     "applies": 20,
+     "yes": 1,
+     "no": 14,
+     "unknown": 5
+    },
+    "min_price": {
+     "applies": 20,
+     "yes": 1,
+     "no": 19,
+     "unknown": 0
+    },
+    "passed_ref": {
+     "applies": 20,
+     "yes": 0,
+     "no": 20,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 20,
+     "yes": 3,
+     "no": 4,
+     "unknown": 13
+    },
+    "spread_stop": {
+     "applies": 20,
+     "yes": 0,
+     "no": 7,
+     "unknown": 13
+    },
+    "cost": {
+     "applies": 20,
+     "yes": 0,
+     "no": 20,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 20,
+     "yes": 1,
+     "no": 19,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 20,
+     "yes": 0,
+     "no": 20,
+     "unknown": 0
+    },
+    "halted": {
+     "applies": 20,
+     "yes": 0,
+     "no": 20,
+     "unknown": 0
+    },
+    "daily_stop": {
+     "applies": 20,
+     "yes": 0,
+     "no": 16,
+     "unknown": 4
+    },
+    "held": {
+     "applies": 20,
+     "yes": 0,
+     "no": 20,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 8,
+    "near30": 7,
+    "sameday": 5
+   },
+   "r_sessions_15": {
+    "n": 17,
+    "masked": 0.176,
+    "unmasked_opps": 14,
+    "unmasked_symbol_days": 14,
+    "sessions_with_5plus_unmasked_symbol_days": 1,
+    "known_unmasked_opps": 3,
+    "known_unmasked_symbol_days": 3,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "PASSED": {
+   "n": 9,
+   "masked": 0.0,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.0,
+   "masked_known_quote_rows_only": 0.0,
+   "masked_loose": 0.0,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.0,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "size": {
+     "applies": 9,
+     "yes": 0,
+     "no": 9,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 9
+   },
+   "r_sessions_15": {
+    "n": 6,
+    "masked": 0.0,
+    "unmasked_opps": 6,
+    "unmasked_symbol_days": 6,
+    "sessions_with_5plus_unmasked_symbol_days": 0,
+    "known_unmasked_opps": 6,
+    "known_unmasked_symbol_days": 6,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "REJECTED": {
+   "n": 1,
+   "masked": 0.0,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.0,
+   "masked_known_quote_rows_only": 0.0,
+   "masked_loose": 0.0,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.0,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {},
+   "quote_source": {
+    "own": 1
+   },
+   "r_sessions_15": {
+    "n": 1,
+    "masked": 0.0,
+    "unmasked_opps": 1,
+    "unmasked_symbol_days": 1,
+    "sessions_with_5plus_unmasked_symbol_days": 0,
+    "known_unmasked_opps": 1,
+    "known_unmasked_symbol_days": 1,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "SIZE": {
+   "n": 156,
+   "masked": 0.0,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.0,
+   "masked_known_quote_rows_only": 0.0,
+   "masked_loose": 0.0,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.0,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {},
+   "quote_source": {
+    "own": 156
+   },
+   "r_sessions_15": {
+    "n": 131,
+    "masked": 0.0,
+    "unmasked_opps": 131,
+    "unmasked_symbol_days": 109,
+    "sessions_with_5plus_unmasked_symbol_days": 11,
+    "known_unmasked_opps": 131,
+    "known_unmasked_symbol_days": 109,
+    "known_sessions_with_5plus": 11
+   }
+  },
+  "SPREAD": {
+   "n": 885,
+   "masked": 0.617,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.617,
+   "masked_known_quote_rows_only": 0.617,
+   "masked_loose": 0.617,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.617,
+   "masked_by_exact_gate": 0.034,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "spread_stop": {
+     "applies": 885,
+     "yes": 540,
+     "no": 345,
+     "unknown": 0
+    },
+    "cost": {
+     "applies": 885,
+     "yes": 0,
+     "no": 885,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 885,
+     "yes": 29,
+     "no": 856,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 885,
+     "yes": 30,
+     "no": 855,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 885
+   },
+   "r_sessions_15": {
+    "n": 764,
+    "masked": 0.648,
+    "unmasked_opps": 269,
+    "unmasked_symbol_days": 245,
+    "sessions_with_5plus_unmasked_symbol_days": 14,
+    "known_unmasked_opps": 269,
+    "known_unmasked_symbol_days": 245,
+    "known_sessions_with_5plus": 14
+   }
+  },
+  "SPREAD-STOP": {
+   "n": 320,
+   "masked": 0.113,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.113,
+   "masked_known_quote_rows_only": 0.113,
+   "masked_loose": 0.113,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.113,
+   "masked_by_exact_gate": 0.072,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "cost": {
+     "applies": 320,
+     "yes": 0,
+     "no": 320,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 320,
+     "yes": 14,
+     "no": 306,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 320,
+     "yes": 23,
+     "no": 297,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 320
+   },
+   "r_sessions_15": {
+    "n": 287,
+    "masked": 0.105,
+    "unmasked_opps": 257,
+    "unmasked_symbol_days": 237,
+    "sessions_with_5plus_unmasked_symbol_days": 14,
+    "known_unmasked_opps": 257,
+    "known_unmasked_symbol_days": 237,
+    "known_sessions_with_5plus": 14
+   }
+  },
+  "XCHECK": {
+   "n": 6,
+   "masked": 0.833,
+   "unknown": 0.0,
+   "masked_upper_if_all_unknown_blocked": 0.833,
+   "masked_known_quote_rows_only": 0.833,
+   "masked_loose": 0.833,
+   "unknown_loose": 0.0,
+   "masked_plus_state": 0.833,
+   "masked_by_exact_gate": 0.0,
+   "masked_only_by_quote_proxy": 0.0,
+   "by_later_gate": {
+    "spread": {
+     "applies": 6,
+     "yes": 4,
+     "no": 2,
+     "unknown": 0
+    },
+    "spread_stop": {
+     "applies": 6,
+     "yes": 3,
+     "no": 3,
+     "unknown": 0
+    },
+    "cost": {
+     "applies": 6,
+     "yes": 0,
+     "no": 6,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 6,
+     "yes": 4,
+     "no": 2,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 6,
+     "yes": 0,
+     "no": 6,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "own": 6
+   },
+   "r_sessions_15": {
+    "n": 6,
+    "masked": 0.833,
+    "unmasked_opps": 1,
+    "unmasked_symbol_days": 1,
+    "sessions_with_5plus_unmasked_symbol_days": 0,
+    "known_unmasked_opps": 1,
+    "known_unmasked_symbol_days": 1,
+    "known_sessions_with_5plus": 0
+   }
+  },
+  "DAILY-STOP/daily_stop_closed": {
+   "n": 934,
+   "masked": 0.102,
+   "unknown": 0.649,
+   "masked_upper_if_all_unknown_blocked": 0.751,
+   "masked_known_quote_rows_only": 0.221,
+   "masked_loose": 0.133,
+   "unknown_loose": 0.375,
+   "masked_plus_state": 0.15,
+   "masked_by_exact_gate": 0.04,
+   "masked_only_by_quote_proxy": 0.062,
+   "by_later_gate": {
+    "passed_ref": {
+     "applies": 934,
+     "yes": 0,
+     "no": 934,
+     "unknown": 0
+    },
+    "spread": {
+     "applies": 934,
+     "yes": 49,
+     "no": 250,
+     "unknown": 635
+    },
+    "spread_stop": {
+     "applies": 934,
+     "yes": 32,
+     "no": 267,
+     "unknown": 635
+    },
+    "cost": {
+     "applies": 934,
+     "yes": 0,
+     "no": 934,
+     "unknown": 0
+    },
+    "passed_quote": {
+     "applies": 934,
+     "yes": 4,
+     "no": 930,
+     "unknown": 0
+    },
+    "size": {
+     "applies": 934,
+     "yes": 37,
+     "no": 897,
+     "unknown": 0
+    },
+    "held": {
+     "applies": 934,
+     "yes": 45,
+     "no": 889,
+     "unknown": 0
+    }
+   },
+   "quote_source": {
+    "none": 361,
+    "near30": 299,
+    "sameday": 274
+   },
+   "r_sessions_15": {
+    "n": 918,
+    "masked": 0.102,
+    "unmasked_opps": 824,
+    "unmasked_symbol_days": 745,
+    "sessions_with_5plus_unmasked_symbol_days": 12,
+    "known_unmasked_opps": 227,
+    "known_unmasked_symbol_days": 200,
+    "known_sessions_with_5plus": 7
+   }
+  }
+ },
+ "delayed_first_rows": {
+  "n": 46,
+  "arena": 22,
+  "masked": 20
+ }
+}

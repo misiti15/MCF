@@ -1,0 +1,14 @@
+{
+ "source": "research/ledger.jsonl on branch claude/tender-babbage-5p9nxj (305 rows; this checkout stops at 12-02), effective 2026-12-02..12-24. Cross-check: the frozen setups/<date>.json 'live' blocks show gate settings change only on 12-02 (they do not record account / risk settings).",
+ "gate_changes": [
+  {"effective": "2026-12-02", "id": "2026-12-02-arena-u2-rules", "gates": ["DAILY-STOP", "HALTED", "COST", "HELD", "SIZE"],
+   "what": "-2R daily stop on closed R and -20R account halt in all nine testing accounts; cost filter 0.15R added in Testing H and Gen; per-setup lots 100, account lots 400, buying power 2.0x, min 3 shares; twin block on everywhere; 1R = 0.125% of equity"},
+  {"effective": "2026-12-02", "id": "2026-12-02-arena-shock-v", "gates": ["HALTED"], "what": "sudden-drop guard on: 16R in 2 min or 24R in 10 min stops new entries for the day"},
+  {"effective": "2026-12-02", "id": "2026-12-02-arena-top30-priority", "gates": ["HELD", "SIZE"], "what": "top-30 setups go first when seats, buying power or lot caps bind (order only, no limit changed)"},
+  {"effective": "2026-12-03", "id": "2026-12-03-halt-scale-1202", "gates": ["DAILY-STOP", "HALTED"],
+   "what": "Testing A-H: the -2R daily stop counts closed + open R (fires earlier); fixed -20R account halt removed, backstop at 2.5R x number of setups. Gen keeps the -20R halt and the closed-R stop; Graveyard unchanged"}
+ ],
+ "mix_changes_no_gate_touched": ["12-02 ARENA-MAP", "12-02 SR-steady", "12-03 ROT-B4", "12-03 GEN-WEEKLY", "12-07 L3-COPIES", "12-07 GEN-EXTRA", "12-07 FRIDAY-1204", "12-07 SEATFILL-1204 / -FIX / -1206", "12-07 GY-ARCHIVE-1206", "12-09 ROT-B5", "12-10 SEATFILL-1209", "12-14 FRIDAY-1211", "12-15 GENMOVE-1214", "12-15 ROT-B6", "12-15 GEN-BATCH-10", "12-17 ST1-REVIVE", "12-17 WBDEPLOY-1216", "12-21 FRIDAY-1218", "12-21 ROT-B7", "12-21 ORIGVAR-1218", "12-21 GEN-WEEKLY-1220", "12-21 GEN-FILL-1221"],
+ "timing_changes": ["12-11 OPS-POLL-A1210 and 12-15 OPS-POLL-A1214: shadow scan deadline, so late polls (MISSED, stale quotes) may be rarer afterwards"],
+ "not_in_ledger": "The PREREG's '25-seat cap 12-07' has no ledger row of its own; frozen files show Testing B and E at 25 enabled setups from 12-07."
+}
