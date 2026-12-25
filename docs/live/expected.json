@@ -1,7 +1,7 @@
 {
  "note": "Expected avg R per setup (owner 2026-12-20: backtests and replays considered on the leaderboard) and the MCF rank with the owner's session gates. Expected = empirical-Bayes blend: prior (shorts with a 2-year backtest: -0.096 + 0.52 x backtest avg R, max +0.05; else the side average of the other setups' live lots) nudged by the live record + half-weight Session replay (minus a 0.05R haircut), weight tau^2 / (tau^2 + 0.61^2 / days), tau 0.04 (2% at 5 days, 11% at 30). Evidence: research/composite_1219, research/factory_tier_1220, research/rank15_1220 (an ordering aid, not a verdict: no method beat 'most setups end below zero' at calling winners). Sessions = active live days; replay, shadow and backtest never count toward the gates. Rule changes inside the live window: LR8 cost basis from 11-12 (all R here on one LR8 basis), shadow mode 11-17, foot-race benching 11-19, ARENA U2 rulebook (-2R per-setup daily stop everywhere) 12-02, HALT-SCALE 12-03. Display only: C20, TOP30 / arena_priority and primary candidates are unchanged. Educational only — not financial advice.",
  "asof": "2026-12-24",
- "generated": "2026-12-24 17:36 ET",
+ "generated": "2026-12-24 20:59 ET",
  "engine": "Live (closed live lots, all accounts, LR8) + 2-year backtest prior (docs/live/bt_prior.json) + Session replay (docs/live/replay.json)",
  "method": {
   "sig": 0.61,
@@ -31,10 +31,10 @@
  "gates_note": "owner 2026-12-20: top 5 >= 18 sessions, top 10 >= 10, top 15 >= 5, 16+ any; re-evaluate ~2027-01-05",
  "counts": {
   "setups": 320,
-  "ranked": 154,
-  "with_backtest": 28,
-  "with_replay": 131,
-  "with_live": 145
+  "ranked": 152,
+  "with_backtest": 27,
+  "with_replay": 129,
+  "with_live": 143
  },
  "top": [
   "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
@@ -59,14 +59,14 @@
   "L3-gap-slope-fromopen-FD",
   "GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short",
   "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
-  "GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short",
   "L3-gap-slope-rsi5hi-FD-WB4",
   "RW3-gapdn-rsi5pop-flowsell-short-FD",
   "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short",
   "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
   "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
   "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
-  "GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long"
+  "GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long",
+  "RW7-gapdn-bounce-early-short-FD"
  ],
  "setups": {
   "BEG-GNG-gap-and-go-long": {
@@ -105,8 +105,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 99,
-   "rank_raw": 99,
+   "rank": 98,
+   "rank_raw": 98,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -146,8 +146,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 141,
-   "rank_raw": 141,
+   "rank": 139,
+   "rank_raw": 139,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -180,8 +180,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 85,
-   "rank_raw": 85,
+   "rank": 84,
+   "rank_raw": 84,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -221,8 +221,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 128,
-   "rank_raw": 128,
+   "rank": 127,
+   "rank_raw": 127,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -255,8 +255,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 86,
-   "rank_raw": 86,
+   "rank": 85,
+   "rank_raw": 85,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -296,8 +296,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 111,
-   "rank_raw": 111,
+   "rank": 110,
+   "rank_raw": 110,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -330,8 +330,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 87,
-   "rank_raw": 87,
+   "rank": 86,
+   "rank_raw": 86,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -410,8 +410,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 57,
-   "rank_raw": 57,
+   "rank": 56,
+   "rank_raw": 56,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -451,8 +451,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 152,
-   "rank_raw": 152,
+   "rank": 150,
+   "rank_raw": 150,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -492,8 +492,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 149,
-   "rank_raw": 149,
+   "rank": 147,
+   "rank_raw": 147,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -607,8 +607,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 33,
-   "rank_raw": 33,
+   "rank": 32,
+   "rank_raw": 32,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -648,8 +648,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 109,
-   "rank_raw": 109,
+   "rank": 108,
+   "rank_raw": 108,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -788,8 +788,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 50,
-   "rank_raw": 50,
+   "rank": 49,
+   "rank_raw": 49,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -1082,8 +1082,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 55,
-   "rank_raw": 55,
+   "rank": 54,
+   "rank_raw": 54,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -1516,8 +1516,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 76,
-   "rank_raw": 76,
+   "rank": 75,
+   "rank_raw": 75,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -1598,8 +1598,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 59,
-   "rank_raw": 59,
+   "rank": 58,
+   "rank_raw": 58,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -1875,8 +1875,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 70,
-   "rank_raw": 70,
+   "rank": 69,
+   "rank_raw": 69,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2273,8 +2273,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 38,
-   "rank_raw": 38,
+   "rank": 37,
+   "rank_raw": 37,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2314,8 +2314,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 28,
-   "rank_raw": 28,
+   "rank": 27,
+   "rank_raw": 27,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2469,8 +2469,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 101,
-   "rank_raw": 101,
+   "rank": 100,
+   "rank_raw": 100,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2551,8 +2551,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 97,
-   "rank_raw": 97,
+   "rank": 96,
+   "rank_raw": 96,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2592,8 +2592,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 153,
-   "rank_raw": 153,
+   "rank": 151,
+   "rank_raw": 151,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2787,8 +2787,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 142,
-   "rank_raw": 142,
+   "rank": 140,
+   "rank_raw": 140,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2869,16 +2869,16 @@
     "Session replay",
     "Live"
    ],
-   "rank": 100,
-   "rank_raw": 100,
+   "rank": 99,
+   "rank_raw": 99,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
   "GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short": {
    "name": "Generated: Late New-High Short (QQQ down)",
-   "pool": "arena",
+   "pool": "graveyard",
    "accounts": [
-    "Testing F"
+    "Graveyard"
    ],
    "side": "short",
    "side_from": "live lots",
@@ -2910,10 +2910,10 @@
     "Session replay",
     "Live"
    ],
-   "rank": 23,
-   "rank_raw": 23,
-   "gate": "16+ (any)",
-   "gate_min_sessions": 0
+   "rank": null,
+   "rank_raw": null,
+   "gate": null,
+   "gate_min_sessions": null
   },
   "GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short": {
    "name": "Generated: Open First-Dip Short (extended)",
@@ -2992,8 +2992,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 27,
-   "rank_raw": 27,
+   "rank": 26,
+   "rank_raw": 26,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3026,8 +3026,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 88,
-   "rank_raw": 88,
+   "rank": 87,
+   "rank_raw": 87,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3223,8 +3223,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 37,
-   "rank_raw": 37,
+   "rank": 36,
+   "rank_raw": 36,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3258,8 +3258,8 @@
     "side average",
     "Live"
    ],
-   "rank": 98,
-   "rank_raw": 98,
+   "rank": 97,
+   "rank_raw": 97,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3293,8 +3293,8 @@
     "side average",
     "Live"
    ],
-   "rank": 41,
-   "rank_raw": 41,
+   "rank": 40,
+   "rank_raw": 40,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3334,8 +3334,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 95,
-   "rank_raw": 95,
+   "rank": 94,
+   "rank_raw": 94,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3539,8 +3539,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 30,
-   "rank_raw": 30,
+   "rank": 29,
+   "rank_raw": 29,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3580,8 +3580,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 71,
-   "rank_raw": 71,
+   "rank": 70,
+   "rank_raw": 70,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3621,8 +3621,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 68,
-   "rank_raw": 68,
+   "rank": 67,
+   "rank_raw": 67,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3662,8 +3662,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 44,
-   "rank_raw": 44,
+   "rank": 43,
+   "rank_raw": 43,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3744,8 +3744,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 75,
-   "rank_raw": 75,
+   "rank": 74,
+   "rank_raw": 74,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3826,8 +3826,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 26,
-   "rank_raw": 26,
+   "rank": 25,
+   "rank_raw": 25,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -3867,8 +3867,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 65,
-   "rank_raw": 65,
+   "rank": 64,
+   "rank_raw": 64,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4031,8 +4031,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 29,
-   "rank_raw": 29,
+   "rank": 28,
+   "rank_raw": 28,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4072,8 +4072,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 42,
-   "rank_raw": 42,
+   "rank": 41,
+   "rank_raw": 41,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4113,8 +4113,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 61,
-   "rank_raw": 61,
+   "rank": 60,
+   "rank_raw": 60,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4187,8 +4187,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 56,
-   "rank_raw": 56,
+   "rank": 55,
+   "rank_raw": 55,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4228,8 +4228,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 131,
-   "rank_raw": 131,
+   "rank": 130,
+   "rank_raw": 130,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4345,8 +4345,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 148,
-   "rank_raw": 148,
+   "rank": 146,
+   "rank_raw": 146,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4386,8 +4386,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 143,
-   "rank_raw": 143,
+   "rank": 141,
+   "rank_raw": 141,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4671,8 +4671,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 73,
-   "rank_raw": 73,
+   "rank": 72,
+   "rank_raw": 72,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4786,8 +4786,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 134,
-   "rank_raw": 134,
+   "rank": 133,
+   "rank_raw": 133,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4827,8 +4827,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 107,
-   "rank_raw": 107,
+   "rank": 106,
+   "rank_raw": 106,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4868,8 +4868,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 123,
-   "rank_raw": 123,
+   "rank": 122,
+   "rank_raw": 122,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4909,8 +4909,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 114,
-   "rank_raw": 114,
+   "rank": 113,
+   "rank_raw": 113,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4950,8 +4950,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 34,
-   "rank_raw": 34,
+   "rank": 33,
+   "rank_raw": 33,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -5110,8 +5110,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 124,
-   "rank_raw": 124,
+   "rank": 123,
+   "rank_raw": 123,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -5192,8 +5192,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 117,
-   "rank_raw": 117,
+   "rank": 116,
+   "rank_raw": 116,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -5354,8 +5354,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 138,
-   "rank_raw": 138,
+   "rank": 137,
+   "rank_raw": 137,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -5512,8 +5512,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 151,
-   "rank_raw": 151,
+   "rank": 149,
+   "rank_raw": 149,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -5553,8 +5553,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 45,
-   "rank_raw": 45,
+   "rank": 44,
+   "rank_raw": 44,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -5792,8 +5792,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 106,
-   "rank_raw": 106,
+   "rank": 105,
+   "rank_raw": 105,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6086,9 +6086,9 @@
   },
   "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long": {
    "name": "Generated: VWAPxDn, ORBfailDn LUNCH long (SPYgt0p25, hold)",
-   "pool": "gen",
+   "pool": "graveyard",
    "accounts": [
-    "Setup Generator"
+    "Graveyard"
    ],
    "side": "long",
    "side_from": "live lots",
@@ -6441,8 +6441,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 105,
-   "rank_raw": 105,
+   "rank": 104,
+   "rank_raw": 104,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6482,8 +6482,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 96,
-   "rank_raw": 96,
+   "rank": 95,
+   "rank_raw": 95,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6523,8 +6523,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 47,
-   "rank_raw": 47,
+   "rank": 46,
+   "rank_raw": 46,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6564,8 +6564,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 67,
-   "rank_raw": 67,
+   "rank": 66,
+   "rank_raw": 66,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6605,8 +6605,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 146,
-   "rank_raw": 146,
+   "rank": 144,
+   "rank_raw": 144,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6646,8 +6646,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 103,
-   "rank_raw": 103,
+   "rank": 102,
+   "rank_raw": 102,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6687,8 +6687,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 53,
-   "rank_raw": 53,
+   "rank": 52,
+   "rank_raw": 52,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6728,8 +6728,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 122,
-   "rank_raw": 122,
+   "rank": 121,
+   "rank_raw": 121,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6769,8 +6769,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 46,
-   "rank_raw": 46,
+   "rank": 45,
+   "rank_raw": 45,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6810,8 +6810,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 84,
-   "rank_raw": 84,
+   "rank": 83,
+   "rank_raw": 83,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6851,8 +6851,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 77,
-   "rank_raw": 77,
+   "rank": 76,
+   "rank_raw": 76,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6892,8 +6892,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 112,
-   "rank_raw": 112,
+   "rank": 111,
+   "rank_raw": 111,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6933,8 +6933,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 48,
-   "rank_raw": 48,
+   "rank": 47,
+   "rank_raw": 47,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7015,8 +7015,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 52,
-   "rank_raw": 52,
+   "rank": 51,
+   "rank_raw": 51,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7056,8 +7056,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 115,
-   "rank_raw": 115,
+   "rank": 114,
+   "rank_raw": 114,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7097,8 +7097,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 118,
-   "rank_raw": 118,
+   "rank": 117,
+   "rank_raw": 117,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7214,8 +7214,8 @@
     "side average",
     "Live"
    ],
-   "rank": 135,
-   "rank_raw": 135,
+   "rank": 134,
+   "rank_raw": 134,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7248,8 +7248,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 125,
-   "rank_raw": 125,
+   "rank": 124,
+   "rank_raw": 124,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7283,8 +7283,8 @@
     "side average",
     "Live"
    ],
-   "rank": 108,
-   "rank_raw": 108,
+   "rank": 107,
+   "rank_raw": 107,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7318,8 +7318,8 @@
     "side average",
     "Live"
    ],
-   "rank": 129,
-   "rank_raw": 129,
+   "rank": 128,
+   "rank_raw": 128,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7353,8 +7353,8 @@
     "side average",
     "Live"
    ],
-   "rank": 132,
-   "rank_raw": 132,
+   "rank": 131,
+   "rank_raw": 131,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7388,8 +7388,8 @@
     "side average",
     "Live"
    ],
-   "rank": 140,
-   "rank_raw": 140,
+   "rank": 138,
+   "rank_raw": 138,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7423,8 +7423,8 @@
     "side average",
     "Live"
    ],
-   "rank": 116,
-   "rank_raw": 116,
+   "rank": 115,
+   "rank_raw": 115,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7457,8 +7457,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 89,
-   "rank_raw": 89,
+   "rank": 88,
+   "rank_raw": 88,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7492,8 +7492,8 @@
     "side average",
     "Live"
    ],
-   "rank": 79,
-   "rank_raw": 79,
+   "rank": 78,
+   "rank_raw": 78,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7527,8 +7527,8 @@
     "side average",
     "Live"
    ],
-   "rank": 127,
-   "rank_raw": 127,
+   "rank": 126,
+   "rank_raw": 126,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7562,8 +7562,8 @@
     "side average",
     "Live"
    ],
-   "rank": 43,
-   "rank_raw": 43,
+   "rank": 42,
+   "rank_raw": 42,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7596,8 +7596,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 90,
-   "rank_raw": 90,
+   "rank": 89,
+   "rank_raw": 89,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7631,8 +7631,8 @@
     "side average",
     "Live"
    ],
-   "rank": 119,
-   "rank_raw": 119,
+   "rank": 118,
+   "rank_raw": 118,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7665,8 +7665,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 91,
-   "rank_raw": 91,
+   "rank": 90,
+   "rank_raw": 90,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7870,8 +7870,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 49,
-   "rank_raw": 49,
+   "rank": 48,
+   "rank_raw": 48,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7911,8 +7911,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 74,
-   "rank_raw": 74,
+   "rank": 73,
+   "rank_raw": 73,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7952,8 +7952,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 58,
-   "rank_raw": 58,
+   "rank": 57,
+   "rank_raw": 57,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7993,8 +7993,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 62,
-   "rank_raw": 62,
+   "rank": 61,
+   "rank_raw": 61,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8340,8 +8340,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 24,
-   "rank_raw": 24,
+   "rank": 23,
+   "rank_raw": 23,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8422,8 +8422,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 78,
-   "rank_raw": 78,
+   "rank": 77,
+   "rank_raw": 77,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8463,8 +8463,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 113,
-   "rank_raw": 113,
+   "rank": 112,
+   "rank_raw": 112,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8504,8 +8504,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 104,
-   "rank_raw": 104,
+   "rank": 103,
+   "rank_raw": 103,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8538,8 +8538,8 @@
    "sources": [
     "side average"
    ],
-   "rank": 126,
-   "rank_raw": 126,
+   "rank": 125,
+   "rank_raw": 125,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8579,8 +8579,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 110,
-   "rank_raw": 110,
+   "rank": 109,
+   "rank_raw": 109,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8620,8 +8620,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 93,
-   "rank_raw": 93,
+   "rank": 92,
+   "rank_raw": 92,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8661,8 +8661,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 66,
-   "rank_raw": 66,
+   "rank": 65,
+   "rank_raw": 65,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8702,8 +8702,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 137,
-   "rank_raw": 137,
+   "rank": 136,
+   "rank_raw": 136,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -8770,8 +8770,8 @@
     "side average",
     "Live"
    ],
-   "rank": 145,
-   "rank_raw": 145,
+   "rank": 143,
+   "rank_raw": 143,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9072,8 +9072,8 @@
     "side average",
     "Live"
    ],
-   "rank": 83,
-   "rank_raw": 83,
+   "rank": 82,
+   "rank_raw": 82,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9263,8 +9263,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 54,
-   "rank_raw": 54,
+   "rank": 53,
+   "rank_raw": 53,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9343,8 +9343,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 80,
-   "rank_raw": 80,
+   "rank": 79,
+   "rank_raw": 79,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9384,8 +9384,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 63,
-   "rank_raw": 63,
+   "rank": 62,
+   "rank_raw": 62,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9589,8 +9589,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 35,
-   "rank_raw": 35,
+   "rank": 34,
+   "rank_raw": 34,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9794,8 +9794,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 72,
-   "rank_raw": 72,
+   "rank": 71,
+   "rank_raw": 71,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9876,8 +9876,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 32,
-   "rank_raw": 32,
+   "rank": 31,
+   "rank_raw": 31,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9917,8 +9917,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 69,
-   "rank_raw": 69,
+   "rank": 68,
+   "rank_raw": 68,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -10174,8 +10174,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 130,
-   "rank_raw": 130,
+   "rank": 129,
+   "rank_raw": 129,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -10215,8 +10215,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 82,
-   "rank_raw": 82,
+   "rank": 81,
+   "rank_raw": 81,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -10542,8 +10542,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 25,
-   "rank_raw": 25,
+   "rank": 24,
+   "rank_raw": 24,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -10992,8 +10992,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 81,
-   "rank_raw": 81,
+   "rank": 80,
+   "rank_raw": 80,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11033,8 +11033,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 40,
-   "rank_raw": 40,
+   "rank": 39,
+   "rank_raw": 39,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11109,8 +11109,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 64,
-   "rank_raw": 64,
+   "rank": 63,
+   "rank_raw": 63,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11183,8 +11183,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 31,
-   "rank_raw": 31,
+   "rank": 30,
+   "rank_raw": 30,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11265,8 +11265,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 147,
-   "rank_raw": 147,
+   "rank": 145,
+   "rank_raw": 145,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11306,16 +11306,16 @@
     "Session replay",
     "Live"
    ],
-   "rank": 136,
-   "rank_raw": 136,
+   "rank": 135,
+   "rank_raw": 135,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
   "SR-R9F-inplay-momentum-vote": {
    "name": "Research: In-Play 6-Vote Momentum (R9F)",
-   "pool": "arena",
+   "pool": "graveyard",
    "accounts": [
-    "Testing D"
+    "Graveyard"
    ],
    "side": "long",
    "side_from": "live lots",
@@ -11347,10 +11347,10 @@
     "Session replay",
     "Live"
    ],
-   "rank": 139,
-   "rank_raw": 139,
-   "gate": "16+ (any)",
-   "gate_min_sessions": 0
+   "rank": null,
+   "rank_raw": null,
+   "gate": null,
+   "gate_min_sessions": null
   },
   "ST1-ordn-long-pm-t05s1-FD": {
    "name": "Opening-Range Breakdown Buy (all day)",
@@ -11388,8 +11388,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 94,
-   "rank_raw": 94,
+   "rank": 93,
+   "rank_raw": 93,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11577,8 +11577,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 36,
-   "rank_raw": 36,
+   "rank": 35,
+   "rank_raw": 35,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11659,8 +11659,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 133,
-   "rank_raw": 133,
+   "rank": 132,
+   "rank_raw": 132,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11700,8 +11700,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 154,
-   "rank_raw": 154,
+   "rank": 152,
+   "rank_raw": 152,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11815,8 +11815,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 120,
-   "rank_raw": 120,
+   "rank": 119,
+   "rank_raw": 119,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11856,8 +11856,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 92,
-   "rank_raw": 92,
+   "rank": 91,
+   "rank_raw": 91,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11979,8 +11979,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 60,
-   "rank_raw": 60,
+   "rank": 59,
+   "rank_raw": 59,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -12061,8 +12061,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 121,
-   "rank_raw": 121,
+   "rank": 120,
+   "rank_raw": 120,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -12102,8 +12102,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 51,
-   "rank_raw": 51,
+   "rank": 50,
+   "rank_raw": 50,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -12143,8 +12143,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 102,
-   "rank_raw": 102,
+   "rank": 101,
+   "rank_raw": 101,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -12184,8 +12184,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 39,
-   "rank_raw": 39,
+   "rank": 38,
+   "rank_raw": 38,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -12225,8 +12225,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 144,
-   "rank_raw": 144,
+   "rank": 142,
+   "rank_raw": 142,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -12558,8 +12558,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 150,
-   "rank_raw": 150,
+   "rank": 148,
+   "rank_raw": 148,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   }
@@ -12717,7 +12717,7 @@
       "best_share": 0.762,
       "total_r": 17.91,
       "expected_avg_r": -0.0984,
-      "rank": 26,
+      "rank": 25,
       "label": null,
       "near_retire": false,
       "verdict": "winning, but its days swing a lot",
@@ -12755,7 +12755,7 @@
       "best_share": 0.933,
       "total_r": 77.76,
       "expected_avg_r": -0.1157,
-      "rank": 38,
+      "rank": 37,
       "label": null,
       "near_retire": false,
       "verdict": "winning, but its days swing a lot",
@@ -12793,7 +12793,7 @@
       "best_share": 0.645,
       "total_r": 2.45,
       "expected_avg_r": -0.1284,
-      "rank": 59,
+      "rank": 58,
       "label": null,
       "near_retire": false,
       "verdict": "winning, but its days swing a lot",
@@ -13067,7 +13067,7 @@
       "best_share": 0.979,
       "total_r": 123.66,
       "expected_avg_r": -0.0992,
-      "rank": 27,
+      "rank": 26,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13105,7 +13105,7 @@
       "best_share": 0.605,
       "total_r": 80.15,
       "expected_avg_r": -0.1072,
-      "rank": 28,
+      "rank": 27,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13143,7 +13143,7 @@
       "best_share": 0.929,
       "total_r": 101.6,
       "expected_avg_r": -0.1075,
-      "rank": 29,
+      "rank": 28,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13181,7 +13181,7 @@
       "best_share": 0.283,
       "total_r": 5.39,
       "expected_avg_r": -0.1117,
-      "rank": 32,
+      "rank": 31,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13219,7 +13219,7 @@
       "best_share": 0.664,
       "total_r": 16.7,
       "expected_avg_r": -0.1133,
-      "rank": 34,
+      "rank": 33,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13257,7 +13257,7 @@
       "best_share": 0.837,
       "total_r": 6.96,
       "expected_avg_r": -0.1134,
-      "rank": 35,
+      "rank": 34,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13295,7 +13295,7 @@
       "best_share": 0.613,
       "total_r": 4.31,
       "expected_avg_r": -0.1162,
-      "rank": 39,
+      "rank": 38,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13333,7 +13333,7 @@
       "best_share": 0.731,
       "total_r": 2.07,
       "expected_avg_r": -0.1239,
-      "rank": 46,
+      "rank": 45,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13371,7 +13371,7 @@
       "best_share": 0.482,
       "total_r": 2.57,
       "expected_avg_r": -0.1287,
-      "rank": 63,
+      "rank": 62,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13409,7 +13409,7 @@
       "best_share": 0.721,
       "total_r": 1.75,
       "expected_avg_r": -0.1296,
-      "rank": 66,
+      "rank": 65,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13447,7 +13447,7 @@
       "best_share": 0.883,
       "total_r": 1.14,
       "expected_avg_r": -0.1321,
-      "rank": 76,
+      "rank": 75,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13485,7 +13485,7 @@
       "best_share": 0.587,
       "total_r": 6.62,
       "expected_avg_r": -0.1323,
-      "rank": 77,
+      "rank": 76,
       "label": null,
       "near_retire": false,
       "verdict": "promising, needs more days",
@@ -13721,7 +13721,7 @@
       "best_share": 1.151,
       "total_r": 20.39,
       "expected_avg_r": -0.0952,
-      "rank": 25,
+      "rank": 24,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -13759,7 +13759,7 @@
       "best_share": 1.126,
       "total_r": 80.68,
       "expected_avg_r": -0.1085,
-      "rank": 30,
+      "rank": 29,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -13797,7 +13797,7 @@
       "best_share": 1.125,
       "total_r": 6.08,
       "expected_avg_r": -0.1124,
-      "rank": 33,
+      "rank": 32,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -13835,7 +13835,7 @@
       "best_share": 1.495,
       "total_r": 3.15,
       "expected_avg_r": -0.1154,
-      "rank": 37,
+      "rank": 36,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -13873,7 +13873,7 @@
       "best_share": 1.199,
       "total_r": 1.35,
       "expected_avg_r": -0.1165,
-      "rank": 40,
+      "rank": 39,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -13949,7 +13949,7 @@
       "best_share": 1.446,
       "total_r": 10.42,
       "expected_avg_r": -0.1249,
-      "rank": 52,
+      "rank": 51,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -13987,7 +13987,7 @@
       "best_share": 4.888,
       "total_r": 0.29,
       "expected_avg_r": -0.1249,
-      "rank": 51,
+      "rank": 50,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14025,7 +14025,7 @@
       "best_share": 3.07,
       "total_r": 0.6,
       "expected_avg_r": -0.1258,
-      "rank": 54,
+      "rank": 53,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14063,7 +14063,7 @@
       "best_share": 1.819,
       "total_r": 4.81,
       "expected_avg_r": -0.1267,
-      "rank": 55,
+      "rank": 54,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14101,7 +14101,7 @@
       "best_share": 4.438,
       "total_r": 1.19,
       "expected_avg_r": -0.1272,
-      "rank": 56,
+      "rank": 55,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14139,7 +14139,7 @@
       "best_share": 1.199,
       "total_r": 8.43,
       "expected_avg_r": -0.1284,
-      "rank": 61,
+      "rank": 60,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14177,7 +14177,7 @@
       "best_share": 1.933,
       "total_r": 0.43,
       "expected_avg_r": -0.1284,
-      "rank": 60,
+      "rank": 59,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14215,7 +14215,7 @@
       "best_share": 2.264,
       "total_r": 3.02,
       "expected_avg_r": -0.131,
-      "rank": 71,
+      "rank": 70,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14253,7 +14253,7 @@
       "best_share": 4.472,
       "total_r": 12.9,
       "expected_avg_r": -0.1311,
-      "rank": 73,
+      "rank": 72,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14291,7 +14291,7 @@
       "best_share": 9.99,
       "total_r": 0.17,
       "expected_avg_r": -0.1311,
-      "rank": 72,
+      "rank": 71,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14329,7 +14329,7 @@
       "best_share": 1.098,
       "total_r": 1.48,
       "expected_avg_r": -0.1323,
-      "rank": 78,
+      "rank": 77,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14367,7 +14367,7 @@
       "best_share": 4.137,
       "total_r": 1.21,
       "expected_avg_r": -0.1326,
-      "rank": 82,
+      "rank": 81,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14443,7 +14443,7 @@
       "best_share": 4.506,
       "total_r": 1.09,
       "expected_avg_r": -0.1374,
-      "rank": 100,
+      "rank": 99,
       "label": null,
       "near_retire": false,
       "verdict": "one great day is carrying it",
@@ -14509,7 +14509,7 @@
     "key": "failing",
     "title": "Failing",
     "rule": "At or below zero per trade. 'Failing' at 15+ sessions and 30+ trades, 'Struggling' below that (5+ sessions, 10+ trades). Worst first.",
-    "count": 59,
+    "count": 56,
     "rows": [
      {
       "setup": "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
@@ -14527,7 +14527,7 @@
       "best_share": null,
       "total_r": -14.66,
       "expected_avg_r": -0.1685,
-      "rank": 154,
+      "rank": 152,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "below zero, still short of 30 trades",
@@ -14603,7 +14603,7 @@
       "best_share": null,
       "total_r": -12.51,
       "expected_avg_r": -0.1602,
-      "rank": 153,
+      "rank": 151,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -14641,7 +14641,7 @@
       "best_share": null,
       "total_r": -8.2,
       "expected_avg_r": -0.1561,
-      "rank": 152,
+      "rank": 150,
       "label": "Failing",
       "near_retire": false,
       "verdict": "losing over a fair sample",
@@ -14679,7 +14679,7 @@
       "best_share": null,
       "total_r": -12.45,
       "expected_avg_r": -0.1554,
-      "rank": 151,
+      "rank": 149,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -14717,7 +14717,7 @@
       "best_share": null,
       "total_r": -3.41,
       "expected_avg_r": -0.1542,
-      "rank": 150,
+      "rank": 148,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -14755,7 +14755,7 @@
       "best_share": null,
       "total_r": -4.02,
       "expected_avg_r": -0.1529,
-      "rank": 149,
+      "rank": 147,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -14793,7 +14793,7 @@
       "best_share": null,
       "total_r": -2.03,
       "expected_avg_r": -0.1514,
-      "rank": 147,
+      "rank": 145,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -14831,7 +14831,7 @@
       "best_share": null,
       "total_r": -6.27,
       "expected_avg_r": -0.1511,
-      "rank": 146,
+      "rank": 144,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -14869,7 +14869,7 @@
       "best_share": null,
       "total_r": -4.6,
       "expected_avg_r": -0.1489,
-      "rank": 141,
+      "rank": 139,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -14930,44 +14930,6 @@
       }
      },
      {
-      "setup": "SR-R9F-inplay-momentum-vote",
-      "name": "Research: In-Play 6-Vote Momentum (R9F)",
-      "accounts": [
-       "Testing D"
-      ],
-      "pool": "arena",
-      "side": "long",
-      "sessions": 17,
-      "trades": 61,
-      "avg_r": -0.188,
-      "wo_best_r": -0.249,
-      "t_day": -0.67,
-      "best_share": null,
-      "total_r": -11.45,
-      "expected_avg_r": -0.1472,
-      "rank": 139,
-      "label": "Failing",
-      "near_retire": false,
-      "verdict": "losing over a fair sample",
-      "daytype": {
-       "up": {
-        "avg_r": -0.292,
-        "trades": 22
-       },
-       "flat": {
-        "avg_r": -0.181,
-        "trades": 21
-       },
-       "down": {
-        "avg_r": -0.067,
-        "trades": 18
-       },
-       "unknown": 0,
-       "down_day_only": false,
-       "text": "Up -0.29 (22) / Flat -0.18 (21) / Down -0.07 (18)"
-      }
-     },
-     {
       "setup": "GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short",
       "name": "Generated: NewLOD MID short (SPYdn, t1s1)",
       "accounts": [
@@ -15006,44 +14968,6 @@
       }
      },
      {
-      "setup": "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
-      "name": "Generated: VWAPxDn, ORBfailDn LUNCH long (SPYgt0p25, hold)",
-      "accounts": [
-       "Setup Generator"
-      ],
-      "pool": "gen",
-      "side": "long",
-      "sessions": 8,
-      "trades": 247,
-      "avg_r": -0.2,
-      "wo_best_r": -0.268,
-      "t_day": -1.68,
-      "best_share": null,
-      "total_r": -49.42,
-      "expected_avg_r": -0.1462,
-      "rank": null,
-      "label": "Struggling",
-      "near_retire": false,
-      "verdict": "losing hard, too few days to judge yet",
-      "daytype": {
-       "up": {
-        "avg_r": -0.033,
-        "trades": 157
-       },
-       "flat": {
-        "avg_r": -0.491,
-        "trades": 90
-       },
-       "down": {
-        "avg_r": null,
-        "trades": 0
-       },
-       "unknown": 0,
-       "down_day_only": false,
-       "text": "Up -0.03 (157) / Flat -0.49 (90) / Down –"
-      }
-     },
-     {
       "setup": "SR-R9D-inplay-sectorstrength-1130",
       "name": "Research: In-Play Sector-Strength Momentum at 11:30 (R9D)",
       "accounts": [
@@ -15059,7 +14983,7 @@
       "best_share": null,
       "total_r": -4.87,
       "expected_avg_r": -0.1462,
-      "rank": 136,
+      "rank": 135,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15097,7 +15021,7 @@
       "best_share": null,
       "total_r": -12.07,
       "expected_avg_r": -0.1455,
-      "rank": 133,
+      "rank": 132,
       "label": "Failing",
       "near_retire": false,
       "verdict": "losing over a fair sample",
@@ -15135,7 +15059,7 @@
       "best_share": null,
       "total_r": -3.55,
       "expected_avg_r": -0.1455,
-      "rank": 134,
+      "rank": 133,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -15173,7 +15097,7 @@
       "best_share": null,
       "total_r": -2.98,
       "expected_avg_r": -0.1453,
-      "rank": 131,
+      "rank": 130,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15249,7 +15173,7 @@
       "best_share": null,
       "total_r": -1.68,
       "expected_avg_r": -0.1445,
-      "rank": 130,
+      "rank": 129,
       "label": "Failing",
       "near_retire": false,
       "verdict": "slightly below zero",
@@ -15287,7 +15211,7 @@
       "best_share": null,
       "total_r": -3.76,
       "expected_avg_r": -0.1438,
-      "rank": 128,
+      "rank": 127,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -15363,7 +15287,7 @@
       "best_share": null,
       "total_r": -3.69,
       "expected_avg_r": -0.1424,
-      "rank": 124,
+      "rank": 123,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15439,7 +15363,7 @@
       "best_share": null,
       "total_r": -6.1,
       "expected_avg_r": -0.1415,
-      "rank": 120,
+      "rank": 119,
       "label": "Failing",
       "near_retire": false,
       "verdict": "losing over a fair sample",
@@ -15477,7 +15401,7 @@
       "best_share": null,
       "total_r": -0.65,
       "expected_avg_r": -0.1411,
-      "rank": 117,
+      "rank": 116,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15515,7 +15439,7 @@
       "best_share": null,
       "total_r": -0.82,
       "expected_avg_r": -0.1405,
-      "rank": 114,
+      "rank": 113,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15591,7 +15515,7 @@
       "best_share": null,
       "total_r": -1.87,
       "expected_avg_r": -0.1403,
-      "rank": 113,
+      "rank": 112,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "below zero, still short of 30 trades",
@@ -15629,7 +15553,7 @@
       "best_share": null,
       "total_r": -1.08,
       "expected_avg_r": -0.1401,
-      "rank": 112,
+      "rank": 111,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15743,7 +15667,7 @@
       "best_share": null,
       "total_r": -4.28,
       "expected_avg_r": -0.1388,
-      "rank": 109,
+      "rank": 108,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15781,7 +15705,7 @@
       "best_share": null,
       "total_r": -3.65,
       "expected_avg_r": -0.1382,
-      "rank": 107,
+      "rank": 106,
       "label": "Failing",
       "near_retire": false,
       "verdict": "losing over a fair sample",
@@ -15819,7 +15743,7 @@
       "best_share": null,
       "total_r": -6.58,
       "expected_avg_r": -0.1375,
-      "rank": 102,
+      "rank": 101,
       "label": "Failing",
       "near_retire": false,
       "verdict": "losing over a fair sample",
@@ -15857,7 +15781,7 @@
       "best_share": null,
       "total_r": -0.98,
       "expected_avg_r": -0.137,
-      "rank": 99,
+      "rank": 98,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15895,7 +15819,7 @@
       "best_share": null,
       "total_r": -6.07,
       "expected_avg_r": -0.1361,
-      "rank": 96,
+      "rank": 95,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15933,7 +15857,7 @@
       "best_share": null,
       "total_r": -0.95,
       "expected_avg_r": -0.1361,
-      "rank": 95,
+      "rank": 94,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -15971,7 +15895,7 @@
       "best_share": null,
       "total_r": -12.27,
       "expected_avg_r": -0.1358,
-      "rank": 94,
+      "rank": 93,
       "label": "Failing",
       "near_retire": false,
       "verdict": "losing over a fair sample",
@@ -16009,7 +15933,7 @@
       "best_share": null,
       "total_r": -22.33,
       "expected_avg_r": -0.1345,
-      "rank": 92,
+      "rank": 91,
       "label": "Failing",
       "near_retire": false,
       "verdict": "slightly below zero",
@@ -16047,7 +15971,7 @@
       "best_share": null,
       "total_r": -0.41,
       "expected_avg_r": -0.1333,
-      "rank": 84,
+      "rank": 83,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -16085,7 +16009,7 @@
       "best_share": null,
       "total_r": -0.85,
       "expected_avg_r": -0.1324,
-      "rank": 80,
+      "rank": 79,
       "label": "Failing",
       "near_retire": false,
       "verdict": "slightly below zero",
@@ -16123,7 +16047,7 @@
       "best_share": null,
       "total_r": -2.83,
       "expected_avg_r": -0.1318,
-      "rank": 75,
+      "rank": 74,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -16161,7 +16085,7 @@
       "best_share": null,
       "total_r": -4.24,
       "expected_avg_r": -0.1306,
-      "rank": 70,
+      "rank": 69,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -16199,7 +16123,7 @@
       "best_share": null,
       "total_r": -0.4,
       "expected_avg_r": -0.1305,
-      "rank": 69,
+      "rank": 68,
       "label": "Failing",
       "near_retire": false,
       "verdict": "slightly below zero",
@@ -16237,7 +16161,7 @@
       "best_share": null,
       "total_r": -0.66,
       "expected_avg_r": -0.13,
-      "rank": 68,
+      "rank": 67,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -16275,7 +16199,7 @@
       "best_share": null,
       "total_r": -1.12,
       "expected_avg_r": -0.1287,
-      "rank": 64,
+      "rank": 63,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -16313,7 +16237,7 @@
       "best_share": null,
       "total_r": -0.82,
       "expected_avg_r": -0.128,
-      "rank": 57,
+      "rank": 56,
       "label": "Failing",
       "near_retire": false,
       "verdict": "slightly below zero",
@@ -16351,7 +16275,7 @@
       "best_share": null,
       "total_r": -0.63,
       "expected_avg_r": -0.1249,
-      "rank": 50,
+      "rank": 49,
       "label": "Failing",
       "near_retire": false,
       "verdict": "slightly below zero",
@@ -16389,7 +16313,7 @@
       "best_share": null,
       "total_r": -3.78,
       "expected_avg_r": -0.1221,
-      "rank": 42,
+      "rank": 41,
       "label": "Failing",
       "near_retire": false,
       "verdict": "losing over a fair sample",
@@ -16427,7 +16351,7 @@
       "best_share": null,
       "total_r": -7.08,
       "expected_avg_r": -0.1141,
-      "rank": 36,
+      "rank": 35,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "struggling early, not judged yet",
@@ -16465,7 +16389,7 @@
       "best_share": null,
       "total_r": -67.64,
       "expected_avg_r": -0.109,
-      "rank": 31,
+      "rank": 30,
       "label": "Failing",
       "near_retire": false,
       "verdict": "slightly below zero",
@@ -16503,7 +16427,7 @@
       "best_share": null,
       "total_r": -124.12,
       "expected_avg_r": -0.0949,
-      "rank": 24,
+      "rank": 23,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -16523,44 +16447,6 @@
        "unknown": 0,
        "down_day_only": true,
        "text": "Up -0.67 (207) / Flat +0.05 (48) / Down +0.37 (31)"
-      }
-     },
-     {
-      "setup": "GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short",
-      "name": "Generated: Late New-High Short (QQQ down)",
-      "accounts": [
-       "Testing F"
-      ],
-      "pool": "arena",
-      "side": "short",
-      "sessions": 17,
-      "trades": 41,
-      "avg_r": -0.154,
-      "wo_best_r": -0.202,
-      "t_day": -0.76,
-      "best_share": null,
-      "total_r": -6.32,
-      "expected_avg_r": -0.0931,
-      "rank": 23,
-      "label": "Failing",
-      "near_retire": false,
-      "verdict": "losing over a fair sample",
-      "daytype": {
-       "up": {
-        "avg_r": -0.293,
-        "trades": 11
-       },
-       "flat": {
-        "avg_r": -0.046,
-        "trades": 16
-       },
-       "down": {
-        "avg_r": -0.169,
-        "trades": 14
-       },
-       "unknown": 0,
-       "down_day_only": false,
-       "text": "Up -0.29 (11) / Flat -0.05 (16) / Down -0.17 (14)"
       }
      },
      {
@@ -16929,7 +16815,7 @@
       "best_share": null,
       "total_r": 2.8,
       "expected_avg_r": -0.1214,
-      "rank": 41,
+      "rank": 40,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -16967,7 +16853,7 @@
       "best_share": 0.626,
       "total_r": 3.73,
       "expected_avg_r": -0.1222,
-      "rank": 43,
+      "rank": 42,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17043,7 +16929,7 @@
       "best_share": 0.474,
       "total_r": 1.95,
       "expected_avg_r": -0.123,
-      "rank": 44,
+      "rank": 43,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17081,7 +16967,7 @@
       "best_share": 1.116,
       "total_r": 1.34,
       "expected_avg_r": -0.1234,
-      "rank": 45,
+      "rank": 44,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17119,7 +17005,7 @@
       "best_share": 0.747,
       "total_r": 33.15,
       "expected_avg_r": -0.1241,
-      "rank": 47,
+      "rank": 46,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17157,7 +17043,7 @@
       "best_share": 0.502,
       "total_r": 2.5,
       "expected_avg_r": -0.1244,
-      "rank": 48,
+      "rank": 47,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17195,7 +17081,7 @@
       "best_share": 0.505,
       "total_r": 2.76,
       "expected_avg_r": -0.1245,
-      "rank": 49,
+      "rank": 48,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17233,7 +17119,7 @@
       "best_share": 1.5,
       "total_r": 1.44,
       "expected_avg_r": -0.1255,
-      "rank": 53,
+      "rank": 52,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17271,7 +17157,7 @@
       "best_share": 0.757,
       "total_r": 2.25,
       "expected_avg_r": -0.1281,
-      "rank": 58,
+      "rank": 57,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17309,7 +17195,7 @@
       "best_share": 0.786,
       "total_r": 2.14,
       "expected_avg_r": -0.1285,
-      "rank": 62,
+      "rank": 61,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17385,7 +17271,7 @@
       "best_share": null,
       "total_r": -0.02,
       "expected_avg_r": -0.129,
-      "rank": 65,
+      "rank": 64,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17423,7 +17309,7 @@
       "best_share": null,
       "total_r": 4.3,
       "expected_avg_r": -0.1298,
-      "rank": 67,
+      "rank": 66,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17461,7 +17347,7 @@
       "best_share": 0.766,
       "total_r": 1.43,
       "expected_avg_r": -0.1315,
-      "rank": 74,
+      "rank": 73,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17537,7 +17423,7 @@
       "best_share": null,
       "total_r": 0.47,
       "expected_avg_r": -0.1323,
-      "rank": 79,
+      "rank": 78,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17575,7 +17461,7 @@
       "best_share": null,
       "total_r": -1.22,
       "expected_avg_r": -0.1325,
-      "rank": 81,
+      "rank": 80,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17651,7 +17537,7 @@
       "best_share": null,
       "total_r": -0.12,
       "expected_avg_r": -0.1328,
-      "rank": 83,
+      "rank": 82,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17689,7 +17575,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1338,
-      "rank": 85,
+      "rank": 84,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17711,7 +17597,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1338,
-      "rank": 86,
+      "rank": 85,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17733,7 +17619,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1338,
-      "rank": 87,
+      "rank": 86,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17755,7 +17641,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1338,
-      "rank": 88,
+      "rank": 87,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17777,7 +17663,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1338,
-      "rank": 89,
+      "rank": 88,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17799,7 +17685,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1338,
-      "rank": 90,
+      "rank": 89,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17821,7 +17707,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1338,
-      "rank": 91,
+      "rank": 90,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17843,7 +17729,7 @@
       "best_share": 2.907,
       "total_r": 0.49,
       "expected_avg_r": -0.1347,
-      "rank": 93,
+      "rank": 92,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17919,7 +17805,7 @@
       "best_share": null,
       "total_r": -0.37,
       "expected_avg_r": -0.1364,
-      "rank": 97,
+      "rank": 96,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -17957,7 +17843,7 @@
       "best_share": null,
       "total_r": -0.81,
       "expected_avg_r": -0.1367,
-      "rank": 98,
+      "rank": 97,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18033,7 +17919,7 @@
       "best_share": null,
       "total_r": -2.3,
       "expected_avg_r": -0.1374,
-      "rank": 101,
+      "rank": 100,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18071,7 +17957,7 @@
       "best_share": 1.253,
       "total_r": 15.46,
       "expected_avg_r": -0.1376,
-      "rank": 103,
+      "rank": 102,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18109,7 +17995,7 @@
       "best_share": 2.887,
       "total_r": 0.97,
       "expected_avg_r": -0.138,
-      "rank": 104,
+      "rank": 103,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18147,7 +18033,7 @@
       "best_share": 0.837,
       "total_r": 2.49,
       "expected_avg_r": -0.1381,
-      "rank": 106,
+      "rank": 105,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18185,7 +18071,7 @@
       "best_share": 0.593,
       "total_r": 1.08,
       "expected_avg_r": -0.1381,
-      "rank": 105,
+      "rank": 104,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18223,7 +18109,7 @@
       "best_share": null,
       "total_r": 20.47,
       "expected_avg_r": -0.1386,
-      "rank": 108,
+      "rank": 107,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18261,7 +18147,7 @@
       "best_share": 4.405,
       "total_r": 0.59,
       "expected_avg_r": -0.1389,
-      "rank": 110,
+      "rank": 109,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18299,7 +18185,7 @@
       "best_share": null,
       "total_r": -4.5,
       "expected_avg_r": -0.139,
-      "rank": 111,
+      "rank": 110,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18337,7 +18223,7 @@
       "best_share": null,
       "total_r": -0.48,
       "expected_avg_r": -0.1405,
-      "rank": 115,
+      "rank": 114,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18375,7 +18261,7 @@
       "best_share": null,
       "total_r": 2.34,
       "expected_avg_r": -0.141,
-      "rank": 116,
+      "rank": 115,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18451,7 +18337,7 @@
       "best_share": null,
       "total_r": -2.0,
       "expected_avg_r": -0.1411,
-      "rank": 118,
+      "rank": 117,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18489,7 +18375,7 @@
       "best_share": 4.414,
       "total_r": 0.48,
       "expected_avg_r": -0.1412,
-      "rank": 119,
+      "rank": 118,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18527,7 +18413,7 @@
       "best_share": null,
       "total_r": -0.62,
       "expected_avg_r": -0.1419,
-      "rank": 121,
+      "rank": 120,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18565,7 +18451,7 @@
       "best_share": null,
       "total_r": -0.53,
       "expected_avg_r": -0.142,
-      "rank": 122,
+      "rank": 121,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18603,7 +18489,7 @@
       "best_share": null,
       "total_r": -0.62,
       "expected_avg_r": -0.1423,
-      "rank": 123,
+      "rank": 122,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18685,7 +18571,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1431,
-      "rank": 125,
+      "rank": 124,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18707,7 +18593,7 @@
       "best_share": null,
       "total_r": 0.0,
       "expected_avg_r": -0.1431,
-      "rank": 126,
+      "rank": 125,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18767,7 +18653,7 @@
       "best_share": null,
       "total_r": -2.42,
       "expected_avg_r": -0.1438,
-      "rank": 127,
+      "rank": 126,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18805,7 +18691,7 @@
       "best_share": null,
       "total_r": -0.87,
       "expected_avg_r": -0.1444,
-      "rank": 129,
+      "rank": 128,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18843,7 +18729,7 @@
       "best_share": null,
       "total_r": -1.37,
       "expected_avg_r": -0.1454,
-      "rank": 132,
+      "rank": 131,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18881,7 +18767,7 @@
       "best_share": null,
       "total_r": -1.48,
       "expected_avg_r": -0.1461,
-      "rank": 135,
+      "rank": 134,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18957,7 +18843,7 @@
       "best_share": null,
       "total_r": -1.94,
       "expected_avg_r": -0.1464,
-      "rank": 137,
+      "rank": 136,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -18995,7 +18881,7 @@
       "best_share": null,
       "total_r": -5.84,
       "expected_avg_r": -0.147,
-      "rank": 138,
+      "rank": 137,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19071,7 +18957,7 @@
       "best_share": null,
       "total_r": -1.9,
       "expected_avg_r": -0.1473,
-      "rank": 140,
+      "rank": 138,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19109,7 +18995,7 @@
       "best_share": null,
       "total_r": -6.57,
       "expected_avg_r": -0.1493,
-      "rank": 142,
+      "rank": 140,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19147,7 +19033,7 @@
       "best_share": null,
       "total_r": -7.25,
       "expected_avg_r": -0.1497,
-      "rank": 143,
+      "rank": 141,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19185,7 +19071,7 @@
       "best_share": null,
       "total_r": -4.12,
       "expected_avg_r": -0.1498,
-      "rank": 144,
+      "rank": 142,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19223,7 +19109,7 @@
       "best_share": null,
       "total_r": -2.88,
       "expected_avg_r": -0.1504,
-      "rank": 145,
+      "rank": 143,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19299,7 +19185,7 @@
       "best_share": null,
       "total_r": -11.87,
       "expected_avg_r": -0.1523,
-      "rank": 148,
+      "rank": 146,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19328,10 +19214,10 @@
    "proven": 6,
    "rising": 18,
    "oneday": 26,
-   "failing": 59,
+   "failing": 56,
    "early": 72,
-   "live": 181,
-   "left_out": 139
+   "live": 178,
+   "left_out": 142
   },
   "watch": [
    {
