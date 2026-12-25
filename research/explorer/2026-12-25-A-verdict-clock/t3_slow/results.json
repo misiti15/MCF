@@ -1,0 +1,929 @@
+{
+ "label": "Live counts; classes and dates are FORECAST, untested at this range, if it stays seated; T2 verdict FAIL",
+ "k": 5,
+ "configs_tried": 8,
+ "configs": "planned: all-block and account-block ceilings (2). Exploratory: pools lifted, follows only, brakes only, F1 classes, F1 ceiling, pace-gap split (6). All repeated without 12-24.",
+ "all_sessions": {
+  "classes": {
+   "READY": 68,
+   "SLOW": 38,
+   "ON THE WAY": 34,
+   "SOON": 25,
+   "STUCK": 17
+  },
+  "slow_plus_stuck": 55,
+  "day_split": {
+   "SLOW+STUCK": {
+    "setups": 55,
+    "days": 797,
+    "no signal_pct": 77.3,
+    "all blocked_pct": 11.0,
+    "traded_pct": 11.7,
+    "no_signal_pct_median_setup": 82.4,
+    "setups_no_signal_on_half_or_more_days": 51,
+    "setups_never_signalled": 13,
+    "all_blocked_days": 88,
+    "all_blocked_days_met": {
+     "follows": 87,
+     "account": 1,
+     "brake": 0,
+     "system": 2
+    },
+    "signals_distinct": 586,
+    "signals_traded_pct": 25.3,
+    "blocked_signals": 438,
+    "blocked_signals_met": {
+     "follows": 430,
+     "account": 5,
+     "brake": 0,
+     "system": 3
+    },
+    "signals_per_day": 0.74,
+    "trades_per_day": 0.19
+   },
+   "SLOW": {
+    "setups": 38,
+    "days": 508,
+    "no signal_pct": 71.7,
+    "all blocked_pct": 11.8,
+    "traded_pct": 16.5,
+    "no_signal_pct_median_setup": 76.5,
+    "setups_no_signal_on_half_or_more_days": 35,
+    "setups_never_signalled": 6,
+    "all_blocked_days": 60,
+    "all_blocked_days_met": {
+     "follows": 59,
+     "account": 0,
+     "brake": 0,
+     "system": 2
+    },
+    "signals_distinct": 533,
+    "signals_traded_pct": 25.9,
+    "blocked_signals": 395,
+    "blocked_signals_met": {
+     "follows": 388,
+     "account": 4,
+     "brake": 0,
+     "system": 3
+    },
+    "signals_per_day": 1.05,
+    "trades_per_day": 0.27
+   },
+   "STUCK": {
+    "setups": 17,
+    "days": 289,
+    "no signal_pct": 87.2,
+    "all blocked_pct": 9.7,
+    "traded_pct": 3.1,
+    "no_signal_pct_median_setup": 94.1,
+    "setups_no_signal_on_half_or_more_days": 16,
+    "setups_never_signalled": 7,
+    "all_blocked_days": 28,
+    "all_blocked_days_met": {
+     "follows": 28,
+     "account": 1,
+     "brake": 0,
+     "system": 0
+    },
+    "signals_distinct": 53,
+    "signals_traded_pct": 18.9,
+    "blocked_signals": 43,
+    "blocked_signals_met": {
+     "follows": 42,
+     "account": 1,
+     "brake": 0,
+     "system": 0
+    },
+    "signals_per_day": 0.18,
+    "trades_per_day": 0.03
+   },
+   "other seated setups": {
+    "setups": 127,
+    "days": 1895,
+    "no signal_pct": 48.6,
+    "all blocked_pct": 10.2,
+    "traded_pct": 41.2,
+    "no_signal_pct_median_setup": 52.9,
+    "setups_no_signal_on_half_or_more_days": 78,
+    "setups_never_signalled": 1,
+    "all_blocked_days": 194,
+    "all_blocked_days_met": {
+     "follows": 190,
+     "account": 6,
+     "brake": 0,
+     "system": 8
+    },
+    "signals_distinct": 14751,
+    "signals_traded_pct": 36.8,
+    "blocked_signals": 9323,
+    "blocked_signals_met": {
+     "follows": 6180,
+     "account": 59,
+     "brake": 3025,
+     "system": 92
+    },
+    "signals_per_day": 7.78,
+    "trades_per_day": 2.95
+   }
+  },
+  "pace_gap_vs_others": {
+   "slow": {
+    "signal on the day": 0.227,
+    "signals per signal day": 3.238,
+    "trades per signal": 0.253
+   },
+   "others": {
+    "signal on the day": 0.514,
+    "signals per signal day": 15.145,
+    "trades per signal": 0.379
+   },
+   "share_of_gap_pct": {
+    "signal on the day": 30.0,
+    "signals per signal day": 56.0,
+    "trades per signal": 15.0
+   }
+  },
+  "ceilings": {
+   "ALL blocks": {
+    "leave": 12,
+    "of": 55,
+    "now": {
+     "SLOW": 29,
+     "STUCK": 14,
+     "ON THE WAY": 10,
+     "SOON": 2
+    },
+    "leave_from_SLOW": 12,
+    "leave_from_STUCK": 0
+   },
+   "ACCOUNT blocks only": {
+    "leave": 0,
+    "of": 55,
+    "now": {
+     "SLOW": 38,
+     "STUCK": 17
+    },
+    "leave_from_SLOW": 0,
+    "leave_from_STUCK": 0
+   },
+   "x: ALL blocks, pools lifted too": {
+    "leave": 17,
+    "of": 55,
+    "now": {
+     "SLOW": 24,
+     "ON THE WAY": 15,
+     "STUCK": 14,
+     "SOON": 2
+    },
+    "leave_from_SLOW": 17,
+    "leave_from_STUCK": 0
+   },
+   "x: follows-the-setup blocks only": {
+    "leave": 12,
+    "of": 55,
+    "now": {
+     "SLOW": 29,
+     "STUCK": 14,
+     "ON THE WAY": 10,
+     "SOON": 2
+    },
+    "leave_from_SLOW": 12,
+    "leave_from_STUCK": 0
+   },
+   "x: own brakes only": {
+    "leave": 0,
+    "of": 55,
+    "now": {
+     "SLOW": 38,
+     "STUCK": 17
+    },
+    "leave_from_SLOW": 0,
+    "leave_from_STUCK": 0
+   }
+  },
+  "x_own_average_F1": {
+   "classes": {
+    "READY": 68,
+    "STUCK": 41,
+    "SLOW": 26,
+    "SOON": 24,
+    "ON THE WAY": 23
+   },
+   "slow_plus_stuck": 67,
+   "also_in_F3_set": 55,
+   "no_signal_pct": 74.4,
+   "all_blocked_pct": 11.7,
+   "ceiling_all_leave": 17
+  },
+  "groups": {
+   "source: Generator": {
+    "seated": 109,
+    "slow_stuck": 32,
+    "leave_if_all_traded": 10,
+    "days": 406,
+    "no signal_pct": 75.1,
+    "all blocked_pct": 11.3,
+    "traded_pct": 13.5,
+    "signals_distinct": 399,
+    "signals_traded_pct": 22.8,
+    "blocked_signals_met": {
+     "follows": 303,
+     "account": 5,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "source: other": {
+    "seated": 73,
+    "slow_stuck": 23,
+    "leave_if_all_traded": 2,
+    "days": 391,
+    "no signal_pct": 79.5,
+    "all blocked_pct": 10.7,
+    "traded_pct": 9.7,
+    "signals_distinct": 187,
+    "signals_traded_pct": 30.5,
+    "blocked_signals_met": {
+     "follows": 127,
+     "account": 0,
+     "brake": 0,
+     "system": 3
+    }
+   },
+   "side: both": {
+    "seated": 5,
+    "slow_stuck": 1,
+    "leave_if_all_traded": 1,
+    "days": 17,
+    "no signal_pct": 29.4,
+    "all blocked_pct": 29.4,
+    "traded_pct": 41.2,
+    "signals_distinct": 20,
+    "signals_traded_pct": 50.0,
+    "blocked_signals_met": {
+     "follows": 7,
+     "account": 0,
+     "brake": 0,
+     "system": 3
+    }
+   },
+   "side: long": {
+    "seated": 92,
+    "slow_stuck": 30,
+    "leave_if_all_traded": 5,
+    "days": 480,
+    "no signal_pct": 81.7,
+    "all blocked_pct": 8.8,
+    "traded_pct": 9.6,
+    "signals_distinct": 306,
+    "signals_traded_pct": 24.5,
+    "blocked_signals_met": {
+     "follows": 231,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "side: short": {
+    "seated": 85,
+    "slow_stuck": 24,
+    "leave_if_all_traded": 6,
+    "days": 300,
+    "no signal_pct": 73.0,
+    "all blocked_pct": 13.7,
+    "traded_pct": 13.3,
+    "signals_distinct": 260,
+    "signals_traded_pct": 24.2,
+    "blocked_signals_met": {
+     "follows": 192,
+     "account": 5,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: CWT04": {
+    "seated": 4,
+    "slow_stuck": 4,
+    "leave_if_all_traded": 0,
+    "days": 68,
+    "no signal_pct": 72.1,
+    "all blocked_pct": 22.1,
+    "traded_pct": 5.9,
+    "signals_distinct": 30,
+    "signals_traded_pct": 16.7,
+    "blocked_signals_met": {
+     "follows": 25,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: CWT05": {
+    "seated": 3,
+    "slow_stuck": 1,
+    "leave_if_all_traded": 0,
+    "days": 17,
+    "no signal_pct": 52.9,
+    "all blocked_pct": 29.4,
+    "traded_pct": 17.6,
+    "signals_distinct": 11,
+    "signals_traded_pct": 27.3,
+    "blocked_signals_met": {
+     "follows": 8,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: GEN": {
+    "seated": 109,
+    "slow_stuck": 32,
+    "leave_if_all_traded": 10,
+    "days": 406,
+    "no signal_pct": 75.1,
+    "all blocked_pct": 11.3,
+    "traded_pct": 13.5,
+    "signals_distinct": 399,
+    "signals_traded_pct": 22.8,
+    "blocked_signals_met": {
+     "follows": 303,
+     "account": 5,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: NM": {
+    "seated": 11,
+    "slow_stuck": 0,
+    "leave_if_all_traded": 0,
+    "days": null,
+    "no signal_pct": null,
+    "all blocked_pct": null,
+    "traded_pct": null,
+    "signals_distinct": null,
+    "signals_traded_pct": null,
+    "blocked_signals_met": null
+   },
+   "fam: SR": {
+    "seated": 3,
+    "slow_stuck": 0,
+    "leave_if_all_traded": 0,
+    "days": null,
+    "no signal_pct": null,
+    "all blocked_pct": null,
+    "traded_pct": null,
+    "signals_distinct": null,
+    "signals_traded_pct": null,
+    "blocked_signals_met": null
+   },
+   "fam: ULT": {
+    "seated": 7,
+    "slow_stuck": 2,
+    "leave_if_all_traded": 0,
+    "days": 34,
+    "no signal_pct": 73.5,
+    "all blocked_pct": 5.9,
+    "traded_pct": 20.6,
+    "signals_distinct": 20,
+    "signals_traded_pct": 80.0,
+    "blocked_signals_met": {
+     "follows": 4,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: all families with 1-2 seated setups": {
+    "seated": 45,
+    "slow_stuck": 16,
+    "leave_if_all_traded": 2,
+    "days": 272,
+    "no signal_pct": 83.8,
+    "all blocked_pct": 7.4,
+    "traded_pct": 8.8
+   }
+  },
+  "young_under_5_days_since_1202": 6,
+  "slow_with_under_15_trades": 50,
+  "blocked_by_reason_can_overlap": {
+   "spread": 149,
+   "cost_filter": 148,
+   "not_shortable": 97,
+   "halted": 33,
+   "opposite_side": 5,
+   "other": 4,
+   "liquidity_cap": 2
+  },
+  "blocked_concentration": {
+   "top3": {
+    "NM1-cwt09-g10-vwaploss-short": 76,
+    "GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long": 74,
+    "GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long": 56
+   },
+   "top3_pct": 47,
+   "setups_with_none": 16,
+   "setups_with_2_or_fewer": 28,
+   "on_1224": 77
+  }
+ },
+ "without_1224": {
+  "classes": {
+   "READY": 67,
+   "SLOW": 38,
+   "ON THE WAY": 35,
+   "SOON": 25,
+   "STUCK": 17
+  },
+  "slow_plus_stuck": 55,
+  "day_split": {
+   "SLOW+STUCK": {
+    "setups": 55,
+    "days": 743,
+    "no signal_pct": 77.0,
+    "all blocked_pct": 11.4,
+    "traded_pct": 11.6,
+    "no_signal_pct_median_setup": 81.2,
+    "setups_no_signal_on_half_or_more_days": 50,
+    "setups_never_signalled": 14,
+    "all_blocked_days": 85,
+    "all_blocked_days_met": {
+     "follows": 85,
+     "account": 1,
+     "brake": 0,
+     "system": 1
+    },
+    "signals_distinct": 479,
+    "signals_traded_pct": 27.1,
+    "blocked_signals": 349,
+    "blocked_signals_met": {
+     "follows": 342,
+     "account": 5,
+     "brake": 0,
+     "system": 2
+    },
+    "signals_per_day": 0.64,
+    "trades_per_day": 0.18
+   },
+   "SLOW": {
+    "setups": 38,
+    "days": 471,
+    "no signal_pct": 71.5,
+    "all blocked_pct": 12.1,
+    "traded_pct": 16.3,
+    "no_signal_pct_median_setup": 78.5,
+    "setups_no_signal_on_half_or_more_days": 34,
+    "setups_never_signalled": 7,
+    "all_blocked_days": 57,
+    "all_blocked_days_met": {
+     "follows": 57,
+     "account": 0,
+     "brake": 0,
+     "system": 1
+    },
+    "signals_distinct": 426,
+    "signals_traded_pct": 28.2,
+    "blocked_signals": 306,
+    "blocked_signals_met": {
+     "follows": 300,
+     "account": 4,
+     "brake": 0,
+     "system": 2
+    },
+    "signals_per_day": 0.9,
+    "trades_per_day": 0.26
+   },
+   "STUCK": {
+    "setups": 17,
+    "days": 272,
+    "no signal_pct": 86.4,
+    "all blocked_pct": 10.3,
+    "traded_pct": 3.3,
+    "no_signal_pct_median_setup": 93.8,
+    "setups_no_signal_on_half_or_more_days": 16,
+    "setups_never_signalled": 7,
+    "all_blocked_days": 28,
+    "all_blocked_days_met": {
+     "follows": 28,
+     "account": 1,
+     "brake": 0,
+     "system": 0
+    },
+    "signals_distinct": 53,
+    "signals_traded_pct": 18.9,
+    "blocked_signals": 43,
+    "blocked_signals_met": {
+     "follows": 42,
+     "account": 1,
+     "brake": 0,
+     "system": 0
+    },
+    "signals_per_day": 0.19,
+    "trades_per_day": 0.04
+   },
+   "other seated setups": {
+    "setups": 127,
+    "days": 1767,
+    "no signal_pct": 47.1,
+    "all blocked_pct": 10.4,
+    "traded_pct": 42.6,
+    "no_signal_pct_median_setup": 53.8,
+    "setups_no_signal_on_half_or_more_days": 74,
+    "setups_never_signalled": 2,
+    "all_blocked_days": 183,
+    "all_blocked_days_met": {
+     "follows": 179,
+     "account": 5,
+     "brake": 0,
+     "system": 8
+    },
+    "signals_distinct": 14492,
+    "signals_traded_pct": 36.6,
+    "blocked_signals": 9182,
+    "blocked_signals_met": {
+     "follows": 6042,
+     "account": 58,
+     "brake": 3024,
+     "system": 91
+    },
+    "signals_per_day": 8.2,
+    "trades_per_day": 3.09
+   }
+  },
+  "pace_gap_vs_others": {
+   "slow": {
+    "signal on the day": 0.23,
+    "signals per signal day": 2.801,
+    "trades per signal": 0.273
+   },
+   "others": {
+    "signal on the day": 0.529,
+    "signals per signal day": 15.499,
+    "trades per signal": 0.377
+   },
+   "share_of_gap_pct": {
+    "signal on the day": 29.0,
+    "signals per signal day": 60.0,
+    "trades per signal": 11.0
+   }
+  },
+  "ceilings": {
+   "ALL blocks": {
+    "leave": 12,
+    "of": 55,
+    "now": {
+     "SLOW": 29,
+     "STUCK": 14,
+     "ON THE WAY": 10,
+     "SOON": 2
+    },
+    "leave_from_SLOW": 12,
+    "leave_from_STUCK": 0
+   },
+   "ACCOUNT blocks only": {
+    "leave": 0,
+    "of": 55,
+    "now": {
+     "SLOW": 38,
+     "STUCK": 17
+    },
+    "leave_from_SLOW": 0,
+    "leave_from_STUCK": 0
+   },
+   "x: ALL blocks, pools lifted too": {
+    "leave": 18,
+    "of": 55,
+    "now": {
+     "SLOW": 23,
+     "ON THE WAY": 16,
+     "STUCK": 14,
+     "SOON": 2
+    },
+    "leave_from_SLOW": 18,
+    "leave_from_STUCK": 0
+   },
+   "x: follows-the-setup blocks only": {
+    "leave": 12,
+    "of": 55,
+    "now": {
+     "SLOW": 29,
+     "STUCK": 14,
+     "ON THE WAY": 10,
+     "SOON": 2
+    },
+    "leave_from_SLOW": 12,
+    "leave_from_STUCK": 0
+   },
+   "x: own brakes only": {
+    "leave": 0,
+    "of": 55,
+    "now": {
+     "SLOW": 38,
+     "STUCK": 17
+    },
+    "leave_from_SLOW": 0,
+    "leave_from_STUCK": 0
+   }
+  },
+  "x_own_average_F1": {
+   "classes": {
+    "READY": 67,
+    "STUCK": 43,
+    "ON THE WAY": 27,
+    "SOON": 24,
+    "SLOW": 21
+   },
+   "slow_plus_stuck": 64,
+   "also_in_F3_set": 54,
+   "no_signal_pct": 73.8,
+   "all_blocked_pct": 12.2,
+   "ceiling_all_leave": 15
+  },
+  "groups": {
+   "source: Generator": {
+    "seated": 109,
+    "slow_stuck": 31,
+    "leave_if_all_traded": 9,
+    "days": 359,
+    "no signal_pct": 75.8,
+    "all blocked_pct": 11.1,
+    "traded_pct": 13.1,
+    "signals_distinct": 287,
+    "signals_traded_pct": 25.1,
+    "blocked_signals_met": {
+     "follows": 210,
+     "account": 5,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "source: other": {
+    "seated": 73,
+    "slow_stuck": 24,
+    "leave_if_all_traded": 3,
+    "days": 384,
+    "no signal_pct": 78.1,
+    "all blocked_pct": 11.7,
+    "traded_pct": 10.2,
+    "signals_distinct": 192,
+    "signals_traded_pct": 30.2,
+    "blocked_signals_met": {
+     "follows": 132,
+     "account": 0,
+     "brake": 0,
+     "system": 2
+    }
+   },
+   "side: both": {
+    "seated": 5,
+    "slow_stuck": 1,
+    "leave_if_all_traded": 1,
+    "days": 16,
+    "no signal_pct": 31.2,
+    "all blocked_pct": 25.0,
+    "traded_pct": 43.8,
+    "signals_distinct": 19,
+    "signals_traded_pct": 52.6,
+    "blocked_signals_met": {
+     "follows": 7,
+     "account": 0,
+     "brake": 0,
+     "system": 2
+    }
+   },
+   "side: long": {
+    "seated": 92,
+    "slow_stuck": 30,
+    "leave_if_all_traded": 5,
+    "days": 438,
+    "no signal_pct": 82.4,
+    "all blocked_pct": 8.4,
+    "traded_pct": 9.1,
+    "signals_distinct": 201,
+    "signals_traded_pct": 29.4,
+    "blocked_signals_met": {
+     "follows": 142,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "side: short": {
+    "seated": 85,
+    "slow_stuck": 24,
+    "leave_if_all_traded": 6,
+    "days": 289,
+    "no signal_pct": 71.3,
+    "all blocked_pct": 15.2,
+    "traded_pct": 13.5,
+    "signals_distinct": 259,
+    "signals_traded_pct": 23.6,
+    "blocked_signals_met": {
+     "follows": 193,
+     "account": 5,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: CWT04": {
+    "seated": 4,
+    "slow_stuck": 4,
+    "leave_if_all_traded": 0,
+    "days": 64,
+    "no signal_pct": 70.3,
+    "all blocked_pct": 23.4,
+    "traded_pct": 6.2,
+    "signals_distinct": 30,
+    "signals_traded_pct": 16.7,
+    "blocked_signals_met": {
+     "follows": 25,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: CWT05": {
+    "seated": 3,
+    "slow_stuck": 1,
+    "leave_if_all_traded": 0,
+    "days": 16,
+    "no signal_pct": 50.0,
+    "all blocked_pct": 31.2,
+    "traded_pct": 18.8,
+    "signals_distinct": 11,
+    "signals_traded_pct": 27.3,
+    "blocked_signals_met": {
+     "follows": 8,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: GEN": {
+    "seated": 109,
+    "slow_stuck": 31,
+    "leave_if_all_traded": 9,
+    "days": 359,
+    "no signal_pct": 75.8,
+    "all blocked_pct": 11.1,
+    "traded_pct": 13.1,
+    "signals_distinct": 287,
+    "signals_traded_pct": 25.1,
+    "blocked_signals_met": {
+     "follows": 210,
+     "account": 5,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: NM": {
+    "seated": 11,
+    "slow_stuck": 1,
+    "leave_if_all_traded": 1,
+    "days": 16,
+    "no signal_pct": 68.8,
+    "all blocked_pct": 25.0,
+    "traded_pct": 6.2,
+    "signals_distinct": 6,
+    "signals_traded_pct": 16.7,
+    "blocked_signals_met": {
+     "follows": 5,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: SR": {
+    "seated": 3,
+    "slow_stuck": 0,
+    "leave_if_all_traded": 0,
+    "days": null,
+    "no signal_pct": null,
+    "all blocked_pct": null,
+    "traded_pct": null,
+    "signals_distinct": null,
+    "signals_traded_pct": null,
+    "blocked_signals_met": null
+   },
+   "fam: ULT": {
+    "seated": 7,
+    "slow_stuck": 2,
+    "leave_if_all_traded": 0,
+    "days": 32,
+    "no signal_pct": 71.9,
+    "all blocked_pct": 6.2,
+    "traded_pct": 21.9,
+    "signals_distinct": 20,
+    "signals_traded_pct": 80.0,
+    "blocked_signals_met": {
+     "follows": 4,
+     "account": 0,
+     "brake": 0,
+     "system": 0
+    }
+   },
+   "fam: all families with 1-2 seated setups": {
+    "seated": 45,
+    "slow_stuck": 16,
+    "leave_if_all_traded": 2,
+    "days": 256,
+    "no signal_pct": 83.2,
+    "all blocked_pct": 7.4,
+    "traded_pct": 9.4
+   }
+  },
+  "young_under_5_days_since_1202": 6,
+  "slow_with_under_15_trades": 50,
+  "blocked_by_reason_can_overlap": {
+   "spread": 136,
+   "not_shortable": 99,
+   "cost_filter": 72,
+   "halted": 32,
+   "opposite_side": 5,
+   "other": 3,
+   "liquidity_cap": 2
+  },
+  "blocked_concentration": {
+   "top3": {
+    "NM1-cwt09-g10-vwaploss-short": 76,
+    "GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long": 56,
+    "GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short": 24
+   },
+   "top3_pct": 45,
+   "setups_with_none": 17,
+   "setups_with_2_or_fewer": 30,
+   "on_1224": 0
+  }
+ },
+ "set_changes_without_1224": {
+  "added": [
+   "GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long",
+   "GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long",
+   "NM-RWR3-ns3-qqqup-early-short"
+  ],
+  "dropped": [
+   "GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long",
+   "GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long",
+   "GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short"
+  ]
+ },
+ "slow_set": [
+  "CWT05-flush-m075-v5-long",
+  "GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short",
+  "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2",
+  "GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long",
+  "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2",
+  "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2",
+  "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4",
+  "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1",
+  "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long",
+  "GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long",
+  "GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short",
+  "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+  "GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long",
+  "GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short",
+  "GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long",
+  "GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long",
+  "GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long",
+  "GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long",
+  "GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long",
+  "GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short",
+  "GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short",
+  "GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long",
+  "GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short",
+  "GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short",
+  "GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short",
+  "GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short",
+  "GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short",
+  "LD1-ns1-breadthup-t05s1-long",
+  "LD3-st2-idxturn-t05s1-long",
+  "LD5-st2-breadthup-t05s1-long",
+  "LD6-spy-dip020atr-breadthturn-spxl-holdtr-long",
+  "LD7-ns1-idxturn-holdtr-long",
+  "LD8-spy-dip030-breadthturn-spxl-holdtr-long",
+  "NM1-cwt09-g10-vwaploss-short",
+  "RW6G1-ns2-up3-vwap2sd-short",
+  "ULT-14-snap-long",
+  "ULT-HV2-shock-snap-etf-long-K",
+  "orb20_a-WB3"
+ ],
+ "stuck_set": [
+  "CWT04-backside-lh-a15-short",
+  "CWT04-backside-lh-a25-short",
+  "CWT04-backside-vwaptest-a15-short",
+  "CWT04-backside-vwaptest-a25-short",
+  "GEN-261021-03-RSI5le34-Ret15mATRge0p12-DayRngVsPrevge1p2-LUNCH-SPYltm0p25-t05s1-short",
+  "GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long",
+  "GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short",
+  "GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long",
+  "GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long",
+  "GEN-POD1022-03-wt-bull-flag-bailout-S-long",
+  "IDX1-qqq100-0955-TQQQ-hold",
+  "IDX1-qqq100-0955-TQQQ-trail",
+  "IDX2-spy075-0945-3x-trail",
+  "IDX3-spy075-0955-3x-trail",
+  "IDX5-spy050-0945-3x-trail",
+  "LD4-st4-breadthup-t1s05-long",
+  "LIQ-pdl-sweep-open15-vwap-long"
+ ],
+ "class_differences_vs_T1_table": 0
+}

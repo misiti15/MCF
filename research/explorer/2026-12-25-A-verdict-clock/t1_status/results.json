@@ -1,0 +1,645 @@
+{
+ "label": "Status counts Live to 12-24; dates FORECAST (T2 verdict FAIL), if it stays seated",
+ "configs_tried": 4,
+ "configs_note": "base + 2 requested sensitivities + 1 extra (own average)",
+ "k": 5,
+ "class_counts": {
+  "base": {
+   "READY": 68,
+   "SOON": 25,
+   "ON THE WAY": 34,
+   "SLOW": 38,
+   "STUCK": 17
+  },
+  "without_1224": {
+   "READY": 68,
+   "SOON": 26,
+   "ON THE WAY": 36,
+   "SLOW": 35,
+   "STUCK": 17
+  },
+  "arena_days_only": {
+   "READY": 68,
+   "SOON": 25,
+   "ON THE WAY": 36,
+   "SLOW": 42,
+   "STUCK": 11
+  },
+  "own_average_extra": {
+   "READY": 68,
+   "SOON": 24,
+   "ON THE WAY": 24,
+   "SLOW": 25,
+   "STUCK": 41
+  }
+ },
+ "class_changes_vs_base": {
+  "without_1224": 4,
+  "arena_days_only": 16,
+  "own_average_extra": 37
+ },
+ "missing_leg": {
+  "none": 68,
+  "trades only": 65,
+  "both": 36,
+  "days only": 13
+ },
+ "class_by_missing_leg": {
+  "both": {
+   "READY": 0,
+   "SOON": 5,
+   "ON THE WAY": 17,
+   "SLOW": 14,
+   "STUCK": 0
+  },
+  "days only": {
+   "READY": 0,
+   "SOON": 13,
+   "ON THE WAY": 0,
+   "SLOW": 0,
+   "STUCK": 0
+  },
+  "none": {
+   "READY": 68,
+   "SOON": 0,
+   "ON THE WAY": 0,
+   "SLOW": 0,
+   "STUCK": 0
+  },
+  "trades only": {
+   "READY": 0,
+   "SOON": 7,
+   "ON THE WAY": 17,
+   "SLOW": 24,
+   "STUCK": 17
+  }
+ },
+ "class_by_account": {
+  "Setup Generator": {
+   "READY": 9,
+   "SOON": 2,
+   "ON THE WAY": 5,
+   "SLOW": 7,
+   "STUCK": 4
+  },
+  "Testing A": {
+   "READY": 6,
+   "SOON": 3,
+   "ON THE WAY": 2,
+   "SLOW": 2,
+   "STUCK": 1
+  },
+  "Testing B": {
+   "READY": 4,
+   "SOON": 4,
+   "ON THE WAY": 7,
+   "SLOW": 7,
+   "STUCK": 2
+  },
+  "Testing C": {
+   "READY": 10,
+   "SOON": 3,
+   "ON THE WAY": 3,
+   "SLOW": 6,
+   "STUCK": 1
+  },
+  "Testing D": {
+   "READY": 9,
+   "SOON": 1,
+   "ON THE WAY": 4,
+   "SLOW": 7,
+   "STUCK": 1
+  },
+  "Testing E": {
+   "READY": 7,
+   "SOON": 7,
+   "ON THE WAY": 2,
+   "SLOW": 2,
+   "STUCK": 4
+  },
+  "Testing F": {
+   "READY": 7,
+   "SOON": 3,
+   "ON THE WAY": 6,
+   "SLOW": 2,
+   "STUCK": 1
+  },
+  "Testing G": {
+   "READY": 7,
+   "SOON": 2,
+   "ON THE WAY": 5,
+   "SLOW": 2,
+   "STUCK": 2
+  },
+  "Testing H": {
+   "READY": 9,
+   "SOON": 0,
+   "ON THE WAY": 0,
+   "SLOW": 3,
+   "STUCK": 1
+  }
+ },
+ "p80_not_before_0331": 42,
+ "under_5_days": {
+  "ON THE WAY": 9,
+  "SLOW": 6
+ },
+ "zero_trades": 11,
+ "expected_past_clock": {
+  "base": {
+   "2027-01-08": 100.7,
+   "2027-01-29": 129.6,
+   "2027-03-31": 158.2
+  },
+  "without_1224": {
+   "2027-01-08": 101.4,
+   "2027-01-29": 131.1,
+   "2027-03-31": 159.0
+  },
+  "arena_days_only": {
+   "2027-01-08": 102.6,
+   "2027-01-29": 133.4,
+   "2027-03-31": 162.8
+  },
+  "own_average_extra": {
+   "2027-01-08": 93.3,
+   "2027-01-29": 115.4,
+   "2027-03-31": 141.4
+  }
+ },
+ "expected_among_not_ready_by_0129": 61.6,
+ "same_class_in_all_versions": 130,
+ "stuck_in_all_versions": 11,
+ "ready_flips_if_1217_1218_left_out": [
+  "GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long (16 days)",
+  "GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long (16 days)",
+  "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long (16 days)"
+ ],
+ "soon": [
+  {
+   "setup": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
+   "account": "Testing B",
+   "seated_days": 14,
+   "trades": 228,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long",
+   "account": "Setup Generator",
+   "seated_days": 14,
+   "trades": 31,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long",
+   "account": "Setup Generator",
+   "seated_days": 14,
+   "trades": 105,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+   "account": "Testing E",
+   "seated_days": 14,
+   "trades": 96,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long",
+   "account": "Testing E",
+   "seated_days": 14,
+   "trades": 44,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long",
+   "account": "Testing E",
+   "seated_days": 14,
+   "trades": 40,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long",
+   "account": "Testing B",
+   "seated_days": 14,
+   "trades": 64,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short",
+   "account": "Testing E",
+   "seated_days": 14,
+   "trades": 31,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short",
+   "account": "Testing B",
+   "seated_days": 14,
+   "trades": 64,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-28",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
+   "account": "Testing G",
+   "seated_days": 27,
+   "trades": 29,
+   "p50_date_if_stays": "2026-12-28",
+   "p80_date_if_stays": "2026-12-30",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "SR-R9D-inplay-sectorstrength-1130",
+   "account": "Testing C",
+   "seated_days": 17,
+   "trades": 27,
+   "p50_date_if_stays": "2026-12-29",
+   "p80_date_if_stays": "2026-12-30",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short",
+   "account": "Testing E",
+   "seated_days": 14,
+   "trades": 28,
+   "p50_date_if_stays": "2026-12-30",
+   "p80_date_if_stays": "2027-01-04",
+   "p_clock_by_0129": 0.998
+  },
+  {
+   "setup": "RW6G1-ns2-up3-vwap2sd-short-FD-WB3",
+   "account": "Testing A",
+   "seated_days": 27,
+   "trades": 28,
+   "p50_date_if_stays": "2026-12-30",
+   "p80_date_if_stays": "2027-01-05",
+   "p_clock_by_0129": 0.998
+  },
+  {
+   "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+   "account": "Testing E",
+   "seated_days": 14,
+   "trades": 27,
+   "p50_date_if_stays": "2026-12-30",
+   "p80_date_if_stays": "2027-01-06",
+   "p_clock_by_0129": 0.991
+  },
+  {
+   "setup": "GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long",
+   "account": "Testing C",
+   "seated_days": 8,
+   "trades": 42,
+   "p50_date_if_stays": "2027-01-06",
+   "p80_date_if_stays": "2027-01-06",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short",
+   "account": "Testing C",
+   "seated_days": 8,
+   "trades": 30,
+   "p50_date_if_stays": "2027-01-06",
+   "p80_date_if_stays": "2027-01-06",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short",
+   "account": "Testing A",
+   "seated_days": 8,
+   "trades": 36,
+   "p50_date_if_stays": "2027-01-06",
+   "p80_date_if_stays": "2027-01-06",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long",
+   "account": "Testing A",
+   "seated_days": 8,
+   "trades": 43,
+   "p50_date_if_stays": "2027-01-06",
+   "p80_date_if_stays": "2027-01-06",
+   "p_clock_by_0129": 1.0
+  },
+  {
+   "setup": "GEN-261019-09-EMAdChgge0p15-Since950ATRge0p6-PM-SPYltm0p5-t05s1-short",
+   "account": "Testing D",
+   "seated_days": 48,
+   "trades": 27,
+   "p50_date_if_stays": "2027-01-06",
+   "p80_date_if_stays": "2027-01-14",
+   "p_clock_by_0129": 0.954
+  },
+  {
+   "setup": "ULT-HV1-etf-late-pop-fade-short-X",
+   "account": "Testing G",
+   "seated_days": 24,
+   "trades": 23,
+   "p50_date_if_stays": "2027-01-06",
+   "p80_date_if_stays": "2027-01-15",
+   "p_clock_by_0129": 0.939
+  },
+  {
+   "setup": "BEG-GNG-gap-and-go-long",
+   "account": "Testing B",
+   "seated_days": 23,
+   "trades": 22,
+   "p50_date_if_stays": "2027-01-07",
+   "p80_date_if_stays": "2027-01-13",
+   "p_clock_by_0129": 0.996
+  },
+  {
+   "setup": "GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long",
+   "account": "Testing F",
+   "seated_days": 8,
+   "trades": 16,
+   "p50_date_if_stays": "2027-01-07",
+   "p80_date_if_stays": "2027-01-15",
+   "p_clock_by_0129": 0.958
+  },
+  {
+   "setup": "RW6-ns2-up3-short-FD-WB2",
+   "account": "Testing F",
+   "seated_days": 6,
+   "trades": 24,
+   "p50_date_if_stays": "2027-01-08",
+   "p80_date_if_stays": "2027-01-08",
+   "p_clock_by_0129": 0.999
+  },
+  {
+   "setup": "CWT09-gapdn-vwaploss-g10-short-WB4",
+   "account": "Testing F",
+   "seated_days": 27,
+   "trades": 22,
+   "p50_date_if_stays": "2027-01-08",
+   "p80_date_if_stays": "2027-01-21",
+   "p_clock_by_0129": 0.925
+  },
+  {
+   "setup": "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1",
+   "account": "Testing E",
+   "seated_days": 14,
+   "trades": 19,
+   "p50_date_if_stays": "2027-01-08",
+   "p80_date_if_stays": "2027-01-21",
+   "p_clock_by_0129": 0.887
+  }
+ ],
+ "weekly": [
+  {
+   "week_start": "2026-12-28",
+   "week_end": "2026-12-31",
+   "sessions": 4,
+   "past_clock_base": 85.1,
+   "arrivals_base": 17.1,
+   "p50_dates_base": 14,
+   "past_clock_without_1224": 85.5,
+   "arrivals_without_1224": 17.5,
+   "p50_dates_without_1224": 14,
+   "past_clock_arena_days_only": 86.2,
+   "arrivals_arena_days_only": 18.2,
+   "p50_dates_arena_days_only": 14,
+   "past_clock_own_average_extra": 82.5,
+   "arrivals_own_average_extra": 14.5,
+   "p50_dates_own_average_extra": 14
+  },
+  {
+   "week_start": "2027-01-04",
+   "week_end": "2027-01-08",
+   "sessions": 5,
+   "past_clock_base": 100.7,
+   "arrivals_base": 15.6,
+   "p50_dates_base": 11,
+   "past_clock_without_1224": 101.4,
+   "arrivals_without_1224": 16.0,
+   "p50_dates_without_1224": 12,
+   "past_clock_arena_days_only": 102.6,
+   "arrivals_arena_days_only": 16.4,
+   "p50_dates_arena_days_only": 11,
+   "past_clock_own_average_extra": 93.3,
+   "arrivals_own_average_extra": 10.9,
+   "p50_dates_own_average_extra": 10
+  },
+  {
+   "week_start": "2027-01-11",
+   "week_end": "2027-01-15",
+   "sessions": 5,
+   "past_clock_base": 115.7,
+   "arrivals_base": 15.0,
+   "p50_dates_base": 14,
+   "past_clock_without_1224": 117.2,
+   "arrivals_without_1224": 15.8,
+   "p50_dates_without_1224": 14,
+   "past_clock_arena_days_only": 118.4,
+   "arrivals_arena_days_only": 15.8,
+   "p50_dates_arena_days_only": 17,
+   "past_clock_own_average_extra": 104.0,
+   "arrivals_own_average_extra": 10.6,
+   "p50_dates_own_average_extra": 13
+  },
+  {
+   "week_start": "2027-01-19",
+   "week_end": "2027-01-22",
+   "sessions": 4,
+   "past_clock_base": 122.5,
+   "arrivals_base": 6.8,
+   "p50_dates_base": 5,
+   "past_clock_without_1224": 124.1,
+   "arrivals_without_1224": 6.9,
+   "p50_dates_without_1224": 9,
+   "past_clock_arena_days_only": 125.8,
+   "arrivals_arena_days_only": 7.4,
+   "p50_dates_arena_days_only": 6,
+   "past_clock_own_average_extra": 109.5,
+   "arrivals_own_average_extra": 5.6,
+   "p50_dates_own_average_extra": 4
+  },
+  {
+   "week_start": "2027-01-25",
+   "week_end": "2027-01-29",
+   "sessions": 5,
+   "past_clock_base": 129.6,
+   "arrivals_base": 7.1,
+   "p50_dates_base": 15,
+   "past_clock_without_1224": 131.1,
+   "arrivals_without_1224": 7.0,
+   "p50_dates_without_1224": 13,
+   "past_clock_arena_days_only": 133.4,
+   "arrivals_arena_days_only": 7.7,
+   "p50_dates_arena_days_only": 13,
+   "past_clock_own_average_extra": 115.4,
+   "arrivals_own_average_extra": 5.9,
+   "p50_dates_own_average_extra": 7
+  },
+  {
+   "week_start": "2027-02-01",
+   "week_end": "2027-02-05",
+   "sessions": 5,
+   "past_clock_base": 135.4,
+   "arrivals_base": 5.9,
+   "p50_dates_base": 8,
+   "past_clock_without_1224": 136.9,
+   "arrivals_without_1224": 5.8,
+   "p50_dates_without_1224": 6,
+   "past_clock_arena_days_only": 139.7,
+   "arrivals_arena_days_only": 6.3,
+   "p50_dates_arena_days_only": 7,
+   "past_clock_own_average_extra": 120.3,
+   "arrivals_own_average_extra": 4.9,
+   "p50_dates_own_average_extra": 6
+  },
+  {
+   "week_start": "2027-02-08",
+   "week_end": "2027-02-12",
+   "sessions": 5,
+   "past_clock_base": 140.3,
+   "arrivals_base": 4.9,
+   "p50_dates_base": 3,
+   "past_clock_without_1224": 141.7,
+   "arrivals_without_1224": 4.8,
+   "p50_dates_without_1224": 3,
+   "past_clock_arena_days_only": 144.9,
+   "arrivals_arena_days_only": 5.2,
+   "p50_dates_arena_days_only": 4,
+   "past_clock_own_average_extra": 124.4,
+   "arrivals_own_average_extra": 4.1,
+   "p50_dates_own_average_extra": 1
+  },
+  {
+   "week_start": "2027-02-16",
+   "week_end": "2027-02-19",
+   "sessions": 4,
+   "past_clock_base": 143.7,
+   "arrivals_base": 3.3,
+   "p50_dates_base": 5,
+   "past_clock_without_1224": 145.0,
+   "arrivals_without_1224": 3.3,
+   "p50_dates_without_1224": 10,
+   "past_clock_arena_days_only": 148.5,
+   "arrivals_arena_days_only": 3.5,
+   "p50_dates_arena_days_only": 9,
+   "past_clock_own_average_extra": 127.2,
+   "arrivals_own_average_extra": 2.8,
+   "p50_dates_own_average_extra": 5
+  },
+  {
+   "week_start": "2027-02-22",
+   "week_end": "2027-02-26",
+   "sessions": 5,
+   "past_clock_base": 147.3,
+   "arrivals_base": 3.6,
+   "p50_dates_base": 7,
+   "past_clock_without_1224": 148.5,
+   "arrivals_without_1224": 3.5,
+   "p50_dates_without_1224": 3,
+   "past_clock_arena_days_only": 152.2,
+   "arrivals_arena_days_only": 3.7,
+   "p50_dates_arena_days_only": 8,
+   "past_clock_own_average_extra": 130.3,
+   "arrivals_own_average_extra": 3.1,
+   "p50_dates_own_average_extra": 3
+  },
+  {
+   "week_start": "2027-03-01",
+   "week_end": "2027-03-05",
+   "sessions": 5,
+   "past_clock_base": 150.4,
+   "arrivals_base": 3.1,
+   "p50_dates_base": 4,
+   "past_clock_without_1224": 151.5,
+   "arrivals_without_1224": 3.0,
+   "p50_dates_without_1224": 3,
+   "past_clock_arena_days_only": 155.2,
+   "arrivals_arena_days_only": 3.1,
+   "p50_dates_arena_days_only": 3,
+   "past_clock_own_average_extra": 133.0,
+   "arrivals_own_average_extra": 2.7,
+   "p50_dates_own_average_extra": 1
+  },
+  {
+   "week_start": "2027-03-08",
+   "week_end": "2027-03-12",
+   "sessions": 5,
+   "past_clock_base": 153.1,
+   "arrivals_base": 2.7,
+   "p50_dates_base": 4,
+   "past_clock_without_1224": 154.1,
+   "arrivals_without_1224": 2.6,
+   "p50_dates_without_1224": 5,
+   "past_clock_arena_days_only": 157.9,
+   "arrivals_arena_days_only": 2.7,
+   "p50_dates_arena_days_only": 5,
+   "past_clock_own_average_extra": 135.6,
+   "arrivals_own_average_extra": 2.6,
+   "p50_dates_own_average_extra": 2
+  },
+  {
+   "week_start": "2027-03-15",
+   "week_end": "2027-03-19",
+   "sessions": 5,
+   "past_clock_base": 155.4,
+   "arrivals_base": 2.3,
+   "p50_dates_base": 4,
+   "past_clock_without_1224": 156.3,
+   "arrivals_without_1224": 2.3,
+   "p50_dates_without_1224": 3,
+   "past_clock_arena_days_only": 160.2,
+   "arrivals_arena_days_only": 2.2,
+   "p50_dates_arena_days_only": 3,
+   "past_clock_own_average_extra": 138.1,
+   "arrivals_own_average_extra": 2.5,
+   "p50_dates_own_average_extra": 5
+  },
+  {
+   "week_start": "2027-03-22",
+   "week_end": "2027-03-25",
+   "sessions": 4,
+   "past_clock_base": 157.0,
+   "arrivals_base": 1.7,
+   "p50_dates_base": 1,
+   "past_clock_without_1224": 158.0,
+   "arrivals_without_1224": 1.6,
+   "p50_dates_without_1224": 2,
+   "past_clock_arena_days_only": 161.8,
+   "arrivals_arena_days_only": 1.6,
+   "p50_dates_arena_days_only": 2,
+   "past_clock_own_average_extra": 140.0,
+   "arrivals_own_average_extra": 1.9,
+   "p50_dates_own_average_extra": 1
+  },
+  {
+   "week_start": "2027-03-29",
+   "week_end": "2027-03-31",
+   "sessions": 3,
+   "past_clock_base": 158.2,
+   "arrivals_base": 1.1,
+   "p50_dates_base": 2,
+   "past_clock_without_1224": 159.0,
+   "arrivals_without_1224": 1.1,
+   "p50_dates_without_1224": 0,
+   "past_clock_arena_days_only": 162.8,
+   "arrivals_arena_days_only": 1.0,
+   "p50_dates_arena_days_only": 1,
+   "past_clock_own_average_extra": 141.4,
+   "arrivals_own_average_extra": 1.4,
+   "p50_dates_own_average_extra": 1
+  }
+ ]
+}
