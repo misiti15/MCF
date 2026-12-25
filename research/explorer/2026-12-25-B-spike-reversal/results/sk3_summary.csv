@@ -1,0 +1,50 @@
+part,item,value,days
+A,SPY sessions raw / used / dropped beyond half days,2680 / 2660 / [],
+A,SPY used days with missing 5-min bars,"{'2016-02-02': ['11:20'], '2020-03-09': ['9:35', '9:40'], '2020-03-12': ['9:40', '9:45'], '2020-03-16': ['9:35', '9:40'], '2020-03-18': ['13:00', '13:05']}",
+A,SPY suspicious wicks (all bars) / largest,18 of 207471; 2020-12-21 13:25 294bp; 2026-11-19 15:50 200bp; 2025-05-27 13:10 197bp; 2019-08-16 15:50 143bp; 2016-08-04 11:00 104bp,
+A,SPY bar opens more than 40 bp from the previous close,1; 2025-05-19 11:55 75,
+A,QQQ sessions raw / used / dropped beyond half days,2680 / 2659 / ['2016-02-22'],
+A,QQQ used days with missing 5-min bars,"{'2016-02-02': ['11:20'], '2020-03-09': ['9:35', '9:40'], '2020-03-12': ['9:40', '9:45'], '2020-03-16': ['9:35', '9:40'], '2020-03-18': ['13:00', '13:05']}",
+A,QQQ suspicious wicks (all bars) / largest,6 of 207393; 2026-11-24 12:00 228bp; 2017-12-15 14:45 71bp; 2025-05-19 12:20 69bp; 2017-12-15 12:55 60bp; 2018-09-21 13:25 52bp,
+A,QQQ bar opens more than 40 bp from the previous close,3; 2020-03-16 9:45 156; 2020-03-09 9:45 50; 2020-03-12 9:50 47,
+C,"open minus trigger close, fade direction, mean / median abs / 95pct abs bp",-0.04 / 0.26 / 1.1,598
+C,"range of the entry bar, median / 95pct bp",16.7 / 49.8,
+C,"P1 fade all, next open (as filed)",+2.79 bp t 0.73,598
+C,"P1 fade up, next open (as filed)",-0.90 bp t -0.14,251
+C,"P1 fade all, entry-bar VWAP (about 2.5 min late)",+2.55 bp t 0.68,598
+C,"P1 fade up, entry-bar VWAP (about 2.5 min late)",-1.56 bp t -0.25,251
+C,"P1 fade all, one bar late",+1.78 bp t 0.47,598
+C,"P1 fade up, one bar late",-2.95 bp t -0.47,251
+C,"P1 fade all, worst price of entry bar (bound)",-7.62 bp t -2.04,598
+C,"P1 fade up, worst price of entry bar (bound)",-11.76 bp t -1.87,251
+C,P1 using LAST qualifying bar of the day,+2.27 bp t 0.67,598
+C,P1 using the average of ALL qualifying bars,+2.45 bp t 0.79,598
+E,"finalist cost per trade: largest gap to a hand formula of LR8, bp",0.0139,565
+D,fade|W15k3|third|1R: stopped trades whose stop was touched on a suspicious wick,0 of 202,384
+D,fade|W15k3|third|1R: gross R filed (0 cost),+0.044 t 0.97,384
+D,"fade|W15k3|third|1R: stop and target only on 5-min closes, gross R",+0.001 t 0.02,384
+E,fade|W15k3|third|1R: net R at twice LR8,-0.112 t -2.25,384
+D,fade|W15k4|next|eod: stopped trades whose stop was touched on a suspicious wick,0 of 183,249
+D,fade|W15k4|next|eod: gross R filed (0 cost),-0.002 t -0.02,249
+D,"fade|W15k4|next|eod: stop and target only on 5-min closes, gross R",-0.008 t -0.10,249
+E,fade|W15k4|next|eod: net R at twice LR8,-0.172 t -2.05,249
+F,"QQQ index itself kept going, follow_120","+12.4 bp t 0.48, 7 of 15 days",15
+F,"QQQ index itself kept going, follow_1555","+40.7 bp t 1.19, 8 of 15 days",15
+F,QQQ correlation of Live with-minus-against with the index follow to 15:55 / 120 min,0.83 / 0.63,15
+F,"SPY index itself kept going, follow_120","+23.5 bp t 1.38, 6 of 14 days",14
+F,"SPY index itself kept going, follow_1555","+55.8 bp t 1.81, 7 of 14 days",14
+F,SPY correlation of Live with-minus-against with the index follow to 15:55 / 120 min,0.78 / 0.46,14
+F,SPY days in the biggest 2 by gap,"[['2026-11-25', 1.71], ['2026-11-20', 1.6]]",
+F,SPY gap without 11-20 and 11-25,+0.107 t 0.75,12
+G,"B1 short 117 on 2025-04-07: SPY short from 10:00 / 10:20 to 15:55, bp",-153 / +219,1
+G,"B1 short 144 on 2025-04-07: SPY short from 9:55 / 10:25 to 15:55, bp",-225 / -70,1
+G,"B1 short 188 on 2025-04-07: SPY short from 9:55 / 11:00 to 15:55, bp",-225 / +52,1
+G,"B1 short 166 on 2025-04-07: SPY short from 14:00 / 14:40 to 15:55, bp",+114 / +81,1
+G,"B1 short 128 on 2025-04-07: SPY short from 14:00 / 14:45 to 15:55, bp",+114 / +68,1
+G,"B1 short 006 on 2026-04-02: SPY short from 10:20 / 10:40 to 15:55, bp",-80 / +14,1
+A2,P4 with bad ticks cleaned: shaky minus calm; spike days whose regime label changes,+8.76 bp t 0.91; 1,539
+A2,finalist target trades that lived through a suspicious wick,1,
+A2,"k3 events with a suspicious bar at start, trigger or entry",[],
+A2,"largest open-vs-close step at entry, bp",3.3,
+H,"Live SPY with minus same-period baseline, weighted by spike days",+0.192R,14
+H,"Live SPY against minus same-period baseline, weighted by spike days",-0.122R,14

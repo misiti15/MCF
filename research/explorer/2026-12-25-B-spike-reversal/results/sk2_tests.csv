@@ -1,0 +1,178 @@
+block,look,sample,days,est,se,t,p,note,lo95,hi95
+1 overlap,"correlation of SPY and QQQ reversal, days both spike, same direction",FIT+CHECK,326,0.9558,,,,,,
+1 overlap,WRONG way: 960 events as if independent,FIT+CHECK,960,3.4711,3.3072,1.0496,0.2942,for contrast; days column = events,-3.011,9.9533
+1 overlap,"event-weighted, clustered by day",FIT+CHECK,598,3.4711,4.2835,0.8104,0.4181,,-4.9244,11.8667
+1 overlap,SPY alone,FIT+CHECK,482,1.0532,4.2601,0.2472,0.8048,,-7.2966,9.403
+1 overlap,QQQ alone,FIT+CHECK,478,5.9093,5.0681,1.166,0.2442,,-4.0242,15.8428
+1 overlap,without days SPY and QQQ spiked opposite ways,FIT+CHECK,562,0.978,4.0238,0.2431,0.8081,,-6.9087,8.8647
+1 overlap,ONLY days SPY and QQQ spiked opposite ways,FIT+CHECK,36,31.0307,4.0326,7.6949,0.0,67% of P1's total,23.1267,38.9346
+1 overlap,opposite days: first spike (hindsight: later opposite spike),FIT+CHECK,36,49.9009,17.038,2.9288,0.006,,16.5065,83.2954
+1 overlap,opposite days: second spike (known at entry),FIT+CHECK,36,12.1604,18.2372,0.6668,0.5093,,-23.5845,47.9053
+1 overlap,"opposite days: first spike, part earned before the second spike's entry",FIT+CHECK,36,47.4608,5.517,8.6026,0.0,,36.6475,58.2742
+1 overlap,opposite days: both spikes on the same bar,FIT+CHECK,0,,,,,,,
+1 overlap,ONLY opposite days,RECENT,6,15.2747,6.7839,2.2516,0.0741,,1.9781,28.5712
+1 overlap,opposite days: second spike (known at entry),RECENT,6,24.1559,23.2839,1.0375,0.3471,,-21.4806,69.7924
+1 overlap,P1 in simple returns (log vs simple check),FIT+CHECK,598,2.8678,3.8083,0.753,0.4517,,-4.5965,10.3322
+1 overlap,single-index days,FIT+CHECK,236,0.0051,4.7199,0.0011,0.9991,,-9.2459,9.2561
+1 overlap,both-index days,FIT+CHECK,362,4.601,5.4751,0.8404,0.4013,,-6.1301,15.3321
+1 overlap,P1 clustered by week,FIT+CHECK,598,2.7872,3.623,0.7693,0.442,307 clusters,-4.314,9.8884
+1 overlap,P1 clustered by month,FIT+CHECK,598,2.7872,3.953,0.7051,0.481,103 clusters,-4.9608,10.5352
+1 overlap,P1 clustered by quarter,FIT+CHECK,598,2.7872,3.7826,0.7368,0.4615,36 clusters,-4.6268,10.2012
+2 tails,without best 1,FIT+CHECK,597,2.0301,3.7303,0.5442,0.5865,,-5.2814,9.3415
+2 tails,without worst 1,FIT+CHECK,597,3.5674,3.7255,0.9576,0.3387,,-3.7346,10.8695
+2 tails,without best and worst 1,FIT+CHECK,596,2.8103,3.6539,0.7691,0.4421,,-4.3514,9.972
+2 tails,without best 2,FIT+CHECK,596,1.287,3.6617,0.3515,0.7253,,-5.8899,8.464
+2 tails,without worst 2,FIT+CHECK,596,4.1204,3.6905,1.1165,0.2647,,-3.1128,11.3537
+2 tails,without best and worst 2,FIT+CHECK,594,2.6197,3.5468,0.7386,0.4604,,-4.3319,9.5714
+2 tails,without best 5,FIT+CHECK,593,-0.7067,3.4939,-0.2023,0.8398,,-7.5547,6.1413
+2 tails,without worst 5,FIT+CHECK,593,5.5638,3.6135,1.5397,0.1242,,-1.5188,12.6463
+2 tails,without best and worst 5,FIT+CHECK,588,2.0637,3.2852,0.6282,0.5301,,-4.3752,8.5026
+2 tails,"5% winsorised each side (plain se, a bit too tight)",FIT+CHECK,598,0.2712,2.7801,0.0976,0.9223,,-5.1777,5.7201
+2 tails,10% trimmed mean (Yuen se),FIT+CHECK,598,1.9262,2.7078,0.7113,0.4771,,-3.3811,7.2335
+2 tails,"sign test, share of days reversed",FIT+CHECK,598,0.5368,,,0.0786,,,
+2 tails,sign test after drift removal,FIT+CHECK,598,0.5368,,,0.0786,,,
+2 tails,"median, bp (bootstrap by day)",FIT+CHECK,598,6.2565,2.9711,2.1058,0.0356,,0.4331,12.0798
+2 tails,signed-rank test (est = median),FIT+CHECK,598,6.2565,,,0.3381,,,
+2 tails,"vol-scaled reversal, x usual entry-to-15:55 move",FIT+CHECK,598,0.0103,0.0577,0.1793,0.8578,,-0.1027,0.1234
+2 tails,"vol-scaled, drift removed",FIT+CHECK,598,-0.0015,0.0576,-0.0253,0.9798,,-0.1144,0.1115
+2 tails,"inverse-variance weighted mean, bp (robust se)",FIT+CHECK,598,-0.5721,2.5217,-0.2269,0.8206,,-5.5147,4.3705
+2 tails,"inverse-variance weighted, drift removed, bp",FIT+CHECK,598,-1.1132,2.5117,-0.4432,0.6578,,-6.0362,3.8098
+3 drift,P1 drift removed,FIT+CHECK,598,2.297,3.7955,0.6052,0.5453,,-5.1422,9.7362
+2 tails,without best 1,FIT,332,8.152,5.2465,1.5538,0.1212,,-2.1312,18.4352
+2 tails,without worst 1,FIT,332,10.9165,5.2248,2.0894,0.0374,,0.676,21.1571
+2 tails,without best and worst 1,FIT,331,9.5755,5.065,1.8905,0.0596,,-0.352,19.5029
+2 tails,without best 2,FIT,331,6.8326,5.0933,1.3415,0.1807,,-3.1502,16.8155
+2 tails,without worst 2,FIT,331,11.7626,5.1714,2.2745,0.0236,,1.6266,21.8986
+2 tails,without best and worst 2,FIT,329,9.0995,4.8468,1.8774,0.0613,,-0.4002,18.5992
+2 tails,without best 5,FIT,328,3.2788,4.7061,0.6967,0.4865,,-5.9452,12.5028
+2 tails,without worst 5,FIT,328,14.0627,5.0441,2.788,0.0056,,4.1763,23.9491
+2 tails,without best and worst 5,FIT,323,7.8227,4.2732,1.8307,0.0681,,-0.5527,16.1982
+2 tails,"5% winsorised each side (plain se, a bit too tight)",FIT,333,6.6902,3.7959,1.7625,0.0789,,-0.7499,14.1302
+2 tails,10% trimmed mean (Yuen se),FIT,333,5.7226,3.3977,1.6843,0.0931,,-0.9368,12.3821
+2 tails,"sign test, share of days reversed",FIT,333,0.5736,,,0.0084,,,
+2 tails,sign test after drift removal,FIT,333,0.5736,,,0.0084,,,
+2 tails,"median, bp (bootstrap by day)",FIT,333,10.2874,3.2588,3.1568,0.0017,,3.9002,16.6747
+2 tails,signed-rank test (est = median),FIT,333,10.2874,,,0.0449,,,
+2 tails,"vol-scaled reversal, x usual entry-to-15:55 move",FIT,333,0.0574,0.0852,0.6739,0.5009,,-0.1096,0.2244
+2 tails,"vol-scaled, drift removed",FIT,333,0.0478,0.0852,0.5607,0.5754,,-0.1192,0.2147
+2 tails,"inverse-variance weighted mean, bp (robust se)",FIT,333,-0.2858,3.1302,-0.0913,0.9273,,-6.421,5.8493
+2 tails,"inverse-variance weighted, drift removed, bp",FIT,333,-0.7347,3.1205,-0.2355,0.814,,-6.8509,5.3814
+3 drift,P1 drift removed,FIT,333,9.2653,5.3963,1.717,0.0869,,-1.3114,19.8419
+2 tails,without best 1,CHECK,264,-6.7784,5.1023,-1.3285,0.1852,,-16.779,3.2222
+2 tails,without worst 1,CHECK,264,-4.4261,5.0849,-0.8704,0.3849,,-14.3925,5.5403
+2 tails,without best and worst 1,CHECK,263,-5.5645,4.9747,-1.1186,0.2644,,-15.3149,4.186
+2 tails,without best 2,CHECK,263,-7.8344,5.0109,-1.5635,0.1191,,-17.6557,1.9869
+2 tails,without worst 2,CHECK,263,-3.3235,4.9828,-0.667,0.5054,,-13.0898,6.4428
+2 tails,without best and worst 2,CHECK,261,-5.5172,4.7721,-1.1561,0.2487,,-14.8706,3.8361
+2 tails,without best 5,CHECK,260,-10.6459,4.7906,-2.2222,0.0271,,-20.0355,-1.2562
+2 tails,without worst 5,CHECK,260,-0.4921,4.7597,-0.1034,0.9177,,-9.821,8.8368
+2 tails,without best and worst 5,CHECK,255,-5.4955,4.2793,-1.2842,0.2002,,-13.883,2.892
+2 tails,"5% winsorised each side (plain se, a bit too tight)",CHECK,265,-7.0321,4.2009,-1.674,0.0953,,-15.2658,1.2016
+2 tails,10% trimmed mean (Yuen se),CHECK,265,-2.9481,4.3724,-0.6742,0.5007,,-11.5179,5.6218
+2 tails,"sign test, share of days reversed",CHECK,265,0.4906,,,0.806,,,
+2 tails,sign test after drift removal,CHECK,265,0.4906,,,0.806,,,
+2 tails,"median, bp (bootstrap by day)",CHECK,265,-1.6994,5.4516,-0.3117,0.7555,,-12.3846,8.9858
+2 tails,signed-rank test (est = median),CHECK,265,-1.6994,,,0.4664,,,
+2 tails,"vol-scaled reversal, x usual entry-to-15:55 move",CHECK,265,-0.0488,0.0741,-0.6581,0.5111,,-0.1941,0.0965
+2 tails,"vol-scaled, drift removed",CHECK,265,-0.0633,0.0738,-0.8573,0.392,,-0.208,0.0814
+2 tails,"inverse-variance weighted mean, bp (robust se)",CHECK,265,-1.3352,3.979,-0.3356,0.7375,,-9.1341,6.4637
+2 tails,"inverse-variance weighted, drift removed, bp",CHECK,265,-2.1219,3.9482,-0.5374,0.5914,,-9.8604,5.6166
+3 drift,P1 drift removed,CHECK,265,-6.4594,5.1937,-1.2437,0.2147,,-16.6391,3.7203
+2 tails,without best 1,RECENT,113,-13.5907,8.2559,-1.6462,0.1025,,-29.7722,2.5908
+2 tails,without worst 1,RECENT,113,-8.4311,8.0712,-1.0446,0.2985,,-24.2506,7.3883
+2 tails,without best and worst 1,RECENT,112,-10.7187,7.8096,-1.3725,0.1727,,-26.0255,4.5882
+2 tails,without best 2,RECENT,112,-15.2662,8.1566,-1.8716,0.0639,,-31.253,0.7207
+2 tails,without worst 2,RECENT,112,-5.53,7.5993,-0.7277,0.4683,,-20.4247,9.3646
+2 tails,without best and worst 2,RECENT,110,-9.4655,7.1899,-1.3165,0.1908,,-23.5577,4.6268
+2 tails,without best 5,RECENT,109,-19.3307,8.0339,-2.4062,0.0178,,-35.0771,-3.5844
+2 tails,without worst 5,RECENT,109,0.7895,6.8567,0.1151,0.9085,,-12.6497,14.2287
+2 tails,without best and worst 5,RECENT,104,-7.0483,6.1413,-1.1477,0.2538,,-19.0852,4.9886
+2 tails,"5% winsorised each side (plain se, a bit too tight)",RECENT,114,-9.845,7.2612,-1.3558,0.1779,,-24.0769,4.3869
+2 tails,10% trimmed mean (Yuen se),RECENT,114,-4.3903,6.8551,-0.6404,0.5232,,-17.8262,9.0457
+2 tails,"sign test, share of days reversed",RECENT,114,0.5351,,,0.5123,,,
+2 tails,sign test after drift removal,RECENT,114,0.5088,,,0.9254,,,
+2 tails,"median, bp (bootstrap by day)",RECENT,114,2.6146,5.5073,0.4748,0.6359,,-8.1797,13.409
+2 tails,signed-rank test (est = median),RECENT,114,2.6146,,,0.596,,,
+2 tails,"vol-scaled reversal, x usual entry-to-15:55 move",RECENT,114,-0.2259,0.1596,-1.4151,0.1598,,-0.5387,0.087
+2 tails,"vol-scaled, drift removed",RECENT,114,-0.261,0.1615,-1.6158,0.1089,,-0.5777,0.0556
+2 tails,"inverse-variance weighted mean, bp (robust se)",RECENT,114,-11.3693,8.5829,-1.3246,0.188,,-28.1919,5.4532
+2 tails,"inverse-variance weighted, drift removed, bp",RECENT,114,-13.2614,8.7438,-1.5167,0.1321,,-30.3992,3.8763
+3 drift,P1 drift removed,RECENT,114,-12.9793,8.5324,-1.5212,0.131,,-29.7027,3.7442
+2 tails,without best 1,CHECK+RECENT,378,-8.1415,4.3845,-1.8569,0.0641,,-16.7351,0.4522
+2 tails,without worst 1,CHECK+RECENT,378,-6.4742,4.3716,-1.481,0.1394,,-15.0425,2.0941
+2 tails,without best and worst 1,CHECK+RECENT,377,-7.2738,4.3092,-1.688,0.0922,,-15.7199,1.1723
+2 tails,without best 2,CHECK+RECENT,377,-8.8818,4.3331,-2.0498,0.0411,,-17.3745,-0.389
+2 tails,without worst 2,CHECK+RECENT,377,-5.6071,4.2961,-1.3052,0.1926,,-14.0275,2.8132
+2 tails,without best and worst 2,CHECK+RECENT,375,-7.1462,4.1783,-1.7103,0.088,,-15.3356,1.0433
+2 tails,without best 5,CHECK+RECENT,374,-11.0231,4.1871,-2.6326,0.0088,,-19.2299,-2.8163
+2 tails,without worst 5,CHECK+RECENT,374,-3.2446,4.1068,-0.7901,0.43,,-11.2939,4.8047
+2 tails,without best and worst 5,CHECK+RECENT,369,-6.9203,3.8172,-1.8129,0.0707,,-14.4021,0.5614
+2 tails,"5% winsorised each side (plain se, a bit too tight)",CHECK+RECENT,379,-7.5552,3.5732,-2.1144,0.0351,,-14.5587,-0.5518
+2 tails,10% trimmed mean (Yuen se),CHECK+RECENT,379,-3.3368,3.667,-0.9099,0.3634,,-10.5242,3.8506
+2 tails,"sign test, share of days reversed",CHECK+RECENT,379,0.504,,,0.9182,,,
+2 tails,sign test after drift removal,CHECK+RECENT,379,0.496,,,0.9182,,,
+2 tails,"median, bp (bootstrap by day)",CHECK+RECENT,379,0.5988,3.8916,0.1539,0.8778,,-7.0288,8.2264
+2 tails,signed-rank test (est = median),CHECK+RECENT,379,0.5988,,,0.356,,,
+2 tails,"vol-scaled reversal, x usual entry-to-15:55 move",CHECK+RECENT,379,-0.1021,0.0707,-1.4443,0.1495,,-0.2405,0.0364
+2 tails,"vol-scaled, drift removed",CHECK+RECENT,379,-0.1228,0.0709,-1.731,0.0843,,-0.2618,0.0162
+2 tails,"inverse-variance weighted mean, bp (robust se)",CHECK+RECENT,379,-4.9975,4.0469,-1.2349,0.2176,,-12.9294,2.9344
+2 tails,"inverse-variance weighted, drift removed, bp",CHECK+RECENT,379,-6.1877,4.0862,-1.5143,0.1308,,-14.1965,1.8212
+3 drift,P1 drift removed,CHECK+RECENT,379,-8.4205,4.4433,-1.8951,0.0588,,-17.1293,0.2883
+2 tails,without Feb-Apr 2020,FIT+CHECK,580,0.5301,3.4213,0.1549,0.8769,,-6.1757,7.2359
+2 tails,without Feb 2018,FIT+CHECK,590,2.0001,3.7573,0.5323,0.5947,,-5.3643,9.3645
+2 tails,without 2022,FIT+CHECK,534,7.5956,3.819,1.9889,0.0472,,0.1103,15.0808
+3 drift,P2 raw (no drift removal),FIT+CHECK,251,-0.9045,6.3238,-0.143,0.8864,,-13.2991,11.4901
+3 drift,P2 base = prior 250 sessions,FIT+CHECK,250,1.5302,6.3523,0.2409,0.8098,,-10.9203,13.9807
+3 drift,P2 base = all years pooled,FIT+CHECK,251,1.5571,6.3302,0.246,0.8059,,-10.8501,13.9644
+3 drift,P2 without best 1,FIT+CHECK,250,0.0426,6.1602,0.0069,0.9945,,-12.0315,12.1167
+3 drift,P2 without worst 1,FIT+CHECK,250,3.4608,6.0861,0.5686,0.5701,,-8.4679,15.3896
+3 drift,P2 without best and worst 1,FIT+CHECK,249,1.8846,5.9021,0.3193,0.7498,,-9.6835,13.4527
+3 drift,P2 without best 2,FIT+CHECK,249,-1.4579,5.9987,-0.243,0.8082,,-13.2154,10.2997
+3 drift,P2 without worst 2,FIT+CHECK,249,4.7883,5.9635,0.8029,0.4228,,-6.9001,16.4767
+3 drift,P2 without best and worst 2,FIT+CHECK,247,1.7112,5.5988,0.3056,0.7601,,-9.2624,12.6848
+3 drift,P2 without best 5,FIT+CHECK,246,-5.4999,5.5913,-0.9837,0.3263,,-16.4589,5.4591
+3 drift,P2 without worst 5,FIT+CHECK,246,7.9951,5.7354,1.394,0.1646,,-3.2462,19.2365
+3 drift,P2 without best and worst 5,FIT+CHECK,241,0.8599,4.868,0.1766,0.8599,,-8.6815,10.4012
+3 drift,"P2 vol-scaled, drift removed",FIT+CHECK,251,0.0185,0.0862,0.2151,0.8299,,-0.1504,0.1875
+3 drift,"down spikes, drift removed",FIT+CHECK,383,5.4706,4.8499,1.128,0.26,,-4.0351,14.9764
+3 drift,"down spikes vol-scaled, drift removed",FIT+CHECK,383,0.0327,0.0767,0.4267,0.6698,,-0.1175,0.183
+3 drift,P2 with the drift estimate's own noise bootstrapped,FIT+CHECK,251,1.6199,6.3722,0.2542,0.7995,,-10.8696,14.1095
+4 stability,"9 years equal? (chi2, 8 df)",FIT+CHECK,598,15.0965,,,0.0573,,,
+4 stability,"8 years without 2022 equal? (chi2, 7 df)",FIT+CHECK,534,7.6025,,,0.3689,,,
+4 stability,P1 FIT minus CHECK,FIT+CHECK,598,15.1331,,2.017,0.0442,,,
+4 stability,P1 vol-scaled FIT minus CHECK,FIT+CHECK,598,0.1062,,0.9403,0.3474,,,
+4 stability,P4 gap: FIT minus CHECK,FIT+CHECK,539,45.4875,18.7944,2.4203,0.0158,,8.6505,82.3244
+4 stability,largest |t| of 11 years (2022) against sign flips,all,712,2.5137,,,0.1315,,,
+4 stability,P4 vol-scaled,FIT+CHECK,539,0.1373,,1.0878,0.2773,,,
+4 stability,"P4 rank test (bp, est = median gap)",FIT+CHECK,539,3.1883,,,0.587,,,
+5 dose,P3 as filed,FIT+CHECK,912,0.0128,,,0.7003,,,
+5 dose,vol-scaled outcome,FIT+CHECK,912,0.0121,,,0.7147,,,
+5 dose,drift removed,FIT+CHECK,912,0.0092,,,0.7817,,,
+5 dose,"dose = raw size, vol-scaled outcome",FIT+CHECK,912,-0.0284,,,0.3921,,,
+5 dose,Kendall tau,FIT+CHECK,912,0.0092,,,0.6774,,,
+5 dose,"straight line, bp per 1x of multiple",FIT+CHECK,912,9.8688,10.0351,0.9834,0.3257,,-9.8,29.5376
+5 dose,"straight line, usual moves per 1x",FIT+CHECK,912,-0.0247,0.1451,-0.1702,0.8649,,-0.3091,0.2597
+5 dose,"bucket 2.5-3x, bp",FIT+CHECK,530,-1.6501,3.0766,-0.5363,0.592,,-7.6802,4.38
+5 dose,"bucket 2.5-3x, vol-scaled",FIT+CHECK,530,-0.022,0.0481,-0.4566,0.6482,,-0.1162,0.0723
+5 dose,"bucket 3-4x, bp",FIT+CHECK,328,-0.5804,4.9103,-0.1182,0.906,,-10.2046,9.0438
+5 dose,"bucket 3-4x, vol-scaled",FIT+CHECK,328,0.0155,0.0748,0.2067,0.8364,,-0.1311,0.162
+5 dose,"bucket 4-6x, bp",FIT+CHECK,51,-5.5229,18.9382,-0.2916,0.7718,,-42.6417,31.5959
+5 dose,"bucket 4-6x, vol-scaled",FIT+CHECK,51,-0.3974,0.313,-1.2693,0.2102,,-1.0109,0.2162
+5 dose,"bucket 6-99x, bp",FIT+CHECK,3,229.1073,137.4622,1.6667,0.2375,,-40.3186,498.5333
+5 dose,"bucket 6-99x, vol-scaled",FIT+CHECK,3,2.2348,1.3819,1.6172,0.2472,,-0.4738,4.9434
+6 cells,6x spike to 15:55,FIT+CHECK,46,44.8303,20.6244,2.1737,0.035,,4.4064,85.2541
+6 cells,6x spike to 15:55,FIT,31,73.5105,26.1449,2.8117,0.0086,,22.2665,124.7545
+6 cells,6x spike to 15:55,CHECK,15,-14.4423,28.1664,-0.5127,0.6161,,-69.6484,40.7639
+6 cells,6x spike to 15:55,RECENT,12,-0.7173,42.6801,-0.0168,0.9869,,-84.3703,82.9357
+6 cells,6x spike to 15:55,CHECK+RECENT,27,-8.3423,24.1171,-0.3459,0.7322,,-55.6119,38.9273
+6 cells,6x without best 2,FIT+CHECK,44,27.3625,17.3548,1.5767,0.1222,,-6.653,61.378
+6 cells,6x without best 5,FIT+CHECK,41,8.2183,14.4926,0.5671,0.5738,,-20.1871,36.6237
+6 cells,largest |t| of 35 cells (30 wider + 5 primary),FIT+CHECK,46,2.1737,,,0.469,W15 k6 1555; 95th pct of luck 3.14; median 2.13,,
+6 cells,largest |t| of the 7 cells at 15:55,FIT+CHECK,46,2.1737,,,0.1468,W15 k6 1555; 95th pct of luck 2.61; median 1.52,,
+5 dose,share of P3 days with a multiple of 4x or more (first-crossing trigger caps the dose),FIT+CHECK,912,0.0592,,,,"median 2.91x, 95th pct 4.16x",,
+8 live,"SPY with minus against, R (sign-flip p)",Live,14,0.3288,0.1942,1.6932,0.1178,baseline noise not in se; median +0.171; without best 2: +0.107; 9 of 14 positive,-0.0518,0.7094
+8 live,"SPY with minus baseline, R (sign-flip p)",Live,14,0.195,0.1032,1.8882,0.0829,baseline noise not in se; median +0.183; without best 2: +0.076; 9 of 14 positive,-0.0074,0.3973
+8 live,"SPY against minus baseline, R (sign-flip p)",Live,14,-0.1322,0.1096,-1.207,0.2418,baseline noise not in se; median -0.142; without best 2: -0.239; 6 of 14 positive,-0.347,0.0825
+8 live,"QQQ with minus against, R (sign-flip p)",Live,15,0.1449,0.178,0.8144,0.4335,baseline noise not in se; median +0.145; without best 2: -0.025; 10 of 15 positive,-0.2039,0.4938
+8 live,"QQQ with minus baseline, R (sign-flip p)",Live,15,0.0442,0.0947,0.4665,0.657,baseline noise not in se; median -0.026; without best 2: -0.056; 6 of 15 positive,-0.1414,0.2297
+8 live,"QQQ against minus baseline, R (sign-flip p)",Live,15,-0.0989,0.1091,-0.907,0.3772,baseline noise not in se; median -0.110; without best 2: -0.204; 5 of 15 positive,-0.3127,0.1148
