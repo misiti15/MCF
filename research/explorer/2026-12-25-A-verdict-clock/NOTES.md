@@ -80,3 +80,12 @@ Enough data = **15 seated days AND 30 trades** (rule 24). A "seated day" is a da
 
 ## Files
 PREREG.md, AMENDMENTS.md, t1_status (status.csv = every setup), t2_forecast, t3_slow, t4_rules, verify_*, skeptic/, charts/ (2 PNG), PROPOSALS.md.
+
+## Summary for the coordinating session (not delivered: send_message was missing and the peer message was refused)
+- **A8 = FAIL.** The forecast missed all 3 marks: 1.71 times the real trades (1.66 without 12-24), not shown better than each setup's own average.
+- **Live, 12-24:** 68 of 182 seated setups have enough data (65 after 12-28). Slow setups had no signal on 77% of seated days since 12-02;
+  only 5 of their 438 blocked signals were stopped by account limits.
+- **After the clock:** 22 of 50 had left testing by 12-24; 12 of the 13 with a positive average leaned on one big day.
+- **PROPOSALS:** no owner decision. Optional display of days / trades still missing.
+- **Topics:** A8 marked done; A34-A38 added.
+- **Commits:** 4c9349ff (claim), 27bd871f (pre-registration), be6d3cfc (results), a1ba2755 (merge).
