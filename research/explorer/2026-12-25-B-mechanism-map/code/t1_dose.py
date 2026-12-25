@@ -4,7 +4,7 @@ import numpy as np, pandas as pd
 from lib import *
 OUT = Path(__file__).parents[1] / "results"; P = Panel(); main = np.array([d <= MAIN_END for d in P.days])
 def yy(r, idx, pre="g"):
-    c = P.ctrl(r)[P.slot[idx]]; g = np.asarray(P.a[f"{pre}_{r.side}_{r.geom}"][idx], float); return np.clip(g, -3, 3) - c, g - c, c
+    c = P.ctrl(r)[P.slot[idx]]; g = np.asarray(P.a[f"{pre}_{r.side}_{r.geom}"][idx], float); g[~np.isfinite(g)] = np.nan; return np.clip(g, -3, 3) - c, g - c, c
 def wd(y, z, day):
     d = pd.DataFrame(dict(y=y, z=z, d=day)).dropna(); d = d[d.groupby("d").y.transform("size") > 1]; q = d.groupby("d")[["y", "z"]].transform("mean"); b, se, t, n, G = slope(d.y - q.y, d.z - q.z, d.d); return b, t, n, G
 def hv(r, idx):   # HV1X baseline: own ETF list's non-firing members of that minute (>= 3), else all

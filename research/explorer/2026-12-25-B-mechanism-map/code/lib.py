@@ -79,7 +79,7 @@ class Panel:
         return s._c[k]
     def net(s, r, idx):
         """after-cost R: production cost + the LR8 top-up used in B1 / B3"""
-        x = np.asarray(s.a[f"r_{r.side}_{r.geom}"][idx], float); bp = 25. * np.asarray(s.a["atr_d_pct"][idx], float)
+        x = np.asarray(s.a[f"r_{r.side}_{r.geom}"][idx], float); x[~np.isfinite(x)] = np.nan; bp = 25. * np.asarray(s.a["atr_d_pct"][idx], float)
         stop = np.ones(len(x), bool) if r.geom == "holdtr" else x <= -STOP[r.geom]
         return x - ((1.4 if r.side == "short" else .2) + 3. * stop) / bp
 
@@ -117,7 +117,7 @@ def dose(y, z, X, day):
 
 def oneday(r, day):
     """avg, avg w/o best day, best-day share, day t, trades, days"""
-    m, se, t, n, G = tmean(r, day); s = pd.Series(np.asarray(r, float)).groupby(np.asarray(day)).agg(["sum", "size"]); b = s["sum"].idxmax(); T = s["sum"].sum()
+    r, day = np.asarray(r, float), np.asarray(day); r, day = r[np.isfinite(r)], day[np.isfinite(r)]; m, se, t, n, G = tmean(r, day); s = pd.Series(np.asarray(r, float)).groupby(np.asarray(day)).agg(["sum", "size"]); b = s["sum"].idxmax(); T = s["sum"].sum()
     return dict(n=n, days=G, avg=m, day_t=t, wo_best=(T - s["sum"][b]) / max(n - s["size"][b], 1), best_share=s["sum"][b] / T if T > 0 else np.nan)
 
 def allbut(c, *drop):
