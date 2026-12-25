@@ -1,0 +1,219 @@
+{
+ "G1a_matching": {
+  "side x exit (frozen)": {
+   "net": 0.0262,
+   "gross": 0.0097,
+   "raw": 0.0411,
+   "kept_used": 282,
+   "cells": 4
+  },
+  "+ market filter up/down": {
+   "net": 0.0305,
+   "gross": 0.014,
+   "raw": 0.0288,
+   "kept_used": 282,
+   "cells": 8
+  },
+  "+ liquidity floor": {
+   "net": 0.0272,
+   "gross": 0.0111,
+   "raw": 0.0419,
+   "kept_used": 278,
+   "cells": 15
+  },
+  "+ trades per day (3 bins)": {
+   "net": 0.0283,
+   "gross": 0.0087,
+   "raw": 0.0433,
+   "kept_used": 282,
+   "cells": 12
+  },
+  "+ filter + trades per day": {
+   "net": 0.0375,
+   "gross": 0.0177,
+   "raw": 0.0375,
+   "kept_used": 270,
+   "cells": 20
+  },
+  "side x 6 exits": {
+   "net": 0.0253,
+   "gross": 0.0088,
+   "raw": 0.0343,
+   "kept_used": 279,
+   "cells": 11
+  },
+  "+ time window": {
+   "net": 0.024,
+   "gross": 0.0078,
+   "raw": 0.0374,
+   "kept_used": 271,
+   "cells": 24
+  }
+ },
+ "G1a_mix": {
+  "kept": {
+   "mkt_up_filter": 0.4929,
+   "long": 0.6383,
+   "median_per_day": 3.685,
+   "median_adv_floor_m": 95.0,
+   "cost_per_trade": -0.0132,
+   "gross_minus_net_raw": 0.1053
+  },
+  "rejected": {
+   "mkt_up_filter": 0.4958,
+   "long": 0.4989,
+   "median_per_day": 10.493,
+   "median_adv_floor_m": 95.0,
+   "cost_per_trade": 0.003,
+   "gross_minus_net_raw": 0.1241
+  }
+ },
+ "G1a_mix_by_side_ctx_kept": {
+  "long mkt up": 108,
+  "long mkt down": 72,
+  "short mkt down": 71,
+  "short mkt up": 31
+ },
+ "G1a_mix_by_side_ctx_rejected": {
+  "short mkt down": 7110,
+  "long mkt down": 7081,
+  "short mkt up": 6995,
+  "long mkt up": 6961
+ },
+ "G1a_drop_days": {
+  "1": {
+   "without_best": 0.0192,
+   "without_worst": 0.0369
+  },
+  "2": {
+   "without_best": 0.014,
+   "without_worst": 0.0437
+  },
+  "3": {
+   "without_best": 0.01,
+   "without_worst": 0.0494
+  },
+  "5": {
+   "without_best": 0.0007,
+   "without_worst": 0.0576
+  },
+  "10": {
+   "without_best": -0.0226,
+   "without_worst": 0.0749
+  }
+ },
+ "G1a_days_helping": [
+  29,
+  49
+ ],
+ "G1a_jackknife_se": 0.019,
+ "effective_specs": {
+  "kept_282": [
+   33.1058,
+   0.0649
+  ],
+  "random_282_rejected": [
+   36.2858,
+   0.0559
+  ],
+  "all_rejected": [
+   39.997,
+   0.0527
+  ],
+  "note": "participation ratio of daily excess R; ceiling is 48 because there are 49 days"
+ },
+ "placebo_random_282": {
+  "sd": 0.0072,
+  "share_at_least_observed": 0.0
+ },
+ "H1_H2_repeat": {
+  "net excess": {
+   "pearson": 0.078,
+   "spearman": 0.0625,
+   "sd_h1": 0.1547,
+   "sd_h2": 0.1427,
+   "cov": 0.00172,
+   "implied_true_sd": 0.0415
+  },
+  "gross excess": {
+   "pearson": 0.0257,
+   "spearman": 0.0111,
+   "sd_h1": 0.1423,
+   "sd_h2": 0.131,
+   "cov": 0.00048,
+   "implied_true_sd": 0.0219
+  },
+  "raw net": {
+   "pearson": 0.0958,
+   "spearman": 0.0693,
+   "sd_h1": 0.1935,
+   "sd_h2": 0.2028,
+   "cov": 0.003758,
+   "implied_true_sd": 0.0613
+  }
+ },
+ "G5_bar": {
+  "gap_net": 0.0082,
+  "raw_h2_all": -0.106,
+  "raw_h2_kept": -0.097,
+  "needed_excess_over_average_for_raw_above_0": 0.106,
+  "perfect_hindsight_fifth_raw_h2": 0.0766,
+  "perfect_hindsight_gap": 0.2192,
+  "share_specs_raw_above_0_h2": 0.2718,
+  "h1_pick_gap": 0.2431
+ },
+ "G5_matching": {
+  "side x exit (frozen)": 0.0082,
+  "+ market filter up/down": 0.0073,
+  "+ liquidity floor": 0.0079,
+  "+ trades per day (3 bins)": 0.0101,
+  "+ filter + trades per day": 0.0095,
+  "side x 6 exits": 0.0083,
+  "+ time window": 0.0076
+ },
+ "G5_kept_raw_by_cell_H2": {
+  "long capped": [
+   -0.1758,
+   -0.1638
+  ],
+  "long open": [
+   -0.1896,
+   -0.2239
+  ],
+  "short capped": [
+   -0.037,
+   -0.0554
+  ],
+  "short open": [
+   0.0334,
+   0.0141
+  ]
+ },
+ "G5_history_windows": {
+  "n": 16,
+  "sd": 0.0183,
+  "kept_raw_above_0": 0,
+  "kept_raw_range": [
+   -0.1655,
+   -0.1004
+  ],
+  "note": "bar check only (raw R of the kept fifth); gap means are not reported (amendment 17). Added after the result, never a verdict"
+ },
+ "G1a_t_by_se": {
+  "1-day bootstrap": 1.5212,
+  "history SD (used)": 0.9924,
+  "jackknife": 1.3763
+ },
+ "G1a_after_1019_only": {
+  "days": 41,
+  "net": 0.0221,
+  "gross": 0.0066
+ },
+ "G1a_net": 0.0262,
+ "G1a_gross": 0.0097,
+ "G1a_without_earnings_thin_days": {
+  "days": 33,
+  "net": 0.0331,
+  "gross": 0.0174
+ }
+}

@@ -1,0 +1,631 @@
+{
+ "note": "Educational only - not financial advice. Screen = 2-year screen, forward days 10-08..12-23, LR8; Live = run 1, LR8.",
+ "live_file": {
+  "rows_for_picks": 14334,
+  "after_dedupe": 14332,
+  "duplicates_removed": 2,
+  "on_flagged_or_out_of_window_days": 1842,
+  "copies_excluded": [
+   "GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2",
+   "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2",
+   "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4",
+   "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1",
+   "GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5",
+   "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1",
+   "GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2",
+   "GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3",
+   "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
+   "GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2",
+   "GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long",
+   "GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long",
+   "GEN-POD1022-03-wt-bull-flag-bailout-S-long"
+  ]
+ },
+ "setups": {
+  "seated": 143,
+  "with_live_trade_clean": 133,
+  "with_15_matched": 96
+ },
+ "rule23": {
+  "passed": true,
+  "enough_setups": true,
+  "need": "corr >= 0.5 and low end > 0, >= 20 setups",
+  "setups": 96,
+  "longs": 62,
+  "corr": 0.891,
+  "lo": 0.819,
+  "hi": 0.958,
+  "corr_side_kept": 0.896,
+  "rank_corr": 0.931
+ },
+ "shares": {
+  "all": {
+   "screen_signals": 23186,
+   "live_trades": 12490,
+   "matched": 8625,
+   "screen_never_live": 0.628,
+   "screen_signals_on_seated_days": 20882,
+   "screen_never_live_on_seated_days": 0.587,
+   "live_not_in_screen": 0.3094
+  },
+  "before_1202": {
+   "screen_signals": 14307,
+   "live_trades": 8212,
+   "matched": 5743,
+   "screen_never_live": 0.5986,
+   "screen_signals_on_seated_days": 14011,
+   "screen_never_live_on_seated_days": 0.5901,
+   "live_not_in_screen": 0.3007
+  },
+  "from_1202": {
+   "screen_signals": 8879,
+   "live_trades": 4278,
+   "matched": 2882,
+   "screen_never_live": 0.6754,
+   "screen_signals_on_seated_days": 6871,
+   "screen_never_live_on_seated_days": 0.5806,
+   "live_not_in_screen": 0.3263
+  },
+  "long": {
+   "screen_signals": 15318,
+   "live_trades": 8307,
+   "matched": 5612,
+   "screen_never_live": 0.6336,
+   "screen_signals_on_seated_days": 13127,
+   "screen_never_live_on_seated_days": 0.5725,
+   "live_not_in_screen": 0.3244
+  },
+  "short": {
+   "screen_signals": 7868,
+   "live_trades": 4183,
+   "matched": 3013,
+   "screen_never_live": 0.6171,
+   "screen_signals_on_seated_days": 7755,
+   "screen_never_live_on_seated_days": 0.6115,
+   "live_not_in_screen": 0.2797
+  }
+ },
+ "matched": {
+  "all": {
+   "trades": 8625,
+   "setups_any": 130,
+   "live": {
+    "n": 8625,
+    "days": 42,
+    "avg": -0.1025,
+    "wo_best": -0.1199,
+    "wo_top2": -0.1319,
+    "best_day_share": null,
+    "day_t": -2.3083
+   },
+   "screen": {
+    "n": 8625,
+    "days": 42,
+    "avg": -0.0753,
+    "wo_best": -0.0963,
+    "wo_top2": -0.1106,
+    "best_day_share": null,
+    "day_t": -1.4361
+   },
+   "bias_live_minus_screen": -0.0272,
+   "bias_day_clustered_t": -3.52,
+   "bias_median": -0.0116,
+   "bias_setup_average": -0.0401,
+   "setups_live_below_screen": 71,
+   "trade_corr": 0.929,
+   "trade_corr_side_removed": 0.928,
+   "trade_corr_inside_setup": 0.928,
+   "same_sign": 0.94,
+   "setup_level": {
+    "setups": 96,
+    "longs": 62,
+    "corr": 0.891,
+    "lo": 0.819,
+    "hi": 0.958,
+    "corr_side_kept": 0.896,
+    "rank_corr": 0.931
+   }
+  },
+  "before_1202": {
+   "trades": 5743,
+   "setups_any": 92,
+   "live": {
+    "n": 5743,
+    "days": 30,
+    "avg": -0.134,
+    "wo_best": -0.1638,
+    "wo_top2": -0.185,
+    "best_day_share": null,
+    "day_t": -2.3848
+   },
+   "screen": {
+    "n": 5743,
+    "days": 30,
+    "avg": -0.0989,
+    "wo_best": -0.1336,
+    "wo_top2": -0.1581,
+    "best_day_share": null,
+    "day_t": -1.5583
+   },
+   "bias_live_minus_screen": -0.035,
+   "bias_day_clustered_t": -3.86,
+   "bias_median": -0.0111,
+   "bias_setup_average": -0.0413,
+   "setups_live_below_screen": 53,
+   "trade_corr": 0.922,
+   "trade_corr_side_removed": 0.923,
+   "trade_corr_inside_setup": 0.919,
+   "same_sign": 0.94,
+   "setup_level": {
+    "setups": 71,
+    "longs": 44,
+    "corr": 0.918,
+    "lo": 0.855,
+    "hi": 0.975,
+    "corr_side_kept": 0.916,
+    "rank_corr": 0.96
+   }
+  },
+  "from_1202": {
+   "trades": 2882,
+   "setups_any": 114,
+   "live": {
+    "n": 2882,
+    "days": 12,
+    "avg": -0.0399,
+    "wo_best": -0.0631,
+    "wo_top2": -0.0853,
+    "best_day_share": null,
+    "day_t": -0.2921
+   },
+   "screen": {
+    "n": 2882,
+    "days": 12,
+    "avg": -0.0283,
+    "wo_best": -0.0503,
+    "wo_top2": -0.0744,
+    "best_day_share": null,
+    "day_t": 0.0831
+   },
+   "bias_live_minus_screen": -0.0116,
+   "bias_day_clustered_t": -0.97,
+   "bias_median": -0.0124,
+   "bias_setup_average": -0.0216,
+   "setups_live_below_screen": 34,
+   "trade_corr": 0.942,
+   "trade_corr_side_removed": 0.942,
+   "trade_corr_inside_setup": 0.943,
+   "same_sign": 0.94,
+   "setup_level": {
+    "setups": 54,
+    "longs": 33,
+    "corr": 0.972,
+    "lo": 0.949,
+    "hi": 0.986,
+    "corr_side_kept": 0.965,
+    "rank_corr": 0.971
+   }
+  },
+  "long": {
+   "trades": 5612,
+   "setups_any": 79,
+   "live": {
+    "n": 5612,
+    "days": 42,
+    "avg": -0.1589,
+    "wo_best": -0.1983,
+    "wo_top2": -0.2185,
+    "best_day_share": null,
+    "day_t": -2.6554
+   },
+   "screen": {
+    "n": 5612,
+    "days": 42,
+    "avg": -0.1215,
+    "wo_best": -0.1658,
+    "wo_top2": -0.1906,
+    "best_day_share": null,
+    "day_t": -1.6678
+   },
+   "bias_live_minus_screen": -0.0375,
+   "bias_day_clustered_t": -3.13,
+   "bias_median": -0.0127,
+   "bias_setup_average": -0.0501,
+   "setups_live_below_screen": 47,
+   "trade_corr": 0.941,
+   "trade_corr_side_removed": 0.941,
+   "trade_corr_inside_setup": 0.941,
+   "same_sign": 0.941,
+   "setup_level": {
+    "setups": 62,
+    "longs": 62,
+    "corr": 0.906,
+    "lo": 0.828,
+    "hi": 0.968,
+    "corr_side_kept": 0.906,
+    "rank_corr": 0.91
+   }
+  },
+  "short": {
+   "trades": 3013,
+   "setups_any": 51,
+   "live": {
+    "n": 3013,
+    "days": 40,
+    "avg": 0.0025,
+    "wo_best": -0.0924,
+    "wo_top2": -0.1221,
+    "best_day_share": 34.9071,
+    "day_t": -0.9835
+   },
+   "screen": {
+    "n": 3013,
+    "days": 40,
+    "avg": 0.0106,
+    "wo_best": -0.0775,
+    "wo_top2": -0.1074,
+    "best_day_share": 7.714,
+    "day_t": -0.6657
+   },
+   "bias_live_minus_screen": -0.0081,
+   "bias_day_clustered_t": -0.66,
+   "bias_median": -0.0091,
+   "bias_setup_average": -0.022,
+   "setups_live_below_screen": 24,
+   "trade_corr": 0.911,
+   "trade_corr_side_removed": 0.911,
+   "trade_corr_inside_setup": 0.909,
+   "same_sign": 0.937,
+   "setup_level": {
+    "setups": 34,
+    "longs": 0,
+    "corr": 0.874,
+    "lo": 0.753,
+    "hi": 0.98,
+    "corr_side_kept": 0.874,
+    "rank_corr": 0.947
+   }
+  },
+  "same_bar": {
+   "trades": 8424,
+   "setups_any": 130,
+   "live": {
+    "n": 8424,
+    "days": 42,
+    "avg": -0.1038,
+    "wo_best": -0.1216,
+    "wo_top2": -0.134,
+    "best_day_share": null,
+    "day_t": -2.4237
+   },
+   "screen": {
+    "n": 8424,
+    "days": 42,
+    "avg": -0.0757,
+    "wo_best": -0.0972,
+    "wo_top2": -0.1119,
+    "best_day_share": null,
+    "day_t": -1.6345
+   },
+   "bias_live_minus_screen": -0.0281,
+   "bias_day_clustered_t": -3.68,
+   "bias_median": -0.0117,
+   "bias_setup_average": -0.042,
+   "setups_live_below_screen": 74,
+   "trade_corr": 0.932,
+   "trade_corr_side_removed": 0.931,
+   "trade_corr_inside_setup": 0.931,
+   "same_sign": 0.942,
+   "setup_level": {
+    "setups": 95,
+    "longs": 61,
+    "corr": 0.895,
+    "lo": 0.824,
+    "hi": 0.961,
+    "corr_side_kept": 0.899,
+    "rank_corr": 0.929
+   }
+  },
+  "other_time": {
+   "trades": 201,
+   "setups_any": 48,
+   "live": {
+    "n": 201,
+    "days": 38,
+    "avg": -0.0481,
+    "wo_best": -0.0915,
+    "wo_top2": -0.1277,
+    "best_day_share": null,
+    "day_t": -1.0315
+   },
+   "screen": {
+    "n": 201,
+    "days": 38,
+    "avg": -0.0595,
+    "wo_best": -0.1078,
+    "wo_top2": -0.1405,
+    "best_day_share": null,
+    "day_t": -0.8868
+   },
+   "bias_live_minus_screen": 0.0114,
+   "bias_day_clustered_t": 0.3,
+   "bias_median": -0.0021,
+   "bias_setup_average": 0.1329,
+   "setups_live_below_screen": 1,
+   "trade_corr": 0.812,
+   "trade_corr_side_removed": 0.806,
+   "trade_corr_inside_setup": 0.815,
+   "same_sign": 0.861,
+   "setup_level": {
+    "setups": 3
+   }
+  }
+ },
+ "entry_gap_min": {
+  "quantiles": {
+   "0.05": 0.5,
+   "0.25": 1.0,
+   "0.5": 1.5,
+   "0.75": 2.1,
+   "0.95": 3.4
+  },
+  "share_minus1_to_6": 0.977
+ },
+ "split_same_setups": {
+  "setups": 38,
+  "before": {
+   "setups": 38,
+   "longs": 21,
+   "corr": 0.971,
+   "lo": 0.943,
+   "hi": 0.986,
+   "corr_side_kept": 0.967,
+   "rank_corr": 0.958
+  },
+  "after": {
+   "setups": 38,
+   "longs": 21,
+   "corr": 0.964,
+   "lo": 0.926,
+   "hi": 0.984,
+   "corr_side_kept": 0.963,
+   "rank_corr": 0.942
+  }
+ },
+ "selection": {
+  "screen_R_taken_live": {
+   "n": 8625,
+   "days": 42,
+   "avg": -0.0753,
+   "wo_best": -0.0963,
+   "wo_top2": -0.1106,
+   "best_day_share": null,
+   "day_t": -1.4361
+  },
+  "screen_R_not_taken": {
+   "n": 12257,
+   "days": 42,
+   "avg": -0.0453,
+   "wo_best": -0.1304,
+   "wo_top2": -0.1414,
+   "best_day_share": null,
+   "day_t": -2.7155
+  },
+  "live_R_not_in_screen": {
+   "n": 3865,
+   "days": 42,
+   "avg": -0.1212,
+   "wo_best": -0.1448,
+   "wo_top2": -0.1579,
+   "best_day_share": null,
+   "day_t": -3.1361
+  },
+  "live_R_matched": {
+   "n": 8625,
+   "days": 42,
+   "avg": -0.1025,
+   "wo_best": -0.1199,
+   "wo_top2": -0.1319,
+   "best_day_share": null,
+   "day_t": -2.3083
+  }
+ },
+ "unmatched_all_v_all": {
+  "setups": 104,
+  "longs": 64,
+  "corr": 0.675,
+  "lo": 0.54,
+  "hi": 0.796,
+  "corr_side_kept": 0.681,
+  "rank_corr": 0.742
+ },
+ "valid_v_live_description": {
+  "min_15_live_trades": {
+   "logged": {
+    "setups": 110,
+    "longs": 68,
+    "corr": 0.01,
+    "lo": -0.266,
+    "hi": 0.268,
+    "corr_side_kept": 0.012,
+    "rank_corr": 0.068
+   },
+   "as_of_1007": {
+    "setups": 110,
+    "longs": 68,
+    "corr": -0.048,
+    "lo": -0.329,
+    "hi": 0.233,
+    "corr_side_kept": -0.049,
+    "rank_corr": 0.044
+   },
+   "slope": 0.04,
+   "mean_valid_logged": 0.0479,
+   "mean_live": -0.0879,
+   "setups_live_positive": 32,
+   "live_better_half": {
+    "n": 6160,
+    "days": 48,
+    "avg": -0.0847,
+    "wo_best": -0.1084,
+    "wo_top2": -0.1238,
+    "best_day_share": null,
+    "day_t": -2.2758
+   },
+   "live_other_half": {
+    "n": 8006,
+    "days": 45,
+    "avg": -0.0935,
+    "wo_best": -0.1053,
+    "wo_top2": -0.1163,
+    "best_day_share": null,
+    "day_t": -2.6339
+   }
+  },
+  "min_30_live_trades": {
+   "logged": {
+    "setups": 95,
+    "longs": 60,
+    "corr": 0.057,
+    "lo": -0.306,
+    "hi": 0.342,
+    "corr_side_kept": 0.054,
+    "rank_corr": 0.115
+   },
+   "as_of_1007": {
+    "setups": 95,
+    "longs": 60,
+    "corr": -0.006,
+    "lo": -0.362,
+    "hi": 0.293,
+    "corr_side_kept": -0.008,
+    "rank_corr": 0.062
+   },
+   "slope": 0.22,
+   "mean_valid_logged": 0.0441,
+   "mean_live": -0.0943,
+   "setups_live_positive": 27,
+   "live_better_half": {
+    "n": 6251,
+    "days": 47,
+    "avg": -0.0904,
+    "wo_best": -0.1134,
+    "wo_top2": -0.128,
+    "best_day_share": null,
+    "day_t": -2.6186
+   },
+   "live_other_half": {
+    "n": 7603,
+    "days": 45,
+    "avg": -0.091,
+    "wo_best": -0.1035,
+    "wo_top2": -0.1152,
+    "best_day_share": null,
+    "day_t": -2.8099
+   }
+  }
+ },
+ "sensitivity": {
+  "biggest_gap_trade": {
+   "setup": "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short",
+   "date": "2026-11-18",
+   "symbol": "MP",
+   "r": 16.6322,
+   "scr": 0.971809446811676
+  },
+  "without_it": {
+   "trades": 8624,
+   "live": {
+    "n": 8624,
+    "days": 42,
+    "avg": -0.1045,
+    "wo_best": -0.1219,
+    "wo_top2": -0.134,
+    "best_day_share": null,
+    "day_t": -2.3417
+   },
+   "screen": {
+    "n": 8624,
+    "days": 42,
+    "avg": -0.0755,
+    "wo_best": -0.0964,
+    "wo_top2": -0.1108,
+    "best_day_share": null,
+    "day_t": -1.4383
+   },
+   "bias_live_minus_screen": -0.029,
+   "bias_day_clustered_t": -3.81,
+   "bias_setup_average": -0.0449,
+   "trade_corr": 0.942,
+   "setup_level": {
+    "setups": 96,
+    "longs": 62,
+    "corr": 0.919,
+    "lo": 0.868,
+    "hi": 0.961,
+    "corr_side_kept": 0.922,
+    "rank_corr": 0.931
+   }
+  },
+  "clipped_3R": {
+   "trades": 8625,
+   "live": {
+    "n": 8625,
+    "days": 42,
+    "avg": -0.11,
+    "wo_best": -0.1271,
+    "wo_top2": -0.1394,
+    "best_day_share": null,
+    "day_t": -2.4806
+   },
+   "screen": {
+    "n": 8625,
+    "days": 42,
+    "avg": -0.0808,
+    "wo_best": -0.1015,
+    "wo_top2": -0.116,
+    "best_day_share": null,
+    "day_t": -1.545
+   },
+   "bias_live_minus_screen": -0.0291,
+   "bias_day_clustered_t": -3.81,
+   "bias_setup_average": -0.0439,
+   "trade_corr": 0.943,
+   "setup_level": {
+    "setups": 96,
+    "longs": 62,
+    "corr": 0.92,
+    "lo": 0.867,
+    "hi": 0.962,
+    "corr_side_kept": 0.923,
+    "rank_corr": 0.932
+   }
+  }
+ },
+ "bias_by_exit": {
+  "capped": -0.0576,
+  "open": -0.0094
+ },
+ "why_live_not_in_screen": {
+  "n": 3865,
+  "stock_day_not_in_screen_panel": 2746
+ },
+ "why_screen_not_live_from_1202_all_accounts": {
+  "accounts": [
+   "explore1",
+   "gen",
+   "graveyard",
+   "livelab",
+   "primary",
+   "testing",
+   "testing2",
+   "testingd",
+   "testinge",
+   "testingf"
+  ],
+  "screen_signals": 6871,
+  "traded": 2882,
+  "not_traded": 3989,
+  "live_signal_logged_but_skipped": 3226
+ }
+}
