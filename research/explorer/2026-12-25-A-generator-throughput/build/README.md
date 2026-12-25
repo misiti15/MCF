@@ -1,4 +1,4 @@
-Educational only - not financial advice
+Educational only — not financial advice
 # A10 panel build and spec redraw (2-year screen; scored on data to 2026-10-07 only)
 **1. PREREG premise is wrong for 13 of 22 runs.** The run notes say "valid ..2026-10-07", but that text is hard-coded. Trades / trades-per-day gives 426 sessions
 for the 9 October runs (192 in 2026 = to 10-07), 446 for 11-25, 12-02, 12-04 and 466 for 12-05 (5), 12-20, 12-21 (4). So those 13 saw 20 or 40 sessions after 10-07
@@ -33,6 +33,7 @@ warm-up after the locked gap (not proven). Use `file_tier1`, `overlap_skipped`, 
 | 2026-12-21-b2 | 20261222 | 3000 (0) | 68.8% | 100% | 7 / 13 / 13 | 1952 / 1942 | 14 / 9 | 0.80 | 12-03 |
 | 2026-12-21-b3 | 20261223 | 3000 (0) | 69.9% | 100% | 11 / 18 / 18 | 1954 / 1948 | 14 / 8 | 0.78 | 12-03 |
 | 2026-12-21-b4 | 20261224 | 3000 (0) | 69.8% | 100% | 16 / 22 / 22 | 2000 / 1997 | 24 / 14 | 0.80 | 12-03 |
-Run order: dump_panel.py, redraw.py, score.py, forward.py (env MCF_ROOT, A10_PANEL). forward.py: only `A10_FROZEN=1` reads days after 10-07; NOT run. Tested on 2026-09-01..10-07,
+Run order: dump_panel.py, redraw.py, score.py, forward.py (env MCF_ROOT, A10_PANEL). forward.py: only `A10_FROZEN=1` reads days after 10-07; run once, frozen, 2026-12-25 (`history.py forward`). Tested on 2026-09-01..10-07,
 parity with screen.evaluate on 177 specs. Output N, S (LR8), G (gross), C and CG (average stock, net and gross), specs x days in specs.parquet order; flagged days are in days.csv and must be dropped.
 C averages the whole $20M+ universe, as the generator's own control does. cache_hist and the 5-minute frames were deleted after the dump (rebuild: scratchpad build.sh).
+forward.npz: 66,508 specs x 55 days (49 clean: H1 27, H2 22). history.py -> history.npz (N, S, C; 388 days 2025-03-24..2026-10-07, no gross). `history.py check`: counts equal specs.parquet for every spec; no average R printed.
