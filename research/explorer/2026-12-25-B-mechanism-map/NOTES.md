@@ -65,3 +65,8 @@ Shorting a stock down 2%+ that climbs back over its average price (VWAP) beat lo
 - **A weak test is not a false story.** The thing we chose to measure may be a poor stand-in for the real reason.
 
 Files: PREREG.md, ADDENDUM.md, MAP.md, PROPOSALS.md, code/ (build_panel, lib, t1–t3, t6, p1 = VWAP follow-up, sk1–sk4 = skeptics), results/, charts/. The panel (7 GB) was scratch and is deleted; build_panel.py rebuilds it from the release bar packs.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B8 is done: not confirmed. B7 was marked a duplicate; its untested 10-year part is row B33.
+- No owner decisions, no testing-admission candidates, no setup changes. PROPOSALS.md has two display ideas and one backlog line.
+- New topics B34-B38 are in TOPICS.md. Commits: PREREG 8901c76c, results 84389ca3, topics 3bdf3d39.
