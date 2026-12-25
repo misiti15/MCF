@@ -139,6 +139,7 @@ and every decision the owner answers is set to `answered` with the date and the 
 | L3WB4-FLOOR | L3-gap-slope-rsi5hi-FD-WB4 (Testing B) at the floor; owner kept it 12-04 (L3-COPIES): keep or move? | Owner | 19:17 brief / Board | ~01-08 re-check | open · w/o 11-25 93 tr +11.8R; since 12-05 20 tr −1.9R |
 | FRIDAY-DATE | Friday review date while 12-25 and 01-01 are holidays (FOOTRACE-EXIT 2, GY-LIFE 1, RETIRE-R3 2 waiting) | Owner | 19:17 brief / Board | before 12-31 | open · my call: Thursday 12-31 after the close |
 | CAPSULE-STORE | FASTVAL capsule storage: monthly GitHub Release files vs git (pilot in git) | Owner | 19:17 brief / Board | any time | open · 2 of 60 sessions, ~5 MB |
+| HK-ACTIVEDAY-1224 | Active-day count (mcf/report/arena_reps.py build()) counts a day active when the setup is enabled, even if no poll reached its window (late starts 12-17/12-18 first poll 09:53-09:54; a whole-window outage would also count). Skeptic run 116 ask. Checked 12-24: no exit since 12-18 crossed 15 active days only because of those days (lowest 17 with both dropped; LUNCH/LATE movers unaffected). Fix = housekeeping: mark no-opportunity days per setup window. | Claude | nightly / skeptic | after hours, before next re-score (12-31) | open |
 ## Closed
 
 | ID | Item | Closed | Outcome |
