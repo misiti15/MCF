@@ -78,3 +78,12 @@ Best-day share is n/a throughout: every total is negative. "Gap" is measured aga
 
 Files: PREREG.md, AMENDMENTS.md (overrides it), ADDENDUM.md (overrides both), PROPOSALS.md, build/, t1_census/, t2_gates/, t2_lost/, t3_live/, skeptic/, charts/.
 The rebuilt panel (4.7 GB) was deleted; build/README.md says how to remake it.
+
+## Summary for the coordinating session (not delivered: send_message was missing and the peer message was refused)
+- **A10 = FAIL, underpowered.** No Generator stage was shown to drop good setups or to pick better ones. No owner decision needed.
+- **Pace:** seat to enough data (median 15 sessions, 21 counting unfinished setups), not the number of ideas. More specs per run adds no judged setups.
+- **Fault to fix:** 13 of 22 run files say their data ends 2026-10-07; it really ran to about 11-04 or 12-03.
+- **Record to check:** GEN-261023-06, MP short 11-18, +16.6R Live on a 1R target.
+- **PROPOSALS:** five record-keeping items, no trading change.
+- **Topics:** A10 marked done; A43-A48 added.
+- **Commits:** 396cdcc0 (claim), f68463c7 (plan frozen), 71ba71b0 (results), 6683b9cd (queue).
