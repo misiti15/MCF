@@ -78,3 +78,8 @@ Live trades 2026-10-06 to 12-23, LR8 R, no Graveyard. A Live pile here is 20 or 
 - **Earlier work:** BURST1 / BURST2, PILEUP-1130 and BREADTH-1125 asked about the setups' own trades or the close, not SPY's next hour. This answers the index part of backlog idea nightly-1209-signal-breadth-index-read.
 
 Files: PREREG.md, PROPOSALS.md, code/ (fetch, fires, stocks, lib, counts; t1-t4 = analysts, sk1-sk3 = skeptics, ref_check = referee), results/, charts/. The bars were scratch and are deleted; fetch.py and fires.py rebuild them.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B12 is done: FAIL as a trade, index question not decided. No owner decisions, no testing-admission candidates, no setup changes.
+- PROPOSALS.md has a caution for quoting 2-year-screen numbers and two backlog notes.
+- New topics B44-B48 are in TOPICS.md. Commits: plan b60a0ba3, frozen picks 713ce7b8, results 029dcf72, topics 5434e5e9.
