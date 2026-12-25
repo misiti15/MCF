@@ -71,3 +71,8 @@ Source: Backtester on 10-year index bars, LR8 costs in, 1R = the size of the spi
 - B9 was marked a duplicate, and B10 was held because it is a day-type switch (rule 26).
 
 Files: PREREG.md, PROPOSALS.md, code/ (fetch, lib, counts, t1-t4 = analysts, sk1-sk3 = skeptics, ref = referee), results/, charts/.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B11 is done: FAIL. No owner decisions, no testing-admission candidates, no setup changes.
+- PROPOSALS.md has one wording fix for B1, a note that B10 needs the owner's yes, and one record-only backlog line.
+- New topics B39-B43 are in TOPICS.md. Commits: PREREG 169ddd51, frozen picks 0b42ad65, results 0dae0acc.
