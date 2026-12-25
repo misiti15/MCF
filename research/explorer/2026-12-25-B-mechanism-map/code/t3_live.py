@@ -12,8 +12,9 @@ for rank, key, fam, K, (D, sg), *_ in SU.S:
     x = t[t.setup == TOP[rank - 1]]; assert len(x), key; one = oneday(x.r, x.date)
     row = dict(rank=rank, setup=x.setup.iloc[0], fam=fam, live_n=one["n"], live_days=one["days"], live_avg=one["avg"], live_wo_best=one["wo_best"], live_best_share=one["best_share"], live_day_t=one["day_t"]); rows.append(row)
     if rank in SU.NOT_TESTABLE: continue
+    # Live R is in stop distances, the panel in 0.25-ATR units: rescaled by STOP below (ADDENDUM 1)
     r = rule(key); s = x.symbol.map(sk); d = x.date.map(dk); q = (s * 10**6 + d * 63 + x.bar).fillna(-1).astype(np.int64).to_numpy(); j = np.clip(np.searchsorted(code, q), 0, len(code) - 1); hit = code[j] == q
-    idx = ix[j[hit]]; good = P.keep[P.day[idx]]; idx = idx[good]; R = x.r.to_numpy()[hit][good]; row["matched"] = len(idx); row["match_share"] = len(idx) / len(x)
+    idx = ix[j[hit]]; good = P.keep[P.day[idx]]; idx = idx[good]; R = x.r.to_numpy()[hit][good] * STOP[r.geom]; row["matched"] = len(idx); row["match_share"] = len(idx) / len(x)
     if len(idx) < 15: continue
     g = np.asarray(P.a[f"g_{r.side}_{r.geom}"][idx], float); cost = g - P.net(r, idx); c = P.ctrl(r)[P.slot[idx]]; y = np.clip(R + np.nan_to_num(cost), -3, 3) - c; day = P.day[idx]
     b, se, tt, n, G, bo = dose(y, rk(sg * P.val(D, idx)), controls(P, idx, c, skip=(D,)), day); reading = n >= 30 and G >= 10
@@ -21,4 +22,4 @@ for rank, key, fam, K, (D, sg), *_ in SU.S:
     if reading: Zs[rank] = W[:, bo[0]] @ bo[1] / bo[2]
 F = pd.DataFrame(rows).set_index("rank"); k = list(Zs); B = np.column_stack([Zs[i] for i in k]).mean(1); p = F.b[k].mean()
 S = dict(readings=len(k), right=int((F.b[k] > 0).sum()), pooled=float(p), se=float(B.std()), t=float(p / B.std()), p=float((1 + (B >= p).sum()) / 5001), matched=float(F.matched.sum() / F.live_n[F.matched.notna()].sum()))
-F.to_csv(OUT / "t3_live.csv"); (OUT / "t3_summary.json").write_text(json.dumps(S, indent=1)); print(F.drop(columns="setup").round(3).to_string()); print(S)
+iv = 1 / F.se[k] ** 2; S['iv_pooled'] = float((F.b[k] * iv).sum() / iv.sum()); S['median'] = float(F.b[k].median()); F.to_csv(OUT / "t3_live.csv"); (OUT / "t3_summary.json").write_text(json.dumps(S, indent=1)); print(F.drop(columns="setup").round(3).to_string()); print(S)
