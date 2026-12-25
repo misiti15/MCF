@@ -2,14 +2,14 @@
 import json, numpy as np, pandas as pd
 from lib import *
 OUT = Path(__file__).parents[1] / "results"; P = Panel(); TR = Path(__file__).parents[2] / "2026-12-24-A-seat-use/data/trades.csv.gz"
-names = {"RWN3": "NM-RWN3-ns3-spyup-early-short", "RWR4": "NM-RWR4-ns2-up3-qqqup-slopedn-short", "RWN5": "NM-RWN5-ns3-mon-weakrs-short-WB3", "HV1X": "ULT-HV1-etf-late-pop-fade-short-X", "CWT09": "CWT09-gapdn-vwaploss-g10-short", "ST3": "ST3-rsi5up-short-pm-t1s1-FD", "RW5": "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD"}
+TOP = json.load(open(Path(__file__).parents[4] / "docs/live/c20.json"))["top_c20"]; assert len(TOP) == 30   # exact ids, rank order
 t = pd.read_csv(TR); t = t[t.date <= "2026-12-23"]; t["k"] = t.setup + "|" + t.symbol + "|" + t.entry_time.str[:16]; t = t.drop_duplicates("k")
 e = pd.to_datetime(t.entry_time); m = e.dt.hour * 60 + e.dt.minute; t["bar"] = (m // 5 * 5 - 590) // 5
 dk = {d: i for i, d in enumerate(P.days)}; sk = {s: i for i, s in enumerate(P.syms)}; lk = np.array([d >= "2026-10-06" for d in P.days])[P.day]; ix = np.flatnonzero(lk)
 code = P.sym[ix].astype(np.int64) * 10**6 + P.slot[ix]; o = np.argsort(code); code, ix = code[o], ix[o]
 rows, Zs, days_all = [], {}, []; rng = np.random.default_rng(20261227); W = rng.choice([-1., 1.], (5000, P.n_days))
 for rank, key, fam, K, (D, sg), *_ in SU.S:
-    x = t[t.setup.str.startswith(names.get(key, key + "-"))]; assert x.setup.nunique() == 1, (key, x.setup.unique()); one = oneday(x.r, x.date)
+    x = t[t.setup == TOP[rank - 1]]; assert len(x), key; one = oneday(x.r, x.date)
     row = dict(rank=rank, setup=x.setup.iloc[0], fam=fam, live_n=one["n"], live_days=one["days"], live_avg=one["avg"], live_wo_best=one["wo_best"], live_best_share=one["best_share"], live_day_t=one["day_t"]); rows.append(row)
     if rank in SU.NOT_TESTABLE: continue
     r = rule(key); s = x.symbol.map(sk); d = x.date.map(dk); q = (s * 10**6 + d * 63 + x.bar).fillna(-1).astype(np.int64).to_numpy(); j = np.clip(np.searchsorted(code, q), 0, len(code) - 1); hit = code[j] == q
