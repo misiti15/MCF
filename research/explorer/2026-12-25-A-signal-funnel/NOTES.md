@@ -71,3 +71,12 @@ Only signals that no later rule was known to stop. One value per stock and day, 
 
 ## Files
 PREREG.md, AMENDMENTS.md, build (opps.csv.gz), t1_funnel, t2_yardstick, t3_score, t4_mask, t5_context, verify_*, skeptic, charts/, PROPOSALS.md.
+
+## Summary for the coordinating session (not delivered: send_message was missing and the peer message was refused)
+- **A9 = FAIL.** No entry rule was shown to block money-making signals. No owner decision needed.
+- **Live counts:** 19,073 signals, 6,749 trades (35.4%). First stop: daily loss stop 17%, no borrow 14%, cost filter 14%, spread over 30 bps 10%.
+- **Yardstick, average per blocked signal:** spread against stop -0.30R (solid), spread over 30 bps -0.17R (fragile), cost filter -0.08R and daily stop
+  -0.06R (could not tell). Signals we took: -0.05R.
+- **PROPOSALS:** no rule change; one optional wording fix for the Mon/Thu audit.
+- **Topics:** A9 marked done; A39-A42 added.
+- **Commits:** 8bca3542 (claim), 981f9b785 (pre-registration), ae983e15c (results).
