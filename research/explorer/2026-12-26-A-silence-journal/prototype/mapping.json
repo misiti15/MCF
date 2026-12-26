@@ -1,0 +1,20 @@
+{
+ "note": "Frozen mapping, AMENDMENTS 15. A11 class number -> silence-journal reason number(s) that agree. Educational only - not financial advice.",
+ "reasons": {"1": "NOT LOADED", "2": "WINDOW NEVER OPEN", "3": "SETUP ERROR", "4": "ROW LOST", "5": "LOST TRIGGER", "6": "SIGNAL UNUSABLE", "7": "ARMED, NOT CROSSED", "8": "NOT WATCHED", "9": "INPUT MISSING", "10": "NO ELIGIBLE NAME", "11": "LOOKED, NO TRIGGER", "12": "UNKNOWN"},
+ "a11_to_reason": {
+  "0 WINDOW NEVER OPEN": {"agree": [2]},
+  "1 MISSED": {"agree": [5]},
+  "2 GATE OFF": {"agree": [11], "agree_if_no_lost_or_born_later_row_for_the_seat": [8, 10]},
+  "3 NEVER TOGETHER": {"agree": [11], "agree_if_no_lost_or_born_later_row_for_the_seat": [8, 10]},
+  "4 PATTERN ABSENT": {"agree": [11], "agree_if_no_lost_or_born_later_row_for_the_seat": [8, 10]},
+  "5 NOT TESTED": {"agree": null, "scored": false},
+  "IDX dip not deep enough": {"agree": [11], "agree_if_window_closed_before_first_poll": [8]}
+ },
+ "never_agree": [1, 3, 4, 6, 7, 9, 12],
+ "a11_cause_to_cause": {
+  "before first poll": "before first poll",
+  "thin minute": "thin minute",
+  "no poll / no poll on last minute": "no poll",
+  "late bar / name late": "missing or late bar"
+ }
+}

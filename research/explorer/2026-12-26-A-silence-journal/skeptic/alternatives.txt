@@ -1,0 +1,16 @@
+['setup', 'symbol', 'bar', 'first_poll', 'last_poll', 'times', 'ever_fresh']                                                                      setup symbol    bar first_poll last_poll  times  ever_fresh
+0                      RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230    RPM  09:54   09:55:13  12:30:11     24           1
+1                                   ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD     MP  10:14   10:15:11  15:00:14     58           1
+2  GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short    CCK  10:15   10:17:06  11:00:14     10           1
+always 'no trigger'                                                    right 119/141 = 84.4%   missed days 0/8   half-day 0/14   plain 119/119
+calendar + always 'no trigger'                                         right 133/141 = 94.3%   missed days 0/8   half-day 14/14   plain 119/119
+nightly offline recompute (truth list) + calendar                      right 141/141 = 100.0%   missed days 8/8   half-day 14/14   plain 119/119
+prototype, first score                                                 right 124/141 = 87.9%   missed days 8/8   half-day 0/14   plain 116/119
+prototype, rig repaired                                                right 138/141 = 97.9%   missed days 8/8   half-day 14/14   plain 116/119
+---- one log line at the old-bar drop (generated.csv.gz of the UNPATCHED runs, ever_fresh = 0)
+one log line + calendar                                                right 140/141 = 99.3%   missed days 7/8   half-day 14/14   plain 119/119
+one line vs truth: found 64 of 68 false 0
+not found [('explore1', '2026-12-04', 'BEG-GNG-gap-and-go-long', 'ATRC', '10:30'), ('explore1', '2026-12-14', 'BEG-GNG-gap-and-go-long', 'LNC', '09:50'), ('explore1', '2026-12-14', 'BEG-GNG-gap-and-go-long', 'SKYD', '09:51'), ('testing', '2026-12-08', 'GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long', 'DIHP', '10:30')]
+     account        date                     seat       a11  one
+10  explore1  2026-12-04  BEG-GNG-gap-and-go-long  1 MISSED   11
+A11 missed name+bar found by one line: [('testingf', '2026-12-03', 'CLSK', '09:59', False, False), ('explore1', '2026-12-04', 'IREX', '13:30', True, True), ('explore1', '2026-12-04', 'ATRC', '10:30', False, True), ('testinge', '2026-12-09', 'AMP', '14:45', True, True), ('testing', '2026-12-10', 'LIND', '10:15', True, True), ('testing2', '2026-12-11', 'HNGE', '14:45', True, True), ('testingd', '2026-12-18', 'BRVE', '13:06', True, True), ('testingd', '2026-12-18', 'BURL', '10:00', True, True)]

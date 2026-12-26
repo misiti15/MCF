@@ -1,0 +1,1220 @@
+diff --git a/mcf/cli.py b/mcf/cli.py
+--- a/mcf/cli.py
++++ b/mcf/cli.py
+@@ -193,6 +193,7 @@
+             paths.append("polls")   # live.log_poll_inputs: new gzip chunks only (each chunk is written once)
+         if runner.quote_log_dir:
+             paths.append("quotes")  # recorded decision quotes (owner 2026-11-17): new gzip chunks only
++        paths.append("silence")     # silence journal: new gzip chunks only
+         pub.push(paths, f"status {st['asof_et']} ({st['phase']})")
+ 
+     eb = None
+@@ -217,6 +218,8 @@
+         runner.poll_log_dir = os.path.join(args.state_dir, "polls")
+     if cfg.get("live", {}).get("log_quotes", True):
+         runner.quote_log_dir = os.path.join(args.state_dir, "quotes")
++    if runner.silence is not None:
++        runner.silence.dir = os.path.join(args.state_dir, "silence")
+     runner.flatten_only = flatten_only(now)   # HK-FLAT-1113b: 15:50-16:05 ET start: no entries, closing flatten only
+     if runner.flatten_only:
+         print(f"{slot}: started {now:%H:%M} ET (15:50 or later): no new entries, closing flatten only")
+@@ -224,8 +227,12 @@
+     if eb is not None:
+         runner.health.update(earnings_excluded=len(eb["symbols"]), earnings_source=eb["source"],
+                              earnings_complete=eb["complete"])
+-    runner.run(until=until)
+-    paths = ["status.json", "journal.db", "universe.csv", "setups", "earnings", "polls", "quotes", "adopted"]
++    try:
++        runner.run(until=until)
++    except Exception:
++        pub.push(["silence"], f"silence journal: job ended by an error {now.date()}")
++        raise
++    paths = ["silence", "status.json", "journal.db", "universe.csv", "setups", "earnings", "polls", "quotes", "adopted"]
+     end = pd.Timestamp.now(tz=NY)
+     if runner.session_done or end.time() >= pd.Timestamp(cfg["session"]["flatten_by"]).time():   # LR1: half days
+         from .report.daily_review import write_review
+@@ -235,6 +242,9 @@
+         print(md.read_text())
+         paths.append("reviews")
+     pub.push(paths, f"{slot} done {now.date()}")
++    if runner.session_done:                  # after the flatten, the reconcile and the last journal push
++        runner._sil("finish")
++        pub.push(["silence"], f"silence journal {now.date()}")
+ 
+ 
+ def cmd_discover(args, cfg):
+diff --git a/mcf/execution/runner.py b/mcf/execution/runner.py
+--- a/mcf/execution/runner.py
++++ b/mcf/execution/runner.py
+@@ -279,11 +279,32 @@
+             self.shadow = make_shadow(self)
+         except Exception as e:   # never fatal: the live runner trades exactly as before without it
+             print(f"shadow mode off: {type(e).__name__}: {e}")
++        # Silence journal (mcf/execution/silence.py): notes why a seat had no signals row. Never read by trading; _sil guards.
++        self.silence = None
++        try:
++            from .silence import Silence
++
++            self.silence = Silence(self, cfg, strategies)
++        except Exception as e:
++            print(f"silence journal off: {type(e).__name__}: {e}")
++
++    def _sil(self, what: str, *a, **k):
++        """Call the silence journal; its first error is printed, switches it off for the day and never reaches trading."""
++        s = self.silence
++        if s is None or (s.broken and what != "finish"):
++            return None
++        try:
++            return getattr(s, what)(*a, **k)
++        except Exception as e:
++            if not s.broken:
++                print(f"silence journal failed in {what}: {type(e).__name__}: {str(e)[:160]} (no effect on trading)")
++            s.broken = s.broken or f"{what}: {type(e).__name__}: {str(e)[:160]}"
+ 
+     # ---------------------------------------------------------------- state
+     def restore(self, today):
+         """Rebuild per-day state after a restart (second CI job, crash)."""
+         self.today = today
++        self._sil("restore", today)
+         self._burst = {}                              # BRAKE-BURST window rebuilt from today's journaled entries below
+         sig = self.journal.signals(self.run_id, str(today))
+         for r in sig.itertuples():
+@@ -790,6 +811,7 @@
+                 return self._client().get_stock_bars(req).df
+             except Exception as e:  # one failed batch must not stop the session
+                 print(f"fetch error batch {i}: {e}")
++                self._sil("batch_failed", start, now, self.watchlist[i:i + batch])
+                 return pd.DataFrame()
+ 
+         from concurrent.futures import ThreadPoolExecutor
+@@ -1360,6 +1382,7 @@
+             self._shock_poll(now, stale)              # SHOCK-V (off by default): entries off + alert, never a flatten
+         if self.poll_log_dir:
+             self._log_poll(now, bars, stale)
++        self._sil("poll", now, bars, stale)
+         self._escalate(now, stale)
+         if stale:
+             return                                    # stale data: no new entries (signals would use old bars)
+@@ -1403,6 +1426,7 @@
+                             self._enter(sig, px, key, ctx, now)
+                         break
+                     if sig.entry_type == "market" and sig.bar_index != last:
++                        self._sil("old_bar", key, sig, ctx)
+                         continue
+                     if self.same_setup_reentry and self._handled(key, sig, ctx, now):
+                         continue   # this bar already handled, or not later than the setup's last entry here
+@@ -1412,6 +1436,7 @@
+                         seg = ctx.bars.iloc[sig.bar_index + 1:]
+                         crossed = (seg["high"] >= sig.entry_price) if sig.side == 1 else (seg["low"] <= sig.entry_price)
+                         if not crossed.any():
++                            self._sil("not_crossed", key, sig, ctx)
+                             continue
+                         first = int(np.argmax(crossed.to_numpy()))
+                         if first < len(seg) - 1:
+@@ -1507,12 +1532,15 @@
+         records it as evaluated now. Setups without decision_bucket (non-lab) are never held back."""
+         db = getattr(strat, "decision_bucket", None)
+         if db is None:
++            self._sil("asked", key)
+             return False
+         b = db(ctx)
+         if b is None:
+             return False
+         cur = self.lab_bucket.get(key[0])
+         if cur is None or cur[0] != b:
++            if cur is not None:
++                self._sil("looked", key[0], cur)
+             cur = self.lab_bucket[key[0]] = (b, set())
+         if key[1] in cur[1]:
+             return True
+@@ -1539,6 +1567,7 @@
+         return (*key, m) in self.moments or (key in self.last_entry and m <= self.last_entry[key])
+ 
+     def _mark(self, key, sig, ctx, now):
++        self._sil("passed_on", key, sig, ctx)
+         self.seen.add(key)
+         if self.same_setup_reentry:
+             self.moments.add((*key, self._moment(sig, ctx, now)))
+@@ -2005,7 +2034,11 @@
+                 self._sleep(20)  # let the closing market orders fill before reconciling
+                 break
+             self._kill_check(now)
+-            self.step(now)
++            try:
++                self.step(now)
++            except Exception as e:
++                self._sil("error", e, now)
++                raise                                 # as before: the exception ends the job
+             self._sync_open()
+             self._check_positions(now)
+             if last_status is None or now - last_status >= pd.Timedelta(minutes=self.live.get("status_every_min", 2)):
+@@ -2623,6 +2656,7 @@
+     def write_status(self, now, phase):
+         self.flush_poll_log(now, force=phase in ("closed", "handover"))
+         self.flush_quote_log(now, force=phase in ("closed", "handover"))
++        self._sil("flush", now, phase)
+         rs = self.risk.state      # visibility only (status health): the day's latches and counters a successor restores
+         self.health["risk_state"] = {"halted": bool(rs.halted), "setup_stopped": sorted(rs.setup_stopped),
+                                      "trades_today": int(rs.trades_today), "realized_r": round(float(rs.realized_r), 3),
+diff --git a/mcf/execution/silence.py b/mcf/execution/silence.py
+new file mode 100644
+--- /dev/null
++++ b/mcf/execution/silence.py
+@@ -0,0 +1,1033 @@
++"""Silence journal: one reason a day for every seat that wrote no signals row (design prototype, topic A12).
++
++While trading it only takes notes, through PaperRunner._sil (which swallows and prints any error of this file once):
++which seats looked at which name and 5-minute bucket (a bitmap), when polls ran and whether entries were on, signals on an
++old bar, stop entries that were drawn but not crossed, signals that were passed on for an entry, unusable stops, errors.
++The notes are saved in small steps next to the poll log and merged after a restart. After the closing flatten and the
++last journal push, finish() goes once over the bars the runner held (sweep): it asks the real setup code for the triggers
++of every bucket no poll decided, and writes <dir>/<day>.json.gz: a head line, one line per seat, all lost triggers.
++Nothing here is read by any trading decision. Counts are triggers, never lost R. Educational only - not financial advice."""
++
++from __future__ import annotations
++
++import copy
++import dataclasses
++import glob
++import gzip
++import json
++import lzma
++import os
++import re
++import time
++from collections import Counter
++
++import numpy as np
++import pandas as pd
++
++NY = "America/New_York"
++_MIN = 60_000_000_000
++OPEN = 570                       # 09:30 in minutes of the day; every minute below counts from here
++NB = 78                          # 5-minute buckets 09:30..15:55
++REASONS = {1: "NOT LOADED", 2: "WINDOW NEVER OPEN", 3: "SETUP ERROR", 4: "ROW LOST", 5: "LOST TRIGGER", 6: "SIGNAL UNUSABLE",
++           7: "ARMED, NOT CROSSED", 8: "NOT WATCHED", 9: "INPUT MISSING", 10: "NO ELIGIBLE NAME", 11: "LOOKED, NO TRIGGER",
++           12: "UNKNOWN"}
++OFF = {"s": "entries off: stale", "k": "entries off: kill switch", "f": "entries off: flatten only", "x": "setup error"}
++CAUSES = ["looked", "before first poll", *OFF.values(), "no poll", "thin minute", "missing or late bar", "born later", "record gap",
++          "not asked"]
++CI = {c: i for i, c in enumerate(CAUSES)}
++CH = 47                          # first character used for a pattern id in the saved strings ('.' = not looked at)
++NEVER = 99_999
++XZ = [{"id": lzma.FILTER_LZMA2, "preset": 9, "lc": 0, "lp": 0, "pb": 0}]       # notes: ~15% smaller than gzip
++
++
++def _by_looks(seen):
++    """Names by how often they were looked at so far: both sides of a save know it, and it makes the bitmaps pack well."""
++    return np.argsort(-seen.sum(axis=1), kind="stable")
++
++
++def _band(adv) -> int:
++    return int(2 * np.log2(adv)) if adv == adv and adv > 0 else 0
++
++
++def _hm(m) -> str:
++    m = int(m) + OPEN
++    return f"{m // 60:02d}:{m % 60:02d}"
++
++
++def _m(hhmm) -> int:
++    """950 / '09:50' / 09:50 read by YAML as 590 / datetime.time -> minutes after 09:30."""
++    if hasattr(hhmm, "hour"):
++        return hhmm.hour * 60 + hhmm.minute - OPEN
++    x = str(hhmm)
++    if ":" in x:
++        a, b = x.split(":")[:2]
++        return int(a) * 60 + int(b) - OPEN
++    return int(x) // 100 * 60 + int(x) % 100 - OPEN
++
++
++def _enc(ids, top: int):
++    """Small pattern ids of all names -> one character per name (list of ints when there are too many patterns)."""
++    return "".join("." if x == 0 else chr(CH + x) for x in ids) if top < 78 else [int(x) for x in ids]
++
++
++def _dec(s):
++    return np.array([0 if c == "." else ord(c) - CH for c in s] if isinstance(s, str) else s, dtype=np.int64)
++
++
++class Silence:
++    def __init__(self, runner, cfg: dict, strategies: list):
++        from ..strategies import setups as S
++
++        self.r, self.dir, self.day = runner, None, None
++        self.account = cfg.get("account_name")
++        self.broken = self.save_error = None
++        self.lines: list[dict] = []
++        built = {s.name for s in strategies}
++        fail = dict(S.LOAD_FAILURES)
++        self.seats = [n for n, p in (cfg.get("strategies") or {}).items() if (p or {}).get("enabled", True)]
++        self.seats += [s.name for s in strategies if s.name not in set(self.seats)]
++        self.six = {n: i for i, n in enumerate(self.seats)}
++        self.not_loaded = {n: fail.get(n) or f"unknown class: {((cfg['strategies'].get(n) or {}).get('class') or n)}"
++                           for n in self.seats if n not in built}
++        pr = runner.priors
++        self.names = sorted(pr, key=lambda s: (-_band(pr[s].adv), s))      # busiest first: the saved bitmaps pack well
++        self.ix = {s: i for i, s in enumerate(self.names)}
++        self.ctx_syms = sorted(set().union(*({c for c in self._needs(s)} for s in strategies)) if strategies else [])
++        self.pats: list[int] = [0]                   # pattern id -> bitmask of seats
++        self._pid: dict = {0: 0}
++        self._fz: dict = {}
++        self.E = np.zeros((len(self.names), NB), dtype=np.uint16)     # name x bucket -> pattern id of the seats that looked
++        self._q: list = []
++        self._dirty: set = set()
++        self._cls = [0] * len(self.names)            # name -> every seat that looked at it today (bitmask)
++        self.polls: list = []                        # [minute the poll could see up to (exclusive), HHMMSS, state, {late index symbol: its last bar}]
++        self.coded = {s.name: m for s in strategies if (m := None if hasattr(s, "decision_bucket") else coded_minutes(s))}
++        self.cev: dict[str, dict[str, int]] = {}     # coded seat -> name -> bitmap of polls in which it was asked
++        self.old: set = set()                        # (seat, name, minute) signal on a bar that was not the latest
++        self.armed: set = set()                      # (seat, name, minute) stop entry drawn, not crossed so far / order life over
++        self.passed: set = set()                     # (seat, name, minute) signal passed every silent `continue`
++        self.unus: set = set()                       # (seat, name, bucket) trigger with an unusable stop / target
++        self.batches: list = []                      # failed fetch batches [first minute asked, minute of the poll, names]
++        self.errors: list = []                       # [seat or None, name, HHMMSS, text]
++        self.jobs: list = []                         # [first poll, last saved poll, how it ended]
++        self._n0 = 0                                 # polls already saved
++        self._new_job = True                         # the first file of a job carries the list of names
++        self._sent = {k: set() for k in ("old", "armed", "passed", "unus")}
++        self._sentl = {"batches": 0, "errors": 0}
++        self._t_flush = None
++        self.sweep_s = None
++
++    @staticmethod
++    def _needs(st) -> set:
++        """Symbols this setup reads besides the traded name."""
++        out = set(getattr(st, "context_symbols", None) or ())
++        if (getattr(st, "params", None) or {}).get("signal_symbol"):
++            out.add(st.params["signal_symbol"])
++        return out
++
++    # ---------------------------------------------------------------- notes taken while trading
++    def poll(self, now, bars, stale):
++        r = self.r
++        state = "s" if stale else "k" if r.kill is not None else "f" if r.flatten_only else "o"
++        if self.day is None:
++            self.day = str(now.date())
++        o = pd.Timestamp(f"{self.day} 09:30", tz=NY).value // _MIN
++        ix = {}
++        for s in self.ctx_syms:
++            b = bars.get(s)
++            m = int(b.index[-1].value // _MIN - o) if b is not None and len(b) else -1
++            if m != now.value // _MIN - o - 1:       # only when the index bar was late or absent
++                ix[s] = m
++        self.polls.append([int(now.value // _MIN - o), f"{now:%H%M%S}", state, ix])
++
++    def looked(self, sym, cur):
++        """The runner is about to replace this name's bucket record: keep it (cur = its (bucket, set of seats))."""
++        self._q.append((sym, cur[0], cur[1]))
++
++    def asked(self, key):
++        w = self.coded.get(key[1])
++        if w is None or not w[0] < self.polls[-1][0] <= w[-1] + 15:
++            return                                   # far from the bars it can trigger on
++        d = self.cev.get(key[1])
++        if d is None:
++            d = self.cev[key[1]] = {}
++        d[key[0]] = d.get(key[0], 0) | (1 << (len(self.polls) - 1))
++
++    def _bar(self, ctx, i) -> int:
++        return int(ctx.bars.index[i].value // _MIN - pd.Timestamp(f"{ctx.date} 09:30", tz=NY).value // _MIN)
++
++    def old_bar(self, key, sig, ctx):
++        self.old.add((key[1], key[0], self._bar(ctx, sig.bar_index)))
++
++    def not_crossed(self, key, sig, ctx):
++        self.armed.add((key[1], key[0], self._bar(ctx, sig.bar_index)))
++
++    def passed_on(self, key, sig, ctx):
++        self.passed.add((key[1], key[0], self._bar(ctx, sig.bar_index)))
++
++    def batch_failed(self, start, now, names):
++        o = pd.Timestamp(f"{now.date()} 09:30", tz=NY).value // _MIN
++        self.batches.append([int(pd.Timestamp(start).value // _MIN - o), int(now.value // _MIN - o), list(names)])
++
++    def error(self, e, now):
++        """An exception is about to end the job: which seat was it in? (Read from the traceback; it keeps rising.)"""
++        seat = name = None
++        tb, frames = e.__traceback__, []
++        while tb is not None:
++            frames.append((tb.tb_frame.f_code.co_name, tb.tb_frame))
++            tb = tb.tb_next
++        for i, (fn, fr) in enumerate(frames[:-1]):
++            if fn in ("_step", "_bt_precount") and frames[i + 1][0] in ("eligible", "signals", "_signals_of", "trades_symbol",
++                                                                        "_bucket_done", "_bucket_seen", "_tap"):
++                st, c = fr.f_locals.get("strat"), fr.f_locals.get("ctx")
++                seat, name = getattr(st, "name", None), getattr(c, "symbol", None)
++        if self.polls and self.polls[-1][1] == f"{now:%H%M%S}":      # else it broke before the bars were in: no poll
++            self.polls[-1][2] = "x"
++        self.errors.append([seat, name, f"{now:%H%M%S}", f"{type(e).__name__}: {str(e)[:120]}"])
++        self._save(now, "error")
++
++    # ---------------------------------------------------------------- compact form
++    def _pat(self, seats) -> int:
++        fz = frozenset(seats)
++        p = self._fz.get(fz)
++        if p is None:
++            p = self._fz[fz] = self._patm(sum(1 << self.six[s] for s in fz if s in self.six))
++        return p
++
++    def _patm(self, m: int) -> int:
++        p = self._pid.get(m)
++        if p is None:
++            p = self._pid[m] = len(self.pats)
++            self.pats.append(m)
++        return p
++
++    def _put(self, i, k, p):
++        self._cls[i] |= self.pats[p]
++        q = int(self.E[i, k])
++        if q != p:
++            self.E[i, k] = p if q == 0 else self._patm(self.pats[q] | self.pats[p])
++            self._dirty.add(k)
++
++    def _drain(self):
++        q, self._q = self._q, []
++        for sym, cur in [*((s, (b, x)) for s, b, x in q), *self.r.lab_bucket.items()]:
++            i, k = self.ix.get(sym), (cur[0].hour * 60 + cur[0].minute - OPEN) // 5
++            if i is not None and 0 <= k < NB:
++                self._put(i, k, self._pat(cur[1]))
++        for st in self.r.strategies:
++            for sym, k in list(getattr(st, "unusable", ())):
++                self.unus.add((st.name, sym, k))
++
++    def flush(self, now, phase):
++        """Called with every status: save the notes every poll_log_flush_min minutes, and at hand-over / close."""
++        if phase in ("handover", "closed"):
++            return self._save(now, phase)
++        if self._t_flush is None:
++            self._t_flush = now
++        elif (now - self._t_flush).total_seconds() >= self.r.poll_log_flush_min * 60:
++            return self._save(now, None)
++
++    def _save(self, now, end):
++        try:
++            return self._save_notes(now, end)
++        except OSError as e:                 # disk trouble: the notes stay in memory, only a restart would lose them
++            if not self.save_error:
++                print(f"silence journal: notes not saved ({type(e).__name__}: {str(e)[:120]})")
++            self.save_error = f"{type(e).__name__}: {str(e)[:120]}"
++
++    def _save_notes(self, now, end):
++        self._t_flush = now
++        self._drain()
++        if not self.dir or self.day is None or (not self.polls[self._n0:] and end is None):
++            return None
++        rec = {"polls": [[p[1], *([p[2], p[3]] if p[2] != "o" or p[3] else [])] for p in self.polls[self._n0:]], "end": end}
++        used = np.flatnonzero(self.E.any(axis=1))
++        used = np.union1d(used, [self.ix[s] for d in self.cev.values() for s in d if s in self.ix]).astype(int)
++        base = [] if self._new_job else self._used
++        order = np.array([*base, *np.setdiff1d(used, base)], dtype=int)
++        rec["names"] = " ".join(self.names[i] for i in order[len(base):])
++        if self._new_job:
++            rec["seats"], self._sentE, self._senttxt = self.seats, np.zeros_like(self.E), {}
++        memo = {**self._senttxt}
++        cls = [self._cls[i] for i in order]
++        was = memo.get("", [])
++        diff = [[j, format(m, "x")] for j, m in enumerate(cls) if j >= len(was) or was[j] != m]
++        if len(diff) > 100:                          # many changed (a window opened): one character per name
++            pid: dict = {}
++            txt = _enc([pid.setdefault(m, len(pid) + 1) for m in cls], len(pid) + 1)
++            rec["cls"] = [[format(m, "x") for m in pid], txt]
++        elif diff:
++            rec["cls+"] = diff
++        memo[""] = cls
++        cols = {}
++        rank = _by_looks(self._sentE[order] != 0)
++        for k in sorted(self._dirty):
++            e = self.E[order, k]
++            new = np.flatnonzero(e != self._sentE[order, k])
++            if len(new):
++                n: dict = {}                         # seats that looked at most of "their" names in this bucket
++                for (c, x), v in Counter((cls[j], self.pats[e[j]]) for j in new).items():
++                    for q in range(len(self.seats)):
++                        if c >> q & 1:
++                            n[q] = n.get(q, 0) + (v if x >> q & 1 else -v)
++                op = sum(1 << q for q, v in n.items() if v > 0)
++                odd = [[int(j), format(self.pats[e[j]], "x")] for j in new if self.pats[e[j]] != cls[j] & op]
++                bm = np.zeros(len(order), dtype=bool)
++                bm[new] = True
++                cols[str(k)] = [format(op, "x"), new.tolist() if len(new) < 30 else np.packbits(bm[rank]).tobytes().hex(), odd]
++        rec["cols"] = cols
++        cod = {}
++        mask = ((1 << len(self.polls)) - 1) >> self._n0
++        for seat, d in self.cev.items():
++            pid = {0: 0}
++            txt = _enc([pid.setdefault((d.get(self.names[i], 0) >> self._n0) & mask, len(pid)) for i in order], len(pid) + 1)
++            if len(pid) > 1:
++                cod[seat] = [[format(b, "x") for b in list(pid)[1:]], None if memo.get(seat) == txt else txt]
++                memo[seat] = txt
++        rec["coded"] = cod
++        for k, sent in self._sent.items():
++            cur = getattr(self, k)
++            rec[k] = [[self.six[a], b, m] for a, b, m in sorted(cur - sent - (self.passed if k == "old" else set()))]
++        for k, n in self._sentl.items():
++            rec[k] = getattr(self, k)[n:]
++        rec = {k: v for k, v in rec.items() if v or k == "polls"}
++        d = os.path.join(self.dir, self.day)
++        os.makedirs(d, exist_ok=True)
++        p, j = os.path.join(d, f"{now:%H%M%S}.json.xz"), 1
++        while os.path.exists(p):
++            p, j = os.path.join(d, f"{now:%H%M%S}-{j}.json.xz"), j + 1
++        self._write(p, json.dumps(rec, separators=(",", ":")))
++        self._n0, self._dirty, self._new_job = len(self.polls), set(), False      # only once the file is really there
++        self._used, self._sentE, self._senttxt = order, self.E.copy(), memo
++        self._sent = {k: set(getattr(self, k)) for k in self._sent}
++        self._sentl = {k: len(getattr(self, k)) for k in self._sentl}
++        return p
++
++    @staticmethod
++    def _write(p, text):
++        with open(p + ".tmp", "wb") as f:                            # no clock in the file: same day, same bytes
++            f.write(gzip.compress(text.encode(), 9, mtime=0) if p.endswith(".gz")
++                    else lzma.compress(text.encode(), lzma.FORMAT_RAW, filters=XZ))
++        os.replace(p + ".tmp", p)
++
++    def restore(self, today):
++        """A second job of the day: merge what the earlier jobs saved."""
++        self.day = str(today)
++        if not self.dir:
++            return
++        names, six, cls, memo = [], [], [], {}
++        for p in sorted(glob.glob(os.path.join(self.dir, self.day, "*.json.xz"))):
++            with open(p, "rb") as f:
++                rec = json.loads(lzma.decompress(f.read(), lzma.FORMAT_RAW, filters=XZ))
++            if "seats" in rec:                       # first file of a job
++                self.jobs.append([rec["polls"][0][0] if rec["polls"] else None, None, None])
++                seen = np.zeros((0, NB), dtype=bool)
++                seats = rec["seats"]
++                names, cls, memo, six = [], [], {}, [self.six.get(s) for s in rec["seats"]]
++            names += rec.get("names", "").split()
++
++            def bits(h):
++                m = int(h, 16)
++                return sum(1 << j for i, j in enumerate(six) if j is not None and m >> i & 1)
++
++            if "cls" in rec:
++                m = [0, *map(bits, rec["cls"][0])]
++                cls = [m[x] for x in _dec(rec["cls"][1])]
++            for j, h in rec.get("cls+", ()):
++                cls += [0] * (j + 1 - len(cls))
++                cls[j] = bits(h)
++            seen = np.vstack([seen, np.zeros((len(names) - len(seen), NB), dtype=bool)])
++            rank = _by_looks(seen)
++            for k, (op, bm, odd) in rec.get("cols", {}).items():
++                op, odd = bits(op), {j: bits(h) for j, h in odd}
++                if isinstance(bm, str):
++                    bm = np.sort(rank[np.flatnonzero(np.unpackbits(np.frombuffer(bytes.fromhex(bm), np.uint8)))])
++                seen[bm, int(k)] = True
++                for j in bm:
++                    i = self.ix.get(names[j])
++                    if i is not None:
++                        self._put(i, int(k), self._patm(odd.get(j, cls[j] & op)))
++            n = len(self.polls)
++            self.polls += [[_hms(p[0]), p[0], *(p[1:] or ["o", {}])] for p in rec["polls"]]
++            for seat, (pats, s) in rec.get("coded", {}).items():
++                memo[seat] = s = memo[seat] if s is None else s
++                d = self.cev.setdefault(seat, {})
++                for i, x in enumerate(_dec(s)):
++                    if x:
++                        d[names[i]] = d.get(names[i], 0) | int(pats[x - 1], 16) << n
++            for k in self._sent:
++                getattr(self, k).update((seats[a], b, m) for a, b, m in rec.get(k, ()))
++            for k in self._sentl:
++                getattr(self, k).extend(rec.get(k, ()))
++            if rec["polls"]:
++                self.jobs[-1][1] = rec["polls"][-1][0]
++            self.jobs[-1][2] = rec.get("end")
++        self._n0, self._dirty, self._new_job = len(self.polls), set(), True
++        self._n_restored = len(self.polls)
++        self._sent = {k: set(getattr(self, k)) for k in self._sent}
++        self._sentl = {k: len(getattr(self, k)) for k in self._sentl}
++
++    # ---------------------------------------------------------------- end of the day
++    def finish(self, workers: int | None = None, reuse: bool = False, budget_s: float = 240.0):
++        """After the closing flatten and the last journal push. workers: forked helpers for the sweep (0 = in this process);
++        reuse: keep the process's frame / mask caches (Session replay only; Live always recomputes). Returns the path."""
++        t0 = time.perf_counter()
++        try:
++            if self.broken:
++                raise RuntimeError(self.broken)
++            if self._n0 < len(self.polls):
++                self._save(pd.Timestamp(f"{self.day} {self.polls[-1][1]}", tz=NY), "closed" if self.r.session_done else "error")
++            self.lines = _Close(self, workers, reuse, budget_s).run()
++        except Exception as e:               # no half truths: every seat UNKNOWN, with the error
++            if not self.broken:
++                print(f"silence journal: no reasons today ({type(e).__name__}: {str(e)[:160]})")
++            self.day = self.day or str(self.r.today)
++            self.lines = [{"k": "head", "v": 1, "day": self.day, "account": self.account, "error": f"{type(e).__name__}: {str(e)[:160]}"},
++                          *({"seat": s, "n": 12, "why": REASONS[12], "flags": ["silence journal failed"]} for s in self.seats),
++                          {"k": "lost", "rows": []}]
++        self.sweep_s = round(time.perf_counter() - t0, 1)
++        if not self.dir:
++            return None
++        p = os.path.join(self.dir, f"{self.day}.json.gz")
++        try:
++            os.makedirs(self.dir, exist_ok=True)
++            self._write(p, "\n".join(json.dumps(x, separators=(",", ":")) for x in self.lines) + "\n")
++        except OSError as e:
++            if not (self.save_error or self.broken):
++                print(f"silence journal: file not written ({type(e).__name__}: {str(e)[:120]})")
++            return None
++        return p
++
++
++def coded_minutes(st) -> list[int] | None:
++    """The bars (minutes after 09:30) on which a coded setup can trigger; None = class unknown to this file."""
++    p = st.params
++    c = [x.__name__ for x in type(st).__mro__]
++    if "IndexDipBounce" in c:
++        return list(range(_m(_yt(p.get("entry_from", "09:50"))) - 1, _m(_yt(p.get("entry_until", "10:05")))))
++    if "BegORB15" in c:
++        return list(range(_m(950), _m(p.get("order_until") or 1130)))
++    if "BegGapAndGo" in c:
++        x = st._pp()
++        return list(range(_m(x["win_lo"]), _m(x["win_hi"]) + 1))
++    if "ORB20" in c:
++        return list(range(_m(950), _m(_yt(p.get("entry_until", "11:30")))))
++    if "_SRBase" in c:
++        return [g - 1 for g in st.decisions()]
++    if "IntradayMomentum" in c:
++        return [_m(_yt(st.entry_time)) - 1]
++    return None
++
++
++def _yt(x):
++    return f"{x // 60:02d}:{x % 60:02d}" if isinstance(x, int) else x       # YAML reads 10:05 as 605
++
++
++class _Seen(pd.DataFrame):
++    """Feature frame that notes which columns a mask reads."""
++
++    _log: set = set()
++
++    @property
++    def _constructor(self):
++        return _Seen
++
++    def __getitem__(self, k):
++        if isinstance(k, str):
++            _Seen._log.add(k)
++        elif isinstance(k, list):
++            _Seen._log.update(x for x in k if isinstance(x, str))
++        return super().__getitem__(k)
++
++
++_JOB = None        # the _Close object the forked sweep helpers work on
++
++
++def _task(i):
++    return _JOB.name(i)
++
++
++class _Close:
++    """One pass at the end of the day. Works on copies: the runner's state and the setups' own objects are not touched."""
++
++    def __init__(self, s: Silence, workers, reuse, budget_s):
++        self.s, self.r, self.workers, self.reuse, self.budget = s, s.r, workers, reuse, budget_s
++
++    def run(self) -> list[dict]:
++        from ..strategies import lab_context as LC, setups as S
++
++        saved = (S._LAB_FRAMES, list(S._LAB_D5), list(S._LAB_BKT), dict(LC._CACHE))
++        if not self.reuse:
++            S._LAB_FRAMES = {}
++            LC._CACHE.clear()
++        S._LAB_D5[:], S._LAB_BKT[:] = [None, None], [None, []]
++        try:
++            self.prepare(S, LC)
++            self.sweep()
++            return self.report()
++        finally:
++            S._LAB_FRAMES = saved[0]
++            S._LAB_D5[:], S._LAB_BKT[:] = saved[1], saved[2]
++            LC._CACHE.clear()
++            LC._CACHE.update(saved[3])
++
++    # -------------------------------------------------- the day as arrays
++    def prepare(self, S, LC):
++        s, r = self.s, self.r
++        self.S, self.LC = S, LC
++        s._drain()
++        self.day = pd.Timestamp(s.day).date()
++        bars = r._step_bars if getattr(r, "_step_bars", None) else r.bars
++        c = copy.copy(r)                                     # _contexts() on a copy; no data request from here
++        c.health = dict(r.health)
++        c.index_priors, c._index_tries = (r.index_priors if r.index_priors is not None else {}), 99
++        self.bars = bars
++        ctxs = type(r)._contexts(c, bars, self.day) if bars else []
++        self.ctx = {s.ix[x.symbol]: x for x in ctxs}
++        o = pd.Timestamp(f"{s.day} 09:30", tz=NY).value // _MIN
++        self.cuts = np.array([p[0] for p in s.polls], dtype=np.int64)
++        self.st = np.array([p[2] for p in s.polls], dtype="<U1")
++        self.end = _m(r.flatten)                             # no poll decides anything at or after this minute
++        self.gaps = []
++        jobs = [*s.jobs, [None, None, "closed" if r.session_done else (s.errors[-1][3] if s.errors else "open")]]
++        n0 = getattr(s, "_n_restored", 0)
++        firsts = [j[0] for j in s.jobs[1:]] + [s.polls[n0][1] if len(s.polls) > n0 else "160000"]
++        for j, nxt in zip(s.jobs, firsts):
++            if j[2] is None:                                 # the job died without a last save: polls may be missing here
++                self.gaps.append((_hms(j[1]), _hms(nxt)))
++        self.njobs = len(jobs)
++        fb: dict[str, list] = {}
++        for a, b, names in s.batches:
++            for x in names:
++                fb.setdefault(x, []).append((a, b))
++        rows, self.mins, self.first, nrow = [], {}, {}, 0
++        for i in sorted(self.ctx):
++            m = self.ctx[i].bars.index.as_unit("ns").asi8 // _MIN - o
++            self.mins[i] = m
++            d = _decisions(m)
++            holes = _holes(m, fb.get(s.names[i], ()))
++            hb = set()
++            for a, b in holes:
++                hb.update(range(a // 5, b // 5 + 1))
++            key = d[1]
++            hole = np.isin(key // 5, list(hb)) if hb else np.zeros(len(key), bool)
++            self.first[i] = nrow
++            rows.append((np.full(len(key), i), d[0], key, d[2], d[3], hole, np.ones(len(key), bool)))
++            nrow += len(key)
++            lost = sorted(k for k in hb - set((key // 5).tolist()) if k < NB)     # buckets the runner never had bars for
++            if lost:
++                k = np.array(lost) * 5
++                nrow += len(k)
++                rows.append((np.full(len(k), i), k + 4, k, np.full(len(k), -1), k + 4, np.ones(len(k), bool), np.zeros(len(k), bool)))
++        z = [np.concatenate(x) if rows else np.array([], int) for x in zip(*rows)] if rows else [np.array([], int)] * 7
++        self.I, self.D, self.K, self.K2, self.NX, self.H, self.real = z
++        self.real = self.real.astype(bool)
++        self.C = self.cause(self.D, self.NX, self.D != self.K + 4, self.H.astype(bool))
++        self.C[~self.real] = CI["missing or late bar"]
++        nseat = len(s.seats)
++        self.P = np.array([[m >> j & 1 for j in range(nseat)] for m in s.pats], dtype=bool)
++        self.pid = s.E[self.I, self.K // 5] if len(self.I) else np.array([], int)
++        self.pid = np.where(self.real, self.pid, 0)
++        self.C[(self.C == CI["missing or late bar"]) & (self.pid > 0)] = CI["not asked"]   # others looked, this seat's filter said no
++        # rows of the day
++        j = r.journal.signals(r.run_id, s.day)
++        self.rows = j.strategy.value_counts().to_dict() if len(j) else {}
++        self.done: dict = {}
++        self.refused: dict = {}
++        for x in j.itertuples():
++            try:
++                bt = json.loads(x.info or "{}").get("bar_time")
++            except ValueError:
++                bt = None
++            t = pd.Timestamp(x.ts).tz_convert(NY)
++            m = _m(bt) if bt else t.hour * 60 + t.minute - OPEN - 1
++            self.done.setdefault((x.strategy, x.symbol), set()).add(m)
++            if x.reason == "not shortable/ETB":
++                self.refused[(x.strategy, x.symbol)] = min(m, self.refused.get((x.strategy, x.symbol), NEVER))
++        q = pd.read_sql("SELECT strategy, symbol FROM orders WHERE run_id=? AND substr(created_at,1,10)=?", r.journal.db,
++                        params=[r.run_id, s.day])
++        self.orders = sorted({(a, b) for a, b in zip(q.strategy, q.symbol) if (a, b) not in self.done and a in s.six})
++        self.hand = {k: set(v) for k, v in self.done.items()}          # triggers the runner did act on, with or without a row
++        for a, b, m in s.passed:
++            self.hand.setdefault((a, b), set()).add(m)
++        # seats
++        self.lab, self.coded = {}, {}
++        for st in r.strategies:
++            c = copy.copy(st)
++            c.unusable = set()
++            if isinstance(st, S.LabStrategy):
++                lo, hi = st.window or (950, 1500)
++                lo, hi = max(_m(950), _m(lo)), min(_m(1500), _m(hi))
++                w = ((self.K + 5 >= lo) & (self.K + 5 <= hi)) | ((self.K2 >= 0) & (self.K2 + 5 >= lo) & (self.K2 + 5 <= hi))
++                el = np.zeros(len(s.names), bool)
++                for i, x in self.ctx.items():
++                    el[i] = self.static(st, x)
++                j = s.six[st.name]
++                inw = w & el[self.I] if len(self.I) else np.array([], bool)
++                for (a, b), m0 in self.refused.items():      # short refused once and journaled: not asked again today
++                    if a == st.name and b in s.ix:
++                        inw &= ~((self.I == s.ix[b]) & (self.D > m0))
++                self.lab[st.name] = dict(st=c, lo=lo, hi=hi, el=el, inw=inw, ev=self.P[self.pid, j] & inw)
++            else:
++                mm = coded_minutes(st)
++                el = {i for i, x in self.ctx.items() if mm is not None and self.asks(c, x)}
++                self.coded[st.name] = dict(st=c, mins=mm, el=el)
++        # What still has to be asked. A lab setup recomputes its whole day at every look: a trigger on a bucket nobody decided
++        # comes back at the seat's next look at that name as an old-bar signal (a hint). So a missed bucket with a later look
++        # and no hint is proven empty by the live code itself. Only buckets after the seat's last look need the sweep; hints
++        # on undecided buckets are checked again on the bars up to that minute.
++        self.need: dict[int, list] = {}
++        self.hint: dict[int, list] = {}
++        for n, d in self.lab.items():
++            last = np.full(len(s.names) + 1, -1)
++            np.maximum.at(last, self.I[d["ev"]], self.D[d["ev"]])
++            open_ = d["inw"] & ~d["ev"] & (self.C != CI["not asked"]) & self.real
++            for i in np.unique(self.I[open_ & (self.D > last[self.I])]):
++                self.need.setdefault(int(i), []).append(n)
++        for n, sym, m in sorted(s.old):
++            i = s.ix.get(sym)
++            if n in self.lab and i in self.ctx:
++                self.hint.setdefault(i, []).append((n, m))
++        for n, d in self.coded.items():
++            for i in d["el"]:
++                self.need.setdefault(i, []).append(n)
++
++    @staticmethod
++    def static(st, ctx) -> bool:
++        """The parts of LabStrategy.eligible that hold all day (volume floor, symbol list, gap)."""
++        if ctx.avg_dollar_volume < st.min_adv or (st.symbols is not None and ctx.symbol not in st.symbols):
++            return False
++        if not st.trades_symbol(ctx.symbol):
++            return False
++        pf = st.prefilter or ""
++        if pf.startswith(("gap_le:", "gap_ge:")):
++            g = (float(ctx.bars["open"].iloc[0]) / ctx.prev_close - 1) * 100 if ctx.prev_close else float("nan")
++            x = float(pf.split(":", 1)[1])
++            return g <= x if pf.startswith("gap_le:") else g >= x
++        return True
++
++    @staticmethod
++    def asks(st, ctx) -> bool:
++        return st.trades_symbol(ctx.symbol) and bool(type(st).eligible(st, ctx))
++
++    def cause(self, D, NX, thin, hole):
++        """Why no poll decided bar D (the name's next bar is NX): the first poll able to see D as the latest bar must run in (D, NX]."""
++        a, b = np.searchsorted(self.cuts, D, "right"), np.searchsorted(self.cuts, NX, "right")
++        ok = np.r_[0, np.cumsum(self.st == "o")]
++        out = np.where(thin, CI["thin minute"], CI["no poll"])
++        out = np.where(hole, CI["missing or late bar"], out)
++        out = np.where(NX < (self.cuts[0] if len(self.cuts) else NEVER), CI["before first poll"], out)
++        for g0, g1 in self.gaps:
++            out = np.where((NX > g0) & (D < g1), CI["record gap"], out)
++        off = (b > a) & (ok[b] == ok[a])
++        if off.any():
++            out = np.where(off, np.array([CI[OFF[x]] if x in OFF else 0 for x in self.st] + [0])[np.minimum(a, len(self.st))], out)
++        return np.where(ok[b] > ok[a], CI["missing or late bar"], out)
++
++    # -------------------------------------------------- the sweep
++    def sweep(self):
++        global _JOB
++        s = self.s
++        todo = sorted({*self.need, *self.hint})
++        self.deadline = time.monotonic() + self.budget
++        cols = {tuple(d["st"].context) for d in self.lab.values() if d["st"].context}
++        for c in sorted(cols):                               # market columns once, before any helper starts
++            self.LC.context_table(self.bars, c)
++        w = min(4, os.cpu_count() or 1) if self.workers is None else self.workers
++        if w and len(todo) > 50:
++            import multiprocessing as mp
++
++            _JOB = self
++            try:
++                with mp.get_context("fork").Pool(w) as pool:
++                    res = list(pool.imap(_task, todo, chunksize=16))
++            finally:
++                _JOB = None
++        else:
++            res = [self.name(i) for i in todo]
++        self.lost, self.born, self.notyet, self.unus, self.bad = {}, {}, {}, {}, {}
++        for i, x in zip(todo, res):
++            if x is None:                                    # out of time: these seats can't be called LOOKED
++                for n in {*self.need.get(i, ()), *(n for n, _ in self.hint.get(i, ()))}:
++                    self.bad.setdefault(n, []).append(s.names[i])
++                continue
++            for kind, n, m, c in x:
++                {"lost": self.lost, "born": self.born, "armed": self.notyet, "err": self.bad, "unus": self.unus}[kind].setdefault(
++                    n, []).append((s.names[i], m, c))
++
++    def name(self, i):
++        if time.monotonic() > self.deadline:
++            return None
++        ctx, out = self.ctx[i], []
++        for n in self.need.get(i, ()):
++            try:
++                out += self.lab_name(n, i, ctx) if n in self.lab else self.coded_name(n, i, ctx)
++            except Exception as e:
++                out.append(("err", n, 0, f"{type(e).__name__}: {str(e)[:80]}"))
++        for n, m in self.hint.get(i, ()):
++            try:
++                x = self.claim(n, i, ctx, m)
++                out += [x] if x and x not in out else []
++            except Exception as e:
++                out.append(("err", n, 0, f"{type(e).__name__}: {str(e)[:80]}"))
++        self.S._LAB_FRAMES.clear() if not self.reuse and len(self.S._LAB_FRAMES) > 50 else None
++        return out
++
++    def cut(self, ctx, j):
++        return dataclasses.replace(ctx, bars=ctx.bars.iloc[: j + 1], _cache={})
++
++    def lab_name(self, n, i, ctx):
++        d, out = self.lab[n], []
++        st = d["st"]
++        st.unusable = set()
++        sigs = type(st).generate(st, ctx)
++        for x in sigs:
++            c = self.claim(n, i, ctx, int(self.mins[i][x.bar_index]))
++            if c:
++                out.append(c)
++        out += [("unus", n, int(k) + 4, "") for _, k in st.unusable]
++        return out
++
++    def claim(self, n, i, ctx, m):
++        """A trigger of lab seat n on bar m: was it handled, looked at and born later, or lost?"""
++        d, sym = self.lab[n], ctx.symbol
++        k = self.row(i, m)
++        if k is None or not d["inw"][k] or any(abs(m - h) <= 5 for h in self.hand.get((n, sym), ())):
++            return None
++        if d["ev"][k]:
++            return "born", n, m, "born later"
++        if self.C[k] == CI["not asked"]:
++            return None
++        st, j = d["st"], int(np.searchsorted(self.mins[i], m))
++        c = self.cut(ctx, j)                                 # the same question on the bars up to that minute only
++        if type(st).eligible(st, c) and any(y.bar_index == j for y in type(st).generate(st, c)):
++            return "lost", n, m, CAUSES[self.C[k]]
++        return None
++
++    def inside(self, n, sym, bucket) -> bool:
++        """The bucket is one lab seat n had to decide on that name."""
++        i = self.s.ix.get(sym)
++        if n not in self.lab or i not in self.mins:
++            return False
++        a = self.first[i]
++        b = a + int(np.searchsorted(self.I[a:], i, "right"))
++        return bool((self.lab[n]["inw"][a:b] & (self.K[a:b] == bucket)).any())
++
++    def row(self, i, m):
++        """Row of decision bar m of name i, or None."""
++        if i not in self.mins:
++            return None
++        a = self.first[i]
++        b = a + int(np.searchsorted(self.I[a:], i, "right"))
++        k = np.flatnonzero((self.D[a:b] == m) & self.real[a:b])
++        return a + int(k[0]) if len(k) else None
++
++    def seen(self, n, sym):
++        """Minutes of the polls in which coded seat n was asked about sym."""
++        b = self.s.cev.get(n, {}).get(sym, 0)
++        c = self.__dict__.setdefault("_bits", {})
++        if b not in c:
++            c[b] = self.cuts[np.flatnonzero(np.array([b >> k & 1 for k in range(len(self.cuts))], dtype=bool))] if b else self.cuts[:0]
++        return c[b]
++
++    def coded_name(self, n, i, ctx):
++        d, sym = self.coded[n], ctx.symbol
++        st, m = d["st"], self.mins[i]
++        if (n, sym) in self.hand:
++            return []
++        out = []
++        for x in type(st).generate(st, ctx):
++            j = int(x.bar_index)
++            if x.entry_type == "stop":
++                seg = ctx.bars.iloc[j + 1: j + 1 + int(x.entry_valid_bars)]
++                hit = (seg["high"] >= x.entry_price) if x.side == 1 else (seg["low"] <= x.entry_price)
++                if not hit.any():
++                    out.append(("armed", n, int(m[j]), "never crossed"))
++                    continue
++                j += 1 + int(np.argmax(hit.to_numpy()))
++            D, NX = int(m[j]), int(m[j + 1]) if j + 1 < len(m) else NEVER
++            cuts = self.seen(n, sym)
++            if np.searchsorted(cuts, NX, "right") > np.searchsorted(cuts, D, "right"):
++                out.append(("born", n, D, "born later"))
++                continue
++            c = CAUSES[int(self.cause(np.array([D]), np.array([NX]), np.array([False]), np.array([False]))[0])]
++            if c == "missing or late bar" and not len(cuts):
++                continue                                     # polls ran, but the seat's own filter kept the name out
++            out.append(("lost", n, D, c))
++        return out
++
++    # -------------------------------------------------- what the masks read
++    def inputs(self, n):
++        """(missing columns, partly missing, ranges of the market columns) of a lab seat, from up to 40 names it looked at."""
++        d, s = self.lab[n], self.s
++        st = copy.copy(d["st"])
++        outer = st.mod
++        mod = getattr(outer, "_mod", outer)                  # the bare module (Session replay wraps it)
++        fin: dict = {}
++        read: set = set()
++        absent: set = set()
++        idx = np.unique(self.I[d["ev"]])[:40]
++        rng: dict = {}
++
++        class Spy:
++            def __getattr__(self, k):
++                return getattr(outer, k)
++
++            def mask(self, f):
++                _Seen._log = set()
++                m = mod.mask(_Seen(f))
++                tod = f["tod"].to_numpy()
++                w = np.array([_m(int(t)) for t in tod])
++                w = (w >= d["lo"]) & (w <= d["hi"])
++                for c in _Seen._log:
++                    if c in f.columns:
++                        try:
++                            v = np.isfinite(f[c].to_numpy(dtype=float)[w])
++                        except (TypeError, ValueError):
++                            continue
++                        read.add(c)
++                        a = fin.setdefault(c, [0, 0])
++                        a[0] += int(v.sum())
++                        a[1] += len(v)
++                        if c in st.context and v.any():
++                            x = f[c].to_numpy(dtype=float)[w]
++                            q = rng.setdefault(c, [np.inf, -np.inf])
++                            q[0], q[1] = min(q[0], float(np.nanmin(x))), max(q[1], float(np.nanmax(x)))
++                    else:
++                        absent.add(c)
++                return m
++
++        st.mod = Spy()
++        for k, i in enumerate(idx):
++            if k >= 5 and all(a[0] for a in fin.values()):
++                break
++            type(st).generate(st, self.ctx[int(i)])
++        src = getattr(self, "_src", None)
++        if src is None:
++            src = self._src = {}
++        text = src.setdefault(n, _source(mod))
++        for c in (*self.LC.CONTEXT_COLS, *self.LC.DAILY_COLS, *self.LC.MARKET_DAILY_COLS):
++            if c not in st.context and re.search(rf"""\[\s*["']{c}["']""", text):
++                absent.add(c)
++        miss = sorted({c for c, a in fin.items() if a[1] and not a[0]} | absent)
++        part = {c: f"{a[1] - a[0]} of {a[1]}" for c, a in fin.items() if c in st.context and 0 < a[0] < a[1]}
++        # the index bar as it stood at the poll that decided each bucket
++        for c in sorted(read & set(st.context)):
++            sym = {**self.LC.INDEX_COLS, **self.LC.INDEX_VWAP_COLS}.get(c)
++            if sym is None:
++                continue
++            want = [k for k in range(NB) if d["lo"] <= k * 5 + 5 <= d["hi"]]
++            got = []
++            for k in want:
++                p = next((p for p in s.polls if p[2] in "ox" and k * 5 + 5 <= p[0] <= k * 5 + 9), None)
++                if p is not None:
++                    got.append(p[3].get(sym, p[0] - 1) >= k * 5)
++            if got and not any(got):
++                miss = sorted({*miss, c})
++            elif got and not all(got):
++                part[c] = f"{got.count(False)} of {len(got)} bars"
++        return miss, part, {c: [round(a, 3), round(b, 3)] for c, (a, b) in sorted(rng.items())}
++
++    # -------------------------------------------------- one line per seat
++    def report(self):
++        s, r = self.s, self.r
++        lines, table = [], []
++        ok = self.cuts[self.st == "o"] if len(self.cuts) else self.cuts
++        died = next((e for e in reversed(s.errors) if True), None) if not r.session_done else None
++        by = {k: {} for k in ("old", "armed", "passed", "unus")}
++        for k in by:
++            for a, b, m in sorted(getattr(s, k)):
++                if k != "unus" or self.inside(a, b, m):
++                    by[k].setdefault(a, []).append((b, m))
++        for n in s.seats:
++            x = {"seat": n, "n": None, "why": None, "rows": int(self.rows.get(n, 0))}
++            flags: list = []
++            lab, cod = self.lab.get(n), self.coded.get(n)
++            miss: dict = {}
++            if n in s.not_loaded:
++                x.update(n=1, why=REASONS[1], detail=s.not_loaded[n])
++                lines.append(x)
++                continue
++            if lab:
++                el = int(lab["el"].sum())
++                inw, ev = int(lab["inw"].sum()), int(lab["ev"].sum())
++                un = lab["inw"] & ~lab["ev"]
++                cnt = np.bincount(self.C[un], minlength=len(CAUSES))
++                miss = {CAUSES[k]: int(v) for k, v in enumerate(cnt) if v}
++                lo, hi, first = lab["lo"], lab["hi"], -(-lab["lo"] // 5) * 5
++            else:
++                mm = cod["mins"] or []
++                el, inw, ev = len(cod["el"]), 0, 0
++                M = np.array(mm, dtype=np.int64)
++                for i in cod["el"]:
++                    m = self.mins[i]
++                    k = np.flatnonzero(np.isin(m, M))
++                    if not len(k):
++                        continue
++                    D, NX = m[k], np.r_[m, NEVER][k + 1]
++                    c = self.seen(n, s.names[i])
++                    e = np.searchsorted(c, NX, "right") > np.searchsorted(c, D, "right")
++                    inw, ev = inw + len(k), ev + int(e.sum())
++                    if not e.all():
++                        z = self.cause(D[~e], NX[~e], np.zeros((~e).sum(), bool), np.zeros((~e).sum(), bool))
++                        for q, v in zip(*np.unique(z, return_counts=True)):
++                            miss[CAUSES[q]] = miss.get(CAUSES[q], 0) + int(v)
++                lo, hi = (mm[0] + 1, mm[-1] + 1) if mm else (0, 0)
++                first = lo
++            asked = inw - miss.get("not asked", 0)
++            share = round(ev / asked, 3) if asked else None
++            x.update(names=el, bars=[asked, ev], watched=share, missed={k: v for k, v in miss.items() if k != "not asked"} or None)
++            lost = sorted(self.lost.get(n, []), key=lambda q: (q[1], q[0]))
++            gap = [q for q in lost if q[2] == "record gap"]
++            lost = [q for q in lost if q[2] != "record gap"]
++            born = {(a, m) for a, m, _ in self.born.get(n, [])}
++            born = sorted(born, key=lambda q: (q[1], q[0]))
++            table += [[n, a, _hm(m), c] for a, m, c in lost] + [[n, a, _hm(m), "born later"] for a, m in born]
++            rowless = [(a, m) for a, m in by["passed"].get(n, []) if (n, a) not in self.done] + [
++                (a, None) for q, a in self.orders if q == n]
++            err = [e for e in s.errors if e[0] == n]
++            unus = sorted({(a, m) for a, m in by["unus"].get(n, [])} | {(a, m - 4) for a, m, _ in self.unus.get(n, [])},
++                          key=lambda q: (q[1], q[0]))
++            armed = sorted({(a, m) for a, m in by["armed"].get(n, [])} & {(a, m) for a, m, _ in self.notyet.get(n, [])}
++                           if cod else set(), key=lambda q: (q[1], q[0]))
++            never = first >= self.end or lo > hi
++            in_ok = bool(((ok >= lo) & (ok <= hi + 5)).any())
++            cs = {k: v for k, v in miss.items() if k not in ("not asked", "record gap")}
++            top = max(cs, key=lambda k: (cs[k], k)) if cs else ("no poll" if not in_ok else None)
++            for k in OFF.values():
++                if miss.get(k):
++                    flags.append(k)
++            for k in ("before first poll", "missing or late bar", "record gap"):
++                if miss.get(k):
++                    flags.append(k)
++            if hi >= self.end > first:
++                flags.append("window cut by the early close")
++            if share is not None and share < 0.9:
++                flags.append("partly watched")
++            cut = died is not None and hi > (self.cuts[-1] if len(self.cuts) else -1)
++            if cut:
++                flags.append(f"record ends {_hm(self.cuts[-1]) if len(self.cuts) else 'at the start'}")
++            det, nm = None, []
++            missing, silent, unchecked = [], not x["rows"], None
++            if silent and lab and ev:
++                try:
++                    missing, part, rng = self.inputs(n)
++                except Exception as e:
++                    part, rng, unchecked = None, None, f"inputs not checked: {type(e).__name__}: {str(e)[:80]}"
++                if part:
++                    flags.append("input partly missing")
++                    x["partly"] = part
++                if rng:
++                    x["market"] = rng
++            elif silent and cod and ev:
++                need = [q for q in s._needs(cod["st"]) if q in self.bars or True]
++                must = [q for q in need if q in ("SPY", (cod["st"].params or {}).get("signal_symbol"))]
++                w = [p for p in s.polls if p[2] == "o" and lo <= p[0] <= hi + 1]
++                missing = [q for q in must if w and all(p[3].get(q, 0) < 0 for p in w)]
++            if not silent:
++                k = 0
++            elif never:
++                k, det = 2, f"first decision {_hm(first)}, flatten {_hm(self.end)}"
++            elif err:
++                k, det, nm = 3, err[0][3], [[err[0][1], f"{err[0][2][:2]}:{err[0][2][2:4]}"]]
++            elif rowless:
++                k, nm = 4, [[a, _hm(m) if m is not None else "order"] for a, m in rowless]
++            elif lost or born:
++                k = 5
++                q = min([(m, 0, a, c) for a, m, c in lost] + [(m, 1, a, "born later") for a, m in born])
++                det, nm = q[3], sorted([[a, _hm(m), c] for a, m, c in lost] + [[a, _hm(m), "born later"] for a, m in born],
++                                       key=lambda z: (z[1], z[0]))
++            elif unus:
++                k, det, nm = 6, f"{len(unus)} triggers", [[a, _hm(m + 4)] for a, m in unus]
++            elif armed:
++                k, nm = 7, [[a, _hm(m)] for a, m in armed]
++            elif cod and cod["mins"] is None:
++                k, det = 12, "class not known to the silence journal"
++            elif not el and in_ok:
++                k = 10
++            elif not ev and miss.get("record gap"):
++                k, det = 12, "record gap"
++            elif not ev and not el and died is not None:
++                k, det = 12, "job ended"
++            elif not ev:
++                k, det = 8, top
++            elif missing:
++                k, det = 9, ", ".join(missing)
++            elif gap or miss.get("record gap"):
++                k, det = 12, "record gap"
++            elif cut:
++                k, det = 12, "job ended before the window did"
++            elif unchecked:
++                k, det = 12, unchecked
++            elif self.bad.get(n):
++                k, det = 12, f"sweep not finished on {len(self.bad[n])} names"
++            else:
++                k = 11
++            if k != 5 and (lost or born):
++                flags.append("lost trigger")
++                x["lost"] = [len(lost), len(born)]
++            elif k == 5:
++                x["lost"] = [len(lost), len(born)]
++            if rowless and k != 4:
++                flags.append("row lost")
++            if unus and k != 6:
++                flags.append("signal unusable")
++            if err and k != 3:
++                flags.append("setup error")
++            x.update(n=k, why=REASONS.get(k, "HAD ROWS"), detail=det, ex=nm[:3] or None, flags=sorted(flags) or None)
++            lines.append({a: b for a, b in x.items() if b is not None})
++        off = []
++        for c, st in zip(self.cuts.tolist(), self.st.tolist()):
++            if st != "o":
++                if off and off[-1][2] == OFF[st] and not any((ok > off[-1][3]) & (ok < c)):
++                    off[-1][1], off[-1][3] = _hm(c), c
++                else:
++                    off.append([_hm(c), _hm(c), OFF[st], c])
++        head = {"k": "head", "v": 1, "day": s.day, "account": s.account, "seats": len(s.seats),
++                "silent": sum(1 for q in lines if q["n"]), "polls": len(s.polls), "first": s.polls[0][1] if s.polls else None,
++                "last": s.polls[-1][1] if s.polls else None, "flatten": _hm(self.end), "names": len(self.ctx),
++                "swept": len(self.need), "hints": sum(map(len, self.hint.values())), "entries_off": [q[:3] for q in off] or None, "batch_failed": len(s.batches) or None,
++                "record_gaps": [[_hm(a), _hm(b)] for a, b in self.gaps] or None, "jobs": self.njobs if self.gaps else None,
++                "job_error": s.errors or None, "note": "counts are triggers, not lost R. Educational only - not financial advice"}
++        return [{a: b for a, b in head.items() if b is not None}, *lines, {"k": "lost", "rows": table}]
++
++
++def _source(mod) -> str:
++    try:
++        with open(mod.__file__) as f:
++            return f.read()
++    except (OSError, AttributeError, TypeError):
++        return ""
++
++
++def _hms(x) -> int:
++    return int(x[:2]) * 60 + int(x[2:4]) - OPEN
++
++
++def _decisions(m):
++    """(decision bar, key bucket, second bucket or -1, next bar) of a name's bars m (minutes after 09:30), by the rule of
++    setups.lab_decision_buckets: a bucket is decided by its 4th minute, or by the first later bar when that one is missing."""
++    prev = np.r_[-1, m[:-1]]
++    ps = prev - prev % 5
++    late = (np.arange(len(m)) > 0) & (prev % 5 != 4) & (m >= ps + 4)
++    own = m % 5 == 4
++    k = np.flatnonzero(late | own)
++    key = np.where(own[k], m[k] - 4, ps[k])
++    two = np.where(late[k] & own[k] & (ps[k] != m[k] - 4), ps[k], -1)
++    return m[k], key, two, np.r_[m, NEVER][k + 1]
++
++
++def _holes(m, failed=()):
++    """Runs of missing minutes that look like lost data, not like a quiet stock: two or more in a row in a name that otherwise
++    printed at least 95% of its minutes, or any run inside a fetch batch that failed."""
++    g = np.flatnonzero(np.diff(m) > 1)
++    if not len(g):
++        return []
++    out, n = [], len(m)
++    span = int(m[-1] - m[0]) + 1
++    for j in g:
++        a, b = int(m[j]) + 1, int(m[j + 1]) - 1
++        k = b - a + 1
++        if (k >= 2 and n / (span - k) >= 0.95) or any(x < b + 1 and y > a for x, y in failed):
++            out.append((a, b))
++    return out
+diff --git a/mcf/strategies/setups.py b/mcf/strategies/setups.py
+--- a/mcf/strategies/setups.py
++++ b/mcf/strategies/setups.py
+@@ -466,6 +466,7 @@
+         self.market_daily_cols = market_daily_cols(self.context)   # e.g. disp_prev (universe-wide, pre-open)
+         if self.refire_cooldown < 0:
+             raise ValueError(f"{name}: refire_cooldown must be >= 0")
++        self.unusable: set = set()   # silence journal: (symbol, bucket in minutes after 09:30) hits without a usable stop / target
+         if self.refire:
+             self.max_signals_per_day = 10**6   # every refire signal of the day reaches the caller (live: latest bar only)
+         self.name = name
+@@ -590,6 +591,12 @@
+         return [] if sig is None else [sig]
+ 
+     def _signal(self, ctx, bars, d5, f, i) -> Signal | None:
++        sig = self._make_signal(ctx, bars, d5, f, i)
++        if sig is None:
++            self.unusable.add((ctx.symbol, d5.index[i].hour * 60 + d5.index[i].minute - 570))
++        return sig
++
++    def _make_signal(self, ctx, bars, d5, f, i) -> Signal | None:
+         """The signal for decision bar i (index into today's 5-minute bars), or None when it cannot be traded."""
+         end = min(bars.index.searchsorted(d5.index[i] + pd.Timedelta(minutes=4)), len(bars) - 1)
+         px, r = float(d5["close"].iloc[i]), self.r_atr_frac * ctx.atr

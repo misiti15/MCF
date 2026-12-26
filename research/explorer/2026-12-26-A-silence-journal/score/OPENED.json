@@ -1,0 +1,76 @@
+{
+ "note": "Educational only - not financial advice. Hashes checked before any test day was run on the patched code.",
+ "opened_at_utc": "2026-12-26T18:57:12+00:00",
+ "files": {
+  "prototype/silence.patch": {
+   "frozen": "da7ef14fb2f30d7f52e30abb444afda99bc469e5a16a568e40d8bcdc4e7f4277",
+   "found": "da7ef14fb2f30d7f52e30abb444afda99bc469e5a16a568e40d8bcdc4e7f4277",
+   "ok": true
+  },
+  "prototype/SPEC.md": {
+   "frozen": "b7f8e280108558623fe29e2400ff1f2a9c738c7c044bd316f892115f796c5545",
+   "found": "b7f8e280108558623fe29e2400ff1f2a9c738c7c044bd316f892115f796c5545",
+   "ok": true
+  },
+  "prototype/mapping.json": {
+   "frozen": "10ed499ed7a1aa0160950fbd654363b7c461d4dbe516bf7ab64cc1013ae3b323",
+   "found": "10ed499ed7a1aa0160950fbd654363b7c461d4dbe516bf7ab64cc1013ae3b323",
+   "ok": true
+  },
+  "patched/mcf/execution/silence.py": {
+   "frozen": "4ff12100786c42f4ec006560477d9a86cebf620e57a8c18ef643999d34800a46",
+   "found": "4ff12100786c42f4ec006560477d9a86cebf620e57a8c18ef643999d34800a46",
+   "ok": true
+  },
+  "patched/mcf/execution/runner.py": {
+   "frozen": "fdab2f101bdb15ef59a8bd309a1a87b6fa0187616624ac4a2c69d025d5bf744e",
+   "found": "fdab2f101bdb15ef59a8bd309a1a87b6fa0187616624ac4a2c69d025d5bf744e",
+   "ok": true
+  },
+  "patched/mcf/strategies/setups.py": {
+   "frozen": "6586ae71b250f2380f473dd602d7df3f5c7fa236fdbcf3543067ddab343b77c1",
+   "found": "6586ae71b250f2380f473dd602d7df3f5c7fa236fdbcf3543067ddab343b77c1",
+   "ok": true
+  },
+  "patched/mcf/cli.py": {
+   "frozen": "dfc93b2f6811bb31780fa0a298f2928b0e08705ce976ff48cb563a58b0e5cd92",
+   "found": "dfc93b2f6811bb31780fa0a298f2928b0e08705ce976ff48cb563a58b0e5cd92",
+   "ok": true
+  },
+  "truth/truth.csv.gz": {
+   "frozen": "6a00347884a0be3290fcaf2ff40af9a51a4395b815fe1c56d0cf6e579738d299",
+   "found": "6a00347884a0be3290fcaf2ff40af9a51a4395b815fe1c56d0cf6e579738d299",
+   "ok": true
+  },
+  "truth/raw_hits.csv.gz": {
+   "frozen": "96581d2ce867ff85a86544e5764eee525a015fb32c2407fa8fc84ecf5fb95d5b",
+   "found": "96581d2ce867ff85a86544e5764eee525a015fb32c2407fa8fc84ecf5fb95d5b",
+   "ok": true
+  },
+  "truth/truth.py": {
+   "frozen": "e04f868e2fe70de0e7ef0a6463875ce7eedc32e7ae2c60049975abbc49038299",
+   "found": "e04f868e2fe70de0e7ef0a6463875ce7eedc32e7ae2c60049975abbc49038299",
+   "ok": true
+  },
+  "rig/rig.py": {
+   "found": "eb909ff34a4b46b3f337db013f3a9c953f8d8750bcdfa75e39f06d44d86c7605"
+  },
+  "AMENDMENTS.md": {
+   "found": "b2032764600d5b7c88d9e6ce71ad9d98117d05b5e104f8684f3d145045dd44ac"
+  },
+  "PREREG.md": {
+   "found": "8d52a4183cb55096b054fab504cc5281009c6956af6e84a752db283f8498bf45"
+  },
+  "truth/finish.py": {
+   "found": "d45ae347f9288ead34db34987a4f7881c536f33e13e7da6baef36eb0da6e5fb3"
+  }
+ },
+ "all_ok": true,
+ "other_differences_patched_vs_run": "only cli.py, runner.py, setups.py and the new silence.py (diff -rq)",
+ "scoring_rules_file": {
+  "file": "score/score.py",
+  "sha256_first_version": "1ecfb71c090946df20cbd394f91a874bf1a921ed0a96529a2606a4f2cab6e812",
+  "saved_at_utc": "2026-12-26T19:00:10+00:00",
+  "note": "written before any output of a patched test day was read"
+ }
+}

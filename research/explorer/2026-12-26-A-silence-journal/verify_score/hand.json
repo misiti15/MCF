@@ -1,0 +1,1947 @@
+{
+ "claims": [
+  {
+   "account": "explore1",
+   "date": "2026-12-04",
+   "setup": "BEG-GNG-gap-and-go-long",
+   "symbol": "ATRC",
+   "claimed": "no poll",
+   "bar": "10:30",
+   "prev_bar": "10:29",
+   "next_bar": "10:31",
+   "poll_before": "10:30:14",
+   "poll_after": "10:32:24",
+   "decided_by": [],
+   "cause": "no poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-04",
+   "setup": "GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short",
+   "symbol": "SGRY",
+   "claimed": "thin minute",
+   "bar": "10:45",
+   "prev_bar": "10:43",
+   "next_bar": "10:46",
+   "poll_before": "10:45:12",
+   "poll_after": "10:47:18",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-04",
+   "setup": "L3-gap-slope-rsi5hi-FD-WB4",
+   "symbol": "AMBQ",
+   "claimed": "thin minute",
+   "bar": "12:00",
+   "prev_bar": "11:58",
+   "next_bar": "12:01",
+   "poll_before": "12:00:11",
+   "poll_after": "12:02:07",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "tod": 1200.0,
+    "gap": -6.1571,
+    "sma20_slope_pct": 0.8214,
+    "rsi5": 84.7282,
+    "close": 45.602,
+    "atr_d": 4.2119
+   },
+   "layers": [
+    "gap <= -2.657 (V1)",
+    "0.5965 < sma20_slope_pct (V20)",
+    "RSI(5) > 70",
+    "stop-exit round-trip cost (2 x (1c + 1 bp) + 2c) <= 0.05 of 1R (1R = 0.25 x daily ATR) (Workbench WB4)",
+    "sma20_slope_pct <= 1.0 (cap: no near-vertical runs) (Workbench WB4)",
+    "RSI(5) <= 90 (cap: no parabolic bars) (Workbench WB4)",
+    "full day: bar close 09:50-15:00 ET (YAML window [950, 1500])"
+   ],
+   "window": [
+    950,
+    1500
+   ],
+   "own": {
+    "fromOpen": 3.1719,
+    "vwapDistPct": 4.0158,
+    "gap": -6.1571
+   },
+   "frame_check": {
+    "fromOpen": 3.1719,
+    "vwapDistPct": 4.0158,
+    "gap": -6.1571
+   }
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-04",
+   "setup": "NM1-cwt09-g10-vwaploss-short",
+   "symbol": "NVDU",
+   "claimed": "thin minute",
+   "bar": "12:10",
+   "prev_bar": "12:08",
+   "next_bar": "12:11",
+   "poll_before": "12:10:13",
+   "poll_after": "12:12:05",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-04",
+   "setup": "ULT-09-failed-vwap-reclaim-short",
+   "symbol": "IREX",
+   "claimed": "thin minute",
+   "bar": "13:30",
+   "prev_bar": "13:28",
+   "next_bar": "13:31",
+   "poll_before": "13:30:13",
+   "poll_after": "13:32:08",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "spy_fo": -0.7315,
+    "tod": 1330.0,
+    "vwapDistPct": -0.0882,
+    "close": 13.56,
+    "atr_d": 4.2213,
+    "gap": -10.5663,
+    "fromOpen": -11.4883,
+    "sma20_dist_pct": -1.6336,
+    "rsi5": 43.0108
+   },
+   "layers": [
+    "intake: price >= $10, |gap| < 20%, cost_r <= 0.10, ADV20 >= $20M (YAML min_adv)",
+    "gap <= +0.5% (no gap-up shorts); below the open",
+    "close >= 1.5% below the 5-min SMA20",
+    "closed above VWAP on one of the previous 3 bars, now closes below VWAP; RSI(5) >= 40",
+    "tape: SPY <= -0.20% since the 09:50 bar close",
+    "window: bar close 1030-1500 ET",
+    "exit: t1s1 + 45-min time exit"
+   ],
+   "window": [
+    1030,
+    1500
+   ],
+   "own": {
+    "fromOpen": -11.4883,
+    "vwapDistPct": -0.0882,
+    "gap": -10.5663
+   },
+   "frame_check": {
+    "fromOpen": -11.4883,
+    "vwapDistPct": -0.0882,
+    "gap": -10.5663
+   }
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "BEG-GNG-gap-and-go-long",
+   "symbol": "LNC",
+   "claimed": "no poll",
+   "bar": "09:50",
+   "prev_bar": "09:49",
+   "next_bar": "09:51",
+   "poll_before": "09:50:17",
+   "poll_after": "09:53:02",
+   "decided_by": [],
+   "cause": "no poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "BEG-GNG-gap-and-go-long",
+   "symbol": "SKYD",
+   "claimed": "no poll",
+   "bar": "09:51",
+   "prev_bar": "09:50",
+   "next_bar": "09:52",
+   "poll_before": "09:50:17",
+   "poll_after": "09:53:02",
+   "decided_by": [],
+   "cause": "no poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "coded_signals": [
+    [
+     "09:50",
+     "stop",
+     7.61
+    ]
+   ],
+   "bars_around": [
+    [
+     "09:47",
+     7.55,
+     7.56,
+     7.54,
+     7.54,
+     71161.0
+    ],
+    [
+     "09:48",
+     7.55,
+     7.57,
+     7.54,
+     7.545,
+     202045.0
+    ],
+    [
+     "09:49",
+     7.545,
+     7.6,
+     7.53,
+     7.585,
+     397972.0
+    ],
+    [
+     "09:50",
+     7.58,
+     7.595,
+     7.58,
+     7.585,
+     56895.0
+    ],
+    [
+     "09:51",
+     7.585,
+     7.65,
+     7.5842,
+     7.61,
+     182490.0
+    ],
+    [
+     "09:52",
+     7.615,
+     7.64,
+     7.61,
+     7.63,
+     95521.0
+    ],
+    [
+     "09:53",
+     7.63,
+     7.635,
+     7.61,
+     7.6201,
+     82139.0
+    ]
+   ]
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short",
+   "symbol": "STLD",
+   "claimed": "thin minute",
+   "bar": "13:30",
+   "prev_bar": "13:28",
+   "next_bar": "13:31",
+   "poll_before": "13:30:23",
+   "poll_after": "13:33:25",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
+   "symbol": "DAR",
+   "claimed": "thin minute",
+   "bar": "11:20",
+   "prev_bar": "11:18",
+   "next_bar": "11:21",
+   "poll_before": "11:20:33",
+   "poll_after": "11:23:47",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
+   "symbol": "GNRC",
+   "claimed": "thin minute",
+   "bar": "11:05",
+   "prev_bar": "11:03",
+   "next_bar": "11:06",
+   "poll_before": "11:05:18",
+   "poll_after": "11:08:55",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
+   "symbol": "HASI",
+   "claimed": "thin minute",
+   "bar": "11:20",
+   "prev_bar": "11:17",
+   "next_bar": "11:21",
+   "poll_before": "11:20:33",
+   "poll_after": "11:23:47",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1",
+   "symbol": "MUR",
+   "claimed": "thin minute",
+   "bar": "11:15",
+   "prev_bar": "11:13",
+   "next_bar": "11:16",
+   "poll_before": "11:15:17",
+   "poll_after": "11:19:01",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "MF2-open-rsimidhi-flowsell",
+   "symbol": "BTSG",
+   "claimed": "thin minute",
+   "bar": "10:40",
+   "prev_bar": "10:38",
+   "next_bar": "10:41",
+   "poll_before": "10:40:32",
+   "poll_after": "10:43:57",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD",
+   "symbol": "CBOE",
+   "claimed": "thin minute",
+   "bar": "13:20",
+   "prev_bar": "13:17",
+   "next_bar": "13:21",
+   "poll_before": "13:20:19",
+   "poll_after": "13:23:20",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "close": 368.095,
+    "atr_d": 11.0154,
+    "tod": 1320.0,
+    "vwapDistPct": -0.2122,
+    "dist_hod_atr": 0.9028,
+    "dist_lod_atr": 0.2201,
+    "dist_pdh_atr": 0.7889,
+    "dist_pdl_atr": -0.1729,
+    "emaDiff": 0.0106,
+    "macdPct": -0.0228,
+    "rsi": 29.7152,
+    "rsi5": 45.4148,
+    "sma50_dist_pct": -0.3342,
+    "sma20_dist_pct": 0.0224,
+    "volumeRatio": 0.1119,
+    "fromOpen": -1.8413,
+    "sma20_slope_pct": 0.1036,
+    "flow3": -0.1879,
+    "gap": 0.1415,
+    "buyPressure": 0.1324,
+    "qqq_vwap": -1.0686
+   },
+   "layers": [
+    "RSI(14) crosses below 50",
+    "RSI(14) <= 30",
+    "stock down > 1.0% from the open",
+    "19-bar buy pressure > 0",
+    "QQQ at or below its own session VWAP at the same bar",
+    "full day: bar close 09:50-15:00 ET (YAML window [950, 1500])"
+   ],
+   "window": [
+    950,
+    1500
+   ],
+   "own": {
+    "fromOpen": -1.8413,
+    "vwapDistPct": -0.2122,
+    "gap": 0.1415
+   },
+   "frame_check": {
+    "fromOpen": -1.8413,
+    "vwapDistPct": -0.2122,
+    "gap": 0.1415
+   }
+  },
+  {
+   "account": "explore1",
+   "date": "2026-12-14",
+   "setup": "ULT-09-failed-vwap-reclaim-short",
+   "symbol": "TECS",
+   "claimed": "thin minute",
+   "bar": "10:36",
+   "prev_bar": "10:32",
+   "next_bar": "10:37",
+   "poll_before": "10:35:30",
+   "poll_after": "10:39:05",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "spy_fo": 0.2869,
+    "tod": 1035.0,
+    "vwapDistPct": -0.2473,
+    "close": 79.54,
+    "atr_d": 9.2313,
+    "gap": -0.2884,
+    "fromOpen": -4.1456,
+    "sma20_dist_pct": -1.6084,
+    "rsi5": 41.4051
+   },
+   "layers": [
+    "intake: price >= $10, |gap| < 20%, cost_r <= 0.10, ADV20 >= $20M (YAML min_adv)",
+    "gap <= +0.5% (no gap-up shorts); below the open",
+    "close >= 1.5% below the 5-min SMA20",
+    "closed above VWAP on one of the previous 3 bars, now closes below VWAP; RSI(5) >= 40",
+    "tape: SPY <= -0.20% since the 09:50 bar close",
+    "window: bar close 1030-1500 ET",
+    "exit: t1s1 + 45-min time exit"
+   ],
+   "window": [
+    1030,
+    1500
+   ],
+   "own": {
+    "fromOpen": -4.1456,
+    "vwapDistPct": -0.2473,
+    "gap": -0.2884
+   },
+   "frame_check": {
+    "fromOpen": -4.1456,
+    "vwapDistPct": -0.2473,
+    "gap": -0.2884
+   }
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "symbol": "DIHP",
+   "claimed": "thin minute",
+   "bar": "14:05",
+   "prev_bar": "14:03",
+   "next_bar": "14:06",
+   "poll_before": "14:05:18",
+   "poll_after": "14:07:53",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "symbol": "ECG",
+   "claimed": "thin minute",
+   "bar": "14:05",
+   "prev_bar": "14:02",
+   "next_bar": "14:06",
+   "poll_before": "14:05:18",
+   "poll_after": "14:07:53",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "symbol": "GOOGM",
+   "claimed": "thin minute",
+   "bar": "14:45",
+   "prev_bar": "14:43",
+   "next_bar": "14:46",
+   "poll_before": "14:45:12",
+   "poll_after": "14:47:58",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "symbol": "PH",
+   "claimed": "thin minute",
+   "bar": "14:05",
+   "prev_bar": "14:02",
+   "next_bar": "14:06",
+   "poll_before": "14:05:18",
+   "poll_after": "14:07:53",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "symbol": "RAL",
+   "claimed": "thin minute",
+   "bar": "14:20",
+   "prev_bar": "14:18",
+   "next_bar": "14:21",
+   "poll_before": "14:20:13",
+   "poll_after": "14:23:01",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "symbol": "SBH",
+   "claimed": "thin minute",
+   "bar": "14:10",
+   "prev_bar": "14:08",
+   "next_bar": "14:11",
+   "poll_before": "14:10:16",
+   "poll_after": "14:12:54",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "qqq_fo": 0.7366,
+    "tod": 1410.0
+   },
+   "layers": [
+    "orb_fail_up == 1",
+    "qqq_fo > 0.3",
+    "vwap_atr >= 0.25",
+    "window 1300-1500"
+   ],
+   "window": [
+    1300,
+    1500
+   ],
+   "own": {
+    "fromOpen": 2.518,
+    "vwapDistPct": 1.3312,
+    "gap": -0.5959
+   },
+   "frame_check": {
+    "fromOpen": 2.518,
+    "vwapDistPct": 1.3312,
+    "gap": -0.5959
+   }
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+   "symbol": "SLG",
+   "claimed": "thin minute",
+   "bar": "14:15",
+   "prev_bar": "14:13",
+   "next_bar": "14:16",
+   "poll_before": "14:15:15",
+   "poll_after": "14:17:55",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
+   "symbol": "CATY",
+   "claimed": "thin minute",
+   "bar": "12:45",
+   "prev_bar": "12:42",
+   "next_bar": "12:46",
+   "poll_before": "12:45:11",
+   "poll_after": "12:48:04",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-16",
+   "setup": "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
+   "symbol": "ITT",
+   "claimed": "thin minute",
+   "bar": "13:45",
+   "prev_bar": "13:43",
+   "next_bar": "13:46",
+   "poll_before": "13:45:10",
+   "poll_after": "13:47:47",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-08",
+   "setup": "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long",
+   "symbol": "DIHP",
+   "claimed": "thin minute",
+   "bar": "10:30",
+   "prev_bar": "10:25",
+   "next_bar": "10:31",
+   "poll_before": "10:30:17",
+   "poll_after": "10:33:48",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "qqq_fo": 0.082,
+    "tod": 1030.0
+   },
+   "layers": [
+    "compress6_atr <= 0.077",
+    "flow_shift <= -0.41",
+    "qqq_fo > 0",
+    "window 950-1030"
+   ],
+   "window": [
+    950,
+    1030
+   ],
+   "own": {
+    "fromOpen": -0.0712,
+    "vwapDistPct": -0.0919,
+    "gap": -0.2695
+   },
+   "frame_check": {
+    "fromOpen": -0.0712,
+    "vwapDistPct": -0.0919,
+    "gap": -0.2695
+   }
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-08",
+   "setup": "ULT-13-st7-sharp-long",
+   "symbol": "MATX",
+   "claimed": "thin minute",
+   "bar": "12:50",
+   "prev_bar": "12:43",
+   "next_bar": "12:52",
+   "poll_before": "12:50:17",
+   "poll_after": "12:53:19",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-10",
+   "setup": "CWT09-gapdn-vwaploss-g10-short",
+   "symbol": "HIBL",
+   "claimed": "thin minute",
+   "bar": "10:30",
+   "prev_bar": "10:28",
+   "next_bar": "10:31",
+   "poll_before": "10:30:10",
+   "poll_after": "10:33:13",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-10",
+   "setup": "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long",
+   "symbol": "LIND",
+   "claimed": "thin minute",
+   "bar": "10:15",
+   "prev_bar": "10:12",
+   "next_bar": "10:16",
+   "poll_before": "10:15:10",
+   "poll_after": "10:17:45",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-10",
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "symbol": "ARLO",
+   "claimed": "thin minute",
+   "bar": "14:35",
+   "prev_bar": "14:33",
+   "next_bar": "14:36",
+   "poll_before": "14:35:13",
+   "poll_after": "14:37:56",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-10",
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "symbol": "EFX",
+   "claimed": "thin minute",
+   "bar": "14:30",
+   "prev_bar": "14:28",
+   "next_bar": "14:31",
+   "poll_before": "14:30:36",
+   "poll_after": "14:32:45",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-10",
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "symbol": "EZGO",
+   "claimed": "thin minute",
+   "bar": "14:30",
+   "prev_bar": "14:25",
+   "next_bar": "14:31",
+   "poll_before": "14:30:36",
+   "poll_after": "14:32:45",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-10",
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "symbol": "HLF",
+   "claimed": "thin minute",
+   "bar": "14:00",
+   "prev_bar": "13:58",
+   "next_bar": "14:01",
+   "poll_before": "14:00:12",
+   "poll_after": "14:03:06",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-10",
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "symbol": "OUT",
+   "claimed": "thin minute",
+   "bar": "14:35",
+   "prev_bar": "14:33",
+   "next_bar": "14:36",
+   "poll_before": "14:35:13",
+   "poll_after": "14:37:56",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing",
+   "date": "2026-12-10",
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "symbol": "PRKS",
+   "claimed": "thin minute",
+   "bar": "14:30",
+   "prev_bar": "14:28",
+   "next_bar": "14:31",
+   "poll_before": "14:30:36",
+   "poll_after": "14:32:45",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing2",
+   "date": "2026-12-11",
+   "setup": "CWT09-gapdn-bounce-g10-lowerhalf-short",
+   "symbol": "IREZ",
+   "claimed": "thin minute",
+   "bar": "10:51",
+   "prev_bar": "10:48",
+   "next_bar": "10:52",
+   "poll_before": "10:50:21",
+   "poll_after": "10:53:22",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing2",
+   "date": "2026-12-11",
+   "setup": "RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230",
+   "symbol": "IEX",
+   "claimed": "thin minute",
+   "bar": "10:30",
+   "prev_bar": "10:28",
+   "next_bar": "10:31",
+   "poll_before": "10:30:16",
+   "poll_after": "10:33:30",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing2",
+   "date": "2026-12-11",
+   "setup": "RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230",
+   "symbol": "MUSA",
+   "claimed": "thin minute",
+   "bar": "11:36",
+   "prev_bar": "11:31",
+   "next_bar": "11:37",
+   "poll_before": "11:35:21",
+   "poll_after": "11:38:02",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testing2",
+   "date": "2026-12-11",
+   "setup": "ST7-rsi50dn-long-pm-t1s1-FD",
+   "symbol": "HNGE",
+   "claimed": "thin minute",
+   "bar": "14:45",
+   "prev_bar": "14:43",
+   "next_bar": "14:46",
+   "poll_before": "14:45:28",
+   "poll_after": "14:48:51",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingd",
+   "date": "2026-12-18",
+   "setup": "GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long",
+   "symbol": "DKS",
+   "claimed": "missing or late bar",
+   "bar": "12:11",
+   "prev_bar": "12:08",
+   "next_bar": "12:12",
+   "poll_before": "12:10:24",
+   "poll_after": "12:13:30",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": false,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "breadth_open": 0.8738,
+    "sma20_dist_pct": 0.9888,
+    "tod": 1210.0
+   },
+   "layers": [
+    "breadth_open > 0.65",
+    "flow_shift <= -1.2",
+    "macd_hist >= 0.079",
+    "sma20_dist_pct >= 0.59",
+    "window 1130-1400"
+   ],
+   "window": [
+    1130,
+    1400
+   ],
+   "own": {
+    "fromOpen": 1.741,
+    "vwapDistPct": 1.2886,
+    "gap": -0.1792
+   },
+   "frame_check": {
+    "fromOpen": 1.741,
+    "vwapDistPct": 1.2886,
+    "gap": -0.1792
+   }
+  },
+  {
+   "account": "testingd",
+   "date": "2026-12-18",
+   "setup": "GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long",
+   "symbol": "GGLL",
+   "claimed": "thin minute",
+   "bar": "11:30",
+   "prev_bar": "11:28",
+   "next_bar": "11:31",
+   "poll_before": "11:30:23",
+   "poll_after": "11:33:40",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingd",
+   "date": "2026-12-18",
+   "setup": "GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long",
+   "symbol": "SIG",
+   "claimed": "thin minute",
+   "bar": "11:40",
+   "prev_bar": "11:38",
+   "next_bar": "11:41",
+   "poll_before": "11:40:18",
+   "poll_after": "11:43:34",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingd",
+   "date": "2026-12-18",
+   "setup": "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long",
+   "symbol": "BRVE",
+   "claimed": "thin minute",
+   "bar": "13:06",
+   "prev_bar": "13:03",
+   "next_bar": "13:07",
+   "poll_before": "13:05:23",
+   "poll_after": "13:08:27",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingd",
+   "date": "2026-12-18",
+   "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+   "symbol": "BURL",
+   "claimed": "thin minute",
+   "bar": "10:00",
+   "prev_bar": "09:58",
+   "next_bar": "10:01",
+   "poll_before": "10:00:19",
+   "poll_after": "10:02:55",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-09",
+   "setup": "GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long",
+   "symbol": "MHO",
+   "claimed": "thin minute",
+   "bar": "14:15",
+   "prev_bar": "14:12",
+   "next_bar": "14:17",
+   "poll_before": "14:15:18",
+   "poll_after": "14:18:43",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-09",
+   "setup": "GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long",
+   "symbol": "SKT",
+   "claimed": "thin minute",
+   "bar": "11:25",
+   "prev_bar": "11:23",
+   "next_bar": "11:27",
+   "poll_before": "11:25:18",
+   "poll_after": "11:28:12",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-09",
+   "setup": "LIQ-pdl-sweep-open15-vwap-long",
+   "symbol": "AMP",
+   "claimed": "thin minute",
+   "bar": "14:45",
+   "prev_bar": "14:43",
+   "next_bar": "14:46",
+   "poll_before": "14:45:15",
+   "poll_after": "14:48:19",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-09",
+   "setup": "ULT-05-withgap-cont-short",
+   "symbol": "COHX",
+   "claimed": "thin minute",
+   "bar": "12:30",
+   "prev_bar": "12:28",
+   "next_bar": "12:31",
+   "poll_before": "12:30:18",
+   "poll_after": "12:32:50",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-09",
+   "setup": "ULT-05-withgap-cont-short",
+   "symbol": "SMST",
+   "claimed": "thin minute",
+   "bar": "10:35",
+   "prev_bar": "10:33",
+   "next_bar": "10:36",
+   "poll_before": "10:35:16",
+   "poll_after": "10:38:14",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short",
+   "symbol": "BHVN",
+   "claimed": "thin minute",
+   "bar": "10:45",
+   "prev_bar": "10:43",
+   "next_bar": "10:46",
+   "poll_before": "10:45:15",
+   "poll_after": "10:47:48",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short",
+   "symbol": "HCA",
+   "claimed": "thin minute",
+   "bar": "10:50",
+   "prev_bar": "10:48",
+   "next_bar": "10:51",
+   "poll_before": "10:50:12",
+   "poll_after": "10:52:42",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "L3-gap-slope-lowdist-FD-WB4",
+   "symbol": "CUBI",
+   "claimed": "thin minute",
+   "bar": "12:15",
+   "prev_bar": "12:13",
+   "next_bar": "12:16",
+   "poll_before": "12:15:12",
+   "poll_after": "12:17:36",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "tod": 1215.0,
+    "gap": -3.7538,
+    "sma20_slope_pct": 0.3825,
+    "dist_lod_atr": 0.9635,
+    "rsi5": 86.9369
+   },
+   "layers": [
+    "gap <= -2.657 (V1)",
+    "0.3724 < sma20_slope_pct (D10)",
+    "0.7817 < dist_lod_atr <= 0.9765 (V19)",
+    "rsi5 >= 50 (Workbench WB4 layer)",
+    "full day: bar close 09:50-15:00 ET (YAML window [950, 1500])"
+   ],
+   "window": [
+    950,
+    1500
+   ],
+   "own": {
+    "fromOpen": -1.8253,
+    "vwapDistPct": 0.2785,
+    "gap": -3.7538
+   },
+   "frame_check": {
+    "fromOpen": -1.8253,
+    "vwapDistPct": 0.2785,
+    "gap": -3.7538
+   }
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "NM-AMS-N1-quiet-morning-short",
+   "symbol": "LFST",
+   "claimed": "before first poll",
+   "bar": "09:59",
+   "prev_bar": "09:58",
+   "next_bar": "10:00",
+   "poll_before": null,
+   "poll_after": "10:03:53",
+   "decided_by": [],
+   "cause": "before first poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "sma20_slope_pct": -1.7939,
+    "buyPressure": 0.3469,
+    "tod": 1000.0
+   },
+   "layers": [
+    "sma20_slope_pct <= -0.7373 (SMA20 slope over 5 bars % (frame column))",
+    "day_vs_prev_range <= 0.4091 (today's range so far / prior day's range)",
+    "buyPressure >= 0.3115 (signed volume share, 19 bars (frame column))",
+    "window: bar close 1000 <= tod < 1100 ET (hi >= 1500 includes 15:00) (YAML window [1000, 1100])"
+   ],
+   "window": [
+    1000,
+    1100
+   ],
+   "own": {
+    "fromOpen": 5.8195,
+    "vwapDistPct": 3.5073,
+    "gap": -1.941
+   },
+   "frame_check": {
+    "fromOpen": 5.8195,
+    "vwapDistPct": 3.5073,
+    "gap": -1.941
+   }
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "NM-AMS-N1-quiet-morning-short",
+   "symbol": "PDBC",
+   "claimed": "before first poll",
+   "bar": "09:59",
+   "prev_bar": "09:58",
+   "next_bar": "10:00",
+   "poll_before": null,
+   "poll_after": "10:03:53",
+   "decided_by": [],
+   "cause": "before first poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "NS4-pm-vwap-reclaim-oversold-short-FD",
+   "symbol": "ENS",
+   "claimed": "thin minute",
+   "bar": "14:10",
+   "prev_bar": "14:06",
+   "next_bar": "14:11",
+   "poll_before": "14:10:16",
+   "poll_after": "14:12:49",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "NS4-pm-vwap-reclaim-oversold-short-FD",
+   "symbol": "GLXY",
+   "claimed": "before first poll",
+   "bar": "09:54",
+   "prev_bar": "09:53",
+   "next_bar": "09:55",
+   "poll_before": null,
+   "poll_after": "10:03:53",
+   "decided_by": [],
+   "cause": "before first poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "NS4-pm-vwap-reclaim-oversold-short-FD",
+   "symbol": "NVDL",
+   "claimed": "before first poll",
+   "bar": "09:54",
+   "prev_bar": "09:53",
+   "next_bar": "09:55",
+   "poll_before": null,
+   "poll_after": "10:03:53",
+   "decided_by": [],
+   "cause": "before first poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "rsi": 29.0347,
+    "rsi5": 28.8226,
+    "fromOpen": 2.7392,
+    "sma50_dist_pct": -5.7191,
+    "vwapDistPct": 0.0654,
+    "tod": 955.0
+   },
+   "layers": [
+    "price reclaims VWAP on this bar",
+    "RSI(14) <= 30",
+    "stock up > 2% from the open",
+    "full day: bar close 09:50-15:00 ET (YAML window [950, 1500])"
+   ],
+   "window": [
+    950,
+    1500
+   ],
+   "own": {
+    "fromOpen": 2.7392,
+    "vwapDistPct": 0.0654,
+    "gap": -7.4946
+   },
+   "frame_check": {
+    "fromOpen": 2.7392,
+    "vwapDistPct": 0.0654,
+    "gap": -7.4946
+   }
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "NS4-pm-vwap-reclaim-oversold-short-FD",
+   "symbol": "NVDU",
+   "claimed": "before first poll",
+   "bar": "09:54",
+   "prev_bar": "09:53",
+   "next_bar": "09:55",
+   "poll_before": null,
+   "poll_after": "10:03:53",
+   "decided_by": [],
+   "cause": "before first poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "rsi": 29.3162,
+    "rsi5": 27.5152,
+    "fromOpen": 2.8414,
+    "sma50_dist_pct": -5.6421,
+    "vwapDistPct": 0.3083,
+    "tod": 955.0
+   },
+   "layers": [
+    "price reclaims VWAP on this bar",
+    "RSI(14) <= 30",
+    "stock up > 2% from the open",
+    "full day: bar close 09:50-15:00 ET (YAML window [950, 1500])"
+   ],
+   "window": [
+    950,
+    1500
+   ],
+   "own": {
+    "fromOpen": 2.8414,
+    "vwapDistPct": 0.3083,
+    "gap": -7.5081
+   },
+   "frame_check": {
+    "fromOpen": 2.8414,
+    "vwapDistPct": 0.3083,
+    "gap": -7.5081
+   }
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "NS4-pm-vwap-reclaim-oversold-short-FD",
+   "symbol": "NVDX",
+   "claimed": "before first poll",
+   "bar": "09:54",
+   "prev_bar": "09:53",
+   "next_bar": "09:55",
+   "poll_before": null,
+   "poll_after": "10:03:53",
+   "decided_by": [],
+   "cause": "before first poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "BR",
+   "claimed": "thin minute",
+   "bar": "11:25",
+   "prev_bar": "11:23",
+   "next_bar": "11:26",
+   "poll_before": "11:25:15",
+   "poll_after": "11:27:34",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "rsi": 59.8935,
+    "gap": -2.1467,
+    "heat": -20.698,
+    "buyPressure": -0.2348,
+    "tod": 1125.0
+   },
+   "layers": [
+    "MarcoFlow heat <= -20 (bearish)",
+    "buyPressure < -0.15 (net selling)",
+    "55 <= RSI(14) <= 65",
+    "gapped down at the open",
+    "full day: bar close 09:50-15:00 ET (YAML window [950, 1500])"
+   ],
+   "window": [
+    950,
+    1500
+   ],
+   "own": {
+    "fromOpen": -1.3746,
+    "vwapDistPct": 0.1099,
+    "gap": -2.1467
+   },
+   "frame_check": {
+    "fromOpen": -1.3746,
+    "vwapDistPct": 0.1099,
+    "gap": -2.1467
+   }
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "PPL",
+   "claimed": "before first poll",
+   "bar": "09:54",
+   "prev_bar": "09:53",
+   "next_bar": "09:55",
+   "poll_before": null,
+   "poll_after": "10:03:53",
+   "decided_by": [],
+   "cause": "before first poll",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "RVTY",
+   "claimed": "thin minute",
+   "bar": "14:30",
+   "prev_bar": "14:28",
+   "next_bar": "14:31",
+   "poll_before": "14:30:13",
+   "poll_after": "14:32:50",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "USFD",
+   "claimed": "thin minute",
+   "bar": "10:55",
+   "prev_bar": "10:53",
+   "next_bar": "10:56",
+   "poll_before": "10:55:14",
+   "poll_after": "10:57:47",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "VHT",
+   "claimed": "thin minute",
+   "bar": "13:15",
+   "prev_bar": "13:11",
+   "next_bar": "13:16",
+   "poll_before": "13:15:13",
+   "poll_after": "13:17:40",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-23",
+   "setup": "NS4-pm-vwap-reclaim-oversold-short-FD",
+   "symbol": "DTM",
+   "claimed": "thin minute",
+   "bar": "14:11",
+   "prev_bar": "14:08",
+   "next_bar": "14:12",
+   "poll_before": "14:10:20",
+   "poll_after": "14:13:31",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-23",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "BNTX",
+   "claimed": "thin minute",
+   "bar": "12:36",
+   "prev_bar": "12:32",
+   "next_bar": "12:37",
+   "poll_before": "12:35:17",
+   "poll_after": "12:38:03",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "rsi": 57.5163,
+    "gap": -0.7283,
+    "heat": -22.2802,
+    "buyPressure": -0.3371,
+    "tod": 1235.0
+   },
+   "layers": [
+    "MarcoFlow heat <= -20 (bearish)",
+    "buyPressure < -0.15 (net selling)",
+    "55 <= RSI(14) <= 65",
+    "gapped down at the open",
+    "full day: bar close 09:50-15:00 ET (YAML window [950, 1500])"
+   ],
+   "window": [
+    950,
+    1500
+   ],
+   "own": {
+    "fromOpen": 0.1143,
+    "vwapDistPct": -0.0096,
+    "gap": -0.7283
+   },
+   "frame_check": {
+    "fromOpen": 0.1143,
+    "vwapDistPct": -0.0096,
+    "gap": -0.7283
+   }
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-23",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "MTSI",
+   "claimed": "thin minute",
+   "bar": "13:25",
+   "prev_bar": "13:23",
+   "next_bar": "13:26",
+   "poll_before": "13:25:21",
+   "poll_after": "13:28:15",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": true,
+   "fires_on_that_bar": true,
+   "eligible": true,
+   "earlier_signals": [],
+   "values": {
+    "rsi": 58.3517,
+    "gap": -2.4783,
+    "heat": -32.9083,
+    "buyPressure": -0.1802,
+    "tod": 1325.0
+   },
+   "layers": [
+    "MarcoFlow heat <= -20 (bearish)",
+    "buyPressure < -0.15 (net selling)",
+    "55 <= RSI(14) <= 65",
+    "gapped down at the open",
+    "full day: bar close 09:50-15:00 ET (YAML window [950, 1500])"
+   ],
+   "window": [
+    950,
+    1500
+   ],
+   "own": {
+    "fromOpen": -0.5933,
+    "vwapDistPct": -0.3255,
+    "gap": -2.4783
+   },
+   "frame_check": {
+    "fromOpen": -0.5933,
+    "vwapDistPct": -0.3255,
+    "gap": -2.4783
+   }
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-23",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "NOBL",
+   "claimed": "thin minute",
+   "bar": "13:35",
+   "prev_bar": "13:33",
+   "next_bar": "13:36",
+   "poll_before": "13:35:19",
+   "poll_after": "13:38:18",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-23",
+   "setup": "RW7-gapdn-bounce-early-short-FD",
+   "symbol": "SIG",
+   "claimed": "thin minute",
+   "bar": "12:45",
+   "prev_bar": "12:43",
+   "next_bar": "12:46",
+   "poll_before": "12:45:18",
+   "poll_after": "12:48:15",
+   "decided_by": [],
+   "cause": "thin minute",
+   "poll_ok": true,
+   "cause_ok": true,
+   "sampled": false
+  }
+ ],
+ "looked": [
+  {
+   "account": "explore1",
+   "date": "2026-12-04",
+   "seat": "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4",
+   "a11": "2 GATE OFF",
+   "file": {
+    "bars": [
+     6320,
+     6152
+    ],
+    "watched": 0.973,
+    "missed": {
+     "thin minute": 165,
+     "missing or late bar": 3
+    }
+   },
+   "names": 904,
+   "bars": [
+    6323,
+    6155
+   ],
+   "watched": 0.973,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  },
+  {
+   "account": "testing2",
+   "date": "2026-12-11",
+   "seat": "RW6G1-ns2-up3-vwap2sd-short-FD-WB3",
+   "a11": "4 PATTERN ABSENT",
+   "file": {
+    "bars": [
+     43350,
+     40334
+    ],
+    "watched": 0.93,
+    "missed": {
+     "no poll": 1664,
+     "thin minute": 1322,
+     "missing or late bar": 30
+    }
+   },
+   "names": 886,
+   "bars": [
+    43363,
+    40347
+   ],
+   "watched": 0.93,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  },
+  {
+   "account": "testing2",
+   "date": "2026-12-11",
+   "seat": "CWT04-backside-vwaptest-a15-short",
+   "a11": "4 PATTERN ABSENT",
+   "file": {
+    "bars": [
+     73483,
+     68260
+    ],
+    "watched": 0.929,
+    "missed": {
+     "no poll": 2153,
+     "thin minute": 3003,
+     "missing or late bar": 67
+    }
+   },
+   "names": 1169,
+   "bars": [
+    73526,
+    68304
+   ],
+   "watched": 0.929,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  },
+  {
+   "account": "testing2",
+   "date": "2026-12-11",
+   "seat": "GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short",
+   "a11": "2 GATE OFF",
+   "file": {
+    "bars": [
+     22122,
+     19716
+    ],
+    "watched": 0.891,
+    "missed": {
+     "no poll": 1664,
+     "thin minute": 724,
+     "missing or late bar": 18
+    }
+   },
+   "names": 886,
+   "bars": [
+    22127,
+    19721
+   ],
+   "watched": 0.891,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-09",
+   "seat": "GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long",
+   "a11": "2 GATE OFF",
+   "file": {
+    "bars": [
+     11395,
+     11198
+    ],
+    "watched": 0.983,
+    "missed": {
+     "thin minute": 196,
+     "missing or late bar": 1
+    }
+   },
+   "names": 877,
+   "bars": [
+    11397,
+    11200
+   ],
+   "watched": 0.983,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-24",
+   "seat": "GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1",
+   "a11": "4 PATTERN ABSENT",
+   "file": {
+    "bars": [
+     15164,
+     14615
+    ],
+    "watched": 0.964,
+    "missed": {
+     "thin minute": 545,
+     "missing or late bar": 4
+    }
+   },
+   "names": 894,
+   "bars": [
+    20125,
+    14622
+   ],
+   "watched": 0.727,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-03",
+   "seat": "LD5-st2-breadthup-t05s1-long",
+   "a11": "4 PATTERN ABSENT",
+   "file": {
+    "bars": [
+     25338,
+     21001
+    ],
+    "watched": 0.829,
+    "missed": {
+     "before first poll": 3612,
+     "thin minute": 724,
+     "missing or late bar": 1
+    }
+   },
+   "names": 1210,
+   "bars": [
+    25355,
+    21018
+   ],
+   "watched": 0.829,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-23",
+   "seat": "IDX3-spy075-0955-3x-trail",
+   "a11": "IDX",
+   "file": {
+    "bars": [
+     32,
+     24
+    ],
+    "watched": 0.75,
+    "missed": {
+     "no poll": 8
+    }
+   },
+   "params": {
+    "scale_out_r": "None",
+    "scale_out_frac": "0.5",
+    "trade_candidates": "['SPXL', 'UPRO']",
+    "pick": "max_dollar_volume",
+    "signal_symbol": "SPY",
+    "dip_pct": "0.75",
+    "dip_by": "09:55",
+    "entry_from": "09:50",
+    "entry_until": "10:05",
+    "trigger": "recovery",
+    "recovery_frac": "0.2",
+    "stop_buffer_frac": "0.1",
+    "target": "None",
+    "trail_r": "1.0",
+    "trail_after_r": "1.0",
+    "testing": "{'added': '2026-10-16', 'source': 'research/bdi/idxdip1015', 'variant': 'V3', 'bar': 'forward test (owner request); research bar not met'}"
+   },
+   "max_drop_pct": 0.216,
+   "drop_by_0955": 0.216,
+   "layers": "IndexDipBounce",
+   "first_poll": "09:30:01"
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-23",
+   "seat": "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short",
+   "a11": "2 GATE OFF",
+   "file": {
+    "bars": [
+     22344,
+     21214
+    ],
+    "watched": 0.949,
+    "missed": {
+     "thin minute": 1118,
+     "missing or late bar": 12
+    }
+   },
+   "names": 897,
+   "bars": [
+    22370,
+    21240
+   ],
+   "watched": 0.949,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  },
+  {
+   "account": "testingf",
+   "date": "2026-12-23",
+   "seat": "GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short",
+   "a11": "2 GATE OFF",
+   "file": {
+    "bars": [
+     29545,
+     27717
+    ],
+    "watched": 0.938,
+    "missed": {
+     "thin minute": 1811,
+     "missing or late bar": 17
+    }
+   },
+   "names": 1188,
+   "bars": [
+    29596,
+    27768
+   ],
+   "watched": 0.938,
+   "triggers_full_day": [],
+   "n_triggers": 0
+  }
+ ]
+}
