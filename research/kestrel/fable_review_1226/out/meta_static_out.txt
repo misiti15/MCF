@@ -1,0 +1,15 @@
+== research branch (origin/claude/charming-mccarthy-i3rhhr e4e0f76d9b)
+lines: {'SAFE': 14, 'TRAP': 3, 'CHECK': 5, 'SAFE(info)': 15} | files: 35 with a TRAP line: 3 with a CHECK line: 3
+CHECK | research/explorer/2026-12-25-A-signal-funnel/t4_mask/mask.py:73 | info = [json.loads(i) if i else {} for i in s["info"]]
+CHECK | research/explorer/2026-12-25-A-signal-funnel/t5_context/t5.py:185 | s["bar"] = [json.loads(i).get("bar_time") if i else None for i in s["info"]]
+CHECK | research/explorer/2026-12-25-A-signal-funnel/t5_context/t5.py:286 | s["spr"] = [json.loads(i).get("spread_bps") if i else None for i in s["info"]]
+CHECK | research/explorer/2026-12-25-A-signal-funnel/verify_counts/v3_t5.py:61 | T2["bm"] = T2.signal_time.str[11:13].astype(int) * 60 + T2.signal_time.str[14:16].astype(int); S1["bt"] = [json.loads(i).get("bar_time") if i else Non
+CHECK | research/explorer/2026-12-25-A-signal-funnel/verify_counts/v3_t5.py:77 | S1["spr"] = [json.loads(i).get("spread_bps") if i else None for i in S1["info"]]; S1["spr"] = pd.to_numeric(S1.spr); E = {}
+TRAP | research/bdi/eu1103/open/latency.py:44 | return json.loads(x).get(k)
+TRAP | research/kestrel/model/build_dataset.py:67 | return json.loads(str(m))
+TRAP | research/live_ready/load.py:20 | try: return json.loads(x)
+
+== code branch (origin/claude/intraday-trading-system-witis4 6050cae77a)
+lines: {'SAFE': 12, 'TRAP': 2, 'SAFE(info)': 8} | files: 22 with a TRAP line: 2 with a CHECK line: 0
+TRAP | research/bdi/eu1103/open/latency.py:44 | return json.loads(x).get(k)
+TRAP | research/live_ready/load.py:20 | try: return json.loads(x)

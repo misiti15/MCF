@@ -49,6 +49,15 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   standard in the beginner study. (research/beginner_1120)
 - Exits: hold to the set stop / target. 0 of 3,836 exit/lock rules, 0 of 18,144 break-even rules and riding to 15:55
   (−0.004R) changed nothing for the better. (giveback_1119, owner1120 BE-NO, tod_1216)
+- Since ARENA (12-02..12-24, 17 sessions, 6,966 arena lots) the loss rate is −0.027R per lot against −0.173 before
+  (before costs +0.005 vs −0.124); worst arena day −125R vs −1,202R; account-days at −20R or worse 5.9% vs 27.9%;
+  Testing H has no day worse than −13R (6 of 40 before). Risk is contained; edge is not found. (fable_review_1226/
+  STRENGTHS.md §1)
+- The −2R per-setup stop saved 32.5R net 12-03..12-24; keep as is. (bdi/sat_1226 §3)
+- The books pay when the tide matches the side (shorts on SPY-down days +0.238R per lot, longs on up days +0.134,
+  since ARENA) and lose on the other side; market-adjusted, every cell is negative: tide, not picking. (STRENGTHS §6)
+- Watch list, not contenders: GEN-261019-10 FlowShift PM short (positive before and after 12-02, raw and
+  market-adjusted), RW6-ns2-up3-short-FD, GEN-261029-06, GEN-261020-09 (adjusted only). (STRENGTHS §7)
 
 ## 4. Who moves vs which way (the Move Hunt core)
 - WHO moves is visible at 09:50: earnings day (~12x), a wide 09:30-09:50 range (~4x), gap, volume surge and ATR% pick
@@ -111,8 +120,12 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - **Kestrel-M v0** (47,822 Live lots, 36 OOS sessions): no lift — per-session rank corr +0.015 (t 0.59), top-decile gap
   +0.003R (t 0.05), = baselines = random; p_win sorts win RATE (42% → 53%) but not R; Brier skill −4.5%.
   (research/kestrel/model/V0_RESULTS.md)
-- **Leak lesson:** `trades.meta` is rewritten at some exits (target fills lose the entry quote) — never take entry-time
-  features from it; use `signals.info` (same broker_order_id). (research/kestrel/model/PLAN.md addendum A)
+- **Leak lesson (corrected 12-26):** `trades.meta` is NOT rewritten: its entry fields are present on 100% of lots for
+  every exit reason. The exit step APPENDS tokens (`;touch_fill` = target fill, `;costs=lr8`, `;exit_parts=`), and a
+  parse cut at one suffix (or none) fails on exactly the target fills, so "missing" = "hit its target". Parse with
+  `mcf.research.meta.entry_meta` (or cut at the first `;` after the JSON), or use `signals.info`. 35 scripts checked:
+  1 old trap (bdi/eu1103/open/latency.py), Kestrel-M v0 fixed. (fable_review_1226/out/meta_*.txt; replaces the
+  "rewritten at exits" wording of PLAN.md addendum A)
 - Off-live sources get 0 ranking weight (SRCV1); 2,000 screen trades are not 275 live trades. (CLAUDE.md effective
   sessions; research/src_value)
 
@@ -136,6 +149,17 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - Multiple testing: count every configuration; bar t ≥ max(1.5, √(2 ln N)); rank by total R not avg R (PBO 0.74 vs
   0.24). (swarm1010; rule 33)
 - Running research configuration count passed ~80,700 by 12-06 (+66,000 GEN pool). (options_hold_1206; gen_pool_1222)
+- Market-adjusted R (lot R minus side × beta × SPY over the holding minutes; `mcf/analytics/madj.py`) is the faster
+  score: sessions to see +0.05R per lot fall 25 → 9 (arena), ~120 → 15-20 (one side), median setup 361 → 237; the
+  long/short daily link falls −0.87 → −0.37. On it the arena is −0.072R per lot (day t −4.05) since ARENA: the market
+  added +0.045R per lot by luck of the tape (its day t 0.2-0.3). Use it for every pooled verdict. (KQ-09,
+  fable_review_1226/out/madj_out.txt)
+- Positive control: with today's gates a true +0.20R setup passes path-to-live step 1 within 60 sessions 30-39% of
+  the time (120: 51-66%) and is sent to the Graveyard first 1-2%; a +0.05R one is retired first 20-29%; a no-edge one
+  passes 2-3% by 60 sessions. The gate is sound and slow for small edges: aim at ≥ 0.20R. (KQ-11,
+  fable_review_1226/out/positive_control_out.txt)
+- `sessions_needed(sd of the per-day mean, edge)` and `detectable_edge` in `mcf/analytics/madj.py` are the shared
+  minimum-detectable-effect calculator; quote one of them with every verdict. (KQ-06)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
