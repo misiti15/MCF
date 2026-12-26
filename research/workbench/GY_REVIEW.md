@@ -205,4 +205,76 @@ Rule-change context inside the window: 11-20 footrace / stop rounding, 12-02 ARE
   archive-ready); GEN-261019-03 and GEN-261027-03 moved from Promise to archive candidate (record turned negative), both held; Promise 22 -> 24 with
   6 new (GEN-261021-02, NS5, GEN-261019-06, CWT13-vwapstretch-z075-short, GEN-261028-07, NM-RWR1; GEN-261028-07 was already on the Workbench).
   Still learning includes GEN-261029-04 (-29.2R on 57 trades, 4 sessions) and GEN-261022-04 (-12.1R on 19 trades): below the archive test's reps.
+## Weekly review, 2026-12-26 (gy_review_2026-12-26.csv; Graveyard lots through Thu 12-24 — Fri 12-25 market holiday, 12-24 a half day; roster = the Graveyard as of the 12-26 trunk config, 63 setups)
+Graveyard-period record only (closed live lots in the Graveyard account, LR8 R after costs via mcf.costs.cost_r_lr8, identical signals once);
+levels from mcf/report/winning_setups.py; day t and avg R w/o top 2 days from mcf/analytics/robust.py. Graveyard stats are reported plainly, never as
+reasons to be excited. Graveyard guests (`gy-guest`, testing setups hosted in the Graveyard account) are not Graveyard setups and are left out, as in
+1212 / 1219. Workbench detail: gy_review_1226/ (PREREG.md pushed before scoring, commit 2997563118; RESULTS.md).
+Rule-change context inside the window: 11-20 footrace / stop rounding, 12-02 ARENA U2 (-2R per-setup latch, 100 lots), 12-03 halt scale; 12-17
+BAR-LEVELS-30-15 (reporting only). No setup / exit rule change for Graveyard setups 12-19..12-24 (ledger: GEN-WEEKLY-1220 / GEN-FILL-1221 placements,
+FASTVAL-1222 research, ROT-B8 moves effective 12-28).
+- **Contender test used:** this doc's definition (>= 20 trades, total R > 0, avg R w/o best day > 0), as 1219; both flags in the CSV.
+- **Counts (60 scored): Promise 23, Still learning 20, Archive candidate 17.** Also listed, not scored: 3 incoming from session 12-28 (ROT-B8 Graveyard
+  floor: SR-R9F-inplay-momentum-vote, GEN-261022-03, GEN-261202-03). No retirements since 12-19. 12-21 arrivals with no Graveyard trades yet:
+  MF2-open-rsimidhi-flowsell, GEN-261023-10 (Still learning).
+- **Promise (23)** — most bounces are one or two big days (12-08..12-10, 12-14, 12-16..12-18, 12-22, 12-23).
+
+| Setup | GY n / R | avg R w/o best day | best-day share | day t | avg R w/o top 2 days | why Promise | Workbench |
+|---|---|---|---|---|---|---|---|
+| GEN-261027-06 | 196 / +31.4R | -0.107 | 149% | +0.27 | -0.386 | total>0 on >=10 | GY 1212 teardown only (C3-WB) |
+| GEN-261022-08 | 131 / +29.9R | -0.057 | 120% | +0.98 | -0.179 | total>0 on >=10; Contender in GY | already on the Workbench: WB-TOP30-1204 comeback (0 of 3 pass) |
+| MF2-open-rsimidhi-flowsell-FD-WB3 | 27 / +17.4R | +0.197 | 85% | +0.12 | -0.436 | total>0 on >=10; Contender in GY | GY 1212 teardown only (C3-WB: derivative of a losing parent with 100+ live trades) |
+| GEN-261022-01 | 333 / +16.9R | -0.215 | 479% | +0.28 | -0.307 | total>0 on >=10 | already on the Workbench: WB-TOP30-1204 comeback (0 of 3 pass) |
+| GEN-261027-07 | 65 / +16.4R | -0.068 | 118% | +0.15 | -0.183 | total>0 on >=10; last5>+3R; Contender in GY | GY 1212 teardown only (C3-WB) |
+| GEN-261021-02 | 43 / +15.7R | +0.042 | 94% | – | – | total>0 on >=10; last5>+3R; Contender in GY | GY 1219 teardown + parent 2Y only (C3-WB); 2Y +0.101 |
+| GEN-261026-02 | 66 / +15.4R | -0.313 | 165% | -0.63 | -0.504 | total>0 on >=10; last5>+3R | already on the Workbench: Workbench 11-16 (WB1-WB3) |
+| GEN-261019-01 | 19 / +9.4R | +0.334 | 72% | +3.54 | +0.188 | total>0 on >=10; last5>+3R | already on the Workbench: GY 1205 (0 of 2 pass) |
+| GEN-261022-06 | 61 / +8.6R | -0.297 | 217% | -0.73 | -0.325 | total>0 on >=10; last5>+3R | GY 1212 teardown only (C3-WB) |
+| NS5-sma50-flush-oversold-long | 16 / +8.0R | +0.367 | 63% | +1.57 | +0.105 | total>0 on >=10; last5>+3R | GY 1219 Workbench, 2 copies -> 0 pass (both lose on 2Y) |
+| RW6G1-ns2-up3-vwap2sd-short-FD | 123 / +6.8R | -0.041 | 160% | +0.59 | -0.096 | total>0 on >=10; last5>+3R; Contender in GY | already on the Workbench: Workbench 11-16 (WB3 copy in Testing A) |
+| NM-ETF-late-dip-di-long-WB4 | 19 / +4.3R | +0.194 | 50% | +0.69 | +0.027 | total>0 on >=10 | GY 1212 Workbench (WB2 rule pass, fails T3/T2) |
+| GEN-261019-06 | 79 / +3.8R | -0.161 | 270% | -0.26 | -0.210 | total>0 on >=10; last5>+3R | GY 1219 teardown + parent 2Y only (C3-WB); 2Y +0.114 |
+| GEN-261019-08 | 9 / +3.2R | -0.418 | 126% | – | – | last5>+3R | **new**: Workbench 1226, 2 copies (breadth <= 0.5; SPY < -0.1%) -> 0 pass (both fail avg R w/o best day on CHECK and 2Y); parent 2Y +0.076 |
+| CWT13-vwapstretch-z075-short | 41 / +2.2R | -0.246 | 374% | -0.50 | -0.506 | total>0 on >=10; last5>+3R | GY 1219 Workbench, 2 copies -> 0 pass |
+| RW7-gapdn-bounce-early-short-FD-WB3 | 85 / +1.5R | -0.065 | 379% | -0.10 | -0.141 | total>0 on >=10; Contender in GY | GY 1212 teardown only (C3-WB) |
+| GEN-261028-07 | 12 / +0.0R | -0.167 | – | -0.65 | -0.388 | total>0 on >=10 | already on the Workbench: WB-TOP30-1204 / WB night 1204 (WB1-WB4, 0 pass) |
+| RW1-gapdn-bounce-flowsell-short-FD-WB3 | 31 / +0.0R | -0.144 | – | -0.81 | -0.337 | total>0 on >=10; Contender in GY | GY 1212 teardown only (C3-WB) |
+| L3-gap-slope-fromopen-FD-RQa-1230 | 60 / -13.6R | -0.381 | – | -1.34 | -0.460 | Contender in GY | GY 1212 teardown only (C3-WB) |
+| GEN-261029-08 | 100 / -17.4R | -0.285 | – | -0.36 | -0.501 | Contender in GY | GY 1212 teardown only (C3-WB) |
+| ST4-emadn-long-am-t1s05-FD | 58 / -17.5R | -0.514 | – | -1.43 | -0.571 | Contender in GY | already on the Workbench: WB-TOP30-1204 comeback (0 of 2 pass) |
+| GEN-261029-01 | 565 / -26.7R | -0.184 | – | -0.48 | -0.304 | last5>+3R; Contender in GY | already on the Workbench: WB-TOP30-1204 comeback (WB1 in Testing B) |
+| MF1-945-flowsell-vwapup | 69 / -37.8R | -0.747 | – | -0.87 | -0.857 | Contender in GY | already on the Workbench: GY 1205 (WB1 rule pass, fails T3/T2) |
+
+- **Workbench 1226 (3 parents with copies + 4 parent-only 2-year runs, 76 FIT configurations, 6 single-gate copies; engine disk extended to 12-24 by a
+  GET-only Alpaca SIP fetch):** 3 copies meet the Workbench rule (ULT-13-WB1 *breadth >= 0.5*, ULT-13-WB2 *SPY up from the open*, GEN-261022-04-WB2
+  *sma20 distance >= 0.649%*) — **0 pass the T3/T2 deploy bar**. Nothing deployed; no PR. New Promise GEN-261019-08: 0 of 2 (both fail avg R w/o best day).
+- **Archive candidates (17; owner decision, one at a time; nothing archived).** 13 are HELD because the parent's 2-year backtest is positive (the step-3
+  archive condition is not met); **4 are archive-ready: GEN-261023-03 (as 1219), GEN-261027-08, L3-gap-slope-lowdist-FD-WB4, ULT-05-withgap-cont-short.**
+  No Compass / high-volume big-day exemption applies (most trades per session: GEN-261029-03 25 with 0 days >= +10R; GEN-261020-07 18 with 1).
+
+| Setup | Graveyard record (n / R / avg w/o best day / day t / w/o top 2 / last 10) | Before the Graveyard (n / R / avg w/o best day) | Parent 2-year E1 (n / avg / w/o best day) | Parent T3 / T2 (LIVE-L) | Copies tried (step 3) | Step-3 result |
+|---|---|---|---|---|---|---|
+| GEN-261023-03 | 30 / -11.1R / -0.494 / -2.22 / -0.607 / -11.1R | 35 / -10.1R / -0.385 | 1,736 / -0.011 / -0.046 (1219) | -0.301 / -0.150 (1219) | 1219: WB1 rsi5 <= 11.7 fails CHECK; WB2 no Monday rule pass, fails T3/T2 (-0.311 / -0.124) | **archive-ready** (as 1219): parent negative on every backtest, no copy passes |
+| GEN-261027-08 | 77 / -16.3R / -0.449 / -1.00 / -0.579 / -16.3R | 110 / -17.1R / -0.257 | 852 / -0.013 / -0.119 | – | none now (C3-WB: 187 live trades, -33.4R); Workbench 11-16 WB1-WB2 (no pass) | **archive-ready**: parent 2-year negative, no copy allowed |
+| L3-gap-slope-lowdist-FD-WB4 | 20 / -4.1R / -0.311 / -0.99 / -0.539 / -4.1R | 210 / -128.5R / -0.638 | 1,342 / -0.036 / -0.068 | – | none (C3-WB: 230 live trades, -132.5R) | **archive-ready**: parent 2-year negative, no copy allowed |
+| ULT-05-withgap-cont-short | 80 / -2.1R / -0.028 / -1.27 / -0.030 / -2.1R | 235 / -28.3R / -0.186 | 3,492 / -0.056 / -0.064 | – | none (C3-WB: 315 live trades, -30.4R) | **archive-ready**: parent 2-year negative, no copy allowed |
+| GEN-261019-03 | 40 / -3.2R / -0.195 / -1.33 / -0.259 / -4.4R | 61 / -11.2R / -0.377 | 1,743 / +0.062 / +0.020 (1212) | -0.025 / -0.131 (1212) | 1212: WB1 breadth_open 0.4 fails; WB2 ret3_atr -0.144 rule pass, fails T3/T2 | **parent 2-year positive -> HOLD** (as 1212 / 1219) |
+| GEN-261019-07 | 85 / -14.4R / -0.221 / -1.97 / -0.236 / -14.4R | 48 / -9.4R / -0.441 | 1,102 / +0.042 / +0.016 (1219) | – | none (C3-WB: 133 live trades, -23.8R) | **parent 2-year positive -> HOLD** (as 1219) |
+| GEN-261020-07 | 182 / -7.7R / -0.221 / -0.61 / -0.329 / -7.7R | 129 / -45.6R / -0.531 | 3,115 / +0.039 / -0.038 (1205) | -0.156 / +0.001 (1205) | none now (C3-WB: 311 live trades, -53.3R); 1205 WB1 SPY >= +0.3%, WB2 QQQ up both fail | **parent 2-year positive -> HOLD** (as 1205 / 1212 / 1219) |
+| GEN-261022-04 | 22 / -12.8R / -0.634 / -2.83 / -0.722 / -12.8R | 52 / -21.5R / -0.469 | 700 / +0.083 / -0.041 | +0.098 / -0.211 | **1226**: WB1 no Monday fails CHECK; WB2 sma20 distance >= 0.649% rule pass, fails T3/T2 (T3 w/o best day -0.057; T2 -0.262) | **parent 2-year positive -> HOLD** |
+| GEN-261023-04 | 35 / -13.7R / -0.407 / -2.11 / -0.535 / -13.7R | 71 / -25.6R / -0.378 | 601 / +0.076 / +0.055 (1219) | – | none (C3-WB: 106 live trades, -39.4R) | **parent 2-year positive -> HOLD** (as 1219) |
+| GEN-261023-05 | 47 / -8.0R / -0.484 / -1.99 / -0.480 / -8.0R | 1 / -1.1R / – | 379 / +0.038 / -0.014 (1219) | +0.096 / +0.159 (1219) | 1219: WB1 SPY >= +0.3% fails 2Y; WB2 breadth_open > 0.70 rule pass, fails T3/T2 | **parent 2-year positive -> HOLD** (as 1219) |
+| GEN-261026-06 | 55 / -8.1R / -0.265 / -0.62 / -0.325 / -8.1R | 96 / -26.8R / -0.442 | 1,119 / +0.040 / +0.009 (1219) | – | none (C3-WB: 151 live trades, -34.9R) | **parent 2-year positive -> HOLD** (as 1219) |
+| GEN-261027-02 | 57 / -16.6R / -0.314 / -2.56 / -0.323 / -13.7R | 42 / -16.9R / -0.418 | 524 / +0.113 / +0.085 (1212) | +0.084 / +0.086 (1212) | 1212: WB1 stretch from the open, WB2 window from 13:30 (both fail CHECK) | **parent 2-year positive -> HOLD** (as 1212 / 1219) |
+| GEN-261027-03 | 63 / -7.2R / -0.559 / -1.08 / -0.573 / -7.2R | 50 / -16.3R / -0.438 | 851 / +0.123 / +0.018 (1204) | – | none now (C3-WB: 113 live trades, -23.5R); 1204 copies WB1 / WB2 run in Testing E / B | **parent 2-year positive -> HOLD** (as 1219) |
+| GEN-261027-09 | 23 / -6.1R / -0.421 / -2.00 / -0.623 / -6.4R | 46 / -21.4R / -0.651 | 1,275 / +0.049 / +0.005 (1219) | -0.113 / -0.103 (1219) | 1219: WB1 breadth < 0.4 fails; WB2 gap >= 2.4% rule pass, fails T3/T2 (-0.061 / -0.043) | **parent 2-year positive -> HOLD** (as 1219) |
+| GEN-261029-03 | 275 / -61.4R / -0.270 / -3.64 / -0.279 / -56.7R | 88 / -41.8R / -0.509 | 4,493 / +0.053 / +0.019 (1212) | -0.026 / -0.141 (1212) | none (C3-WB: 363 live trades, -103.3R) | **parent 2-year positive -> HOLD** (as 1212 / 1219) |
+| GEN-261029-04 | 61 / -27.0R / -0.511 / -1.03 / -0.674 / -27.0R | 41 / -14.1R / -0.426 | 1,351 / +0.010 / -0.027 | – | none (C3-WB: 102 live trades, -41.1R) | **parent 2-year positive -> HOLD** |
+| ULT-13-st7-sharp-long | 28 / -1.7R / -0.086 / -0.04 / -0.090 / -1.7R | 71 / -9.6R / -0.155 | 2,189 / +0.008 / +0.003 | -0.056 / -0.083 | **1226**: WB1 breadth >= 0.5, WB2 SPY up from the open: both rule pass, both fail T3/T2 (-0.105 / -0.049; -0.070 / -0.091) | **parent 2-year positive (by a hair) -> HOLD** |
+
+- **Changes from 12-19:** 6 new archive candidates (ULT-13, ULT-05, L3-gap-slope-lowdist-FD-WB4, GEN-261022-04, GEN-261029-04 reached the reps; GEN-261027-08
+  fell from Promise); 3 of them archive-ready (ULT-05, L3-lowdist-WB4, GEN-261027-08), 3 held (2-year positive: ULT-13 +0.008, GEN-261022-04 +0.083,
+  GEN-261029-04 +0.010). GEN-261023-03 is still archive-ready (no owner decision recorded yet). Promise 24 -> 23: GEN-261019-08 new (last 5 sessions
+  > +3R on 9 trades); GEN-261027-08 -> archive candidate; NM-RWR1 -> Still learning (14 trades, -0.6R). Still learning includes GEN-261020-08 (-14.9R on
+  26 trades, 2 sessions) and the RW3 / RW5 Remedy-Q and WB copies that arrived 12-21 (4 sessions each): below the archive test's reps.
 Educational only — not financial advice.
