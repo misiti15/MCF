@@ -83,3 +83,10 @@ The merged list of silent drop places is in `b1/merged.csv`. Late or never-start
 
 ## Files
 PREREG.md, AMENDMENTS.md, catalogue/ and verify_catalogue/ (blind lists), b1/, prototype/ (SPEC.md, silence.patch), rig/ (faster replay), truth/, score/, faults/, cost/, verify_score/, skeptic/, PROPOSALS.md.
+
+## Summary for the coordinating session (also here in case the message does not arrive)
+- **A12 = FAIL.** The silence-journal prototype changed no trade in replay but missed 5 of 7 bars. Don't build it.
+- **A simpler version did better:** one log line plus the half-day calendar named 140 of 141 silent seats right (prototype 124, or 138 with the replay repaired). Found afterwards; fresh test is A55.
+- **PROPOSALS (nothing applied), most important first:** a restart can forget a setup's -2R daily stop (seen once in replay, count it Live: A56); an order can be live without a signal row (A57).
+- **Topics:** A12 done, A55-A58 added.
+- **Commits:** fb3ec3a0 (claim), 8a260891 (pre-registration), 4d0161c3 (amendments and blind lists), a7a4a899 (results).
