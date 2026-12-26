@@ -200,9 +200,9 @@ def test_missed_whatif_never_feeds_live_figures():
 
 # ------------------------------------------------------------------------------------------------- dashboard
 def test_leaderboard_defaults_to_c20_with_every_trade_toggle():
-    # owner 2026-12-20: the default view is now the MCF rank (docs/live/expected.json, display only); C20 and every
-    # trade stay one tap away in the same select
-    assert 'const st = { acct: "all", show: "live", min: 0, rank: "mcf", lab: null, gy: false, cols: false };' in HTML
+    # owner 2026-12-26 (LEAN1): C20 ("First 20 / session") is the default again; every trade and the MCF rank ("Power") are
+    # one-tap coloured buttons; the select stays (hidden) for the same three bases
+    assert 'const st = { acct: "all", show: "live", min: 0, rank: "c20", lab: null, gy: false, cols: false };' in HTML
     assert ('<option value="mcf">Rank: MCF (expected avg R + session limits)</option><option value="c20">Rank: first 20 '
             'lots/day (C20)</option><option value="all">Rank: every trade</option>') in HTML
     # owner 2026-12-04: a setup missing from c20.json ranks on its every-trade score ("new" tag), never silently last

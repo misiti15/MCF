@@ -370,3 +370,26 @@ def test_leaderboard_today_so_far_band():
     assert '"/status.json?t="' in lb and "s.session_date <= LS" in lb and "(s.closed || []).forEach" in lb
     for g in ("Today so far trades", "Today so far R"):
         assert f'"{g}":' in HTML, g
+
+
+def test_lean1_light_refresh_lazy_sections_and_view_buttons():
+    """Owner 2026-12-26 (LEAN1, display only): one shared fetch cache + refresh clock that pauses while the tab is hidden,
+    closed sections that build on first open, first-50-rows tables, one main leaderboard with coloured one-tap views
+    (First 20 / session default, All trades, Power = MCF rank, Simple groups), scoped page watchers."""
+    head = HTML[:HTML.index("</head>")]
+    for needle in ("window.fetch = function", "SLOW_MS = 30 * 60000", "window.setInterval = function", "document.hidden",
+                   "visibilitychange", "window.MCF_LAZY = ", "marketOpen", '"America/New_York"'):
+        assert needle in head, needle
+    assert HTML.index("window.MCF_LAZY = ") < HTML.index("<main>")
+    for cid in ("guild-card", "dec-card", "cmp-card", "skill-card", "acc-all", "sim-card", "solo-card", "gl-card", "live",
+                "pt-card", "pipe-card", "gen-card", "lv-cmp"):
+        assert f'MCF_LAZY("{cid}", () => (() => {{' in HTML, cid
+    for t in ("Trades per day (all accounts)", "Generated setups have their own ranking", "Your decisions", "Other boards", "Research"):
+        assert f'title: "{t}' in HTML, t
+    assert 'details.lazy' in HTML and "Show more (" in HTML and "tr:nth-child(n+51)" in HTML
+    for v, label in (("c20", "First 20 / session"), ("all", "All trades"), ("mcf", "Power <small>(MCF rank: live + backtest for shorts)</small>"),
+                     ("simple", "Simple groups")):
+        assert f'data-v="{v}"' in HTML and label in HTML, v
+    assert '<select id="lb-rank" hidden' in HTML
+    # watchers only scan what a render added
+    assert "apply(document); }); })" not in HTML and "m.addedNodes" in HTML and "tbody tr:not(.sd-row)" in HTML
