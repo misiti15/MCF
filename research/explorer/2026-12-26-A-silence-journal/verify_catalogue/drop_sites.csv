@@ -1,0 +1,146 @@
+id,stage,file,line,condition,drops,silent,reachable_live,normal_or_fault,visible_today_where,would_change_reason,proposed_reason
+B001,config,mcf/config.py,42,strategies_exclusive overlay switches off every default.yaml setup not listed,seat,yes,yes,normal,nowhere,no,not seated
+B002,config,mcf/rotation.py,55,block disabled in config,seat,yes,yes,normal,nowhere,no,not seated
+B003,config,mcf/rotation.py,58,"guest window over: enabled=False, and NOT written to the rotation log",seat,yes,no: no guest window active 12-24 (mechanism live),normal,nowhere,yes,not seated
+B004,config,mcf/rotation.py,63,benched / away window,seat,partly,no: none active 12-24,normal,setups/<date>.json rotation,yes,benched
+B005,config,mcf/rotation.py,236,family cap bench (C3-ROT),seat,partly,no: caps off in all accounts 12-24 (resource skips under line),normal,"setups/<date>.json, job log",yes,benched
+B006,config,mcf/report/footrace.py,334,Graveyard foot race whole-session bench,seat,partly,yes: Graveyard only,normal,"setups/<date>.json, job log",yes,benched
+B007,config,mcf/execution/session.py,64,snapshot exists: a seat added / re-enabled / fixed after the first job is ignored until next session,seat,yes,yes,normal,job log,yes,not seated
+B008,config,mcf/execution/session.py,82,family caps raise mid-way: seats benched before the error stay benched without a log entry,seat,partly,unsure: only on a code / file error,fault,job log,no,benched
+B009,config,mcf/cli.py,228,setups snapshot is pushed only by the job-end push; a crashed first job loses it and the successor re-freezes from the then-current config,seat,yes,yes,fault,nowhere,yes,not seated
+B010,job,.github/workflows/trade.yml,95,account keys unset / outside 08:00-16:05 ET: run=false,day,yes,yes,normal,job log,yes,runner not running
+B011,job,.github/workflows/trade.yml,122,zero setups built: trade step skipped,day,yes,no: every account builds at least 13,normal,job log,yes,not seated
+B012,job,mcf/execution/session.py,43,job outside the start window,day,yes,yes,normal,job log,yes,runner not running
+B013,job,mcf/cli.py,154,mcf live exits: outside window,day,yes,yes,normal,job log,yes,runner not running
+B014,prep,.github/workflows/trade.yml,142,"priors cache key is priors-<day> with the same path for all ten accounts: first saver wins, later jobs (hand-over) restore ANOTHER account's priors. Pinned names kept only by this account (SPY/QQQ/IWM/DIA, TQQQ, SPXL, UPRO) may have no prior",symbol,yes,unsure: certain by code; whether a pin was lost needs poll logs / universe lists of the afternoon jobs (not on disk),fault,nowhere,yes,name not available
+B015,prep,mcf/execution/session.py,123,"priors file reused as is, a partial build is kept all day by every later job",symbol,yes,yes,fault,nowhere,yes,name not available
+B016,prep,mcf/data/priors.py,67,"daily or 5-min history batch (100 names) fails 3 times: names get no Prior, or lose volume profile and warm-up tail",symbol,yes,yes,fault,job log,yes,name not available
+B017,prep,mcf/data/priors.py,83,fewer than 15 daily sessions (new listing): no Prior,symbol,yes,yes,normal,job log (count only),no,name not available
+B018,prep,mcf/data/priors.py,98,"volume profile under 5 sessions: avg_cum None, rvol NaN, no rank, extended name dropped",symbol,yes,yes,normal,nowhere,no,name not available
+B019,prep,mcf/data/priors.py,114,move profile missing: only noise_band_momentum needs it,symbol,yes,no: class not seated,normal,nowhere,no,name not available
+B020,prep,mcf/data/priors.py,146,"no 5-min history: tail5 None, long rolling features (SMA50 etc.) NaN for hours, mask false",symbol,yes,yes,fault,nowhere,yes,input missing
+B021,prep,mcf/data/universe.py,69,asset not tradable / exchange / dotted ticker,symbol,yes,yes,normal,nowhere,no,name not available
+B022,prep,mcf/data/universe.py,71,5-letter W/WS/U/R suffix,symbol,yes,yes,normal,nowhere,no,name not available
+B023,prep,mcf/data/universe.py,92,daily stats batch empty,symbol,yes,yes,fault,nowhere,yes,name not available
+B024,prep,mcf/data/universe.py,91,daily stats request not guarded: one API error ends prep and the job,day,yes,yes,fault,job log,yes,runner not running
+B025,prep,mcf/data/universe.py,115,PTP dropped (pins not exempt),symbol,yes,yes,normal,nowhere,no,name not available
+B026,prep,mcf/data/universe.py,139,inner merge: asset without stats dropped,symbol,yes,yes,normal,nowhere,no,name not available
+B027,prep,mcf/data/universe.py,143,price / ADV / days / ATR% floor,symbol,yes,yes,normal,nowhere,no,name not available
+B028,prep,mcf/backtest/engine.py,304,lab `symbols` without pin_symbols are not pinned: ETF-list names under the 1% ATR floor never enter the universe,symbol,yes,yes: NM-ETF / ULT-22 / ULT-HV / ETFDISP lists,normal,nowhere,yes,name not available
+B029,prep,mcf/data/universe.py,131,universe.top_n cap,symbol,yes,no: no account sets top_n,normal,status.json,no,name not available
+B030,prep,mcf/cli.py,203,earnings blackout +-4 trading days removes the prior (pins included),symbol,partly,yes,normal,"earnings/<date>.json, status.json count",yes,name not available
+B031,prep,mcf/data/earnings.py,79,calendar down: news-headline fallback excludes other names,symbol,partly,yes,fault,"earnings/<date>.json, status.json earnings_source",no,name not available
+B032,build,mcf/strategies/setups.py,691,setup disabled,seat,yes,yes,normal,nowhere,no,not seated
+B033,build,mcf/strategies/setups.py,699,module fails with ImportError / FileNotFoundError / SyntaxError: skipped; LOAD_FAILURES is read by no live code or status,seat,yes,yes,fault,job log (::warning::),yes,setup did not load
+B034,build,mcf/strategies/setups.py,705,"unknown class: no print, not in LOAD_FAILURES",seat,yes,unsure: config typo only; 0 today,fault,nowhere,yes,setup did not load
+B035,build,mcf/strategies/setups.py,698,"any other error in module or constructor (ValueError, AttributeError, KeyError, NameError) is not caught: the whole account does not start",day,yes,yes,fault,job log,yes,runner not running
+B036,run loop,mcf/execution/runner.py,1965,clock / restore / broker.positions raise at job start: job ends,poll,yes,yes,fault,job log,yes,runner not running
+B037,run loop,mcf/execution/runner.py,1973,"broker clock fails: whole poll skipped, including the one that decides a 5-min bucket",poll,yes,yes,fault,"status.json outage_actions, job log",yes,trigger lost
+B038,run loop,mcf/execution/runner.py,1984,slot end: hand-over gap until the successor polls,poll,yes,yes,normal,"status.json phase, poll log gap",yes,trigger lost
+B039,run loop,mcf/execution/runner.py,1987,market not open / closed,poll,yes,yes,normal,status.json,no,routine
+B040,run loop,mcf/execution/runner.py,1998,flatten time: no more decisions; on a half day (12:55) every afternoon-window seat can never decide,day,yes,yes: 12-24,normal,status.json flatten_at,yes,window never open
+B041,run loop,mcf/execution/runner.py,2008,no try around step: an exception from ONE setup ends the job for every seat and name; the successor meets the same input and may fail again,poll,yes,yes,fault,job log,yes,runner not running
+B042,run loop,mcf/execution/runner.py,2009,broker.positions() error after the poll ends the job,poll,yes,yes,fault,job log,yes,runner not running
+B043,run loop,mcf/execution/runner.py,2012,reconcile error ends the job,poll,yes,yes,fault,job log,yes,runner not running
+B044,run loop,mcf/execution/runner.py,2013,status build / disk error ends the job,poll,yes,yes,fault,job log,yes,runner not running
+B045,run loop,mcf/execution/runner.py,2015,a poll cycle of a minute or more skips a minute; if that minute decided a bucket it is never decided,poll,yes,yes,fault,poll log (t gaps),yes,trigger lost
+B046,run loop,mcf/execution/runner.py,885,"manage(): unguarded broker call before any signal is drawn, only while managed lots are open",poll,yes,yes,fault,job log,yes,runner not running
+B047,run loop,mcf/execution/runner.py,291,restart: today's journaled bars are marked handled,signal,partly,yes,normal,journal (row of the earlier job),no,routine
+B048,run loop,mcf/execution/runner.py,300,restart: unreadable row time blocks the setup+name for the day,signal,yes,unsure: needs a corrupt ts and no bar_time,fault,nowhere,no,routine
+B049,run loop,mcf/execution/runner.py,436,"restart: broker shows an entry the journal lacks: orders row rebuilt, signals row is NOT",signal,yes,yes,fault,"orders table (restored_from_broker), job log",yes,row lost
+B050,fetch,mcf/execution/runner.py,791,a batch of up to 400 names fails: no new bars this poll,symbol,yes,yes,fault,"job log, poll log late/miss",yes,trigger lost
+B051,fetch,mcf/execution/runner.py,813,"last_fetch advances although a batch failed: two failed polls in a row leave a permanent hole; a failed FIRST fetch of a job loses everything since 09:30 for those names (wrong open, gap, VWAP) and is never re-read",symbol,yes,yes,fault,poll log miss,yes,input missing
+B052,fetch,mcf/execution/runner.py,782,bars printed more than 2 minutes late are never re-read,symbol,yes,yes,fault,poll log miss,yes,input missing
+B053,fetch,mcf/execution/runner.py,804,no regular-hours bars for the name,symbol,yes,yes,normal,poll log none,no,name not available
+B054,fetch,mcf/execution/runner.py,803,"normalize raises on missing columns: uncaught, job ends",poll,yes,unsure: needs an API format change,fault,job log,yes,runner not running
+B055,fetch,mcf/execution/runner.py,815,still-forming bar cut,symbol,yes,yes,normal,nowhere,no,routine
+B056,step gate,mcf/execution/runner.py,1364,data stale (under 5% of names fresh),poll,yes,yes,fault,"status.json data_stale, poll log",yes,entries paused
+B057,step gate,mcf/execution/runner.py,1197,not a stop: with 6-94% of names missing the poll runs on and those names are quietly not decided,symbol,yes,yes,fault,poll log late,yes,trigger lost
+B058,step gate,mcf/execution/runner.py,1366,kill switch,poll,yes,yes,normal,status.json kill,yes,entries paused
+B059,step gate,mcf/execution/runner.py,1368,job started 15:50 or later,poll,yes,yes,normal,job log,no: all windows closed by then,entries paused
+B060,contexts,mcf/execution/runner.py,866,"name without prior, without bars, or outside top_n pool",symbol,yes,yes,normal,poll log none (bars only),yes,name not available
+B061,contexts,mcf/execution/runner.py,872,price / ATR% / ADV floor (NaN ATR drops too),symbol,yes,yes,normal,nowhere,no,name not available
+B062,contexts,mcf/backtest/engine.py,332,extended-tier name with opening rvol under 3 or NaN,symbol,yes,yes,normal,nowhere,yes: 13 lab seats have min_adv under $5M,name not available
+B063,contexts,mcf/backtest/engine.py,346,"rvol NaN: rank None, all in-play setups ineligible on the name",symbol,yes,yes,normal,nowhere,no,name not available
+B064,contexts,mcf/execution/runner.py,823,index / market daily value cached once per job; NaN stays NaN all day,signal,partly,yes: disp_prev (ETFDISP seat),fault,status.json market_daily,yes,input missing
+B065,contexts,mcf/strategies/lab_context.py,100,disp_prev NaN: under 100 names with values,signal,partly,yes,fault,status.json market_daily null,yes,input missing
+B066,contexts,mcf/strategies/lab_context.py,256,"no index bar in that 5-min slot, or no peers: column NaN, comparison false; 177 of 242 seats use context",signal,yes,yes,fault,nowhere,yes,input missing
+B067,contexts,mcf/strategies/lab_context.py,122,spy_prng NaN,signal,yes,no: no seat uses spy_prng,fault,status.json,no,input missing
+B068,contexts,mcf/strategies/lab_context.py,129,"peer without bars left out of breadth: value shifts, not NaN",signal,yes,yes,fault,nowhere,no,routine
+B069,step loop,mcf/execution/runner.py,1379,split copy: other half of the tickers,symbol,yes,no: no ticker_split seat,normal,nowhere,no,routine
+B070,step loop,mcf/execution/runner.py,1383,one signal a day per setup+name,signal,yes,no: same_setup_reentry true in all accounts,normal,journal,no,routine
+B071,step loop,mcf/execution/runner.py,1387,eligible() false: see per class,symbol,yes,yes,normal,nowhere,no,routine
+B072,step loop,mcf/execution/runner.py,1389,"short-only setup, name not borrowable, already journaled once today",signal,partly,yes,normal,journal (first row),no,refused
+B073,step loop,mcf/execution/runner.py,1391,"bucket already evaluated; it is recorded BEFORE the signals are drawn, so a bar revised later is not re-read",signal,yes,yes,normal,nowhere,no,routine
+B074,step loop,mcf/execution/runner.py,1393,"setup.signals() raises: not caught here, see runner.py:2008",poll,yes,yes,fault,job log,yes,runner not running
+B075,step loop,mcf/execution/runner.py,1396,retry path wants a fresh later signal,signal,yes,no: retry off when re-entry is on,normal,nowhere,no,routine
+B076,step loop,mcf/execution/runner.py,1405,"market signal whose decision bar is not the latest bar: missed trigger, already-handled old signal, or a hit created by revised data. Key fact: compare its bar with self.moments",signal,yes,yes,fault,nowhere,yes,trigger lost
+B077,step loop,mcf/execution/runner.py,1407,"same bar already handled, or not later than the last entry",signal,partly,yes,normal,journal (earlier row),no,routine
+B078,step loop,mcf/execution/runner.py,1410,"stop order not yet due, or expired. BEG-GNG has a 1-bar life: one missed poll expires it with no row",signal,yes,yes,normal,nowhere,yes,trigger lost
+B079,step loop,mcf/execution/runner.py,1414,"stop-entry setup found, trigger price never touched",signal,yes,"yes: ORB20, BegORB15",normal,nowhere,yes,"waiting, entry price never touched"
+B080,step loop,mcf/execution/runner.py,1424,"signals marked handled, entered after all setups of the name are scanned: if a later setup raises, the waiting ones vanish",signal,yes,yes: flag on in all ten accounts,fault,job log,yes,row lost
+B081,step loop,mcf/execution/runner.py,1450,"burst pre-count skips: same filters, signals reused by the main loop, no loss (an exception here ends the job like runner.py:1393)",signal,yes,yes: 1 seat uses burst_tight_stop,normal,nowhere,no,routine
+B082,enter,mcf/execution/runner.py,1830,ETB skip already journaled today,signal,partly,yes,normal,journal (first row),no,refused
+B083,enter,mcf/execution/runner.py,1826,"borrow lookup re-raises on connection error / timeout: job ends, signal has no row",signal,yes,yes,fault,job log,yes,row lost
+B084,enter,mcf/execution/runner.py,1887,broker.positions() raises AFTER the order is sent and before record_order and the signals row: a live order with no row,signal,yes,yes,fault,job log; orders table after restart,yes,row lost
+B085,enter,mcf/execution/runner.py,1848,NaN stop / ATR passes risk.check and can raise in sizing,signal,yes,unsure: only a pinned name with NaN ATR,fault,job log,yes,row lost
+B086,journal,mcf/journal.py,135,"sqlite error raises: job ends, row lost",signal,yes,yes,fault,job log,yes,row lost
+B087,journal,mcf/cli.py,173,journal pushed about every 2 min: a killed or crashed job loses the rows since the last push (no push in a finally),signal,yes,yes,fault,nowhere,yes,row lost
+B088,journal,mcf/execution/session.py,161,"push fails 3 times: prints git errors only; if it lasts, the next job starts from the old journal and the rows are gone",signal,yes,yes,fault,job log,yes,row lost
+B089,LabStrategy,mcf/strategies/setups.py,509,ADV under the seat floor,symbol,yes,yes,normal,nowhere,no,name not available
+B090,LabStrategy,mcf/strategies/setups.py,511,name not on the seat list (if NO list name is in the universe the seat is dead all day),symbol,yes,yes,normal,nowhere,yes,name not available
+B091,LabStrategy,mcf/strategies/setups.py,406,"latest bar completes no bucket. Routine 4 polls of 5, but if the poll with the :x4 / :x9 bar is missed, late, or the bar arrives together with the next one, the bucket is never decided",signal,yes,yes,fault,nowhere,yes,trigger lost
+B092,LabStrategy,mcf/strategies/setups.py,522,"bucket outside the seat window. Also hides a trigger lost on the window's LAST bucket: generate() is never called again, so the old signal never surfaces",signal,yes,yes,normal,nowhere,yes,trigger lost
+B093,LabStrategy,mcf/strategies/setups.py,529,gap prefilter,symbol,yes,yes: 5 seats,normal,nowhere,no,pattern / gate not met
+B094,LabStrategy,mcf/strategies/setups.py,533,new_high_100m prefilter,symbol,yes,no: no seat uses it,normal,nowhere,no,pattern / gate not met
+B095,LabStrategy,mcf/strategies/setups.py,556,no complete 5-min bar,signal,yes,yes,normal,nowhere,no,routine
+B096,LabStrategy,mcf/strategies/setups.py,579,"mask false on the bar, or outside 09:50-15:00 / window; gate off and pattern absent look the same here",signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B097,LabStrategy,mcf/strategies/setups.py,589,"no refire: only the day's FIRST hit is ever returned. If that bar was not decided live (or appears afterwards through revised bars / breadth), every later hit on the name is lost",signal,yes,yes: 204 of 229 lab seats have refire off,fault,nowhere,yes,trigger lost
+B098,LabStrategy,mcf/strategies/setups.py,590,"no refire and first hit unusable (stop / target on wrong side, ATR <= 0): [] every time, later usable hits are never tried; the refire path does skip to the next one",signal,yes,yes: 7 structural seats without refire,normal,nowhere,yes,signal unusable
+B099,LabStrategy,mcf/strategies/setups.py,626,refire cooldown: a missed earlier hit still blocks the next bars,signal,yes,yes: refire seats,normal,nowhere,yes,trigger lost
+B100,LabStrategy,mcf/strategies/setups.py,628,refire: unusable bar skipped,signal,yes,yes,normal,nowhere,yes,signal unusable
+B101,LabStrategy,research/ultimate_1119/modules/ULT-05-withgap-continuation.py,37,module's own per-day cap and spacing inside mask() (7 ULT modules),signal,yes,yes,normal,nowhere,no,pattern / gate not met
+B102,LabStrategy,research/ultimate_1119/modules/ULT-05-withgap-continuation.py,115,context column absent: mask all false (about 20 modules have such a guard); needs a missing context: key in the config,signal,yes,unsure: config error only,fault,nowhere,yes,input missing
+B103,strategy base,mcf/strategies/base.py,157,signals above the per-day cap cut (first kept),signal,yes,yes,normal,nowhere,no,routine
+B104,IntradayMomentum,mcf/strategies/setups.py,142,not SPY/QQQ/IWM/DIA; if the pins have no prior the seat is dead,symbol,yes,yes: Graveyard,normal,nowhere,yes,name not available
+B105,IntradayMomentum,mcf/strategies/setups.py,157,"before 15:29 bar, or no bars",signal,yes,yes,normal,nowhere,no,routine
+B106,IntradayMomentum,mcf/strategies/setups.py,160,first-half-hour move too small,signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B107,ORB20,mcf/strategies/research_setups.py,55,not top-n by rvol20 / illiquid / price floor,symbol,yes,yes,normal,nowhere,no,name not available
+B108,ORB20,mcf/strategies/research_setups.py,60,no 09:49 bar (thin name or hole in the data),symbol,yes,yes,normal,nowhere,yes,input missing
+B109,ORB20,mcf/strategies/research_setups.py,63,rvol low or NaN,signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B110,ORB20,mcf/strategies/research_setups.py,68,"doji / no range, or VWAP side disagrees",signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B111,IndexDip,mcf/strategies/index_dip.py,117,not a traded tracker; if the tracker has no prior the seat is dead,symbol,yes,yes,normal,nowhere,yes,name not available
+B112,IndexDip,mcf/strategies/index_dip.py,149,index bars missing or under 4,signal,yes,yes,fault,nowhere,yes,input missing
+B113,IndexDip,mcf/strategies/index_dip.py,72,index never dipped enough by dip_by,signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B114,IndexDip,mcf/strategies/index_dip.py,77,no trigger bar in the entry window,signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B115,IndexDip,mcf/strategies/index_dip.py,160,other candidate picked today,symbol,yes,yes,normal,nowhere,no,routine
+B116,IndexDip,mcf/strategies/index_dip.py,180,tracker levels unusable,signal,yes,yes,normal,nowhere,yes,signal unusable
+B117,BegORB15,mcf/strategies/beginner_setups.py,98,rank / ATR / ADV floor,symbol,yes,yes,normal,nowhere,no,name not available
+B118,BegORB15,mcf/strategies/beginner_setups.py,107,no 09:30 bar or before 09:49,symbol,yes,yes,normal,nowhere,yes,input missing
+B119,BegORB15,mcf/strategies/beginner_setups.py,114,rvol / price floor,signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B120,BegORB15,mcf/strategies/beginner_setups.py,119,"doji, or a never-short fund",signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B121,BegGapAndGo,mcf/strategies/beginner_setups.py,158,price / ADV floor,symbol,yes,yes,normal,nowhere,no,name not available
+B122,BegGapAndGo,mcf/strategies/beginner_setups.py,186,no 09:30 or no 09:49 bar,symbol,yes,yes,normal,nowhere,yes,input missing
+B123,BegGapAndGo,mcf/strategies/beginner_setups.py,190,gap or rvol too small / NaN,signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B124,BegGapAndGo,mcf/strategies/beginner_setups.py,196,"bar not armed or trigger not reached; only the FIRST filled bar of the day is returned, so a missed poll there also hides all later ones",signal,yes,yes,normal,nowhere,yes,trigger lost
+B125,SR,mcf/strategies/steady_research.py,236,not in the day's top-k by gap (or before 09:45),symbol,yes,yes,normal,nowhere,no,name not available
+B126,SR,mcf/strategies/steady_research.py,117,"name not rankable: price, ADV, no 09:30 bar, under 10 early bars",symbol,yes,yes,normal,nowhere,no,name not available
+B127,SR,mcf/strategies/steady_research.py,174,"no bar in the decision minute, SPY missing, or sigma NaN: name dropped from the ranking (which can change the pick)",signal,yes,yes,fault,nowhere,yes,input missing
+B128,SR,mcf/strategies/steady_research.py,250,decision minute not reached,signal,yes,yes,normal,nowhere,no,routine
+B129,SR,mcf/strategies/steady_research.py,253,not picked / votes do not agree,signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B130,SR,mcf/strategies/steady_research.py,257,inverse / volatility fund short,signal,yes,yes,normal,nowhere,yes,pattern / gate not met
+B131,SR,mcf/strategies/steady_research.py,261,first decision with a pick is returned for good: if that poll was missed the name is lost for the day (SRR9F has 13 decisions),signal,yes,yes,fault,nowhere,yes,trigger lost
+B132,unseated class,mcf/strategies/setups.py,27,orb: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B133,unseated class,mcf/strategies/setups.py,58,vwap_reclaim: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B134,unseated class,mcf/strategies/setups.py,89,gap_and_go: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B135,unseated class,mcf/strategies/setups.py,112,gap_fade: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B136,unseated class,mcf/strategies/setups.py,175,vwap_reversion: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B137,unseated class,mcf/strategies/setups.py,215,noise_band_momentum: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B138,unseated class,mcf/strategies/setups.py,280,type rule: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B139,unseated class,mcf/strategies/setups.py,321,type heat: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B140,unseated class,mcf/strategies/research_setups.py,98,gap_continuation: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B141,unseated class,mcf/strategies/research_setups.py,139,gap_sma20: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B142,unseated class,mcf/strategies/research_setups.py,173,index_gap_fill: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B143,unseated class,mcf/strategies/research_setups.py,205,close_momentum: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B144,unseated class,mcf/strategies/research_setups.py,232,eod_reversal: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine
+B145,unseated class,mcf/strategies/research_setups.py,257,vwap_pullback: eligible() / generate() filters of a class with no seat in any account on 12-24,symbol,yes,no: class not seated,normal,nowhere,no,routine

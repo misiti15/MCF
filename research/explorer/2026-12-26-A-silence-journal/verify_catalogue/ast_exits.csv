@@ -1,0 +1,484 @@
+file,line,function,kind,branch,site
+mcf/execution/session.py,33,.flatten_only,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/session.py,44,.job_deadline,Return,"if now.weekday() >= 5 or not t(live.get('start_from', '08:00')) <= now.time() < t(LATEST_START)",B012
+mcf/execution/session.py,49,.job_deadline,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/session.py,70,.freeze_setups,Return,if snap.exists(),B007
+mcf/execution/session.py,82,.freeze_setups,ExceptHandler,except Exception,B008
+mcf/execution/session.py,89,.freeze_setups,ExceptHandler,except Exception,B008
+mcf/execution/session.py,96,.freeze_setups,ExceptHandler,except Exception,B008
+mcf/execution/session.py,110,.freeze_setups,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/session.py,125,.prep,Return,if p.exists(),B015
+mcf/execution/session.py,132,.prep,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/session.py,146,Publisher._git,Return,,B088
+mcf/execution/session.py,150,Publisher.push,Return,if not self.enabled,B088
+mcf/execution/session.py,153,Publisher.push,Return,if not paths,B088
+mcf/execution/session.py,156,Publisher.push,Return,"if subprocess.run(['git', '-C', str(self.dir), 'diff', '--cached', '--quiet']).returncode == 0",B088
+mcf/execution/session.py,163,Publisher.push,Return,"if self._git('push', '-q', 'origin', f'HEAD:{branch}')",B088
+mcf/rotation.py,45,.in_window,Return,"if not isinstance(w, dict) or not w.get('from') or (not w.get('until'))",B003
+mcf/rotation.py,46,.in_window,Return,,B004
+mcf/rotation.py,56,.apply,Continue,"if not isinstance(v, dict) or not v.get('enabled')",B002
+mcf/rotation.py,60,.apply,Continue,"if g is not None and (not in_window(g, d))",B003
+mcf/rotation.py,70,.apply,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,148,._resource_frac,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,149,._resource_frac,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,150,._resource_frac,Return,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,176,.pick,Return,if cap <= 0 or len(members) <= cap,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,180,.pick,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,191,.family_caps,Return,if not rc.get('enabled') or acct not in (rc.get('accounts') or ARENA_ACCOUNTS),B005
+mcf/rotation.py,194,.family_caps,Return,if d < start,B005
+mcf/rotation.py,210,.family_caps,Return,if frac is None or frac <= float(gate),B005
+mcf/rotation.py,242,.family_caps,Return,,B005
+mcf/rotation.py,250,.priority_list,Return,"if not pc.get('enabled') or cfg.get('account_name', 'primary') not in (pc.get('accounts') or ())","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,253,.priority_list,Return,if pc.get('from') and d < _d(pc['from']),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,254,.priority_list,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,265,.apply_priority,Return,if not top,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,273,.apply_priority,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,274,.apply_priority,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/rotation.py,276,.apply_priority,Return,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/config.py,56,.load_config,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/report/footrace.py,322,.apply_gy,Return,if cfg.get('account_name') != 'graveyard' or not fc.get('enabled') or d < date.fromisoformat(str(fc.get('from') or d)),B006
+mcf/report/footrace.py,328,.apply_gy,ExceptHandler,except Exception,B006
+mcf/report/footrace.py,330,.apply_gy,Return,except Exception,B006
+mcf/report/footrace.py,341,.apply_gy,Return,,B006
+mcf/cli.py,156,.cmd_live,Return,if until is None and (not args.force),B013
+mcf/cli.py,180,.cmd_live,Continue,if p['strategy'] == PaperRunner.ADOPTED,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/cli.py,190,.cmd_live,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/cli.py,214,.cmd_live,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/priors.py,66,._bars,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/priors.py,67,._bars,ExceptHandler,except Exception,B016
+mcf/data/priors.py,70,._bars,Return,,B016
+mcf/data/priors.py,74,._bars,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/priors.py,84,._daily_part,Continue,if len(g) < 15,B017
+mcf/data/priors.py,92,._daily_part,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/priors.py,99,._profile,Return,if len(prof) < 5,B018
+mcf/data/priors.py,105,._profile,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/priors.py,115,._move_profile,Return,if len(mv) < 5,B019
+mcf/data/priors.py,116,._move_profile,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/priors.py,124,._split,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/priors.py,148,.build_priors,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,58,.active_assets,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,70,.candidate_assets,Continue,if not a.tradable or ex not in EXCHANGES or '.' in sym or ('/' in sym),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,72,.candidate_assets,Continue,if len(sym) == 5 and sym.endswith(BAD_SUFFIX),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,77,.candidate_assets,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,93,.daily_stats,Continue,if df.empty,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,105,.daily_stats,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,111,.drop_ptp,Return,"if assets.empty or not u.get('exclude_ptp', True)","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,115,.drop_ptp,Return,,B025
+mcf/data/universe.py,126,.top_n_symbols,Return,if not n,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/universe.py,131,.top_n_symbols,Return,,B029
+mcf/data/universe.py,158,.build_universe,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/earnings.py,39,._nasdaq,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/earnings.py,64,._alpaca_news,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/earnings.py,71,.blackout,Return,if cache and cache.exists(),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/earnings.py,77,.blackout,Raise,if not cal,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/earnings.py,79,.blackout,ExceptHandler,except Exception,B031
+mcf/data/earnings.py,84,.blackout,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/earnings.py,91,.blackout,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/bars.py,22,.normalize,Raise,if missing,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/bars.py,27,.normalize,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/data/bars.py,34,.rth,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/backtest/engine.py,295,.is_extended,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/backtest/engine.py,311,.pinned_symbols,Return,,B028
+mcf/backtest/engine.py,317,.universe_ok,Return,if ctx.symbol in pinned_symbols(cfg),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/backtest/engine.py,321,.universe_ok,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/backtest/engine.py,334,.in_play_filter,Return,,B062
+mcf/execution/runner.py,280,PaperRunner.__init__,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,299,PaperRunner.restore,ExceptHandler,"except (TypeError, ValueError)","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,347,PaperRunner.restore,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,405,PaperRunner._retry_ready,Return,if not b or b['done'],B070
+mcf/execution/runner.py,407,PaperRunner._retry_ready,Return,if key[0] not in self.risk.state.open_symbols and key[0] not in self.pending,B070
+mcf/execution/runner.py,409,PaperRunner._retry_ready,Return,if self.max_lots <= 1,B070
+mcf/execution/runner.py,411,PaperRunner._retry_ready,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,420,PaperRunner._restore_from_broker,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,422,PaperRunner._restore_from_broker,Return,except Exception,B049
+mcf/execution/runner.py,431,PaperRunner._restore_from_broker,Continue,if parsed is None,B049
+mcf/execution/runner.py,434,PaperRunner._restore_from_broker,Continue,"if symbol != getattr(o, 'symbol', symbol)",B049
+mcf/execution/runner.py,450,PaperRunner._restore_from_broker,Continue,if str(o.id) in known,B049
+mcf/execution/runner.py,790,PaperRunner.fetch,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,791,PaperRunner.fetch,ExceptHandler,except Exception,B050
+mcf/execution/runner.py,793,PaperRunner.fetch,Return,except Exception,B050
+mcf/execution/runner.py,801,PaperRunner.fetch,Continue,if df.empty,B050
+mcf/execution/runner.py,805,PaperRunner.fetch,Continue,if g.empty,B053
+mcf/execution/runner.py,815,PaperRunner.fetch,Return,,B055
+mcf/execution/runner.py,822,PaperRunner._load_index_priors,Return,if not self.index_syms and (not self.market_cols),B060
+mcf/execution/runner.py,824,PaperRunner._load_index_priors,Return,if self.index_priors is not None and (set(self.index_priors) >= self.index_syms or self._index_tries >= 3),B060
+mcf/execution/runner.py,839,PaperRunner._load_index_priors,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,843,PaperRunner._load_index_priors,Return,,B060
+mcf/execution/runner.py,858,PaperRunner._top_n_pool,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,867,PaperRunner._contexts,Continue,if p is None or bars.empty or (pool is not None and sym not in pool),B060
+mcf/execution/runner.py,877,PaperRunner._contexts,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,884,PaperRunner.manage,Return,if not self.managed or self.dry_run,B046
+mcf/execution/runner.py,891,PaperRunner.manage,Continue,"if sym not in held or (lot and key[1] not in self.lots.get(sym, {}))",B046
+mcf/execution/runner.py,894,PaperRunner.manage,Continue,if b is None or b.empty or m['risk'] <= 0,B046
+mcf/execution/runner.py,897,PaperRunner.manage,Continue,if since.empty,B046
+mcf/execution/runner.py,904,PaperRunner.manage,Continue,if lot,B046
+mcf/execution/runner.py,907,PaperRunner.manage,Raise,"if not self.broker.close_mcf_position(sym, COID_PREFIX)","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,910,PaperRunner.manage,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,913,PaperRunner.manage,Continue,"if m.get('spy_exit_pct') and self._spy_exit_due(key, m, now, bars, float(b['close'].iloc[-1]))",B046
+mcf/execution/runner.py,917,PaperRunner.manage,Continue,if lot,B046
+mcf/execution/runner.py,920,PaperRunner.manage,Raise,"if not self.broker.close_mcf_position(sym, COID_PREFIX)","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,922,PaperRunner.manage,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,925,PaperRunner.manage,Continue,if m['time_stop_min'] and mins >= m['time_stop_min'] and (m['best'] < m['time_stop_min_r']),B046
+mcf/execution/runner.py,940,PaperRunner.manage,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1191,PaperRunner._check_data,Return,if n == 0 or now < start,B056
+mcf/execution/runner.py,1204,PaperRunner._check_data,Return,"if fresh >= max(1.0, self.stale_fresh_frac * n)",B056
+mcf/execution/runner.py,1218,PaperRunner._check_data,Return,,B057
+mcf/execution/runner.py,1346,PaperRunner._tap,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1365,PaperRunner._step,Return,if stale,B056
+mcf/execution/runner.py,1367,PaperRunner._step,Return,if self.kill is not None,B058
+mcf/execution/runner.py,1369,PaperRunner._step,Return,if self.flatten_only,B059
+mcf/execution/runner.py,1380,PaperRunner._step,Continue,"if getattr(strat, 'ticker_split', None) and (not strat.trades_symbol(ctx.symbol))",B069
+mcf/execution/runner.py,1385,PaperRunner._step,Continue,if not self._retry_ready(key),B070
+mcf/execution/runner.py,1388,PaperRunner._step,Continue,if not strat.eligible(ctx),B071
+mcf/execution/runner.py,1390,PaperRunner._step,Continue,"if self._borrow_blocked(strat, ctx.symbol, today)",B072
+mcf/execution/runner.py,1392,PaperRunner._step,Continue,"if self._bucket_done(strat, key, ctx)",B073
+mcf/execution/runner.py,1397,PaperRunner._step,Continue,if sig.entry_type != 'market' or sig.bar_index != last or sig.bar_index <= self.blocked[key]['bar'],B075
+mcf/execution/runner.py,1404,PaperRunner._step,Break,if retry,B075
+mcf/execution/runner.py,1406,PaperRunner._step,Continue,if sig.entry_type == 'market' and sig.bar_index != last,B076
+mcf/execution/runner.py,1408,PaperRunner._step,Continue,"if self.same_setup_reentry and self._handled(key, sig, ctx, now)",B077
+mcf/execution/runner.py,1411,PaperRunner._step,Continue,if sig.bar_index >= last or last - sig.bar_index > sig.entry_valid_bars,B078
+mcf/execution/runner.py,1415,PaperRunner._step,Continue,if not crossed.any(),B079
+mcf/execution/runner.py,1422,PaperRunner._step,Continue,if first < len(seg) - 1,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1426,PaperRunner._step,Continue,if self.longs_first_on_ties,B080
+mcf/execution/runner.py,1438,PaperRunner._bucket_seen,Return,if b is None,B081
+mcf/execution/runner.py,1440,PaperRunner._bucket_seen,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1448,PaperRunner._bt_precount,Return,"if not getattr(self, 'burst_tight', False)",B081
+mcf/execution/runner.py,1451,PaperRunner._bt_precount,Continue,if _bt.of(strat) is None,B081
+mcf/execution/runner.py,1454,PaperRunner._bt_precount,Continue,"if getattr(strat, 'ticker_split', None) and (not strat.trades_symbol(ctx.symbol))",B081
+mcf/execution/runner.py,1457,PaperRunner._bt_precount,Continue,if key in self.seen and (not self.same_setup_reentry),B081
+mcf/execution/runner.py,1459,PaperRunner._bt_precount,Continue,"if not strat.eligible(ctx) or self._bucket_seen(strat, key, ctx)",B081
+mcf/execution/runner.py,1465,PaperRunner._bt_precount,Continue,if sig.entry_type != 'market' or sig.bar_index != last,B081
+mcf/execution/runner.py,1467,PaperRunner._bt_precount,Continue,"if self.same_setup_reentry and self._handled(key, sig, ctx, now)",B081
+mcf/execution/runner.py,1475,PaperRunner._signals_of,Return,if hit is not None and len(ctx.bars) and (hit[0] == ctx.bars.index[-1]),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1476,PaperRunner._signals_of,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1510,PaperRunner._bucket_done,Return,if db is None,B073
+mcf/execution/runner.py,1513,PaperRunner._bucket_done,Return,if b is None,B073
+mcf/execution/runner.py,1518,PaperRunner._bucket_done,Return,if key[1] in cur[1],B073
+mcf/execution/runner.py,1520,PaperRunner._bucket_done,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1539,PaperRunner._handled,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1755,PaperRunner._refresh_borrow,Return,"if not sh.get('borrow_prefetch') or not hasattr(self.broker, 'load_borrow')","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1759,PaperRunner._refresh_borrow,Return,if st['at'] is not None and (every <= 0 or (now - st['at']).total_seconds() < every * 60),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1761,PaperRunner._refresh_borrow,Return,if st['fails'] >= 3,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1766,PaperRunner._refresh_borrow,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1774,PaperRunner._borrow_blocked,Return,"if not self.cfg.get('shorts', {}).get('borrow_prefetch')",B072
+mcf/execution/runner.py,1777,PaperRunner._borrow_blocked,Return,"if side not in (-1, 'short')",B072
+mcf/execution/runner.py,1780,PaperRunner._borrow_blocked,Return,if known is None or known(symbol) is not False,B072
+mcf/execution/runner.py,1781,PaperRunner._borrow_blocked,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1807,PaperRunner._enter,Return,"if coid in self.entered or (last is not None and self._moment(sig, ctx, now) <= last)","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1810,PaperRunner._enter,Return,if now.time() < self.no_entry_before,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1812,PaperRunner._enter,Return,if sig.symbol in self.mismatch_block,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1816,PaperRunner._enter,Return,if nb >= self.burst_max,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1821,PaperRunner._enter,Return,"if not sh.get('enabled', True)","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1825,PaperRunner._enter,Return,if gate is not None and gate['spread'] >= self.split_spread,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1830,PaperRunner._enter,Return,if sh.get('borrow_prefetch') and k in logged,B082
+mcf/execution/runner.py,1832,PaperRunner._enter,Return,"if sh.get('require_easy_to_borrow', True) and (not self.broker.can_short(sig.symbol))","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1844,PaperRunner._enter,Return,if not ok,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1847,PaperRunner._enter,Return,if not ok,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1853,PaperRunner._enter,Return,if qty < 1,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1874,PaperRunner._enter,Return,if self.dry_run,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1877,PaperRunner._enter,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1878,PaperRunner._enter,Return,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1929,PaperRunner._set_session_close,Return,if close is None and self.session_close is not None,B040
+mcf/execution/runner.py,1934,PaperRunner._set_session_close,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,1936,PaperRunner._set_session_close,Return,except Exception,B040
+mcf/execution/runner.py,1973,PaperRunner.run,ExceptHandler,except Exception,B037
+mcf/execution/runner.py,1977,PaperRunner.run,Break,if until is not None and now >= until,B037
+mcf/execution/runner.py,1981,PaperRunner.run,Continue,except Exception,B037
+mcf/execution/runner.py,1986,PaperRunner.run,Break,if until is not None and now >= until,B038
+mcf/execution/runner.py,1991,PaperRunner.run,Break,if now.time() >= t('16:00') or pd.Timestamp(clock.next_open).tz_convert(NY).date() > now.date(),B039
+mcf/execution/runner.py,1994,PaperRunner.run,Continue,if not clock.is_open,B039
+mcf/execution/runner.py,2006,PaperRunner.run,Break,if now.time() >= self.flatten,B040
+mcf/execution/runner.py,2020,PaperRunner.run,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,2161,PaperRunner._kill_check,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/runner.py,2163,PaperRunner._kill_check,Return,except Exception,B058
+mcf/execution/runner.py,2165,PaperRunner._kill_check,Return,if flags is None,B058
+mcf/execution/runner.py,2172,PaperRunner._kill_check,Return,if f is None,B058
+mcf/execution/runner.py,2636,PaperRunner.write_status,Return,if not (self.status_path or self.on_status),B044
+mcf/strategies/base.py,108,DayContext.rvol,Return,,B103
+mcf/strategies/base.py,142,Strategy.trades_symbol,Return,,B103
+mcf/strategies/base.py,156,Strategy.signals,Return,if not self.trades_symbol(ctx.symbol),B103
+mcf/strategies/base.py,169,Strategy.signals,Return,,B103
+mcf/strategies/base.py,173,Strategy.eligible,Return,,B103
+mcf/strategies/setups.py,27,OpeningRangeBreakout.eligible,Return,,B132
+mcf/strategies/setups.py,33,OpeningRangeBreakout.generate,Return,if last < 0 or last + 1 >= len(ctx.bars),unseated class
+mcf/strategies/setups.py,36,OpeningRangeBreakout.generate,Return,if not rv >= self.min_rvol,unseated class
+mcf/strategies/setups.py,40,OpeningRangeBreakout.generate,Return,if c == o,unseated class
+mcf/strategies/setups.py,46,OpeningRangeBreakout.generate,Return,,unseated class
+mcf/strategies/setups.py,58,VWAPReclaim.eligible,Return,,B133
+mcf/strategies/setups.py,69,VWAPReclaim.generate,Continue,if times[i] < e,unseated class
+mcf/strategies/setups.py,71,VWAPReclaim.generate,Break,if times[i] > l,unseated class
+mcf/strategies/setups.py,77,VWAPReclaim.generate,Continue,if risk <= 0 or risk > 0.5 * ctx.atr,unseated class
+mcf/strategies/setups.py,78,VWAPReclaim.generate,Return,if below_recently and close[i - 1] < vwv[i - 1] and (close[i] > vwv[i]) and (rv.iloc[i] >= self.min_rvol),unseated class
+mcf/strategies/setups.py,80,VWAPReclaim.generate,Return,,unseated class
+mcf/strategies/setups.py,89,GapAndGo.eligible,Return,,B134
+mcf/strategies/setups.py,94,GapAndGo.generate,Return,if last < 0 or last + 1 >= len(ctx.bars),unseated class
+mcf/strategies/setups.py,97,GapAndGo.generate,Return,if not rv >= self.min_rvol or ctx.bars['close'].iloc[last] < ctx.vwap().iloc[last],unseated class
+mcf/strategies/setups.py,100,GapAndGo.generate,Return,if risk <= 0,unseated class
+mcf/strategies/setups.py,101,GapAndGo.generate,Return,,unseated class
+mcf/strategies/setups.py,112,GapFade.eligible,Return,,B135
+mcf/strategies/setups.py,117,GapFade.generate,Return,if last < 0 or last + 1 >= len(ctx.bars),unseated class
+mcf/strategies/setups.py,120,GapFade.generate,Return,if not rv <= self.max_rvol,unseated class
+mcf/strategies/setups.py,126,GapFade.generate,Return,if side == -1 and c >= vw or (side == 1 and c <= vw),unseated class
+mcf/strategies/setups.py,130,GapFade.generate,Return,if side * (target - c) <= 0 or side * (c - stop) >= 0,unseated class
+mcf/strategies/setups.py,131,GapFade.generate,Return,,unseated class
+mcf/strategies/setups.py,142,IntradayMomentum.eligible,Return,,B104
+mcf/strategies/setups.py,150,IntradayMomentum.generate,Return,if len(sig_idx) == 0 or len(ent_idx) == 0,B105
+mcf/strategies/setups.py,158,IntradayMomentum.generate,Return,if ent_idx[-1] + 1 >= len(times) and times[ent_idx[-1]] < last_min,B105
+mcf/strategies/setups.py,161,IntradayMomentum.generate,Return,if abs(r) < self.min_abs_return_pct,B106
+mcf/strategies/setups.py,165,IntradayMomentum.generate,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/setups.py,175,VWAPReversion.eligible,Return,,B136
+mcf/strategies/setups.py,183,VWAPReversion.generate,Continue,if times[i] < e,unseated class
+mcf/strategies/setups.py,185,VWAPReversion.generate,Break,if times[i] > l,unseated class
+mcf/strategies/setups.py,188,VWAPReversion.generate,Continue,if not s or np.isnan(s) or rv.iloc[i] > self.max_rvol,unseated class
+mcf/strategies/setups.py,197,VWAPReversion.generate,Continue,if zp >= self.band_std > z,unseated class
+mcf/strategies/setups.py,199,VWAPReversion.generate,Return,,unseated class
+mcf/strategies/setups.py,200,VWAPReversion.generate,Return,,unseated class
+mcf/strategies/setups.py,215,NoiseBandMomentum.eligible,Return,,B137
+mcf/strategies/setups.py,228,NoiseBandMomentum.generate,Continue,if tm < fc or (tm.minute + 1) % 30 != 0,unseated class
+mcf/strategies/setups.py,230,NoiseBandMomentum.generate,Break,if tm > lc,unseated class
+mcf/strategies/setups.py,234,NoiseBandMomentum.generate,Continue,if np.isnan(sigma),unseated class
+mcf/strategies/setups.py,239,NoiseBandMomentum.generate,Return,if close[i] > upper,unseated class
+mcf/strategies/setups.py,242,NoiseBandMomentum.generate,Return,if close[i] < lower,unseated class
+mcf/strategies/setups.py,243,NoiseBandMomentum.generate,Return,,unseated class
+mcf/strategies/setups.py,273,RuleStrategy.generate,Return,if d5.empty,unseated class
+mcf/strategies/setups.py,280,RuleStrategy.generate,Return,if not len(hits),B138
+mcf/strategies/setups.py,286,RuleStrategy.generate,Return,if r <= 0,unseated class
+mcf/strategies/setups.py,288,RuleStrategy.generate,Return,,unseated class
+mcf/strategies/setups.py,321,HeatStrategy.eligible,Return,if ctx.avg_dollar_volume < self.min_adv,B139
+mcf/strategies/setups.py,324,HeatStrategy.eligible,Return,if n < 5 or n % 5,unseated class
+mcf/strategies/setups.py,328,HeatStrategy.eligible,Return,if self.window and (not (self.window[0] <= hhmm and (hhmm <= self.window[1] or n == 390))),unseated class
+mcf/strategies/setups.py,332,HeatStrategy.eligible,Return,if self.gate == 'fo-' and n < 390 and (not last < o),unseated class
+mcf/strategies/setups.py,334,HeatStrategy.eligible,Return,if self.gate == 'fo+' and n < 390 and (not last > o),unseated class
+mcf/strategies/setups.py,336,HeatStrategy.eligible,Return,if self.gate == 'gap+' and (not o > ctx.prev_close),unseated class
+mcf/strategies/setups.py,338,HeatStrategy.eligible,Return,if self.gate == 'gap-' and (not o < ctx.prev_close),unseated class
+mcf/strategies/setups.py,339,HeatStrategy.eligible,Return,,unseated class
+mcf/strategies/setups.py,350,HeatStrategy.generate,Return,if d5.empty,unseated class
+mcf/strategies/setups.py,372,HeatStrategy.generate,Continue,if r <= 0,unseated class
+mcf/strategies/setups.py,376,HeatStrategy.generate,Return,,unseated class
+mcf/strategies/setups.py,397,.lab_decision_buckets,Return,if _LAB_BKT[0] is index,B091
+mcf/strategies/setups.py,413,.lab_decision_buckets,Return,,B091
+mcf/strategies/setups.py,510,LabStrategy.eligible,Return,if ctx.avg_dollar_volume < self.min_adv,B089
+mcf/strategies/setups.py,512,LabStrategy.eligible,Return,if self.symbols is not None and ctx.symbol not in self.symbols,B090
+mcf/strategies/setups.py,515,LabStrategy.eligible,Return,if n == 390,B091
+mcf/strategies/setups.py,520,LabStrategy.eligible,Return,if not buckets,B091
+mcf/strategies/setups.py,523,LabStrategy.eligible,Return,if not any((lo <= _hhmm(b + _FIVE) <= hi for b in buckets)),B092
+mcf/strategies/setups.py,529,LabStrategy.eligible,Return,"if self.prefilter and self.prefilter.startswith(('gap_le:', 'gap_ge:'))",B093
+mcf/strategies/setups.py,533,LabStrategy.eligible,Return,if self.prefilter == 'new_high_100m',B094
+mcf/strategies/setups.py,534,LabStrategy.eligible,Return,,B094
+mcf/strategies/setups.py,557,LabStrategy.generate,Return,if d5.empty,B095
+mcf/strategies/setups.py,582,LabStrategy.generate,Return,if not len(hit),B096
+mcf/strategies/setups.py,588,LabStrategy.generate,Return,if self.refire,B099
+mcf/strategies/setups.py,590,LabStrategy.generate,Return,,B098
+mcf/strategies/setups.py,597,LabStrategy._signal,Return,if r <= 0,B098
+mcf/strategies/setups.py,602,LabStrategy._signal,Return,if not np.isfinite(stop) or s * (px - stop) <= 0,B098
+mcf/strategies/setups.py,609,LabStrategy._signal,Return,if not np.isfinite(target) or s * (target - px) <= 0,B098
+mcf/strategies/setups.py,610,LabStrategy._signal,Return,if self.structural,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/setups.py,612,LabStrategy._signal,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/setups.py,627,.refire_select,Continue,if out and i - out[-1] <= cooldown,B099
+mcf/strategies/setups.py,629,.refire_select,Continue,if valid is not None and (not valid(i)),B100
+mcf/strategies/setups.py,631,.refire_select,Return,,B099
+mcf/strategies/setups.py,655,._build_one,Return,if kind == 'rule',B035
+mcf/strategies/setups.py,657,._build_one,Return,if kind == 'heat',B035
+mcf/strategies/setups.py,664,._build_one,Return,if kind == 'lab',B035
+mcf/strategies/setups.py,667,._build_one,Return,if cls_name not in REGISTRY,B034
+mcf/strategies/setups.py,671,._build_one,Return,if cls_name != name,B035
+mcf/strategies/setups.py,674,._build_one,Return,,B035
+mcf/strategies/setups.py,689,.build_strategies,Raise,if (params or {}).get('live_scale_out') and (not (params or {}).get('scale_out_r')),B035
+mcf/strategies/setups.py,692,.build_strategies,Continue,"if not params.pop('enabled', True)",B032
+mcf/strategies/setups.py,699,.build_strategies,ExceptHandler,"except (ImportError, FileNotFoundError, SyntaxError)",B033
+mcf/strategies/setups.py,704,.build_strategies,Continue,"except (ImportError, FileNotFoundError, SyntaxError)",B033
+mcf/strategies/setups.py,706,.build_strategies,Continue,if st is None,B034
+mcf/strategies/setups.py,715,.build_strategies,Return,,B035
+mcf/strategies/index_dip.py,52,._hhmm,Return,"if isinstance(x, int) and (not isinstance(x, bool))","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,53,._hhmm,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,61,.find_trigger,Return,if idx is None or len(idx) < 4,B112
+mcf/strategies/index_dip.py,64,.find_trigger,Return,if not o > 0,B112
+mcf/strategies/index_dip.py,73,.find_trigger,Return,if not dipped.any(),B113
+mcf/strategies/index_dip.py,78,.find_trigger,Break,if end_t[i] > entry_until,B114
+mcf/strategies/index_dip.py,80,.find_trigger,Continue,if end_t[i] < entry_from,B114
+mcf/strategies/index_dip.py,83,.find_trigger,Continue,if lo > thr,B114
+mcf/strategies/index_dip.py,92,.find_trigger,Raise,if trigger == 'vwap',"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,94,.find_trigger,Return,if ok,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,96,.find_trigger,Return,,B114
+mcf/strategies/index_dip.py,110,IndexDipBounce.__init__,Raise,if params.get('trade_candidates') and rule not in self.PICK_RULES,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,114,IndexDipBounce.tradeable,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,117,IndexDipBounce.eligible,Return,,B111
+mcf/strategies/index_dip.py,121,IndexDipBounce._today,Return,if sym == ctx.symbol,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,124,IndexDipBounce._today,Return,if b is None or len(b) == 0 or (not len(ctx.bars)),B112
+mcf/strategies/index_dip.py,125,IndexDipBounce._today,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,136,IndexDipBounce.choose,Return,if not dv or max(dv.values()) <= 0,B115
+mcf/strategies/index_dip.py,138,IndexDipBounce.choose,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,141,IndexDipBounce._index_bars,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,147,IndexDipBounce.generate,Return,if bars is None or len(bars) < 2,B112
+mcf/strategies/index_dip.py,150,IndexDipBounce.generate,Return,if idx is None or len(idx) < 4,B112
+mcf/strategies/index_dip.py,155,IndexDipBounce.generate,Return,if trig is None,B114
+mcf/strategies/index_dip.py,161,IndexDipBounce.generate,Return,if chosen != ctx.symbol,B115
+mcf/strategies/index_dip.py,167,IndexDipBounce.generate,Return,,B116
+mcf/strategies/index_dip.py,174,IndexDipBounce.build_signal,Return,if k < 0 or k >= len(bars),B116
+mcf/strategies/index_dip.py,181,IndexDipBounce.build_signal,Return,if not (drop > 0 and px > lo),B116
+mcf/strategies/index_dip.py,188,IndexDipBounce.build_signal,Return,if target <= px,B116
+mcf/strategies/index_dip.py,193,IndexDipBounce.build_signal,Raise,"if kind not in (None, 'none')","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/index_dip.py,195,IndexDipBounce.build_signal,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,49,._inverse_classifier,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,50,._inverse_classifier,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,51,._inverse_classifier,Return,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,58,.never_short,Return,if s in _FALLBACK_NO_SHORT or s in _SHORT_VOL,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,60,.never_short,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,65,._hm,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,72,._vwap,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,76,._minutes,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,95,BegORB15._p,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,98,BegORB15.eligible,Return,,B117
+mcf/strategies/beginner_setups.py,105,BegORB15.generate,Return,if not len(b),B118
+mcf/strategies/beginner_setups.py,108,BegORB15.generate,Return,if hm[0] != 930 or hm[-1] < self.DECISION,B118
+mcf/strategies/beginner_setups.py,111,BegORB15.generate,Return,if hm[d] != self.DECISION,B118
+mcf/strategies/beginner_setups.py,115,BegORB15.generate,Return,"if not (rv >= float(self._p('min_rvol', 2.0)) and px >= float(self._p('min_price', 10.0)) and (px >= 5.0))",B119
+mcf/strategies/beginner_setups.py,120,BegORB15.generate,Return,if c == o or hi <= lo,B120
+mcf/strategies/beginner_setups.py,123,BegORB15.generate,Return,if side < 0 and never_short(ctx.symbol),B120
+mcf/strategies/beginner_setups.py,129,BegORB15.generate,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,154,BegGapAndGo._pp,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,158,BegGapAndGo.eligible,Return,,B121
+mcf/strategies/beginner_setups.py,166,BegGapAndGo.arm,Return,if k < 1 or not r20[:k].any() or hhmm[0] != 930,B124
+mcf/strategies/beginner_setups.py,170,BegGapAndGo.arm,Return,if not c[k - 1] > vw[k - 1],B124
+mcf/strategies/beginner_setups.py,174,BegGapAndGo.arm,Return,if dist <= 0 or not p['min_stop_pct'] <= dist / trig * 100 <= p['max_stop_pct'],B124
+mcf/strategies/beginner_setups.py,175,BegGapAndGo.arm,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,181,BegGapAndGo.generate,Return,if not len(b) or not ctx.prev_close,B122
+mcf/strategies/beginner_setups.py,184,BegGapAndGo.generate,Return,if hhmm[0] != 930 or hhmm[-1] < p['win_lo'],B122
+mcf/strategies/beginner_setups.py,187,BegGapAndGo.generate,Return,if int(r20.sum()) == 0 or hhmm[int(r20.sum()) - 1] != p['r20_hi'],B122
+mcf/strategies/beginner_setups.py,191,BegGapAndGo.generate,Return,if not (gap >= p['gap_min'] and rv >= p['rvol_min']),B123
+mcf/strategies/beginner_setups.py,197,BegGapAndGo.generate,Continue,if a is None or h[k] < a['trig'],B124
+mcf/strategies/beginner_setups.py,201,BegGapAndGo.generate,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/beginner_setups.py,205,BegGapAndGo.generate,Return,,B124
+mcf/strategies/research_setups.py,29,._idx_at,Return,,B108
+mcf/strategies/research_setups.py,40,._liquid,Return,,B107
+mcf/strategies/research_setups.py,55,ORB20.eligible,Return,,B107
+mcf/strategies/research_setups.py,61,ORB20.generate,Return,if i is None or i + 1 >= len(ctx.bars),B108
+mcf/strategies/research_setups.py,64,ORB20.generate,Return,"if not rv >= self.params.get('min_rvol', 1.5)",B109
+mcf/strategies/research_setups.py,69,ORB20.generate,Return,if c == o or hi <= lo,B110
+mcf/strategies/research_setups.py,74,ORB20.generate,Return,if side * (c - vw) <= 0,B110
+mcf/strategies/research_setups.py,84,ORB20.generate,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/research_setups.py,98,GapContinuation.eligible,Return,,B140
+mcf/strategies/research_setups.py,103,GapContinuation.generate,Return,if i is None or i + 1 >= len(ctx.bars),unseated class
+mcf/strategies/research_setups.py,106,GapContinuation.generate,Return,"if abs(gap) < max(self.params.get('min_gap_pct', 3.0), 100 * ctx.atr / ctx.prev_close)",unseated class
+mcf/strategies/research_setups.py,109,GapContinuation.generate,Return,"if not rv >= self.params.get('min_rvol', 3.0)",unseated class
+mcf/strategies/research_setups.py,116,GapContinuation.generate,Return,if side * (c - vw) <= 0 or side * (c - o) <= 0 or side * (c - mid) <= 0,unseated class
+mcf/strategies/research_setups.py,118,GapContinuation.generate,Return,if side == -1 and c <= ctx.prev_close * 0.9,unseated class
+mcf/strategies/research_setups.py,124,GapContinuation.generate,Return,,unseated class
+mcf/strategies/research_setups.py,139,GapBelowSMA20Short.eligible,Return,,B141
+mcf/strategies/research_setups.py,144,GapBelowSMA20Short.generate,Return,if i is None,unseated class
+mcf/strategies/research_setups.py,153,GapBelowSMA20Short.generate,Continue,"if not crossed or abs(ctx.gap_pct) < self.params.get('min_gap_pct', 0.0)",unseated class
+mcf/strategies/research_setups.py,155,GapBelowSMA20Short.generate,Continue,if side == -1 and (not (c < o and c < ctx.sma20 and (c > ctx.prev_close * 0.9))),unseated class
+mcf/strategies/research_setups.py,157,GapBelowSMA20Short.generate,Continue,if side == 1 and (not (c > o and c > ctx.sma20)),unseated class
+mcf/strategies/research_setups.py,161,GapBelowSMA20Short.generate,Return,,unseated class
+mcf/strategies/research_setups.py,173,IndexGapFill.eligible,Return,,B142
+mcf/strategies/research_setups.py,178,IndexGapFill.generate,Return,if i is None,unseated class
+mcf/strategies/research_setups.py,181,IndexGapFill.generate,Return,"if not self.params.get('min_gap', 0.001) <= abs(g) <= self.params.get('max_gap', 0.004)",unseated class
+mcf/strategies/research_setups.py,186,IndexGapFill.generate,Return,if g > 0 and (rng['low'].min() <= pc or c - o > abs(g) * pc),unseated class
+mcf/strategies/research_setups.py,188,IndexGapFill.generate,Return,if g < 0 and (rng['high'].max() >= pc or o - c > abs(g) * pc),unseated class
+mcf/strategies/research_setups.py,193,IndexGapFill.generate,Return,,unseated class
+mcf/strategies/research_setups.py,205,CloseMomentumGated.eligible,Return,,B143
+mcf/strategies/research_setups.py,210,CloseMomentumGated.generate,Return,if i is None or i + 1 >= len(ctx.bars),unseated class
+mcf/strategies/research_setups.py,215,CloseMomentumGated.generate,Return,"if abs(r) < self.params.get('gate_mult', 0.5) * atr_pct",unseated class
+mcf/strategies/research_setups.py,217,CloseMomentumGated.generate,Return,"if not (abs(r) >= 0.01 or atr_pct * 100 >= self.params.get('vol_gate_pct', 1.26))",unseated class
+mcf/strategies/research_setups.py,220,CloseMomentumGated.generate,Return,,unseated class
+mcf/strategies/research_setups.py,232,EODReversal.eligible,Return,,B144
+mcf/strategies/research_setups.py,237,EODReversal.generate,Return,if i is None or i + 1 >= len(ctx.bars) or abs(ctx.gap_pct) >= 8,unseated class
+mcf/strategies/research_setups.py,241,EODReversal.generate,Return,"if rod > -self.params.get('min_drop_pct', 2.0)",unseated class
+mcf/strategies/research_setups.py,243,EODReversal.generate,Return,,unseated class
+mcf/strategies/research_setups.py,257,VWAPPullbackInPlay.eligible,Return,,B145
+mcf/strategies/research_setups.py,262,VWAPPullbackInPlay.generate,Return,if i0 is None or len(ctx.bars) < i0 + 5,unseated class
+mcf/strategies/research_setups.py,265,VWAPPullbackInPlay.generate,Return,"if not float(ctx.rvol().iloc[i0]) >= self.params.get('min_rvol', 2.0)",unseated class
+mcf/strategies/research_setups.py,267,VWAPPullbackInPlay.generate,Return,if not (abs(ctx.gap_pct) >= 2 or rng['high'].max() - rng['low'].min() >= 0.5 * ctx.atr),unseated class
+mcf/strategies/research_setups.py,277,VWAPPullbackInPlay.generate,Break,if times[j] >= end,unseated class
+mcf/strategies/research_setups.py,280,VWAPPullbackInPlay.generate,Continue,if above.sum() < 15 or side * (vw[j] - vw[j - 20]) <= 0,unseated class
+mcf/strategies/research_setups.py,283,VWAPPullbackInPlay.generate,Continue,if not touched,unseated class
+mcf/strategies/research_setups.py,287,VWAPPullbackInPlay.generate,Continue,if move <= 0 or side * (ext - (l[j] if side == 1 else h[j])) > 0.5 * move,unseated class
+mcf/strategies/research_setups.py,295,VWAPPullbackInPlay.generate,Return,if side * (c[k] - vw[k]) > 0,unseated class
+mcf/strategies/research_setups.py,297,VWAPPullbackInPlay.generate,Return,,unseated class
+mcf/strategies/steady_research.py,80,._mos,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,84,._sgn,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,90,._ret_open,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,96,._upto,Return,if bars is None or not len(bars),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,100,._upto,Return,if k == 0,B127
+mcf/strategies/steady_research.py,101,._upto,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,118,._eligible_gap,Return,if b is None or len(b) < 10 or (not (c.prev_close and c.prev_close >= 5.0)),B126
+mcf/strategies/steady_research.py,120,._eligible_gap,Return,if not (np.isfinite(c.avg_dollar_volume) and c.avg_dollar_volume >= 10000000.0),B126
+mcf/strategies/steady_research.py,123,._eligible_gap,Return,if mos[0] != 0,B126
+mcf/strategies/steady_research.py,126,._eligible_gap,Return,if n15 < 10 or float(b['close'].iloc[n15 - 1]) < 5.0,B126
+mcf/strategies/steady_research.py,127,._eligible_gap,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,137,.top_gap,Continue,if c.symbol == SPY or c.bars is None or (not len(c.bars)) or (_mos(c.bars.index)[-1] < 14),B125
+mcf/strategies/steady_research.py,143,.top_gap,Return,,B125
+mcf/strategies/steady_research.py,153,._sector_ret,Continue,if u is None,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,158,._sector_ret,Continue,"if len(j) < 20 or j.iloc[:, 0].std() == 0 or j.iloc[:, 1].std() == 0","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,164,._sector_ret,Return,if u is None,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,165,._sector_ret,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,172,.features,Return,if u is None,B127
+mcf/strategies/steady_research.py,175,.features,Return,if mos[j] != g - 1 or mos[0] != 0,B127
+mcf/strategies/steady_research.py,179,.features,Return,if us is None,B127
+mcf/strategies/steady_research.py,185,.features,Return,if not np.isfinite(s30),B127
+mcf/strategies/steady_research.py,211,.features,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,221,.table,Return,,B127
+mcf/strategies/steady_research.py,232,_SRBase._k,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,236,_SRBase.eligible,Return,,B125
+mcf/strategies/steady_research.py,239,_SRBase.picks,Raise,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,242,_SRBase.decisions,Raise,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,247,_SRBase.generate,Return,"if day is None or ctx.symbol not in top_gap(day, self._k())",B125
+mcf/strategies/steady_research.py,251,_SRBase.generate,Break,if last < g - 1,B128
+mcf/strategies/steady_research.py,254,_SRBase.generate,Continue,if not side,B129
+mcf/strategies/steady_research.py,258,_SRBase.generate,Return,if side < 0 and never_short(ctx.symbol),B130
+mcf/strategies/steady_research.py,261,_SRBase.generate,Return,,B131
+mcf/strategies/steady_research.py,267,_SRBase.generate,Return,,B129
+mcf/strategies/steady_research.py,277,SRR10F.decisions,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,282,SRR10F.picks,Return,if key in day.cache,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,302,SRR10F.picks,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,312,SRR9D.decisions,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,326,SRR9D.picks,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,337,SRR9F.decisions,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/steady_research.py,345,SRR9F.picks,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,101,.cross_dispersion,Return,if int(ok.sum()) < min_names,B065
+mcf/strategies/lab_context.py,102,.cross_dispersion,Return,,B065
+mcf/strategies/lab_context.py,113,.market_daily,Return,,B065
+mcf/strategies/lab_context.py,120,.prior_range_atr,ExceptHandler,"except (AttributeError, TypeError, ValueError)","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,121,.prior_range_atr,Return,"except (AttributeError, TypeError, ValueError)",B067
+mcf/strategies/lab_context.py,122,.prior_range_atr,Return,,B067
+mcf/strategies/lab_context.py,130,._bucket_frame,Continue,if b is None or len(b) == 0,B068
+mcf/strategies/lab_context.py,135,._bucket_frame,Return,if not parts,B068
+mcf/strategies/lab_context.py,140,._bucket_frame,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,147,._breadth,Return,if d.empty,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,159,._breadth,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,164,._index_fo,Return,if bars is None or len(bars) == 0,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,170,._index_fo,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,176,._index_vwap,Return,if bars is None or len(bars) == 0,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,184,._index_vwap,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,193,.context_table,Return,if not peers,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,197,.context_table,Return,if tk in _CACHE,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,214,.context_table,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/strategies/lab_context.py,241,.add_context,Return,if not cols,B066
+mcf/strategies/lab_context.py,252,.add_context,Return,if not cols,B066
+mcf/strategies/lab_context.py,257,.add_context,Return,,B066
+mcf/execution/alpaca_broker.py,82,AlpacaBroker.can_short,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/alpaca_broker.py,89,AlpacaBroker.can_short,Raise,"if isinstance(e, (requests.exceptions.ConnectionError, requests.exceptions.Timeout))","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/alpaca_broker.py,93,AlpacaBroker.can_short,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/alpaca_broker.py,97,AlpacaBroker.can_short,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/alpaca_broker.py,141,AlpacaBroker.submit_bracket,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/alpaca_broker.py,144,AlpacaBroker.positions,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,52,.read_flag,Return,if not p.exists(),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,54,.read_flag,Return,if path,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,55,.read_flag,ExceptHandler,except ValueError,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,56,.read_flag,Return,except ValueError,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,60,.read_flag,Return,if r.returncode,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,64,.read_flag,Return,if sha is None,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,67,.read_flag,Return,"if _git(git_dir, 'fetch', '-q', '--depth', '1', 'origin', f'{BRANCH}:refs/mcf/{BRANCH}').returncode","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,71,.read_flag,ExceptHandler,except ValueError,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,72,.read_flag,Return,except ValueError,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,74,.read_flag,Return,if git_dir and (Path(git_dir) / '.git').exists(),"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,77,.read_flag,Return,if not repo or not tok,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,82,.read_flag,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,83,.read_flag,ExceptHandler,except urllib.error.HTTPError,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,84,.read_flag,Return,except urllib.error.HTTPError,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,85,.read_flag,ExceptHandler,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,86,.read_flag,Return,except Exception,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,95,.flag_for,Return,"if isinstance(f, dict) and f.get('mode') in ('entries', 'flatten')","no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/kill.py,96,.flag_for,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/market_calendar.py,105,.session_close,Return,if d in _cache,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
+mcf/execution/market_calendar.py,113,.session_close,Return,,"no silent drop (result returned, helper, error printed and carried on, or a journal row is written)"
