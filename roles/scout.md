@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (12-25 Fri) research/gaps/ still 404. Skeptic 12-25 late-start (12-17/18 first poll 09:53) vs active-day clocks: raised and closed, no exit depended on those days. No USAGE1 answer seen. No post.
 - (12-24 Thu) research/gaps/ still 404; board quiet (Skeptic notes only). No USAGE1 answer seen. No post.
 - (12-23 Wed) research/gaps/ still 404. docs/live/decisions.json (main) still has only the 11-18 USAGE1 card (answered); no kill/keep card or answer there (parent said it went on the MCF Board 12-16). Skeptic closed the dispatch-pin (#337) and MCF-rank (owner RANK-BIAS keep) flags. No post.
 - (12-22 Tue) research/gaps/ still 404. USAGE1 owner answer not on the board. Skeptic 12-22: MCF rank skews to shorts via 2-year priors (SRCV1 question); PR #335 dispatch allow-rule lets any ref start trade.yml. Both parent/owner items. No post.
