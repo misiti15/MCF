@@ -17,6 +17,8 @@ items, the live path, anything on the rule-26 ask-first list). No B item was act
 4. The feared data leak was traced: the journal is fine, one parsing habit was the problem, and a safe reader now exists.
 5. Seven decisions are yours (below). The two that matter most: longer stays for setups (D2) and showing the new score (D1).
 
+Code: PR #344 https://github.com/misiti15/MCF/pull/344 (merged 2026-12-26, squash ded8564a4c; 1,258 tests passed locally, CI check green). Research: commits 2f4f155066 (registry claim), d21860bfee (this folder).
+
 ## Focus, in order
 1. **Keep the floor.** Loss rate −0.173 → −0.027R per lot, worst day −1,202R → −125R, −2R stop +32.5R: the rulebook is
    the strength. Consistency over churn (owner 11-20).
@@ -30,7 +32,7 @@ items, the live path, anything on the rule-26 ask-first list). No B item was act
 
 | # | Class | Task | Goal | Evidence | Payoff | Effort | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | A | Market-adjusted R tool (Kestrel KQ-09) | Separate "the market moved" from "the setup picked well", per lot | Long/short daily link −0.87; one-side day swing 60R | Sessions for +0.05R: arena 25 → 9, shorts 118 → 15, longs 122 → 20 | M | **done** — `tools/build_madj.py`, `tools/madj_stats.py`, `out/madj_out.txt`; library `mcf/analytics/madj.py` in PR #344 |
+| 1 | A | Market-adjusted R tool (Kestrel KQ-09) | Separate "the market moved" from "the setup picked well", per lot | Long/short daily link −0.87; one-side day swing 60R | Sessions for +0.05R: arena 25 → 9, shorts 118 → 15, longs 122 → 20 | M | **done** — `tools/build_madj.py`, `tools/madj_stats.py`, `out/madj_out.txt`; library `mcf/analytics/madj.py` in PR #344 (merged, squash ded8564a4c) |
 | 2 | A | Positive-control test of the pipeline (KQ-11) | Would the gates find a planted winner? | REVIEW "Is the pipeline able to find a winner?" was an estimate | +0.20R: passes within 60 / 120 sessions 30-39% / 51-66%, wrongly retired 1-2%; no-edge passes 2-3% | S | **done** — `tools/positive_control.py`, `out/positive_control_out.txt` |
 | 3 | A | Sessions-needed calculator (KQ-06) | One shared "how long until we can tell" number | Done ad hoc per study (A39, A43) | Every verdict can carry its error bar | S | **done** — `sessions_needed` / `detectable_edge` in `mcf/analytics/madj.py` (PR #344), columns in `tools/madj_stats.py` |
 | 4 | A | `trades.meta` leak audit + safe reader | Find every study that could have leaked the outcome | Kestrel-M v0 +0.61 fake rank correlation; "about 70 scripts unchecked" | Entry fields are intact (100% of lots); the trap is one parse habit; 35 scripts read entry fields, **1 old trap** (bdi/eu1103/open/latency.py, low impact), 1 already fixed | M | **done** — `tools/meta_audit.py`, `tools/meta_static.py`, `out/meta_*.txt`; `mcf/research/meta.py` in PR #344 |
