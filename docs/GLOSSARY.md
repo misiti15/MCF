@@ -18,3 +18,15 @@ Use these exact names in chat, briefs, dashboard labels and reviews. Never mix s
 Rules:
 - Non-live sources are never blended into live counts by trade volume; each source has its own columns and a fixed comparison against live ("Screen vs live").
 - Each non-live source's weight is set by measurement (SRC-VALUE: how well it predicted later live results — sign hit rate and size of optimism), re-measured as live data grows.
+
+## Measurement terms (added 2026-12-26, Fable review; report-only)
+
+| Term | What it is | Where |
+|---|---|---|
+| **Avg R ex-market** (BETA1) | Per setup: the intercept of a fit of trade R on SPY's move over each trade's holding window. One number per setup. | `mcf/analytics/market_beta.py`, dashboard column |
+| **Market-adjusted R** | Per lot: R after costs minus side x beta x SPY's move over the lot's own holding window, in R (beta known before the session, default 1.0). Lots can then be pooled by day, side, family or account. A measurement, not a hedge and not a promotion rule. | `mcf/analytics/madj.py`, research/kestrel/fable_review_1226 |
+| **Sessions needed** | Sessions until an average edge of X R per lot reaches a day-clustered t of 2, from the spread of the per-day mean R (`sessions_needed`); its mirror `detectable_edge` is the honest error bar of a record. | `mcf/analytics/madj.py` |
+
+Reading `trades.meta`: use `mcf.research.meta.entry_meta` (decision-time fields) and `exit_tokens` (appended at the exit,
+outcome information). Never parse it with a cut at one suffix: rows with `;touch_fill` then fail and "missing" means
+"hit its target".
