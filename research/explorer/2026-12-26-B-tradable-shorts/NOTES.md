@@ -94,3 +94,8 @@ Live 2026-10-06 to 12-23, 55 sessions, no Graveyard, LR8 R. None of the 111 pool
 - Deviations, method warnings and small data defects are in ADDENDUM.md.
 
 Files: PREREG.md, ADDENDUM.md, PROPOSALS.md, code/ (build and factor make the trades; gate, p2, t1–t5 = analysts; sk_* = skeptics), results/ (t3_rules_old.csv lists all 111), charts/. The bars were scratch and are deleted; B12's fetch.py, factor.py and build.py rebuild them.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B13 is done: FAIL. No testing-admission candidates, no setup changes; none of the 111 rules has a seat.
+- PROPOSALS.md has one process proposal for the owner (a 2021-2024 check shown beside new Generator picks, information only), a housekeeping note on bar packs and one backlog line.
+- New topics B49-B52 are in TOPICS.md; the short half of B44 is answered. Commits: plan 0ba35ed5, frozen survivor list 7eba7816, results and topics 7c2c862a.
