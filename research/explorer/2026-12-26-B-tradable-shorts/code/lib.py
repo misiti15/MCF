@@ -1,4 +1,5 @@
-"""B13 shared scoring code: loading, exclusions, statistics. Definitions = PREREG.md. Env B13_DATA (made by build.py). Educational only - not financial advice."""
+"""B13 shared scoring code: loading, exclusions, statistics. Definitions = PREREG.md. Env B13_DATA (made by build.py).
+TRAP: nx_c depends on how the trade ended (a target exit pays no exit cost, a stop pays extra). Never filter trades on nx_c: it is look-ahead and turns the losing OLD record into a fake +0.119R. Educational only - not financial advice."""
 import os
 from pathlib import Path
 import numpy as np, pandas as pd
