@@ -20,7 +20,7 @@ def symbols():
 def one(a):
     s, rg, days = a; f = D / f"5Min_{rg}" / f"{s.replace('/', '_')}.parquet"
     if not f.exists(): return None
-    d = pd.read_parquet(f).drop_duplicates("ts"); t = d.ts.dt.tz_convert("America/New_York"); ds = t.dt.strftime("%Y-%m-%d").to_numpy(); b = ((t.dt.hour * 60 + t.dt.minute - 570) // 5).to_numpy()
+    d = pd.read_parquet(f).drop_duplicates("ts"); t = d.ts.dt.tz_convert("America/New_York"); u, q = np.unique(t.dt.tz_localize(None).to_numpy().astype("datetime64[D]"), return_inverse=True); ds = u.astype(str)[q]; b = ((t.dt.hour * 60 + t.dt.minute - 570) // 5).to_numpy()
     assert not ((ds >= "2024-11-01") & (ds <= "2025-02-28")).any(), "locked block"
     i = pd.Index(days).get_indexer(ds); k = (i >= 0) & (b >= 0) & (b < NB); o = np.full((5, len(days), NB), np.nan, np.float32); o[4] = 0
     for j, n in enumerate(("open", "high", "low", "close", "volume")): o[j, i[k], b[k]] = d[n].to_numpy()[k]
