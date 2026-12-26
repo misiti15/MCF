@@ -1,0 +1,1232 @@
+setup,module,n,condition,kind,columns,mixed
+GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short,GEN-261022-04-rsi2-lo-open-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short,GEN-261022-04-rsi2-lo-open-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short,GEN-261022-04-rsi2-lo-open-short.py,2,breadth < 0.5,market,breadth,False
+GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short,GEN-261022-04-rsi2-lo-open-short.py,3,eff6 >= 0.83,stock,close,False
+GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short,GEN-261022-04-rsi2-lo-open-short.py,4,rsi2 <= 0,stock,close,False
+GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short,GEN-261022-04-rsi2-lo-open-short.py,5,sma20_dist_pct >= 0.59,stock,sma20_dist_pct,False
+L3-gap-slope-rsi5hi-FD,L3-gap-slope-rsi5hi-FD.py,0,c('gap') <= -2.6573517322540283,stock,gap,False
+L3-gap-slope-rsi5hi-FD,L3-gap-slope-rsi5hi-FD.py,1,c('sma20_slope_pct') > 0.5964763522148127,stock,sma20_slope_pct,False
+L3-gap-slope-rsi5hi-FD,L3-gap-slope-rsi5hi-FD.py,2,c('rsi5') > 70,stock,rsi5,False
+NS3-failed-vwap-reclaim-short,NS3-failed-vwap-reclaim-short.py,0,vwap > 0,stock,vwapDistPct,False
+NS3-failed-vwap-reclaim-short,NS3-failed-vwap-reclaim-short.py,1,prev('vwapDistPct') <= 0,stock,vwapDistPct,False
+NS3-failed-vwap-reclaim-short,NS3-failed-vwap-reclaim-short.py,2,sma50 > 0,stock,sma50_dist_pct,False
+NS3-failed-vwap-reclaim-short,NS3-failed-vwap-reclaim-short.py,3,fromOpen < -2,stock,fromOpen,False
+NS3-failed-vwap-reclaim-short,NS3-failed-vwap-reclaim-short.py,4,tod >= 950,clock,,False
+NS3-failed-vwap-reclaim-short,NS3-failed-vwap-reclaim-short.py,5,tod <= 1130,clock,,False
+GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long,GEN-261029-04-ret15m-hi-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long,GEN-261029-04-ret15m-hi-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long,GEN-261029-04-ret15m-hi-lunch-long.py,2,ret3 >= 0.54,stock,close,False
+GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long,GEN-261029-04-ret15m-hi-lunch-long.py,3,rvol_day <= 0.59,stock,volumeRatio,False
+GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long,GEN-261029-04-ret15m-hi-lunch-long.py,4,spy_fo > 0.25,market,spy_fo,False
+GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long,GEN-261029-04-ret15m-hi-lunch-long.py,5,vwap_cross_n <= 1,stock,vwapDistPct,False
+MF4-h40-open-flowsell,MF-h40-open-flowsell.py,0,heat <= -30,stock,heat,False
+MF4-h40-open-flowsell,MF-h40-open-flowsell.py,1,np.abs(heat) >= 40,stock,heat,False
+MF4-h40-open-flowsell,MF-h40-open-flowsell.py,2,tod >= 950,clock,,False
+MF4-h40-open-flowsell,MF-h40-open-flowsell.py,3,tod < 1100,clock,,False
+MF4-h40-open-flowsell,MF-h40-open-flowsell.py,4,buyPressure < -0.25,stock,buyPressure,False
+GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long,GEN-261023-05-newlod-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long,GEN-261023-05-newlod-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long,GEN-261023-05-newlod-pm-long.py,2,breadth_open > 0.65,market,breadth_open,False
+GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long,GEN-261023-05-newlod-pm-long.py,3,new_lod == 1,stock,dist_lod_atr,False
+GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long,GEN-261023-05-newlod-pm-long.py,4,or_low_dist_atr <= -0.24,stock,atr_d+close+dist_lod_atr,False
+GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long,GEN-261023-05-newlod-pm-long.py,5,sma20_dist_pct <= -0.94,stock,sma20_dist_pct,False
+L3-gap-slope-lowdist-FD-WB4,L3-gap-slope-lowdist-FD-WB4.py,0,c('gap') <= -2.6573517322540283,stock,gap,False
+L3-gap-slope-lowdist-FD-WB4,L3-gap-slope-lowdist-FD-WB4.py,1,c('sma20_slope_pct') > 0.37244729995727527,stock,sma20_slope_pct,False
+L3-gap-slope-lowdist-FD-WB4,L3-gap-slope-lowdist-FD-WB4.py,2,c('dist_lod_atr') > 0.82,stock,dist_lod_atr,False
+L3-gap-slope-lowdist-FD-WB4,L3-gap-slope-lowdist-FD-WB4.py,3,c('dist_lod_atr') <= 0.9764953255653381,stock,dist_lod_atr,False
+L3-gap-slope-lowdist-FD-WB4,L3-gap-slope-lowdist-FD-WB4.py,4,c('rsi5') >= 50.0,stock,rsi5,False
+RW1-gapdn-bounce-flowsell-short-FD-WB3,RW1-gapdn-bounce-flowsell-short-FD-WB3.py,0,heat <= -20,stock,heat,False
+RW1-gapdn-bounce-flowsell-short-FD-WB3,RW1-gapdn-bounce-flowsell-short-FD-WB3.py,1,bp < -0.35,stock,buyPressure,False
+RW1-gapdn-bounce-flowsell-short-FD-WB3,RW1-gapdn-bounce-flowsell-short-FD-WB3.py,2,rsi >= 55,stock,rsi,False
+RW1-gapdn-bounce-flowsell-short-FD-WB3,RW1-gapdn-bounce-flowsell-short-FD-WB3.py,3,rsi <= 60,stock,rsi,False
+RW1-gapdn-bounce-flowsell-short-FD-WB3,RW1-gapdn-bounce-flowsell-short-FD-WB3.py,4,gap < 0,stock,gap,False
+RW1-gapdn-bounce-flowsell-short-FD-WB3,RW1-gapdn-bounce-flowsell-short-FD-WB3.py,5,0.25 * col('atr_d') / col('close') * 100 >= MIN_R_PCT,stock,atr_d+close,False
+RW1-gapdn-bounce-flowsell-short-FD-WB3,RW1-gapdn-bounce-flowsell-short-FD-WB3.py,6,since <= SPY_MAX_SINCE_0950,market,spy_fo,False
+RW7-gapdn-bounce-early-short-FD-WB3,RW7-gapdn-bounce-early-short-FD-WB3.py,0,heat <= -20,stock,heat,False
+RW7-gapdn-bounce-early-short-FD-WB3,RW7-gapdn-bounce-early-short-FD-WB3.py,1,bp < -0.15,stock,buyPressure,False
+RW7-gapdn-bounce-early-short-FD-WB3,RW7-gapdn-bounce-early-short-FD-WB3.py,2,rsi >= 55,stock,rsi,False
+RW7-gapdn-bounce-early-short-FD-WB3,RW7-gapdn-bounce-early-short-FD-WB3.py,3,rsi <= 65,stock,rsi,False
+RW7-gapdn-bounce-early-short-FD-WB3,RW7-gapdn-bounce-early-short-FD-WB3.py,4,gap < -0.5,stock,gap,False
+RW7-gapdn-bounce-early-short-FD-WB3,RW7-gapdn-bounce-early-short-FD-WB3.py,5,(2 * (0.01 + col('close') * 0.0001) + 0.02) / (0.25 * col('atr_d')) <= 0.15,stock,atr_d+close,False
+RW7-gapdn-bounce-early-short-FD-WB3,RW7-gapdn-bounce-early-short-FD-WB3.py,6,(lvl / l950 - 1) * 100 <= SPY_MAX_SINCE_0950,market,spy_fo,False
+RW7-gapdn-bounce-early-short-FD-WB3,RW7-gapdn-bounce-early-short-FD-WB3.py,7,(lvl / ref - 1) * 100 <= SPY_MAX_LAST_30MIN,market,spy_fo,False
+NS3V1-am-widestop-short,NS3V1-am-widestop-short.py,0,vwap > 0,stock,vwapDistPct,False
+NS3V1-am-widestop-short,NS3V1-am-widestop-short.py,1,prev('vwapDistPct') <= 0,stock,vwapDistPct,False
+NS3V1-am-widestop-short,NS3V1-am-widestop-short.py,2,sma50 > 0,stock,sma50_dist_pct,False
+NS3V1-am-widestop-short,NS3V1-am-widestop-short.py,3,fromOpen < -2,stock,fromOpen,False
+NS3V1-am-widestop-short,NS3V1-am-widestop-short.py,4,tod >= 950,clock,,False
+NS3V1-am-widestop-short,NS3V1-am-widestop-short.py,5,tod <= 1130,clock,,False
+GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short,GEN-261026-05-ret15matr-hi-open-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short,GEN-261026-05-ret15matr-hi-open-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short,GEN-261026-05-ret15matr-hi-open-short.py,2,breadth_open > 0.5,market,breadth_open,False
+GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short,GEN-261026-05-ret15matr-hi-open-short.py,3,from_pc_atr >= 0.28,stock,atr_d+close+fromOpen+gap,False
+GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short,GEN-261026-05-ret15matr-hi-open-short.py,4,or_high_dist_atr <= -0.38,stock,atr_d+close+dist_hod_atr,False
+GEN-261026-05-Ret15mATRge0p042-FromPCATRge0p28-ORHdistlem0p38-OPEN-BRopgt0p5-hold-short,GEN-261026-05-ret15matr-hi-open-short.py,5,ret3_atr >= 0.042,stock,atr_d+close,False
+ULT-13-st7-sharp-long,ULT-13.py,0,px >= 10,stock,close,False
+ULT-13-st7-sharp-long,ULT-13.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-13-st7-sharp-long,ULT-13.py,2,atr > 0,stock,atr_d,False
+ULT-13-st7-sharp-long,ULT-13.py,3,cost_r <= COST_R_MAX,stock,atr_d+close,False
+ULT-13-st7-sharp-long,ULT-13.py,4,np.isfinite(fo),market,spy_fo,False
+ULT-13-st7-sharp-long,ULT-13.py,5,r['univ_ok'],market,spy_fo,False
+ULT-13-st7-sharp-long,ULT-13.py,6,r['rsi_prev'] >= RSI_PREV_MIN,stock,rsi,False
+ULT-13-st7-sharp-long,ULT-13.py,7,r['rsi'] <= rmax,stock,rsi,False
+ULT-13-st7-sharp-long,ULT-13.py,8,r['fromOpen'] <= FROM_OPEN_MAX,stock,fromOpen,False
+ULT-13-st7-sharp-long,ULT-13.py,9,r['bp'] > 0,stock,buyPressure,False
+ULT-13-st7-sharp-long,ULT-13.py,10,tod >= WINDOW[0],clock,,False
+ULT-13-st7-sharp-long,ULT-13.py,11,tod <= WINDOW[1],clock,,False
+ULT-13-st7-sharp-long,ULT-13.py,12,THIN,thin,atr_d+buyPressure+close+fromOpen+gap+rsi+spy_fo,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,0,px >= 10,stock,close,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,2,atr > 0,stock,atr_d,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,3,cost_r <= COST_R_MAX,stock,atr_d+close,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,4,atr_d_pct(df) >= A_MIN,stock,atr_d+close,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,5,from_open_atr(df) <= -DROP,stock,atr_d+close+fromOpen,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,6,df['buyPressure'].to_numpy(dtype=float) > 0,stock,buyPressure,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,7,crossed_up(df),stock,rsi5,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,8,np.isfinite(r60),market,spy_fo,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,9,r60 > SPY_R60_MIN,market,spy_fo,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,10,tod >= WINDOW[0],clock,,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,11,tod <= WINDOW[1],clock,,False
+ULT-07-pm-volatile-dip-long,ULT-07-pm-volatile-dip-long.py,12,THIN,thin,fromOpen,False
+GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short,GEN-261019-08-newhod-am-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short,GEN-261019-08-newhod-am-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short,GEN-261019-08-newhod-am-short.py,2,day_vs_prev_range >= 1.5,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short,GEN-261019-08-newhod-am-short.py,3,new_hod == 1,stock,dist_hod_atr,False
+GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short,GEN-261019-08-newhod-am-short.py,4,slope6_atr >= 0.03,stock,atr_d+close,False
+GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short,GEN-261019-08-newhod-am-short.py,5,spy_fo < 0,market,spy_fo,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py,0,heat <= -30,stock,heat,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py,1,bp < -0.15,stock,buyPressure,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py,2,rsi5 > 80,stock,rsi5,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py,3,gap < 0,stock,gap,False
+GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long,GEN-261125-04-ret15matr-lo-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long,GEN-261125-04-ret15matr-lo-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long,GEN-261125-04-ret15matr-lo-lunch-long.py,2,dist_pdl_atr <= 0.14,stock,dist_pdl_atr,False
+GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long,GEN-261125-04-ret15matr-lo-lunch-long.py,3,flow3 <= -1,stock,flow3,False
+GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long,GEN-261125-04-ret15matr-lo-lunch-long.py,4,qqq_fo > 0.3,market,qqq_fo,False
+GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long,GEN-261125-04-ret15matr-lo-lunch-long.py,5,ret3_atr <= -0.16,stock,atr_d+close,False
+MF3-open-flowsell-rsi5hi,MF-open-flowsell-rsi5hi.py,0,heat <= -30,stock,heat,False
+MF3-open-flowsell-rsi5hi,MF-open-flowsell-rsi5hi.py,1,tod >= 950,clock,,False
+MF3-open-flowsell-rsi5hi,MF-open-flowsell-rsi5hi.py,2,tod < 1100,clock,,False
+MF3-open-flowsell-rsi5hi,MF-open-flowsell-rsi5hi.py,3,buyPressure < -0.25,stock,buyPressure,False
+MF3-open-flowsell-rsi5hi,MF-open-flowsell-rsi5hi.py,4,rsi5 > 70,stock,rsi5,False
+GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long,GEN-261020-08-flowshift-lo-open-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long,GEN-261020-08-flowshift-lo-open-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long,GEN-261020-08-flowshift-lo-open-long.py,2,compress6_atr <= 0.077,stock,atr_d+high+low,False
+GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long,GEN-261020-08-flowshift-lo-open-long.py,3,flow_shift <= -0.41,stock,flow3+flow9prev,False
+GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long,GEN-261020-08-flowshift-lo-open-long.py,4,qqq_fo > 0,market,qqq_fo,False
+CWT09-gapdn-bounce-g10-lowerhalf-short,CWT09-gapdn-bounce-g10-lowerhalf-short.py,0,mask,stock,close+gap+high+low+vwapDistPct,False
+GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long,GEN-261028-01-macdh-hi-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long,GEN-261028-01-macdh-hi-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long,GEN-261028-01-macdh-hi-late-long.py,2,macd_hist >= 0.12,stock,macdPct,False
+GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long,GEN-261028-01-macdh-hi-late-long.py,3,ret_since950_atr <= -0.25,stock,atr_d+close,False
+GEN-261028-01-MACDhge0p12-Since950ATRlem0p25-LATE-SPYgt0p5-holdtr-long,GEN-261028-01-macdh-hi-late-long.py,4,spy_fo > 0.5,market,spy_fo,False
+GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long,GEN-261023-10-macdh-hi-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long,GEN-261023-10-macdh-hi-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long,GEN-261023-10-macdh-hi-lunch-long.py,2,breadth < 0.4,market,breadth,False
+GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long,GEN-261023-10-macdh-hi-lunch-long.py,3,emaDiff >= 0.16,stock,emaDiff,False
+GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long,GEN-261023-10-macdh-hi-lunch-long.py,4,macd_hist >= 0.12,stock,macdPct,False
+GEN-261023-10-MACDhge0p12-VWAPcrossesle0-EMAdiffge0p16-LUNCH-BRvwlt0p4-hold-long,GEN-261023-10-macdh-hi-lunch-long.py,5,vwap_cross_n <= 0,stock,vwapDistPct,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2,GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2,GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2,GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2.py,2,dist_pdh_atr <= -0.65,stock,dist_pdh_atr,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2,GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2.py,3,new_hod == 1,stock,dist_hod_atr,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2,GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2.py,4,qqq_fo < -0.6,market,qqq_fo,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4,GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4,GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4,GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4.py,2,breadth > 0.7,market,breadth,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4,GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4.py,3,orb_fail_dn == 1,stock,atr_d+close+dist_lod_atr,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4,GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4.py,4,ret3 >= 0.54,stock,close,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4,GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4.py,5,ret3_atr >= 0.2,stock,atr_d+close,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4,GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short-WB4.py,6,adx7 >= 44,stock,close+high+low,False
+GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1,GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1.py,0,tod >= WINDOW[0],clock,,False
+GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1,GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1.py,1,tod <= WINDOW[1],clock,,False
+GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1,GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1.py,2,adx7 <= 29,stock,close+high+low,False
+GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1,GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1.py,3,orb_fail_up == 1,stock,atr_d+close+dist_hod_atr,False
+GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1,GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1.py,4,qqq_fo > 0.5,market,qqq_fo,False
+GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1,GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long-WB1.py,5,rsi <= 41,stock,rsi,False
+GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long,GEN-261205-21-rsi7-lo-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long,GEN-261205-21-rsi7-lo-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long,GEN-261205-21-rsi7-lo-late-long.py,2,breadth_open > 0.65,market,breadth_open,False
+GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long,GEN-261205-21-rsi7-lo-late-long.py,3,rsi7 <= 30,stock,close,False
+GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long,GEN-261205-21-rsi7-lo-late-long.py,4,sma50_dist_pct >= 0.6,stock,sma50_dist_pct,False
+GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long,GEN-261220-01-flow3-hi-am-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long,GEN-261220-01-flow3-hi-am-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long,GEN-261220-01-flow3-hi-am-long.py,2,breadth > 0.6,market,breadth,False
+GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long,GEN-261220-01-flow3-hi-am-long.py,3,emaDiff <= -0.46,stock,emaDiff,False
+GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long,GEN-261220-01-flow3-hi-am-long.py,4,flow3 >= 0.56,stock,flow3,False
+GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long,GEN-261220-01-flow3-hi-am-long.py,5,ret_since950_atr >= 0.44,stock,atr_d+close,False
+GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long,GEN-261221-16-macdh-lo-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long,GEN-261221-16-macdh-lo-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long,GEN-261221-16-macdh-lo-lunch-long.py,2,breadth < 0.5,market,breadth,False
+GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long,GEN-261221-16-macdh-lo-lunch-long.py,3,compress6_atr <= 0.13,stock,atr_d+high+low,False
+GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long,GEN-261221-16-macdh-lo-lunch-long.py,4,macd_hist <= -0.12,stock,macdPct,False
+GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long,GEN-261221-16-macdh-lo-lunch-long.py,5,rvol_day <= 0.6,stock,volumeRatio,False
+LD1-ns1-breadthup-t05s1-long,LD1-ns1-breadthup-t05s1-long.py,0,rsi <= 40,stock,rsi,False
+LD1-ns1-breadthup-t05s1-long,LD1-ns1-breadthup-t05s1-long.py,1,"_shift(rsi, key, 1) > 40",stock,rsi,False
+LD1-ns1-breadthup-t05s1-long,LD1-ns1-breadthup-t05s1-long.py,2,rsi5 >= 80,stock,rsi5,False
+LD1-ns1-breadthup-t05s1-long,LD1-ns1-breadthup-t05s1-long.py,3,fo > 2,stock,fromOpen,False
+LD1-ns1-breadthup-t05s1-long,LD1-ns1-breadthup-t05s1-long.py,4,"brd >= _shift(brd, key, 2) + 0.05",market,breadth,False
+LD1-ns1-breadthup-t05s1-long,LD1-ns1-breadthup-t05s1-long.py,5,tod >= WINDOW[0],clock,,False
+LD1-ns1-breadthup-t05s1-long,LD1-ns1-breadthup-t05s1-long.py,6,tod <= WINDOW[1],clock,,False
+NM-ETF-late-dip-di-long-WB1,NM-ETF-late-dip-di-long-WB1.py,0,tod >= WINDOW[0],clock,,False
+NM-ETF-late-dip-di-long-WB1,NM-ETF-late-dip-di-long-WB1.py,1,(tod < WINDOW[1]) | (WINDOW[1] >= 1500) & (tod <= 1500),clock,,False
+NM-ETF-late-dip-di-long-WB1,NM-ETF-late-dip-di-long-WB1.py,2,ret3 <= -0.7977,stock,close,False
+NM-ETF-late-dip-di-long-WB1,NM-ETF-late-dip-di-long-WB1.py,3,di_diff7 >= 0,stock,close+high+low,False
+NM-ETF-late-dip-di-long-WB1,NM-ETF-late-dip-di-long-WB1.py,4,atr_d_pct >= 3.597,stock,atr_d+close,False
+NM-ETF-late-dip-di-long-WB1,NM-ETF-late-dip-di-long-WB1.py,5,ret12 >= 0.5,stock,close,False
+NM-ETF-late-dip-di-long-WB1,NM-ETF-late-dip-di-long-WB1.py,6,df['symbol'].astype(str).isin(SYMBOLS).to_numpy(),names,,False
+NM1-cwt09-g10-vwaploss-short,NM1-cwt09-g10-vwaploss-fodn-slopeup-short.py,0,"L.a7(df, 10, 1)",stock,close+gap+high+vwapDistPct,False
+NM1-cwt09-g10-vwaploss-short,NM1-cwt09-g10-vwaploss-fodn-slopeup-short.py,1,fo < 0,stock,fromOpen,False
+NM1-cwt09-g10-vwaploss-short,NM1-cwt09-g10-vwaploss-fodn-slopeup-short.py,2,sl > 0,stock,sma20_slope_pct,False
+ST8-volspikedn-long-pm-t1s1-FD,ST8-volspikedn-long-pm-t1s1-FD.py,0,x > lvl,stock,volumeRatio,False
+ST8-volspikedn-long-pm-t1s1-FD,ST8-volspikedn-long-pm-t1s1-FD.py,1,prev(x) <= lvl,stock,volumeRatio,False
+ST8-volspikedn-long-pm-t1s1-FD,ST8-volspikedn-long-pm-t1s1-FD.py,2,z > 0 if d == 'up' else z < 0,stock,atr_d+close+vwapDistPct,False
+ST8-volspikedn-long-pm-t1s1-FD,ST8-volspikedn-long-pm-t1s1-FD.py,3,"filt(name, p)",stock,fromOpen,False
+ST8-volspikedn-long-pm-t1s1-FD,ST8-volspikedn-long-pm-t1s1-FD.py,4,"filt(name, p)",stock,macdPct,False
+ST8-volspikedn-long-pm-t1s1-FD,ST8-volspikedn-long-pm-t1s1-FD.py,5,"filt(name, p)",stock,flow3,False
+GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short,GEN-261020-02-rsislope-lo-late-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short,GEN-261020-02-rsislope-lo-late-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short,GEN-261020-02-rsislope-lo-late-short.py,2,bar_range_atr >= 0.14,stock,atr_d+high+low,False
+GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short,GEN-261020-02-rsislope-lo-late-short.py,3,breadth > 0.7,market,breadth,False
+GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short,GEN-261020-02-rsislope-lo-late-short.py,4,buyPressure >= 0.17,stock,buyPressure,False
+GEN-261020-02-RSIslopelem19-BarRngATRge0p14-BuyPressge0p17-LATE-BRvwgt0p7-t05s1-short,GEN-261020-02-rsislope-lo-late-short.py,5,rsiSlope <= -19,stock,rsiSlope,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short,GEN-261021-04-newhod-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short,GEN-261021-04-newhod-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short,GEN-261021-04-newhod-lam-short.py,2,dist_pdh_atr <= -0.65,stock,dist_pdh_atr,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short,GEN-261021-04-newhod-lam-short.py,3,new_hod == 1,stock,dist_hod_atr,False
+GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short,GEN-261021-04-newhod-lam-short.py,4,qqq_fo < -0.6,market,qqq_fo,False
+GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long,GEN-261021-09-rsislope-lo-am-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long,GEN-261021-09-rsislope-lo-am-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long,GEN-261021-09-rsislope-lo-am-long.py,2,breadth > 0.7,market,breadth,False
+GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long,GEN-261021-09-rsislope-lo-am-long.py,3,or_high_dist_atr <= -0.73,stock,atr_d+close+dist_hod_atr,False
+GEN-261021-09-RSIslopelem19-ORHdistlem0p73-AM-BRvwgt0p7-t1s1-long,GEN-261021-09-rsislope-lo-am-long.py,4,rsiSlope <= -19,stock,rsiSlope,False
+GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long,GEN-261125-02-upwick-hi-mid-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long,GEN-261125-02-upwick-hi-mid-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long,GEN-261125-02-upwick-hi-mid-long.py,2,breadth < 0.5,market,breadth,False
+GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long,GEN-261125-02-upwick-hi-mid-long.py,3,dist_pdl_atr <= -0.59,stock,dist_pdl_atr,False
+GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long,GEN-261125-02-upwick-hi-mid-long.py,4,slope6_atr >= 0.03,stock,atr_d+close,False
+GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t1s05-long,GEN-261125-02-upwick-hi-mid-long.py,5,upper_wick >= 0.71,stock,upper_wick,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long,GEN-261125-05-rsi2-hi-lam-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long,GEN-261125-05-rsi2-hi-lam-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long,GEN-261125-05-rsi2-hi-lam-long.py,2,dist_pdl_atr <= -0.043,stock,dist_pdl_atr,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long,GEN-261125-05-rsi2-hi-lam-long.py,3,rsi2 >= 100,stock,close,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long,GEN-261125-05-rsi2-hi-lam-long.py,4,sma20_slope_pct <= -0.45,stock,sma20_slope_pct,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long,GEN-261125-05-rsi2-hi-lam-long.py,5,spy_fo > 0.5,market,spy_fo,False
+GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short,GEN-261125-07-flow3-hi-lunch-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short,GEN-261125-07-flow3-hi-lunch-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short,GEN-261125-07-flow3-hi-lunch-short.py,2,flow3 >= 1,stock,flow3,False
+GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short,GEN-261125-07-flow3-hi-lunch-short.py,3,macd_hist <= -0.078,stock,macdPct,False
+GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short,GEN-261125-07-flow3-hi-lunch-short.py,4,qqq_fo < -0.6,market,qqq_fo,False
+GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short,GEN-261125-07-flow3-hi-lunch-short.py,5,ret_since950_atr <= -0.25,stock,atr_d+close,False
+GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short,GEN-261125-09-newlod-mid-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short,GEN-261125-09-newlod-mid-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short,GEN-261125-09-newlod-mid-short.py,2,fromOpen < -2,stock,fromOpen,False
+GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short,GEN-261125-09-newlod-mid-short.py,3,gap < -2,stock,gap,False
+GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short,GEN-261125-09-newlod-mid-short.py,4,new_lod == 1,stock,dist_lod_atr,False
+GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short,GEN-261125-09-newlod-mid-short.py,5,spy_fo < 0,market,spy_fo,False
+GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long,GEN-261202-01-macdh-lo-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long,GEN-261202-01-macdh-lo-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long,GEN-261202-01-macdh-lo-pm-long.py,2,atr_d_pct >= 4.4,stock,atr_d+close,False
+GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long,GEN-261202-01-macdh-lo-pm-long.py,3,breadth_open > 0.65,market,breadth_open,False
+GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long,GEN-261202-01-macdh-lo-pm-long.py,4,macd_hist <= -0.12,stock,macdPct,False
+GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long,GEN-261202-01-macdh-lo-pm-long.py,5,or_high_dist_atr >= 0.26,stock,atr_d+close+dist_hod_atr,False
+GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long,GEN-261202-03-vwapx-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long,GEN-261202-03-vwapx-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long,GEN-261202-03-vwapx-lunch-long.py,2,orb_fail_dn == 1,stock,atr_d+close+dist_lod_atr,False
+GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long,GEN-261202-03-vwapx-lunch-long.py,3,sma20_dist_pct <= -0.17,stock,sma20_dist_pct,False
+GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long,GEN-261202-03-vwapx-lunch-long.py,4,spy_fo > 0.25,market,spy_fo,False
+GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long,GEN-261202-03-vwapx-lunch-long.py,5,vwapReclaim == -1,stock,vwapReclaim,False
+GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long,GEN-261202-05-flowshift-hi-am-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long,GEN-261202-05-flowshift-hi-am-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long,GEN-261202-05-flowshift-hi-am-long.py,2,breadth < 0.5,market,breadth,False
+GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long,GEN-261202-05-flowshift-hi-am-long.py,3,flow_shift >= 0.96,stock,flow3+flow9prev,False
+GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long,GEN-261202-05-flowshift-hi-am-long.py,4,gap >= 0.38,stock,gap,False
+GEN-261202-05-FlowShiftge0p96-Since950ATRlem0p61-Gapge0p38-AM-BRvwlt0p5-t1s1-long,GEN-261202-05-flowshift-hi-am-long.py,5,ret_since950_atr <= -0.61,stock,atr_d+close,False
+GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long,GEN-261204-02-vwapx-lam-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long,GEN-261204-02-vwapx-lam-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long,GEN-261204-02-vwapx-lam-long.py,2,breadth_open > 0.5,market,breadth_open,False
+GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long,GEN-261204-02-vwapx-lam-long.py,3,from_pc_atr <= -0.96,stock,atr_d+close+fromOpen+gap,False
+GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long,GEN-261204-02-vwapx-lam-long.py,4,vwapReclaim == 1,stock,vwapReclaim,False
+GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long,GEN-261204-04-z12-hi-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long,GEN-261204-04-z12-hi-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long,GEN-261204-04-z12-hi-late-long.py,2,emaDiff >= 0.16,stock,emaDiff,False
+GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long,GEN-261204-04-z12-hi-late-long.py,3,ret_since950_atr <= -0.61,stock,atr_d+close,False
+GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long,GEN-261204-04-z12-hi-late-long.py,4,spy_fo < -0.25,market,spy_fo,False
+GEN-261204-04-Z12ge1p6-EMAdiffge0p16-Since950ATRlem0p61-LATE-SPYltm0p25-t05s05-long,GEN-261204-04-z12-hi-late-long.py,5,z12 >= 1.6,stock,close,False
+GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long,pod-thrasher-intraday-breadth-thrust-stocks-long-live.py,0,fire,market,breadth+spy_fo,False
+GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long,pod-thrasher-intraday-breadth-thrust-stocks-long-live.py,1,"_f(df, 'vwapDistPct') > 0",stock,vwapDistPct,False
+GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long,pod-thrasher-intraday-breadth-thrust-stocks-long-live.py,2,tod >= 1015,clock,,False
+GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long,pod-thrasher-intraday-breadth-thrust-stocks-long-live.py,3,tod <= 1400,clock,,False
+GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long,pod-thrasher-intraday-breadth-thrust-stocks-long-live.py,4,"_f(df, 'fromOpen') - _f(df, 'spy_fo') >= 0",stock,fromOpen+spy_fo,True
+GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long,pod-thrasher-intraday-breadth-thrust-stocks-long-live.py,5,tod >= WINDOW[0],clock,,False
+GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long,pod-thrasher-intraday-breadth-thrust-stocks-long-live.py,6,tod <= WINDOW[1],clock,,False
+GEN-POD1022-03-wt-bull-flag-bailout-S-long,pod-wt-bull-flag-breakout-or-bailout-long-live.py,0,mask,stock,atr_d+low,False
+CWT05-flush-m075-v3-long,CWT05-flush-m075-v3-long.py,0,mask,stock,atr_d+close,False
+GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long,GEN-261022-02-orbfailup-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long,GEN-261022-02-orbfailup-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long,GEN-261022-02-orbfailup-late-long.py,2,adx7 >= 57,stock,close+high+low,False
+GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long,GEN-261022-02-orbfailup-late-long.py,3,breadth > 0.7,market,breadth,False
+GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long,GEN-261022-02-orbfailup-late-long.py,4,emaDiff_chg3 <= -0.094,stock,emaDiff,False
+GEN-261022-02-ORBfailUp-EMAdChglem0p094-ADX7ge57-LATE-BRvwgt0p7-t05s1-long,GEN-261022-02-orbfailup-late-long.py,5,orb_fail_up == 1,stock,atr_d+close+dist_hod_atr,False
+GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long,GEN-261023-02-ret15matr-lo-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long,GEN-261023-02-ret15matr-lo-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long,GEN-261023-02-ret15matr-lo-pm-long.py,2,atr_d_pct >= 6,stock,atr_d+close,False
+GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long,GEN-261023-02-ret15matr-lo-pm-long.py,3,breadth_open > 0.65,market,breadth_open,False
+GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long,GEN-261023-02-ret15matr-lo-pm-long.py,4,emaDiff_chg3 >= 0.028,stock,emaDiff,False
+GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long,GEN-261023-02-ret15matr-lo-pm-long.py,5,ret3_atr <= -0.068,stock,atr_d+close,False
+GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long,GEN-261205-07-rsislope-lo-open-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long,GEN-261205-07-rsislope-lo-open-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long,GEN-261205-07-rsislope-lo-open-long.py,2,rsiSlope <= -14,stock,rsiSlope,False
+GEN-261205-07-RSIslopelem14-OPEN-SPYgt0p5-hold-long,GEN-261205-07-rsislope-lo-open-long.py,3,spy_fo > 0.5,market,spy_fo,False
+GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short,GEN-261221-08-flow3-hi-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short,GEN-261221-08-flow3-hi-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short,GEN-261221-08-flow3-hi-lam-short.py,2,flow3 >= 1,stock,flow3,False
+GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short,GEN-261221-08-flow3-hi-lam-short.py,3,macd_hist <= -0.078,stock,macdPct,False
+GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short,GEN-261221-08-flow3-hi-lam-short.py,4,rsi <= 28,stock,rsi,False
+GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short,GEN-261221-08-flow3-hi-lam-short.py,5,spy_fo < -0.5,market,spy_fo,False
+LD2-qqq-dip015-breadthturn-tqqq-t05s1-long,LD2-qqq-dip015-breadthturn-tqqq-t05s1-long.py,0,qmin <= -0.15,market,qqq_fo,False
+LD2-qqq-dip015-breadthturn-tqqq-t05s1-long,LD2-qqq-dip015-breadthturn-tqqq-t05s1-long.py,1,b.to_numpy() >= bmin + 0.1,market,breadth,False
+LD2-qqq-dip015-breadthturn-tqqq-t05s1-long,LD2-qqq-dip015-breadthturn-tqqq-t05s1-long.py,2,q.to_numpy() > qprev,market,qqq_fo,False
+LD2-qqq-dip015-breadthturn-tqqq-t05s1-long,LD2-qqq-dip015-breadthturn-tqqq-t05s1-long.py,3,tod >= WINDOW[0],clock,,False
+LD2-qqq-dip015-breadthturn-tqqq-t05s1-long,LD2-qqq-dip015-breadthturn-tqqq-t05s1-long.py,4,tod <= WINDOW[1],clock,,False
+LD2-qqq-dip015-breadthturn-tqqq-t05s1-long,LD2-qqq-dip015-breadthturn-tqqq-t05s1-long.py,5,first,market,breadth+qqq_fo,False
+LD7-ns1-idxturn-holdtr-long,LD7-ns1-idxturn-holdtr-long.py,0,rsi <= 40,stock,rsi,False
+LD7-ns1-idxturn-holdtr-long,LD7-ns1-idxturn-holdtr-long.py,1,"_shift(rsi, key, 1) > 40",stock,rsi,False
+LD7-ns1-idxturn-holdtr-long,LD7-ns1-idxturn-holdtr-long.py,2,"_col(df, 'rsi5') >= 80",stock,rsi5,False
+LD7-ns1-idxturn-holdtr-long,LD7-ns1-idxturn-holdtr-long.py,3,"_col(df, 'fromOpen') > 2",stock,fromOpen,False
+LD7-ns1-idxturn-holdtr-long,LD7-ns1-idxturn-holdtr-long.py,4,spymin <= -0.15,market,spy_fo,False
+LD7-ns1-idxturn-holdtr-long,LD7-ns1-idxturn-holdtr-long.py,5,spy >= spymin + 0.1,market,spy_fo,False
+LD7-ns1-idxturn-holdtr-long,LD7-ns1-idxturn-holdtr-long.py,6,tod >= WINDOW[0],clock,,False
+LD7-ns1-idxturn-holdtr-long,LD7-ns1-idxturn-holdtr-long.py,7,tod <= WINDOW[1],clock,,False
+NM-RWR3-ns3-qqqup-early-short,RWR3-ns3-adv150-qqqup-early-short-refire.py,0,vwap > 0,stock,vwapDistPct,False
+NM-RWR3-ns3-qqqup-early-short,RWR3-ns3-adv150-qqqup-early-short-refire.py,1,p <= 0,stock,vwapDistPct,False
+NM-RWR3-ns3-qqqup-early-short,RWR3-ns3-adv150-qqqup-early-short-refire.py,2,col('fromOpen') < -2,stock,fromOpen,False
+NM-RWR3-ns3-qqqup-early-short,RWR3-ns3-adv150-qqqup-early-short-refire.py,3,col('sma50_dist_pct') > 0,stock,sma50_dist_pct,False
+NM-RWR3-ns3-qqqup-early-short,RWR3-ns3-adv150-qqqup-early-short-refire.py,4,col('qqq_fo') > 0,market,qqq_fo,False
+NM-RWR3-ns3-qqqup-early-short,RWR3-ns3-adv150-qqqup-early-short-refire.py,5,tod >= 950,clock,,False
+NM-RWR3-ns3-qqqup-early-short,RWR3-ns3-adv150-qqqup-early-short-refire.py,6,tod <= 1030,clock,,False
+ST5-pdbrkup-short-mid-t05s1-FD,ST5-pdbrkup-short-mid-t05s1-FD.py,0,x > lvl,stock,atr_d+close+dist_pdh_atr,False
+ST5-pdbrkup-short-mid-t05s1-FD,ST5-pdbrkup-short-mid-t05s1-FD.py,1,prev(x) <= lvl,stock,atr_d+close+dist_pdh_atr,False
+ST5-pdbrkup-short-mid-t05s1-FD,ST5-pdbrkup-short-mid-t05s1-FD.py,2,"filt(name, p)",stock,fromOpen,False
+ST5-pdbrkup-short-mid-t05s1-FD,ST5-pdbrkup-short-mid-t05s1-FD.py,3,"filt(name, p)",stock,sma50_dist_pct,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,0,px >= 10,stock,close,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,2,atr > 0,stock,atr_d,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,3,cost_r <= max(COST_R_MAX.values()),stock,atr_d+close,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,4,np.isfinite(fo),market,spy_fo,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,5,r['univ_ok'],market,spy_fo,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,6,r['ret3'] <= RET3_PCT,stock,close,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,7,r['ret12'] >= RET12_PCT,stock,close,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,8,r['di7'] >= DI_MIN,stock,close+high+low,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,9,a >= ATR_PCT_MIN[trig],stock,atr_d+close,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,10,r['cost_r'] <= COST_R_MAX[trig],stock,atr_d+close,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,11,tod >= WINDOW[0],clock,,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,12,tod <= WINDOW[1],clock,,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,13,df['symbol'].astype(str).isin(SYMBOLS).to_numpy(),names,,False
+ULT-22-wb4-wide-etf-long,ULT-22.py,14,THIN,thin,atr_d+close+gap+high+low+spy_fo,False
+GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long,GEN-261021-10-macdh-hi-open-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long,GEN-261021-10-macdh-hi-open-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long,GEN-261021-10-macdh-hi-open-long.py,2,macd_hist >= 0.079,stock,macdPct,False
+GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long,GEN-261021-10-macdh-hi-open-long.py,3,qqq_fo > 0,market,qqq_fo,False
+GEN-261021-10-MACDhge0p079-VWAPbarslem7-OPEN-QQQup-t1s05-long,GEN-261021-10-macdh-hi-open-long.py,4,vwap_side_bars <= -7,stock,vwapDistPct,False
+GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long,GEN-261028-05-emadchg-hi-lam-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long,GEN-261028-05-emadchg-hi-lam-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long,GEN-261028-05-emadchg-hi-lam-long.py,2,emaDiff_chg3 >= 0.093,stock,emaDiff,False
+GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long,GEN-261028-05-emadchg-hi-lam-long.py,3,or_low_dist_atr <= -0.42,stock,atr_d+close+dist_lod_atr,False
+GEN-261028-05-EMAdChgge0p093-ORLdistlem0p42-LAM-QQQgt0p6-holdtr-long,GEN-261028-05-emadchg-hi-lam-long.py,4,qqq_fo > 0.6,market,qqq_fo,False
+GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short,GEN-261029-07-upwick-hi-late-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short,GEN-261029-07-upwick-hi-late-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short,GEN-261029-07-upwick-hi-late-short.py,2,day_vs_prev_range <= 0.42,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short,GEN-261029-07-upwick-hi-late-short.py,3,spy_fo < -0.5,market,spy_fo,False
+GEN-261029-07-UpWickge0p59-DayRngVsPrevle0p42-LATE-SPYltm0p5-t05s1-short,GEN-261029-07-upwick-hi-late-short.py,4,upper_wick >= 0.59,stock,upper_wick,False
+NM-ETF-late-dip-di-long,AR-ETF-late-dip-di-long.py,0,tod >= WINDOW[0],clock,,False
+NM-ETF-late-dip-di-long,AR-ETF-late-dip-di-long.py,1,(tod < WINDOW[1]) | (WINDOW[1] >= 1500) & (tod <= 1500),clock,,False
+NM-ETF-late-dip-di-long,AR-ETF-late-dip-di-long.py,2,ret3 <= -0.7977,stock,close,False
+NM-ETF-late-dip-di-long,AR-ETF-late-dip-di-long.py,3,di_diff7 >= 0,stock,close+high+low,False
+NM-ETF-late-dip-di-long,AR-ETF-late-dip-di-long.py,4,atr_d_pct >= 3.597,stock,atr_d+close,False
+NM-ETF-late-dip-di-long,AR-ETF-late-dip-di-long.py,5,df['symbol'].astype(str).isin(SYMBOLS).to_numpy(),names,,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py,0,heat <= -30,stock,heat,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py,1,bp < -0.15,stock,buyPressure,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py,2,rsi5 > 80,stock,rsi5,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py,3,gap < 0,stock,gap,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,0,px >= 10,stock,close,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,2,atr > 0,stock,atr_d,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,3,cost_r <= COST_R_MAX,stock,atr_d+close,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,4,sgn * c('gap') >= g,stock,gap,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,5,sgn * vd > 0,stock,vwapDistPct,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,6,sgn * vd <= VWAP_ATR_FRAC * ap,stock,atrPct+vwapDistPct,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,7,sgn * bp > 0,stock,buyPressure,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,8,sgn * spy >= -SPY_TOL,market,spy_fo,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,9,tod >= WINDOW[0],clock,,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,10,tod <= WINDOW[1],clock,,False
+ULT-05-withgap-cont-long,ULT-05-withgap-continuation.py,11,THIN,thin,atrPct+atr_d+buyPressure+close+gap+spy_fo+vwapDistPct,False
+CWT04-backside-vwaptest-a25-short,CWT04-backside-vwaptest-a25-short.py,0,mask,stock,atr_d+close+high,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,0,px >= 10,stock,close,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,2,atr > 0,stock,atr_d,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,3,np.isfinite(fo),market,spy_fo,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,4,r['univ_ok'],market,spy_fo,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,5,tod >= lo,clock,,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,6,tod <= hi,clock,,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,7,inw,names,,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,8,adv >= ADV_E,names,,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,9,r['ret3'] <= E_RET3,stock,close,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,10,r['di7'] >= E_DI,stock,close+high+low,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,11,r['ret12'] >= E_RET12,stock,close,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,12,a >= E_ATR,stock,atr_d+close,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,13,r['cost_r'] <= COST_R_MAX['E'],stock,atr_d+close,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,14,THIN,thin,atr_d+close+gap+high+low,False
+ETFDISP-late-dip-hidisp-long,ETFDISP-late-dip-hidisp-long.py,15,g,market,disp_prev,False
+GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short,GEN-261026-08-rsislope-hi-open-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short,GEN-261026-08-rsislope-hi-open-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short,GEN-261026-08-rsislope-hi-open-short.py,2,day_vs_prev_range >= 1.2,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short,GEN-261026-08-rsislope-hi-open-short.py,3,ret1 >= 0.063,stock,close,False
+GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short,GEN-261026-08-rsislope-hi-open-short.py,4,rsiSlope >= 19,stock,rsiSlope,False
+GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short,GEN-261026-08-rsislope-hi-open-short.py,5,spy_fo > 0,market,spy_fo,False
+GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long,GEN-261220-03-upwick-hi-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long,GEN-261220-03-upwick-hi-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long,GEN-261220-03-upwick-hi-pm-long.py,2,emaDiff >= 0.29,stock,emaDiff,False
+GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long,GEN-261220-03-upwick-hi-pm-long.py,3,qqq_fo > 0.6,market,qqq_fo,False
+GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long,GEN-261220-03-upwick-hi-pm-long.py,4,upper_wick >= 0.71,stock,upper_wick,False
+GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long,GEN-261220-05-ret5m-hi-mid-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long,GEN-261220-05-ret5m-hi-mid-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long,GEN-261220-05-ret5m-hi-mid-long.py,2,breadth_open > 0.65,market,breadth_open,False
+GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long,GEN-261220-05-ret5m-hi-mid-long.py,3,dist_pdl_atr <= -0.59,stock,dist_pdl_atr,False
+GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long,GEN-261220-05-ret5m-hi-mid-long.py,4,ret1 >= 0.32,stock,close,False
+GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long,GEN-261221-11-ret15matr-lo-am-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long,GEN-261221-11-ret15matr-lo-am-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long,GEN-261221-11-ret15matr-lo-am-long.py,2,qqq_fo < -0.3,market,qqq_fo,False
+GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long,GEN-261221-11-ret15matr-lo-am-long.py,3,ret3_atr <= -0.068,stock,atr_d+close,False
+GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long,GEN-261221-11-ret15matr-lo-am-long.py,4,rsiSlope >= 19,stock,rsiSlope,False
+GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long,GEN-261221-11-ret15matr-lo-am-long.py,5,sma20_dist_pct <= -0.94,stock,sma20_dist_pct,False
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,0,vwap > 0,stock,vwapDistPct,False
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,1,p_vwap <= 0,stock,vwapDistPct,False
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,2,sma50 > 0,stock,sma50_dist_pct,False
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,3,fo < -2,stock,fromOpen,False
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,4,dow == 0,market,,False
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,5,fo - spy < 0,stock,fromOpen+spy_fo,True
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,6,vr >= 0.45,stock,volumeRatio,False
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,7,tod >= 1005,clock,,False
+NM-RWN5-ns3-mon-weakrs-short-WB3,NM-RWN5-ns3-mon-weakrs-short-WB3.py,8,tod <= 1130,clock,,False
+ST1-ordn-long-pm-t05s1-FD,ST1-ordn-long-pm-t05s1-FD.py,0,x < lvl,stock,atr_d+close+dist_lod_atr,False
+ST1-ordn-long-pm-t05s1-FD,ST1-ordn-long-pm-t05s1-FD.py,1,prev(x) >= lvl,stock,atr_d+close+dist_lod_atr,False
+ST1-ordn-long-pm-t05s1-FD,ST1-ordn-long-pm-t05s1-FD.py,2,tod > 1000,clock,,False
+ST1-ordn-long-pm-t05s1-FD,ST1-ordn-long-pm-t05s1-FD.py,3,"filt(name, p)",stock,fromOpen,False
+ST1-ordn-long-pm-t05s1-FD,ST1-ordn-long-pm-t05s1-FD.py,4,"filt(name, p)",stock,volumeRatio,False
+ST1-ordn-long-pm-t05s1-FD,ST1-ordn-long-pm-t05s1-FD.py,5,c >= pdl,stock,atr_d+close+dist_pdl_atr,False
+ST1-ordn-long-pm-t05s1-FD,ST1-ordn-long-pm-t05s1-FD.py,6,c <= pdh,stock,atr_d+close+dist_pdh_atr,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,0,px >= 10,stock,close,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,2,atr > 0,stock,atr_d,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,3,np.isfinite(fo),market,spy_fo,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,4,tod >= lo,clock,,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,5,tod <= hi,clock,,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,6,r['cost_r'] <= COST_R_MAX[leg],stock,atr_d+close,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,7,g['W'],names,,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,8,adv >= ADV_ETF,names,,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,9,r['ret3'] >= p['ret3'],stock,close,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,10,r['di7'] <= X_DI,stock,close+high+low,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,11,r['ret12'] <= X_RET12,stock,close,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,12,r['atrp_ind'] >= X_ATR,stock,atr_d+close,False
+ULT-HV1-etf-late-pop-fade-short-X,H5V.py,13,THIN,thin,atr_d+close+gap+high+low,False
+GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short,GEN-261020-10-bbpct-hi-am-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short,GEN-261020-10-bbpct-hi-am-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short,GEN-261020-10-bbpct-hi-am-short.py,2,bb_pctb12 >= 0.81,stock,close,False
+GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short,GEN-261020-10-bbpct-hi-am-short.py,3,breadth < 0.3,market,breadth,False
+GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short,GEN-261020-10-bbpct-hi-am-short.py,4,orb_fail_dn == 1,stock,atr_d+close+dist_lod_atr,False
+GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short,GEN-261026-01-upwick-hi-am-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short,GEN-261026-01-upwick-hi-am-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short,GEN-261026-01-upwick-hi-am-short.py,2,breadth_open > 0.5,market,breadth_open,False
+GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short,GEN-261026-01-upwick-hi-am-short.py,3,ret_since950_atr <= -0.61,stock,atr_d+close,False
+GEN-261026-01-UpWickge0p59-Since950ATRlem0p61-AM-BRopgt0p5-holdtr-short,GEN-261026-01-upwick-hi-am-short.py,4,upper_wick >= 0.59,stock,upper_wick,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long,GEN-261028-04-orbfailup-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long,GEN-261028-04-orbfailup-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long,GEN-261028-04-orbfailup-late-long.py,2,breadth > 0.5,market,breadth,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long,GEN-261028-04-orbfailup-late-long.py,3,gap <= -1.2,stock,gap,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long,GEN-261028-04-orbfailup-late-long.py,4,orb_fail_up == 1,stock,atr_d+close+dist_hod_atr,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long,GEN-261028-04-orbfailup-late-long.py,5,rsi <= 22,stock,rsi,False
+GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long,GEN-261205-01-ret15matr-hi-mid-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long,GEN-261205-01-ret15matr-hi-mid-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long,GEN-261205-01-ret15matr-hi-mid-long.py,2,qqq_fo > 0.3,market,qqq_fo,False
+GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long,GEN-261205-01-ret15matr-hi-mid-long.py,3,ret3_atr >= 0.16,stock,atr_d+close,False
+GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long,GEN-261205-01-ret15matr-hi-mid-long.py,4,rsi <= 36,stock,rsi,False
+GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short,GEN-261205-19-ret15matr-hi-mid-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short,GEN-261205-19-ret15matr-hi-mid-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short,GEN-261205-19-ret15matr-hi-mid-short.py,2,ret3_atr >= 0.07,stock,atr_d+close,False
+GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short,GEN-261205-19-ret15matr-hi-mid-short.py,3,rsi7 <= 30,stock,close,False
+GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short,GEN-261205-19-ret15matr-hi-mid-short.py,4,sma20_slope_pct <= -0.29,stock,sma20_slope_pct,False
+GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short,GEN-261205-19-ret15matr-hi-mid-short.py,5,spy_fo < -0.25,market,spy_fo,False
+NM-MF3-qqqdn-gapdn-FD,NM-MF3-qqqdn-gapdn-FD.py,0,heat <= -30,stock,heat,False
+NM-MF3-qqqdn-gapdn-FD,NM-MF3-qqqdn-gapdn-FD.py,1,buyPressure < -0.25,stock,buyPressure,False
+NM-MF3-qqqdn-gapdn-FD,NM-MF3-qqqdn-gapdn-FD.py,2,rsi5 > 70,stock,rsi5,False
+NM-MF3-qqqdn-gapdn-FD,NM-MF3-qqqdn-gapdn-FD.py,3,qqq_fo < 0,market,qqq_fo,False
+NM-MF3-qqqdn-gapdn-FD,NM-MF3-qqqdn-gapdn-FD.py,4,gap <= 0,stock,gap,False
+ST7-rsi50dn-long-pm-t1s1-FD,ST7-rsi50dn-long-pm-t1s1-FD.py,0,x < lvl,stock,rsi,False
+ST7-rsi50dn-long-pm-t1s1-FD,ST7-rsi50dn-long-pm-t1s1-FD.py,1,prev(x) >= lvl,stock,rsi,False
+ST7-rsi50dn-long-pm-t1s1-FD,ST7-rsi50dn-long-pm-t1s1-FD.py,2,"filt(name, p)",stock,rsi,False
+ST7-rsi50dn-long-pm-t1s1-FD,ST7-rsi50dn-long-pm-t1s1-FD.py,3,"filt(name, p)",stock,fromOpen,False
+ST7-rsi50dn-long-pm-t1s1-FD,ST7-rsi50dn-long-pm-t1s1-FD.py,4,"filt(name, p)",stock,buyPressure,False
+CWT14-failbrk-orl-p10-long-WB5,CWT14-failbrk-orl-p10-long-WB5.py,0,m,stock,atr_d+close+low,False
+CWT14-failbrk-orl-p10-long-WB5,CWT14-failbrk-orl-p10-long-WB5.py,1,atr / close >= 0.02,stock,atr_d+close,False
+CWT14-failbrk-orl-p10-long-WB5,CWT14-failbrk-orl-p10-long-WB5.py,2,_cost_ps(close) / (R_ATR * atr) <= MAX_COST_R,stock,atr_d+close,False
+CWT14-failbrk-orl-p10-long-WB5,CWT14-failbrk-orl-p10-long-WB5.py,3,since >= SPY_MIN_SINCE_0950,market,spy_fo,False
+GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long,GEN-261020-09-emadchg-hi-mid-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long,GEN-261020-09-emadchg-hi-mid-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long,GEN-261020-09-emadchg-hi-mid-long.py,2,emaDiff_chg3 >= 0.093,stock,emaDiff,False
+GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long,GEN-261020-09-emadchg-hi-mid-long.py,3,qqq_fo < -0.3,market,qqq_fo,False
+GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long,GEN-261020-09-emadchg-hi-mid-long.py,4,vwap_cross_n <= 0,stock,vwapDistPct,False
+GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long,GEN-261020-09-emadchg-hi-mid-long.py,5,z12 <= -0.82,stock,close,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5,GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5.py,0,tod >= WINDOW[0],clock,,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5,GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5.py,1,tod <= WINDOW[1],clock,,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5,GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5.py,2,breadth > 0.5,market,breadth,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5,GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5.py,3,macd_hist >= 0.12,stock,macdPct,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5,GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5.py,4,ret3_atr <= -0.069,stock,atr_d+close,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5,GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long-WB5.py,5,br_chg(df) <= BR_CHG_MAX,market,breadth,False
+GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long,GEN-261028-03-emadchg-hi-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long,GEN-261028-03-emadchg-hi-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long,GEN-261028-03-emadchg-hi-lunch-long.py,2,emaDiff_chg3 >= 0.15,stock,emaDiff,False
+GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long,GEN-261028-03-emadchg-hi-lunch-long.py,3,ret_since950_atr <= -0.43,stock,atr_d+close,False
+GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long,GEN-261028-03-emadchg-hi-lunch-long.py,4,spy_fo > 0.25,market,spy_fo,False
+GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long,GEN-261028-03-emadchg-hi-lunch-long.py,5,vwapReclaim == 1,stock,vwapReclaim,False
+GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short,GEN-261029-09-rangeexp-hi-open-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short,GEN-261029-09-rangeexp-hi-open-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short,GEN-261029-09-rangeexp-hi-open-short.py,2,breadth > 0.5,market,breadth,False
+GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short,GEN-261029-09-rangeexp-hi-open-short.py,3,range_exp >= 1.6,stock,high+low,False
+GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short,GEN-261029-09-rangeexp-hi-open-short.py,4,ret_since950_atr <= -0.43,stock,atr_d+close,False
+GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long,GEN-261220-02-bbpct-lo-am-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long,GEN-261220-02-bbpct-lo-am-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long,GEN-261220-02-bbpct-lo-am-long.py,2,bb_pctb12 <= 0.092,stock,close,False
+GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long,GEN-261220-02-bbpct-lo-am-long.py,3,breadth < 0.3,market,breadth,False
+GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long,GEN-261220-02-bbpct-lo-am-long.py,4,sma20_slope_pct >= 0.29,stock,sma20_slope_pct,False
+GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long,GEN-261221-07-orbfailup-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long,GEN-261221-07-orbfailup-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long,GEN-261221-07-orbfailup-pm-long.py,2,orb_fail_up == 1,stock,atr_d+close+dist_hod_atr,False
+GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long,GEN-261221-07-orbfailup-pm-long.py,3,qqq_fo > 0.3,market,qqq_fo,False
+GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long,GEN-261221-07-orbfailup-pm-long.py,4,rvol_day >= 0.88,stock,volumeRatio,False
+GEN-261221-07-ORBfailUp-SMA20dge0p59-RVolDayge0p88-PM-QQQgt0p3-holdtr-long,GEN-261221-07-orbfailup-pm-long.py,5,sma20_dist_pct >= 0.59,stock,sma20_dist_pct,False
+MF3-open-flowsell-rsi5hi-WB2,MF3-open-flowsell-rsi5hi-WB2.py,0,heat <= -30,stock,heat,False
+MF3-open-flowsell-rsi5hi-WB2,MF3-open-flowsell-rsi5hi-WB2.py,1,tod >= 950,clock,,False
+MF3-open-flowsell-rsi5hi-WB2,MF3-open-flowsell-rsi5hi-WB2.py,2,tod < 1100,clock,,False
+MF3-open-flowsell-rsi5hi-WB2,MF3-open-flowsell-rsi5hi-WB2.py,3,buyPressure < -0.25,stock,buyPressure,False
+MF3-open-flowsell-rsi5hi-WB2,MF3-open-flowsell-rsi5hi-WB2.py,4,rsi5 > 70,stock,rsi5,False
+MF3-open-flowsell-rsi5hi-WB2,MF3-open-flowsell-rsi5hi-WB2.py,5,"(df['spy_fo'].to_numpy(dtype=float) if 'spy_fo' in df else np.full(len(df), np.nan)) <= 0.0",market,spy_fo,False
+NM-RWN5-ns3-mon-weakrs-short,RWN5-ns3-mon-weakrs-short.py,0,vwap > 0,stock,vwapDistPct,False
+NM-RWN5-ns3-mon-weakrs-short,RWN5-ns3-mon-weakrs-short.py,1,p_vwap <= 0,stock,vwapDistPct,False
+NM-RWN5-ns3-mon-weakrs-short,RWN5-ns3-mon-weakrs-short.py,2,sma50 > 0,stock,sma50_dist_pct,False
+NM-RWN5-ns3-mon-weakrs-short,RWN5-ns3-mon-weakrs-short.py,3,fo < -2,stock,fromOpen,False
+NM-RWN5-ns3-mon-weakrs-short,RWN5-ns3-mon-weakrs-short.py,4,dow == 0,market,,False
+NM-RWN5-ns3-mon-weakrs-short,RWN5-ns3-mon-weakrs-short.py,5,fo - spy < 0,stock,fromOpen+spy_fo,True
+NM-RWN5-ns3-mon-weakrs-short,RWN5-ns3-mon-weakrs-short.py,6,tod >= 950,clock,,False
+NM-RWN5-ns3-mon-weakrs-short,RWN5-ns3-mon-weakrs-short.py,7,tod <= 1130,clock,,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4.py,0,heat <= -30,stock,heat,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4.py,1,bp < -0.15,stock,buyPressure,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4.py,2,rsi5 > 80,stock,rsi5,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4.py,3,gap < 0,stock,gap,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4.py,4,(2 * (0.01 + col('close') * 0.0001) + 0.02) / (0.25 * col('atr_d')) <= 0.15,stock,atr_d+close,False
+RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4,RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4.py,5,since <= SPY_MAX_SINCE_0950,market,spy_fo,False
+CWT04-backside-lh-a25-short,CWT04-backside-lh-a25-short.py,0,mask,stock,atr_d+close+high,False
+GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short,GEN-261021-01-beardiv-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short,GEN-261021-01-beardiv-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short,GEN-261021-01-beardiv-lam-short.py,2,bars_since_hod <= 0,stock,close+dist_hod_atr,False
+GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short,GEN-261021-01-beardiv-lam-short.py,3,bear_div == 1,stock,bear_div,False
+GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short,GEN-261021-01-beardiv-lam-short.py,4,rvol_day <= 0.47,stock,volumeRatio,False
+GEN-261021-01-BearDiv-RVolDayle0p47-BarsSinceHODle0-LAM-SPYltm0p25-t1s1-short,GEN-261021-01-beardiv-lam-short.py,5,spy_fo < -0.25,market,spy_fo,False
+GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short,GEN-261023-06-rsi7-lo-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short,GEN-261023-06-rsi7-lo-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short,GEN-261023-06-rsi7-lo-lam-short.py,2,emaDiff >= 0.29,stock,emaDiff,False
+GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short,GEN-261023-06-rsi7-lo-lam-short.py,3,ret3 >= 0.54,stock,close,False
+GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short,GEN-261023-06-rsi7-lo-lam-short.py,4,rsi7 <= 38,stock,close,False
+GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short,GEN-261023-06-rsi7-lo-lam-short.py,5,spy_fo < -0.25,market,spy_fo,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1,GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1.py,0,tod >= WINDOW[0],clock,,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1,GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1.py,1,tod <= WINDOW[1],clock,,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1,GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1.py,2,breadth_open > 0.5,market,breadth_open,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1,GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1.py,3,flow3 <= -0.37,stock,flow3,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1,GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1.py,4,fromOpen_atr <= -0.78,stock,atr_d+close+fromOpen,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1,GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1.py,5,new_lod == 1,stock,dist_lod_atr,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1,GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short-WB1.py,6,from_pc_atr <= -1.3,stock,atr_d+close+fromOpen+gap,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long,GEN-261027-01-macdh-hi-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long,GEN-261027-01-macdh-hi-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long,GEN-261027-01-macdh-hi-late-long.py,2,breadth > 0.5,market,breadth,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long,GEN-261027-01-macdh-hi-late-long.py,3,macd_hist >= 0.12,stock,macdPct,False
+GEN-261027-01-MACDhge0p12-Ret15mATRlem0p069-LATE-BRvwgt0p5-t05s1-long,GEN-261027-01-macdh-hi-late-long.py,4,ret3_atr <= -0.069,stock,atr_d+close,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3,GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3.py,0,tod >= WINDOW[0],clock,,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3,GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3.py,1,tod <= WINDOW[1],clock,,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3,GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3.py,2,breadth > 0.5,market,breadth,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3,GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3.py,3,gap <= -1.2,stock,gap,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3,GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3.py,4,orb_fail_up == 1,stock,atr_d+close+dist_hod_atr,False
+GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3,GEN-261028-04-ORBfailUp-RSI14le22-Gaplem1p2-LATE-BRvwgt0p5-holdtr-long-WB3.py,5,rsi <= 17.6,stock,rsi,False
+GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short,GEN-261205-03-beardiv-open-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short,GEN-261205-03-beardiv-open-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short,GEN-261205-03-beardiv-open-short.py,2,bear_div == 1,stock,bear_div,False
+GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short,GEN-261205-03-beardiv-open-short.py,3,breadth < 0.3,market,breadth,False
+GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short,GEN-261205-03-beardiv-open-short.py,4,ret3 >= 0.54,stock,close,False
+GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long,GEN-261205-16-vwapx-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long,GEN-261205-16-vwapx-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long,GEN-261205-16-vwapx-late-long.py,2,breadth < 0.5,market,breadth,False
+GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long,GEN-261205-16-vwapx-late-long.py,3,ret3 <= -0.19,stock,close,False
+GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long,GEN-261205-16-vwapx-late-long.py,4,sma50_dist_pct <= -1.7,stock,sma50_dist_pct,False
+GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long,GEN-261205-16-vwapx-late-long.py,5,vwapReclaim == -1,stock,vwapReclaim,False
+GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long,GEN-261205-20-orbfailup-lam-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long,GEN-261205-20-orbfailup-lam-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long,GEN-261205-20-orbfailup-lam-long.py,2,breadth_open > 0.5,market,breadth_open,False
+GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long,GEN-261205-20-orbfailup-lam-long.py,3,eff6 <= 0.068,stock,close,False
+GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long,GEN-261205-20-orbfailup-lam-long.py,4,gap <= -2,stock,gap,False
+GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long,GEN-261205-20-orbfailup-lam-long.py,5,orb_fail_up == 1,stock,atr_d+close+dist_hod_atr,False
+LD8-spy-dip030-breadthturn-spxl-holdtr-long,LD8-spy-dip030-breadthturn-spxl-holdtr-long.py,0,smin <= lim,market,spy_fo,False
+LD8-spy-dip030-breadthturn-spxl-holdtr-long,LD8-spy-dip030-breadthturn-spxl-holdtr-long.py,1,b.to_numpy() >= bmin + 0.1,market,breadth,False
+LD8-spy-dip030-breadthturn-spxl-holdtr-long,LD8-spy-dip030-breadthturn-spxl-holdtr-long.py,2,s.to_numpy() > sprev,market,spy_fo,False
+LD8-spy-dip030-breadthturn-spxl-holdtr-long,LD8-spy-dip030-breadthturn-spxl-holdtr-long.py,3,tod >= WINDOW[0],clock,,False
+LD8-spy-dip030-breadthturn-spxl-holdtr-long,LD8-spy-dip030-breadthturn-spxl-holdtr-long.py,4,tod <= WINDOW[1],clock,,False
+LD8-spy-dip030-breadthturn-spxl-holdtr-long,LD8-spy-dip030-breadthturn-spxl-holdtr-long.py,5,first,market,breadth+spy_fo,False
+NM-RWR4-ns2-up3-qqqup-slopedn-short,RWR4-ns2-up3-qqqup-slopedn-am-short-t05s1.py,0,s50 > 0,stock,sma50_dist_pct,False
+NM-RWR4-ns2-up3-qqqup-slopedn-short,RWR4-ns2-up3-qqqup-slopedn-am-short-t05s1.py,1,p <= 0,stock,sma50_dist_pct,False
+NM-RWR4-ns2-up3-qqqup-slopedn-short,RWR4-ns2-up3-qqqup-slopedn-am-short-t05s1.py,2,col('fromOpen') > 3,stock,fromOpen,False
+NM-RWR4-ns2-up3-qqqup-slopedn-short,RWR4-ns2-up3-qqqup-slopedn-am-short-t05s1.py,3,col('rsi') >= 60,stock,rsi,False
+NM-RWR4-ns2-up3-qqqup-slopedn-short,RWR4-ns2-up3-qqqup-slopedn-am-short-t05s1.py,4,col('sma20_slope_pct') < 0,stock,sma20_slope_pct,False
+NM-RWR4-ns2-up3-qqqup-slopedn-short,RWR4-ns2-up3-qqqup-slopedn-am-short-t05s1.py,5,col('qqq_fo') > 0,market,qqq_fo,False
+NM-RWR4-ns2-up3-qqqup-slopedn-short,RWR4-ns2-up3-qqqup-slopedn-am-short-t05s1.py,6,tod >= 950,clock,,False
+NM-RWR4-ns2-up3-qqqup-slopedn-short,RWR4-ns2-up3-qqqup-slopedn-am-short-t05s1.py,7,tod <= 1100,clock,,False
+GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short,GEN-261019-10-flowshift-hi-pm-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short,GEN-261019-10-flowshift-hi-pm-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short,GEN-261019-10-flowshift-hi-pm-short.py,2,breadth_open < 0.5,market,breadth_open,False
+GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short,GEN-261019-10-flowshift-hi-pm-short.py,3,flow_shift >= 0.42,stock,flow3+flow9prev,False
+GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short,GEN-261019-10-flowshift-hi-pm-short.py,4,sma50_dist_pct >= 1.7,stock,sma50_dist_pct,False
+GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short,GEN-261022-03-newhod-late-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short,GEN-261022-03-newhod-late-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short,GEN-261022-03-newhod-late-short.py,2,new_hod == 1,stock,dist_hod_atr,False
+GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short,GEN-261022-03-newhod-late-short.py,3,qqq_fo < 0,market,qqq_fo,False
+GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short,GEN-261022-03-newhod-late-short.py,4,ret3_atr >= 0.12,stock,atr_d+close,False
+GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short,GEN-261022-03-newhod-late-short.py,5,sma20_dist_pct >= 0.59,stock,sma20_dist_pct,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short,GEN-261022-10-emadchg-hi-pm-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short,GEN-261022-10-emadchg-hi-pm-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short,GEN-261022-10-emadchg-hi-pm-short.py,2,breadth_open < 0.5,market,breadth_open,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short,GEN-261022-10-emadchg-hi-pm-short.py,3,dist_pdl_atr <= 0.14,stock,dist_pdl_atr,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short,GEN-261022-10-emadchg-hi-pm-short.py,4,emaDiff_chg3 >= 0.15,stock,emaDiff,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short,GEN-261022-10-emadchg-hi-pm-short.py,5,or_low_dist_atr >= 0.41,stock,atr_d+close+dist_lod_atr,False
+GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short,GEN-261205-05-ret15matr-hi-lunch-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short,GEN-261205-05-ret15matr-hi-lunch-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short,GEN-261205-05-ret15matr-hi-lunch-short.py,2,bars_since_lod >= 36,stock,close+dist_lod_atr,False
+GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short,GEN-261205-05-ret15matr-hi-lunch-short.py,3,breadth_open < 0.35,market,breadth_open,False
+GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short,GEN-261205-05-ret15matr-hi-lunch-short.py,4,ret3_atr >= 0.16,stock,atr_d+close,False
+GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long,GEN-261205-11-vwapx-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long,GEN-261205-11-vwapx-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long,GEN-261205-11-vwapx-pm-long.py,2,fromOpen_atr >= 0.78,stock,atr_d+close+fromOpen,False
+GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long,GEN-261205-11-vwapx-pm-long.py,3,gap <= -0.61,stock,gap,False
+GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long,GEN-261205-11-vwapx-pm-long.py,4,spy_fo > 0.25,market,spy_fo,False
+GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long,GEN-261205-11-vwapx-pm-long.py,5,vwapReclaim == -1,stock,vwapReclaim,False
+LD5-st2-breadthup-t05s1-long,LD5-st2-breadthup-t05s1-long.py,0,sl > 0,stock,sma20_slope_pct,False
+LD5-st2-breadthup-t05s1-long,LD5-st2-breadthup-t05s1-long.py,1,"_shift(sl, key, 1) <= 0",stock,sma20_slope_pct,False
+LD5-st2-breadthup-t05s1-long,LD5-st2-breadthup-t05s1-long.py,2,"_col(df, 'fromOpen') < -3.0",stock,fromOpen,False
+LD5-st2-breadthup-t05s1-long,LD5-st2-breadthup-t05s1-long.py,3,"_col(df, 'buyPressure') > 0",stock,buyPressure,False
+LD5-st2-breadthup-t05s1-long,LD5-st2-breadthup-t05s1-long.py,4,np.abs(z) < 0.5,stock,atr_d+close+vwapDistPct,False
+LD5-st2-breadthup-t05s1-long,LD5-st2-breadthup-t05s1-long.py,5,filt,market,breadth,False
+LD5-st2-breadthup-t05s1-long,LD5-st2-breadthup-t05s1-long.py,6,tod >= WINDOW[0],clock,,False
+LD5-st2-breadthup-t05s1-long,LD5-st2-breadthup-t05s1-long.py,7,tod <= WINDOW[1],clock,,False
+NS4-pm-vwap-reclaim-oversold-short-FD,NS4-pm-vwap-reclaim-oversold-short-FD.py,0,vwap > 0,stock,vwapDistPct,False
+NS4-pm-vwap-reclaim-oversold-short-FD,NS4-pm-vwap-reclaim-oversold-short-FD.py,1,prev('vwapDistPct') <= 0,stock,vwapDistPct,False
+NS4-pm-vwap-reclaim-oversold-short-FD,NS4-pm-vwap-reclaim-oversold-short-FD.py,2,rsi <= 30,stock,rsi,False
+NS4-pm-vwap-reclaim-oversold-short-FD,NS4-pm-vwap-reclaim-oversold-short-FD.py,3,fromOpen > 2,stock,fromOpen,False
+RW7-gapdn-bounce-early-short-FD,RW7-gapdn-bounce-early-short-FD.py,0,heat <= -20,stock,heat,False
+RW7-gapdn-bounce-early-short-FD,RW7-gapdn-bounce-early-short-FD.py,1,bp < -0.15,stock,buyPressure,False
+RW7-gapdn-bounce-early-short-FD,RW7-gapdn-bounce-early-short-FD.py,2,rsi >= 55,stock,rsi,False
+RW7-gapdn-bounce-early-short-FD,RW7-gapdn-bounce-early-short-FD.py,3,rsi <= 65,stock,rsi,False
+RW7-gapdn-bounce-early-short-FD,RW7-gapdn-bounce-early-short-FD.py,4,gap < 0,stock,gap,False
+L3-gap-slope-lowdist-FD,L3-gap-slope-lowdist-FD.py,0,c('gap') <= -2.6573517322540283,stock,gap,False
+L3-gap-slope-lowdist-FD,L3-gap-slope-lowdist-FD.py,1,c('sma20_slope_pct') > 0.37244729995727527,stock,sma20_slope_pct,False
+L3-gap-slope-lowdist-FD,L3-gap-slope-lowdist-FD.py,2,c('dist_lod_atr') > 0.7816761255264282,stock,dist_lod_atr,False
+L3-gap-slope-lowdist-FD,L3-gap-slope-lowdist-FD.py,3,c('dist_lod_atr') <= 0.9764953255653381,stock,dist_lod_atr,False
+RW1-gapdn-bounce-flowsell-short-FD,RW1-gapdn-bounce-flowsell-short-FD.py,0,heat <= -20,stock,heat,False
+RW1-gapdn-bounce-flowsell-short-FD,RW1-gapdn-bounce-flowsell-short-FD.py,1,bp < -0.35,stock,buyPressure,False
+RW1-gapdn-bounce-flowsell-short-FD,RW1-gapdn-bounce-flowsell-short-FD.py,2,rsi >= 55,stock,rsi,False
+RW1-gapdn-bounce-flowsell-short-FD,RW1-gapdn-bounce-flowsell-short-FD.py,3,rsi <= 65,stock,rsi,False
+RW1-gapdn-bounce-flowsell-short-FD,RW1-gapdn-bounce-flowsell-short-FD.py,4,gap < 0,stock,gap,False
+MF1-945-flowsell-vwapup,MF-945-flowsell-vwapup.py,0,heat <= -30,stock,heat,False
+MF1-945-flowsell-vwapup,MF-945-flowsell-vwapup.py,1,tod >= 950,clock,,False
+MF1-945-flowsell-vwapup,MF-945-flowsell-vwapup.py,2,tod < 1030,clock,,False
+MF1-945-flowsell-vwapup,MF-945-flowsell-vwapup.py,3,buyPressure < -0.25,stock,buyPressure,False
+MF1-945-flowsell-vwapup,MF-945-flowsell-vwapup.py,4,vwapDistPct > 0.05,stock,vwapDistPct,False
+L3-gap-slope-fromopen-FD-WB4,L3-gap-slope-fromopen-FD-WB4.py,0,c('gap') <= -3.2,stock,gap,False
+L3-gap-slope-fromopen-FD-WB4,L3-gap-slope-fromopen-FD-WB4.py,1,c('sma20_slope_pct') > 0.37244729995727527,stock,sma20_slope_pct,False
+L3-gap-slope-fromopen-FD-WB4,L3-gap-slope-fromopen-FD-WB4.py,2,c('fromOpen') > 3.460294628143309,stock,fromOpen,False
+L3-gap-slope-fromopen-FD-RQa-1230,L3-gap-slope-fromopen-FD.py,0,c('gap') <= -2.6573517322540283,stock,gap,False
+L3-gap-slope-fromopen-FD-RQa-1230,L3-gap-slope-fromopen-FD.py,1,c('sma20_slope_pct') > 0.37244729995727527,stock,sma20_slope_pct,False
+L3-gap-slope-fromopen-FD-RQa-1230,L3-gap-slope-fromopen-FD.py,2,c('fromOpen') > 3.460294628143309,stock,fromOpen,False
+GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long,GEN-261020-06-vwapx-mid-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long,GEN-261020-06-vwapx-mid-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long,GEN-261020-06-vwapx-mid-long.py,2,bars_since_hod >= 35,stock,close+dist_hod_atr,False
+GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long,GEN-261020-06-vwapx-mid-long.py,3,breadth_open < 0.5,market,breadth_open,False
+GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long,GEN-261020-06-vwapx-mid-long.py,4,slope6_atr <= -0.011,stock,atr_d+close,False
+GEN-261020-06-VWAPxDn-Slope6lem0p011-BarsSinceHODge35-MID-BRoplt0p5-holdtr-long,GEN-261020-06-vwapx-mid-long.py,5,vwapReclaim == -1,stock,vwapReclaim,False
+MF2-open-rsimidhi-flowsell-FD-WB3,MF2-open-rsimidhi-flowsell-FD-WB3.py,0,heat <= -30,stock,heat,False
+MF2-open-rsimidhi-flowsell-FD-WB3,MF2-open-rsimidhi-flowsell-FD-WB3.py,1,heat >= -40,stock,heat,False
+MF2-open-rsimidhi-flowsell-FD-WB3,MF2-open-rsimidhi-flowsell-FD-WB3.py,2,rsi >= 55,stock,rsi,False
+MF2-open-rsimidhi-flowsell-FD-WB3,MF2-open-rsimidhi-flowsell-FD-WB3.py,3,rsi <= 62,stock,rsi,False
+MF2-open-rsimidhi-flowsell-FD-WB3,MF2-open-rsimidhi-flowsell-FD-WB3.py,4,buyPressure < -0.25,stock,buyPressure,False
+MF2-open-rsimidhi-flowsell-FD-WB3,MF2-open-rsimidhi-flowsell-FD-WB3.py,5,slope <= 0.05,stock,sma20_slope_pct,False
+MF2-open-rsimidhi-flowsell-FD-WB3,MF2-open-rsimidhi-flowsell-FD-WB3.py,6,gap <= 2.0,stock,gap,False
+NM-ETF-late-dip-di-long-WB4,NM-ETF-late-dip-di-long-WB4.py,0,tod >= WINDOW[0],clock,,False
+NM-ETF-late-dip-di-long-WB4,NM-ETF-late-dip-di-long-WB4.py,1,(tod < WINDOW[1]) | (WINDOW[1] >= 1500) & (tod <= 1500),clock,,False
+NM-ETF-late-dip-di-long-WB4,NM-ETF-late-dip-di-long-WB4.py,2,ret3 <= -0.75,stock,close,False
+NM-ETF-late-dip-di-long-WB4,NM-ETF-late-dip-di-long-WB4.py,3,di_diff7 >= -5,stock,close+high+low,False
+NM-ETF-late-dip-di-long-WB4,NM-ETF-late-dip-di-long-WB4.py,4,atr_d_pct >= 3.597,stock,atr_d+close,False
+NM-ETF-late-dip-di-long-WB4,NM-ETF-late-dip-di-long-WB4.py,5,ret12 >= -1,stock,close,False
+NM-ETF-late-dip-di-long-WB4,NM-ETF-late-dip-di-long-WB4.py,6,df['symbol'].astype(str).isin(SYMBOLS).to_numpy(),names,,False
+CWT14-failbrk-pdl-p10-lowvol-long-WB3,CWT14-failbrk-pdl-p10-lowvol-long-WB3.py,0,m,stock,atr_d+close+dist_pdl_atr+low+volumeRatio,False
+CWT14-failbrk-pdl-p10-lowvol-long-WB3,CWT14-failbrk-pdl-p10-lowvol-long-WB3.py,1,df['gap'].to_numpy(float) <= GAP_MAX,stock,gap,False
+GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long,GEN-261021-02-barrngatr-hi-open-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long,GEN-261021-02-barrngatr-hi-open-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long,GEN-261021-02-barrngatr-hi-open-long.py,2,bar_range_atr >= 0.14,stock,atr_d+high+low,False
+GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long,GEN-261021-02-barrngatr-hi-open-long.py,3,dist_pdl_atr <= -0.045,stock,dist_pdl_atr,False
+GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long,GEN-261021-02-barrngatr-hi-open-long.py,4,spy_fo > 0.5,market,spy_fo,False
+NS5-sma50-flush-oversold-long,NS5-sma50-flush-oversold-long.py,0,sma50 < 0,stock,sma50_dist_pct,False
+NS5-sma50-flush-oversold-long,NS5-sma50-flush-oversold-long.py,1,prev('sma50_dist_pct') >= 0,stock,sma50_dist_pct,False
+NS5-sma50-flush-oversold-long,NS5-sma50-flush-oversold-long.py,2,rsi <= 30,stock,rsi,False
+NS5-sma50-flush-oversold-long,NS5-sma50-flush-oversold-long.py,3,fromOpen < -2,stock,fromOpen,False
+NS5-sma50-flush-oversold-long,NS5-sma50-flush-oversold-long.py,4,tod >= 950,clock,,False
+NS5-sma50-flush-oversold-long,NS5-sma50-flush-oversold-long.py,5,tod <= 1130,clock,,False
+NM-AR-AM-gapdown-capitulation-long,AR-AM-gapdown-capitulation.py,0,tod >= WINDOW[0],clock,,False
+NM-AR-AM-gapdown-capitulation-long,AR-AM-gapdown-capitulation.py,1,(tod < WINDOW[1]) | (WINDOW[1] >= 1500) & (tod <= 1500),clock,,False
+NM-AR-AM-gapdown-capitulation-long,AR-AM-gapdown-capitulation.py,2,ret12 <= -1.615,stock,close,False
+NM-AR-AM-gapdown-capitulation-long,AR-AM-gapdown-capitulation.py,3,gap_atr <= -0.4056,stock,atr_d+close+fromOpen+gap,False
+NM-AR-AM-gapdown-capitulation-long,AR-AM-gapdown-capitulation.py,4,rvol_day <= 0.8,stock,volumeRatio,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,0,px >= 10,stock,close,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,2,atr > 0,stock,atr_d,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,3,cost_r <= COST_R_MAX,stock,atr_d+close,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,4,sgn * c('gap') >= g,stock,gap,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,5,sgn * vd > 0,stock,vwapDistPct,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,6,sgn * vd <= VWAP_ATR_FRAC * ap,stock,atrPct+vwapDistPct,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,7,sgn * bp > 0,stock,buyPressure,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,8,sgn * spy >= -SPY_TOL,market,spy_fo,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,9,c('rsi5') >= RSI5_SHORT_MIN,stock,rsi5,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,10,tod >= WINDOW[0],clock,,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,11,tod <= WINDOW[1],clock,,False
+ULT-05-withgap-cont-short,ULT-05-withgap-continuation.py,12,THIN,thin,atrPct+atr_d+buyPressure+close+gap+rsi5+spy_fo+vwapDistPct,False
+MF2-open-rsimidhi-flowsell,MF-open-rsimidhi-flowsell.py,0,heat <= -30,stock,heat,False
+MF2-open-rsimidhi-flowsell,MF-open-rsimidhi-flowsell.py,1,tod >= 950,clock,,False
+MF2-open-rsimidhi-flowsell,MF-open-rsimidhi-flowsell.py,2,tod < 1100,clock,,False
+MF2-open-rsimidhi-flowsell,MF-open-rsimidhi-flowsell.py,3,rsi >= 55,stock,rsi,False
+MF2-open-rsimidhi-flowsell,MF-open-rsimidhi-flowsell.py,4,rsi <= 65,stock,rsi,False
+MF2-open-rsimidhi-flowsell,MF-open-rsimidhi-flowsell.py,5,buyPressure < -0.25,stock,buyPressure,False
+ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD,ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD.py,0,x < lvl,stock,rsi,False
+ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD,ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD.py,1,prev(x) >= lvl,stock,rsi,False
+ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD,ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD.py,2,"filt(name, p)",stock,rsi,False
+ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD,ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD.py,3,"filt(name, p)",stock,fromOpen,False
+ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD,ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD.py,4,"filt(name, p)",stock,buyPressure,False
+ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD,ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD.py,5,"filt(name, p)",market,qqq_vwap,False
+L3-gap-slope-rsi5hi-FD-WB5,L3-gap-slope-rsi5hi-FD-WB5.py,0,c('gap') <= -2.6573517322540283,stock,gap,False
+L3-gap-slope-rsi5hi-FD-WB5,L3-gap-slope-rsi5hi-FD-WB5.py,1,c('sma20_slope_pct') > 0.5964763522148127,stock,sma20_slope_pct,False
+L3-gap-slope-rsi5hi-FD-WB5,L3-gap-slope-rsi5hi-FD-WB5.py,2,c('rsi5') > 70,stock,rsi5,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-WB4,RW3-gapdn-rsi5pop-flowsell-short-FD-WB4.py,0,heat <= -20,stock,heat,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-WB4,RW3-gapdn-rsi5pop-flowsell-short-FD-WB4.py,1,bp < -0.35,stock,buyPressure,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-WB4,RW3-gapdn-rsi5pop-flowsell-short-FD-WB4.py,2,rsi5 > 80,stock,rsi5,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-WB4,RW3-gapdn-rsi5pop-flowsell-short-FD-WB4.py,3,gap < 0,stock,gap,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-WB4,RW3-gapdn-rsi5pop-flowsell-short-FD-WB4.py,4,col('atr_d') / col('close') * 100 >= MIN_ATR_PCT,stock,atr_d+close,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-WB4,RW3-gapdn-rsi5pop-flowsell-short-FD-WB4.py,5,~(up & (tod > UP_STATE_END_TOD)),market,spy_fo,False
+NM-HL-T75-pm-long,NM-HL-T75-pm-t05s1-long.py,0,s >= 75,stock,atr_d+fromOpen+momentumHeat+priceActionHeat+rsiHeat+vwapHeat,False
+NM-HL-T75-pm-long,NM-HL-T75-pm-t05s1-long.py,1,df['fromOpen'].to_numpy(float) < 0,stock,fromOpen,False
+NM-HL-T75-pm-long,NM-HL-T75-pm-t05s1-long.py,2,tod >= 1300,clock,,False
+NM-HL-T75-pm-long,NM-HL-T75-pm-t05s1-long.py,3,tod <= 1500,clock,,False
+GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short,GEN-261026-04-orbfaildn-open-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short,GEN-261026-04-orbfaildn-open-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short,GEN-261026-04-orbfaildn-open-short.py,2,breadth > 0.5,market,breadth,False
+GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short,GEN-261026-04-orbfaildn-open-short.py,3,orb_fail_dn == 1,stock,atr_d+close+dist_lod_atr,False
+GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short,GEN-261026-04-orbfaildn-open-short.py,4,ret3 <= -0.55,stock,close,False
+GEN-261026-04-ORBfailDn-Ret15mlem0p55-SMA50dlem0p3-OPEN-BRvwgt0p5-holdtr-short,GEN-261026-04-orbfaildn-open-short.py,5,sma50_dist_pct <= -0.3,stock,sma50_dist_pct,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230,RW3-gapdn-rsi5pop-flowsell-short-FD.py,0,heat <= -20,stock,heat,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230,RW3-gapdn-rsi5pop-flowsell-short-FD.py,1,bp < -0.35,stock,buyPressure,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230,RW3-gapdn-rsi5pop-flowsell-short-FD.py,2,rsi5 > 80,stock,rsi5,False
+RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230,RW3-gapdn-rsi5pop-flowsell-short-FD.py,3,gap < 0,stock,gap,False
+CWT04-backside-lh-a15-short,CWT04-backside-lh-a15-short.py,0,mask,stock,atr_d+close+high,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short,GEN-261022-05-macdh-hi-pm-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short,GEN-261022-05-macdh-hi-pm-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short,GEN-261022-05-macdh-hi-pm-short.py,2,breadth_open < 0.35,market,breadth_open,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short,GEN-261022-05-macdh-hi-pm-short.py,3,macd_hist >= 0.079,stock,macdPct,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short,GEN-261022-05-macdh-hi-pm-short.py,4,or_high_dist_atr <= -0.38,stock,atr_d+close+dist_hod_atr,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short,GEN-261022-05-macdh-hi-pm-short.py,5,upper_wick >= 0.71,stock,upper_wick,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py,0,tod >= WINDOW[0],clock,,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py,1,tod <= WINDOW[1],clock,,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py,2,day_pos <= 0.19,stock,dist_hod_atr+dist_lod_atr,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py,3,new_lod == 1,stock,dist_lod_atr,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py,4,sma20_dist_pct <= -0.59,stock,sma20_dist_pct,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py,5,spy_fo > 0.5,market,spy_fo,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB2.py,6,"_wb_ind(df, 'fromOpen_atr') <= -0.5",stock,atr_d+close+fromOpen,False
+GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short,GEN-261205-13-emadchg-hi-lunch-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short,GEN-261205-13-emadchg-hi-lunch-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short,GEN-261205-13-emadchg-hi-lunch-short.py,2,breadth > 0.6,market,breadth,False
+GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short,GEN-261205-13-emadchg-hi-lunch-short.py,3,emaDiff_chg3 >= 0.05,stock,emaDiff,False
+GEN-261205-13-EMAdChgge0p05-RSI14le22-LUNCH-BRvwgt0p6-t05s1-short,GEN-261205-13-emadchg-hi-lunch-short.py,4,rsi <= 22,stock,rsi,False
+GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short,GEN-261205-24-rangeexp-hi-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short,GEN-261205-24-rangeexp-hi-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short,GEN-261205-24-rangeexp-hi-lam-short.py,2,emaDiff >= 0.29,stock,emaDiff,False
+GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short,GEN-261205-24-rangeexp-hi-lam-short.py,3,emaDiff_chg3 >= 0.15,stock,emaDiff,False
+GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short,GEN-261205-24-rangeexp-hi-lam-short.py,4,qqq_fo > 0.6,market,qqq_fo,False
+GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short,GEN-261205-24-rangeexp-hi-lam-short.py,5,range_exp >= 1.1,stock,high+low,False
+GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short,GEN-261221-13-macdh-lo-am-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short,GEN-261221-13-macdh-lo-am-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short,GEN-261221-13-macdh-lo-am-short.py,2,atr_d_pct >= 7.9,stock,atr_d+close,False
+GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short,GEN-261221-13-macdh-lo-am-short.py,3,day_vs_prev_range <= 0.34,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short,GEN-261221-13-macdh-lo-am-short.py,4,macd_hist <= -0.12,stock,macdPct,False
+GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short,GEN-261221-13-macdh-lo-am-short.py,5,spy_fo < 0,market,spy_fo,False
+L3-gap-slope-rsi5hi-FD-WB4,L3-gap-slope-rsi5hi-FD-WB4.py,0,c('gap') <= -2.6573517322540283,stock,gap,False
+L3-gap-slope-rsi5hi-FD-WB4,L3-gap-slope-rsi5hi-FD-WB4.py,1,c('sma20_slope_pct') > 0.5964763522148127,stock,sma20_slope_pct,False
+L3-gap-slope-rsi5hi-FD-WB4,L3-gap-slope-rsi5hi-FD-WB4.py,2,c('rsi5') > 70,stock,rsi5,False
+L3-gap-slope-rsi5hi-FD-WB4,L3-gap-slope-rsi5hi-FD-WB4.py,3,(2 * (0.01 + c('close') * 0.0001) + 0.02) / (0.25 * c('atr_d')) <= 0.05,stock,atr_d+close,False
+L3-gap-slope-rsi5hi-FD-WB4,L3-gap-slope-rsi5hi-FD-WB4.py,4,c('sma20_slope_pct') <= 1.0,stock,sma20_slope_pct,False
+L3-gap-slope-rsi5hi-FD-WB4,L3-gap-slope-rsi5hi-FD-WB4.py,5,c('rsi5') <= 90,stock,rsi5,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,0,sl > 0,stock,sma20_slope_pct,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,1,"_shift(sl, key, 1) <= 0",stock,sma20_slope_pct,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,2,"_col(df, 'fromOpen') < -3.0",stock,fromOpen,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,3,"_col(df, 'buyPressure') > 0",stock,buyPressure,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,4,np.abs(z) < 0.5,stock,atr_d+close+vwapDistPct,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,5,spymin <= -0.15,market,spy_fo,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,6,spy >= spymin + 0.1,market,spy_fo,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,7,tod >= WINDOW[0],clock,,False
+LD3-st2-idxturn-t05s1-long,LD3-st2-idxturn-t05s1-long.py,8,tod <= WINDOW[1],clock,,False
+NM-RWN3-ns3-spyup-early-short,RWN3-ns3-spyup-early-short.py,0,vwap > 0,stock,vwapDistPct,False
+NM-RWN3-ns3-spyup-early-short,RWN3-ns3-spyup-early-short.py,1,p_vwap <= 0,stock,vwapDistPct,False
+NM-RWN3-ns3-spyup-early-short,RWN3-ns3-spyup-early-short.py,2,sma50 > 0,stock,sma50_dist_pct,False
+NM-RWN3-ns3-spyup-early-short,RWN3-ns3-spyup-early-short.py,3,fo < -2,stock,fromOpen,False
+NM-RWN3-ns3-spyup-early-short,RWN3-ns3-spyup-early-short.py,4,spy > 0,market,spy_fo,False
+NM-RWN3-ns3-spyup-early-short,RWN3-ns3-spyup-early-short.py,5,tod >= 950,clock,,False
+NM-RWN3-ns3-spyup-early-short,RWN3-ns3-spyup-early-short.py,6,tod <= 1030,clock,,False
+RW6G1-ns2-up3-vwap2sd-short,RW6G1-ns2-up3-vwap2sd-short.py,0,sma50 > 0,stock,sma50_dist_pct,False
+RW6G1-ns2-up3-vwap2sd-short,RW6G1-ns2-up3-vwap2sd-short.py,1,p_sma50 <= 0,stock,sma50_dist_pct,False
+RW6G1-ns2-up3-vwap2sd-short,RW6G1-ns2-up3-vwap2sd-short.py,2,fo > 3,stock,fromOpen,False
+RW6G1-ns2-up3-vwap2sd-short,RW6G1-ns2-up3-vwap2sd-short.py,3,rsi >= 60,stock,rsi,False
+RW6G1-ns2-up3-vwap2sd-short,RW6G1-ns2-up3-vwap2sd-short.py,4,tod >= 950,clock,,False
+RW6G1-ns2-up3-vwap2sd-short,RW6G1-ns2-up3-vwap2sd-short.py,5,tod <= 1130,clock,,False
+RW6G1-ns2-up3-vwap2sd-short,RW6G1-ns2-up3-vwap2sd-short.py,6,~vwap_band_block(df),stock,close+high+low+volume,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,0,px >= 10,stock,close,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,2,atr > 0,stock,atr_d,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,3,cost_r <= COST_R_MAX,stock,atr_d+close,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,4,c('gap') <= GAP_MAX,stock,gap,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,5,c('fromOpen') < 0,stock,fromOpen,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,6,c('sma20_dist_pct') <= SMA20_MAX,stock,sma20_dist_pct,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,7,c('vwapDistPct') < 0,stock,vwapDistPct,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,8,was_above_vwap(df),stock,vwapDistPct,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,9,c('rsi5') >= RSI_MIN,stock,rsi5,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,10,_spy_since_0950(df) <= SPY_T,market,spy_fo,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,11,tod >= WINDOW[0],clock,,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,12,tod <= WINDOW[1],clock,,False
+ULT-09-failed-vwap-reclaim-short,ULT-09-failed-vwap-reclaim-short.py,13,THIN,thin,sma20_dist_pct+spy_fo+vwapDistPct,False
+GEN-261020-04-MACDhge0p12-BullDiv-MID-SPYgt0p25-t05s1-short,GEN-261020-04-macdh-hi-mid-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261020-04-MACDhge0p12-BullDiv-MID-SPYgt0p25-t05s1-short,GEN-261020-04-macdh-hi-mid-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261020-04-MACDhge0p12-BullDiv-MID-SPYgt0p25-t05s1-short,GEN-261020-04-macdh-hi-mid-short.py,2,bull_div == 1,stock,bull_div,False
+GEN-261020-04-MACDhge0p12-BullDiv-MID-SPYgt0p25-t05s1-short,GEN-261020-04-macdh-hi-mid-short.py,3,macd_hist >= 0.12,stock,macdPct,False
+GEN-261020-04-MACDhge0p12-BullDiv-MID-SPYgt0p25-t05s1-short,GEN-261020-04-macdh-hi-mid-short.py,4,spy_fo > 0.25,market,spy_fo,False
+GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long,GEN-261021-08-rsi2-lo-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long,GEN-261021-08-rsi2-lo-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long,GEN-261021-08-rsi2-lo-lunch-long.py,2,atr_d_pct >= 3.6,stock,atr_d+close,False
+GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long,GEN-261021-08-rsi2-lo-lunch-long.py,3,qqq_fo > 0.6,market,qqq_fo,False
+GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long,GEN-261021-08-rsi2-lo-lunch-long.py,4,ret3_atr >= 0.16,stock,atr_d+close,False
+GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long,GEN-261021-08-rsi2-lo-lunch-long.py,5,rsi2 <= 0,stock,close,False
+GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long,GEN-261125-01-rsi2-lo-open-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long,GEN-261125-01-rsi2-lo-open-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long,GEN-261125-01-rsi2-lo-open-long.py,2,gap <= -2,stock,gap,False
+GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long,GEN-261125-01-rsi2-lo-open-long.py,3,qqq_fo > 0.6,market,qqq_fo,False
+GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long,GEN-261125-01-rsi2-lo-open-long.py,4,ret_since950_atr >= 0.44,stock,atr_d+close,False
+GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long,GEN-261125-01-rsi2-lo-open-long.py,5,rsi2 <= 15,stock,close,False
+GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long,GEN-261125-03-rangeexp-hi-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long,GEN-261125-03-rangeexp-hi-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long,GEN-261125-03-rangeexp-hi-late-long.py,2,breadth_open > 0.65,market,breadth_open,False
+GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long,GEN-261125-03-rangeexp-hi-late-long.py,3,range_exp >= 1.9,stock,high+low,False
+GEN-261125-03-RangeExpge1p9-Slope6lem0p043-LATE-BRopgt0p65-t1s1-long,GEN-261125-03-rangeexp-hi-late-long.py,4,slope6_atr <= -0.043,stock,atr_d+close,False
+GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short,GEN-261125-06-macdh-hi-late-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short,GEN-261125-06-macdh-hi-late-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short,GEN-261125-06-macdh-hi-late-short.py,2,bear_div == 1,stock,bear_div,False
+GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short,GEN-261125-06-macdh-hi-late-short.py,3,breadth > 0.7,market,breadth,False
+GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short,GEN-261125-06-macdh-hi-late-short.py,4,dist_pdh_atr <= -0.39,stock,dist_pdh_atr,False
+GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short,GEN-261125-06-macdh-hi-late-short.py,5,macd_hist >= 0.12,stock,macdPct,False
+GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short,GEN-261125-08-macdh-lo-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short,GEN-261125-08-macdh-lo-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short,GEN-261125-08-macdh-lo-lam-short.py,2,adx7 >= 57,stock,close+high+low,False
+GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short,GEN-261125-08-macdh-lo-lam-short.py,3,bar_range_atr >= 0.18,stock,atr_d+high+low,False
+GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short,GEN-261125-08-macdh-lo-lam-short.py,4,breadth < 0.3,market,breadth,False
+GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short,GEN-261125-08-macdh-lo-lam-short.py,5,macd_hist <= -0.12,stock,macdPct,False
+GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long,GEN-261125-10-orbfailup-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long,GEN-261125-10-orbfailup-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long,GEN-261125-10-orbfailup-pm-long.py,2,orb_fail_up == 1,stock,atr_d+close+dist_hod_atr,False
+GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long,GEN-261125-10-orbfailup-pm-long.py,3,qqq_fo > 0.3,market,qqq_fo,False
+GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long,GEN-261125-10-orbfailup-pm-long.py,4,vwap_atr >= 0.25,stock,atr_d+close+vwapDistPct,False
+GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long,GEN-261202-02-barrngatr-hi-mid-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long,GEN-261202-02-barrngatr-hi-mid-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long,GEN-261202-02-barrngatr-hi-mid-long.py,2,bar_range_atr >= 0.088,stock,atr_d+high+low,False
+GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long,GEN-261202-02-barrngatr-hi-mid-long.py,3,bars_since_lod <= 8,stock,close+dist_lod_atr,False
+GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long,GEN-261202-02-barrngatr-hi-mid-long.py,4,breadth_open < 0.35,market,breadth_open,False
+GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long,GEN-261202-02-barrngatr-hi-mid-long.py,5,sma50_dist_pct <= -1.7,stock,sma50_dist_pct,False
+GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long,GEN-261202-04-newlod-open-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long,GEN-261202-04-newlod-open-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long,GEN-261202-04-newlod-open-long.py,2,new_lod == 1,stock,dist_lod_atr,False
+GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long,GEN-261202-04-newlod-open-long.py,3,spy_fo < -0.5,market,spy_fo,False
+GEN-261202-04-NewLOD-VWAPxDn-OPEN-SPYltm0p5-t1s05-long,GEN-261202-04-newlod-open-long.py,4,vwapReclaim == -1,stock,vwapReclaim,False
+GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long,GEN-261204-01-upwick-hi-lam-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long,GEN-261204-01-upwick-hi-lam-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long,GEN-261204-01-upwick-hi-lam-long.py,2,breadth_open < 0.35,market,breadth_open,False
+GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long,GEN-261204-01-upwick-hi-lam-long.py,3,dist_pdh_atr <= -0.11,stock,dist_pdh_atr,False
+GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long,GEN-261204-01-upwick-hi-lam-long.py,4,or_low_dist_atr <= -0.065,stock,atr_d+close+dist_lod_atr,False
+GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p35-hold-long,GEN-261204-01-upwick-hi-lam-long.py,5,upper_wick >= 0.44,stock,upper_wick,False
+GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long,GEN-261204-03-macdh-hi-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long,GEN-261204-03-macdh-hi-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long,GEN-261204-03-macdh-hi-pm-long.py,2,day_vs_prev_range <= 0.61,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long,GEN-261204-03-macdh-hi-pm-long.py,3,macd_hist >= 0.079,stock,macdPct,False
+GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long,GEN-261204-03-macdh-hi-pm-long.py,4,rsi5 <= 25,stock,rsi5,False
+GEN-261204-03-MACDhge0p079-RSI5le25-DayRngVsPrevle0p61-PM-SPYgt0p5-hold-long,GEN-261204-03-macdh-hi-pm-long.py,5,spy_fo > 0.5,market,spy_fo,False
+GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long,GEN-261204-05-orbfailup-mid-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long,GEN-261204-05-orbfailup-mid-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long,GEN-261204-05-orbfailup-mid-long.py,2,orb_fail_up == 1,stock,atr_d+close+dist_hod_atr,False
+GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long,GEN-261204-05-orbfailup-mid-long.py,3,sma20_slope_pct <= -0.081,stock,sma20_slope_pct,False
+GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long,GEN-261204-05-orbfailup-mid-long.py,4,spy_fo > 0.25,market,spy_fo,False
+GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long,GEN-261204-05-orbfailup-mid-long.py,5,vwapReclaim == 1,stock,vwapReclaim,False
+GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long,pod-breadth-thrust-midday-index-long-live.py,0,fire == 1,market,breadth+qqq_vwap+spy_fo,False
+GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long,pod-breadth-thrust-midday-index-long-live.py,1,"np.isin(sym, SYMBOLS) | (sym == '_')",names,,False
+GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long,pod-breadth-thrust-midday-index-long-live.py,2,tod >= WINDOW[0],clock,,False
+GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long,pod-breadth-thrust-midday-index-long-live.py,3,tod <= WINDOW[1],clock,,False
+C5-NMW-S-short,C5-NMW-S-short.py,0,"L.a7(df, 10)",stock,close+gap+high+vwapDistPct,False
+C5-NMW-S-short,C5-NMW-S-short.py,1,fo < 0,stock,fromOpen,False
+C5-NMW-S-short,C5-NMW-S-short.py,2,sl > 0,stock,sma20_slope_pct,False
+C5-NMW-S-short,C5-NMW-S-short.py,3,tod >= WINDOW[0],clock,,False
+C5-NMW-S-short,C5-NMW-S-short.py,4,tod <= WINDOW[1],clock,,False
+C5-NMW-S-short,C5-NMW-S-short.py,5,THIN,thin,close+fromOpen+gap+high+sma20_slope_pct+vwapDistPct,False
+CWT12-flag-s1-long,CWT12-flag-s1-long.py,0,mask,stock,atr_d,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2,GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2.py,0,tod >= WINDOW[0],clock,,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2,GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2.py,1,tod <= WINDOW[1],clock,,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2,GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2.py,2,breadth_open < 0.35,market,breadth_open,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2,GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2.py,3,macd_hist >= 0.079,stock,macdPct,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2,GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2.py,4,or_high_dist_atr <= -0.38,stock,atr_d+close+dist_hod_atr,False
+GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2,GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2.py,5,upper_wick >= 0.71,stock,upper_wick,False
+GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short,GEN-261027-04-vwapatr-hi-pm-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short,GEN-261027-04-vwapatr-hi-pm-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short,GEN-261027-04-vwapatr-hi-pm-short.py,2,a < v,stock,fromOpen,False
+GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short,GEN-261027-04-vwapatr-hi-pm-short.py,3,a < v,stock,gap,False
+GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short,GEN-261027-04-vwapatr-hi-pm-short.py,4,a < v,market,spy_fo,False
+GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short,GEN-261027-04-vwapatr-hi-pm-short.py,5,a > v,stock,atr_d+close+vwapDistPct,False
+GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short,GEN-261205-14-flowshift-hi-am-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short,GEN-261205-14-flowshift-hi-am-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short,GEN-261205-14-flowshift-hi-am-short.py,2,atr_d_pct >= 7.9,stock,atr_d+close,False
+GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short,GEN-261205-14-flowshift-hi-am-short.py,3,breadth > 0.6,market,breadth,False
+GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short,GEN-261205-14-flowshift-hi-am-short.py,4,flow_shift >= 0.42,stock,flow3+flow9prev,False
+GEN-261205-14-FlowShiftge0p42-ATRdge7p9-SMA20dlem0p58-AM-BRvwgt0p6-t1s1-short,GEN-261205-14-flowshift-hi-am-short.py,5,sma20_dist_pct <= -0.58,stock,sma20_dist_pct,False
+GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short,GEN-261221-18-macdh-hi-pm-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short,GEN-261221-18-macdh-hi-pm-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short,GEN-261221-18-macdh-hi-pm-short.py,2,breadth < 0.3,market,breadth,False
+GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short,GEN-261221-18-macdh-hi-pm-short.py,3,day_vs_prev_range <= 0.34,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short,GEN-261221-18-macdh-hi-pm-short.py,4,macd_hist >= 0.043,stock,macdPct,False
+LD6-spy-dip020atr-breadthturn-spxl-holdtr-long,LD6-spy-dip020atr-breadthturn-spxl-holdtr-long.py,0,smin <= lim,stock,atr_d+close+spy_fo,True
+LD6-spy-dip020atr-breadthturn-spxl-holdtr-long,LD6-spy-dip020atr-breadthturn-spxl-holdtr-long.py,1,b.to_numpy() >= bmin + 0.1,market,breadth,False
+LD6-spy-dip020atr-breadthturn-spxl-holdtr-long,LD6-spy-dip020atr-breadthturn-spxl-holdtr-long.py,2,s.to_numpy() > sprev,market,spy_fo,False
+LD6-spy-dip020atr-breadthturn-spxl-holdtr-long,LD6-spy-dip020atr-breadthturn-spxl-holdtr-long.py,3,tod >= WINDOW[0],clock,,False
+LD6-spy-dip020atr-breadthturn-spxl-holdtr-long,LD6-spy-dip020atr-breadthturn-spxl-holdtr-long.py,4,tod <= WINDOW[1],clock,,False
+LD6-spy-dip020atr-breadthturn-spxl-holdtr-long,LD6-spy-dip020atr-breadthturn-spxl-holdtr-long.py,5,first,stock,atr_d+breadth+close+spy_fo,True
+NM-PM-gapdn-above-pdh-rvol-short,NM-PM-S-gapdn-above-pdh-rvol.py,0,tod >= WINDOW[0],clock,,False
+NM-PM-gapdn-above-pdh-rvol-short,NM-PM-S-gapdn-above-pdh-rvol.py,1,(tod < WINDOW[1]) | (WINDOW[1] >= 1500) & (tod <= 1500),clock,,False
+NM-PM-gapdn-above-pdh-rvol-short,NM-PM-S-gapdn-above-pdh-rvol.py,2,gap_atr <= -0.6141,stock,atr_d+close+fromOpen+gap,False
+NM-PM-gapdn-above-pdh-rvol-short,NM-PM-S-gapdn-above-pdh-rvol.py,3,dist_pdh_atr <= -0.1494,stock,dist_pdh_atr,False
+NM-PM-gapdn-above-pdh-rvol-short,NM-PM-S-gapdn-above-pdh-rvol.py,4,rvol_day >= 0.8386,stock,volumeRatio,False
+RW6-ns2-up3-short-FD,RW6-ns2-up3-short-FD.py,0,sma50 > 0,stock,sma50_dist_pct,False
+RW6-ns2-up3-short-FD,RW6-ns2-up3-short-FD.py,1,p_sma50 <= 0,stock,sma50_dist_pct,False
+RW6-ns2-up3-short-FD,RW6-ns2-up3-short-FD.py,2,fo > 3,stock,fromOpen,False
+RW6-ns2-up3-short-FD,RW6-ns2-up3-short-FD.py,3,rsi >= 60,stock,rsi,False
+ST6-volspikeup-short-mid-t1s1-FD,ST6-volspikeup-short-mid-t1s1-FD.py,0,x > lvl,stock,volumeRatio,False
+ST6-volspikeup-short-mid-t1s1-FD,ST6-volspikeup-short-mid-t1s1-FD.py,1,prev(x) <= lvl,stock,volumeRatio,False
+ST6-volspikeup-short-mid-t1s1-FD,ST6-volspikeup-short-mid-t1s1-FD.py,2,z > 0 if d == 'up' else z < 0,stock,atr_d+close+vwapDistPct,False
+ST6-volspikeup-short-mid-t1s1-FD,ST6-volspikeup-short-mid-t1s1-FD.py,3,"filt(name, p)",stock,fromOpen,False
+ST6-volspikeup-short-mid-t1s1-FD,ST6-volspikeup-short-mid-t1s1-FD.py,4,"filt(name, p)",stock,gap,False
+CWT05-flush-m05-v5-long,CWT05-flush-m05-v5-long.py,0,mask,stock,atr_d+close,False
+GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short,GEN-261023-01-vwapx-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short,GEN-261023-01-vwapx-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short,GEN-261023-01-vwapx-lam-short.py,2,spy_fo > 0.5,market,spy_fo,False
+GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short,GEN-261023-01-vwapx-lam-short.py,3,vwapReclaim == 1,stock,vwapReclaim,False
+GEN-261023-01-VWAPxUp-VWAPatrge0p33-LAM-SPYgt0p5-t05s05-short,GEN-261023-01-vwapx-lam-short.py,4,vwap_atr >= 0.33,stock,atr_d+close+vwapDistPct,False
+GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long,GEN-261029-05-beardiv-am-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long,GEN-261029-05-beardiv-am-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long,GEN-261029-05-beardiv-am-long.py,2,bear_div == 1,stock,bear_div,False
+GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long,GEN-261029-05-beardiv-am-long.py,3,breadth_open > 0.5,market,breadth_open,False
+GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long,GEN-261029-05-beardiv-am-long.py,4,compress6_atr <= 0.091,stock,atr_d+high+low,False
+GEN-261029-05-BearDiv-RSI14ge78-Compress6le0p091-AM-BRopgt0p5-t05s05-long,GEN-261029-05-beardiv-am-long.py,5,rsi >= 78,stock,rsi,False
+L3-gap-slope-fromopen-FD,L3-gap-slope-fromopen-FD.py,0,c('gap') <= -2.6573517322540283,stock,gap,False
+L3-gap-slope-fromopen-FD,L3-gap-slope-fromopen-FD.py,1,c('sma20_slope_pct') > 0.37244729995727527,stock,sma20_slope_pct,False
+L3-gap-slope-fromopen-FD,L3-gap-slope-fromopen-FD.py,2,c('fromOpen') > 3.460294628143309,stock,fromOpen,False
+RW3-gapdn-rsi5pop-flowsell-short-FD,RW3-gapdn-rsi5pop-flowsell-short-FD.py,0,heat <= -20,stock,heat,False
+RW3-gapdn-rsi5pop-flowsell-short-FD,RW3-gapdn-rsi5pop-flowsell-short-FD.py,1,bp < -0.35,stock,buyPressure,False
+RW3-gapdn-rsi5pop-flowsell-short-FD,RW3-gapdn-rsi5pop-flowsell-short-FD.py,2,rsi5 > 80,stock,rsi5,False
+RW3-gapdn-rsi5pop-flowsell-short-FD,RW3-gapdn-rsi5pop-flowsell-short-FD.py,3,gap < 0,stock,gap,False
+ST3-rsi5up-short-pm-t1s1-FD,ST3-rsi5up-short-pm-t1s1-FD.py,0,x > lvl,stock,rsi5,False
+ST3-rsi5up-short-pm-t1s1-FD,ST3-rsi5up-short-pm-t1s1-FD.py,1,prev(x) <= lvl,stock,rsi5,False
+ST3-rsi5up-short-pm-t1s1-FD,ST3-rsi5up-short-pm-t1s1-FD.py,2,"filt(name, p)",stock,fromOpen,False
+ST3-rsi5up-short-pm-t1s1-FD,ST3-rsi5up-short-pm-t1s1-FD.py,3,"filt(name, p)",stock,atr_d+close+vwapDistPct,False
+ST3-rsi5up-short-pm-t1s1-FD,ST3-rsi5up-short-pm-t1s1-FD.py,4,"filt(name, p)",stock,gap,False
+ULT-14-snap-long,ULT-14.py,0,px >= 10,stock,close,False
+ULT-14-snap-long,ULT-14.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-14-snap-long,ULT-14.py,2,atr > 0,stock,atr_d,False
+ULT-14-snap-long,ULT-14.py,3,cost_r <= COST_R_MAX,stock,atr_d+close,False
+ULT-14-snap-long,ULT-14.py,4,np.isfinite(fo),market,spy_fo,False
+ULT-14-snap-long,ULT-14.py,5,r['r3a'] <= -d,stock,atr_d+close,False
+ULT-14-snap-long,ULT-14.py,6,r['di7'] >= 0,stock,close+high+low,False
+ULT-14-snap-long,ULT-14.py,7,r['bp'] > 0,stock,buyPressure,False
+ULT-14-snap-long,ULT-14.py,8,r['atrp'] >= ATR_PCT_MIN,stock,atr_d+close,False
+ULT-14-snap-long,ULT-14.py,9,r['spy60'] > SPY60_MIN,market,spy_fo,False
+ULT-14-snap-long,ULT-14.py,10,tod >= WINDOW[0],clock,,False
+ULT-14-snap-long,ULT-14.py,11,tod <= WINDOW[1],clock,,False
+ULT-14-snap-long,ULT-14.py,12,THIN,thin,close,False
+CWT09-gapdn-vwaploss-g10-short,CWT09-gapdn-vwaploss-g10-short.py,0,mask,stock,close+gap+high+vwapDistPct,False
+GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long,GEN-261023-07-rsislope-hi-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long,GEN-261023-07-rsislope-hi-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long,GEN-261023-07-rsislope-hi-lunch-long.py,2,bar_range_atr >= 0.087,stock,atr_d+high+low,False
+GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long,GEN-261023-07-rsislope-hi-lunch-long.py,3,breadth > 0.7,market,breadth,False
+GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long,GEN-261023-07-rsislope-hi-lunch-long.py,4,rsiSlope >= 9.1,stock,rsiSlope,False
+GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long,GEN-261023-07-rsislope-hi-lunch-long.py,5,vwap_cross_n >= 8,stock,vwapDistPct,False
+GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short,GEN-261029-06-emadchg-hi-late-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short,GEN-261029-06-emadchg-hi-late-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short,GEN-261029-06-emadchg-hi-late-short.py,2,day_vs_prev_range <= 0.61,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short,GEN-261029-06-emadchg-hi-late-short.py,3,emaDiff_chg3 >= 0.092,stock,emaDiff,False
+GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short,GEN-261029-06-emadchg-hi-late-short.py,4,qqq_fo < -0.3,market,qqq_fo,False
+GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long,GEN-261220-04-ret5m-hi-am-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long,GEN-261220-04-ret5m-hi-am-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long,GEN-261220-04-ret5m-hi-am-long.py,2,bars_since_hod <= 0,stock,close+dist_hod_atr,False
+GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long,GEN-261220-04-ret5m-hi-am-long.py,3,breadth_open > 0.65,market,breadth_open,False
+GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long,GEN-261220-04-ret5m-hi-am-long.py,4,ret1 >= 0.063,stock,close,False
+GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long,GEN-261220-04-ret5m-hi-am-long.py,5,sma50_dist_pct <= -0.56,stock,sma50_dist_pct,False
+GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short,GEN-261221-09-z12-lo-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short,GEN-261221-09-z12-lo-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short,GEN-261221-09-z12-lo-lam-short.py,2,day_vs_prev_range <= 0.34,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short,GEN-261221-09-z12-lo-lam-short.py,3,qqq_fo < -0.6,market,qqq_fo,False
+GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short,GEN-261221-09-z12-lo-lam-short.py,4,vwap_cross_n <= 1,stock,vwapDistPct,False
+GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short,GEN-261221-09-z12-lo-lam-short.py,5,z12 <= -1.2,stock,close,False
+GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short,GEN-261221-14-rangeexp-hi-open-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short,GEN-261221-14-rangeexp-hi-open-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short,GEN-261221-14-rangeexp-hi-open-short.py,2,breadth > 0.5,market,breadth,False
+GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short,GEN-261221-14-rangeexp-hi-open-short.py,3,day_pos <= 0.092,stock,dist_hod_atr+dist_lod_atr,False
+GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short,GEN-261221-14-rangeexp-hi-open-short.py,4,range_exp >= 1.9,stock,high+low,False
+GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short,GEN-261221-14-rangeexp-hi-open-short.py,5,rsi <= 36,stock,rsi,False
+NS1-rsidip-rsi5pop-long,NS1-rsidip-rsi5pop-long.py,0,rsi <= 40,stock,rsi,False
+NS1-rsidip-rsi5pop-long,NS1-rsidip-rsi5pop-long.py,1,prev('rsi') > 40,stock,rsi,False
+NS1-rsidip-rsi5pop-long,NS1-rsidip-rsi5pop-long.py,2,rsi5 >= 80,stock,rsi5,False
+NS1-rsidip-rsi5pop-long,NS1-rsidip-rsi5pop-long.py,3,fromOpen > 2,stock,fromOpen,False
+NS1-rsidip-rsi5pop-long,NS1-rsidip-rsi5pop-long.py,4,tod >= 950,clock,,False
+NS1-rsidip-rsi5pop-long,NS1-rsidip-rsi5pop-long.py,5,tod <= 1130,clock,,False
+ST7-rsi50dn-long-pm-t1s1-FD-WB1,ST7-rsi50dn-long-pm-t1s1-FD-WB1.py,0,x < lvl,stock,rsi,False
+ST7-rsi50dn-long-pm-t1s1-FD-WB1,ST7-rsi50dn-long-pm-t1s1-FD-WB1.py,1,prev(x) >= lvl,stock,rsi,False
+ST7-rsi50dn-long-pm-t1s1-FD-WB1,ST7-rsi50dn-long-pm-t1s1-FD-WB1.py,2,"filt(name, p)",stock,rsi,False
+ST7-rsi50dn-long-pm-t1s1-FD-WB1,ST7-rsi50dn-long-pm-t1s1-FD-WB1.py,3,"filt(name, p)",stock,fromOpen,False
+ST7-rsi50dn-long-pm-t1s1-FD-WB1,ST7-rsi50dn-long-pm-t1s1-FD-WB1.py,4,"filt(name, p)",stock,buyPressure,False
+ST7-rsi50dn-long-pm-t1s1-FD-WB1,ST7-rsi50dn-long-pm-t1s1-FD-WB1.py,5,since <= SPY_MAX_SINCE_0950,market,spy_fo,False
+CWT04-backside-vwaptest-a15-short,CWT04-backside-vwaptest-a15-short.py,0,mask,stock,atr_d+close+high,False
+GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long,GEN-261023-08-rsislope-lo-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long,GEN-261023-08-rsislope-lo-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long,GEN-261023-08-rsislope-lo-late-long.py,2,rsiSlope <= -5.5,stock,rsiSlope,False
+GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long,GEN-261023-08-rsislope-lo-late-long.py,3,sma50_dist_pct <= -1.7,stock,sma50_dist_pct,False
+GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long,GEN-261023-08-rsislope-lo-late-long.py,4,spy_fo < -0.5,market,spy_fo,False
+GEN-261023-08-RSIslopelem5p5-VWAPcrossesge8-SMA50dlem1p7-LATE-SPYltm0p5-t1s1-long,GEN-261023-08-rsislope-lo-late-long.py,5,vwap_cross_n >= 8,stock,vwapDistPct,False
+GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short,GEN-261026-07-flow3-hi-pm-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short,GEN-261026-07-flow3-hi-pm-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short,GEN-261026-07-flow3-hi-pm-short.py,2,adx7 <= 34,stock,close+high+low,False
+GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short,GEN-261026-07-flow3-hi-pm-short.py,3,bb_pctb12 >= 0.98,stock,close,False
+GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short,GEN-261026-07-flow3-hi-pm-short.py,4,breadth < 0.3,market,breadth,False
+GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short,GEN-261026-07-flow3-hi-pm-short.py,5,flow3 >= 0.56,stock,flow3,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2,GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py,0,tod >= WINDOW[0],clock,,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2,GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py,1,tod <= WINDOW[1],clock,,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2,GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py,2,dist_pdl_atr <= -0.043,stock,dist_pdl_atr,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2,GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py,3,rsi2 >= 100,stock,close,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2,GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py,4,sma20_slope_pct <= -0.45,stock,sma20_slope_pct,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2,GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py,5,spy_fo > 0.5,market,spy_fo,False
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2,GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long-WB2.py,6,"_wb_ind(df, 'atr_d_pct') <= 4.0",stock,atr_d+close,False
+GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short,GEN-261205-08-rsi5-hi-lunch-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short,GEN-261205-08-rsi5-hi-lunch-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short,GEN-261205-08-rsi5-hi-lunch-short.py,2,breadth_open < 0.35,market,breadth_open,False
+GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short,GEN-261205-08-rsi5-hi-lunch-short.py,3,day_vs_prev_range >= 1.9,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short,GEN-261205-08-rsi5-hi-lunch-short.py,4,rsi5 >= 96,stock,rsi5,False
+GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long,GEN-261205-22-ret15matr-lo-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long,GEN-261205-22-ret15matr-lo-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long,GEN-261205-22-ret15matr-lo-lunch-long.py,2,bars_since_hod >= 44,stock,close+dist_hod_atr,False
+GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long,GEN-261205-22-ret15matr-lo-lunch-long.py,3,ret3_atr <= -0.068,stock,atr_d+close,False
+GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long,GEN-261205-22-ret15matr-lo-lunch-long.py,4,spy_fo > 0.5,market,spy_fo,False
+RW6G1-ns2-up3-vwap2sd-short-FD-WB3,RW6G1-ns2-up3-vwap2sd-short-FD-WB3.py,0,sma50 > 0,stock,sma50_dist_pct,False
+RW6G1-ns2-up3-vwap2sd-short-FD-WB3,RW6G1-ns2-up3-vwap2sd-short-FD-WB3.py,1,p_sma50 <= 0,stock,sma50_dist_pct,False
+RW6G1-ns2-up3-vwap2sd-short-FD-WB3,RW6G1-ns2-up3-vwap2sd-short-FD-WB3.py,2,fo > 3,stock,fromOpen,False
+RW6G1-ns2-up3-vwap2sd-short-FD-WB3,RW6G1-ns2-up3-vwap2sd-short-FD-WB3.py,3,rsi >= 60,stock,rsi,False
+RW6G1-ns2-up3-vwap2sd-short-FD-WB3,RW6G1-ns2-up3-vwap2sd-short-FD-WB3.py,4,~vwap_band_block(df),stock,close+high+low+volume,False
+RW6G1-ns2-up3-vwap2sd-short-FD-WB3,RW6G1-ns2-up3-vwap2sd-short-FD-WB3.py,5,vwap_z(df) >= 0.5,stock,close+high+low+volume,False
+RW6G1-ns2-up3-vwap2sd-short-FD-WB3,RW6G1-ns2-up3-vwap2sd-short-FD-WB3.py,6,col('gap') <= 2.0,stock,gap,False
+CWT05-flush-m075-v5-long,CWT05-flush-m075-v5-long.py,0,mask,stock,atr_d+close,False
+GEN-261019-09-EMAdChgge0p15-Since950ATRge0p6-PM-SPYltm0p5-t05s1-short,GEN-261019-09-emadchg-hi-pm-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261019-09-EMAdChgge0p15-Since950ATRge0p6-PM-SPYltm0p5-t05s1-short,GEN-261019-09-emadchg-hi-pm-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261019-09-EMAdChgge0p15-Since950ATRge0p6-PM-SPYltm0p5-t05s1-short,GEN-261019-09-emadchg-hi-pm-short.py,2,emaDiff_chg3 >= 0.15,stock,emaDiff,False
+GEN-261019-09-EMAdChgge0p15-Since950ATRge0p6-PM-SPYltm0p5-t05s1-short,GEN-261019-09-emadchg-hi-pm-short.py,3,ret_since950_atr >= 0.6,stock,atr_d+close,False
+GEN-261019-09-EMAdChgge0p15-Since950ATRge0p6-PM-SPYltm0p5-t05s1-short,GEN-261019-09-emadchg-hi-pm-short.py,4,spy_fo < -0.5,market,spy_fo,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2,GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2.py,0,tod >= WINDOW[0],clock,,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2,GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2.py,1,tod <= WINDOW[1],clock,,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2,GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2.py,2,breadth_open < 0.5,market,breadth_open,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2,GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2.py,3,dist_pdl_atr <= 0.14,stock,dist_pdl_atr,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2,GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2.py,4,emaDiff_chg3 >= 0.15,stock,emaDiff,False
+GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2,GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-holdtr-short-WB2.py,5,or_low_dist_atr >= 0.41,stock,atr_d+close+dist_lod_atr,False
+GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long,GEN-261027-10-flowshift-lo-lunch-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long,GEN-261027-10-flowshift-lo-lunch-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long,GEN-261027-10-flowshift-lo-lunch-long.py,2,breadth_open > 0.65,market,breadth_open,False
+GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long,GEN-261027-10-flowshift-lo-lunch-long.py,3,flow_shift <= -1.2,stock,flow3+flow9prev,False
+GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long,GEN-261027-10-flowshift-lo-lunch-long.py,4,macd_hist >= 0.079,stock,macdPct,False
+GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long,GEN-261027-10-flowshift-lo-lunch-long.py,5,sma20_dist_pct >= 0.59,stock,sma20_dist_pct,False
+GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short,GEN-261028-06-rsi5-lo-mid-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short,GEN-261028-06-rsi5-lo-mid-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short,GEN-261028-06-rsi5-lo-mid-short.py,2,breadth_open < 0.35,market,breadth_open,False
+GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short,GEN-261028-06-rsi5-lo-mid-short.py,3,day_vs_prev_range <= 0.34,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short,GEN-261028-06-rsi5-lo-mid-short.py,4,rsi5 <= 13,stock,rsi5,False
+GEN-261028-06-RSI5le13-VWAPatrlem0p15-DayRngVsPrevle0p34-MID-BRoplt0p35-hold-short,GEN-261028-06-rsi5-lo-mid-short.py,5,vwap_atr <= -0.15,stock,atr_d+close+vwapDistPct,False
+GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short,GEN-261029-10-rsislope-hi-open-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short,GEN-261029-10-rsislope-hi-open-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short,GEN-261029-10-rsislope-hi-open-short.py,2,breadth > 0.5,market,breadth,False
+GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short,GEN-261029-10-rsislope-hi-open-short.py,3,emaDiff >= 0.29,stock,emaDiff,False
+GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short,GEN-261029-10-rsislope-hi-open-short.py,4,ret1 <= -0.21,stock,close,False
+GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short,GEN-261029-10-rsislope-hi-open-short.py,5,rsiSlope >= 19,stock,rsiSlope,False
+GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long,GEN-261221-02-rsi5-lo-open-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long,GEN-261221-02-rsi5-lo-open-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long,GEN-261221-02-rsi5-lo-open-long.py,2,breadth_open > 0.65,market,breadth_open,False
+GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long,GEN-261221-02-rsi5-lo-open-long.py,3,dist_pdl_atr <= -0.59,stock,dist_pdl_atr,False
+GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long,GEN-261221-02-rsi5-lo-open-long.py,4,rsi5 <= 25,stock,rsi5,False
+LD4-st4-breadthup-t1s05-long,LD4-st4-breadthup-t1s05-long.py,0,e < 0,stock,emaDiff,False
+LD4-st4-breadthup-t1s05-long,LD4-st4-breadthup-t1s05-long.py,1,"_shift(e, key, 1) >= 0",stock,emaDiff,False
+LD4-st4-breadthup-t1s05-long,LD4-st4-breadthup-t1s05-long.py,2,"_col(df, 'fromOpen') < -3.0",stock,fromOpen,False
+LD4-st4-breadthup-t1s05-long,LD4-st4-breadthup-t1s05-long.py,3,"_col(df, 'rsi') > 50",stock,rsi,False
+LD4-st4-breadthup-t1s05-long,LD4-st4-breadthup-t1s05-long.py,4,"_col(df, 'rsi5') <= 20",stock,rsi5,False
+LD4-st4-breadthup-t1s05-long,LD4-st4-breadthup-t1s05-long.py,5,filt,market,breadth,False
+LD4-st4-breadthup-t1s05-long,LD4-st4-breadthup-t1s05-long.py,6,tod >= WINDOW[0],clock,,False
+LD4-st4-breadthup-t1s05-long,LD4-st4-breadthup-t1s05-long.py,7,tod <= WINDOW[1],clock,,False
+NM-RWN4-ns2-spyup05-notfri-short,RWN4-ns2-spyup05-notfri-t05s1-short.py,0,sma50 > 0,stock,sma50_dist_pct,False
+NM-RWN4-ns2-spyup05-notfri-short,RWN4-ns2-spyup05-notfri-t05s1-short.py,1,p_sma50 <= 0,stock,sma50_dist_pct,False
+NM-RWN4-ns2-spyup05-notfri-short,RWN4-ns2-spyup05-notfri-t05s1-short.py,2,rsi >= 60,stock,rsi,False
+NM-RWN4-ns2-spyup05-notfri-short,RWN4-ns2-spyup05-notfri-t05s1-short.py,3,fo > 2,stock,fromOpen,False
+NM-RWN4-ns2-spyup05-notfri-short,RWN4-ns2-spyup05-notfri-t05s1-short.py,4,spy > 0.5,market,spy_fo,False
+NM-RWN4-ns2-spyup05-notfri-short,RWN4-ns2-spyup05-notfri-t05s1-short.py,5,dow != 4,market,,False
+NM-RWN4-ns2-spyup05-notfri-short,RWN4-ns2-spyup05-notfri-t05s1-short.py,6,tod >= 950,clock,,False
+NM-RWN4-ns2-spyup05-notfri-short,RWN4-ns2-spyup05-notfri-t05s1-short.py,7,tod <= 1130,clock,,False
+NS4-pm-vwap-reclaim-oversold-short,NS4-pm-vwap-reclaim-oversold-short.py,0,vwap > 0,stock,vwapDistPct,False
+NS4-pm-vwap-reclaim-oversold-short,NS4-pm-vwap-reclaim-oversold-short.py,1,prev('vwapDistPct') <= 0,stock,vwapDistPct,False
+NS4-pm-vwap-reclaim-oversold-short,NS4-pm-vwap-reclaim-oversold-short.py,2,rsi <= 30,stock,rsi,False
+NS4-pm-vwap-reclaim-oversold-short,NS4-pm-vwap-reclaim-oversold-short.py,3,fromOpen > 2,stock,fromOpen,False
+NS4-pm-vwap-reclaim-oversold-short,NS4-pm-vwap-reclaim-oversold-short.py,4,tod >= 1130,clock,,False
+NS4-pm-vwap-reclaim-oversold-short,NS4-pm-vwap-reclaim-oversold-short.py,5,tod <= 1500,clock,,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,0,px >= 10,stock,close,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,2,atr > 0,stock,atr_d,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,3,np.isfinite(fo),market,spy_fo,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,4,tod >= lo,clock,,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,5,tod <= hi,clock,,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,6,r['cost_r'] <= COST_R_MAX[leg],stock,atr_d+close,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,7,r['univ_ok'],market,spy_fo,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,8,g['EQB'],names,,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,9,adv >= ADV_K_EQB,names,,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,10,r['ret1'] <= -p['k'] * r['atrp'],stock,atr_d+close,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,11,r['vc'] >= K_VC,stock,vol_climax,False
+ULT-HV2-shock-snap-etf-long-K,H5V.py,12,THIN,thin,close,False
+GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long,GEN-261019-02-bbpct-lo-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long,GEN-261019-02-bbpct-lo-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long,GEN-261019-02-bbpct-lo-pm-long.py,2,bb_pctb12 <= 0.017,stock,close,False
+GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long,GEN-261019-02-bbpct-lo-pm-long.py,3,qqq_fo < 0,market,qqq_fo,False
+GEN-261019-02-BBpctle0p017-SMA20slopege0p46-PM-QQQdn-t05s1-long,GEN-261019-02-bbpct-lo-pm-long.py,4,sma20_slope_pct >= 0.46,stock,sma20_slope_pct,False
+GEN-261021-03-RSI5le34-Ret15mATRge0p12-DayRngVsPrevge1p2-LUNCH-SPYltm0p25-t05s1-short,GEN-261021-03-rsi5-lo-lunch-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-03-RSI5le34-Ret15mATRge0p12-DayRngVsPrevge1p2-LUNCH-SPYltm0p25-t05s1-short,GEN-261021-03-rsi5-lo-lunch-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-03-RSI5le34-Ret15mATRge0p12-DayRngVsPrevge1p2-LUNCH-SPYltm0p25-t05s1-short,GEN-261021-03-rsi5-lo-lunch-short.py,2,day_vs_prev_range >= 1.2,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261021-03-RSI5le34-Ret15mATRge0p12-DayRngVsPrevge1p2-LUNCH-SPYltm0p25-t05s1-short,GEN-261021-03-rsi5-lo-lunch-short.py,3,ret3_atr >= 0.12,stock,atr_d+close,False
+GEN-261021-03-RSI5le34-Ret15mATRge0p12-DayRngVsPrevge1p2-LUNCH-SPYltm0p25-t05s1-short,GEN-261021-03-rsi5-lo-lunch-short.py,4,rsi5 <= 34,stock,rsi5,False
+GEN-261021-03-RSI5le34-Ret15mATRge0p12-DayRngVsPrevge1p2-LUNCH-SPYltm0p25-t05s1-short,GEN-261021-03-rsi5-lo-lunch-short.py,5,spy_fo < -0.25,market,spy_fo,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short,GEN-261023-09-orbfaildn-late-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short,GEN-261023-09-orbfaildn-late-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short,GEN-261023-09-orbfaildn-late-short.py,2,breadth > 0.7,market,breadth,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short,GEN-261023-09-orbfaildn-late-short.py,3,orb_fail_dn == 1,stock,atr_d+close+dist_lod_atr,False
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short,GEN-261023-09-orbfaildn-late-short.py,4,ret3 >= 0.54,stock,close,False
+GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long,GEN-261026-09-bbpct-lo-late-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long,GEN-261026-09-bbpct-lo-late-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long,GEN-261026-09-bbpct-lo-late-long.py,2,bb_pctb12 <= 0.3,stock,close,False
+GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long,GEN-261026-09-bbpct-lo-late-long.py,3,breadth > 0.6,market,breadth,False
+GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long,GEN-261026-09-bbpct-lo-late-long.py,4,from_pc_atr >= 0.45,stock,atr_d+close+fromOpen+gap,False
+GEN-261026-09-BBpctle0p3-SMA20slopege0p46-FromPCATRge0p45-LATE-BRvwgt0p6-t05s05-long,GEN-261026-09-bbpct-lo-late-long.py,5,sma20_slope_pct >= 0.46,stock,sma20_slope_pct,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1.py,0,tod >= WINDOW[0],clock,,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1.py,1,tod <= WINDOW[1],clock,,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1.py,2,day_pos <= 0.19,stock,dist_hod_atr+dist_lod_atr,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1.py,3,new_lod == 1,stock,dist_lod_atr,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1.py,4,sma20_dist_pct <= -0.59,stock,sma20_dist_pct,False
+GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1,GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long-WB1.py,5,spy_fo > 0.5,market,spy_fo,False
+GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long,GEN-261028-10-barrngatr-hi-pm-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long,GEN-261028-10-barrngatr-hi-pm-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long,GEN-261028-10-barrngatr-hi-pm-long.py,2,bar_range_atr >= 0.18,stock,atr_d+high+low,False
+GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long,GEN-261028-10-barrngatr-hi-pm-long.py,3,flow3 <= -0.54,stock,flow3,False
+GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long,GEN-261028-10-barrngatr-hi-pm-long.py,4,from_pc_atr >= 0.28,stock,atr_d+close+fromOpen+gap,False
+GEN-261028-10-BarRngATRge0p18-Flow3lem0p54-FromPCATRge0p28-PM-SPYgt0p5-hold-long,GEN-261028-10-barrngatr-hi-pm-long.py,5,spy_fo > 0.5,market,spy_fo,False
+GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short,GEN-261205-04-volratio-hi-lam-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short,GEN-261205-04-volratio-hi-lam-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short,GEN-261205-04-volratio-hi-lam-short.py,2,rvol_day <= 0.47,stock,volumeRatio,False
+GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short,GEN-261205-04-volratio-hi-lam-short.py,3,spy_fo < -0.5,market,spy_fo,False
+GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short,GEN-261205-04-volratio-hi-lam-short.py,4,volumeRatio >= 0.98,stock,volumeRatio,False
+GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long,GEN-261205-17-ret5m-hi-lam-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long,GEN-261205-17-ret5m-hi-lam-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long,GEN-261205-17-ret5m-hi-lam-long.py,2,from_pc_atr <= -0.96,stock,atr_d+close+fromOpen+gap,False
+GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long,GEN-261205-17-ret5m-hi-lam-long.py,3,ret1 >= 0.21,stock,close,False
+GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long,GEN-261205-17-ret5m-hi-lam-long.py,4,spy_fo > 0.25,market,spy_fo,False
+GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short,GEN-261205-23-rsi5-hi-pm-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short,GEN-261205-23-rsi5-hi-pm-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short,GEN-261205-23-rsi5-hi-pm-short.py,2,bar_range_atr >= 0.14,stock,atr_d+high+low,False
+GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short,GEN-261205-23-rsi5-hi-pm-short.py,3,breadth_open < 0.35,market,breadth_open,False
+GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short,GEN-261205-23-rsi5-hi-pm-short.py,4,day_vs_prev_range >= 1.2,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short,GEN-261205-23-rsi5-hi-pm-short.py,5,rsi5 >= 88,stock,rsi5,False
+LIQ-pdl-sweep-open15-vwap-long,LIQ-pdl-sweep-open15-vwap-long.py,0,flag,stock,atr_d+close+dist_pdl_atr+fromOpen+low,False
+LIQ-pdl-sweep-open15-vwap-long,LIQ-pdl-sweep-open15-vwap-long.py,1,room >= MIN_RR * R_ATR * L.atr_row(df),stock,atr_d+close+vwapDistPct,False
+CWT09-gapdn-vwaploss-g10-short-WB4,CWT09-gapdn-vwaploss-g10-short-WB4.py,0,m,stock,close+gap+high+vwapDistPct,False
+CWT09-gapdn-vwaploss-g10-short-WB4,CWT09-gapdn-vwaploss-g10-short-WB4.py,1,cab,stock,close+vwapDistPct,False
+CWT09-gapdn-vwaploss-g10-short-WB4,CWT09-gapdn-vwaploss-g10-short-WB4.py,2,df['fromOpen'].to_numpy(float) < 0,stock,fromOpen,False
+GEN-261021-05-RSIslopelem14-ORHdistge0p42-LAM-BRvwlt0p3-t1s05-long,GEN-261021-05-rsislope-lo-lam-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261021-05-RSIslopelem14-ORHdistge0p42-LAM-BRvwlt0p3-t1s05-long,GEN-261021-05-rsislope-lo-lam-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261021-05-RSIslopelem14-ORHdistge0p42-LAM-BRvwlt0p3-t1s05-long,GEN-261021-05-rsislope-lo-lam-long.py,2,breadth < 0.3,market,breadth,False
+GEN-261021-05-RSIslopelem14-ORHdistge0p42-LAM-BRvwlt0p3-t1s05-long,GEN-261021-05-rsislope-lo-lam-long.py,3,or_high_dist_atr >= 0.42,stock,atr_d+close+dist_hod_atr,False
+GEN-261021-05-RSIslopelem14-ORHdistge0p42-LAM-BRvwlt0p3-t1s05-long,GEN-261021-05-rsislope-lo-lam-long.py,4,rsiSlope <= -14,stock,rsiSlope,False
+GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short,GEN-261022-07-z12-lo-am-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short,GEN-261022-07-z12-lo-am-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short,GEN-261022-07-z12-lo-am-short.py,2,atr_d_pct >= 3.6,stock,atr_d+close,False
+GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short,GEN-261022-07-z12-lo-am-short.py,3,breadth_open > 0.5,market,breadth_open,False
+GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short,GEN-261022-07-z12-lo-am-short.py,4,flow_shift <= -0.96,stock,flow3+flow9prev,False
+GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short,GEN-261022-07-z12-lo-am-short.py,5,z12 <= -1.9,stock,close,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short,GEN-261026-03-newlod-lunch-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short,GEN-261026-03-newlod-lunch-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short,GEN-261026-03-newlod-lunch-short.py,2,breadth_open > 0.5,market,breadth_open,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short,GEN-261026-03-newlod-lunch-short.py,3,flow3 <= -0.37,stock,flow3,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short,GEN-261026-03-newlod-lunch-short.py,4,fromOpen_atr <= -0.78,stock,atr_d+close+fromOpen,False
+GEN-261026-03-NewLOD-Flow3lem0p37-FromOpenATRlem0p78-LUNCH-BRopgt0p5-holdtr-short,GEN-261026-03-newlod-lunch-short.py,5,new_lod == 1,stock,dist_lod_atr,False
+GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long,GEN-261205-06-flowshift-lo-mid-long.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long,GEN-261205-06-flowshift-lo-mid-long.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long,GEN-261205-06-flowshift-lo-mid-long.py,2,breadth_open > 0.5,market,breadth_open,False
+GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long,GEN-261205-06-flowshift-lo-mid-long.py,3,flow_shift <= -0.41,stock,flow3+flow9prev,False
+GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long,GEN-261205-06-flowshift-lo-mid-long.py,4,or_high_dist_atr >= -0.018,stock,atr_d+close+dist_hod_atr,False
+GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long,GEN-261205-06-flowshift-lo-mid-long.py,5,sma20_dist_pct <= -0.94,stock,sma20_dist_pct,False
+GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short,GEN-261205-18-flow3-hi-am-short.py,0,tod >= WINDOW[0],clock,,False
+GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short,GEN-261205-18-flow3-hi-am-short.py,1,tod <= WINDOW[1],clock,,False
+GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short,GEN-261205-18-flow3-hi-am-short.py,2,flow3 >= 0.56,stock,flow3,False
+GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short,GEN-261205-18-flow3-hi-am-short.py,3,or_low_dist_atr <= -0.42,stock,atr_d+close+dist_lod_atr,False
+GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short,GEN-261205-18-flow3-hi-am-short.py,4,qqq_fo < -0.3,market,qqq_fo,False
+GEN-261205-18-Flow3ge0p56-SMA20slopelem0p29-ORLdistlem0p42-AM-QQQltm0p3-t1s1-short,GEN-261205-18-flow3-hi-am-short.py,5,sma20_slope_pct <= -0.29,stock,sma20_slope_pct,False
+NM-AMS-N1-quiet-morning-short,AMS-N1-downtrend-quiet-bounce.py,0,tod >= WINDOW[0],clock,,False
+NM-AMS-N1-quiet-morning-short,AMS-N1-downtrend-quiet-bounce.py,1,(tod < WINDOW[1]) | (WINDOW[1] >= 1500) & (tod <= 1500),clock,,False
+NM-AMS-N1-quiet-morning-short,AMS-N1-downtrend-quiet-bounce.py,2,sma20_slope_pct <= -0.7373,stock,sma20_slope_pct,False
+NM-AMS-N1-quiet-morning-short,AMS-N1-downtrend-quiet-bounce.py,3,day_vs_prev_range <= 0.4091,stock,dist_hod_atr+dist_lod_atr+dist_pdh_atr+dist_pdl_atr,False
+NM-AMS-N1-quiet-morning-short,AMS-N1-downtrend-quiet-bounce.py,4,buyPressure >= 0.3115,stock,buyPressure,False
+RW6-ns2-up3-short-FD-WB2,RW6-ns2-up3-short-FD-WB2.py,0,sma50 > 0,stock,sma50_dist_pct,False
+RW6-ns2-up3-short-FD-WB2,RW6-ns2-up3-short-FD-WB2.py,1,p_sma50 <= 0,stock,sma50_dist_pct,False
+RW6-ns2-up3-short-FD-WB2,RW6-ns2-up3-short-FD-WB2.py,2,fo > 3,stock,fromOpen,False
+RW6-ns2-up3-short-FD-WB2,RW6-ns2-up3-short-FD-WB2.py,3,rsi >= 60,stock,rsi,False
+RW6-ns2-up3-short-FD-WB2,RW6-ns2-up3-short-FD-WB2.py,4,"_wb_ind(df, 'day_range_atr') <= 1.2",stock,dist_hod_atr+dist_lod_atr,False
+ULT-14-snap-short,ULT-14.py,0,px >= 10,stock,close,False
+ULT-14-snap-short,ULT-14.py,1,np.abs(c('gap')) < 20,stock,gap,False
+ULT-14-snap-short,ULT-14.py,2,atr > 0,stock,atr_d,False
+ULT-14-snap-short,ULT-14.py,3,cost_r <= COST_R_MAX,stock,atr_d+close,False
+ULT-14-snap-short,ULT-14.py,4,np.isfinite(fo),market,spy_fo,False
+ULT-14-snap-short,ULT-14.py,5,r['r3a'] >= d,stock,atr_d+close,False
+ULT-14-snap-short,ULT-14.py,6,r['di7'] <= 0,stock,close+high+low,False
+ULT-14-snap-short,ULT-14.py,7,r['bp'] < 0,stock,buyPressure,False
+ULT-14-snap-short,ULT-14.py,8,r['gap'] < GAP_SHORT_MAX,stock,gap,False
+ULT-14-snap-short,ULT-14.py,9,r['rsi5'] >= RSI5_SHORT[0],stock,rsi5,False
+ULT-14-snap-short,ULT-14.py,10,r['rsi5'] < RSI5_SHORT[1],stock,rsi5,False
+ULT-14-snap-short,ULT-14.py,11,r['spy950'] <= SPY950_MAX,market,spy_fo,False
+ULT-14-snap-short,ULT-14.py,12,tod >= WINDOW[0],clock,,False
+ULT-14-snap-short,ULT-14.py,13,tod <= WINDOW[1],clock,,False
+ULT-14-snap-short,ULT-14.py,14,THIN,thin,close,False

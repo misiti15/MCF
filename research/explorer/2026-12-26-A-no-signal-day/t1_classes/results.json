@@ -1,0 +1,1933 @@
+{
+ "label": "Offline trigger recompute (not Live, not Session replay). No R or P/L.",
+ "configs_tried": {
+  "total": 3,
+  "planned": 1,
+  "added": [
+   "thin names with unknown opening ratio admitted (sensitivity)"
+  ],
+  "superseded_inputs": [
+   "first run before 12-02 / 12-15 missing priors were filled and the static PTP list was dropped: same 15 MISSED days"
+  ]
+ },
+ "population": {
+  "lab_setup_days": 2815,
+  "silent": 1512,
+  "active": 1303
+ },
+ "classes": {
+  "all17": {
+   "silent": 1512,
+   "counts": {
+    "0 WINDOW NEVER OPEN": 44,
+    "1 MISSED": 15,
+    "2 GATE OFF": 931,
+    "3 NEVER TOGETHER": 99,
+    "4 PATTERN ABSENT": 395,
+    "5 NOT TESTED": 28
+   },
+   "denominator": 1468,
+   "missed": 15,
+   "missed_pct": 1.02,
+   "ci_session": [
+    0.42,
+    1.82
+   ],
+   "ci_family": [
+    0.65,
+    3.01
+   ],
+   "ci_module": [
+    0.54,
+    1.59
+   ],
+   "worst_session": [
+    "2026-12-03",
+    5,
+    76
+   ],
+   "worst_account": [
+    "testing",
+    3,
+    111
+   ],
+   "missed_plus_thin_unsure": 15,
+   "not_tested": 28
+  },
+  "without_1224": {
+   "silent": 1384,
+   "counts": {
+    "1 MISSED": 14,
+    "2 GATE OFF": 886,
+    "3 NEVER TOGETHER": 95,
+    "4 PATTERN ABSENT": 364,
+    "5 NOT TESTED": 25
+   },
+   "denominator": 1384,
+   "missed": 14,
+   "missed_pct": 1.01,
+   "ci_session": [
+    0.41,
+    1.88
+   ],
+   "ci_family": [
+    0.65,
+    2.91
+   ],
+   "ci_module": [
+    0.51,
+    1.6
+   ],
+   "worst_session": [
+    "2026-12-03",
+    5,
+    76
+   ],
+   "worst_account": [
+    "testing",
+    3,
+    103
+   ],
+   "missed_plus_thin_unsure": 14,
+   "not_tested": 25
+  },
+  "to_1222": {
+   "silent": 1277,
+   "counts": {
+    "1 MISSED": 14,
+    "2 GATE OFF": 825,
+    "3 NEVER TOGETHER": 87,
+    "4 PATTERN ABSENT": 331,
+    "5 NOT TESTED": 20
+   },
+   "denominator": 1277,
+   "missed": 14,
+   "missed_pct": 1.1,
+   "ci_session": [
+    0.46,
+    2.02
+   ],
+   "ci_family": [
+    0.72,
+    3.09
+   ],
+   "ci_module": [
+    0.55,
+    1.71
+   ],
+   "worst_session": [
+    "2026-12-03",
+    5,
+    76
+   ],
+   "worst_account": [
+    "testing",
+    3,
+    92
+   ],
+   "missed_plus_thin_unsure": 14,
+   "not_tested": 20
+  },
+  "gen": {
+   "silent": 993,
+   "counts": {
+    "0 WINDOW NEVER OPEN": 37,
+    "1 MISSED": 5,
+    "2 GATE OFF": 801,
+    "3 NEVER TOGETHER": 55,
+    "4 PATTERN ABSENT": 75,
+    "5 NOT TESTED": 20
+   },
+   "denominator": 956,
+   "missed": 5,
+   "missed_pct": 0.52,
+   "ci_session": [
+    0.1,
+    1.05
+   ],
+   "ci_family": [
+    0.52,
+    0.52
+   ],
+   "ci_module": [
+    0.1,
+    1.1
+   ],
+   "worst_session": [
+    "2026-12-18",
+    2,
+    55
+   ],
+   "worst_account": [
+    "testingd",
+    4,
+    92
+   ],
+   "missed_plus_thin_unsure": 5,
+   "not_tested": 20
+  },
+  "other": {
+   "silent": 519,
+   "counts": {
+    "0 WINDOW NEVER OPEN": 7,
+    "1 MISSED": 10,
+    "2 GATE OFF": 130,
+    "3 NEVER TOGETHER": 44,
+    "4 PATTERN ABSENT": 320,
+    "5 NOT TESTED": 8
+   },
+   "denominator": 512,
+   "missed": 10,
+   "missed_pct": 1.95,
+   "ci_session": [
+    0.58,
+    3.7
+   ],
+   "ci_family": [
+    1.07,
+    3.49
+   ],
+   "ci_module": [
+    0.91,
+    3.19
+   ],
+   "worst_session": [
+    "2026-12-03",
+    4,
+    34
+   ],
+   "worst_account": [
+    "explore1",
+    4,
+    107
+   ],
+   "missed_plus_thin_unsure": 10,
+   "not_tested": 8
+  }
+ },
+ "missed_days": [
+  {
+   "date": "2026-12-03",
+   "account": "explore1",
+   "setup": "LD1-ns1-breadthup-t05s1-long",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t05s1",
+   "gate_cols": "breadth"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "primary",
+   "setup": "MF2-open-rsimidhi-flowsell-FD-WB3",
+   "n_hits": 2,
+   "hit_names": 1,
+   "refire": true,
+   "geom": "t1s05",
+   "gate_cols": ""
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testing",
+   "setup": "NS1-rsidip-rsi5pop-long",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t05s1",
+   "gate_cols": ""
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testingd",
+   "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t1s1",
+   "gate_cols": "breadth"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testingf",
+   "setup": "NM-AMS-N1-quiet-morning-short",
+   "n_hits": 4,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t05s1",
+   "gate_cols": ""
+  },
+  {
+   "date": "2026-12-04",
+   "account": "explore1",
+   "setup": "ULT-09-failed-vwap-reclaim-short",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": true,
+   "geom": "t1s1",
+   "gate_cols": "spy_fo"
+  },
+  {
+   "date": "2026-12-09",
+   "account": "testinge",
+   "setup": "LIQ-pdl-sweep-open15-vwap-long",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "S",
+   "gate_cols": ""
+  },
+  {
+   "date": "2026-12-10",
+   "account": "testing",
+   "setup": "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t05s05",
+   "gate_cols": "qqq_fo"
+  },
+  {
+   "date": "2026-12-11",
+   "account": "explore1",
+   "setup": "ST8-volspikedn-long-pm-t1s1-FD",
+   "n_hits": 2,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t1s1",
+   "gate_cols": ""
+  },
+  {
+   "date": "2026-12-11",
+   "account": "testing2",
+   "setup": "ST7-rsi50dn-long-pm-t1s1-FD",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t1s1",
+   "gate_cols": ""
+  },
+  {
+   "date": "2026-12-17",
+   "account": "testing",
+   "setup": "CWT04-backside-vwaptest-a25-short",
+   "n_hits": 4,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t1s1",
+   "gate_cols": ""
+  },
+  {
+   "date": "2026-12-18",
+   "account": "testingd",
+   "setup": "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long",
+   "n_hits": 3,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "hold",
+   "gate_cols": "spy_fo"
+  },
+  {
+   "date": "2026-12-18",
+   "account": "testingd",
+   "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "t1s1",
+   "gate_cols": "breadth"
+  },
+  {
+   "date": "2026-12-22",
+   "account": "testingd",
+   "setup": "GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short",
+   "n_hits": 1,
+   "hit_names": 1,
+   "refire": false,
+   "geom": "hold",
+   "gate_cols": "breadth"
+  },
+  {
+   "date": "2026-12-24",
+   "account": "explore1",
+   "setup": "L3-gap-slope-rsi5hi-FD-WB4",
+   "n_hits": 2,
+   "hit_names": 1,
+   "refire": true,
+   "geom": "t05s1",
+   "gate_cols": ""
+  }
+ ],
+ "missed_first_look": [
+  {
+   "date": "2026-12-03",
+   "account": "explore1",
+   "setup": "LD1-ns1-breadthup-t05s1-long",
+   "symbol": "CELH",
+   "tod": 1000,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "before the first poll"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "primary",
+   "setup": "MF2-open-rsimidhi-flowsell-FD-WB3",
+   "symbol": "WING",
+   "tod": 1050,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "primary",
+   "setup": "MF2-open-rsimidhi-flowsell-FD-WB3",
+   "symbol": "WING",
+   "tod": 1055,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testing",
+   "setup": "NS1-rsidip-rsi5pop-long",
+   "symbol": "CELH",
+   "tod": 1000,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "before the first poll"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testingd",
+   "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+   "symbol": "SGI",
+   "tod": 1000,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "before the first poll"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testingf",
+   "setup": "NM-AMS-N1-quiet-morning-short",
+   "symbol": "CLSK",
+   "tod": 1000,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "before the first poll"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testingf",
+   "setup": "NM-AMS-N1-quiet-morning-short",
+   "symbol": "CLSK",
+   "tod": 1005,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testingf",
+   "setup": "NM-AMS-N1-quiet-morning-short",
+   "symbol": "CLSK",
+   "tod": 1010,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-03",
+   "account": "testingf",
+   "setup": "NM-AMS-N1-quiet-morning-short",
+   "symbol": "CLSK",
+   "tod": 1015,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-04",
+   "account": "explore1",
+   "setup": "ULT-09-failed-vwap-reclaim-short",
+   "symbol": "IREX",
+   "tod": 1330,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-09",
+   "account": "testinge",
+   "setup": "LIQ-pdl-sweep-open15-vwap-long",
+   "symbol": "AMP",
+   "tod": 1445,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-10",
+   "account": "testing",
+   "setup": "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long",
+   "symbol": "LIND",
+   "tod": 1015,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-11",
+   "account": "explore1",
+   "setup": "ST8-volspikedn-long-pm-t1s1-FD",
+   "symbol": "DAMD",
+   "tod": 1415,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-11",
+   "account": "explore1",
+   "setup": "ST8-volspikedn-long-pm-t1s1-FD",
+   "symbol": "DAMD",
+   "tod": 1500,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-11",
+   "account": "testing2",
+   "setup": "ST7-rsi50dn-long-pm-t1s1-FD",
+   "symbol": "HNGE",
+   "tod": 1445,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-17",
+   "account": "testing",
+   "setup": "CWT04-backside-vwaptest-a25-short",
+   "symbol": "H",
+   "tod": 1235,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-17",
+   "account": "testing",
+   "setup": "CWT04-backside-vwaptest-a25-short",
+   "symbol": "H",
+   "tod": 1240,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-17",
+   "account": "testing",
+   "setup": "CWT04-backside-vwaptest-a25-short",
+   "symbol": "H",
+   "tod": 1245,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-17",
+   "account": "testing",
+   "setup": "CWT04-backside-vwaptest-a25-short",
+   "symbol": "H",
+   "tod": 1250,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-18",
+   "account": "testingd",
+   "setup": "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long",
+   "symbol": "BRVE",
+   "tod": 1305,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-18",
+   "account": "testingd",
+   "setup": "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long",
+   "symbol": "BRVE",
+   "tod": 1310,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-18",
+   "account": "testingd",
+   "setup": "GEN-261028-03-EMAdChgge0p15-VWAPxUp-Since950ATRlem0p43-LUNCH-SPYgt0p25-hold-long",
+   "symbol": "BRVE",
+   "tod": 1315,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  },
+  {
+   "date": "2026-12-18",
+   "account": "testingd",
+   "setup": "GEN-261029-10-RSIslopege19-Ret5mlem0p21-EMAdiffge0p29-OPEN-BRvwgt0p5-t1s1-short",
+   "symbol": "BURL",
+   "tod": 1000,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-22",
+   "account": "testingd",
+   "setup": "GEN-261029-09-RangeExpge1p6-Since950ATRlem0p43-OPEN-BRvwgt0p5-hold-short",
+   "symbol": "ENSG",
+   "tod": 1020,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-24",
+   "account": "explore1",
+   "setup": "L3-gap-slope-rsi5hi-FD-WB4",
+   "symbol": "CBRG",
+   "tod": 1050,
+   "emit": true,
+   "geom_ok": true,
+   "poll": "no trade in the bucket's last minute, and no poll on the minute of the next bar"
+  },
+  {
+   "date": "2026-12-24",
+   "account": "explore1",
+   "setup": "L3-gap-slope-rsi5hi-FD-WB4",
+   "symbol": "CBRG",
+   "tod": 1055,
+   "emit": false,
+   "geom_ok": true,
+   "poll": "decided"
+  }
+ ],
+ "missed_first_cause": {
+  "no trade in the bucket's last minute, and no poll on the minute of the next bar": 11,
+  "before the first poll": 4
+ },
+ "never_fired": {
+  "GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long": {
+   "days": 17,
+   "recompute_hits_any_day": 0,
+   "live_signals_before_window": 311,
+   "classes": {
+    "2 GATE OFF": 17
+   }
+  },
+  "GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long": {
+   "days": 17,
+   "recompute_hits_any_day": 0,
+   "live_signals_before_window": 12,
+   "classes": {
+    "2 GATE OFF": 17
+   }
+  },
+  "LIQ-pdl-sweep-open15-vwap-long": {
+   "days": 17,
+   "recompute_hits_any_day": 1,
+   "live_signals_before_window": 5,
+   "classes": {
+    "4 PATTERN ABSENT": 16,
+    "1 MISSED": 1
+   }
+  },
+  "LD5-st2-breadthup-t05s1-long": {
+   "days": 17,
+   "recompute_hits_any_day": 0,
+   "live_signals_before_window": 14,
+   "classes": {
+    "4 PATTERN ABSENT": 9,
+    "3 NEVER TOGETHER": 8
+   }
+  },
+  "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2": {
+   "days": 6,
+   "recompute_hits_any_day": 0,
+   "live_signals_before_window": 0,
+   "classes": {
+    "2 GATE OFF": 5,
+    "0 WINDOW NEVER OPEN": 1
+   }
+  },
+  "GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short": {
+   "days": 4,
+   "recompute_hits_any_day": 0,
+   "live_signals_before_window": 0,
+   "classes": {
+    "2 GATE OFF": 4
+   }
+  },
+  "GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short": {
+   "days": 4,
+   "recompute_hits_any_day": 0,
+   "live_signals_before_window": 0,
+   "classes": {
+    "2 GATE OFF": 3,
+    "0 WINDOW NEVER OPEN": 1
+   }
+  },
+  "GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short": {
+   "days": 4,
+   "recompute_hits_any_day": 0,
+   "live_signals_before_window": 0,
+   "classes": {
+    "4 PATTERN ABSENT": 2,
+    "2 GATE OFF": 1,
+    "3 NEVER TOGETHER": 1
+   }
+  },
+  "GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long": {
+   "days": 4,
+   "recompute_hits_any_day": 0,
+   "live_signals_before_window": 0,
+   "classes": {
+    "3 NEVER TOGETHER": 2,
+    "2 GATE OFF": 2
+   }
+  }
+ },
+ "not_tested_missing_input": [
+  {
+   "date": "2026-12-11",
+   "account": "explore1",
+   "setup": "LD1-ns1-breadthup-t05s1-long",
+   "nan_open": 1.0,
+   "cls_raw": "4 PATTERN ABSENT"
+  },
+  {
+   "date": "2026-12-11",
+   "account": "testing",
+   "setup": "NS1-rsidip-rsi5pop-long",
+   "nan_open": 1.0,
+   "cls_raw": "4 PATTERN ABSENT"
+  },
+  {
+   "date": "2026-12-15",
+   "account": "explore1",
+   "setup": "LD1-ns1-breadthup-t05s1-long",
+   "nan_open": 1.0,
+   "cls_raw": "4 PATTERN ABSENT"
+  },
+  {
+   "date": "2026-12-15",
+   "account": "explore1",
+   "setup": "LD3-st2-idxturn-t05s1-long",
+   "nan_open": 4.0,
+   "cls_raw": "4 PATTERN ABSENT"
+  },
+  {
+   "date": "2026-12-15",
+   "account": "explore1",
+   "setup": "RW6G1-ns2-up3-vwap2sd-short",
+   "nan_open": 5.0,
+   "cls_raw": "4 PATTERN ABSENT"
+  },
+  {
+   "date": "2026-12-15",
+   "account": "livelab",
+   "setup": "LD7-ns1-idxturn-holdtr-long",
+   "nan_open": 1.0,
+   "cls_raw": "4 PATTERN ABSENT"
+  },
+  {
+   "date": "2026-12-15",
+   "account": "testing",
+   "setup": "NS1-rsidip-rsi5pop-long",
+   "nan_open": 5.0,
+   "cls_raw": "4 PATTERN ABSENT"
+  },
+  {
+   "date": "2026-12-15",
+   "account": "testingf",
+   "setup": "LD5-st2-breadthup-t05s1-long",
+   "nan_open": 6.0,
+   "cls_raw": "4 PATTERN ABSENT"
+  }
+ ],
+ "calibration": {
+  "journal_rows": 20552,
+  "all": {
+   "a": [
+    1303,
+    1303,
+    1.0
+   ],
+   "a_same_name": [
+    1303,
+    1303,
+    1.0
+   ],
+   "b": [
+    18616,
+    18677,
+    0.9967
+   ],
+   "c": [
+    285,
+    285,
+    1.0
+   ]
+  },
+  "same_bar": 0.9917,
+  "ci": {
+   "a": [
+    1.0,
+    1.0
+   ],
+   "b": [
+    0.9947,
+    0.9983
+   ],
+   "c": [
+    1.0,
+    1.0
+   ]
+  },
+  "strata": {
+   "ctx": {
+    "breadth": {
+     "a": [
+      164,
+      164,
+      1.0
+     ],
+     "a_same_name": [
+      164,
+      164,
+      1.0
+     ],
+     "b": [
+      2629,
+      2631,
+      0.9992
+     ],
+     "c": [
+      31,
+      31,
+      1.0
+     ]
+    },
+    "breadth_open": {
+     "a": [
+      150,
+      150,
+      1.0
+     ],
+     "a_same_name": [
+      150,
+      150,
+      1.0
+     ],
+     "b": [
+      2248,
+      2249,
+      0.9996
+     ],
+     "c": [
+      25,
+      25,
+      1.0
+     ]
+    },
+    "none": {
+     "a": [
+      484,
+      484,
+      1.0
+     ],
+     "a_same_name": [
+      484,
+      484,
+      1.0
+     ],
+     "b": [
+      5464,
+      5519,
+      0.99
+     ],
+     "c": [
+      120,
+      120,
+      1.0
+     ]
+    },
+    "qqq_fo": {
+     "a": [
+      141,
+      141,
+      1.0
+     ],
+     "a_same_name": [
+      141,
+      141,
+      1.0
+     ],
+     "b": [
+      2783,
+      2785,
+      0.9993
+     ],
+     "c": [
+      24,
+      24,
+      1.0
+     ]
+    },
+    "qqq_fo,breadth": {
+     "a": [
+      6,
+      6,
+      1.0
+     ],
+     "a_same_name": [
+      6,
+      6,
+      1.0
+     ],
+     "b": [
+      6,
+      6,
+      1.0
+     ],
+     "c": [
+      6,
+      6,
+      1.0
+     ]
+    },
+    "qqq_vwap": {
+     "a": [
+      7,
+      7,
+      1.0
+     ],
+     "a_same_name": [
+      7,
+      7,
+      1.0
+     ],
+     "b": [
+      25,
+      25,
+      1.0
+     ],
+     "c": [
+      2,
+      2,
+      1.0
+     ]
+    },
+    "spy_fo": {
+     "a": [
+      336,
+      336,
+      1.0
+     ],
+     "a_same_name": [
+      336,
+      336,
+      1.0
+     ],
+     "b": [
+      5444,
+      5445,
+      0.9998
+     ],
+     "c": [
+      64,
+      64,
+      1.0
+     ]
+    },
+    "spy_fo,breadth": {
+     "a": [
+      8,
+      8,
+      1.0
+     ],
+     "a_same_name": [
+      8,
+      8,
+      1.0
+     ],
+     "b": [
+      8,
+      8,
+      1.0
+     ],
+     "c": [
+      8,
+      8,
+      1.0
+     ]
+    },
+    "spy_fo,disp_prev": {
+     "a": [
+      7,
+      7,
+      1.0
+     ],
+     "a_same_name": [
+      7,
+      7,
+      1.0
+     ],
+     "b": [
+      9,
+      9,
+      1.0
+     ],
+     "c": [
+      5,
+      5,
+      1.0
+     ]
+    }
+   },
+   "refire": {
+    "False": {
+     "a": [
+      1092,
+      1092,
+      1.0
+     ],
+     "a_same_name": [
+      1092,
+      1092,
+      1.0
+     ],
+     "b": [
+      16399,
+      16433,
+      0.9979
+     ],
+     "c": [
+      229,
+      229,
+      1.0
+     ]
+    },
+    "True": {
+     "a": [
+      211,
+      211,
+      1.0
+     ],
+     "a_same_name": [
+      211,
+      211,
+      1.0
+     ],
+     "b": [
+      2217,
+      2244,
+      0.988
+     ],
+     "c": [
+      56,
+      56,
+      1.0
+     ]
+    }
+   },
+   "gen": {
+    "False": {
+     "a": [
+      704,
+      704,
+      1.0
+     ],
+     "a_same_name": [
+      704,
+      704,
+      1.0
+     ],
+     "b": [
+      7591,
+      7646,
+      0.9928
+     ],
+     "c": [
+      190,
+      190,
+      1.0
+     ]
+    },
+    "True": {
+     "a": [
+      599,
+      599,
+      1.0
+     ],
+     "a_same_name": [
+      599,
+      599,
+      1.0
+     ],
+     "b": [
+      11025,
+      11031,
+      0.9995
+     ],
+     "c": [
+      95,
+      95,
+      1.0
+     ]
+    }
+   },
+   "account": {
+    "explore1": {
+     "a": [
+      156,
+      156,
+      1.0
+     ],
+     "a_same_name": [
+      156,
+      156,
+      1.0
+     ],
+     "b": [
+      2061,
+      2065,
+      0.9981
+     ],
+     "c": [
+      36,
+      36,
+      1.0
+     ]
+    },
+    "gen": {
+     "a": [
+      165,
+      165,
+      1.0
+     ],
+     "a_same_name": [
+      165,
+      165,
+      1.0
+     ],
+     "b": [
+      3598,
+      3599,
+      0.9997
+     ],
+     "c": [
+      33,
+      33,
+      1.0
+     ]
+    },
+    "livelab": {
+     "a": [
+      151,
+      151,
+      1.0
+     ],
+     "a_same_name": [
+      151,
+      151,
+      1.0
+     ],
+     "b": [
+      1676,
+      1688,
+      0.9929
+     ],
+     "c": [
+      43,
+      43,
+      1.0
+     ]
+    },
+    "primary": {
+     "a": [
+      143,
+      143,
+      1.0
+     ],
+     "a_same_name": [
+      143,
+      143,
+      1.0
+     ],
+     "b": [
+      1983,
+      1999,
+      0.992
+     ],
+     "c": [
+      27,
+      27,
+      1.0
+     ]
+    },
+    "testing": {
+     "a": [
+      138,
+      138,
+      1.0
+     ],
+     "a_same_name": [
+      138,
+      138,
+      1.0
+     ],
+     "b": [
+      1624,
+      1632,
+      0.9951
+     ],
+     "c": [
+      38,
+      38,
+      1.0
+     ]
+    },
+    "testing2": {
+     "a": [
+      152,
+      152,
+      1.0
+     ],
+     "a_same_name": [
+      152,
+      152,
+      1.0
+     ],
+     "b": [
+      2025,
+      2035,
+      0.9951
+     ],
+     "c": [
+      30,
+      30,
+      1.0
+     ]
+    },
+    "testingd": {
+     "a": [
+      124,
+      124,
+      1.0
+     ],
+     "a_same_name": [
+      124,
+      124,
+      1.0
+     ],
+     "b": [
+      1565,
+      1570,
+      0.9968
+     ],
+     "c": [
+      23,
+      23,
+      1.0
+     ]
+    },
+    "testinge": {
+     "a": [
+      129,
+      129,
+      1.0
+     ],
+     "a_same_name": [
+      129,
+      129,
+      1.0
+     ],
+     "b": [
+      1986,
+      1988,
+      0.999
+     ],
+     "c": [
+      23,
+      23,
+      1.0
+     ]
+    },
+    "testingf": {
+     "a": [
+      145,
+      145,
+      1.0
+     ],
+     "a_same_name": [
+      145,
+      145,
+      1.0
+     ],
+     "b": [
+      2098,
+      2101,
+      0.9986
+     ],
+     "c": [
+      32,
+      32,
+      1.0
+     ]
+    }
+   },
+   "date": {
+    "2026-12-02": {
+     "a": [
+      83,
+      83,
+      1.0
+     ],
+     "a_same_name": [
+      83,
+      83,
+      1.0
+     ],
+     "b": [
+      978,
+      993,
+      0.9849
+     ],
+     "c": [
+      17,
+      17,
+      1.0
+     ]
+    },
+    "2026-12-03": {
+     "a": [
+      80,
+      80,
+      1.0
+     ],
+     "a_same_name": [
+      80,
+      80,
+      1.0
+     ],
+     "b": [
+      1471,
+      1476,
+      0.9966
+     ],
+     "c": [
+      12,
+      12,
+      1.0
+     ]
+    },
+    "2026-12-04": {
+     "a": [
+      78,
+      78,
+      1.0
+     ],
+     "a_same_name": [
+      78,
+      78,
+      1.0
+     ],
+     "b": [
+      1201,
+      1210,
+      0.9926
+     ],
+     "c": [
+      14,
+      14,
+      1.0
+     ]
+    },
+    "2026-12-07": {
+     "a": [
+      80,
+      80,
+      1.0
+     ],
+     "a_same_name": [
+      80,
+      80,
+      1.0
+     ],
+     "b": [
+      1126,
+      1131,
+      0.9956
+     ],
+     "c": [
+      14,
+      14,
+      1.0
+     ]
+    },
+    "2026-12-08": {
+     "a": [
+      76,
+      76,
+      1.0
+     ],
+     "a_same_name": [
+      76,
+      76,
+      1.0
+     ],
+     "b": [
+      726,
+      730,
+      0.9945
+     ],
+     "c": [
+      15,
+      15,
+      1.0
+     ]
+    },
+    "2026-12-09": {
+     "a": [
+      88,
+      88,
+      1.0
+     ],
+     "a_same_name": [
+      88,
+      88,
+      1.0
+     ],
+     "b": [
+      1290,
+      1292,
+      0.9985
+     ],
+     "c": [
+      19,
+      19,
+      1.0
+     ]
+    },
+    "2026-12-10": {
+     "a": [
+      72,
+      72,
+      1.0
+     ],
+     "a_same_name": [
+      72,
+      72,
+      1.0
+     ],
+     "b": [
+      1822,
+      1823,
+      0.9995
+     ],
+     "c": [
+      18,
+      18,
+      1.0
+     ]
+    },
+    "2026-12-11": {
+     "a": [
+      76,
+      76,
+      1.0
+     ],
+     "a_same_name": [
+      76,
+      76,
+      1.0
+     ],
+     "b": [
+      1360,
+      1361,
+      0.9993
+     ],
+     "c": [
+      16,
+      16,
+      1.0
+     ]
+    },
+    "2026-12-14": {
+     "a": [
+      87,
+      87,
+      1.0
+     ],
+     "a_same_name": [
+      87,
+      87,
+      1.0
+     ],
+     "b": [
+      1017,
+      1025,
+      0.9922
+     ],
+     "c": [
+      27,
+      27,
+      1.0
+     ]
+    },
+    "2026-12-15": {
+     "a": [
+      72,
+      72,
+      1.0
+     ],
+     "a_same_name": [
+      72,
+      72,
+      1.0
+     ],
+     "b": [
+      1137,
+      1139,
+      0.9982
+     ],
+     "c": [
+      13,
+      13,
+      1.0
+     ]
+    },
+    "2026-12-16": {
+     "a": [
+      94,
+      94,
+      1.0
+     ],
+     "a_same_name": [
+      94,
+      94,
+      1.0
+     ],
+     "b": [
+      1552,
+      1552,
+      1.0
+     ],
+     "c": [
+      19,
+      19,
+      1.0
+     ]
+    },
+    "2026-12-17": {
+     "a": [
+      94,
+      94,
+      1.0
+     ],
+     "a_same_name": [
+      94,
+      94,
+      1.0
+     ],
+     "b": [
+      1374,
+      1374,
+      1.0
+     ],
+     "c": [
+      22,
+      22,
+      1.0
+     ]
+    },
+    "2026-12-18": {
+     "a": [
+      89,
+      89,
+      1.0
+     ],
+     "a_same_name": [
+      89,
+      89,
+      1.0
+     ],
+     "b": [
+      1317,
+      1320,
+      0.9977
+     ],
+     "c": [
+      18,
+      18,
+      1.0
+     ]
+    },
+    "2026-12-21": {
+     "a": [
+      62,
+      62,
+      1.0
+     ],
+     "a_same_name": [
+      62,
+      62,
+      1.0
+     ],
+     "b": [
+      609,
+      613,
+      0.9935
+     ],
+     "c": [
+      13,
+      13,
+      1.0
+     ]
+    },
+    "2026-12-22": {
+     "a": [
+      65,
+      65,
+      1.0
+     ],
+     "a_same_name": [
+      65,
+      65,
+      1.0
+     ],
+     "b": [
+      729,
+      730,
+      0.9986
+     ],
+     "c": [
+      17,
+      17,
+      1.0
+     ]
+    },
+    "2026-12-23": {
+     "a": [
+      64,
+      64,
+      1.0
+     ],
+     "a_same_name": [
+      64,
+      64,
+      1.0
+     ],
+     "b": [
+      558,
+      558,
+      1.0
+     ],
+     "c": [
+      15,
+      15,
+      1.0
+     ]
+    },
+    "2026-12-24": {
+     "a": [
+      43,
+      43,
+      1.0
+     ],
+     "a_same_name": [
+      43,
+      43,
+      1.0
+     ],
+     "b": [
+      349,
+      350,
+      0.9971
+     ],
+     "c": [
+      16,
+      16,
+      1.0
+     ]
+    }
+   }
+  },
+  "unfound": {
+   "name not in the rebuilt tradable list": 52,
+   "trigger false in the rebuild": 9
+  },
+  "unfound_by_setup": {
+   "L3-gap-slope-fromopen-FD": 13,
+   "L3-gap-slope-rsi5hi-FD-WB5": 11,
+   "L3-gap-slope-fromopen-FD-WB4": 5,
+   "L3-gap-slope-fromopen-FD-RQa-1230": 5,
+   "CWT09-gapdn-bounce-g10-lowerhalf-short": 5,
+   "CWT09-gapdn-vwaploss-g10-short": 4,
+   "L3-gap-slope-lowdist-FD-WB4": 3,
+   "L3-gap-slope-rsi5hi-FD-WB4": 2,
+   "L3-gap-slope-lowdist-FD": 2,
+   "L3-gap-slope-rsi5hi-FD": 2,
+   "NS1-rsidip-rsi5pop-long": 1,
+   "GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short": 1,
+   "GEN-261020-04-MACDhge0p12-BullDiv-MID-SPYgt0p25-t05s1-short": 1,
+   "GEN-261205-24-RangeExpge1p1-EMAdChgge0p15-EMAdiffge0p29-LAM-QQQgt0p6-t05s1-short": 1,
+   "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short": 1
+  },
+  "reverse_names": 19682,
+  "reverse_journaled": 18616,
+  "reverse_missing": {
+   "no trade in the bucket's last minute, and no poll on the minute of the next bar": 808,
+   "before the first poll": 134,
+   "no poll on the bucket's last minute": 96,
+   "stop price unusable (GEOM S)": 21,
+   "decided, unexplained here": 6,
+   "name's bar late at the poll": 1
+  },
+  "reverse_share": {
+   "date": {
+    "2026-12-02": [
+     978,
+     1025,
+     0.9541
+    ],
+    "2026-12-03": [
+     1471,
+     1615,
+     0.9108
+    ],
+    "2026-12-04": [
+     1201,
+     1253,
+     0.9585
+    ],
+    "2026-12-07": [
+     1126,
+     1177,
+     0.9567
+    ],
+    "2026-12-08": [
+     726,
+     752,
+     0.9654
+    ],
+    "2026-12-09": [
+     1290,
+     1360,
+     0.9485
+    ],
+    "2026-12-10": [
+     1822,
+     1961,
+     0.9291
+    ],
+    "2026-12-11": [
+     1360,
+     1425,
+     0.9544
+    ],
+    "2026-12-14": [
+     1017,
+     1054,
+     0.9649
+    ],
+    "2026-12-15": [
+     1137,
+     1189,
+     0.9563
+    ],
+    "2026-12-16": [
+     1552,
+     1597,
+     0.9718
+    ],
+    "2026-12-17": [
+     1374,
+     1516,
+     0.9063
+    ],
+    "2026-12-18": [
+     1317,
+     1384,
+     0.9516
+    ],
+    "2026-12-21": [
+     609,
+     648,
+     0.9398
+    ],
+    "2026-12-22": [
+     729,
+     769,
+     0.948
+    ],
+    "2026-12-23": [
+     558,
+     593,
+     0.941
+    ],
+    "2026-12-24": [
+     349,
+     364,
+     0.9588
+    ]
+   },
+   "account": {
+    "explore1": [
+     2061,
+     2185,
+     0.9432
+    ],
+    "gen": [
+     3598,
+     3774,
+     0.9534
+    ],
+    "livelab": [
+     1676,
+     1820,
+     0.9209
+    ],
+    "primary": [
+     1983,
+     2049,
+     0.9678
+    ],
+    "testing": [
+     1624,
+     1739,
+     0.9339
+    ],
+    "testing2": [
+     2025,
+     2239,
+     0.9044
+    ],
+    "testingd": [
+     1565,
+     1613,
+     0.9702
+    ],
+    "testinge": [
+     1986,
+     2058,
+     0.965
+    ],
+    "testingf": [
+     2098,
+     2205,
+     0.9515
+    ]
+   },
+   "gen": {
+    "False": [
+     7591,
+     8000,
+     0.9489
+    ],
+    "True": [
+     11025,
+     11682,
+     0.9438
+    ]
+   }
+  },
+  "poll_minutes": {
+   "explore1": [
+    5142,
+    1678,
+    1026,
+    6
+   ],
+   "gen": [
+    5141,
+    1718,
+    1026,
+    2
+   ],
+   "livelab": [
+    5143,
+    852,
+    1026,
+    0
+   ],
+   "primary": [
+    5143,
+    1345,
+    1026,
+    1
+   ],
+   "testing": [
+    5143,
+    1397,
+    1026,
+    0
+   ],
+   "testing2": [
+    5142,
+    1842,
+    1026,
+    19
+   ],
+   "testingd": [
+    5143,
+    1171,
+    1026,
+    0
+   ],
+   "testinge": [
+    5143,
+    1547,
+    1026,
+    1
+   ],
+   "testingf": [
+    5142,
+    1610,
+    1026,
+    0
+   ]
+  }
+ },
+ "stacked_proof": {
+  "blocks": 212,
+  "sessions": 2,
+  "name_tests": 59743,
+  "bad_rows": 0,
+  "bad_condition_rows": 0,
+  "bars_cut": 35210,
+  "bars_changed_by_cut": 0,
+  "setups_without_a_hit_to_compare": 17
+ },
+ "split_equals_mask_setup_days": [
+  2815,
+  2815
+ ],
+ "conditions": {
+  "stock": 703,
+  "clock": 331,
+  "market": 174,
+  "thin": 12,
+  "names": 11
+ },
+ "frames_fix": "build/build_frames.py: patch (warm-up, opening ratio), fill (missing priors, unknown opening ratio)",
+ "hits_rows": 58112
+}

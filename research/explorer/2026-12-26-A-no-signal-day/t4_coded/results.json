@@ -1,0 +1,404 @@
+{
+ "source": "Offline trigger recompute (recorded 1-minute bars, live classes). Educational only - not financial advice",
+ "population": {
+  "coded_setup_days": 195,
+  "silent": 96,
+  "idx": 85,
+  "other": 11
+ },
+ "classes": {
+  "MISSED": 3,
+  "not_missed": 93,
+  "NOT_TESTED": 0
+ },
+ "missed": [
+  {
+   "setup": "BEG-GNG-gap-and-go-long",
+   "date": "2026-12-02",
+   "symbol": "NWL",
+   "bar": "10:05",
+   "cause": "M2 no poll with last minute 10:05 (polls 10:05:12, 10:07:08); one-bar order dropped without a row, runner.py:1410 + beginner_setups.py:202"
+  },
+  {
+   "setup": "BEG-GNG-gap-and-go-long",
+   "date": "2026-12-04",
+   "symbol": "ATRC",
+   "bar": "10:30",
+   "cause": "M2 no poll on the deciding minute (next poll 10:32:24)"
+  },
+  {
+   "setup": "orb20_a-WB3",
+   "date": "2026-12-18",
+   "symbol": "STAG",
+   "bar": "09:51",
+   "cause": "M2 first poll 09:53:27; name had moved from rank 10 to 13 of a top-10 cut"
+  }
+ ],
+ "calibration": {
+  "active_days": 99,
+  "day_found": 99,
+  "names": 396,
+  "found_minute": 396,
+  "found_polls": 396,
+  "recompute_names": 423,
+  "poll_names": 400,
+  "one_name_days": 34,
+  "one_found": 34
+ },
+ "calibration_per_setup": {
+  "BEG-GNG-gap-and-go-long": {
+   "active_days": 14,
+   "day_found": 14,
+   "names": 27,
+   "found_minute": 27,
+   "found_polls": 27,
+   "recompute_names": 41,
+   "poll_names": 27,
+   "one_name_days": 9,
+   "one_found": 9
+  },
+  "BEG-ORB-orb15-inplay-stopOR": {
+   "active_days": 17,
+   "day_found": 17,
+   "names": 124,
+   "found_minute": 124,
+   "found_polls": 124,
+   "recompute_names": 133,
+   "poll_names": 126,
+   "one_name_days": 0,
+   "one_found": 0
+  },
+  "SR-R10F-inplay-momentum-1100": {
+   "active_days": 14,
+   "day_found": 14,
+   "names": 14,
+   "found_minute": 14,
+   "found_polls": 14,
+   "recompute_names": 14,
+   "poll_names": 14,
+   "one_name_days": 14,
+   "one_found": 14
+  },
+  "SR-R9D-inplay-sectorstrength-1130": {
+   "active_days": 17,
+   "day_found": 17,
+   "names": 56,
+   "found_minute": 56,
+   "found_polls": 56,
+   "recompute_names": 56,
+   "poll_names": 56,
+   "one_name_days": 4,
+   "one_found": 4
+  },
+  "SR-R9F-inplay-momentum-vote": {
+   "active_days": 17,
+   "day_found": 17,
+   "names": 129,
+   "found_minute": 129,
+   "found_polls": 129,
+   "recompute_names": 130,
+   "poll_names": 130,
+   "one_name_days": 1,
+   "one_found": 1
+  },
+  "orb20_a": {
+   "active_days": 8,
+   "day_found": 8,
+   "names": 26,
+   "found_minute": 26,
+   "found_polls": 26,
+   "recompute_names": 27,
+   "poll_names": 26,
+   "one_name_days": 1,
+   "one_found": 1
+  },
+  "orb20_a-WB3": {
+   "active_days": 12,
+   "day_found": 12,
+   "names": 20,
+   "found_minute": 20,
+   "found_polls": 20,
+   "recompute_names": 22,
+   "poll_names": 21,
+   "one_name_days": 5,
+   "one_found": 5
+  }
+ },
+ "reverse": {
+  "recompute_names_active_days": 423,
+  "live": 396,
+  "gng_fires": 43,
+  "gng_journaled": 27,
+  "not_journaled": {
+   "before_first_poll": 13,
+   "no_poll_on_minute": 15,
+   "poll_landed_rank_edge": 2
+  }
+ },
+ "idx": {
+  "setup_days": 85,
+  "triggers": 0,
+  "closest_short_by_pct": {
+   "IDX1-qqq100-0955-TQQQ-hold": 0.26,
+   "IDX1-qqq100-0955-TQQQ-trail": 0.26,
+   "IDX2-spy075-0945-3x-trail": 0.373,
+   "IDX3-spy075-0955-3x-trail": 0.254,
+   "IDX5-spy050-0945-3x-trail": 0.123
+  },
+  "control": {
+   "window": "2026-11-05..2026-12-01",
+   "setup_days": 90,
+   "recompute_signal_days": 16,
+   "live_signal_days": 12,
+   "not_journaled": [
+    "IDX5 2026-11-13 (first poll 09:53)",
+    "IDX1-hold, IDX1-trail, IDX5 2026-11-27 (trigger bar 09:50, no poll on it)"
+   ]
+  }
+ },
+ "silent_not_missed": [
+  {
+   "setup": "BEG-GNG-gap-and-go-long",
+   "date": "2026-12-02",
+   "gap3": 28,
+   "rvol3": 3,
+   "armed": 2,
+   "broke_when_armed": 1,
+   "closest_pct_below_trigger": [
+    [
+     -4.125,
+     "NWL"
+    ],
+    [
+     0.501,
+     "RKT"
+    ]
+   ]
+  },
+  {
+   "setup": "BEG-GNG-gap-and-go-long",
+   "date": "2026-12-04",
+   "gap3": 40,
+   "rvol3": 2,
+   "armed": 2,
+   "broke_when_armed": 1,
+   "closest_pct_below_trigger": [
+    [
+     -1.172,
+     "ATRC"
+    ],
+    [
+     0.808,
+     "TTD"
+    ]
+   ]
+  },
+  {
+   "setup": "BEG-GNG-gap-and-go-long",
+   "date": "2026-12-18",
+   "gap3": 23,
+   "rvol3": 0,
+   "armed": 0,
+   "broke_when_armed": 0,
+   "closest_pct_below_trigger": []
+  },
+  {
+   "setup": "SR-R10F-inplay-momentum-1100",
+   "date": "2026-12-15",
+   "names_ranked": 9,
+   "top10": [
+    "ABSI",
+    "EEMA",
+    "EWY",
+    "IMTM",
+    "ARTY",
+    "EWT",
+    "RLAY",
+    "KOD",
+    "ORCX",
+    "KORU"
+   ],
+   "max_score": 0.861,
+   "max_score_all_agree": 0.111,
+   "need": 0.7,
+   "picks": {},
+   "top": [
+    [
+     "ORCX",
+     0.861,
+     false
+    ],
+    [
+     "RLAY",
+     0.806,
+     false
+    ],
+    [
+     "EWT",
+     -0.444,
+     false
+    ],
+    [
+     "IMTM",
+     -0.278,
+     false
+    ]
+   ]
+  },
+  {
+   "setup": "SR-R10F-inplay-momentum-1100",
+   "date": "2026-12-16",
+   "names_ranked": 9,
+   "top10": [
+    "XENE",
+    "EXK",
+    "PRAX",
+    "LABX",
+    "SOXL",
+    "SOXS",
+    "ALKS",
+    "AMUU",
+    "AMDL",
+    "DAMD"
+   ],
+   "max_score": 0.806,
+   "max_score_all_agree": 0.556,
+   "need": 0.7,
+   "picks": {},
+   "top": [
+    [
+     "PRAX",
+     0.806,
+     false
+    ],
+    [
+     "ALKS",
+     0.639,
+     false
+    ],
+    [
+     "SOXS",
+     0.556,
+     true
+    ],
+    [
+     "LABX",
+     -0.472,
+     true
+    ]
+   ]
+  },
+  {
+   "setup": "SR-R10F-inplay-momentum-1100",
+   "date": "2026-12-22",
+   "names_ranked": 9,
+   "top10": [
+    "COHX",
+    "SNXX",
+    "SOXS",
+    "SNDQ",
+    "AXTQ",
+    "SOXL",
+    "SNDG",
+    "AAOX",
+    "AAOZ",
+    "CRDU"
+   ],
+   "max_score": 0.833,
+   "max_score_all_agree": 0.694,
+   "need": 0.7,
+   "picks": {},
+   "top": [
+    [
+     "AXTQ",
+     0.833,
+     false
+    ],
+    [
+     "COHX",
+     -0.694,
+     true
+    ],
+    [
+     "AAOX",
+     -0.639,
+     true
+    ],
+    [
+     "SNXX",
+     0.556,
+     false
+    ]
+   ]
+  },
+  {
+   "setup": "orb20_a-WB3",
+   "date": "2026-12-04",
+   "top_n": 10,
+   "tradable": 3,
+   "order": 2,
+   "touched": "0",
+   "closest_pct": [
+    [
+     0.011,
+     "PNFP",
+     -1
+    ],
+    [
+     0.03,
+     "NRG",
+     1
+    ]
+   ]
+  },
+  {
+   "setup": "orb20_a-WB3",
+   "date": "2026-12-07",
+   "top_n": 10,
+   "tradable": 0,
+   "order": 0,
+   "touched": 0,
+   "closest_pct": []
+  },
+  {
+   "setup": "orb20_a-WB3",
+   "date": "2026-12-15",
+   "top_n": 10,
+   "tradable": 1,
+   "order": 0,
+   "touched": 0,
+   "closest_pct": []
+  },
+  {
+   "setup": "orb20_a-WB3",
+   "date": "2026-12-18",
+   "top_n": 10,
+   "tradable": 2,
+   "order": 1,
+   "touched": "0",
+   "closest_pct": [
+    [
+     0.083,
+     "DRI",
+     -1
+    ]
+   ]
+  },
+  {
+   "setup": "orb20_a-WB3",
+   "date": "2026-12-21",
+   "top_n": 10,
+   "tradable": 0,
+   "order": 0,
+   "touched": 0,
+   "closest_pct": []
+  }
+ ],
+ "configs": {
+  "planned": 1,
+  "added": [
+   "poll-driven trace pass"
+  ],
+  "total": 2
+ }
+}

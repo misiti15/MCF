@@ -1,0 +1,766 @@
+{
+ "label": "Offline trigger recompute traced through Live's poll logs. No R or P/L. Educational only - not financial advice.",
+ "configs_tried": 1,
+ "missed_days": {
+  "total": 18,
+  "by_code": {
+   "M2b": 11,
+   "M2a": 5,
+   "M2c": 2
+  },
+  "M1": 0,
+  "M3": 0,
+  "M4_as_first_cause": 0,
+  "M5": 0
+ },
+ "journal_rows_nine_accounts": 20948,
+ "combined": {
+  "missed": 18,
+  "denominator": 1564,
+  "pct": 1.15,
+  "ci_session": [
+   0.54,
+   1.93
+  ],
+  "ci_family": [
+   0.7,
+   3.31
+  ]
+ },
+ "evaluated_by_context": {
+  "none": [
+   7,
+   9891
+  ],
+  "breadth": [
+   0,
+   2629
+  ],
+  "breadth_open": [
+   1,
+   2248
+  ],
+  "qqq_fo": [
+   3,
+   2787
+  ],
+  "qqq_fo,breadth": [
+   0,
+   6
+  ],
+  "qqq_vwap": [
+   0,
+   25
+  ],
+  "spy_fo": [
+   0,
+   5581
+  ],
+  "spy_fo,breadth": [
+   0,
+   8
+  ],
+  "spy_fo,disp_prev": [
+   0,
+   10
+  ]
+ },
+ "seconds_to_next_poll": {
+  "explore1": {
+   "after_bucket_close_median_s": 165.0,
+   "p90_s": 207.0,
+   "other_polls_median_s": 55.0
+  },
+  "gen": {
+   "after_bucket_close_median_s": 172.5,
+   "p90_s": 212.0,
+   "other_polls_median_s": 54.0
+  },
+  "livelab": {
+   "after_bucket_close_median_s": 123.0,
+   "p90_s": 169.0,
+   "other_polls_median_s": 57.0
+  },
+  "primary": {
+   "after_bucket_close_median_s": 157.0,
+   "p90_s": 179.0,
+   "other_polls_median_s": 55.0
+  },
+  "testing": {
+   "after_bucket_close_median_s": 154.0,
+   "p90_s": 183.0,
+   "other_polls_median_s": 52.0
+  },
+  "testing2": {
+   "after_bucket_close_median_s": 167.0,
+   "p90_s": 248.0,
+   "other_polls_median_s": 54.0
+  },
+  "testingd": {
+   "after_bucket_close_median_s": 136.0,
+   "p90_s": 178.0,
+   "other_polls_median_s": 57.0
+  },
+  "testinge": {
+   "after_bucket_close_median_s": 165.0,
+   "p90_s": 196.0,
+   "other_polls_median_s": 55.0
+  },
+  "testingf": {
+   "after_bucket_close_median_s": 166.0,
+   "p90_s": 196.0,
+   "other_polls_median_s": 55.0
+  }
+ },
+ "code_check": {
+  "base": "55e2172f708e7812cc7db322fc078c3bad5001f0",
+  "modules": 206,
+  "new_since": 54,
+  "modified": 0,
+  "runner_setups_lab_context_indicators_changed": false
+ },
+ "validate_journaled_rows": {
+  "rows": 20552,
+  "counts": {
+   "same poll second": 20448,
+   "no recomputed hit": 101,
+   "evaluated, other poll": 2,
+   "tracer said impossible: M2a before the first poll": 1
+  },
+  "with_a_recomputed_hit": 20451,
+  "impossible": 1,
+  "impossible_by_account": {
+   "livelab": 1
+  },
+  "thin_rows": 730,
+  "thin_impossible": 0
+ },
+ "hit_level": {
+  "M1 bar late at the poll": {
+   "no row for the name that day": 1,
+   "quiet by rule: not-shortable already journaled today": 0,
+   "row at that poll": 0,
+   "rows at other times only": 0
+  },
+  "M2a before the first poll": {
+   "no row for the name that day": 138,
+   "quiet by rule: not-shortable already journaled today": 0,
+   "row at that poll": 0,
+   "rows at other times only": 45
+  },
+  "M2b thin name: no trade in the bucket's last minute, no poll on the minute of its next bar": {
+   "no row for the name that day": 822,
+   "quiet by rule: not-shortable already journaled today": 266,
+   "row at that poll": 0,
+   "rows at other times only": 156
+  },
+  "M2c no poll on the bucket's last minute": {
+   "no row for the name that day": 97,
+   "quiet by rule: not-shortable already journaled today": 20,
+   "row at that poll": 0,
+   "rows at other times only": 9
+  },
+  "evaluated": {
+   "no row for the name that day": 6,
+   "quiet by rule: not-shortable already journaled today": 2724,
+   "row at that poll": 20450,
+   "rows at other times only": 5
+  }
+ },
+ "evaluated_hits_journaled": {
+  "all": [
+   20450,
+   20461,
+   0.99946
+  ],
+  "thin": [
+   732,
+   735,
+   0.99592
+  ],
+  "not_thin": [
+   19718,
+   19726,
+   0.99959
+  ]
+ },
+ "not_evaluated_hits_journaled": [
+  0,
+  1554,
+  0.0
+ ],
+ "evaluated_not_journaled": 11,
+ "evaluated_not_journaled_names": 11,
+ "active_days_names_without_row": {
+  "names_with_emit": 19661,
+  "without_row": 1045,
+  "cause": {
+   "M2b thin name: no trade in the bucket's last minute, no poll on the minute of its next bar": 808,
+   "M2a before the first poll": 134,
+   "M2c no poll on the bucket's last minute": 96,
+   "evaluated, no row": 6,
+   "M1 bar late at the poll": 1
+  }
+ },
+ "missed_lab_days": {
+  "M2b": 11,
+  "M2a": 4
+ },
+ "quote_log": {
+  "rows": 20948,
+  "without_journal_row": 0,
+  "journal_rows": 29580
+ },
+ "never_evaluated_emitted": [
+  {
+   "account": "explore1",
+   "moments": 2252,
+   "never_evaluated": 129,
+   "before_first_poll": 4,
+   "thin_name": 124,
+   "no_poll_on_last_minute": 0,
+   "bar_late_or_absent": 1,
+   "stale": 0,
+   "pct": 5.73
+  },
+  {
+   "account": "gen",
+   "moments": 3774,
+   "never_evaluated": 175,
+   "before_first_poll": 3,
+   "thin_name": 170,
+   "no_poll_on_last_minute": 2,
+   "bar_late_or_absent": 0,
+   "stale": 0,
+   "pct": 4.64
+  },
+  {
+   "account": "livelab",
+   "moments": 1896,
+   "never_evaluated": 144,
+   "before_first_poll": 99,
+   "thin_name": 45,
+   "no_poll_on_last_minute": 0,
+   "bar_late_or_absent": 0,
+   "stale": 0,
+   "pct": 7.59
+  },
+  {
+   "account": "primary",
+   "moments": 5794,
+   "never_evaluated": 417,
+   "before_first_poll": 43,
+   "thin_name": 373,
+   "no_poll_on_last_minute": 1,
+   "bar_late_or_absent": 0,
+   "stale": 0,
+   "pct": 7.2
+  },
+  {
+   "account": "testing",
+   "moments": 1806,
+   "never_evaluated": 126,
+   "before_first_poll": 19,
+   "thin_name": 107,
+   "no_poll_on_last_minute": 0,
+   "bar_late_or_absent": 0,
+   "stale": 0,
+   "pct": 6.98
+  },
+  {
+   "account": "testing2",
+   "moments": 2756,
+   "never_evaluated": 273,
+   "before_first_poll": 2,
+   "thin_name": 148,
+   "no_poll_on_last_minute": 123,
+   "bar_late_or_absent": 0,
+   "stale": 0,
+   "pct": 9.91
+  },
+  {
+   "account": "testingd",
+   "moments": 2099,
+   "never_evaluated": 96,
+   "before_first_poll": 5,
+   "thin_name": 91,
+   "no_poll_on_last_minute": 0,
+   "bar_late_or_absent": 0,
+   "stale": 0,
+   "pct": 4.57
+  },
+  {
+   "account": "testinge",
+   "moments": 2137,
+   "never_evaluated": 86,
+   "before_first_poll": 0,
+   "thin_name": 86,
+   "no_poll_on_last_minute": 0,
+   "bar_late_or_absent": 0,
+   "stale": 0,
+   "pct": 4.02
+  },
+  {
+   "account": "testingf",
+   "moments": 2225,
+   "never_evaluated": 108,
+   "before_first_poll": 8,
+   "thin_name": 100,
+   "no_poll_on_last_minute": 0,
+   "bar_late_or_absent": 0,
+   "stale": 0,
+   "pct": 4.85
+  },
+  {
+   "account": "ALL",
+   "moments": 24739,
+   "never_evaluated": 1554,
+   "before_first_poll": 183,
+   "thin_name": 1244,
+   "no_poll_on_last_minute": 126,
+   "bar_late_or_absent": 1,
+   "stale": 0,
+   "pct": 6.28
+  }
+ ],
+ "never_evaluated_ci": [
+  5.28,
+  7.24
+ ],
+ "never_evaluated_without_1203_1217_1218": {
+  "moments": 18350.0,
+  "never_evaluated": 1013.0,
+  "before_first_poll": 0.0,
+  "thin_name": 924.0,
+  "no_poll_on_last_minute": 88.0,
+  "bar_late_or_absent": 1.0,
+  "stale": 0.0,
+  "pct": 5.52
+ },
+ "never_evaluated_all_mask_true_bars": {
+  "moments": 58112.0,
+  "never_evaluated": 3642.0,
+  "before_first_poll": 191.0,
+  "thin_name": 3126.0,
+  "no_poll_on_last_minute": 322.0,
+  "bar_late_or_absent": 3.0,
+  "stale": 0.0,
+  "pct": 6.27
+ },
+ "never_evaluated_distinct_account_name_bars": {
+  "moments": 24602.0,
+  "never_evaluated": 1547.0,
+  "before_first_poll": 183.0,
+  "thin_name": 1237.0,
+  "no_poll_on_last_minute": 126.0,
+  "bar_late_or_absent": 1.0,
+  "stale": 0.0,
+  "pct": 6.29
+ },
+ "never_evaluated_silent_days": {
+  "moments": 15.0,
+  "never_evaluated": 15.0,
+  "before_first_poll": 4.0,
+  "thin_name": 11.0,
+  "no_poll_on_last_minute": 0.0,
+  "bar_late_or_absent": 0.0,
+  "stale": 0.0,
+  "pct": 100.0
+ },
+ "never_evaluated_active_days": {
+  "moments": 24724.0,
+  "never_evaluated": 1539.0,
+  "before_first_poll": 179.0,
+  "thin_name": 1233.0,
+  "no_poll_on_last_minute": 126.0,
+  "bar_late_or_absent": 1.0,
+  "stale": 0.0,
+  "pct": 6.22
+ },
+ "never_evaluated_to_1222": {
+  "moments": 23532.0,
+  "never_evaluated": 1465.0,
+  "before_first_poll": 183.0,
+  "thin_name": 1155.0,
+  "no_poll_on_last_minute": 126.0,
+  "bar_late_or_absent": 1.0,
+  "stale": 0.0,
+  "pct": 6.23
+ },
+ "never_evaluated_without_1224": {
+  "moments": 24331.0,
+  "never_evaluated": 1531.0,
+  "before_first_poll": 183.0,
+  "thin_name": 1221.0,
+  "no_poll_on_last_minute": 126.0,
+  "bar_late_or_absent": 1.0,
+  "stale": 0.0,
+  "pct": 6.29
+ },
+ "never_evaluated_by_day": {
+  "2026-12-02": [
+   163,
+   2041,
+   8.0
+  ],
+  "2026-12-03": [
+   208,
+   2219,
+   9.4
+  ],
+  "2026-12-04": [
+   87,
+   1872,
+   4.6
+  ],
+  "2026-12-07": [
+   69,
+   1341,
+   5.1
+  ],
+  "2026-12-08": [
+   39,
+   850,
+   4.6
+  ],
+  "2026-12-09": [
+   84,
+   1574,
+   5.3
+  ],
+  "2026-12-10": [
+   146,
+   2043,
+   7.1
+  ],
+  "2026-12-11": [
+   71,
+   1501,
+   4.7
+  ],
+  "2026-12-14": [
+   45,
+   1180,
+   3.8
+  ],
+  "2026-12-15": [
+   61,
+   1290,
+   4.7
+  ],
+  "2026-12-16": [
+   67,
+   1849,
+   3.6
+  ],
+  "2026-12-17": [
+   157,
+   1619,
+   9.7
+  ],
+  "2026-12-18": [
+   176,
+   2551,
+   6.9
+  ],
+  "2026-12-21": [
+   46,
+   737,
+   6.2
+  ],
+  "2026-12-22": [
+   46,
+   865,
+   5.3
+  ],
+  "2026-12-23": [
+   66,
+   799,
+   8.3
+  ],
+  "2026-12-24": [
+   23,
+   408,
+   5.6
+  ]
+ },
+ "thin_moments": {
+  "n": 2380,
+  "share_of_all": 0.0962,
+  "lost": 1244,
+  "lost_pct": 52.3,
+  "by_account": {
+   "explore1": [
+    124,
+    222,
+    55.9
+   ],
+   "gen": [
+    170,
+    249,
+    68.3
+   ],
+   "livelab": [
+    45,
+    136,
+    33.1
+   ],
+   "primary": [
+    373,
+    879,
+    42.4
+   ],
+   "testing": [
+    107,
+    212,
+    50.5
+   ],
+   "testing2": [
+    148,
+    222,
+    66.7
+   ],
+   "testingd": [
+    91,
+    179,
+    50.8
+   ],
+   "testinge": [
+    86,
+    144,
+    59.7
+   ],
+   "testingf": [
+    100,
+    137,
+    73.0
+   ]
+  },
+  "by_gap": {
+   "1": [
+    1085,
+    1427
+   ],
+   "2": [
+    117,
+    424
+   ],
+   "3": [
+    4,
+    170
+   ],
+   "4": [
+    2,
+    109
+   ],
+   "5": [
+    0,
+    61
+   ],
+   "6": [
+    36,
+    189
+   ]
+  }
+ },
+ "not_thin_moments": [
+  127,
+  22176,
+  0.57
+ ],
+ "by_adv": {
+  "20-50M": [
+   368,
+   3459,
+   10.6
+  ],
+  "5-20M": [
+   325,
+   2471,
+   13.2
+  ],
+  "50-200M": [
+   545,
+   8183,
+   6.7
+  ],
+  "<5M": [
+   25,
+   342,
+   7.3
+  ],
+  ">200M": [
+   291,
+   10284,
+   2.8
+  ]
+ },
+ "minute_skipped_pct": {
+  "explore1": {
+   ":x0": 99.2,
+   ":x1": 53.3,
+   ":x2": 8.5,
+   ":x3": 0.7,
+   ":x4": 0.6
+  },
+  "gen": {
+   ":x0": 99.5,
+   ":x1": 59.2,
+   ":x2": 6.7,
+   ":x3": 0.6,
+   ":x4": 0.2
+  },
+  "livelab": {
+   ":x0": 66.5,
+   ":x1": 14.3,
+   ":x2": 0.6,
+   ":x3": 0.3,
+   ":x4": 0.0
+  },
+  "primary": {
+   ":x0": 96.7,
+   ":x1": 32.6,
+   ":x2": 0.6,
+   ":x3": 0.1,
+   ":x4": 0.1
+  },
+  "testing": {
+   ":x0": 100.0,
+   ":x1": 34.1,
+   ":x2": 0.5,
+   ":x3": 0.3,
+   ":x4": 0.0
+  },
+  "testing2": {
+   ":x0": 97.4,
+   ":x1": 54.0,
+   ":x2": 18.6,
+   ":x3": 6.4,
+   ":x4": 1.9
+  },
+  "testingd": {
+   ":x0": 90.8,
+   ":x1": 22.0,
+   ":x2": 0.3,
+   ":x3": 0.2,
+   ":x4": 0.0
+  },
+  "testinge": {
+   ":x0": 95.4,
+   ":x1": 52.0,
+   ":x2": 1.9,
+   ":x3": 0.1,
+   ":x4": 0.1
+  },
+  "testingf": {
+   ":x0": 100.0,
+   ":x1": 54.7,
+   ":x2": 0.8,
+   ":x3": 0.2,
+   ":x4": 0.0
+  }
+ },
+ "account_checks": [
+  {
+   "account": "explore1",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:03:36",
+    "2026-12-17": "09:54:20",
+    "2026-12-18": "09:54:17"
+   }
+  },
+  {
+   "account": "gen",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:04:01",
+    "2026-12-17": "09:54:47",
+    "2026-12-18": "09:54:36"
+   }
+  },
+  {
+   "account": "livelab",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:03:53",
+    "2026-12-17": "09:54:22",
+    "2026-12-18": "09:53:27"
+   }
+  },
+  {
+   "account": "primary",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:02:58",
+    "2026-12-17": "09:54:34",
+    "2026-12-18": "09:54:10"
+   }
+  },
+  {
+   "account": "testing",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:03:41",
+    "2026-12-17": "09:53:25",
+    "2026-12-18": "09:54:10"
+   }
+  },
+  {
+   "account": "testing2",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:04:29",
+    "2026-12-17": "09:54:21",
+    "2026-12-18": "09:53:33"
+   }
+  },
+  {
+   "account": "testingd",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:03:19",
+    "2026-12-17": "09:53:21",
+    "2026-12-18": "09:54:28"
+   }
+  },
+  {
+   "account": "testinge",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:03:31",
+    "2026-12-17": "09:54:14",
+    "2026-12-18": "09:53:20"
+   }
+  },
+  {
+   "account": "testingf",
+   "stale_polls": 0,
+   "late_first_polls": {
+    "2026-12-03": "10:03:53",
+    "2026-12-17": "09:54:50",
+    "2026-12-18": "09:54:24"
+   }
+  }
+ ],
+ "lowest_account_days_evaluated_journaled": {
+  "('livelab', '2026-12-10')": 0.9747,
+  "('explore1', '2026-12-14')": 0.9756,
+  "('primary', '2026-12-22')": 0.99,
+  "('livelab', '2026-12-02')": 0.9933,
+  "('testing', '2026-12-02')": 0.9935
+ },
+ "price_error_bps": {
+  "n": 20450,
+  "exact_share": 0.9978,
+  "p95": 0.0,
+  "p99": 0.0,
+  "max": 73.4
+ },
+ "residual": {
+  "hits": 11,
+  "with_bars_missing_at_the_poll": 3,
+  "base_rate_bars_missing": 0.0043,
+  "base_n": 3000
+ }
+}

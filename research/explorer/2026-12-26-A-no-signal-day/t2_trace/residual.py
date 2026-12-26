@@ -1,0 +1,9 @@
+"""The 11 evaluated hits without a row: did Live hold fewer 1-minute bars than the final record at that poll? Then write results.json. Educational only - not financial advice."""
+from tracer import *
+b = pd.read_csv(HERE / "evaluated_not_journaled.csv"); b["held_at_poll"] = (b.exp - b.short).astype(int); b["final_bars"] = [int((minutes(r.date)[r.symbol][0] <= r.D).sum()) for r in b.itertuples()]; b["bar_gap"] = b.final_bars - b.held_at_poll
+X = pd.concat([pd.read_parquet(f) for f in sorted(T.glob("traced_*.parquet"))]); X = X[X.emit & X.ok].drop_duplicates(["date", "account", "symbol", "cm"]).sample(3000, random_state=1).sort_values("date"); g = np.array([int((minutes(r.date)[r.symbol][0] <= r.D).sum()) - (r.exp - r.short) for r in X.itertuples()])
+print(b[["date", "account", "setup", "symbol", "tod", "held_at_poll", "final_bars", "bar_gap", "row"]].to_string()); b.drop(columns=[c for c in ("prev_poll", "next_poll") if c in b]).to_csv(HERE / "evaluated_not_journaled.csv", index=False)
+o = json.load(open(T / "analysis.json")); f = json.load(open(T / "finish.json")); c = json.load(open(T / "code_check.json"))
+o["residual"] = dict(hits=len(b), with_bars_missing_at_the_poll=int((b.bar_gap > 0).sum()), base_rate_bars_missing=round(float((g > 0).mean()), 4), base_n=len(g)); print(o["residual"])
+A = pd.read_csv(HERE / "missed_days_final.csv"); fin = dict(label="Offline trigger recompute traced through Live's poll logs. No R or P/L. Educational only - not financial advice.", configs_tried=1, missed_days=dict(total=len(A), by_code=A.code.str[:3].value_counts().to_dict(), M1=0, M3=0, M4_as_first_cause=0, M5=0), **f, code_check=dict(base=c["base"], modules=206, new_since=len(c["changed_modules"]), modified=0, runner_setups_lab_context_indicators_changed=False), **o)
+json.dump(fin, open(HERE / "results.json", "w"), indent=1, default=str)
