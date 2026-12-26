@@ -37,8 +37,13 @@ def load_trades(jdir: Path, last: str) -> pd.DataFrame:
         con = sqlite3.connect(str(p))
         x = pd.read_sql(
             "SELECT t.id, strategy, symbol, side, date, signal_time, entry_time, exit_time, entry, stop, target, exit, "
-            "exit_reason, shares, pnl, pnl_adj, r_multiple, meta FROM trades t JOIN runs r ON r.id = t.run_id "
+            "exit_reason, shares, pnl, pnl_adj, r_multiple, t.broker_order_id FROM trades t JOIN runs r ON r.id = t.run_id "
             "WHERE t.run_id = 1 AND r.kind = 'paper' AND exit_time IS NOT NULL", con)
+        # LEAK FIX (v0 audit): trades.meta is rewritten at some exits (target fills lose the entry quote), so the
+        # decision-time quote is taken from the SIGNALS row of the same broker order, written at the decision.
+        s = pd.read_sql("SELECT broker_order_id, info AS meta FROM signals WHERE run_id = 1 AND status = 'submitted' "
+                        "AND broker_order_id IS NOT NULL", con).drop_duplicates("broker_order_id")
+        x = x.merge(s, on="broker_order_id", how="left")
         con.close()
         x["acct"] = acct
         parts.append(x)
@@ -59,7 +64,7 @@ def load_trades(jdir: Path, last: str) -> pd.DataFrame:
 def meta_feats(T: pd.DataFrame) -> pd.DataFrame:
     def parse(m):
         try:
-            return json.loads(str(m).split(";costs=")[0])
+            return json.loads(str(m))
         except Exception:  # noqa: BLE001
             return {}
     M = T["meta"].map(parse)

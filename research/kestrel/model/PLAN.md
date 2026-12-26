@@ -79,3 +79,12 @@ diagnostic decides nothing.
 ## 9. Files
 `build_dataset.py` (Live lots + Alpaca SIP GET bars → features), `train.py` (walk-forward, metrics, ship bar),
 `V0_RESULTS.md`, `v0_results.json`. Data and bars stay out of git (scratch only).
+
+## Addendum A (2026-12-26, after the first run, before the re-run) — look-ahead leak found and fixed
+The first scored run gave per-session Spearman +0.61 (t 22.7) — far too good. A permutation audit traced it to
+`spread_bps` taken from `trades.meta`: the journal **rewrites a lot's meta at some exits** (target fills keep only exit
+info), so "spread missing" meant "hit its target" (missing: +0.58R avg, present: −0.48R). Fix: the decision-time quote
+fields now come from the `signals` row of the same broker order (written at the decision). After the fix the same
+audit finds no feature with a large effect. The settings, folds, metrics and ship bar are unchanged; the first run is
+reported in V0_RESULTS.md as void (a bug, not a configuration). **Lesson for every study: never take entry-time
+features from `trades.meta`; use `signals.info`.**
