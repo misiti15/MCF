@@ -96,3 +96,8 @@ Live 2026-10-06 to 12-23, Testing A-H and Generator, no Graveyard, LR8 R.
 - **Tilt:** the symbol and borrow lists are today's, so dead names are missing.
 
 Files: PREREG.md, PROPOSALS.md, code/ (panel, lib, sim; t1-t4 = analysts, sk1-sk3 = skeptics), results/, charts/. The bars were scratch and are deleted; B12's fetch.py plus factor.py and panel.py rebuild them in about 30 minutes.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B14 is done: FAIL. No owner decisions, no testing-admission candidates, no setup changes.
+- PROPOSALS.md has one backlog line (record only) and a method note on noise estimates.
+- New topics B53-B56 are in TOPICS.md. Commits: plan a68e50bd, frozen exits 92a488e0, results 63109e7aa, topics d96886d46.
