@@ -1,0 +1,280 @@
+{
+ "GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short": {
+  "role": "promise",
+  "fit_last": "2026-11-18",
+  "proven": false,
+  "parent_fit": {
+   "n": 19,
+   "days": 6,
+   "avg": 0.0233,
+   "total": 0.44,
+   "wo": -0.3922,
+   "worst": -4.82,
+   "win": 0.316,
+   "best_share": 16.04
+  },
+  "n_configs": 26,
+  "skipped_parts": [
+   "G-slope6_atr-10%",
+   "G-slope6_atr-20%"
+  ],
+  "copies": [
+   {
+    "id": "GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short-WB1",
+    "pid": "G-breadth-with",
+    "text": "breadth on the trade's side (long: >= 0.5; short: <= 0.5)",
+    "spec": {
+     "parent": "GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short",
+     "gates": [
+      [
+       "breadth",
+       "<=",
+       0.5
+      ]
+     ]
+    },
+    "fit": {
+     "n": 12,
+     "days": 4,
+     "avg": 0.5209,
+     "total": 6.25,
+     "wo": -0.0859,
+     "worst": -1.37,
+     "win": 0.417,
+     "best_share": 1.14
+    },
+    "parts": [
+     "G-breadth-with"
+    ],
+    "display_name": "Generated: Morning New-High Short (SPY down) \u2014 WB1: breadth on the trade's side (long: >= 0.5; short: <= 0.5)"
+   },
+   {
+    "id": "GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short-WB2",
+    "pid": "G-spy_fo-0.10",
+    "text": "tighten spy_fo < 0 -> -0.1 (0.10)",
+    "spec": {
+     "parent": "GEN-261019-08-NewHOD-Slope6ge0p03-DayRngVsPrevge1p5-AM-SPYdn-hold-short",
+     "gates": [
+      [
+       "spy_fo",
+       "<",
+       -0.1
+      ]
+     ]
+    },
+    "fit": {
+     "n": 12,
+     "days": 4,
+     "avg": 0.5209,
+     "total": 6.25,
+     "wo": -0.0859,
+     "worst": -1.37,
+     "win": 0.417,
+     "best_share": 1.14
+    },
+    "parts": [
+     "G-spy_fo-0.10"
+    ],
+    "display_name": "Generated: Morning New-High Short (SPY down) \u2014 WB2: tighten spy_fo < 0 -> -0.1 (0.10)"
+   }
+  ],
+  "name": "Generated: Morning New-High Short (SPY down)"
+ },
+ "ULT-13-st7-sharp-long": {
+  "role": "archive",
+  "fit_last": "2026-12-09",
+  "proven": false,
+  "parent_fit": {
+   "n": 61,
+   "days": 13,
+   "avg": -0.039,
+   "total": -2.38,
+   "wo": -0.0698,
+   "worst": -1.04,
+   "win": 0.377,
+   "best_share": null
+  },
+  "n_configs": 24,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "ULT-13-st7-sharp-long-WB1",
+    "pid": "G-breadth-with",
+    "text": "breadth on the trade's side (long: >= 0.5; short: <= 0.5)",
+    "spec": {
+     "parent": "ULT-13-st7-sharp-long",
+     "gates": [
+      [
+       "breadth",
+       ">=",
+       0.5
+      ]
+     ]
+    },
+    "fit": {
+     "n": 34,
+     "days": 8,
+     "avg": 0.0415,
+     "total": 1.41,
+     "wo": 0.0097,
+     "worst": -0.39,
+     "win": 0.5,
+     "best_share": 0.84
+    },
+    "parts": [
+     "G-breadth-with"
+    ],
+    "display_name": "RSI Collapse Buy, Down-Tape Guard \u2014 WB1: breadth on the trade's side (long: >= 0.5; short: <= 0.5)"
+   },
+   {
+    "id": "ULT-13-st7-sharp-long-WB2",
+    "pid": "G-spy-with",
+    "text": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "spec": {
+     "parent": "ULT-13-st7-sharp-long",
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 27,
+     "days": 9,
+     "avg": 0.0204,
+     "total": 0.55,
+     "wo": 0.0012,
+     "worst": -0.41,
+     "win": 0.444,
+     "best_share": 0.95
+    },
+    "parts": [
+     "G-spy-with"
+    ],
+    "display_name": "RSI Collapse Buy, Down-Tape Guard \u2014 WB2: SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)"
+   }
+  ],
+  "name": "RSI Collapse Buy, Down-Tape Guard"
+ },
+ "GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short": {
+  "role": "archive",
+  "fit_last": "2026-11-30",
+  "proven": false,
+  "parent_fit": {
+   "n": 43,
+   "days": 11,
+   "avg": -0.1835,
+   "total": -7.89,
+   "wo": -0.27,
+   "worst": -6.96,
+   "win": 0.419,
+   "best_share": null
+  },
+  "n_configs": 26,
+  "skipped_parts": [
+   "G-rsi2-10%",
+   "G-rsi2-20%"
+  ],
+  "copies": [
+   {
+    "id": "GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short-WB1",
+    "pid": "G-notmon",
+    "text": "no Monday entries",
+    "spec": {
+     "parent": "GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short",
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "fit": {
+     "n": 31,
+     "days": 10,
+     "avg": -0.0299,
+     "total": -0.93,
+     "wo": -0.1371,
+     "worst": -2.01,
+     "win": 0.548,
+     "best_share": null
+    },
+    "parts": [
+     "G-notmon"
+    ],
+    "display_name": "Generated: Open First-Dip Short (extended) \u2014 WB1: no Monday entries"
+   },
+   {
+    "id": "GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short-WB2",
+    "pid": "G-sma20_dist_pct-10%",
+    "text": "tighten sma20_dist_pct >= 0.59 -> 0.649 (10%)",
+    "spec": {
+     "parent": "GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short",
+     "gates": [
+      [
+       "sma20_dist_pct",
+       ">=",
+       0.649
+      ]
+     ]
+    },
+    "fit": {
+     "n": 38,
+     "days": 10,
+     "avg": -0.1547,
+     "total": -5.88,
+     "wo": -0.2512,
+     "worst": -6.96,
+     "win": 0.421,
+     "best_share": null
+    },
+    "parts": [
+     "G-sma20_dist_pct-10%"
+    ],
+    "display_name": "Generated: Open First-Dip Short (extended) \u2014 WB2: tighten sma20_dist_pct >= 0.59 -> 0.649 (10%)"
+   }
+  ],
+  "name": "Generated: Open First-Dip Short (extended)"
+ },
+ "ULT-05-withgap-cont-short": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-12-08",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "With-the-Gap Continuation, Short"
+ },
+ "L3-gap-slope-lowdist-FD-WB4": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-12-07",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "Gap-Down Bounce-off-Low Fade (all day) \u2014 WB4: bounce > 0.82 ATR, RSI5 \u2265 50, 75-min hold"
+ },
+ "GEN-261027-08-ORBfailDn-FromPCATRlem0p96-LUNCH-QQQltm0p6-hold-short": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-11-23",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "Generated: Lunch Failed-Breakdown Short"
+ },
+ "GEN-261029-04-Ret15mge0p54-RVolDayle0p59-VWAPcrossesle1-LUNCH-SPYgt0p25-hold-long": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-11-27",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "Generated: Lunch Quiet Breakout Buy (SPY up)"
+ }
+}
