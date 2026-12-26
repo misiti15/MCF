@@ -127,7 +127,9 @@ def test_dashboard_default_view():
     html = (ROOT / "docs/live/index.html").read_text()
     lb = html[html.index("// Setup leaderboard (owner 2026-10-12)."):]
     lb = lb[:lb.index("</script>")]
-    assert '"../live/expected.json' in lb and 'rank: "mcf"' in lb and "function label(r)" in lb
+    # owner 2026-12-26 (LEAN1): First 20 / session (C20) is the default again; the MCF rank is the "Power" button
+    assert '"../live/expected.json' in lb and 'rank: "c20"' in lb and "function label(r)" in lb
+    assert 'data-v="mcf"' in html and "Power <small>(MCF rank: live + backtest for shorts)</small>" in html
     for k in ("standout", "steady", "fading", "oneday", "early", "losing"):
         assert f"{k}: [" in lb, k
     assert 'const CORE = new Set(["rank", "name", "sessions_traded", "trades", "t_day", "total_r", "avg_r", "exbest_r", "exbest2_r", "flag"]);' in lb
@@ -208,7 +210,10 @@ def test_dashboard_simple_view_default():
     html = (ROOT / "docs/live/index.html").read_text()
     lb = html[html.index("// Setup leaderboard (owner 2026-10-12)."):]
     lb = lb[:lb.index("</script>")]
-    assert 'let VIEW = "simple";' in lb and "function drawSimple()" in lb and "EX && EX.simple" in lb
-    assert 'id="lb-view"' in html and 'id="lb-simple"' in html and 'data-v="table"' in html
+    # owner 2026-12-26 (LEAN1): the table (First 20 / session) by default; Simple groups is one of the coloured view buttons
+    assert 'let VIEW = "table";' in lb and "function drawSimple()" in lb and "EX && EX.simple" in lb
+    assert 'id="lb-view"' in html and 'id="lb-simple"' in html
+    for v in ("c20", "all", "mcf", "simple"):
+        assert f'data-v="{v}"' in html, v
     assert "#lb-card.simple .lb-full { display: none !important; }" in html
     assert "avg R w/o best day" in lb and "Day t" in lb and "Educational only — not financial advice." in lb
