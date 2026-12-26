@@ -88,3 +88,11 @@ Window: 17 sessions, 12-02..12-24, Testing A-H and the Setup Generator, Graveyar
 
 ## Files
 PREREG.md, AMENDMENTS.md, build/, t1_classes .. t4_coded, verify_*, skeptic/, lead_checks/, charts/ (2 PNG), PROPOSALS.md.
+
+## Summary for the coordinating session (also here in case the message does not arrive)
+- **A11 = PASS.** 18 of 1,564 no-signal setup-days (1.15%) hid a trigger, none unexplained. A1 stands.
+- **Side finding:** 6.3% of trigger moments (1,554 of 24,739) were never evaluated, mostly because the poll after a 5-minute close comes 2-3 minutes later.
+- **PROPOSALS (nothing applied):** ask the owner about testing a late look at a finished bar, in Session replay only (close to rule 26); partnership filter drops GS and
+  10 others tagged `ptp_with_exception`; TXSE is not on the exchange list; report-only counters.
+- **Topics:** A11 done, A49-A54 added.
+- **Commits:** 1c681d8e (claim), a60d4cea (pre-registration), 671d205c (results), 6e483e1a (topics).
