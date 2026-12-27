@@ -24,8 +24,8 @@ Rules:
 | Term | What it is | Where |
 |---|---|---|
 | **Avg R ex-market** (BETA1) | Per setup: the intercept of a fit of trade R on SPY's move over each trade's holding window. One number per setup. | `mcf/analytics/market_beta.py`, dashboard column |
-| **Market-adjusted R** | Per lot: R after costs minus side x beta x SPY's move over the lot's own holding window, in R (beta known before the session, default 1.0). Lots can then be pooled by day, side, family or account. A measurement, not a hedge and not a promotion rule. | `mcf/analytics/madj.py`, research/kestrel/fable_review_1226 |
-| **Sessions needed** | Sessions until an average edge of X R per lot reaches a day-clustered t of 2, from the spread of the per-day mean R (`sessions_needed`); its mirror `detectable_edge` is the honest error bar of a record. | `mcf/analytics/madj.py` |
+| **Market-adjusted R** | Per lot: R after costs minus side x beta x SPY's move over the lot's own holding window, in R (beta known before the session: per-symbol fit on prior sessions only, shrunk to a prior = signed leverage for known leveraged / inverse ETFs such as TQQQ +3 / SQQQ −3, else 1.0; corrected 12-27). Lots can then be pooled by day, side, family or account. A measurement, not a hedge and not a promotion rule. | `mcf/analytics/madj.py`, research/kestrel/fable_review_1226 |
+| **Sessions needed** | Sessions until a true edge of X R per lot (per-day mean, sessions weighted equally) is seen at a two-sided 5% day-clustered test with 80% power (multiplier 1.96 + 0.84 = 2.80), from the sd of the per-day mean R (`sessions_needed`); its mirror `detectable_edge` is the honest error bar of a record. Corrected 12-27: the first version used t = 2, a ~50% chance, so its counts were about half. | `mcf/analytics/madj.py` |
 
 Reading `trades.meta`: use `mcf.research.meta.entry_meta` (decision-time fields) and `exit_tokens` (appended at the exit,
 outcome information). Never parse it with a cut at one suffix: rows with `;touch_fill` then fail and "missing" means
