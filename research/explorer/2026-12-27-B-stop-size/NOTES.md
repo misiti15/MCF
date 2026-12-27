@@ -105,3 +105,8 @@ STOPLAB (+0.003 to +0.006R once size is removed), SIZESTOP (+0.0015R of price), 
 - **Not covered:** filtered setups, setups with their own targets or trails, real quote fills, dead tickers. April 2025 is in neither period.
 
 Files: PREREG.md, PROPOSALS.md, code/ (stops, score, pool_fires, test_b17; an = analysis, sk = skeptics), results/, charts/. The bars were scratch and are deleted.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B17 is done: FAIL. No owner decisions, no testing-admission candidates, no setup changes.
+- PROPOSALS.md has one method note, one rule 31 deviation to record and one backlog line (record only).
+- New topics B65 to B68 are in TOPICS.md. Commits: plan e4fee5d2, counts 6f43b587, frozen empty survivor list b93052a5, results and topics decd87cf.
