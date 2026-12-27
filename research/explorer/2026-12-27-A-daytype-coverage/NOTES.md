@@ -60,3 +60,10 @@ B1 would also be missed from 23% of other start dates (overlapping, so context o
 
 ## Files
 PREREG.md, AMENDMENTS.md, PROPOSALS.md, build/ (SPY tags), t1_coverage (coverage.csv), t2_stretch (stretch.csv), t3_matters, t4_correct, verify_t1..t4, skeptic/, charts/.
+
+## Summary for the coordinating session
+- **A15 = FAIL.** 128 of 194 setups (66%) made at least half of their verdict trades within 5 sessions: few trading days and a few very busy ones, not a special stretch. The bar (10%) was nearly unreachable.
+- **Whether the kind of day matters: could not tell** (p 0.92, 53 sessions). Re-weighting records to a normal mix of days did not improve forecasts.
+- 59 of the 68 setups with enough data on 12-24 are thin on at least one measure: a count, not a quality claim.
+- **PROPOSALS: none.** **Topics:** A15 done; A68-A73 added.
+- **Commits:** 67a7503a (claim), 33c562be (amendments, before scores), bc96e7b3 (results), 6f5ae177 (topics).
