@@ -76,3 +76,8 @@ Sampled quotes on 30 shock and 30 calm days (half a spread per side, mean, bp; u
 - No Live results are used, so no Live rule change affects these figures.
 
 Files: PREREG.md, PROPOSALS.md, code/ (lib, s0-s2, score, stats; sk1-sk3 = skeptics, an1 = description), results/ (fit.csv, frozen.json, hold.csv, hold_all.csv, april.csv), charts/. The bars were scratch and are deleted; s0 to s2 rebuild them.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B18 is done: FAIL. No owner decisions, no testing-admission candidates, no setup changes.
+- PROPOSALS.md has one method note (stock spreads at 10:00 look about twice our cost line, on calm days too) and one backlog line (record only).
+- New topics B69 to B72 are in TOPICS.md. Commits: plan 442f96dc, pick frozen 26d3bc71, check opened d2bc9ff2, results e01211dd.
