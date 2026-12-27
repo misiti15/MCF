@@ -21,6 +21,6 @@ for c, (sd, t) in enumerate((("same_side", "Same side (both long or both short)"
         else:
             a.set_xlabel("Overlap in the 2-year screen (pairs: main / ARENA)", color=mut, fontsize=9); a.yaxis.set_major_formatter(lambda v, p: f"{v:.0%}")
 ax[0, 0].legend(frameon=False, loc="upper left", fontsize=9, labelcolor=ink)
-fig.suptitle("Older setups: the more two overlap in the screen, the more they repeat Live. It climbs steadily, with no proven step at 60%", x=.02, ha="left", fontsize=14, color=ink, weight="bold")
+fig.suptitle("The more two setups overlap in the screen, the more they repeat Live, with no proven step at 60%", x=.02, ha="left", fontsize=13, color=ink, weight="bold")
 fig.text(.02, .012, "Older setups only. Dots: average; lines: 95% range (wider of resampling setups or days). Live = paper trades after costs. Educational only — not financial advice.", fontsize=8.5, color=mut)
 fig.tight_layout(rect=(0, .03, 1, .96)); fig.savefig(h + "/../charts/t2_rule60.png", dpi=130)
