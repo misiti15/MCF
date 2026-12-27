@@ -105,4 +105,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - Run 116 (12-25 UTC / Thu local): ROT-B8 OK (half day 12-24 not decisive). ACCEL-LATESTART: 12-17/18 first polls 09:53-54 -> 09:50 bar lost; asked to exclude those as active days for 09:50-bar setups. ACCEL-K12/LEDGER, FASTVAL (weight 0), INV-CLOSE fine.
 - Run 116b (12-25 01:57 UTC): late-start ask CLOSED: days counted but no exit depended on them (min 17 with both dropped); definition gap logged as housekeeping by parent.
 - Run 117 (12-26 UTC / Fri 12-25 local, holiday): quiet; holiday storage commit = storage.json timestamp only; card asof 12-24, SPY ok. No weekly check target (no Friday review on the holiday). No post.
+- Run 118 (12-27 UTC / Sat local, weekly check): #344 madj.py: beta 1.0 default wrong for 3x/inverse ETFs; t=2 = ~50% power (ask 2.8); edge per-lot vs day-mean units. No callers yet.
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
