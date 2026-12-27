@@ -87,3 +87,10 @@ Live = paper trades, LR8 costs in, Graveyard left out, 10-06..12-24. Screen = 2-
 ## Files
 PREREG.md, AMENDMENTS.md, PROPOSALS.md, build/, t1_predict, t2_rule60, t3_stocks, verify_t1..t3, skeptic/, charts/ (3 PNG).
 build/ needs the bar packs from the GitHub releases (get_packs.py uses gen_pool_1222/code/fetch_packs.py), then frames.py, signals.py, features.py; paths point to this session's scratch folder.
+
+## Summary for the coordinating session (send_message was refused in this run)
+- **A14 = FAIL.** Rules plus 2-year-screen trades scored 0.33 at forecasting which older setups' Live results move together; "same side or not" scored 0.32. New setups: could not tell.
+- **Useful, described only:** screen overlap spots near-copies and ranks which pairs share stocks Live. The Generator's 60% line is workable; no case for moving it.
+- **PROPOSALS: none.** Nothing for the owner to decide.
+- **Topics:** A14 done; A63-A67 added.
+- **Commits:** 13e51faa (pre-registration), 7d52b2e2 (results), d13a9d93 (chart title).
