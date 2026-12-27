@@ -78,7 +78,7 @@ Bought, before costs. n = all events (on 791 days in MAIN, 378 in RECENT); days 
 
 Files: PREREG.md, PROPOSALS.md, code/ (panel, score; sk1-sk3 = skeptics, an1 = structure), results/ (main.csv, recent.csv, verdicts.csv = all 112 cells plus placebo, survivors.json = the frozen list), charts/. The bars were scratch and are deleted; B12's fetch.py plus this folder's factor.py and panel.py rebuild them.
 
-## Handoff to the coordinating session
+## Handoff to the coordinating session (the message could not be delivered from this run)
 - B16 is done: FAIL. No owner decisions, no testing-admission candidates, no setup changes.
 - PROPOSALS.md has one method note, one housekeeping check (exits inside trading halts) and one backlog line (record only).
-- New topics are in TOPICS.md. Commits: plan ac140c08, counts 5f828e9b, frozen survivors 7989d437, recent period opened b2fb0df5.
+- New topics are in TOPICS.md. Commits: plan ac140c08, counts 5f828e9b, frozen survivors 7989d437, recent period opened b2fb0df5, results eb69015d, topics 05d41e50.
