@@ -23,9 +23,9 @@ def tests(o, c, e, m, delay=0):
     r["S1"] = ls(since("11:00"), "11:00", False); r["S2"] = ls((e.gap - e.beta * e.gapm).to_numpy(), "10:00", True); r["S3"] = ls((e.prev - e.beta * e.prevm).to_numpy(), "10:00", True)
     r["S4"] = ls(e.braw.to_numpy(), "10:00", True); x = ls(since("15:00"), "15:00", False); r["S5"] = (-x[0], -x[2], -x[1], x[3], -x[5], -x[4]); r = {k: tuple(v) + (np.nan,) * (6 - len(v)) for k, v in r.items()}
     return r
-def days(which):
+def days(which, part=None):
     s = lib.sample(); s["per"] = lib.period(s.date); s = s[s.per == {"fit": "FIT", "hold": "HOLD", "apr": "APR25"}[which]].set_index("date"); E = pd.read_parquet(D + "/elig.parquet"); R = []
-    for f in sorted(glob.glob(D + "/bars/*.npz")):
+    for f in sorted(glob.glob(D + "/bars/*.npz"))[slice(None) if part is None else slice(part, None, 3)]:
         z = np.load(f); d = z["day"]
         if not np.isin(d, s.index).any(): continue
         X, sy = z["x"], z["sym"]
@@ -35,4 +35,10 @@ def days(which):
             j = [i for i, a in enumerate(n) if a not in ("SPY", "QQQ") and a in e.index]; ee = e.loc[n[j]].assign(gapm=e.loc["SPY", "gap"]); rg = np.abs(y[j, 0, 0] / ee.rc.to_numpy() - 1); g = (np.abs(ee.gap.to_numpy()) <= rg + .05); j = np.array(j)[g]; ee = ee[g]
             for dl in (0, 1):
                 for t, v in tests(o[j], c[j], ee, (o[mi], c[mi]), dl).items(): R.append((q, s.use[q], s.ep[q], t, dl, *[1e4 * u for u in v[:3]], v[3], 1e4 * v[4], 1e4 * v[5], len(j), 1e4 * (o[mi[0], OUT] / o[mi[0], {"I1": 3, "I2": 9, "I3": 35, "S1": 9, "S2": 3, "S3": 3, "S4": 3, "S5": 33}[t] + dl] - 1)))
-    r = pd.DataFrame(R, columns="date use ep test delay bp long short cost long_etb short_etb n spy".split()); r.to_csv(f"{HERE}/results/days_{which}.csv", index=False, float_format="%.3f"); return r
+    r = pd.DataFrame(R, columns="date use ep test delay bp long short cost long_etb short_etb n spy".split())
+    if part is not None: return r
+    r.to_csv(f"{HERE}/results/days_{which}.csv", index=False, float_format="%.3f"); return r
+def par(which):
+    from multiprocessing import Pool
+    with Pool(3) as p: r = pd.concat(p.starmap(days, [(which, i) for i in range(3)])).sort_values(["date", "delay", "test"])
+    r.to_csv(f"{HERE}/results/days_{which}.csv", index=False, float_format="%.3f"); return r
