@@ -52,6 +52,9 @@ git commit -m "Weekly Session replay refresh <last session>"   # reporting only;
 - Engine robustness (2026-12-17): one runner process per (account, session) — an out-of-memory kill loses only that
   pair; the broker's flatten waits run on the replay clock; a module whose fast-path mask raises falls back to the real
   code; a failed session leaves `error.json` and is retried next run (listed in `coverage.errors`).
+- Half days (13:00 close, e.g. 2026-11-27, 2026-12-24; 2026-12-26 fix): the simulated broker clock and the poll schedule follow
+  the exchange calendar (mcf.execution.market_calendar, offline), so the replay flattens at 12:55 like live; a half-day pack
+  is complete when fetched after 13:05 ET.
 - A session pack fetched before 16:05 ET of its own session holds only part of the day: the job leaves that session out
   and names it (2026-12-02 and 2026-12-15 were such packs when this job was first run).
 

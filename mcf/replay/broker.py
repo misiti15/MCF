@@ -284,7 +284,12 @@ class SimTradingClient:
     def get_clock(self):
         self.advance()
         now = self.clock.now
-        o, c = now.normalize() + pd.Timedelta(hours=9, minutes=30), now.normalize() + pd.Timedelta(hours=16)
+        # the exchange calendar's close (LR1: 13:00 on a half day such as 2026-11-27 / 2026-12-24), offline - never a
+        # calendar call from a replay; a fixed 16:00 here made the runner flatten half days at 15:55 on stale bars
+        from mcf.execution.market_calendar import close_minutes
+
+        cm = close_minutes(now.date(), use_http=False)
+        o, c = now.normalize() + pd.Timedelta(hours=9, minutes=30), now.normalize() + pd.Timedelta(minutes=cm)
         is_open = o <= now < c
         nxt = o if now < o else o + pd.Timedelta(days=1)
         return NS(is_open=is_open, timestamp=now.tz_convert("UTC").to_pydatetime(),

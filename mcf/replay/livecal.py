@@ -298,7 +298,13 @@ class Calibrator:
     def _install_polls(self, r, feed, clock):
         polls = self.polls
         times = np.array([p[0].value for p in polls], dtype=np.int64)
-        flat = pd.Timestamp(f"{self.day} {r.flatten}", tz=NY) if hasattr(r, "flatten") else None
+        day = self.day
+
+        def flat_t():
+            # read at each sleep, not once at install: the runner re-derives r.flatten from the broker clock at its
+            # first poll (LR1: 12:55 on a 13:00 half day); a value frozen at install (15:55) jumped the half-day clock
+            # past the last bar and the flatten found no bars to fill on (2026-12-24 / 11-27)
+            return pd.Timestamp(f"{day} {r.flatten}", tz=NY) if hasattr(r, "flatten") else None
         open_t = pd.Timestamp(f"{self.day} 09:30:00", tz=NY)
         orig_sleep = r._sleep
         state = {"i": None}
@@ -306,6 +312,7 @@ class Calibrator:
 
         def sleep(s):
             now = clock.now
+            flat = flat_t()
             tgt = now + pd.Timedelta(seconds=float(s))
             if open_t <= tgt and (flat is None or now < flat):
                 j = int(np.searchsorted(times, now.value, side="right"))
