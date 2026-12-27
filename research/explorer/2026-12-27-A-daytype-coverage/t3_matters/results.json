@@ -1,0 +1,305 @@
+{
+ "label": "Live (paper), LR8 costs in, 2026-10-06..12-24",
+ "configs_here": {
+  "planned": 3,
+  "added": 2,
+  "further_added_14": 1,
+  "shared_added_13": 1,
+  "prereg_sensitivities_not_counted": 2,
+  "further_added_15_positive_control": 1
+ },
+ "doubles": {
+  "trades_before": 47822,
+  "doubles_removed": 55,
+  "trades_after": 47767,
+  "r_missing": 0
+ },
+ "B3_met": false,
+ "nine_tag_alone": false,
+ "checks_met": {
+  "check: dividend-adjusted tags [added, config 13]": false,
+  "check: without half days": false,
+  "check: without the 10-30 clock cluster": false
+ },
+ "power": {
+  "one_side": {
+   "shuffle_only": 0.255,
+   "both": 0.291
+  },
+  "independent_sides": {
+   "shuffle_only": 0.177,
+   "both": 0.198
+  },
+  "own_mean": {
+   "median": 0.9148282629456626,
+   "p10": 0.8265831153265103,
+   "p90": 0.9464536201585686
+  }
+ },
+ "tests": {
+  "1 nine tags (decides B3)": {
+   "kinds": 9,
+   "kinds_seen_once": 0,
+   "S": 0.07647619837142405,
+   "S_expected_by_luck": 0.1533504804092175,
+   "adjusted_share": -0.09079823499451069,
+   "p_shuffle": 0.9185081491850815,
+   "p_shift": 0.8867924528301887,
+   "p_larger": 0.9185081491850815,
+   "adjusted_long": -0.09093452525356951,
+   "adjusted_short": -0.09071455959069852,
+   "side_share_of_total_variance_long": 0.3805327954094489,
+   "long_short_correlation": -0.7382372940185629,
+   "session_sd_R": {
+    "long": 0.21339443762038615,
+    "short": 0.27226775395743447
+   },
+   "N": 53,
+   "series_long": 124,
+   "series_short": 125,
+   "sessions_dropped": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09"
+   ],
+   "median_series_per_session": [
+    39.0,
+    44.0
+   ]
+  },
+  "2 gap only": {
+   "kinds": 3,
+   "kinds_seen_once": 0,
+   "S": 0.008852540484188997,
+   "S_expected_by_luck": 0.03804422449955288,
+   "adjusted_share": -0.030346180935581186,
+   "p_shuffle": 0.8774122587741225,
+   "p_shift": 0.8867924528301887,
+   "p_larger": 0.8867924528301887,
+   "adjusted_long": -0.03679257729995126,
+   "adjusted_short": -0.026387737146155346,
+   "side_share_of_total_variance_long": 0.3805327954094489,
+   "long_short_correlation": -0.7382372940185629,
+   "session_sd_R": {
+    "long": 0.21339443762038615,
+    "short": 0.27226775395743447
+   },
+   "N": 53,
+   "series_long": 124,
+   "series_short": 125,
+   "sessions_dropped": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09"
+   ],
+   "median_series_per_session": [
+    39.0,
+    44.0
+   ]
+  },
+  "3 early move only": {
+   "kinds": 3,
+   "kinds_seen_once": 0,
+   "S": 0.02024411764722531,
+   "S_expected_by_luck": 0.038196393432574485,
+   "adjusted_share": -0.018665219866890428,
+   "p_shuffle": 0.6442355764423557,
+   "p_shift": 0.660377358490566,
+   "p_larger": 0.660377358490566,
+   "adjusted_long": -0.024290413566710925,
+   "adjusted_short": -0.015208703473869269,
+   "side_share_of_total_variance_long": 0.3805327954094489,
+   "long_short_correlation": -0.7382372940185629,
+   "session_sd_R": {
+    "long": 0.21339443762038615,
+    "short": 0.27226775395743447
+   },
+   "N": 53,
+   "series_long": 124,
+   "series_short": 125,
+   "sessions_dropped": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09"
+   ],
+   "median_series_per_session": [
+    39.0,
+    44.0
+   ]
+  },
+  "4 [added] own mean split at 12-02": {
+   "kinds": 9,
+   "kinds_seen_once": 0,
+   "S": 0.07065129067436812,
+   "S_expected_by_luck": 0.153397336578255,
+   "adjusted_share": -0.09773893879502948,
+   "p_shuffle": 0.941005899410059,
+   "p_shift": 0.9056603773584906,
+   "p_larger": 0.941005899410059,
+   "adjusted_long": -0.09777720702240683,
+   "adjusted_short": -0.09771505563726825,
+   "side_share_of_total_variance_long": 0.3843493823302293,
+   "long_short_correlation": -0.739512399071401,
+   "session_sd_R": {
+    "long": 0.20938688629850677,
+    "short": 0.2650046806701963
+   },
+   "N": 53,
+   "series_long": 124,
+   "series_short": 125,
+   "sessions_dropped": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09"
+   ],
+   "median_series_per_session": [
+    39.0,
+    44.0
+   ]
+  },
+  "5b [added, config 14] series with 20+ traded days": {
+   "kinds": 9,
+   "kinds_seen_once": 0,
+   "S": 0.08084379751232085,
+   "S_expected_by_luck": 0.1556023740003175,
+   "adjusted_share": -0.08853480183520172,
+   "p_shuffle": 0.9036096390360964,
+   "p_shift": 0.9038461538461539,
+   "p_larger": 0.9038461538461539,
+   "adjusted_long": -0.055890507606800116,
+   "adjusted_short": -0.11001043948778202,
+   "side_share_of_total_variance_long": 0.3970166858412597,
+   "long_short_correlation": -0.7505651767013778,
+   "session_sd_R": {
+    "long": 0.24629814306291348,
+    "short": 0.3035354396199217
+   },
+   "N": 52,
+   "series_long": 45,
+   "series_short": 57,
+   "sessions_dropped": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-12-24"
+   ],
+   "median_series_per_session": [
+    22.5,
+    30.5
+   ]
+  },
+  "check: dividend-adjusted tags [added, config 13]": {
+   "kinds": 9,
+   "kinds_seen_once": 0,
+   "S": 0.11675134782380582,
+   "S_expected_by_luck": 0.15334785415435118,
+   "adjusted_share": -0.04322496140843323,
+   "p_shuffle": 0.6933306669333067,
+   "p_shift": 0.7358490566037735,
+   "p_larger": 0.7358490566037735,
+   "adjusted_long": -0.0673934702326925,
+   "adjusted_short": -0.028384363676403106,
+   "side_share_of_total_variance_long": 0.3805327954094489,
+   "long_short_correlation": -0.7382372940185629,
+   "session_sd_R": {
+    "long": 0.21339443762038615,
+    "short": 0.27226775395743447
+   },
+   "N": 53,
+   "series_long": 124,
+   "series_short": 125,
+   "sessions_dropped": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09"
+   ],
+   "median_series_per_session": [
+    39.0,
+    44.0
+   ]
+  },
+  "check: without half days": {
+   "kinds": 9,
+   "kinds_seen_once": 0,
+   "S": 0.06900698631771163,
+   "S_expected_by_luck": 0.15975596732944108,
+   "adjusted_share": -0.1080031246676049,
+   "p_shuffle": 0.9537046295370463,
+   "p_shift": 0.9411764705882353,
+   "p_larger": 0.9537046295370463,
+   "adjusted_long": -0.10181418998688094,
+   "adjusted_short": -0.11200559017714587,
+   "side_share_of_total_variance_long": 0.39261818630962025,
+   "long_short_correlation": -0.7486109380073078,
+   "session_sd_R": {
+    "long": 0.21747115371769482,
+    "short": 0.27048758989762167
+   },
+   "N": 51,
+   "series_long": 123,
+   "series_short": 125,
+   "sessions_dropped": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09"
+   ],
+   "median_series_per_session": [
+    40.0,
+    45.0
+   ]
+  },
+  "check: without the 10-30 clock cluster": {
+   "kinds": 9,
+   "kinds_seen_once": 0,
+   "S": 0.07442296635230682,
+   "S_expected_by_luck": 0.17785754304043788,
+   "adjusted_share": -0.12581101463930186,
+   "p_shuffle": 0.9687031296870313,
+   "p_shift": 0.9565217391304348,
+   "p_larger": 0.9687031296870313,
+   "adjusted_long": -0.10738485503089289,
+   "adjusted_short": -0.13844271381701978,
+   "side_share_of_total_variance_long": 0.4063495482144257,
+   "long_short_correlation": -0.6099394973209019,
+   "session_sd_R": {
+    "long": 0.22155185627783255,
+    "short": 0.26778787183419667
+   },
+   "N": 46,
+   "series_long": 107,
+   "series_short": 99,
+   "sessions_dropped": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-26"
+   ],
+   "median_series_per_session": [
+    33.0,
+    31.5
+   ]
+  }
+ },
+ "cannot_run": {
+  "5 [added] series with 30+ traded days": "cannot run: 8 long and 17 short series, so no session has 10 on both sides (amendment 11); 5b used instead, picked on counts before any result"
+ },
+ "recount_S": 0.07647619767401817,
+ "positive_control_hindsight": {
+  "adjusted_share": 0.29469259553452193,
+  "p_larger": 0.018867924528301886
+ }
+}
