@@ -58,3 +58,23 @@ def test_fill_weight_and_spread_model():
                                for a in np.r_[np.full(60, 1e9), np.full(60, 1e7)]], "lmed": None})
     m = livecal.fit_spread_model(rows)
     assert "unknown" in m and m["unknown"][1] < 0                # wider spreads for thinner names
+
+
+def test_poll_schedule_follows_the_half_day_flatten():
+    """The runner re-derives r.flatten at its first poll (LR1: 12:55 on a 13:00 half day); after the last live poll the
+    replay clock must jump to THAT flatten time, not to the 15:55 seen when the schedule was installed (2026-12-24)."""
+    from datetime import time
+    from types import SimpleNamespace
+
+    from mcf.replay.broker import SimClock
+
+    d = "2026-12-24"
+    cal = livecal.Calibrator({"polls": False}, "none", d)
+    cal.polls = ((pd.Timestamp(f"{d} 12:50:20", tz=NY), 4.0, {}),)
+    slept = []
+    r = SimpleNamespace(flatten=time(15, 55), _sleep=slept.append, health={"polls": 0})
+    clock = SimClock(pd.Timestamp(f"{d} 12:50:30", tz=NY))
+    cal._install_polls(r, SimpleNamespace(fetch=lambda now: {}), clock)
+    r.flatten = time(12, 55)                                     # set by the runner's first poll
+    r._sleep(30)
+    assert clock.now == pd.Timestamp(f"{d} 12:55", tz=NY) and not slept

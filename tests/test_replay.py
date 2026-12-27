@@ -172,3 +172,19 @@ def test_lots_held_to_the_flatten_are_reconciled(tmp_path):
     sub = res["signals"][res["signals"].status == "submitted"]
     assert len(sub) >= 4 and len(res["trades"]) == len(sub)
     assert set(res["trades"].exit_reason) == {"flatten"}
+
+
+def test_sim_clock_uses_the_calendar_close_on_a_half_day():
+    """LR1: the simulated broker clock closes at 13:00 on a half day (2026-12-24), so the runner flattens at 12:55."""
+    d = "2026-12-24"
+    idx = pd.date_range(pd.Timestamp(f"{d} 09:30", tz=NY), periods=210, freq="1min")
+    b = pd.DataFrame({"open": 10.0, "high": 10.05, "low": 9.95, "close": 10.0, "volume": 1e5}, index=idx)
+    clock = SimClock(pd.Timestamp(f"{d} 12:30:03", tz=NY))
+    c = SimTradingClient(clock, SimMarket(d, {"XYZ": b}), {"slippage_bps": 1.0}, "costs", "through")
+    k = c.get_clock()
+    assert k.is_open and pd.Timestamp(k.next_close).tz_convert(NY).strftime("%H:%M") == "13:00"
+    clock.sleep(60 * 31)
+    assert not c.get_clock().is_open
+    k2 = SimTradingClient(SimClock(pd.Timestamp(f"{DAY} 12:30:03", tz=NY)), SimMarket(DAY, {"XYZ": b}),
+                          {"slippage_bps": 1.0}, "costs", "through").get_clock()
+    assert pd.Timestamp(k2.next_close).tz_convert(NY).strftime("%H:%M") == "16:00"

@@ -6,7 +6,7 @@ What it does, in order (research/replay_weekly/RUN.md has the exact steps):
   1. setups   = the leaderboard's own list: docs/live/assignments.json `accounts` (every enabled setup per account; the
                 Graveyard only with --graveyard). New setups and new accounts are picked up automatically.
   2. sessions = every session from --start (default 2026-11-17, the first session after the last calibration) to the
-                latest COMPLETED session with a full session pack. A pack fetched before 16:05 ET of its own session is
+                latest COMPLETED session with a full session pack. A pack fetched before 16:05 ET (13:05 on a half day) is
                 partial (it holds only the morning) and is left out, with its name in the coverage block.
   3. replay   = `python -m mcf.replay run --as-live --universe live --live-cal research/replay_cal/params_v2.json` per
                 account: each account's setups exactly as it traded that session (its frozen setups snapshot and its
@@ -77,7 +77,9 @@ def pack_complete(d: date) -> tuple[bool, str]:
         return True, ""
     t = pd.Timestamp(fa)
     t = t.tz_convert(NY) if t.tzinfo else t.tz_localize(NY)
-    close = pd.Timestamp(f"{d} 16:05", tz=NY)
+    from mcf.execution.market_calendar import close_minutes
+
+    close = pd.Timestamp(str(d), tz=NY) + timedelta(minutes=close_minutes(d, use_http=False) + 5)   # 13:05 half day
     if t < close:
         return False, f"partial pack (fetched {t:%Y-%m-%d %H:%M} ET, before the close)"
     return True, ""

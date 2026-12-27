@@ -39,6 +39,9 @@ def test_partial_pack_is_skipped(tmp_path, monkeypatch):
     assert not ok and "partial" in why
     assert m.pack_complete(date(2026, 12, 16)) == (True, "")
     assert m.pack_complete(date(2026, 12, 14))[0] is False          # no pack
+    # half day (13:00 close): a pack fetched after 13:05 is complete
+    m.store.write_pack(df, tmp_path / "1min-2026-12-24.parquet", {"fetched_at": "2026-12-24 14:10:00-05:00"})
+    assert m.pack_complete(date(2026, 12, 24)) == (True, "")
 
 
 def test_stats_wo_best():
