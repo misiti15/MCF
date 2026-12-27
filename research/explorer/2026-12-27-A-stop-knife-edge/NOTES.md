@@ -81,3 +81,6 @@ n/a = the total is negative. Setups have 5 to 17 traded days each in this window
 
 ## Files
 PREREG.md, AMENDMENTS.md, build, critic, t1_census .. t5_decisions, verify_*, skeptic, charts/, PROPOSALS.md. Re-running needs the state branches (journals and poll logs).
+
+## Hand-off status
+The summary for the coordinating session was **not delivered**: `send_message` was not available and the peer message was blocked by the permission check. This page and PROPOSALS.md hold everything it would have said. No owner decision is needed.
