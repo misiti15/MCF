@@ -1,0 +1,16 @@
+"""Verifier extras 2: thrust condition from own breadth, floors/exits equality, regression permutation, gate split without the PODs, gen seats on all 15 days. Educational only — not financial advice."""
+import json, io, contextlib, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
+src = open("score.py").read().rsplit("json.dump(R", 1)[0]; exec(src)
+O = {"note": "Educational only — not financial advice"}; D17 = sorted(SS.date.unique()); T1 = {}; T2 = {}
+for d in D17:
+    b = pd.read_parquet(f"{S}five/{d}.parquet").sort_values(["symbol", "ts"]); b["ts"] = b.ts.dt.tz_convert("America/New_York"); b["symbol"] = b.symbol.astype(str); b["pv"] = (b.high + b.low + b.close) / 3 * b.volume; cs = b.groupby("symbol")[["pv", "volume"]].cumsum(); b["vw"] = cs.pv / cs.volume; b["up"] = (b.close > b.vw).astype(float); z = b.groupby("ts").up.mean().to_frame("br"); q = b[b.symbol == "SPY"].set_index("ts"); z["spy"] = 100 * (q.close / q.open.iloc[0] - 1); e = z.index + pd.Timedelta(minutes=5); z["tod"] = e.hour * 100 + e.minute; z = z[z.tod >= 950]
+    lo = z.br.shift(1).rolling(9, min_periods=1).min(); w = z.tod.between(1015, 1400); T1[d] = [int(((lo <= .3) & (z.br >= .7) & w).sum()), round(float((z.br - lo)[w].max()), 2)]; lo6 = z.br.shift(1).rolling(6, min_periods=1).min(); T2[d] = int(((lo6 <= .3) & (z.br >= .6) & z.tod.between(1000, 1400)).sum())
+O["thrust01_bars_and_biggest_rise"] = T1; O["thrust02_breadth_bars"] = T2
+J2 = {(a, d): json.load(open(f"{S}live/{a}/setups/{d}.json")) for a in ACC for d in D17}; O["same_universe"] = sum(J2[a, d]["universe"] == J2["gen", d]["universe"] for a, d in J2); O["same_exits"] = sum(J2[a, d].get("exits") == J2["gen", d].get("exits") for a, d in J2); O["lab_live"] = {a: sorted({json.dumps({k: v for k, v in (J2[a, d].get("live") or {}).items() if k.startswith("lab_")}) for d in D17}) for a in ACC}
+def coef(x, seat, cs):
+    Z = np.column_stack([np.ones(len(x)), pd.get_dummies(x[cs].astype(str)).to_numpy(float)]); Q, r_ = np.linalg.qr(Z[:, :]); U_, s_, _ = np.linalg.svd(Z, full_matrices=False); U_ = U_[:, s_ > 1e-8]; y = x.sd.to_numpy(float); y = y - U_ @ (U_.T @ y); g_ = seat - U_ @ (U_.T @ seat); return 100 * (g_ @ y) / (g_ @ g_)
+x = m[~m.pod].reset_index(drop=True); u = pd.factorize(x.setup + x.G.astype(str))[0]; lab = pd.Series(x.G.to_numpy()).groupby(u).first().to_numpy(float); r = np.random.default_rng(8); c0_ = coef(x, x.G.to_numpy(float), ["cx", "win", "side"]); dr = np.array([coef(x, r.permutation(lab)[u], ["cx", "win", "side"]) for _ in range(3000)]); O["regression_seat_permutation_no_pod"] = [r2(c0_), round(float((abs(dr) >= abs(c0_)).mean()), 4)]
+z = m[~m.pod]; O["gate_no_pod"] = {q: [int(y.gate.sum()), len(y), int((y.td & y.gate).sum())] for q, y in (("G", z[z.G]), ("O", z[~z.G]))}
+n = m.groupby(["G", "setup"]).size(); O["setup_units_with_15_days_and_their_day_share"] = {str(k): [int((v == 15).sum()), len(v), r2(v[v == 15].sum() / v.sum())] for k, v in n.groupby(level=0)}
+t3 = rd("t3/stats_primary_*.parquet"); t3 = t3[t3.date <= "2026-12-22"]; t3["on"] = (t3.n_market.fillna(0) == 0) | (t3.bars_gate_on > 0); gd = t3.groupby("setup").on.mean(); O["median_gate_days"] = [r2(gd[m.setup[m.G].unique()].median()), r2(gd[m.setup[~m.G].unique()].median())]
+json.dump(O, open("extra2.json", "w"), indent=1, default=str); print(json.dumps(O, default=str))

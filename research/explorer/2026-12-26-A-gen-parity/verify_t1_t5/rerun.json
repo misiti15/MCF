@@ -1,0 +1,140 @@
+{
+ "note": "Educational only \u2014 not financial advice",
+ "checks": {
+  "ok": 214,
+  "setup daily loss limit (open)": 124,
+  "opposite side held": 3,
+  "price below minimum": 1
+ },
+ "before": {
+  "name": "gen",
+  "halt": 20,
+  "risk": {
+   "latch_counts_open": false,
+   "latch_counts_open_accounts": [
+    "primary",
+    "testing",
+    "testing2",
+    "explore1",
+    "livelab",
+    "testingd",
+    "testinge",
+    "testingf"
+   ],
+   "latch_open_r": null,
+   "scaled_halt": {
+    "enabled": false,
+    "accounts": [
+     "primary",
+     "testing",
+     "testing2",
+     "explore1",
+     "livelab",
+     "testingd",
+     "testinge",
+     "testingf"
+    ],
+    "k": 4,
+    "floor_per_setup": 2.5,
+    "cap_per_setup": 8,
+    "sigma_r": null,
+    "n_setups": null
+   },
+   "shock_v": {
+    "enabled": true,
+    "accounts": [
+     "primary",
+     "testing",
+     "testing2",
+     "explore1",
+     "livelab",
+     "testingd",
+     "testinge",
+     "testingf",
+     "gen"
+    ],
+    "v1_min": 2,
+    "v1_floor_r": 16,
+    "v1_frac_x": 0.5,
+    "v2_min": 10,
+    "v2_floor_r": 24,
+    "v2_frac_x": 0.75,
+    "confirm_polls": 2
+   },
+   "netbeta_shadow": {
+    "enabled": false,
+    "accounts": [
+     "primary",
+     "testing",
+     "testing2"
+    ],
+    "budget_r_per_pct": 8,
+    "betas_path": null
+   }
+  }
+ },
+ "start": {
+  "name": "testinge",
+  "fixed": null,
+  "latch_open": true,
+  "scaled": {
+   "enabled": true,
+   "k": 4.0,
+   "sigma_r": null,
+   "n_setups": 31,
+   "x_r": 77.5,
+   "x_source": "fixed: floor x N"
+  },
+  "limit": 2.0,
+  "shock": {
+   "enabled": true,
+   "fired": null,
+   "last": null,
+   "skipped_samples": 0
+  },
+  "halted": false,
+  "stopped": [],
+  "open_hits": {}
+ },
+ "end": {
+  "name": "testinge",
+  "fixed": null,
+  "latch_open": true,
+  "scaled": {
+   "enabled": true,
+   "k": 4.0,
+   "sigma_r": null,
+   "n_setups": 31,
+   "x_r": 77.5,
+   "x_source": "fixed: floor x N"
+  },
+  "limit": 2.0,
+  "shock": {
+   "enabled": true,
+   "fired": null,
+   "last": {
+    "at": "2026-12-10 15:54:14-05:00",
+    "r": -29.626,
+    "drop_v1": 0.0,
+    "drop_v2": 0.247,
+    "thr_v1": 16.0,
+    "thr_v2": 24.0,
+    "streak": 0
+   },
+   "skipped_samples": 0
+  },
+  "halted": false,
+  "stopped": [
+   "GEN-261021-02",
+   "GEN-261125-08",
+   "GEN-261125-09",
+   "GEN-261202-02"
+  ],
+  "open_hits": {
+   "GEN-261021-02": -6.938,
+   "GEN-261125-08": -3.8,
+   "GEN-261125-09": -2.947,
+   "GEN-261202-02": -3.473
+  }
+ }
+}

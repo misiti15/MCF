@@ -1,0 +1,19 @@
+difference,where,gen,testing_A_H,period,"class: a row can exist or not, b status/trade only, c nothing",reasoning (Educational only — not financial advice)
+max_daily_loss_r (fixed account halt),config/account_gen.yaml:33; account_primary.yaml:16; risk.py:227-230,20R,"20R on 12-02, null from 12-03",12-03..12-24,b,risk.check is called from _enter (runner.py:1833) after the trigger; the refusal is logged at 1844
+latch_counts_open (open R in the -2R setup latch),default.yaml:947 list; account overlays; safety.py latch_open_on,off (value and list),"off 12-02, on from 12-03",12-03..12-24,b,"same place, reason 'setup daily loss limit (open)'"
+scaled_halt 2.5R x N,default.yaml:951 list; safety.py ScaledHalt,off (value and list),"off 12-02, on from 12-03",12-03..12-24,b,risk.py:231; reason 'scaled loss limit'
+shock_v v1/v2_frac_x,account_*.yaml shock_v,0.5 / 0.75,0 / 0 from 12-03,12-03..12-24,c,scaled halt is off in gen so X is None and the floors 16R / 24R apply in both
+live.lab_refire,config/account_gen.yaml:47; setups.py:662,false,absent (= false),12-02..12-24,c,default is False and every GEN block sets refire: false itself
+setup_order / rotation.priority,live.setup_order; rotation.py apply_priority; setups.py:714,own names,own names,all,b,"scan order only decides who gets a symbol first; the loser is journaled (twin, opposite side, lot cap)"
+shadow_setups_from (rare lane),account_testing2.yaml:86,absent,Testing A only,all,c (row); a in theory via slower scans of Testing A,"separate journal run, extra scan time after live decisions"
+close_adopted_at_open,account_gen.yaml:28,2026-11-17,absent,all,c,"dated, inert in the window"
+close_unowned_once SOXX,default/account_testing 12-02,absent,Testing G on 12-02,12-02,b,"SOXX blocked in Testing G as position mismatch: 1 skipped row, still journaled"
+strategies_exclusive,account_gen.yaml:22; config.py:42,true,true except Testing H (absent),all,c,enabled seats equal the frozen file in 153/153 first jobs
+account_name / lists,"default.yaml:18,864,889,963",listed,listed,all,c,"gen is in cost-R stops, arena_rotation, arena_priority and shock_v lists; not in 947 and 951 (above); 973 (net-beta shadow) is off everywhere"
+baseline twin (BASE1),default.yaml:802; shadow.py baseline_strategies,none,"Testing H only, disabled",all,c,journal-only
+"order prefix, order keys, state branch, concurrency group",trade.yml:61-76,"mcg-, own keys, mcf-data-gen",own values,all,"c (own broker account: can change status, not the trigger)","used after the trigger, for orders, restore and publishing"
+data key,trade.yml:73-74,"shared key, SIP","shared key, SIP; D/E/F own keys if variable MCF_DEF_OWN_DATA_KEYS is 'true'",all,a in theory (failed or late fetch); value of the variable not readable,fetch errors are in fetch_errors below
+number of setups scanned / runner speed,runner.py _step loop,24-33 setups,13-25 setups,all,a,UNLISTED IN CONFIG: a slower scan means fewer polls and lost 5-minute buckets; measured by B3 / item 11
+shared priors cache after hand-over,"trade.yml:142,153; session.py:123",second job restored one account's priors,same,12-02..12-23 (144/144 second jobs),"a, but tiny and the same file for all","watchlist size changed at hand-over on 12-03, 12-04, 12-17, 12-18 by at most 2 names; it changed for gen on 12-04, 12-17, 12-18"
+own universe / earnings file,session.py prep; earnings.py,built by the account in the morning,same rule,all,"a, tiny","at most 3 names differ; 4 names pinned in gen (DIA, IWM, QQQ, SPY), no pinned name missing in 153/153 account-days"
+"kill flag, watchdog, late-start, session-guard",kill.py; watchdog.py; late_start.py:40; session_guard.py:27,listed,listed,all,"a if fired (kill returns before signals, runner.py:1366)","no kill switch line in 351 job logs, no account-specific branch"

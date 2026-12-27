@@ -1,0 +1,1444 @@
+{
+ "note": "Educational only — not financial advice",
+ "source": "Session replay (A12 rig, cached mode); Live = journals of A1's tables",
+ "runs": {
+  "gen 2026-12-08": {
+   "GEN": {
+    "seats": 33,
+    "live_rows": 210,
+    "own_rows": 210,
+    "live_trades": 84,
+    "own_trades": 84,
+    "live_signal_seats": 12,
+    "own_signal_seats": 12,
+    "seats_same_status_as_live": 33,
+    "status_differs_from_live": [],
+    "pairs_live": 210,
+    "pairs_own": 210,
+    "pairs_both": 210,
+    "live_by_class": {
+     "submitted": 84,
+     "spread": 58,
+     "cost filter": 41,
+     "shortable": 19,
+     "opposite": 3,
+     "latch": 3,
+     "other: size < # share after liquidity cap": 1,
+     "other: price below minimum": 1
+    },
+    "own_by_class": {
+     "submitted": 84,
+     "spread": 58,
+     "cost filter": 41,
+     "shortable": 19,
+     "opposite": 3,
+     "latch": 3,
+     "other: size < # share after liquidity cap": 1,
+     "other: price below minimum": 1
+    },
+    "swap": {
+     "other_rows": 210,
+     "other_trades": 84,
+     "other_signal_seats": 12,
+     "seats_status_differs": [],
+     "pairs_other": 210,
+     "pairs_one_arm_only": 0,
+     "pairs_either": 210,
+     "pairs_only_own": [],
+     "pairs_only_other": [],
+     "rows_both": 210,
+     "rows_one_arm_only": 0,
+     "rows_status_or_reason_differs": 0,
+     "generated_one_arm_only": 0,
+     "generated_either": 222,
+     "changes": {},
+     "other_by_class": {
+      "submitted": 84,
+      "spread": 58,
+      "cost filter": 41,
+      "shortable": 19,
+      "opposite": 3,
+      "latch": 3,
+      "other: size < # share after liquidity cap": 1,
+      "other: price below minimum": 1
+     }
+    }
+   },
+   "settings_own": {
+    "account_name": "gen",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": false,
+    "fixed_halt_r": 20,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": false,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 33,
+     "x_r": 264.0,
+     "x_source": "sigma missing: cap x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 33,
+    "watchlist": 5036,
+    "blocks_that_differed": null
+   },
+   "end_own": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-08 15:54:16-05:00",
+      "r": 32.383,
+      "drop_v1": 0.0,
+      "drop_v2": 1.425,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_own": {
+    "session_s": 780.2,
+    "total_s": 1194.7,
+    "max_mb": 2893,
+    "polls": 253,
+    "live_polls": 253,
+    "config_commit": "698fdb8961",
+    "missing_modules": [],
+    "hash_seed": "0"
+   },
+   "settings_other": {
+    "account_name": "testinge",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": true,
+    "fixed_halt_r": null,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 33,
+     "x_r": 82.5,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 33,
+    "watchlist": 5036,
+    "blocks_that_differed": [
+     "account",
+     "risk",
+     "live"
+    ]
+   },
+   "end_other": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short",
+     "GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-08 15:54:16-05:00",
+      "r": 32.383,
+      "drop_v1": 0.0,
+      "drop_v2": 1.425,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_other": {
+    "session_s": 804.7,
+    "total_s": 822.3,
+    "max_mb": 1945,
+    "polls": 253,
+    "live_polls": 253,
+    "config_commit": "698fdb8961",
+    "missing_modules": [],
+    "hash_seed": "0"
+   }
+  },
+  "gen 2026-12-10": {
+   "GEN": {
+    "seats": 31,
+    "live_rows": 536,
+    "own_rows": 536,
+    "live_trades": 55,
+    "own_trades": 55,
+    "live_signal_seats": 10,
+    "own_signal_seats": 10,
+    "seats_same_status_as_live": 31,
+    "status_differs_from_live": [],
+    "pairs_live": 536,
+    "pairs_own": 536,
+    "pairs_both": 536,
+    "live_by_class": {
+     "halt": 234,
+     "burst brake": 116,
+     "spread": 68,
+     "submitted": 55,
+     "cost filter": 37,
+     "shortable": 25,
+     "other: size < # share after liquidity cap": 1
+    },
+    "own_by_class": {
+     "halt": 234,
+     "burst brake": 116,
+     "spread": 68,
+     "submitted": 55,
+     "cost filter": 37,
+     "shortable": 25,
+     "other: size < # share after liquidity cap": 1
+    },
+    "swap": {
+     "other_rows": 536,
+     "other_trades": 111,
+     "other_signal_seats": 10,
+     "seats_status_differs": [],
+     "pairs_other": 536,
+     "pairs_one_arm_only": 0,
+     "pairs_either": 536,
+     "pairs_only_own": [],
+     "pairs_only_other": [],
+     "rows_both": 536,
+     "rows_one_arm_only": 0,
+     "rows_status_or_reason_differs": 307,
+     "generated_one_arm_only": 0,
+     "generated_either": 550,
+     "changes": {
+      "cost filter -> latch": 25,
+      "halt -> burst brake": 53,
+      "halt -> cost filter": 29,
+      "halt -> latch": 50,
+      "halt -> opposite": 3,
+      "halt -> other: size < # share after liquidity cap": 2,
+      "halt -> spread": 16,
+      "halt -> submitted": 81,
+      "spread -> latch": 23,
+      "submitted -> latch": 25
+     },
+     "other_by_class": {
+      "burst brake": 169,
+      "latch": 123,
+      "submitted": 111,
+      "spread": 61,
+      "cost filter": 41,
+      "shortable": 25,
+      "other: size < # share after liquidity cap": 3,
+      "opposite": 3
+     }
+    },
+    "kill_control": {
+     "rows_own": 536,
+     "rows_kill": 292,
+     "pairs_own": 536,
+     "pairs_kill": 292,
+     "signal_seats_own": 10,
+     "signal_seats_kill": 4,
+     "last_row": "2026-12-10T10:55:14-05:00"
+    }
+   },
+   "settings_own": {
+    "account_name": "gen",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": false,
+    "fixed_halt_r": 20,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": false,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 31,
+     "x_r": 248.0,
+     "x_source": "sigma missing: cap x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 31,
+    "watchlist": 5088,
+    "blocks_that_differed": null
+   },
+   "end_own": {
+    "halted": true,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": {
+      "at": "2026-12-10 10:04:19-05:00",
+      "r": -28.512,
+      "drop_v1": 0.234,
+      "drop_v2": 28.856,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 2,
+      "rule": "V2"
+     },
+     "last": {
+      "at": "2026-12-10 15:54:14-05:00",
+      "r": -49.766,
+      "drop_v1": 0.087,
+      "drop_v2": 0.195,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": [
+     {
+      "poll": "2026-12-10 10:03:00-05:00",
+      "reason": null,
+      "closed_r": -4.508829501508988,
+      "open_r": -23.76923098448534
+     }
+    ]
+   },
+   "rig_own": {
+    "session_s": 797.5,
+    "total_s": 1268.7,
+    "max_mb": 3070,
+    "polls": 283,
+    "live_polls": 283,
+    "config_commit": "15681d3491",
+    "missing_modules": [],
+    "hash_seed": "0"
+   },
+   "settings_other": {
+    "account_name": "testinge",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": true,
+    "fixed_halt_r": null,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 31,
+     "x_r": 77.5,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 31,
+    "watchlist": 5088,
+    "blocks_that_differed": [
+     "account",
+     "risk",
+     "live"
+    ]
+   },
+   "end_other": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long",
+     "GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short",
+     "GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short",
+     "GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long"
+    ],
+    "latch_open_hits": {
+     "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long": -6.938,
+     "GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short": -3.8,
+     "GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short": -2.947,
+     "GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long": -3.473
+    },
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-10 15:54:14-05:00",
+      "r": -28.898,
+      "drop_v1": 0.0,
+      "drop_v2": 0.282,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_other": {
+    "session_s": 760.3,
+    "total_s": 775.5,
+    "max_mb": 1886,
+    "polls": 283,
+    "live_polls": 283,
+    "config_commit": "15681d3491",
+    "missing_modules": [],
+    "hash_seed": "0"
+   },
+   "settings_kill": {
+    "account_name": "gen",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": false,
+    "fixed_halt_r": 20,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": false,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 31,
+     "x_r": 248.0,
+     "x_source": "sigma missing: cap x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 31,
+    "watchlist": 5088,
+    "blocks_that_differed": null
+   },
+   "end_kill": {
+    "halted": true,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": {
+      "at": "2026-12-10 10:04:19-05:00",
+      "r": -28.512,
+      "drop_v1": 0.234,
+      "drop_v2": 28.856,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 2,
+      "rule": "V2"
+     },
+     "last": {
+      "at": "2026-12-10 15:54:14-05:00",
+      "r": -49.766,
+      "drop_v1": 0.087,
+      "drop_v2": 0.195,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": {
+     "mode": "entries",
+     "at": "2026-12-10 11:00:12-05:00",
+     "by": "A13 control",
+     "scope": "gen"
+    },
+    "halted_at": [
+     {
+      "poll": "2026-12-10 10:03:00-05:00",
+      "reason": null,
+      "closed_r": -4.508829501508988,
+      "open_r": -23.76923098448534
+     }
+    ]
+   },
+   "rig_kill": {
+    "session_s": 247.0,
+    "total_s": 260.7,
+    "max_mb": 1242,
+    "polls": 283,
+    "live_polls": 283,
+    "config_commit": "15681d3491",
+    "missing_modules": [],
+    "hash_seed": "0"
+   }
+  },
+  "gen 2026-12-18": {
+   "GEN": {
+    "seats": 28,
+    "live_rows": 254,
+    "own_rows": 254,
+    "live_trades": 121,
+    "own_trades": 121,
+    "live_signal_seats": 13,
+    "own_signal_seats": 13,
+    "seats_same_status_as_live": 28,
+    "status_differs_from_live": [],
+    "pairs_live": 254,
+    "pairs_own": 254,
+    "pairs_both": 254,
+    "live_by_class": {
+     "submitted": 121,
+     "cost filter": 76,
+     "spread": 45,
+     "latch": 9,
+     "shortable": 2,
+     "other: size < # share after liquidity cap": 1
+    },
+    "own_by_class": {
+     "submitted": 121,
+     "cost filter": 76,
+     "spread": 45,
+     "latch": 9,
+     "shortable": 2,
+     "other: size < # share after liquidity cap": 1
+    },
+    "swap": {
+     "other_rows": 254,
+     "other_trades": 98,
+     "other_signal_seats": 13,
+     "seats_status_differs": [],
+     "pairs_other": 254,
+     "pairs_one_arm_only": 0,
+     "pairs_either": 254,
+     "pairs_only_own": [],
+     "pairs_only_other": [],
+     "rows_both": 254,
+     "rows_one_arm_only": 0,
+     "rows_status_or_reason_differs": 59,
+     "generated_one_arm_only": 0,
+     "generated_either": 270,
+     "changes": {
+      "cost filter -> latch": 19,
+      "latch -> latch": 4,
+      "spread -> latch": 13,
+      "submitted -> latch": 23
+     },
+     "other_by_class": {
+      "submitted": 98,
+      "latch": 64,
+      "cost filter": 57,
+      "spread": 32,
+      "shortable": 2,
+      "other: size < # share after liquidity cap": 1
+     }
+    }
+   },
+   "settings_own": {
+    "account_name": "gen",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": false,
+    "fixed_halt_r": 20,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": false,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 28,
+     "x_r": 224.0,
+     "x_source": "sigma missing: cap x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 28,
+    "watchlist": 5097,
+    "blocks_that_differed": null
+   },
+   "end_own": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long",
+     "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+     "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
+     "GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-18 15:54:11-05:00",
+      "r": 15.744,
+      "drop_v1": 1.315,
+      "drop_v2": 3.05,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_own": {
+    "session_s": 776.2,
+    "total_s": 1172.1,
+    "max_mb": 4304,
+    "polls": 278,
+    "live_polls": 278,
+    "config_commit": "04fe3a34f7",
+    "missing_modules": [],
+    "hash_seed": "0"
+   },
+   "settings_other": {
+    "account_name": "testinge",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": true,
+    "fixed_halt_r": null,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 28,
+     "x_r": 70.0,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 28,
+    "watchlist": 5097,
+    "blocks_that_differed": [
+     "account",
+     "risk",
+     "live"
+    ]
+   },
+   "end_other": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long",
+     "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long",
+     "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long",
+     "GEN-261204-05-ORBfailUp-VWAPxUp-SMA20slopelem0p081-MID-SPYgt0p25-hold-long"
+    ],
+    "latch_open_hits": {
+     "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long": -2.045,
+     "GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long": -2.152
+    },
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-18 15:54:11-05:00",
+      "r": 20.421,
+      "drop_v1": 0.928,
+      "drop_v2": 1.027,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_other": {
+    "session_s": 822.0,
+    "total_s": 836.0,
+    "max_mb": 1872,
+    "polls": 278,
+    "live_polls": 278,
+    "config_commit": "04fe3a34f7",
+    "missing_modules": [],
+    "hash_seed": "0"
+   }
+  },
+  "gen 2026-12-22": {
+   "GEN": {
+    "seats": 27,
+    "live_rows": 73,
+    "own_rows": 73,
+    "live_trades": 29,
+    "own_trades": 29,
+    "live_signal_seats": 7,
+    "own_signal_seats": 7,
+    "seats_same_status_as_live": 27,
+    "status_differs_from_live": [],
+    "pairs_live": 73,
+    "pairs_own": 73,
+    "pairs_both": 73,
+    "live_by_class": {
+     "submitted": 29,
+     "spread": 18,
+     "cost filter": 12,
+     "shortable": 11,
+     "opposite": 2,
+     "other: price below minimum": 1
+    },
+    "own_by_class": {
+     "submitted": 29,
+     "spread": 18,
+     "cost filter": 12,
+     "shortable": 11,
+     "opposite": 2,
+     "other: price below minimum": 1
+    },
+    "swap": {
+     "other_rows": 73,
+     "other_trades": 29,
+     "other_signal_seats": 7,
+     "seats_status_differs": [],
+     "pairs_other": 73,
+     "pairs_one_arm_only": 0,
+     "pairs_either": 73,
+     "pairs_only_own": [],
+     "pairs_only_other": [],
+     "rows_both": 73,
+     "rows_one_arm_only": 0,
+     "rows_status_or_reason_differs": 0,
+     "generated_one_arm_only": 0,
+     "generated_either": 76,
+     "changes": {},
+     "other_by_class": {
+      "submitted": 29,
+      "spread": 18,
+      "cost filter": 12,
+      "shortable": 11,
+      "opposite": 2,
+      "other: price below minimum": 1
+     }
+    }
+   },
+   "settings_own": {
+    "account_name": "gen",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": false,
+    "fixed_halt_r": 20,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": false,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 27,
+     "x_r": 216.0,
+     "x_source": "sigma missing: cap x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 27,
+    "watchlist": 5156,
+    "blocks_that_differed": null
+   },
+   "end_own": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short",
+     "GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-22 15:54:14-05:00",
+      "r": -8.515,
+      "drop_v1": 0.044,
+      "drop_v2": 0.328,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_own": {
+    "session_s": 864.8,
+    "total_s": 1236.9,
+    "max_mb": 2980,
+    "polls": 316,
+    "live_polls": 316,
+    "config_commit": "ca52bd0852",
+    "missing_modules": [],
+    "hash_seed": "0"
+   },
+   "settings_other": {
+    "account_name": "testinge",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": true,
+    "fixed_halt_r": null,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 27,
+     "x_r": 67.5,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 27,
+    "watchlist": 5156,
+    "blocks_that_differed": [
+     "account",
+     "risk",
+     "live"
+    ]
+   },
+   "end_other": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short",
+     "GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long"
+    ],
+    "latch_open_hits": {
+     "GEN-261204-02-VWAPxUp-FromPCATRlem0p96-LAM-BRopgt0p5-holdtr-long": -3.03
+    },
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-22 15:54:14-05:00",
+      "r": -8.515,
+      "drop_v1": 0.044,
+      "drop_v2": 0.328,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_other": {
+    "session_s": 780.6,
+    "total_s": 796.2,
+    "max_mb": 1864,
+    "polls": 316,
+    "live_polls": 316,
+    "config_commit": "ca52bd0852",
+    "missing_modules": [],
+    "hash_seed": "0"
+   }
+  },
+  "testinge 2026-12-08": {
+   "GEN": {
+    "seats": 17,
+    "live_rows": 115,
+    "own_rows": 115,
+    "live_trades": 54,
+    "own_trades": 54,
+    "live_signal_seats": 6,
+    "own_signal_seats": 6,
+    "seats_same_status_as_live": 17,
+    "status_differs_from_live": [],
+    "pairs_live": 115,
+    "pairs_own": 115,
+    "pairs_both": 115,
+    "live_by_class": {
+     "submitted": 54,
+     "spread": 26,
+     "cost filter": 18,
+     "shortable": 15,
+     "other: size < # share after liquidity cap": 2
+    },
+    "own_by_class": {
+     "submitted": 54,
+     "spread": 26,
+     "cost filter": 18,
+     "shortable": 15,
+     "other: size < # share after liquidity cap": 2
+    },
+    "swap": {
+     "other_rows": 115,
+     "other_trades": 54,
+     "other_signal_seats": 6,
+     "seats_status_differs": [],
+     "pairs_other": 115,
+     "pairs_one_arm_only": 0,
+     "pairs_either": 115,
+     "pairs_only_own": [],
+     "pairs_only_other": [],
+     "rows_both": 115,
+     "rows_one_arm_only": 0,
+     "rows_status_or_reason_differs": 0,
+     "generated_one_arm_only": 0,
+     "generated_either": 117,
+     "changes": {},
+     "other_by_class": {
+      "submitted": 54,
+      "spread": 26,
+      "cost filter": 18,
+      "shortable": 15,
+      "other: size < # share after liquidity cap": 2
+     }
+    }
+   },
+   "not GEN": {
+    "seats": 8,
+    "live_rows": 21,
+    "own_rows": 21,
+    "live_trades": 13,
+    "own_trades": 13,
+    "live_signal_seats": 4,
+    "own_signal_seats": 4,
+    "seats_same_status_as_live": 8,
+    "status_differs_from_live": [],
+    "pairs_live": 20,
+    "pairs_own": 20,
+    "pairs_both": 20,
+    "live_by_class": {
+     "submitted": 13,
+     "shortable": 4,
+     "spread": 3,
+     "cost filter": 1
+    },
+    "own_by_class": {
+     "submitted": 13,
+     "shortable": 4,
+     "spread": 3,
+     "cost filter": 1
+    },
+    "swap": {
+     "other_rows": 21,
+     "other_trades": 13,
+     "other_signal_seats": 4,
+     "seats_status_differs": [],
+     "pairs_other": 20,
+     "pairs_one_arm_only": 0,
+     "pairs_either": 20,
+     "pairs_only_own": [],
+     "pairs_only_other": [],
+     "rows_both": 21,
+     "rows_one_arm_only": 0,
+     "rows_status_or_reason_differs": 0,
+     "generated_one_arm_only": 0,
+     "generated_either": 21,
+     "changes": {},
+     "other_by_class": {
+      "submitted": 13,
+      "shortable": 4,
+      "spread": 3,
+      "cost filter": 1
+     }
+    }
+   },
+   "settings_own": {
+    "account_name": "testinge",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": true,
+    "fixed_halt_r": null,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 25,
+     "x_r": 62.5,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 25,
+    "watchlist": 5036,
+    "blocks_that_differed": null
+   },
+   "end_own": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
+     "GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short",
+     "RW7-gapdn-bounce-early-short-FD-WB3"
+    ],
+    "latch_open_hits": {
+     "RW7-gapdn-bounce-early-short-FD-WB3": -2.853
+    },
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-08 15:54:18-05:00",
+      "r": -7.737,
+      "drop_v1": 0.637,
+      "drop_v2": 2.569,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_own": {
+    "session_s": 677.8,
+    "total_s": 794.8,
+    "max_mb": 1734,
+    "polls": 302,
+    "live_polls": 302,
+    "config_commit": "698fdb8961",
+    "missing_modules": [],
+    "hash_seed": "0"
+   },
+   "settings_other": {
+    "account_name": "gen",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": false,
+    "fixed_halt_r": 20,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": false,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 25,
+     "x_r": 200.0,
+     "x_source": "sigma missing: cap x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 25,
+    "watchlist": 5036,
+    "blocks_that_differed": [
+     "account",
+     "risk",
+     "live"
+    ]
+   },
+   "end_other": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short",
+     "GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short",
+     "RW7-gapdn-bounce-early-short-FD-WB3"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-08 15:54:18-05:00",
+      "r": -7.737,
+      "drop_v1": 0.637,
+      "drop_v2": 2.569,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_other": {
+    "session_s": 700.2,
+    "total_s": 713.8,
+    "max_mb": 1741,
+    "polls": 302,
+    "live_polls": 302,
+    "config_commit": "698fdb8961",
+    "missing_modules": [],
+    "hash_seed": "0"
+   }
+  },
+  "testinge 2026-12-22": {
+   "GEN": {
+    "seats": 17,
+    "live_rows": 43,
+    "own_rows": 43,
+    "live_trades": 19,
+    "own_trades": 19,
+    "live_signal_seats": 5,
+    "own_signal_seats": 5,
+    "seats_same_status_as_live": 17,
+    "status_differs_from_live": [],
+    "pairs_live": 43,
+    "pairs_own": 43,
+    "pairs_both": 43,
+    "live_by_class": {
+     "submitted": 19,
+     "spread": 12,
+     "cost filter": 11,
+     "other: price below minimum": 1
+    },
+    "own_by_class": {
+     "submitted": 19,
+     "spread": 12,
+     "cost filter": 11,
+     "other: price below minimum": 1
+    },
+    "swap": {
+     "other_rows": 43,
+     "other_trades": 19,
+     "other_signal_seats": 5,
+     "seats_status_differs": [],
+     "pairs_other": 43,
+     "pairs_one_arm_only": 0,
+     "pairs_either": 43,
+     "pairs_only_own": [],
+     "pairs_only_other": [],
+     "rows_both": 43,
+     "rows_one_arm_only": 0,
+     "rows_status_or_reason_differs": 0,
+     "generated_one_arm_only": 0,
+     "generated_either": 46,
+     "changes": {},
+     "other_by_class": {
+      "submitted": 19,
+      "spread": 12,
+      "cost filter": 11,
+      "other: price below minimum": 1
+     }
+    }
+   },
+   "not GEN": {
+    "seats": 5,
+    "live_rows": 1,
+    "own_rows": 1,
+    "live_trades": 1,
+    "own_trades": 1,
+    "live_signal_seats": 1,
+    "own_signal_seats": 1,
+    "seats_same_status_as_live": 5,
+    "status_differs_from_live": [],
+    "pairs_live": 1,
+    "pairs_own": 1,
+    "pairs_both": 1,
+    "live_by_class": {
+     "submitted": 1
+    },
+    "own_by_class": {
+     "submitted": 1
+    },
+    "swap": {
+     "other_rows": 1,
+     "other_trades": 1,
+     "other_signal_seats": 1,
+     "seats_status_differs": [],
+     "pairs_other": 1,
+     "pairs_one_arm_only": 0,
+     "pairs_either": 1,
+     "pairs_only_own": [],
+     "pairs_only_other": [],
+     "rows_both": 1,
+     "rows_one_arm_only": 0,
+     "rows_status_or_reason_differs": 0,
+     "generated_one_arm_only": 0,
+     "generated_either": 1,
+     "changes": {},
+     "other_by_class": {
+      "submitted": 1
+     }
+    }
+   },
+   "settings_own": {
+    "account_name": "testinge",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": true,
+    "fixed_halt_r": null,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 22,
+     "x_r": 55.0,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 22,
+    "watchlist": 5156,
+    "blocks_that_differed": null
+   },
+   "end_own": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-22 15:54:16-05:00",
+      "r": 1.224,
+      "drop_v1": 0.667,
+      "drop_v2": 0.915,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_own": {
+    "session_s": 739.9,
+    "total_s": 869.7,
+    "max_mb": 1748,
+    "polls": 323,
+    "live_polls": 323,
+    "config_commit": "ca52bd0852",
+    "missing_modules": [],
+    "hash_seed": "0"
+   },
+   "settings_other": {
+    "account_name": "gen",
+    "latch_closed_r": 2.0,
+    "latch_overrides": {},
+    "latch_counts_open": false,
+    "fixed_halt_r": 20,
+    "halt_counts_open": true,
+    "scaled_halt": {
+     "enabled": false,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 22,
+     "x_r": 176.0,
+     "x_source": "sigma missing: cap x N"
+    },
+    "shock_v": true,
+    "shock_thresholds_r": [
+     16.0,
+     24.0
+    ],
+    "cost_r_stops": true,
+    "refused": {},
+    "setup_order_n": 22,
+    "watchlist": 5156,
+    "blocks_that_differed": [
+     "account",
+     "risk",
+     "live"
+    ]
+   },
+   "end_other": {
+    "halted": false,
+    "halt_reason": null,
+    "setup_stopped": [
+     "GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long"
+    ],
+    "latch_open_hits": {},
+    "shock": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-22 15:54:16-05:00",
+      "r": 1.224,
+      "drop_v1": 0.667,
+      "drop_v2": 0.915,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "kill": null,
+    "halted_at": null
+   },
+   "rig_other": {
+    "session_s": 651.6,
+    "total_s": 664.6,
+    "max_mb": 1731,
+    "polls": 323,
+    "live_polls": 323,
+    "config_commit": "ca52bd0852",
+    "missing_modules": [],
+    "hash_seed": "0"
+   }
+  }
+ },
+ "totals_gen_seats": {
+  "seats": 153,
+  "seat_diff": 0,
+  "pair_one": 0,
+  "pair_any": 1231,
+  "sig_diff": 366,
+  "sig_any": 1231,
+  "row_one": 0,
+  "seat_diff_pct": 0.0,
+  "pairs_one_arm_only_pct": 0.0
+ },
+ "active_seats_gen": [
+  {
+   "account": "gen",
+   "date": "2026-12-08",
+   "own_act": 10,
+   "live_act": 10,
+   "oth_act": 10,
+   "only_own": 0,
+   "only_oth": 0,
+   "own_trades": 84,
+   "other_trades": 84,
+   "own_halt": 0,
+   "other_halt": 0,
+   "own_latch": 3,
+   "other_latch": 3
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-10",
+   "own_act": 1,
+   "live_act": 1,
+   "oth_act": 8,
+   "only_own": 0,
+   "only_oth": 7,
+   "own_trades": 55,
+   "other_trades": 111,
+   "own_halt": 234,
+   "other_halt": 0,
+   "own_latch": 0,
+   "other_latch": 123
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-18",
+   "own_act": 10,
+   "live_act": 10,
+   "oth_act": 10,
+   "only_own": 0,
+   "only_oth": 0,
+   "own_trades": 121,
+   "other_trades": 98,
+   "own_halt": 0,
+   "other_halt": 0,
+   "own_latch": 9,
+   "other_latch": 64
+  },
+  {
+   "account": "gen",
+   "date": "2026-12-22",
+   "own_act": 5,
+   "live_act": 5,
+   "oth_act": 5,
+   "only_own": 0,
+   "only_oth": 0,
+   "own_trades": 29,
+   "other_trades": 29,
+   "own_halt": 0,
+   "other_halt": 0,
+   "own_latch": 0,
+   "other_latch": 0
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-08",
+   "own_act": 5,
+   "live_act": 5,
+   "oth_act": 5,
+   "only_own": 0,
+   "only_oth": 0,
+   "own_trades": 54,
+   "other_trades": 54,
+   "own_halt": 0,
+   "other_halt": 0,
+   "own_latch": 0,
+   "other_latch": 0
+  },
+  {
+   "account": "testinge",
+   "date": "2026-12-22",
+   "own_act": 5,
+   "live_act": 5,
+   "oth_act": 5,
+   "only_own": 0,
+   "only_oth": 0,
+   "own_trades": 19,
+   "other_trades": 19,
+   "own_halt": 0,
+   "other_halt": 0,
+   "own_latch": 0,
+   "other_latch": 0
+  }
+ ],
+ "exercise": "rows whose status or reason differs, per pair: gen 12-08 0, 12-10 307, 12-18 59, 12-22 0; testinge 12-08 0, 12-22 0",
+ "how": {
+  "code": "31f8c704 in a throwaway clone, both arms; config of each day from git before 09:30 ET",
+  "warm_up": "full refetched packs for 12-02 and 12-15 (A12 used the cut ones)",
+  "swapped": "account, risk, gates, exits, rotation blocks, live (not setup_order), account_name; only account, risk and live really differed",
+  "rotation": "rotation blocks were identical in both configs, so that part of the swap does nothing",
+  "changed_rows columns": "_a = own settings, _b = other settings"
+ }
+}

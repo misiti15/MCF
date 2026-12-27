@@ -1,0 +1,363 @@
+{
+ "label": "Offline recompute; Educational only - not financial advice",
+ "rows_a11": 1512,
+ "rows_new": 1512,
+ "both": 1512,
+ "cls_match": [
+  1512,
+  1512
+ ],
+ "cls_raw_match": [
+  1512,
+  1512
+ ],
+ "column_equal": {
+  "module": 1512,
+  "gate_cols": 1512,
+  "gate_conds": 1512,
+  "bars": 1512,
+  "bars_gate_on": 1512,
+  "names": 1512,
+  "n_stock": 1512,
+  "stock_names": 1512,
+  "best_stock": 1512,
+  "best_all": 1512,
+  "n_market": 1512,
+  "n_hits": 1512,
+  "hit_names": 1512,
+  "unknown_names": 1512,
+  "unknown_hit_names": 1512,
+  "nan_open": 1512,
+  "never_fired": 1512,
+  "alive_not_proven": 1512,
+  "one_short": 1512
+ },
+ "class_diffs": [],
+ "counts_new": {
+  "0 WINDOW NEVER OPEN": 44,
+  "1 MISSED": 15,
+  "2 GATE OFF": 931,
+  "3 NEVER TOGETHER": 99,
+  "4 PATTERN ABSENT": 395,
+  "5 NOT TESTED": 28
+ },
+ "counts_a11": {
+  "0 WINDOW NEVER OPEN": 44,
+  "1 MISSED": 15,
+  "2 GATE OFF": 931,
+  "3 NEVER TOGETHER": 99,
+  "4 PATTERN ABSENT": 395,
+  "5 NOT TESTED": 28
+ },
+ "calib": {
+  "journal_rows": {
+   "a11": 20552,
+   "new": 20552
+  },
+  "all": {
+   "a11": {
+    "a": [
+     1303,
+     1303,
+     1.0
+    ],
+    "a_same_name": [
+     1303,
+     1303,
+     1.0
+    ],
+    "b": [
+     18616,
+     18677,
+     0.9967
+    ],
+    "c": [
+     285,
+     285,
+     1.0
+    ]
+   },
+   "new": {
+    "a": [
+     1303,
+     1303,
+     1.0
+    ],
+    "a_same_name": [
+     1303,
+     1303,
+     1.0
+    ],
+    "b": [
+     18616,
+     18677,
+     0.9967
+    ],
+    "c": [
+     285,
+     285,
+     1.0
+    ]
+   }
+  },
+  "same_bar": {
+   "a11": 0.9917,
+   "new": 0.9917
+  },
+  "unfound": {
+   "a11": {
+    "name not in the rebuilt tradable list": 52,
+    "trigger false in the rebuild": 9
+   },
+   "new": {
+    "name not in the rebuilt tradable list": 52,
+    "trigger false in the rebuild": 9
+   }
+  },
+  "reverse_names": {
+   "a11": 19682,
+   "new": 19682
+  },
+  "reverse_journaled": {
+   "a11": 18616,
+   "new": 18616
+  },
+  "reverse_missing": {
+   "a11": {
+    "no trade in the bucket's last minute, and no poll on the minute of the next bar": 808,
+    "before the first poll": 134,
+    "no poll on the bucket's last minute": 96,
+    "stop price unusable (GEOM S)": 21,
+    "decided, unexplained here": 6,
+    "name's bar late at the poll": 1
+   },
+   "new": {
+    "no trade in the bucket's last minute, and no poll on the minute of the next bar": 808,
+    "before the first poll": 134,
+    "no poll on the bucket's last minute": 96,
+    "stop price unusable (GEOM S)": 21,
+    "decided, unexplained here": 6,
+    "name's bar late at the poll": 1
+   }
+  }
+ },
+ "calib_leaves": [
+  227,
+  227
+ ],
+ "calib_leaf_diffs": {},
+ "hits_rows": {
+  "a11": 58112,
+  "new": 58112
+ },
+ "split_exact": [
+  2815,
+  2815
+ ],
+ "missed_days_equal": true,
+ "trace_rebuild": {
+  "unevaluated_of_emitted": {
+   "explore1": [
+    129,
+    2252
+   ],
+   "gen": [
+    175,
+    3774
+   ],
+   "livelab": [
+    144,
+    1896
+   ],
+   "primary": [
+    417,
+    5794
+   ],
+   "testing": [
+    126,
+    1806
+   ],
+   "testing2": [
+    273,
+    2756
+   ],
+   "testingd": [
+    96,
+    2099
+   ],
+   "testinge": [
+    86,
+    2137
+   ],
+   "testingf": [
+    108,
+    2225
+   ],
+   "ALL": [
+    1554,
+    24739
+   ]
+  },
+  "a11_table": {
+   "explore1": {
+    "moments": 2252,
+    "never_evaluated": 129,
+    "before_first_poll": 4,
+    "thin_name": 124,
+    "no_poll_on_last_minute": 0,
+    "bar_late_or_absent": 1,
+    "stale": 0,
+    "pct": 5.73
+   },
+   "gen": {
+    "moments": 3774,
+    "never_evaluated": 175,
+    "before_first_poll": 3,
+    "thin_name": 170,
+    "no_poll_on_last_minute": 2,
+    "bar_late_or_absent": 0,
+    "stale": 0,
+    "pct": 4.64
+   },
+   "livelab": {
+    "moments": 1896,
+    "never_evaluated": 144,
+    "before_first_poll": 99,
+    "thin_name": 45,
+    "no_poll_on_last_minute": 0,
+    "bar_late_or_absent": 0,
+    "stale": 0,
+    "pct": 7.59
+   },
+   "primary": {
+    "moments": 5794,
+    "never_evaluated": 417,
+    "before_first_poll": 43,
+    "thin_name": 373,
+    "no_poll_on_last_minute": 1,
+    "bar_late_or_absent": 0,
+    "stale": 0,
+    "pct": 7.2
+   },
+   "testing": {
+    "moments": 1806,
+    "never_evaluated": 126,
+    "before_first_poll": 19,
+    "thin_name": 107,
+    "no_poll_on_last_minute": 0,
+    "bar_late_or_absent": 0,
+    "stale": 0,
+    "pct": 6.98
+   },
+   "testing2": {
+    "moments": 2756,
+    "never_evaluated": 273,
+    "before_first_poll": 2,
+    "thin_name": 148,
+    "no_poll_on_last_minute": 123,
+    "bar_late_or_absent": 0,
+    "stale": 0,
+    "pct": 9.91
+   },
+   "testingd": {
+    "moments": 2099,
+    "never_evaluated": 96,
+    "before_first_poll": 5,
+    "thin_name": 91,
+    "no_poll_on_last_minute": 0,
+    "bar_late_or_absent": 0,
+    "stale": 0,
+    "pct": 4.57
+   },
+   "testinge": {
+    "moments": 2137,
+    "never_evaluated": 86,
+    "before_first_poll": 0,
+    "thin_name": 86,
+    "no_poll_on_last_minute": 0,
+    "bar_late_or_absent": 0,
+    "stale": 0,
+    "pct": 4.02
+   },
+   "testingf": {
+    "moments": 2225,
+    "never_evaluated": 108,
+    "before_first_poll": 8,
+    "thin_name": 100,
+    "no_poll_on_last_minute": 0,
+    "bar_late_or_absent": 0,
+    "stale": 0,
+    "pct": 4.85
+   },
+   "ALL": {
+    "moments": 24739,
+    "never_evaluated": 1554,
+    "before_first_poll": 183,
+    "thin_name": 1244,
+    "no_poll_on_last_minute": 126,
+    "bar_late_or_absent": 1,
+    "stale": 0,
+    "pct": 6.28
+   }
+  }
+ },
+ "universe_files": {
+  "account_days_differing_from_primary": 13,
+  "of": 136,
+  "max_names": 3,
+  "detail_not_in_primary_primary_only": {
+   "testing|2026-12-04": [
+    0,
+    1
+   ],
+   "testing|2026-12-18": [
+    1,
+    0
+   ],
+   "testing2|2026-12-03": [
+    1,
+    0
+   ],
+   "testing2|2026-12-04": [
+    0,
+    1
+   ],
+   "testing2|2026-12-17": [
+    3,
+    1
+   ],
+   "gen|2026-12-04": [
+    0,
+    1
+   ],
+   "gen|2026-12-17": [
+    2,
+    0
+   ],
+   "gen|2026-12-18": [
+    1,
+    0
+   ],
+   "explore1|2026-12-04": [
+    1,
+    1
+   ],
+   "explore1|2026-12-18": [
+    1,
+    0
+   ],
+   "testingd|2026-12-04": [
+    1,
+    1
+   ],
+   "testinge|2026-12-04": [
+    0,
+    1
+   ],
+   "testingf|2026-12-17": [
+    2,
+    0
+   ]
+  }
+ }
+}
