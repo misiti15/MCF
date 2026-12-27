@@ -16,7 +16,7 @@ and reporting only: no setup, exit, rule, config or ledger change, no orders, no
 6. MCF can already tell WHO will move (2 to 17 times better than chance). WHICH WAY is the open question, and the right one.
 7. One setup is worth watching: GEN-261019-10 (afternoon short) is positive before and after 12-02, with and without the market's help.
 8. No setup has a proven edge yet. That is still true. What is strong is the machine that will find one and keep it safe.
-9. Two new tools from this run make verdicts faster: a market-adjusted score (side-level answers in ~15-20 sessions, not ~120).
+9. Two new tools from this run make verdicts faster: a market-adjusted score (side-level answers in ~~about 15-20 sessions, not about 120~~ **~31-40 sessions, not ~230**, at 80% power; corrected 12-27, §8).
 10. A planted-winner test shows the promotion gate works: a real +0.20R setup is almost never thrown out (1-2%).
 
 **Source and basis for every number marked [S]:** Live (paper), closed lots of run 1 from the `mcf-data*` journals (tips of
@@ -126,12 +126,12 @@ expected by luck. They are listed because they are the best MCF has, and should 
 
 | Setup (account) | Window | Lots / days | Avg R | W/o best day | W/o top 2 days | Day t | Market-adjusted avg |
 |---|---|---|---|---|---|---|---|
-| GEN-261019-10 FlowShift PM short (F) | since ARENA | 119 / 10 | +0.132 | +0.041 | +0.008 | 0.63 | +0.082 (w/o top 2 +0.041) |
+| GEN-261019-10 FlowShift PM short (F) | since ARENA | 119 / 10 | +0.132 | +0.041 | +0.008 | 0.63 | ~~+0.082~~ +0.081 (w/o top 2 +0.041) |
 | same | whole record 10-19..12-22 | 282 / 27 | +0.077 | +0.038 | −0.002 | 0.26 | 11-17 on: +0.069 (193 lots) |
-| RW6-ns2-up3-short-FD (C, F) | since ARENA | 107 / 12 | +0.185 | +0.094 | +0.059 | −0.15 | +0.032 (w/o top 2 −0.013) |
+| RW6-ns2-up3-short-FD (C, F) | since ARENA | 107 / 12 | +0.185 | +0.094 | +0.059 | −0.15 | ~~+0.032~~ +0.033 (w/o top 2 −0.013) |
 | same | whole record | 341 / 44 | +0.085 | −0.035 | −0.087 | 0.41 | — |
 | GEN-261029-06 EMAdChg LATE short (D, then G) | whole record 10-29..12-22 | 445 / 19 | +0.081 | +0.035 | +0.014 | 1.17 | 11-17 on: −0.033 (310 lots) |
-| GEN-261020-09 EMAdChg MID long (Gen, then D) | since ARENA | 119 / 9 | +0.015 | −0.153 | −0.203 | 1.03 | **+0.143** (w/o top 2 +0.120, day t 2.16) |
+| GEN-261020-09 EMAdChg MID long (Gen, then D) | since ARENA | 119 / 9 | +0.015 | −0.153 | −0.203 | 1.03 | ~~+0.143 (w/o top 2 +0.120, day t 2.16)~~ **+0.138** (w/o top 2 +0.108, day t 2.10; 12-27) |
 
 - **GEN-261019-10** is the cleanest: positive before and after 12-02, positive with the market's help removed, and not
   carried by one day (best day 75% since ARENA, 54% on the whole record: still a `1 day` tag by the 50% rule).
@@ -147,19 +147,21 @@ expected by luck. They are listed because they are the best MCF has, and should 
 minus its side × beta × SPY's move over the lot's own holding minutes (beta from prior sessions only). Live, arena,
 since ARENA, 6,966 lots [S]:
 
+> **Corrected 12-27** (skeptic review of `mcf/analytics/madj.py`, PR #344; fix PR #345): (1) beta is now per symbol, point in time (prior sessions only), shrunk to a signed prior = the leverage of known leveraged / inverse ETFs (TQQQ +3, SQQQ −3, ...; 415 arena lots since ARENA are in such ETFs, 355 lots now carry a negative beta that the first run set to 0), else 1.0; (2) "sessions needed" is now sized for 80% power at a two-sided 5% test (1.96 + 0.84 = 2.80) instead of t = 2 (~50% power), so every count roughly doubles; (3) units checked: `edge` and the sd are both R per lot averaged within a session (per-day mean), so no conversion was needed (finding refuted; now stated in the code). Old numbers are struck, not deleted. Source: Live (paper), arena, 12-02..12-24, 17 sessions, 6,966 lots, LR8 after costs, same journals (tips 12-25/26) and packs; `out/madj_out_1227.txt`; old run `out/madj_out.txt` (unchanged).
+
 | | Raw avg R (day t) | Market-adjusted avg R (day t) | Sessions to see +0.05R per lot: raw → adjusted |
 |---|---|---|---|
-| Arena | −0.027 (−1.10) | −0.072 (−4.05) | 25 → **9** |
-| Shorts | +0.022 (−0.57) | −0.062 (−2.43) | 118 → **15** |
-| Longs | −0.074 (−1.72) | −0.082 (−2.58) | 122 → **20** |
+| Arena | −0.027 (−1.10) | ~~−0.072 (−4.05)~~ −0.069 (−3.95) | ~~25 → 9~~ **50 → 18** |
+| Shorts | +0.022 (−0.57) | ~~−0.062 (−2.43)~~ −0.061 (−2.38) | ~~118 → 15~~ **232 → 31** |
+| Longs | −0.074 (−1.72) | ~~−0.082 (−2.58)~~ −0.077 (−2.56) | ~~122 → 20~~ **239 → 40** |
 | Testing H | −0.059 (−1.72) | −0.055 (−1.74) | 63 → 35 |
 
 - The daily long-versus-short see-saw drops from −0.87 to −0.37, and a typical setup needs about a third fewer
-  sessions for a verdict (median 361 → 237 for +0.05R).
-- It also gives a straight answer the raw number hid: since ARENA the market's own move added about +0.045R per lot
-  (shorts +0.084: they were open while SPY fell on 12-09, 12-10, 12-14, 12-15). With that removed, stock picking is
-  −0.072R after costs, about −0.04R before. The market part has no day-level consistency (day t 0.2-0.3), so it is
-  luck of the tape so far, not timing skill. Not pleasant, but now it can be seen in 9 sessions instead of 25, and a
+  sessions for a verdict (median ~~361 → 237~~ **708 → 465** for +0.05R at 80% power).
+- It also gives a straight answer the raw number hid: since ARENA the market's own move added about ~~+0.045R~~ +0.042R per lot
+  (shorts ~~+0.084~~ +0.083: they were open while SPY fell on 12-09, 12-10, 12-14, 12-15). With that removed, stock picking is
+  ~~−0.072R~~ −0.069R after costs, about −0.04R before. The market part has no day-level consistency (day t 0.2-0.3), so it is
+  luck of the tape so far, not timing skill. Not pleasant, but now it can be seen in ~~9 sessions instead of 25~~ 18 sessions instead of 50 (80% power), and a
   new mechanism that really picks stocks will show up that much sooner.
 - MCF already has "Avg R ex-market" (BETA1, 11-03) per setup on the dashboard; this adds the per-lot version that can
   be pooled by day, side, family and account.

@@ -150,9 +150,9 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   0.24). (swarm1010; rule 33)
 - Running research configuration count passed ~80,700 by 12-06 (+66,000 GEN pool). (options_hold_1206; gen_pool_1222)
 - Market-adjusted R (lot R minus side × beta × SPY over the holding minutes; `mcf/analytics/madj.py`) is the faster
-  score: sessions to see +0.05R per lot fall 25 → 9 (arena), ~120 → 15-20 (one side), median setup 361 → 237; the
-  long/short daily link falls −0.87 → −0.37. On it the arena is −0.072R per lot (day t −4.05) since ARENA: the market
-  added +0.045R per lot by luck of the tape (its day t 0.2-0.3). Use it for every pooled verdict. (KQ-09,
+  score: sessions to see +0.05R per lot fall ~~25 → 9 (arena), ~120 → 15-20 (one side), median setup 361 → 237~~ 50 → 18 (arena), ~230 → 31-40 (one side), median setup 708 → 465 (80% power, per-symbol prior-session beta with leveraged / inverse ETF prior; corrected 12-27); the
+  long/short daily link falls −0.87 → −0.37. On it the arena is ~~−0.072R~~ −0.069R per lot (day t −3.95) since ARENA: the market
+  added ~~+0.045R~~ +0.042R per lot by luck of the tape (its day t 0.2-0.3). Use it for every pooled verdict. (KQ-09,
   fable_review_1226/out/madj_out.txt)
 - Positive control: with today's gates a true +0.20R setup passes path-to-live step 1 within 60 sessions 30-39% of
   the time (120: 51-66%) and is sent to the Graveyard first 1-2%; a +0.05R one is retired first 20-29%; a no-edge one
