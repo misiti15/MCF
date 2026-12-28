@@ -1,0 +1,89 @@
+Educational only - not financial advice. Builder log (descriptive counts; Live, LR8 after costs).
+journal primary   rows by run kind {'paper': 2348, 'shadow': 1752, 'whatif': 12929}  open run-1 lots 0  loaded 2348
+journal testing   rows by run kind {'paper': 5730, 'shadow': 2355, 'whatif': 10351}  open run-1 lots 0  loaded 5730
+journal testing2  rows by run kind {'paper': 7968, 'shadow': 3321, 'whatif': 9459}  open run-1 lots 0  loaded 7968
+journal gen       rows by run kind {'paper': 6036, 'shadow': 2810, 'whatif': 8484}  open run-1 lots 0  loaded 6036
+journal graveyard rows by run kind {'paper': 15991, 'shadow': 8943, 'whatif': 30430}  open run-1 lots 0  loaded 15991
+journal livelab   rows by run kind {'paper': 1594, 'shadow': 1690, 'whatif': 2730}  open run-1 lots 0  loaded 1594
+journal explore1  rows by run kind {'paper': 1764, 'shadow': 1971, 'whatif': 2834}  open run-1 lots 0  loaded 1764
+journal testingd  rows by run kind {'paper': 2047, 'shadow': 2360, 'whatif': 2567}  open run-1 lots 0  loaded 2047
+journal testinge  rows by run kind {'paper': 2172, 'shadow': 2467, 'whatif': 2596}  open run-1 lots 0  loaded 2172
+journal testingf  rows by run kind {'paper': 2193, 'shadow': 2283, 'whatif': 3812}  open run-1 lots 0  loaded 2193
+rows without a finite LR8 R dropped: 0
+lots.csv.gz rows 47843 bytes 1755294
+setup_day.csv rows 4525 bytes 1060113
+
+== RECONCILIATION (Live, LR8 after costs; descriptive)
+raw closed run-1 lots 47843  exact duplicates 21  counted once 47822  sessions 57  2026-10-06..2026-12-24
+arena (Testing A-H + Setup Generator) lots 31831  setups 306  sum R -4479.3  avg -0.1407  before costs -0.0953
+  before ARENA lots 24865  sessions 40  avg -0.1726  before costs -0.1235
+  since ARENA lots 6966  sessions 17  setups 200  sum R -188.8  avg -0.0271  before costs 0.0053
+    longs 3551 -264.5  shorts 3415 75.7
+graveyard lots 15991  setups 130  sum R -2158.8  avg -0.135  | since ARENA 3956 -401.1 -0.1014
+setups total 306  arena only 176  graveyard only 0  both pools 130
+families 61  family groups 19  | arena families 61  groups 19  | since ARENA arena families 40  groups 14
+setup side labels (setups): {'long': 155, 'short': 144, 'both': 7}  lots by side: {'long': 25546, 'short': 22276}
+setup_day rows 4525  arena 3424  graveyard 1101  arena since ARENA 1082
+
+== lots by account (raw, incl. duplicates)
+            lots  sessions       first        last  setups  dups
+acct                                                            
+explore1    1764        35  2026-11-05  2026-12-24      43     0
+gen         6036        48  2026-10-19  2026-12-24     110     0
+graveyard  15991        46  2026-10-21  2026-12-24     130     0
+livelab     1594        35  2026-11-05  2026-12-24      35     0
+primary     2348        57  2026-10-06  2026-12-24      38     0
+testing     5730        54  2026-10-09  2026-12-24      83    21
+testing2    7968        53  2026-10-12  2026-12-24      89     0
+testingd    2047        30  2026-11-12  2026-12-24      33     0
+testinge    2172        30  2026-11-12  2026-12-24      38     0
+testingf    2193        30  2026-11-12  2026-12-24      33     0
+
+== sessions with no closed Live lot, per account, between its first and last lot
+explore1  first 2026-11-05  sessions with lots 35  missing 0: 
+gen       first 2026-10-19  sessions with lots 48  missing 0: 
+graveyard first 2026-10-21  sessions with lots 46  missing 0: 
+livelab   first 2026-11-05  sessions with lots 35  missing 0: 
+primary   first 2026-10-06  sessions with lots 57  missing 0: 
+testing   first 2026-10-09  sessions with lots 54  missing 0: 
+testing2  first 2026-10-12  sessions with lots 53  missing 0: 
+testingd  first 2026-11-12  sessions with lots 30  missing 0: 
+testinge  first 2026-11-12  sessions with lots 30  missing 0: 
+testingf  first 2026-11-12  sessions with lots 30  missing 0: 
+
+== flags (raw lots)
+exact duplicates (same setup|symbol|date|HH:MM): 21  account pairs: {'primary+testing': 21}  dates: 2026-10-09 .. 2026-10-20  copies with a different R: 16 of 21
+near-duplicates kept: counted-once lots that share setup+symbol+session with another lot: 2467 in 1022 groups;  of them in more than one account: 55 groups
+counted-once lots sharing symbol+session+entry minute+side with another setup's lot: 13108  | lots on a symbol-day traded by >1 setup: 34302
+half-day lots (11-27, 12-24): {'2026-11-27': 672, '2026-12-24': 296}  short-pack sessions (12-02, 12-15): {'2026-12-02': 740, '2026-12-15': 575}
+date_mismatch (journal date != ET entry date): 0
+overnight lots (exit on a later calendar day): 24 {('2026-10-12', 'testing'): 5, ('2026-10-12', 'testing2'): 3, ('2026-11-13', 'gen'): 4, ('2026-11-13', 'graveyard'): 12}  their sum R -11.57  exit days ['2026-10-13', '2026-10-14', '2026-11-16', '2026-11-17']
+entries before 09:50 ET: 0  same-day exits after 16:00: 56  |r| > 5: 21  max 16.63  min -12.38
+split-basis lots (fill vs its minute bar off by >25%): 78  symbols 7 ['EFG', 'EMBJ', 'ITA', 'MTUM', 'RWM', 'SNDK', 'SOXX']  dates 2026-10-09 .. 2026-11-18  | no bar within 5 min of the entry: 799
+px_ratio of the rest: min 0.9779  max 1.0278
+stop_mismatch lots (no adjusted R): 0  spy_ret missing: 0  exit after the pack's last SPY bar: 80 {'2026-10-06': 10, '2026-10-07': 6, '2026-10-12': 8, '2026-11-13': 56}
+market-adjusted R filled on 47843 of 47843  | fitted beta share 0.994  lots in leveraged / inverse ETFs 2444
+since-ARENA arena, lots with adjusted R: 6966  mean mkt_rb 0.0422  avg r -0.0271  avg r_adjb -0.0693  avg r_adj1 -0.0655  beta<0 lots 355  ETF lots 415  fitted 0.996
+
+== family groups, counted-once lots (arena | graveyard), setups, setup-days
+                   lots_arena  lots_graveyard  setups_arena  setups_graveyard                                families
+family_group                                                                                                         
+GEN                     11235            3490           150                54                                     GEN
+CWT                      7072            7339            33                24     CWT04 CWT05 CWT09 CWT12 CWT13 CWT14
+RW                       4114            1249            23                11  RW1 RW2 RW3 RW3S RW4 RW5 RW6 RW6G1 RW7
+L3                       2668             233            10                 6                                      L3
+MF                       1236             765            12                 9                     MF1 MF2 MF3 MF4 MF5
+ULT                      1188             127            10                 3                                     ULT
+NS                       1118             667            11                 6               NS1 NS2 NS3 NS3V1 NS4 NS5
+NM                        892              44            16                 4                                  NM NM1
+heat_fade                 781            1282             4                 4          heat_fade_long heat_fade_short
+ST                        570             412            12                 4    ST1 ST2 ST3 ST4 ST5 ST6 ST7 ST7Q ST8
+exhaustion_short          406             110             2                 1                        exhaustion_short
+LIQ                       148             249             2                 2                                     LIQ
+SR                         98               0             3                 0                                      SR
+LD                         87               0             7                 0             LD1 LD2 LD3 LD5 LD6 LD7 LD8
+intraday_momentum          74              15             1                 1                       intraday_momentum
+orb20                      71               9             2                 1                           orb20 orb20_a
+BEG                        42               0             2                 0                                     BEG
+ETFDISP                    19               0             1                 0                                 ETFDISP
+IDX                        12               0             5                 0                     IDX1 IDX2 IDX3 IDX5
