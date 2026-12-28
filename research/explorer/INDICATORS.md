@@ -13,7 +13,7 @@ Each run takes the first `open` row (claim and push first), may take a second if
 
 | # | Indicator (family) | Status |
 |---|---|---|
-| I1 | VWAP distance and VWAP std bands | open |
+| I1 | VWAP distance and VWAP std bands | claimed 2026-12-28-01 ET |
 | I2 | RSI (2, 5, 14; level and turn) | open |
 | I3 | Relative volume / cumulative volume profile vs normal | open |
 | I4 | Opening range (15/30 min) position and breaks | open |
