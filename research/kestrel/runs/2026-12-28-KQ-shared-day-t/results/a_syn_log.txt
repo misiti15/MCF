@@ -1,0 +1,59 @@
+rho 0.2: done 13s; (e) fell back to SE_session in 100.0% of panels; median c95_lot 2.057, median c95_day 2.005
+rho 0.0: done 17s; (e) fell back to SE_session in 57.0% of panels; median c95_lot 2.014, median c95_day 2.004
+Educational only - not financial advice. SIMULATED panels (no Live R). Seed 2026122824
+                                     0           1
+rho                             0.2000      0.0000
+panels                       2000.0000   2000.0000
+setups                         50.0000     50.0000
+sessions                       57.0000     57.0000
+lots_mean                   33623.1590  33642.2905
+m_bar                         754.1670    753.1719
+analytic_IR_a                  12.3140      1.0000
+true_sd_a                       0.0899      0.0070
+truth_IR_a                     12.6670      0.9875
+tool_IR_a_mean                 12.0331      0.9826
+tool_IR_a_median               11.8727      0.9797
+tool_IR_a_rms                  12.1548      0.9882
+tool_over_truth_a               0.9500      0.9950
+se_boot_rms_over_true_sd_a      0.9596      1.0006
+true_sd_b                       0.0792      0.0133
+truth_IR_b                      4.8290      1.0040
+tool_IR_b_mean                  4.7170      0.9852
+tool_IR_b_median                4.7292      0.9814
+tool_IR_b_rms                   4.7416      0.9900
+tool_over_truth_b               0.9768      0.9812
+se_boot_rms_over_true_sd_b      0.9819      0.9860
+true_sd_c                       0.0787      0.0078
+truth_IR_c                      1.0148      0.9804
+tool_IR_c_mean                  0.9920      0.9909
+tool_IR_c_median                0.9921      0.9913
+tool_IR_c_rms                   0.9923      0.9910
+tool_over_truth_c               0.9776      1.0107
+se_boot_rms_over_true_sd_c      0.9778      1.0108
+ rho                                  test   size  too_high  too_low  holds_3_8
+ 0.2                     (a) lot t vs 1.96 0.8840    0.4475   0.4365          0
+ 0.2               (b) setup-day t vs 1.96 0.6920    0.3585   0.3335          0
+ 0.2                 (c) day t vs 2.0 flat 0.0600    0.0270   0.0330          1
+ 0.2                   (c) day t vs t(D-1) 0.0595    0.0270   0.0325          1
+ 0.2          (d) boot-t p<0.05, theta_lot 0.0505    0.0275   0.0230          1
+ 0.2         (d) boot-t p<0.05, theta_cell 0.0610    0.0295   0.0315          1
+ 0.2          (d) boot-t p<0.05, theta_day 0.0605    0.0270   0.0335          1
+ 0.2        (e) two-way t vs t(min(D,S)-1) 0.0590    0.0305   0.0285          1
+ 0.2                  (f1) CR1 t vs t(D-1) 0.0590    0.0305   0.0285          1
+ 0.2 (f2) wild sign-flip p<0.05, theta_lot 0.0535    0.0265   0.0270          1
+ 0.2 (f2) wild sign-flip p<0.05, theta_day 0.0595    0.0265   0.0330          1
+ 0.0                     (a) lot t vs 1.96 0.0485    0.0215   0.0270          1
+ 0.0               (b) setup-day t vs 1.96 0.0515    0.0235   0.0280          1
+ 0.0                 (c) day t vs 2.0 flat 0.0495    0.0220   0.0275          1
+ 0.0                   (c) day t vs t(D-1) 0.0490    0.0220   0.0270          1
+ 0.0          (d) boot-t p<0.05, theta_lot 0.0465    0.0185   0.0280          1
+ 0.0         (d) boot-t p<0.05, theta_cell 0.0495    0.0210   0.0285          1
+ 0.0          (d) boot-t p<0.05, theta_day 0.0475    0.0200   0.0275          1
+ 0.0        (e) two-way t vs t(min(D,S)-1) 0.0395    0.0145   0.0250          1
+ 0.0                  (f1) CR1 t vs t(D-1) 0.0480    0.0185   0.0295          1
+ 0.0 (f2) wild sign-flip p<0.05, theta_lot 0.0475    0.0185   0.0290          1
+ 0.0 (f2) wild sign-flip p<0.05, theta_day 0.0505    0.0225   0.0280          1
+SYN bar 1 (IR_a within 10% of truth at rho 0.2): tool 12.033 vs truth 12.667 -> PASS
+SYN bar 2 (IR 0.90-1.10 at rho 0): a 0.983 b 0.985 c 0.991 -> PASS
+SYN bar 3 ((d) size 3-8%): rho 0.2 [0.0505, 0.061, 0.0605] rho 0 [0.0465, 0.0495, 0.0475] -> PASS
+SYN overall: PASS

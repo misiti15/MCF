@@ -1,0 +1,41 @@
+bar,item,value,threshold,met,note
+PASS 1,"(d) L=1 theta_day, book, W-ALL, PL1 / PL2 (C)",4.30% / 4.85%,3-8% both,1,A's tool on the same worlds: 4.30% / 5.15%
+PASS 1,"(d) L=1 theta_day, mean over pooled classes, PL1 / PL2 (C)",4.78% / 4.87%,3-8% both,1,mean over the 43 units; mean of the 4 class means: 4.77% / 4.92% (inside 3-8%)
+PASS 1,"(d) L=1 theta_cell, book, W-ALL, PL1 / PL2 (C)",4.90% / 5.55%,3-8% both,1,A's tool on the same worlds: 5.25% / 5.30%
+PASS 1,"(d) L=1 theta_cell, mean over pooled classes, PL1 / PL2 (C)",4.90% / 4.86%,3-8% both,1,mean over the 43 units; mean of the 4 class means: 4.87% / 5.07% (inside 3-8%)
+PASS 1,"(d) L=1 theta_lot, book, W-ALL, PL1 / PL2 (C)",0.35% / 12.05%,3-8% both,0,A's tool on the same worlds: 0.35% / 11.95%
+PASS 1,"(d) L=1 theta_lot, mean over pooled classes, PL1 / PL2 (C)",4.56% / 7.94%,3-8% both,1,mean over the 43 units; mean of the 4 class means: 3.65% / 8.60% (outside 3-8%)
+PASS 1,SYN check (A): IR_a tool / truth at rho 0.2; IR at rho 0; (d) sizes,0.95; 0.98 / 0.99 / 0.99; 5.05% / 6.10% / 6.05% / 4.65% / 4.95% / 4.75%,within 10%; 0.90-1.10; 3-8%,1,simulated panels; has no dominating session
+PASS 2,H1 IR_a book W-ALL: 5-seed spread (A),"6.55 [6.55-6.61], 0.9%",< 5% of value,1,
+PASS 2,H2 IR_b book W-ALL: 5-seed spread (A),"1.28 [1.27-1.31], 2.5%",< 5% of value,1,
+PASS 2,H3 IR_c book W-ALL: 5-seed spread (A),"0.98 [0.98-1.00], 1.7%",< 5% of value,1,
+PASS 3,"H1 IR_a W-ALL: A / B / C, median","6.549 / 6.820 / 6.725, 6.725",+/-15% of median,1,deviations -0.026 / +0.014 / +0.000
+PASS 3,"H2 IR_b W-ALL: A / B / C, median","1.279 / 1.298 / 1.307, 1.298",+/-15% of median,1,deviations -0.015 / +0.000 / +0.007
+PASS 3,"H3 IR_c W-ALL: A / B / C, median","0.983 / 1.000 / 1.005, 1.000",+/-0.10 absolute,1,deviations -0.017 / +0.000 / +0.005
+PASS 3,"H4 IR_a W-PRE: A / B / C, median","6.871 / 7.131 / 6.769, 6.871",+/-15% of median,1,deviations +0.000 / +0.038 / -0.015
+PASS 3,"H4 IR_b W-PRE: A / B / C, median","1.321 / 1.343 / 1.294, 1.321",+/-15% of median,1,deviations +0.000 / +0.016 / -0.021
+PASS 3,"H4 IR_c W-PRE: A / B / C, median","0.989 / 1.000 / 1.007, 1.000",+/-0.10 absolute,1,deviations -0.011 / +0.000 / +0.007
+PASS 3,skeptic's rebuild inside the same tolerance,not available to the integrator,inside tolerance,-1,separate pass; integrator's lot-by-lot rebuild of 300 draws matches the tool to 1e-16
+PASS 4,"IR_a book W-ALL: L=3 / L=1 (A, 5-seed means)","6.59 -> 6.58, ratio 0.999",within 15%,1,integrator re-draw with C's block generator: ratio 0.997
+PASS 4,"IR_b book W-ALL: L=3 / L=1 (A, 5-seed means)","1.28 -> 1.44, ratio 1.119",within 15%,1,integrator re-draw with C's block generator: ratio 1.117
+PASS 4,"IR_c book W-ALL: L=3 / L=1 (A, 5-seed means)","0.99 -> 1.19, ratio 1.205",within 15%,0,integrator re-draw with C's block generator: ratio 1.194
+PASS 4,"IR_a book W-PRE: L=3 / L=1 (A, 5-seed means)","6.85 -> 6.34, ratio 0.926",within 15%,1,integrator re-draw with C's block generator: ratio 0.923
+PASS 4,"IR_b book W-PRE: L=3 / L=1 (A, 5-seed means)","1.32 -> 1.55, ratio 1.176",within 15%,0,integrator re-draw with C's block generator: ratio 1.173
+PASS 4,"IR_c book W-PRE: L=3 / L=1 (A, 5-seed means)","0.99 -> 1.02, ratio 1.036",within 15%,1,integrator re-draw with C's block generator: ratio 1.037
+PASS 4,"escape clause: PL3 shows (d) L=3 holding, book W-ALL, day / cell / lot (C)",8.05% / 8.75% / 9.65%,3-8%,0,A's tool on its own block worlds: 9.05% / 8.15% / 9.35%
+FAIL line,"(d) L=1 theta_day, book W-ALL, PL2 (C)",4.85%,inside 2-10%,1,A's tool: 5.15%
+FAIL line,"(d) L=1 theta_cell, book W-ALL, PL2 (C)",5.55%,inside 2-10%,1,A's tool: 5.30%
+FAIL line,"(d) L=1 theta_lot, book W-ALL, PL2 (C)",12.05%,inside 2-10%,0,A's tool: 11.95%
+FAIL line,SYN check fails,passes,passes,1,
+FAIL line,"direction disagreement on H1 or H2 (one >= 1.15, another <= 1.05)",none,none,1,
+INFRA,largest invalid-draw share for a book (A),0.3%,<= 20%,1,"panel and 340 eligible units reproduced by A, B and C"
+HONEST 1,"IR_c L=1, book and both sides, W-ALL and W-PRE (A, range over units and 5 seeds)",0.975-0.999,0.90-1.10,1,"near-tautological at L=1 (A, B)"
+HONEST 2 (H5),"median IR_c, 22 FG_SIDE units W-ALL; share inside 0.80-1.25 (A)",0.991; 100%,0.90-1.10; >= 80%,1,
+HONEST 2 (H5),"median IR_c, 75 SETUP units W-ALL; share inside 0.80-1.25 (A)",0.985; 100%,0.90-1.10; >= 80%,1,
+HONEST 3,"IR_c L=3, book / long / short, W-ALL (A, 5-seed means)",1.19 / 1.06 / 1.12,<= 1.15 each,0,
+HONEST 3,"IR_c L=3, book / long / short, W-PRE (A, 5-seed means)",1.02 / 0.98 / 0.94,<= 1.15 each,1,
+HONEST 4 (H8),"(c) vs t(D-1), W-ALL: PL1 book / pooled / setup, PL2 book / pooled / setup (C)",4.25% / 5.12% / 5.03% / 5.35% / 5.25% / 5.94%,3-8%,1,"A's tool, book: 4.25% / 5.35%"
+HONEST 4 (H8),"(c) vs t(D-1), W-PRE: PL1 book / pooled / setup, PL2 book / pooled / setup (C)",4.65% / 4.87% / 4.96% / 5.35% / 5.44% / 5.43%,3-8%,1,"A's tool, book: 4.65% / 5.35%"
+separate line,"(c) vs flat 2.0, book, PL1 / PL2 in W-ALL, W-PRE, W-POST (C)",4.30% / 5.35% / 5.30% / 5.55% / 5.75% / 6.67%,3-8% (reported),1,
+H6,"selection inflation, sd of count(t > 2), N1 / N2, arena W-ALL (C, 5 seeds)",1.247 [1.230-1.264],>= 1.15 joint band needed; 0.90-1.10 independent fine,1,"A's tool, registered seeds 1.248 [1.227-1.265]; own date draws (post hoc) 1.246 [1.227-1.266]"
+W-POST,"(d) L=1 day / cell / lot, book, 17 sessions, PL1 / PL2 each (C)",4.20% / 4.21% / 4.50% / 5.11% / 1.95% / 3.66%,3-8% else use (f2),0,cannot move the verdict
