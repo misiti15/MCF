@@ -6,17 +6,18 @@ import numpy as np, pandas as pd, lib
 D = lib.D
 FUND = r"\bETF|\bETN|\bFund|Exchange[- ]Traded|ProShares|iShares|Direxion|SPDR|Invesco|VanEck|Vanguard|WisdomTree|Index\b|\b[23]x\b|-?[123]X |UltraPro|UltraShort|\bBull\b|\bBear\b|Global X|First Trust .*(?:Index|Portfolio)|GraniteShares|T-REX|Defiance|YieldMax|Grayscale|Bitcoin Trust|Gold Trust|Silver Trust|\bVIX\b|\biPath\b|MicroSectors|Warrant|\bUnits?\b|\bRights?\b|Preferred"
 KEEP = "PATH ENVX UCTT RLX AMX BBD BAK IVZ IVR WT APTS ET PAA PAGP SUN BPY".split(); DROP = "TVIX XIV ZIV UGAZ DGAZ UWTI DWTI FLGE RSX AMJ ARKB BIVV CSJ CIU SCPB IBDP IBDQ IBTD IBTE BSCO BSCP BSCQ BSJP PIN POTX JAGG TSNU OEG MOON HTA".split()
+FAKE = {("BTI", "2017"), ("CCEP", "2016"), ("ALV", "2018"), ("PNR", "2018"), ("ETP", "2017"), ("BAM", "2022"), ("VYX", "2023")}      # one-day falls that were corporate actions Alpaca never adjusted: no loser rank that year
 CLS = {"GOOG": "GOOGL", "BRK.A": "BRK.B", "FOX": "FOXA", "NWS": "NWSA", "UA": "UAA", "ZG": "Z", "HEI.A": "HEI", "LBTYK": "LBTYA", "RDS.B": "RDS.A", "BELFA": "BELFB", "BH.A": "BH", "TMH": "TM"}
 def main():
     d = pd.read_parquet(D + "/daily.parquet"); a = pd.read_parquet(D + "/assets.parquet").set_index("symbol"); a = a[~a.index.duplicated()]; s = lib.cal(); ix = {x: i for i, x in enumerate(s.date)}; blk = s.b.to_numpy()
-    d = d[d.day.isin(ix)]; sy = np.array(sorted(d.sym.unique())); si = {x: i for i, x in enumerate(sy)}; r, c = d.sym.map(si).to_numpy(), d.day.map(ix).to_numpy(); global M, G
+    d = d[d.day.isin(ix) & (d.rv > 0)]; sy = np.array(sorted(d.sym.unique())); si = {x: i for i, x in enumerate(sy)}; r, c = d.sym.map(si).to_numpy(), d.day.map(ix).to_numpy(); global M, G
     M = {}
     for k in ("o", "h", "l", "c", "rc", "rv"): M[k] = np.full((len(sy), len(ix)), np.nan, np.float32); M[k][r, c] = d[k].to_numpy()
     del d; name = a.name.reindex(sy).fillna("").to_numpy(); fund = pd.Series(name).str.contains(FUND, case=False, regex=True).to_numpy(); fund = (fund & ~np.isin(sy, KEEP)) | np.isin(sy, DROP); spy = si["SPY"]
     ar, rr = M["c"][:, 1:].astype(float) / M["c"][:, :-1], M["rc"][:, 1:].astype(float) / M["rc"][:, :-1]; BAD = np.c_[np.zeros(len(sy), bool), (np.abs(np.log(ar / rr)) > .05) & (np.abs(ar - 1) > np.abs(rr - 1) + .05)]
     G = dict(sy=sy, fund=fund, BAD=BAD, spy=spy, blk=blk, dates=s.date.to_numpy(), noname=name == "", etb=pd.Index(sy).isin(a.index[a.easy_to_borrow.astype(bool)]), dead=~pd.Index(sy).isin(a.index[a.status == "active"]))
     with get_context("fork").Pool(4) as p: E = pd.concat([x for x in p.imap(one, range(22, len(s)), chunksize=40) if x is not None])
-    E = E.sort_values(["date", "adv", "dead", "sym"]).drop_duplicates(["date", "rc", "adv"]); E["co"] = E.sym.replace(CLS); E = E.sort_values("adv", ascending=False).drop_duplicates(["date", "co"]).drop(columns="co").sort_values(["date", "sym"]); E.to_parquet(D + "/elig.parquet"); print(len(E), E.groupby("date").size().describe(), "dead share", E.dead.mean())
+    E = E.sort_values(["date", "adv", "dead", "sym"]).drop_duplicates(["date", "rc", "adv"]); E.loc[[(s, y[:4]) in FAKE for s, y in zip(E.sym, E.date)], "ytd"] = np.nan; E.loc[[(s, str(int(y[:4]) - 1)) in FAKE for s, y in zip(E.sym, E.date)], "lastyr"] = np.nan; E["co"] = E.sym.replace(CLS); E = E.sort_values("adv", ascending=False).drop_duplicates(["date", "co"]).drop(columns="co").sort_values(["date", "sym"]); E.to_parquet(D + "/elig.parquet"); print(len(E), E.groupby("date").size().describe(), "dead share", E.dead.mean())
 def one(t):
     b0 = int(np.flatnonzero(G["blk"] == G["blk"][t])[0])
     if t - b0 < 22: return None

@@ -32,7 +32,7 @@ Written before any intraday outcome was computed. Three critics (statistics, mec
 - Volatility pause (inferred from 1-minute bars): 4 to 12 whole minutes in a row with no bar, first missing minute 09:46 or later; at least 9 of the 10 minutes before have a bar; last price before is >= 4% away from the open of the bar 5 minutes earlier (gives the direction); SPY has bars throughout. Longer gaps count as news halts, shown apart, never scored.
 - Confirmation before scoring: 200 random FIT halts, SIP trades at the reopening, confirmed if a trade carries condition 5. Under 95% confirmed: check all and drop the unconfirmed.
 - The first halt of the stock-day that meets all conditions, reopening 09:51..15:20. Decision on the close of the reopening minute, entry next minute's open. Trades that cross another halt stay in and are counted.
-- **Control:** stock-days with the same rules (range so far >= 8%) and a >= 4% move in 5 minutes the same way but NO empty run of 4+ minutes that day; first such minute 09:46-15:15, entry two minutes later; up to 5 per halt from the same month, direction and half of the day, closest move size.
+- **Control:** stock-days with the same rules (range so far >= 8%) and a >= 4% move in 5 minutes the same way but NO empty run of 4+ minutes before the entry (a later halt is allowed, because it is not known yet; changed before any scoring); first such minute 09:46-15:15, entry two minutes later; up to 5 per halt from the same month, direction and half of the day, closest move size.
 - T1a down-halts to 15:50, T1b up-halts to 15:50, T1c down-halts +30 min, T1d up-halts +30 min. No stop.
 
 **T2 Index rebalance, the next session.** *Who is forced:* index funds must trade at the closing price on the rebalance day. *Story:* the closing push is not information and comes back.
@@ -70,3 +70,7 @@ Expected from pure luck: about 1.2 tests pass |t| >= 1.5, fewer also clear cost.
 
 ## Counting
 9 tests, two directions. Everything else (cuts, controls, checks) is description and counted. Related open topics: B63 (halts as hidden cost), B22, B31, TAXLOSS1, IDXADD1 / IDXADD2.
+
+## Amendments made before CHECK was opened (after three independent rebuilds of FIT)
+- **Bug fixes:** T1 reopening from 09:51 on (two trades at 09:50 removed), last reopening 15:19; T1 missing quotes filled with the average measured spread; T2 push uses SPY's official close; T2 event minus control paired event by event (the two June events share a control day and one was lost); zero-volume filler rows (an old company's price on a reused ticker) treated as missing; no loser rank for five unadjusted corporate actions (BTI 2017, CCEP 2016, ALV 2018, PNR 2018, ETP 2017; in the CHECK years, found from ranking-year daily bars only, BAM 2022 and VYX 2023).
+- **Stated:** 2016 rankings start from the first session of 2016. PROMISING asks event minus control > 0, without a p limit. T4b is also shown against non-losers of the same volatility, as description.
