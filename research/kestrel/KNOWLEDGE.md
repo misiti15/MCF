@@ -143,6 +143,15 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   "rewritten at exits" wording of PLAN.md addendum A)
 - Off-live sources get 0 ranking weight (SRCV1); 2,000 screen trades are not 275 live trades. (CLAUDE.md effective
   sessions; research/src_value)
+- 2026-12-28: **Kestrel-M v1** (move target; same 47,822 Live lots, 36 OOS sessions): no lift, FAIL. The v0 features
+  do not rank the signed 60-min move after entry: per-session rank corr +0.027, day t 1.24 (2.22 needed; 95%
+  interval −0.02..+0.07), and no better on LR8 R than v0 (+0.013 vs +0.015; top decile −0.067R, −0.095 w/o best
+  day, day t −1.57). They rank the SIZE of the move (+0.068, t 4.46), not its direction. A ranking big enough to
+  pay (about +0.10) is excluded; a small one is not. (kestrel/runs/2026-12-28-KM-move-target/NOTES.md; research/kestrel/model/V1_RESULTS.md)
+- 2026-12-28: R is the 60-min move squeezed at both ends, not hidden by it: per-session rank corr of LR8 R on the
+  move +0.64 (0.48..0.78), about a third of R's variance. Upper bound (uses the future): the top tenth by TRUE
+  60-min move books +0.76R per lot after costs (best-day share 9%), vs +1.40R ranking by R itself. The missing
+  piece is a direction read, not the stop / target geometry. (kestrel/runs/2026-12-28-KM-move-target/ANALYST_C.md; SKEPTIC_STATS.md claims 14-15)
 
 ## 7. Process and measurement lessons
 - Verdict clock: median ~21 sessions from seat to verdict; slow setups are slow because signals are rare (none on 77%
@@ -186,6 +195,18 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   53 sessions, R after LR8 costs) have stop-outs 12.8% → 53.3% but top-minus-bottom −0.179R (t −3.9) before 12-02 and
   +0.007R (t 0.1) from it (14 sessions); even the oracle split leaves every fifth negative. No follow-up flag;
   PROT-27's guard is not met by a forecast study. (kestrel/runs/2026-12-27-KQ-vol-forecast/NOTES.md §8)
+- 2026-12-28: A move label that starts at the paper fill holds the entry slip: fill → next 5-min bar open is
+  −0.010 ATR (about 0.04R, day t −18.8), the mirror of signal ref price → fill. From the next bar open the average
+  lot's 60-min move is −0.009 ATR (day t −0.54), not different from zero. Start move labels at the first bar open
+  after entry or the signal ref price; `spread_bps` and `stop_atr` forecast the slip, so a move model holding them
+  is partly a cost model. (kestrel/runs/2026-12-28-KM-move-target/SKEPTIC_LEAK.md §4)
+- 2026-12-28: Score lot-level rankings by session, nothing finer: one pooled rank slope had t 4.63 with lots
+  independent, 3.62 clustered by symbol-day, 0.94 clustered by session (the market's hour moves every lot's label:
+  rank corr +0.365 with side x SPY). (kestrel/runs/2026-12-28-KM-move-target/SKEPTIC_LEAK.md §5; SKEPTIC_STATS.md §4)
+- 2026-12-28: One shuffled-label fit is not a null: the same recipe gave −0.028 and +0.012 on two shuffles; 30
+  shuffles give sd 0.011 (range −0.029..+0.022). Use >= 30 seeds, and remember it measures fitting noise only, not
+  whether a score holds across sessions. A t-near-1 fit moved by a quarter to a half when 0.07-0.4% of rows
+  changed. (kestrel/runs/2026-12-28-KM-move-target/SKEPTIC_LEAK.md §6; ANALYST_B.md §5)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -205,12 +226,16 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   10:43 ET); a SPY bar count alone misses a half-day (post-close prints) — also require names with a bar after
   15:00. Each `1day` pack includes the session's own bar (exclude it) and ~80 calendar days (packs before 2025-05-20
   reach into the locked block: do not open). (kestrel/runs/2026-12-27-KQ-vol-forecast/BUILD.md, SKEPTIC_1.md)
+- 2026-12-28: Cached Alpaca bars are split-adjusted as of the pull date; journal fills are the prices traded that
+  day. Lots before a later split are off basis by the split ratio (195 Live lots, 17 symbols, 2026-10-09..11-30;
+  literal moves up to ±295 ATR). Check fill vs the entry bar on every lot; v0's `dist_vwap_atr` is wrong on those
+  rows. (kestrel/runs/2026-12-28-KM-move-target/BUILD_CHECKS.md; research/kestrel/model/v1_build_dataset.py)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
    whose direction comes from a mechanism rather than a guess? (lanes H, M: KM-08, KH-01, KH-05)
 2. Is there any entry-time information in MCF's own lots once the stop/target geometry is removed (move label instead
-   of R)? (KM-01, KM-02, KM-05)
+   of R)? (KM-01 done 12-28: no, size only; KM-02, KM-05, KM-12, KM-14)
 3. Can a within-setup ranker help any setup without becoming a short-sample filter (report only)? (KM-03)
 4. Do catalysts that arrive DURING the session (news, filings, crypto shocks) give direction that pre-open
    catalysts did not? (KH-02, KH-03, KH-07)
