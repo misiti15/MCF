@@ -77,6 +77,21 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - Big event gaps (earnings/news ≥ 5% with extreme early volume) move 10-30x the cost — the one outside family worth
   more work; s51 +154 bp on 39 trades, t 1.45, half from one day. B6 then FAILED on 2,850 trades (2016-2026, dead
   tickers in). (outsider_1222; explorer 2026-12-24-B-earnings-gap)
+- 2026-12-27: HOW FAR a liquid stock travels in the next 60 minutes is forecastable all day (forecast scoring on
+  bars, not a trade or stop result): a HAR blend (yesterday / 5 / 20 sessions / today-so-far realised variance + the
+  stock's own usual range for that hour) has 22.25% lower QLIKE than time-scaled ATR14 on 115 locked sessions
+  2026-07-09..12-23 (2-year history bars + Live session bars; gate t 9.3; fair size 19-21% with a fresh ATR14 level;
+  5 of 5 times, 3 of 3 liquidity thirds, both tiers; best day 3.3%); it also sorts stocks better (rank corr 0.826 vs
+  0.790) and is larger on traded names (24.8%). KQ-01 PASS. (kestrel/runs/2026-12-27-KQ-vol-forecast/NOTES.md)
+- 2026-12-27: One constant x ATR14 misprices the clock: the typical next-hour range is 0.40 / 0.30 / 0.23 / 0.18 /
+  0.19 x ATR14 at 09:50 / 10:30 / 11:30 / 13:00 / 14:30, so 0.25 x ATR14 is ~0.6 of the coming hour at 09:50 and ~1.4
+  at 13:00 (Live lots: 1.26R vs 0.77R). Of HAR's 39.6% gain over one-constant ATR14: clock 54%, own-hour profile 12%,
+  opening range 13%, slope 2%, HAR itself 19% (11.1% over "ATR14 + own hour + opening range", t 9.8; 2.4% at 09:50).
+  (kestrel/runs/2026-12-27-KQ-vol-forecast/NOTES.md, SKEPTIC_2.md)
+- 2026-12-27: Range estimators: 5-minute bars over the last 60 minutes beat every 1-minute version (27% of 1-minute
+  bars have high = low); Parkinson >= Garman-Klass > Rogers-Satchell; 12 of 22 fixed formulas lost to time-scaled
+  ATR14. Parkinson / Garman-Klass add nothing at 09:50 and only 8.4% (t 3.4) / 5.4% (t 2.2) over the harder baseline;
+  a third to half of their gain is the whole market's level that day. (kestrel/runs/2026-12-27-KQ-vol-forecast/NOTES.md)
 
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
@@ -160,6 +175,17 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   fable_review_1226/out/positive_control_out.txt)
 - `sessions_needed(sd of the per-day mean, edge)` and `detectable_edge` in `mcf/analytics/madj.py` are the shared
   minimum-detectable-effect calculator; quote one of them with every verdict. (KQ-06)
+- 2026-12-27: A fitted forecast's coefficients are stable (a 2025 fit scores the same 6-12 months later) but its
+  LEVEL goes stale: the frozen ATR14 scale sat at 0.82 of realised variance on the holdout (0.62 at 13:00) and one
+  session (2025-04-09) carried 13% of its 13:00 scale. Score any fitted forecast against a fresh-level baseline too
+  (previous 20 sessions). (kestrel/runs/2026-12-27-KQ-vol-forecast/SKEPTIC_1.md)
+- 2026-12-27: A pooled Live cut by "something / stop distance" can be a setup mix: active-vs-quiet pre-entry hour
+  −0.059R pooled (day t −1.9) = −0.013R inside setups (t −0.5) = 0.000R inside setup x time (tight-stop setups fill
+  one bucket). Cut inside setups from the start. (kestrel/runs/2026-12-27-KQ-vol-forecast/SKEPTIC_2.md §9)
+- 2026-12-27: A range forecast does not sort Live R under ARENA: fifths of HAR forecast / stop distance (29,462 lots,
+  53 sessions, R after LR8 costs) have stop-outs 12.8% → 53.3% but top-minus-bottom −0.179R (t −3.9) before 12-02 and
+  +0.007R (t 0.1) from it (14 sessions); even the oracle split leaves every fifth negative. No follow-up flag;
+  PROT-27's guard is not met by a forecast study. (kestrel/runs/2026-12-27-KQ-vol-forecast/NOTES.md §8)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -173,6 +199,12 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - Easy-to-borrow short universe in every research screen (live shorts are ETB-gated; L3 shorts 56-60% ETB-blocked).
   (RESEARCH_RULES rule 28)
 - Alpaca news history starts 2026-04-29 in this account. (research/earnings_cal_1222)
+- 2026-12-27: Bar packs: the "2-year history" 1-minute packs hold only 1-8 currently-inactive names per session (of
+  4,300-5,200) — treat that tier as survivor-biased; the Live session tier is the true daily universe. Not full
+  days: half-days 2025-07-03, 11-28, 12-24, 2026-11-27, 12-24 and short packs 2026-12-02 (to 12:02 ET), 12-15 (to
+  10:43 ET); a SPY bar count alone misses a half-day (post-close prints) — also require names with a bar after
+  15:00. Each `1day` pack includes the session's own bar (exclude it) and ~80 calendar days (packs before 2025-05-20
+  reach into the locked block: do not open). (kestrel/runs/2026-12-27-KQ-vol-forecast/BUILD.md, SKEPTIC_1.md)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
