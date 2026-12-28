@@ -1,7 +1,7 @@
 """B19 step 3: raw SIP bars. SW_DATA=<scratch> python s3_bars.py ten | one
 ten: 10-minute bars 09:30-16:10 (40 bins, the last holds the closing auction) for event days, stocks with ADV >= $50M, plus SPY -> b10/*.npz (o, c, v)
 one: 1-minute bars 09:30-16:00 for eligible stock-days (ADV >= $30M) with a day range >= 8% -> b1/*.npz (o, h, l, c, v, n), plus SPY every such day. Educational only - not financial advice."""
-import os, sys, time
+import glob, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np, pandas as pd, net, lib
 D = lib.D
@@ -26,7 +26,7 @@ def main(kind):
     os.makedirs(f"{D}/{kind}", exist_ok=True); E = pd.read_parquet(D + "/elig.parquet", columns=["date", "sym", "adv", "rng"])
     if kind == "b10": e = lib.events(); days = set(e.date) | set(e.sig); E = E[E.date.isin(days) & (E.adv >= 5e7)]
     else: E = E[(E.rng >= .08) & ~E.date.isin(lib.HALF)]
-    J = [(d, ["SPY"] + sorted(g.sym)) for d, g in E.groupby("date")]; k = 8 if kind == "b10" else 20; B = [J[i:i + k] for i in range(0, len(J), k)]; print(kind, len(E), "stock-days", len(J), "days", flush=True); B = [b for b in B if not os.path.exists(f"{D}/{kind}/{b[0][0]}.npz")]; t0 = time.time(); n = 0
+    J = [(d, ["SPY"] + sorted(g.sym)) for d, g in E.groupby("date")]; have = set(); [have.update(np.unique(np.load(f)["day"])) for f in glob.glob(f"{D}/{kind}/*.npz")]; J = [j for j in J if j[0] not in have]; k = 8 if kind == "b10" else 20; B = [J[i:i + k] for i in range(0, len(J), k)]; print(kind, len(E), "stock-days", len(J), "days", flush=True); t0 = time.time(); n = 0
     with ProcessPoolExecutor(4) as ex:
         for i, q in enumerate(ex.map(batch, [(kind, b) for b in B])): n += q; print(i, len(B), n, round(time.time() - t0), flush=True) if i % 10 == 0 else None
     print("done", n, round(time.time() - t0), flush=True)
