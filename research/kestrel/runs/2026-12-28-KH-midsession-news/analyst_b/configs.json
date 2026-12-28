@@ -1,0 +1,81 @@
+{
+ "configs": [
+  [
+   "C1 recall (flagged of 50, any |X| + direction-matched |X|>=0.10)",
+   "prereg"
+  ],
+  [
+   "C2 precision (label thr25, headline-only and |X|>=0.10)",
+   "prereg"
+  ],
+  [
+   "C2 label at the 100th-ranked move (thr100)",
+   "exploratory"
+  ],
+  [
+   "C2 base = same-universe, same dv/ATR tercile no-news names",
+   "exploratory"
+  ],
+  [
+   "C2w same-time movers: top 25 up + top 25 down forward-90 moves per event window",
+   "exploratory"
+  ],
+  [
+   "WHO: 90-min max move (either side) vs matched controls P, |X|>=0.10",
+   "exploratory"
+  ],
+  [
+   "WHO: same, headline-only |X|<0.10",
+   "exploratory"
+  ],
+  [
+   "WHO: vs volume-matched controls D14",
+   "exploratory"
+  ],
+  [
+   "WHO: |adj 60-min move| variant",
+   "exploratory"
+  ],
+  [
+   "WHO: vs unconditional no-news base (not matched on X)",
+   "exploratory"
+  ],
+  [
+   "P0 (ALL, |X|>=0.10, 60 min excess)",
+   "prereg"
+  ],
+  [
+   "D13 headline-only excess",
+   "prereg"
+  ],
+  [
+   "D9 5-minute horizon at P0",
+   "prereg"
+  ],
+  [
+   "WHICH-WAY: hit rate / path skew / label side variants",
+   "exploratory"
+  ],
+  [
+   "WHICH-WAY: post-stamp reaction sign (R) instead of X",
+   "exploratory"
+  ],
+  [
+   "cuts by class / batch / size: 17 cells x 4 statistics (day-catalogue precision, same-time precision, WHO, WHICH-WAY); the 8 class cells of WHICH-WAY are PREREG D1-D8",
+   "exploratory"
+  ],
+  [
+   "T1 (60-minute time exit) on P0 events",
+   "prereg"
+  ],
+  [
+   "T1 on headline-only events / on the |X|>=0.20 bucket / long-short",
+   "exploratory"
+  ]
+ ],
+ "counts": {
+  "exploratory": 12,
+  "prereg": 6
+ },
+ "cut_cells": 17
+}

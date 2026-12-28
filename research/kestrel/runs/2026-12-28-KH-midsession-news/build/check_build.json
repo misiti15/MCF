@@ -1,0 +1,482 @@
+{
+ "costs": {
+  "max_abs_diff_per_share_vs_mcf_costs_lot_costs": 6.938893903907228e-18,
+  "pass": true,
+  "lr8_strict_formula": "2 x ($0.01 + 1 bp) + 1.4 bp, per share at the decision price"
+ },
+ "tables": {
+  "event_dups": 0,
+  "event_symbol_session_dups": 0,
+  "control_dups": 0,
+  "control_is_event_symbol": 0,
+  "control_P_with_item_that_day": 0,
+  "control_S4_with_item_before_md": 0,
+  "control_earnings": 0,
+  "control_not_feed_covered": 0,
+  "control_not_in_U": 0,
+  "control_rule_violations": 0,
+  "control_rank_gt5": 0,
+  "n_ctrl_P_mismatch": 0,
+  "rows_in_excluded_sessions": 0,
+  "split_date_errors": 0,
+  "events_dev_max_session": "2026-09-30",
+  "events_holdout_min_session": "2026-10-06",
+  "events_copy_split_errors": 0,
+  "controls_dev_max_session": "2026-09-30",
+  "controls_holdout_min_session": "2026-10-06",
+  "controls_copy_split_errors": 0,
+  "catalogue_dev_max_session": "2026-09-30",
+  "catalogue_holdout_min_session": "2026-10-06",
+  "catalogue_copy_split_errors": 0,
+  "pool_dev_max_session": "2026-09-30",
+  "pool_holdout_min_session": "2026-10-06",
+  "pool_copy_split_errors": 0,
+  "earliest_created_et": "10:00:40",
+  "latest_created_et": "14:31:32",
+  "earliest_decision_minute": 32,
+  "entries_before_0950": 0,
+  "events_60m_window_capped_at_1554": 0,
+  "event_side_zero": 0,
+  "nan_X": 0,
+  "nan_adj_60": 0,
+  "dst_errors": 0,
+  "pass": true
+ },
+ "split_adjust": {
+  "symbol_sessions_compared": 731990,
+  "last_1min_close_vs_next_prior_daily_close_gt5pct": 141,
+  "gt20pct": 33,
+  "events_abs_move_from_prior_close_gt_ln1.5": 4,
+  "note": "bars are split-adjusted as of the pull date; internal consistency only",
+  "pass": true
+ },
+ "counts": {
+  "sessions": [
+   {
+    "split": "dev",
+    "excluded": "not NEWS-OK",
+    "n": 4
+   },
+   {
+    "split": "holdout",
+    "excluded": "half-day",
+    "n": 2
+   },
+   {
+    "split": "holdout",
+    "excluded": "short pack",
+    "n": 2
+   },
+   {
+    "split": "purge",
+    "excluded": "purge",
+    "n": 3
+   },
+   {
+    "split": "warmup",
+    "excluded": "warm-up",
+    "n": 10
+   }
+  ],
+  "scored_sessions": {
+   "dev": 93,
+   "holdout": 53
+  },
+  "events_by_split_delay": [
+   {
+    "split": "dev",
+    "delay": 0,
+    "n": 5432
+   },
+   {
+    "split": "dev",
+    "delay": 5,
+    "n": 5436
+   },
+   {
+    "split": "holdout",
+    "delay": 0,
+    "n": 3364
+   },
+   {
+    "split": "holdout",
+    "delay": 5,
+    "n": 3366
+   },
+   {
+    "split": "purge",
+    "delay": 0,
+    "n": 190
+   },
+   {
+    "split": "purge",
+    "delay": 5,
+    "n": 190
+   }
+  ],
+  "events_d0_by_split": {
+   "dev": 5432,
+   "holdout": 3364,
+   "purge": 190
+  },
+  "events_d0_sessions_by_split": {
+   "dev": 93,
+   "holdout": 53,
+   "purge": 3
+  },
+  "events_d0_nonearn_absX_ge_010": {
+   "dev": 1968,
+   "holdout": 1113,
+   "purge": 80
+  },
+  "events_d0_nonearn_absX_ge_010_matched": {
+   "dev": 1842,
+   "holdout": 1032,
+   "purge": 77
+  },
+  "events_d0_nonearn_absX_ge_020_matched": {
+   "dev": 498,
+   "holdout": 245,
+   "purge": 30
+  },
+  "events_d0_earn": {
+   "holdout": 23,
+   "dev": 21
+  },
+  "controls_by_split_variant_delay": [
+   {
+    "split": "dev",
+    "variant": "D14",
+    "delay": 0,
+    "n": 8714
+   },
+   {
+    "split": "dev",
+    "variant": "D14",
+    "delay": 5,
+    "n": 8833
+   },
+   {
+    "split": "dev",
+    "variant": "P",
+    "delay": 0,
+    "n": 18274
+   },
+   {
+    "split": "dev",
+    "variant": "P",
+    "delay": 5,
+    "n": 18466
+   },
+   {
+    "split": "dev",
+    "variant": "S4",
+    "delay": 0,
+    "n": 18616
+   },
+   {
+    "split": "dev",
+    "variant": "S4",
+    "delay": 5,
+    "n": 18792
+   },
+   {
+    "split": "holdout",
+    "variant": "D14",
+    "delay": 0,
+    "n": 5317
+   },
+   {
+    "split": "holdout",
+    "variant": "D14",
+    "delay": 5,
+    "n": 5316
+   },
+   {
+    "split": "holdout",
+    "variant": "P",
+    "delay": 0,
+    "n": 11221
+   },
+   {
+    "split": "holdout",
+    "variant": "P",
+    "delay": 5,
+    "n": 11345
+   },
+   {
+    "split": "holdout",
+    "variant": "S4",
+    "delay": 0,
+    "n": 11441
+   },
+   {
+    "split": "holdout",
+    "variant": "S4",
+    "delay": 5,
+    "n": 11564
+   },
+   {
+    "split": "purge",
+    "variant": "D14",
+    "delay": 0,
+    "n": 266
+   },
+   {
+    "split": "purge",
+    "variant": "D14",
+    "delay": 5,
+    "n": 288
+   },
+   {
+    "split": "purge",
+    "variant": "P",
+    "delay": 0,
+    "n": 657
+   },
+   {
+    "split": "purge",
+    "variant": "P",
+    "delay": 5,
+    "n": 616
+   },
+   {
+    "split": "purge",
+    "variant": "S4",
+    "delay": 0,
+    "n": 665
+   },
+   {
+    "split": "purge",
+    "variant": "S4",
+    "delay": 5,
+    "n": 630
+   }
+  ],
+  "events_d0_by_month": {
+   "2026-05": 575,
+   "2026-06": 1146,
+   "2026-07": 1329,
+   "2026-08": 1185,
+   "2026-09": 1197,
+   "2026-10": 1460,
+   "2026-11": 1216,
+   "2026-12": 878
+  },
+  "events_d0_by_class": {
+   "ANALYST": {
+    "dev": 1303,
+    "holdout": 1133,
+    "purge": 61
+   },
+   "DEAL": {
+    "dev": 915,
+    "holdout": 487,
+    "purge": 34
+   },
+   "EARN": {
+    "dev": 331,
+    "holdout": 253,
+    "purge": 20
+   },
+   "FDA": {
+    "dev": 123,
+    "holdout": 73,
+    "purge": 2
+   },
+   "LEGAL": {
+    "dev": 151,
+    "holdout": 37,
+    "purge": 1
+   },
+   "MNA": {
+    "dev": 217,
+    "holdout": 111,
+    "purge": 4
+   },
+   "OFFER": {
+    "dev": 92,
+    "holdout": 40,
+    "purge": 2
+   },
+   "OTHER": {
+    "dev": 2300,
+    "holdout": 1230,
+    "purge": 66
+   }
+  },
+  "events_d0_p0_by_class": {
+   "ANALYST": {
+    "dev": 456,
+    "holdout": 373,
+    "purge": 24
+   },
+   "DEAL": {
+    "dev": 316,
+    "holdout": 156,
+    "purge": 14
+   },
+   "EARN": {
+    "dev": 94,
+    "holdout": 64,
+    "purge": 11
+   },
+   "FDA": {
+    "dev": 55,
+    "holdout": 20,
+    "purge": 1
+   },
+   "LEGAL": {
+    "dev": 45,
+    "holdout": 9,
+    "purge": 1
+   },
+   "MNA": {
+    "dev": 78,
+    "holdout": 35,
+    "purge": 3
+   },
+   "OFFER": {
+    "dev": 30,
+    "holdout": 12,
+    "purge": 1
+   },
+   "OTHER": {
+    "dev": 768,
+    "holdout": 363,
+    "purge": 22
+   }
+  },
+  "events_d0_by_stamp_halfhour": {
+   "10:00": 180,
+   "10:30": 161,
+   "11:00": 1386,
+   "11:30": 235,
+   "12:00": 169,
+   "12:30": 102,
+   "13:00": 195,
+   "14:00": 6554,
+   "14:30": 4
+  },
+  "events_d0_side": [
+   {
+    "split": "dev",
+    "side": -1.0,
+    "n": 2756
+   },
+   {
+    "split": "dev",
+    "side": 1.0,
+    "n": 2676
+   },
+   {
+    "split": "holdout",
+    "side": -1.0,
+    "n": 1686
+   },
+   {
+    "split": "holdout",
+    "side": 1.0,
+    "n": 1678
+   },
+   {
+    "split": "purge",
+    "side": -1.0,
+    "n": 96
+   },
+   {
+    "split": "purge",
+    "side": 1.0,
+    "n": 94
+   }
+  ],
+  "events_d0_short_etb": 4511,
+  "unmatched_share_p0": {
+   "dev": 0.06402439024390238,
+   "holdout": 0.07277628032345018,
+   "purge": 0.03749999999999998
+  },
+  "n_ctrl_P_distribution_p0": {
+   "0": 210,
+   "1": 289,
+   "2": 320,
+   "3": 348,
+   "4": 333,
+   "5": 1661
+  }
+ },
+ "catalogue": {
+  "stored_sessions": 22,
+  "shared_sessions": 20,
+  "share_of_rebuilt_names_in_stored_all_set": 0.671,
+  "per_session_share_min": 0.52,
+  "per_session_share_median": 0.66,
+  "share_of_stored_rows_decided_from_0950_found_in_rebuilt": 0.9943646097492251,
+  "stored_rows_decided_before_0950_share": 0.62,
+  "catalogue_sessions": 149,
+  "top25_rows_per_session_side_min": 25,
+  "universe_names_per_session_median": 1232.0,
+  "pass_60pct": true
+ },
+ "perturb": {
+  "sessions": [
+   "2026-08-11",
+   "2026-09-04",
+   "2026-09-24",
+   "2026-10-22",
+   "2026-11-11",
+   "2026-11-25",
+   "2026-12-10",
+   "2026-12-23"
+  ],
+  "windows": 132,
+  "rows_compared": 169662,
+  "feature_columns": 50,
+  "feature_mismatches": 0,
+  "matching_mismatches": 0,
+  "share_of_rows_whose_60m_outcome_changed_min": 0.9991645781119465,
+  "pass": true
+ },
+ "recompute": {
+  "rows": [
+   {
+    "session": "2026-08-12",
+    "symbol": "DASH",
+    "delay": 0,
+    "kind": "event",
+    "fields_compared": 34,
+    "max_abs_diff": 6.661338147750939e-16,
+    "worst_field": "beta"
+   },
+   {
+    "session": "2026-06-29",
+    "symbol": "IEX",
+    "delay": 0,
+    "kind": "event",
+    "fields_compared": 34,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "worst_field": "beta"
+   },
+   {
+    "session": "2026-10-29",
+    "symbol": "APO",
+    "delay": 5,
+    "kind": "event",
+    "fields_compared": 34,
+    "max_abs_diff": 0.0,
+    "worst_field": "prev_close"
+   },
+   {
+    "session": "2026-07-10",
+    "symbol": "PRIM",
+    "delay": 0,
+    "kind": "control",
+    "fields_compared": 34,
+    "max_abs_diff": 4.440892098500626e-16,
+    "worst_field": "beta"
+   }
+  ],
+  "max_abs_diff": 6.661338147750939e-16,
+  "pass": true
+ }
+}
