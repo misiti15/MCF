@@ -76,3 +76,9 @@ On 137 sampled quotes, the median half-spread was 7.8 bp at 09:50, 10.6 at 10:00
 - No Live results are used, so no Live rule change affects these figures.
 
 Files: PREREG.md, PROPOSALS.md, code/ (lib, net, s0-s3 data, trades, confirm, score, desc, chart), results/ (fit, power, check, check_all, halts, t4b_days). Bars were scratch and are deleted; s0 to s3 rebuild them.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B19 is done: FAIL. No owner decisions, no testing-admission candidates, no setup changes.
+- PROPOSALS.md has two method notes (measured spreads; borrow and uptick-rule lines in every short study on volatile stocks) and two record-only backlog lines.
+- New topics B73 to B76 are in TOPICS.md. Commits: plan 15c0382a, pick frozen 080e2ee2, results 77dcf391.
+- Scope slip, disclosed: while checking which sites were reachable, this run fetched one public README from another GitHub repository (fja05680/sp500), which is outside this session's repository scope. Nothing from it was used.
