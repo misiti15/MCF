@@ -78,6 +78,9 @@ live:
     - GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
     - GEN-261205-01-Ret15mATRge0p16-RSI14le36-MID-QQQgt0p3-hold-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
     - GEN-261205-22-Ret15mATRlem0p068-BarsSinceHODge44-LUNCH-SPYgt0p5-hold-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
+    - GEN-261227-01-MACDhge0p078-Slope6lem0p018-OPEN-BRvwlt0p4-hold-long   # NEW GEN-WEEKLY-1227 generator pick (from session 2026-12-28); appended last so existing setups keep their priority
+    - GEN-261227-03-NewLOD-AM-SPYgt0p5-hold-long   # NEW GEN-WEEKLY-1227 generator pick (from session 2026-12-28); appended last so existing setups keep their priority
+    - GEN-261227-05-EMAdChgge0p028-Ret15mATRlem0p04-PM-BRvwgt0p7-hold-long   # NEW GEN-WEEKLY-1227 generator pick (from session 2026-12-28); appended last so existing setups keep their priority
 # REPS2-LANE (owner yes 2026-11-18, research/reps2/NOTES.md section 3): the low-rep fast lane's rare-trigger setups
 # (< 0.5 signals/session where they live) run SHADOW-ONLY in Testing A (full universe since 11-12): no orders, slots,
 # latch or halt, never counted as live reps or toward On Deck / Primary minimums (SRCV1 weight 0). The list is
@@ -2155,4 +2158,202 @@ strategies:
     window: [950, 1500]
     scale_out_r: null
     twin_group: ST7-T1
+  GEN-261227-01-MACDhge0p078-Slope6lem0p018-OPEN-BRvwlt0p4-hold-long:
+    # GEN-WEEKLY-1227 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-27, from session 2026-12-28): generator pick (tier 1, max overlap 0.462 < 0.60 with LD7-ns1-idxturn-holdtr-long), research/generator/runs/2026-12-27.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261227-01-macdh-hi-open-long.py
+    context:
+    - breadth
+    min_adv: 20000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-27
+    gen:
+      date: '2026-12-27'
+      spec:
+        side: long
+        window: OPEN
+        geom: hold
+        min_adv: 20000000.0
+        conds:
+        - - breadth
+          - <
+          - 0.4
+        - - macd_hist
+          - '>='
+          - 0.078
+        - - slope6_atr
+          - <=
+          - -0.018
+      key: 88e63c569285679b
+      screen:
+        train:
+          n: 1031
+          exp_r: 0.2377
+          t: 0.9
+          win: 0.381
+          days: 89
+        valid:
+          n: 1739
+          exp_r: 0.1325
+          t: 0.81
+          win: 0.429
+          days: 94
+        all:
+          n: 2770
+          exp_r: 0.1717
+          t: 1.2
+          win: 0.411
+          days: 183
+        per_day: 5.944
+        per_day_valid: 7.496
+        per_day_median60: 4.0
+        expected_live_per_day: 4.4
+        exp_up: 1.2359
+        exp_down: -0.3205
+        exp_flat: -0.0403
+        excess_train: 0.1063
+        excess_valid: 0.0628
+        tier1: true
+        score: 1.06
+        max_overlap: 0.462
+        overlap_with: LD7-ns1-idxturn-holdtr-long
+        n_tried_in_run: 3110
+  GEN-261227-03-NewLOD-AM-SPYgt0p5-hold-long:
+    # GEN-WEEKLY-1227 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-27, from session 2026-12-28): generator pick (tier 1, max overlap 0.461 < 0.60 with GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long), research/generator/runs/2026-12-27.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261227-03-newlod-am-long.py
+    context:
+    - spy_fo
+    min_adv: 50000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-27
+    gen:
+      date: '2026-12-27'
+      spec:
+        side: long
+        window: AM
+        geom: hold
+        min_adv: 50000000.0
+        conds:
+        - - new_lod
+          - ==
+          - 1.0
+        - - spy_fo
+          - '>'
+          - 0.5
+      key: 4fdfe6543d80abdd
+      screen:
+        train:
+          n: 841
+          exp_r: 0.1913
+          t: 1.08
+          win: 0.468
+          days: 32
+        valid:
+          n: 1147
+          exp_r: 0.0491
+          t: 0.55
+          win: 0.442
+          days: 36
+        all:
+          n: 1988
+          exp_r: 0.1093
+          t: 1.2
+          win: 0.453
+          days: 68
+        per_day: 4.266
+        per_day_valid: 4.944
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1714
+        exp_down: -0.1468
+        exp_flat: -0.0679
+        excess_train: -0.0888
+        excess_valid: 0.1073
+        tier1: true
+        score: 0.55
+        max_overlap: 0.461
+        overlap_with: GEN-261027-03-NewLOD-DayPosle0p19-SMA20dlem0p59-LAM-SPYgt0p5-hold-long
+        n_tried_in_run: 3110
+  GEN-261227-05-EMAdChgge0p028-Ret15mATRlem0p04-PM-BRvwgt0p7-hold-long:
+    # GEN-WEEKLY-1227 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-27, from session 2026-12-28): generator pick (tier 1, max overlap 0.462 < 0.60 with GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long), research/generator/runs/2026-12-27.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261227-05-emadchg-hi-pm-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-27
+    gen:
+      date: '2026-12-27'
+      spec:
+        side: long
+        window: PM
+        geom: hold
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.7
+        - - emaDiff_chg3
+          - '>='
+          - 0.028
+        - - ret3_atr
+          - <=
+          - -0.04
+      key: f0b578f9c42410ef
+      screen:
+        train:
+          n: 4270
+          exp_r: 0.0562
+          t: 0.4
+          win: 0.469
+          days: 89
+        valid:
+          n: 3932
+          exp_r: 0.0776
+          t: 0.75
+          win: 0.505
+          days: 64
+        all:
+          n: 8202
+          exp_r: 0.0665
+          t: 0.75
+          win: 0.486
+          days: 153
+        per_day: 17.601
+        per_day_valid: 16.948
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1545
+        exp_down: -0.5413
+        exp_flat: -0.2268
+        excess_train: -0.0016
+        excess_valid: 0.1098
+        tier1: true
+        score: 0.4
+        max_overlap: 0.462
+        overlap_with: GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long
+        n_tried_in_run: 3110
 shadow_setups: []

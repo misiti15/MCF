@@ -80,6 +80,8 @@ live:
     - GEN-261205-17-Ret5mge0p21-FromPCATRlem0p96-LAM-SPYgt0p25-hold-long   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
     - GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
     - GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short   # NEW SEATFILL-1206 GENX-FILL generator pick; appended last so existing setups keep their priority
+    - GEN-261227-02-ORBfailUp-UpWickge0p44-FromOpenATRlem0p2-OPEN-BRoplt0p5-hold-long   # NEW GEN-WEEKLY-1227 generator pick (from session 2026-12-28); appended last so existing setups keep their priority
+    - GEN-261227-04-UpWickge0p44-Ret5mlem0p32-Since950ATRge0p16-AM-SPYgt0p25-t1s1-long   # NEW GEN-WEEKLY-1227 generator pick (from session 2026-12-28); appended last so existing setups keep their priority
 strategies:
   GEN-261205-16-VWAPxDn-Ret15mlem0p19-SMA50dlem1p7-LATE-BRvwlt0p5-t1s1-long:
     # SEATFILL-1206 (owner 2026-12-04 seat fill, Sunday 12-06 reserve; from session 2026-12-07): GENX-FILL (owner 2026-12-04, one-time) generator pick, research/generator/genx_1205 batch04; long (GENX-MIX); block copied unchanged.
@@ -2017,4 +2019,144 @@ strategies:
         overlap_with: CWT14-failbrk-orl-p05-long
         n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
+  GEN-261227-02-ORBfailUp-UpWickge0p44-FromOpenATRlem0p2-OPEN-BRoplt0p5-hold-long:
+    # GEN-WEEKLY-1227 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-27, from session 2026-12-28): generator pick (tier 1, max overlap 0.286 < 0.60 with LD6-spy-dip020atr-breadthturn-spxl-holdtr-long), research/generator/runs/2026-12-27.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261227-02-orbfailup-open-long.py
+    context:
+    - breadth_open
+    min_adv: 95000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-27
+    gen:
+      date: '2026-12-27'
+      spec:
+        side: long
+        window: OPEN
+        geom: hold
+        min_adv: 95000000.0
+        conds:
+        - - breadth_open
+          - <
+          - 0.5
+        - - fromOpen_atr
+          - <=
+          - -0.2
+        - - orb_fail_up
+          - ==
+          - 1.0
+        - - upper_wick
+          - '>='
+          - 0.44
+      key: 4bc76e5002936fe4
+      screen:
+        train:
+          n: 196
+          exp_r: 0.2418
+          t: 1.15
+          win: 0.485
+          days: 68
+        valid:
+          n: 329
+          exp_r: 0.4172
+          t: 0.67
+          win: 0.438
+          days: 80
+        all:
+          n: 525
+          exp_r: 0.3517
+          t: 0.89
+          win: 0.455
+          days: 148
+        per_day: 1.127
+        per_day_valid: 1.418
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 2.2236
+        exp_down: -0.6178
+        exp_flat: 0.3956
+        excess_train: 0.1553
+        excess_valid: 0.264
+        tier1: true
+        score: 0.92
+        max_overlap: 0.286
+        overlap_with: LD6-spy-dip020atr-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3110
+  GEN-261227-04-UpWickge0p44-Ret5mlem0p32-Since950ATRge0p16-AM-SPYgt0p25-t1s1-long:
+    # GEN-WEEKLY-1227 (weekly Setup Generator batch of 5, owner GEN2 2026-11-25; daily seat fill 2026-12-27, from session 2026-12-28): generator pick (tier 1, max overlap 0.418 < 0.60 with GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long), research/generator/runs/2026-12-27.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261227-04-upwick-hi-am-long.py
+    context:
+    - spy_fo
+    min_adv: 95000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-27
+    gen:
+      date: '2026-12-27'
+      spec:
+        side: long
+        window: AM
+        geom: t1s1
+        min_adv: 95000000.0
+        conds:
+        - - ret1
+          - <=
+          - -0.32
+        - - ret_since950_atr
+          - '>='
+          - 0.16
+        - - spy_fo
+          - '>'
+          - 0.25
+        - - upper_wick
+          - '>='
+          - 0.44
+      key: cb6f84c7367d8bb5
+      screen:
+        train:
+          n: 657
+          exp_r: 0.0685
+          t: 0.63
+          win: 0.574
+          days: 63
+        valid:
+          n: 653
+          exp_r: 0.0218
+          t: 0.2
+          win: 0.528
+          days: 83
+        all:
+          n: 1310
+          exp_r: 0.0452
+          t: 0.56
+          win: 0.551
+          days: 146
+        per_day: 2.811
+        per_day_valid: 2.815
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1886
+        exp_down: -0.7506
+        exp_flat: -0.3653
+        excess_train: 0.1111
+        excess_valid: 0.0959
+        tier1: true
+        score: 0.45
+        max_overlap: 0.418
+        overlap_with: GEN-261125-01-RSI2le15-Gaplem2-Since950ATRge0p44-OPEN-QQQgt0p6-t1s1-long
+        n_tried_in_run: 3110
 shadow_setups: []
