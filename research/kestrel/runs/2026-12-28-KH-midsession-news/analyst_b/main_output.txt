@@ -1,0 +1,282 @@
+DEV scored sessions: 93 2026-05-14 2026-09-30
+non-earnings first-headline events: 5411 in catalogue universe: 5154 | |X|>=0.10: 1968 with P control: 1842
+
+### C1 RECALL: catalogue moves (50 per session) flagged by a first headline before the bulk of the move
+                                                     row  sessions  events_per_session  flagged_per_session  flagged_total  recall_of_50  sessions_with_any  best_day_flagged  expected_f_cat  lift_f_cat  diff_day_t_f_cat  expected_f_u  lift_f_u  diff_day_t_f_u  expected_fd_cat  lift_fd_cat  diff_day_t_fd_cat  expected_fd_u  lift_fd_u  diff_day_t_fd_u  expected_ctrl  lift_ctrl  diff_day_t_ctrl
+                                      any |X|, any class        93             55.4194               0.3441             32        0.0069                 26                 2          0.3134      1.0980            0.4978        0.3013    1.1422          0.6925              NaN          NaN                NaN            NaN        NaN              NaN            NaN        NaN              NaN
+                            direction-matched, |X|>=0.10        93             20.2581               0.1290             12        0.0026                 11                 2             NaN         NaN               NaN           NaN       NaN             NaN           0.1437       0.8979            -0.3939         0.1386     0.9311          -0.2509            NaN        NaN              NaN
+              any |X| with P control vs matched controls        93             49.5699               0.2473             23        0.0049                 19                 2             NaN         NaN               NaN           NaN       NaN             NaN              NaN          NaN                NaN            NaN        NaN              NaN         0.2611     0.9472          -0.1981
+dir-matched |X|>=0.10 with P control vs matched controls        93             18.9570               0.0860              8        0.0017                  7                 2             NaN         NaN               NaN           NaN       NaN             NaN              NaN          NaN                NaN            NaN        NaN              NaN         0.1306     0.6584          -0.9822
+
+### C1 ceiling: where the 50 catalogue moves per session sit (counts per session)
+                                                    row  per_session
+                                    all catalogue moves      50.0000
+extreme before the first decision minute of the session       1.9140
+           best decision time before 10:30 (m_dec < 60)      30.9355
+       best decision time 14:00 or later (m_dec >= 270)       4.0323
+               extreme at 14:03 or later (m_ext >= 273)       7.2151
+            symbol in the event universe U that session      36.0323
+                                earnings symbol-session       5.2581
+         any item tagged prev 16:00 -> 16:00 (any hour)      21.9032
+    item tagged before the session's first event window      18.9677
+       symbol has a first-headline event (non-earnings)       2.4086
+        ... flagged (event before the bulk of the move)       0.3441
+
+### Top-25 membership by news status (catalogue universe, non-earnings; timing ignored)
+                     grp  symbol_sessions  top25_share
+  first item mid-session             6299       0.0391
+item before first window            28643       0.0415
+        no item that day            78830       0.0315
+
+### Lead: events on symbols that are a top-25 move that day (event x move pairs)
+                              row  pairs  share  flagged  median_ahead_share  median_lead_min  dir_match_share_bigX  n_bigX
+                after the extreme    170 0.7589        0              0.2367        -164.0000                0.4500      80
+    before the best decision time     19 0.0848       18              0.9420          95.0000                0.3333       9
+between best decision and extreme     35 0.1562       14              0.4165          26.0000                0.9333      30
+                    FLAGGED pairs     32 0.1429       32              0.8935          80.0000                0.6316      19
+flagged pairs lead minutes quantiles: {0.1: 38.0, 0.25: 58.0, 0.5: 80.0, 0.75: 96.0, 0.9: 106.0} | share of move still ahead: {0.1: 0.62, 0.25: 0.74, 0.5: 0.89, 0.75: 0.96, 0.9: 1.0}
+flagged pairs by batch: {'14:00+': 15, '11:00-11:29': 9, '10:00-10:59': 5, '11:30-13:59': 3} | by class: {'OTHER': 16, 'ANALYST': 6, 'EARN': 5, 'MNA': 2, 'FDA': 1, 'DEAL': 1, 'LEGAL': 1} | by size: {'>=0.20': 12, '0.05-0.10': 7, '0.10-0.20': 7, '<0.05': 6}
+flagged: sessions 26 symbols 30 top session share 0.0625
+
+### C2 PRECISION: share of events followed by a catalogue-size 90-minute move (either side) vs base rates
+                   row  label                           base    n  sessions  precision  base_rate   lift  sess_lift_mean   diff  diff_sess_avg  diff_wo_best  diff_wo_top2  best_share  day_t
+            all events  lab25     catalogue-universe no-news 5154        93     0.0031     0.0018 1.7262          3.5709 0.0013         0.0019        0.0011        0.0009      0.1471 1.7636
+            all events  lab25 U no-news, same dv/ATR tercile 5154        93     0.0031     0.0014 2.1745          2.5775 0.0017         0.0023        0.0015        0.0013      0.1157 2.1642
+            all events  lab25             matched controls P 4610        93     0.0022     0.0009 2.3904          0.8974 0.0013         0.0019        0.0011        0.0008      0.1719 1.7282
+headline only |X|<0.10  lab25     catalogue-universe no-news 3270        93     0.0028     0.0017 1.6340          7.0738 0.0011         0.0019        0.0008        0.0005      0.2855 1.2438
+headline only |X|<0.10  lab25 U no-news, same dv/ATR tercile 3270        93     0.0028     0.0013 2.1426          1.9699 0.0015         0.0024        0.0012        0.0009      0.2084 1.5328
+headline only |X|<0.10  lab25             matched controls P 2847        93     0.0025     0.0005 4.5652          0.4167 0.0019         0.0030        0.0016        0.0012      0.1829 1.7430
+             |X|>=0.10  lab25     catalogue-universe no-news 1884        93     0.0037     0.0020 1.8613          2.0523 0.0017         0.0017        0.0012        0.0007      0.3017 1.2159
+             |X|>=0.10  lab25 U no-news, same dv/ATR tercile 1884        93     0.0037     0.0017 2.2168          2.0443 0.0020         0.0021        0.0015        0.0010      0.2603 1.4887
+             |X|>=0.10  lab25             matched controls P 1763        93     0.0017     0.0015 1.1321          0.5556 0.0002         0.0002       -0.0004       -0.0010      2.8571 0.1633
+            all events lab100     catalogue-universe no-news 5154        93     0.0093     0.0067 1.3866          1.5671 0.0026         0.0034        0.0021        0.0017      0.2037 1.7011
+            all events lab100 U no-news, same dv/ATR tercile 5154        93     0.0093     0.0060 1.5644          2.0039 0.0034         0.0041        0.0029        0.0025      0.1604 2.0943
+            all events lab100             matched controls P 4610        93     0.0078     0.0058 1.3383          0.9886 0.0020         0.0029        0.0013        0.0009      0.3297 1.2456
+headline only |X|<0.10 lab100     catalogue-universe no-news 3270        93     0.0061     0.0060 1.0238          1.5160 0.0001         0.0021       -0.0004       -0.0010      4.1019 0.7260
+headline only |X|<0.10 lab100 U no-news, same dv/ATR tercile 3270        93     0.0061     0.0050 1.2155          2.0971 0.0011         0.0031        0.0005       -0.0001      0.5346 1.0744
+headline only |X|<0.10 lab100             matched controls P 2847        93     0.0056     0.0034 1.6609          0.0595 0.0022         0.0041        0.0016        0.0008      0.3141 1.1872
+             |X|>=0.10 lab100     catalogue-universe no-news 1884        93     0.0149     0.0080 1.8567          1.7487 0.0069         0.0054        0.0059        0.0050      0.1455 2.1001
+             |X|>=0.10 lab100 U no-news, same dv/ATR tercile 1884        93     0.0149     0.0076 1.9681          2.3180 0.0073         0.0059        0.0063        0.0054      0.1410 2.3029
+             |X|>=0.10 lab100             matched controls P 1763        93     0.0113     0.0098 1.1583          0.7695 0.0016         0.0002        0.0010        0.0004      0.3659 0.0888
+
+### C2w SAME-TIME MOVERS (exploratory): share of events among the 50 biggest forward-90 movers of their own decision minute vs base rates
+                       row    label                           base    n  sessions  precision  base_rate   lift  sess_lift_mean    diff  diff_sess_avg  diff_wo_best  diff_wo_top2  best_share  day_t
+                all events     labw     catalogue-universe no-news 5154        93     0.0471     0.0368 1.2820          1.3478  0.0104         0.0107        0.0095        0.0087      0.0945 3.0810
+                all events     labw U no-news, same dv/ATR tercile 5154        93     0.0471     0.0349 1.3500          1.4420  0.0122         0.0126        0.0114        0.0106      0.0800 3.5608
+                all events     labw             matched controls P 4610        93     0.0466     0.0350 1.3336          1.8866  0.0117         0.0129        0.0107        0.0097      0.0967 2.9824
+    headline only |X|<0.10     labw     catalogue-universe no-news 3270        93     0.0370     0.0371 0.9961          1.0670 -0.0001         0.0010       -0.0011       -0.0021         NaN 0.2402
+    headline only |X|<0.10     labw U no-news, same dv/ATR tercile 3270        93     0.0370     0.0345 1.0710          1.1909  0.0025         0.0036        0.0014        0.0004      0.4367 0.9008
+    headline only |X|<0.10     labw             matched controls P 2847        93     0.0386     0.0291 1.3274          2.0077  0.0095         0.0109        0.0082        0.0072      0.1572 2.0892
+                 |X|>=0.10     labw     catalogue-universe no-news 1884        93     0.0648     0.0361 1.7923          1.8547  0.0286         0.0275        0.0264        0.0246      0.0841 3.9288
+                 |X|>=0.10     labw U no-news, same dv/ATR tercile 1884        93     0.0648     0.0356 1.8203          1.9869  0.0292         0.0281        0.0269        0.0251      0.0828 3.9457
+                 |X|>=0.10     labw             matched controls P 1763        93     0.0596     0.0444 1.3401          2.1768  0.0151         0.0147        0.0130        0.0114      0.1426 1.7655
+                 |X|>=0.20     labw     catalogue-universe no-news  561        91     0.0927     0.0356 2.6005          2.9369  0.0570         0.0604        0.0531        0.0490      0.0850 3.6069
+                 |X|>=0.20     labw U no-news, same dv/ATR tercile  561        91     0.0927     0.0365 2.5362          3.3146  0.0561         0.0586        0.0521        0.0477      0.0876 3.4584
+                 |X|>=0.20     labw             matched controls P  477        90     0.0818     0.0604 1.3526          1.1379  0.0213         0.0311        0.0171        0.0127      0.2131 1.5839
+   |X|>=0.10: mover WITH X labw_fol     catalogue-universe no-news 1884        93     0.0372     0.0196 1.8914          2.0218  0.0175         0.0164        0.0154        0.0138      0.1360 3.3133
+   |X|>=0.10: mover WITH X labw_fol U no-news, same dv/ATR tercile 1884        93     0.0372     0.0197 1.8820          2.1409  0.0174         0.0163        0.0152        0.0137      0.1379 3.2481
+   |X|>=0.10: mover WITH X labw_fol             matched controls P 1763        93     0.0335     0.0254 1.3150          1.7294  0.0080         0.0075        0.0057        0.0039      0.2972 1.3594
+   |X|>=0.20: mover WITH X labw_fol     catalogue-universe no-news  561        91     0.0535     0.0195 2.7403          3.0060  0.0340         0.0381        0.0294        0.0248      0.1489 2.6095
+   |X|>=0.20: mover WITH X labw_fol U no-news, same dv/ATR tercile  561        91     0.0535     0.0203 2.6309          3.4064  0.0331         0.0373        0.0285        0.0240      0.1542 2.5383
+   |X|>=0.20: mover WITH X labw_fol             matched controls P  477        90     0.0461     0.0326 1.4133          0.8256  0.0135         0.0210        0.0073        0.0022      0.4663 1.3052
+|X|>=0.10: mover AGAINST X  labw_ag     catalogue-universe no-news 1884        93     0.0287     0.0167 1.7174          1.8099  0.0120         0.0120        0.0100        0.0088      0.1708 2.5085
+|X|>=0.10: mover AGAINST X  labw_ag U no-news, same dv/ATR tercile 1884        93     0.0287     0.0160 1.7956          1.9854  0.0127         0.0128        0.0108        0.0096      0.1590 2.6707
+|X|>=0.10: mover AGAINST X  labw_ag             matched controls P 1763        93     0.0267     0.0199 1.3397          1.3625  0.0068         0.0069        0.0051        0.0034      0.2517 1.2421
+|X|>=0.20: mover AGAINST X  labw_ag     catalogue-universe no-news  561        91     0.0428     0.0163 2.6266          3.2185  0.0265         0.0290        0.0232        0.0201      0.1314 2.7234
+|X|>=0.20: mover AGAINST X  labw_ag U no-news, same dv/ATR tercile  561        91     0.0428     0.0163 2.6222          4.1764  0.0265         0.0281        0.0232        0.0200      0.1301 2.6087
+|X|>=0.20: mover AGAINST X  labw_ag             matched controls P  477        90     0.0377     0.0299 1.2617          0.6852  0.0078         0.0143        0.0037       -0.0006      0.5357 1.1411
+
+### C2w recall: of each window's same-time movers, share that are that window's headline names
+      batch  windows  sessions  movers_per_window  events_per_window  event_share_of_names  movers_flagged  recall  recall_over_event_share
+10:00-10:59      148        85            49.8649             1.4932                0.0012               7  0.0009                   0.7817
+11:00-11:29      161        92            49.8075             5.2360                0.0043              35  0.0044                   1.0208
+11:30-13:59      270        91            49.7519             1.4556                0.0012              15  0.0011                   0.9461
+     14:00+      314        92            49.6433            11.7739                0.0096             187  0.0120                   1.2492
+ALL windows      893        93            49.7424             5.7716                0.0047             244  0.0055                   1.1695
+
+### Day-catalogue names by news status, per-session (timing vs the move ignored)
+                     row                                                                     news  sessions  movers_per_session  share_of_movers_with_it  share_of_other_names_with_it  day_t_diff  top25_rate_if_news  top25_rate_no_item  day_t_rate_diff
+      non-earnings names item before the first event window (overnight / pre-market / first hour)        93             42.1075                   0.3091                        0.2491      5.7748              0.0418              0.0315           5.6858
+      non-earnings names                                                first item later that day        93             42.1075                   0.0638                        0.0552      1.7295              0.0395              0.0315           2.5462
+all names incl. earnings item before the first event window (overnight / pre-market / first hour)        93             46.3978                   0.3696                        0.2534      7.5278              0.0539              0.0315           8.0060
+all names incl. earnings                                                first item later that day        93             46.3978                   0.0577                        0.0549      0.6324              0.0399              0.0315           2.7200
+
+### WHO-MOVES: remaining absolute move after the decision, event minus reference (ATR units, before costs)
+                   row                                               stat  event_level    n  sessions     avg  sess_avg  wo_best  wo_top2  best_share   day_t  sd_sess
+            all events                         who90 - matched controls P       0.2253 4839        93  0.0035    0.0035   0.0025   0.0020      0.2946  1.4681   0.0229
+            all events                         who90 - volume-matched D14       0.2243 3780        93  0.0017    0.0020   0.0006   0.0000      0.6444  0.8084   0.0241
+            all events                       |adj60| - matched controls P       0.1069 4839        93  0.0016    0.0023   0.0011   0.0006      0.3321  1.2574   0.0175
+            all events     who90 - U no-news same tercile (X not matched)       0.2278 5411        93  0.0077    0.0075   0.0069   0.0062      0.1121  3.1540   0.0231
+            all events who90 - catalogue-universe no-news (X not matched)       0.2278 5411        93  0.0081    0.0077   0.0073   0.0066      0.1038  3.2117   0.0232
+headline only |X|<0.10                         who90 - matched controls P       0.2072 2997        93  0.0037    0.0044   0.0023   0.0015      0.3846  1.4170   0.0301
+headline only |X|<0.10                         who90 - volume-matched D14       0.2071 2301        93  0.0045    0.0061   0.0028   0.0017      0.3851  1.6277   0.0363
+headline only |X|<0.10                       |adj60| - matched controls P       0.0978 2997        93  0.0010    0.0017   0.0002  -0.0005      0.7979  0.6764   0.0245
+headline only |X|<0.10     who90 - U no-news same tercile (X not matched)       0.2083 3443        93 -0.0025   -0.0019  -0.0035  -0.0043         NaN -0.6860   0.0266
+headline only |X|<0.10 who90 - catalogue-universe no-news (X not matched)       0.2083 3443        93 -0.0030   -0.0026  -0.0041  -0.0047         NaN -0.9453   0.0270
+             |X|>=0.10                         who90 - matched controls P       0.2547 1842        93  0.0032    0.0016   0.0022   0.0014      0.3047  0.4072   0.0368
+             |X|>=0.10                         who90 - volume-matched D14       0.2511 1479        93 -0.0027   -0.0052  -0.0041  -0.0054         NaN -1.2623   0.0399
+             |X|>=0.10                       |adj60| - matched controls P       0.1218 1842        93  0.0027    0.0019   0.0018   0.0011      0.3271  0.6575   0.0277
+             |X|>=0.10     who90 - U no-news same tercile (X not matched)       0.2620 1968        93  0.0256    0.0222   0.0235   0.0216      0.0913  4.5588   0.0470
+             |X|>=0.10 who90 - catalogue-universe no-news (X not matched)       0.2620 1968        93  0.0275    0.0240   0.0255   0.0236      0.0844  4.9409   0.0468
+             |X|>=0.20                         who90 - matched controls P       0.3066  498        90  0.0016    0.0064  -0.0004  -0.0023      1.2257  0.7021   0.0862
+             |X|>=0.20                         who90 - volume-matched D14       0.3066  364        89 -0.0099   -0.0101  -0.0149  -0.0185         NaN -0.8738   0.1095
+             |X|>=0.20                       |adj60| - matched controls P       0.1511  498        90  0.0083    0.0081   0.0068   0.0054      0.1951  0.9816   0.0783
+             |X|>=0.20     who90 - U no-news same tercile (X not matched)       0.3238  586        91  0.0634    0.0577   0.0569   0.0508      0.1142  4.7942   0.1148
+             |X|>=0.20 who90 - catalogue-universe no-news (X not matched)       0.3238  586        91  0.0669    0.0623   0.0602   0.0542      0.1102  5.1384   0.1157
+
+### WHICH-WAY: does the sign of the batch-window move X predict the sign of what follows?
+                         row                                         stat    n  sessions     avg  sess_avg  wo_best  wo_top2  best_share   day_t  sd_sess
+         P0: |X|>=0.10 (ALL)                         excess adj 60m (ATR) 1842        93  0.0003   -0.0003  -0.0011  -0.0023      4.2495 -0.0838   0.0373
+         P0: |X|>=0.10 (ALL)                      event own adj 60m (ATR) 1842        93  0.0049    0.0048   0.0036   0.0023      0.2697  1.1188   0.0413
+         P0: |X|>=0.10 (ALL)                       controls adj 60m (ATR) 1842        93  0.0046    0.0051   0.0038   0.0031      0.1822  1.7374   0.0284
+         P0: |X|>=0.10 (ALL)                    hit-rate excess (adj60>0) 1842        93 -0.0036   -0.0057  -0.0070  -0.0100         NaN -0.4845   0.1128
+         P0: |X|>=0.10 (ALL) path skew excess (follow - against 90m, ATR) 1842        93 -0.0030   -0.0036  -0.0046  -0.0061         NaN -0.6194   0.0561
+         P0: |X|>=0.10 (ALL)           catalogue-size move WITH X, excess 1842        93  0.0002    0.0001  -0.0003  -0.0008      2.4000  0.1425   0.0068
+         P0: |X|>=0.10 (ALL)        catalogue-size move AGAINST X, excess 1842        93 -0.0000   -0.0000  -0.0006  -0.0006         NaN -0.0007   0.0062
+                   |X|>=0.20                         excess adj 60m (ATR)  498        90  0.0109    0.0077   0.0068   0.0050      0.3899  0.6790   0.1071
+                   |X|>=0.20                      event own adj 60m (ATR)  498        90  0.0182    0.0128   0.0136   0.0105      0.2656  1.1141   0.1089
+                   |X|>=0.20                       controls adj 60m (ATR)  498        90  0.0073    0.0051   0.0044   0.0020      0.4074  0.6818   0.0713
+                   |X|>=0.20                    hit-rate excess (adj60>0)  498        90  0.0030    0.0032  -0.0041  -0.0090      2.3187  0.1231   0.2434
+                   |X|>=0.20 path skew excess (follow - against 90m, ATR)  498        90  0.0080    0.0062   0.0041   0.0002      0.4964  0.3912   0.1507
+                   |X|>=0.20           catalogue-size move WITH X, excess  498        90  0.0003    0.0006  -0.0013  -0.0014      5.3333  0.4859   0.0113
+                   |X|>=0.20        catalogue-size move AGAINST X, excess  498        90 -0.0017   -0.0017  -0.0018  -0.0018         NaN -1.7330   0.0092
+  D13 headline only |X|<0.10                         excess adj 60m (ATR) 2997        93  0.0002   -0.0006  -0.0006  -0.0013      3.3704 -0.1913   0.0293
+  D13 headline only |X|<0.10                      event own adj 60m (ATR) 2997        93  0.0048    0.0030   0.0040   0.0032      0.1783  0.8782   0.0332
+  D13 headline only |X|<0.10                       controls adj 60m (ATR) 2997        93  0.0046    0.0036   0.0037   0.0032      0.1981  1.6127   0.0216
+  D13 headline only |X|<0.10                    hit-rate excess (adj60>0) 2997        93  0.0077    0.0089   0.0053   0.0030      0.3165  0.9086   0.0943
+  D13 headline only |X|<0.10 path skew excess (follow - against 90m, ATR) 2997        93  0.0010    0.0004  -0.0001  -0.0011      1.1300  0.0868   0.0456
+  D13 headline only |X|<0.10           catalogue-size move WITH X, excess 2997        93  0.0016    0.0016   0.0013   0.0010      0.2083  2.0488   0.0075
+  D13 headline only |X|<0.10        catalogue-size move AGAINST X, excess 2997        93  0.0005    0.0016   0.0002  -0.0002      0.6818  1.0108   0.0152
+    P0 size, other horizon 5                             excess adj (ATR) 1842        93 -0.0004   -0.0006  -0.0008  -0.0011         NaN -0.4010   0.0146
+   P0 size, other horizon 15                             excess adj (ATR) 1842        93 -0.0029   -0.0037  -0.0037  -0.0042         NaN -1.5973   0.0225
+   P0 size, other horizon 30                             excess adj (ATR) 1842        93 -0.0021   -0.0038  -0.0030  -0.0038         NaN -1.3668   0.0271
+P0 size, other horizon close                             excess adj (ATR) 1842        93 -0.0077   -0.0066  -0.0094  -0.0112         NaN -0.8580   0.0745
+P0 hit rate event / controls: 0.503800217155266 0.5073651827723489 | label-1 events: share with the big side = sign(X): 0.6666666666666666 n 3 | controls: 0.5974842767295597
+
+### WHICH-WAY exploratory: post-stamp reaction sign
+                                                                                  row            stat   n  sessions     avg  sess_avg  wo_best  wo_top2  best_share   day_t  sd_sess
+events with |R| >= 0.05 ATR: adj 60m signed by the post-stamp reaction R (no control) own carry (ATR) 631        92  0.0011   -0.0030  -0.0014  -0.0035      2.2975 -0.3505   0.0808
+                                                    ... R and pre-stamp drift D agree own carry (ATR) 329        89  0.0153    0.0150   0.0107   0.0069      0.3145  1.3726   0.1031
+                                                                      ... R against D own carry (ATR) 302        89 -0.0144   -0.0265  -0.0174  -0.0203         NaN -1.7484   0.1429
+
+### CUTS - capture precision (label thr25 vs catalogue-universe no-news base) and C1 flags
+  cut                                value    n  sessions  c1_flagged  c1_expected  c1_lift  precision  base_rate   lift    diff  diff_wo_best  diff_wo_top2  best_share   day_t
+class                              ANALYST 1233        93           6       6.1840   0.9702     0.0024     0.0016 1.5614  0.0009        0.0001       -0.0007      0.9244  0.0264
+class                                 DEAL  878        92           1       5.3575   0.1867     0.0011     0.0019 0.5956 -0.0008       -0.0019       -0.0019         NaN -0.5684
+class                                 EARN  295        86           5       1.6364   3.0554     0.0068     0.0019 3.5075  0.0048        0.0015       -0.0018      0.6962  1.1485
+class                                  FDA  112        64           1       0.8387   1.1923     0.0000     0.0022 0.0000 -0.0022       -0.0022       -0.0022         NaN -7.6228
+class                                LEGAL  144        71           1       0.5763   1.7351     0.0000     0.0014 0.0000 -0.0014       -0.0014       -0.0014         NaN -7.5856
+class                                  MNA  203        82           2       1.3215   1.5134     0.0000     0.0018 0.0000 -0.0018       -0.0018       -0.0018         NaN -7.6519
+class                                OFFER   88        56           0       0.7747   0.0000     0.0000     0.0024 0.0000 -0.0024       -0.0025       -0.0025         NaN -7.1708
+class                                OTHER 2201        93          16      12.4538   1.2847     0.0045     0.0019 2.4527  0.0027        0.0023        0.0018      0.1686  1.7938
+class HARD (EARN/MNA/OFFER/FDA/LEGAL/DEAL) 1720        92          10      10.5053   0.9519     0.0017     0.0019 0.9173 -0.0002       -0.0007       -0.0013         NaN -0.1110
+batch                          10:00-10:59  221        84           5       5.4438   0.9185     0.0045     0.0061 0.7401 -0.0016       -0.0062       -0.0063         NaN -1.0240
+batch                          11:00-11:29  843        92           9       8.8067   1.0219     0.0059     0.0021 2.8182  0.0038        0.0027        0.0015      0.3100  1.5036
+batch                          11:30-13:59  393        91           3       2.6652   1.1256     0.0025     0.0015 1.7383  0.0011       -0.0015       -0.0015      2.3545  0.7350
+batch                               14:00+ 3697        92          15      12.2274   1.2268     0.0024     0.0015 1.6163  0.0009        0.0007        0.0004      0.2914  1.0288
+ size                                <0.05 1894        93           6       8.8729   0.6762     0.0026     0.0016 1.6161  0.0010        0.0005       -0.0000      0.5246  1.0334
+ size                            0.05-0.10 1376        93           7       6.9214   1.0114     0.0029     0.0018 1.6570  0.0012        0.0004       -0.0003      0.6295  0.5769
+ size                            0.10-0.20 1323        93           7       7.7288   0.9057     0.0015     0.0017 0.8770 -0.0002       -0.0010       -0.0017         NaN -0.1245
+ size                               >=0.20  561        91          12       5.6200   2.1352     0.0089     0.0026 3.3777  0.0063        0.0046        0.0029      0.2791  1.4007
+
+### CUTS - same-time movers (labw: top 25 up / 25 down of the event's own decision minute) vs catalogue-universe no-news base; last columns vs matched controls P
+                                 row   cut  precision  base_rate   lift  vs_ctrl_diff  vs_ctrl_day_t    n  sessions     avg  sess_avg  wo_best  wo_top2  best_share   day_t  sd_sess
+                             ANALYST class     0.0519     0.0365 1.4213        0.0137         1.2064 1233        93  0.0154    0.0127   0.0134   0.0118      0.1373  1.7064   0.0718
+                                DEAL class     0.0353     0.0371 0.9505        0.0029        -0.4454  878        92 -0.0018   -0.0067  -0.0047  -0.0066         NaN -1.1819   0.0541
+                                EARN class     0.0881     0.0375 2.3489        0.0593         2.7059  295        86  0.0506    0.0524   0.0446   0.0386      0.1276  2.5800   0.1883
+                                 FDA class     0.0625     0.0371 1.6854        0.0351         1.5718  112        64  0.0254    0.0279   0.0170   0.0083      0.3443  1.0712   0.2083
+                               LEGAL class     0.0417     0.0358 1.1626        0.0206         1.4074  144        71  0.0058    0.0133  -0.0009  -0.0076      1.1520  0.5980   0.1877
+                                 MNA class     0.0345     0.0361 0.9557        0.0061         0.7131  203        82 -0.0016    0.0018  -0.0063  -0.0111         NaN  0.1085   0.1483
+                               OFFER class     0.0227     0.0363 0.6267       -0.0235        -1.3665   88        56 -0.0135   -0.0186  -0.0251  -0.0367         NaN -1.4540   0.0957
+                               OTHER class     0.0454     0.0368 1.2345        0.0081         1.6875 2201        93  0.0086    0.0093   0.0067   0.0049      0.2302  1.7173   0.0520
+HARD (EARN/MNA/OFFER/FDA/LEGAL/DEAL) class     0.0459     0.0369 1.2438        0.0149         2.0848 1720        92  0.0090    0.0078   0.0072   0.0056      0.2121  1.4112   0.0529
+                         10:00-10:59 batch     0.0317     0.0371 0.8526       -0.0175        -1.5090  221        84 -0.0055   -0.0123  -0.0142  -0.0189         NaN -1.1543   0.0973
+                         11:00-11:29 batch     0.0415     0.0348 1.1924        0.0095         1.4248  843        92  0.0067    0.0108   0.0039   0.0018      0.4319  1.4234   0.0727
+                         11:30-13:59 batch     0.0356     0.0368 0.9680        0.0021         0.2186  393        91 -0.0012   -0.0023  -0.0035  -0.0058         NaN -0.2417   0.0903
+                              14:00+ batch     0.0506     0.0372 1.3598        0.0148         2.9992 3697        92  0.0134    0.0122   0.0121   0.0108      0.1048  2.9251   0.0400
+                               <0.05  size     0.0354     0.0372 0.9497        0.0097         1.7660 1894        93 -0.0019   -0.0009  -0.0031  -0.0041         NaN -0.1849   0.0444
+                           0.05-0.10  size     0.0392     0.0370 1.0603        0.0093         1.2977 1376        93  0.0022    0.0021   0.0003  -0.0010      0.8538  0.3576   0.0569
+                           0.10-0.20  size     0.0529     0.0363 1.4561        0.0128         1.5019 1323        93  0.0166    0.0178   0.0142   0.0122      0.1549  2.2913   0.0750
+                              >=0.20  size     0.0927     0.0356 2.6005        0.0213         1.5839  561        91  0.0570    0.0604   0.0531   0.0490      0.0850  3.6069   0.1599
+
+### CUTS - WHO (who90 minus matched controls P, all |X|)
+                                 row   cut  event_level  ctrl_level    n  sessions     avg  sess_avg  wo_best  wo_top2  best_share   day_t  sd_sess
+                             ANALYST class       0.2251      0.2195 1150        93  0.0056    0.0034   0.0039   0.0028      0.3115  0.7044   0.0461
+                                DEAL class       0.2252      0.2263  813        92 -0.0011   -0.0030  -0.0049  -0.0061         NaN -0.4803   0.0602
+                                EARN class       0.2299      0.2212  269        86  0.0088    0.0012   0.0061   0.0036      0.3153  0.1158   0.0961
+                                 FDA class       0.2481      0.2292  110        63  0.0189    0.0248   0.0131   0.0081      0.3193  1.4620   0.1346
+                               LEGAL class       0.1922      0.1960  136        72 -0.0039    0.0017  -0.0087  -0.0112         NaN  0.1203   0.1200
+                                 MNA class       0.2199      0.2185  198        81  0.0015   -0.0000  -0.0015  -0.0038      1.9810 -0.0003   0.0826
+                               OFFER class       0.2378      0.2351   82        50  0.0027   -0.0007  -0.0035  -0.0077      2.2551 -0.0489   0.0949
+                               OTHER class       0.2258      0.2224 2081        93  0.0034    0.0019   0.0014   0.0000      0.6090  0.5314   0.0352
+HARD (EARN/MNA/OFFER/FDA/LEGAL/DEAL) class       0.2248      0.2226 1608        92  0.0022    0.0020   0.0006  -0.0004      0.7457  0.4763   0.0397
+                         10:00-10:59 batch       0.3130      0.3304  194        82 -0.0173   -0.0134  -0.0198  -0.0217         NaN -1.0729   0.1127
+                         11:00-11:29 batch       0.2647      0.2579  742        92  0.0068    0.0076   0.0023   0.0004      0.6723  1.0749   0.0675
+                         11:30-13:59 batch       0.2098      0.2188  381        89 -0.0090   -0.0048  -0.0115  -0.0138         NaN -0.5956   0.0760
+                              14:00+ batch       0.2138      0.2085 3522        92  0.0053    0.0056   0.0041   0.0034      0.2426  1.8520   0.0288
+                               <0.05  size       0.2008      0.1964 1580        93  0.0044    0.0046   0.0028   0.0019      0.3802  1.3396   0.0332
+                           0.05-0.10  size       0.2144      0.2114 1417        93  0.0030    0.0040   0.0002  -0.0012      0.9220  0.7924   0.0482
+                           0.10-0.20  size       0.2355      0.2317 1344        93  0.0038    0.0028   0.0024   0.0012      0.3738  0.6767   0.0395
+                              >=0.20  size       0.3066      0.3050  498        90  0.0016    0.0064  -0.0004  -0.0023      1.2257  0.7021   0.0862
+
+### CUTS - WHICH-WAY (excess adj 60m vs matched controls P; class and batch cuts at |X|>=0.10)
+                                 row   cut  own_adj60    n  sessions     avg  sess_avg  wo_best  wo_top2  best_share   day_t  sd_sess
+                             ANALYST class    -0.0070  456        89 -0.0081   -0.0078  -0.0098  -0.0116         NaN -0.7334   0.0999
+                                DEAL class     0.0134  316        87  0.0037    0.0018   0.0007  -0.0017      0.8286  0.1649   0.1022
+                                EARN class     0.0044   94        58  0.0208    0.0141   0.0171   0.0130      0.2035  0.8645   0.1240
+                                 FDA class    -0.0102   55        43 -0.0083   -0.0090  -0.0177  -0.0252         NaN -0.2768   0.2142
+                               LEGAL class     0.0389   45        36  0.0377    0.0440   0.0267   0.0175      0.3066  1.5644   0.1686
+                                 MNA class     0.0015   78        53 -0.0165   -0.0215  -0.0231  -0.0295         NaN -1.0449   0.1496
+                               OFFER class     0.0133   30        26  0.0155    0.0187  -0.0009  -0.0080      1.0563  0.8430   0.1129
+                               OTHER class     0.0077  768        92  0.0009   -0.0008  -0.0005  -0.0018      1.5637 -0.1157   0.0628
+HARD (EARN/MNA/OFFER/FDA/LEGAL/DEAL) class     0.0103  618        91  0.0058    0.0039   0.0043   0.0028      0.2690  0.5311   0.0697
+                         10:00-10:59 batch     0.0137  146        75  0.0108    0.0115   0.0063   0.0019      0.4206  0.6404   0.1556
+                         11:00-11:29 batch     0.0105  449        92 -0.0049   -0.0031  -0.0081  -0.0100         NaN -0.2840   0.1047
+                         11:30-13:59 batch    -0.0063  151        77 -0.0104   -0.0152  -0.0134  -0.0159         NaN -1.1378   0.1173
+                              14:00+ batch     0.0030 1096        92  0.0026    0.0015   0.0015   0.0004      0.4318  0.2600   0.0535
+                               <0.05  size     0.0043 1580        93  0.0037    0.0017   0.0028   0.0020      0.2580  0.4212   0.0383
+                           0.05-0.10  size     0.0054 1417        93 -0.0037   -0.0048  -0.0049  -0.0058         NaN -1.1279   0.0411
+                           0.10-0.20  size     0.0000 1344        93 -0.0036   -0.0048  -0.0046  -0.0056         NaN -1.0740   0.0432
+                              >=0.20  size     0.0182  498        90  0.0109    0.0077   0.0068   0.0050      0.3899  0.6790   0.1071
+
+### T1 trade form (engine: KH-02 bar-return event study with costs; 1R = 0.25 x ATR14; LR8-strict)
+                              row                      stat  stopped  cost_R  cost_bp    n  sessions     avg  sess_avg  wo_best  wo_top2  best_share   day_t  sd_sess
+   P0 events |X|>=0.10 (follow X)     T1 net R (LR8-strict)   0.1325  0.0695   5.1622 1842        93 -0.0757   -0.0786  -0.0858  -0.0903         NaN -4.6008   0.1647
+   P0 events |X|>=0.10 (follow X)                T1 gross R   0.1325  0.0695   5.1622 1842        93  0.0173    0.0137   0.0070   0.0029      0.6022  0.8207   0.1615
+   P0 events |X|>=0.10 (follow X) matched controls T1 net R   0.1325  0.0695   5.1622 1842        93 -0.0815   -0.0797  -0.0865  -0.0900         NaN -6.1796   0.1244
+                        |X|>=0.20     T1 net R (LR8-strict)   0.1988  0.0710   5.1318  498        90 -0.0442   -0.0681  -0.0706  -0.0813         NaN -1.4215   0.4547
+                        |X|>=0.20                T1 gross R   0.1988  0.0710   5.1318  498        90  0.0553    0.0299   0.0288   0.0183      0.4875  0.6397   0.4441
+                        |X|>=0.20 matched controls T1 net R   0.1988  0.0710   5.1318  498        90 -0.0859   -0.0918  -0.1012  -0.1114         NaN -2.4769   0.3516
+headline only |X|<0.10 (follow X)     T1 net R (LR8-strict)   0.0677  0.0636   5.3810 2997        93 -0.0690   -0.0759  -0.0721  -0.0750         NaN -5.4927   0.1333
+headline only |X|<0.10 (follow X)                T1 gross R   0.0677  0.0636   5.3810 2997        93  0.0131    0.0069   0.0101   0.0073      0.2419  0.5057   0.1315
+headline only |X|<0.10 (follow X) matched controls T1 net R   0.0677  0.0636   5.3810 2997        93 -0.0642   -0.0691  -0.0680  -0.0702         NaN -6.9177   0.0964
+                          P0 long     T1 net R (LR8-strict)   0.1417  0.0686   5.1609  882        93 -0.1258   -0.1340  -0.1331  -0.1404         NaN -5.2662   0.2454
+                          P0 long                T1 gross R   0.1417  0.0686   5.1609  882        93 -0.0341   -0.0418  -0.0416  -0.0483         NaN -1.6886   0.2385
+                          P0 long matched controls T1 net R   0.1417  0.0686   5.1609  882        93 -0.1125   -0.1205  -0.1187  -0.1237         NaN -5.8230   0.1996
+                         P0 short     T1 net R (LR8-strict)   0.1240  0.0713   5.1874  960        93 -0.0297   -0.0447  -0.0523  -0.0618         NaN -1.5199   0.2839
+                         P0 short                T1 gross R   0.1240  0.0713   5.1874  960        93  0.0646    0.0472   0.0419   0.0325      0.3655  1.6239   0.2801
+                         P0 short matched controls T1 net R   0.1240  0.0713   5.1874  960        93 -0.0530   -0.0602  -0.0661  -0.0750         NaN -2.6922   0.2157
+              P0 short, ETB names     T1 net R (LR8-strict)   0.1245  0.0708   5.1549  956        93 -0.0298   -0.0454  -0.0526  -0.0621         NaN -1.5470   0.2830
+              P0 short, ETB names                T1 gross R   0.1245  0.0708   5.1549  956        93  0.0636    0.0460   0.0408   0.0314      0.3728  1.5888   0.2793
+              P0 short, ETB names matched controls T1 net R   0.1245  0.0708   5.1549  956        93 -0.0522   -0.0606  -0.0654  -0.0743         NaN -2.7122   0.2156
+HINDSIGHT (not tradable): T1 net R on P0 events that DID become a catalogue-size move: 0.8101363522603225 n 3 | others: -0.07712683224059255
+
+CONFIGS: {'exploratory': 12, 'prereg': 6} cut cells: 17
+  - prereg | C1 recall (flagged of 50, any |X| + direction-matched |X|>=0.10)
+  - prereg | C2 precision (label thr25, headline-only and |X|>=0.10)
+  - exploratory | C2 label at the 100th-ranked move (thr100)
+  - exploratory | C2 base = same-universe, same dv/ATR tercile no-news names
+  - exploratory | C2w same-time movers: top 25 up + top 25 down forward-90 moves per event window
+  - exploratory | WHO: 90-min max move (either side) vs matched controls P, |X|>=0.10
+  - exploratory | WHO: same, headline-only |X|<0.10
+  - exploratory | WHO: vs volume-matched controls D14
+  - exploratory | WHO: |adj 60-min move| variant
+  - exploratory | WHO: vs unconditional no-news base (not matched on X)
+  - prereg | P0 (ALL, |X|>=0.10, 60 min excess)
+  - prereg | D13 headline-only excess
+  - prereg | D9 5-minute horizon at P0
+  - exploratory | WHICH-WAY: hit rate / path skew / label side variants
+  - exploratory | WHICH-WAY: post-stamp reaction sign (R) instead of X
+  - exploratory | cuts by class / batch / size: 17 cells x 4 statistics (day-catalogue precision, same-time precision, WHO, WHICH-WAY); the 8 class cells of WHICH-WAY are PREREG D1-D8
+  - prereg | T1 (60-minute time exit) on P0 events
+  - exploratory | T1 on headline-only events / on the |X|>=0.20 bucket / long-short

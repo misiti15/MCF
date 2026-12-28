@@ -92,6 +92,22 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   bars have high = low); Parkinson >= Garman-Klass > Rogers-Satchell; 12 of 22 fixed formulas lost to time-scaled
   ATR14. Parkinson / Garman-Klass add nothing at 09:50 and only 8.4% (t 3.4) / 5.4% (t 2.2) over the harder baseline;
   a third to half of their gain is the whole market's level that day. (kestrel/runs/2026-12-27-KQ-vol-forecast/NOTES.md)
+- 2026-12-28: A mid-session company headline (Alpaca / fiscal.ai feed, first item of the day stamped 09:50-15:00,
+  move already >= 0.10 ATR) adds NOTHING to an equal-size no-news move at the same minute: 60-min excess −0.0003 ATR
+  on 2-year history bars (1,842 events, 93 sessions 2026-05-14..09-30, w/o top 2 days −0.0023, day t −0.08) and
+  +0.0017 ATR on Live session bars (1,032 events, 53 sessions 2026-10-06..12-23, w/o top 2 −0.0044, day t +0.36;
+  scored once); anything above ~0.006 ATR (2 bp) is ruled out; no headline type, side, size, batch hour or 5-min
+  delay differs. Followed for 60 min it is −0.079R / −0.085R after LR8-strict (6.5 bp = 0.084R), the same as the
+  no-news controls; before costs +1.6 / +0.9 bp. KH-02 FAIL (bar study, 422 configurations). (kestrel/runs/2026-12-28-KH-midsession-news/NOTES.md)
+- 2026-12-28: Mid-session headlines do not flag the day's movers in advance: a headline came before the bulk of the
+  move for 0.34 (DEV) / 0.23 (holdout) of the 50 daily catalogue movers, at or below chance; 31 of 50 moves start
+  before 10:30 while 60% of headline events sit in the 14:00 batch, and 76% of headline-mover pairs have the
+  headline after the move's extreme. The recall is in the news BEFORE the first decision (30.9% of movers vs 24.9%
+  of other names had an earlier item, day t 5.8; descriptive, KH-10). (kestrel/runs/2026-12-28-KH-midsession-news/ANALYST_B.md §2, HOLDOUT.md §5)
+- 2026-12-28: Lead only (DEV, post-hoc, not scored on the holdout): a headline name is ~1.3x as likely as an
+  equal-move no-news name to be a top-50 mover of the NEXT 90 minutes (4.69% vs 3.57%, 4,610 events, 93 sessions,
+  w/o top 2 days +0.92 pts, day t 2.86; t 1.63 once turnover is matched), in no direction. KH-11.
+  (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_STATS.md §6)
 
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
@@ -207,6 +223,17 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   shuffles give sd 0.011 (range −0.029..+0.022). Use >= 30 seeds, and remember it measures fitting noise only, not
   whether a score holds across sessions. A t-near-1 fit moved by a quarter to a half when 0.07-0.4% of rows
   changed. (kestrel/runs/2026-12-28-KM-move-target/SKEPTIC_LEAK.md §6; ANALYST_B.md §5)
+- 2026-12-28: Run every "descriptive proof" on the controls too: "94% of the move was made before the news stamp"
+  was read as stale stamps by three reports, but matched no-news names show 93.9% and all 220,507 no-news movers
+  94.9% (35 of the window's ~37 minutes lie before the stamp). (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_LEAK.md claim 5)
+- 2026-12-28: A day t that gives every session equal weight can invent a lead where sessions are thin: "analyst-note
+  moves fade" day t −2.15 / −2.08 is −1.06 / −1.07 with events pooled and clustered by session; a "best cell" +1.41
+  is +0.49. Show the pooled, session-clustered t beside the day t for any sub-cell. At the full sample the two agree
+  (se 0.0040 by session, symbol, both or none). (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_STATS.md §1-2)
+- 2026-12-28: An equal-move, same-minute, same-liquidity control plus a shuffled-label null (>= 40 full re-matches)
+  is a sharp, cheap event test: 93 sessions see 0.0096 ATR (3.4 bp, 0.039R), half an LR8-strict round trip, and the
+  day t is well calibrated (null sd 0.96). A stock that has just moved costs ~2.4 bp more to trade than on a normal
+  day, news or not. (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_STATS.md §4, §7; SKEPTIC_COSTS.md claim 10)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -230,6 +257,21 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   day. Lots before a later split are off basis by the split ratio (195 Live lots, 17 symbols, 2026-10-09..11-30;
   literal moves up to ±295 ATR). Check fill vs the entry bar on every lot; v0's `dist_vwap_atr` is wrong on those
   rows. (kestrel/runs/2026-12-28-KM-move-target/BUILD_CHECKS.md; research/kestrel/model/v1_build_dataset.py)
+- 2026-12-28: Alpaca news `created_at` is NOT when the market learned the story: 99.2% of items are stamped in
+  minutes :00-:05 / :30-:35 (batch sweeps; 60% of mid-session events at 14:00, 23% at 11:00), at least 44% of
+  press-release-linked items are provably >= 30 min old at the stamp (29% >= 4 h), and trading in headline names is
+  elevated from the open (+18% first 20 min) with nothing at the stamp. All items are one vendor (fiscal.ai),
+  single-symbol, `updated_at` = `created_at`; the Benzinga items are gone. (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_LEAK.md §2)
+- 2026-12-28: Every Alpaca news item stamped before 2026-10-18 21:00 ET was inserted in one id block on 2026-11-13
+  (ids 122,197,089..122,438,048): those stamps were never observable live. News studies need live-ingested sessions
+  (from 2026-10-19) or a first-seen log; check the id sequence of any vendor history. Live items are visible 19-73 s
+  after the stamp (9 items, pre-market); the stored steady_1201 news log fetches once a day ~16:35 ET and cannot
+  bound mid-session lag. (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_LEAK.md §3)
+- 2026-12-28: The feed changed make-up in the weeks of 2026-05-11 (items per session ~1,200-1,660 -> ~520), 05-25
+  and 07-06 (marketscreener 2.5% -> 25% -> 34-39% of items); stable June-December. The 1,021-name lab stock list
+  covers ~45% of liquid names by count (71-75% by dollar volume). In 1-minute packs a liquid high-priced name can
+  lack a bar in 16-41% of minutes (GRMN): a bar gap alone is not a halt. `earnings_cal_1222` picked the reaction
+  day by that day's own volume on 13% of rows (small look-ahead). (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_COSTS.md §3-4, §6; SKEPTIC_LEAK.md §4)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
