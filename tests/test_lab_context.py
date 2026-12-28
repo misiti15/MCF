@@ -377,7 +377,8 @@ def test_st7q_and_ns3v1_configured(monkeypatch):
     assert b["min_adv"] == 95000000 and b["refire"] is False and b["scale_out_r"] is None
     assert not t1["strategies"]["ST7-rsi50dn-long-pm-t1s1-FD"]["enabled"]   # parent: Primary 2026-10-25, On Deck 2026-11-21 (ST7-MOVE)
     t2 = yaml.safe_load((root / "config/account_testing2.yaml").read_text())
-    assert t2["strategies"]["ST7-rsi50dn-long-pm-t1s1-FD"]["enabled"]       # ARENA-MAP 2026-12-02: Testing G -> Testing A
+    assert not t2["strategies"]["ST7-rsi50dn-long-pm-t1s1-FD"]["enabled"]   # ARENA-MAP 2026-12-02: Testing G -> Testing A; GY-MOVE-1228 (from 12-29): -> Graveyard
+    assert gy["strategies"]["ST7-rsi50dn-long-pm-t1s1-FD"]["enabled"] and "ST7-rsi50dn-long-pm-t1s1-FD" in gy["live"]["setup_order"]
     assert "ST8-volspikedn-long-pm-t1s1-FD" in x1["live"]["setup_order"]   # ST7Q left Testing B (ROT-B7); ST8 stays
     monkeypatch.setenv("MCF_ACCOUNT", "testing2")
     cfg = load_config()

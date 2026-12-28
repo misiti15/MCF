@@ -154,6 +154,9 @@ FRI1218_OUT = {m.split(":")[0] for x in (ROOT / "research/ledger.jsonl").read_te
 # ROT-B7 2026-12-18 (rotation block 7, GYH V1 Graveyard floor, from session 2026-12-21; ledger ROT-B7)
 FRI1218_OUT |= {m.split(":")[0] for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
                 for e in [json.loads(x)] if e.get("code") == "ROT-B7" for m in e.get("moves", [])}
+# GY-MOVE-1228 2026-12-28 (owner; to the Graveyard from session 2026-12-29; ledger GY-MOVE-1228)
+FRI1218_OUT |= {m.split(":")[0] for x in (ROOT / "research/ledger.jsonl").read_text().splitlines() if x.strip()
+                for e in [json.loads(x)] if e.get("code") == "GY-MOVE-1228" for m in e.get("moves", [])}
 
 
 def _on(cfg):

@@ -105,7 +105,6 @@ live:
     - CWT14-failbrk-pdl-p05-R2A-long   # 433 live trades, -65.1R (moved from Testing A 2026-11-20, FOOTRACE-EXIT; from session 2026-11-23)
     - GEN-261029-02-RSI2le0-VWAPcrossesge9-DayRngVsPrevle0p52-MID-BRvwlt0p4-hold-long   # 79 live trades, -27.3R (moved from Testing B 2026-11-20, FOOTRACE-EXIT; from session 2026-11-23)
     - GEN-261022-06-NewLOD-ORBfailUp-BuyPresslem0p49-PM-SPYltm0p5-t1s1-long   # 57 live trades, -24.2R (moved from Testing F 2026-11-20, FOOTRACE-EXIT; from session 2026-11-23)
-    - intraday_momentum   # 74 live trades, -20.3R (moved from Testing F 2026-11-20, FOOTRACE-EXIT; from session 2026-11-23)
     - GEN-261027-09-ORBfailDn-Gapge2-Slope6ge0p03-LAM-BRvwlt0p5-t05s05-short   # 46 live trades, -17.3R (moved from Testing C 2026-11-20, FOOTRACE-EXIT; from session 2026-11-23)
     - GEN-261020-01-MACDhge0p12-RSI5le25-PM-BRvwgt0p6-t1s05-long   # 55 live trades, -15.9R (moved from Setup Generator 2026-11-20, FOOTRACE-EXIT; from session 2026-11-23)
     - CWT13-vwapstretch-z075-short   # 30 live trades, -3.9R (moved from Testing A 2026-11-20, FOOTRACE-EXIT; from session 2026-11-23)
@@ -133,7 +132,6 @@ live:
     - GEN-261019-06-VWAPxUp-EMAdiffge0p29-PM-SPYgt0p5-holdtr-long   # moved in 2026-11-25 (ROT-B3 FOOTRACE-EXIT; to 11-25: 36 tr, 5/28 traded/active days, -9.2R, avg -0.257, w/o best day -0.280); appended last
     - GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long   # moved in 2026-11-27 (FOOTRACE-EXIT; to 11-27: 129 tr, 21 active days, -11.8R, avg -0.092, w/o best day -0.456, day t -1.71); appended last
     - GEN-261022-04-RSI2le0-Eff6ge0p83-SMA20dge0p59-OPEN-BRvwlt0p5-t1s1-short   # moved in 2026-12-02 (ROT-B4 Graveyard floor; GEN, owner pre-consent 2026-11-25; to 12-02: 52 tr, 14/29 traded/active days, -21.5R, avg -0.414, shrunk -0.299, w/o best day -0.469, last-5 -0.461); appended last
-    - MF1-945-flowsell-vwapup   # moved in 2026-12-02 (ROT-B4 Graveyard floor; to 12-02: 43 tr, 22/39 traded/active days, -11.4R, avg -0.266, shrunk -0.182, w/o best day -0.407, last-5 -0.140); appended last
     - L3-gap-slope-fromopen-FD-RQa-1230   # moved in 2026-12-04 (owner L3-COPIES; all accounts to 12-04 (Testing F then D): 154 tr, 9 days, -110.9R, avg -0.720, w/o best day -0.792, 2/9 green, day t -2.40; excl. 11-25 (11:00 check): 64 tr, avg -0.226; 12-04 -3.4R); appended last
     - L3-gap-slope-lowdist-FD-WB4   # moved in 2026-12-04 (owner L3-COPIES; all accounts to 12-04: 210 tr, 9 days, -128.5R, avg -0.612, w/o best day -0.638, 3/9 green, day t -1.75; excl. 11-25: 16 tr, avg -0.288; 12-04 -2.5R; parent already in the Graveyard (ROT-B4)); appended last
     - GEN-261023-05-NewLOD-SMA20dlem0p94-ORLdistlem0p24-PM-BRopgt0p65-hold-long   # moved in 2026-12-04 (FOOTRACE-EXIT, Friday review; live to 12-04 (all accounts, run 1, LR8 R after costs, identical signals once): 33 tr, 30 active days, -22.8R, avg -0.691, w/o best day -0.695, w/o top 2 -0.680, day t -8.10); appended last
@@ -167,6 +165,8 @@ live:
     - SR-R9F-inplay-momentum-vote   # moved in 2026-12-24 (ROT-B8 Graveyard floor; to 12-24: 61 tr, 17/17 traded/active days, -11.4R, avg -0.188, shrunk -0.141, w/o best day -0.249, last-5 -0.370); appended last
     - GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short   # moved in 2026-12-24 (ROT-B8 Graveyard floor; to 12-24: 41 tr, 17/45 traded/active days, -6.3R, avg -0.154, shrunk -0.104, w/o best day -0.202, last-5 -0.207); appended last
     - GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long   # moved in 2026-12-24 (ROT-B8 Graveyard floor; to 12-24: 247 tr, 8/16 traded/active days, -49.4R, avg -0.200, shrunk -0.185, w/o best day -0.268, last-5 -0.087); appended last
+    - CWT05-flush-m075-v3-long   # moved in 2026-12-28 (owner GY-MOVE-1228; from Testing C); appended last
+    - ST7-rsi50dn-long-pm-t1s1-FD   # moved in 2026-12-28 (owner GY-MOVE-1228; from Testing A); appended last
 strategies:
   # ---- from Testing 2 (there since 2026-10-20, moved from Testing 1)
   heat_fade_long:   # ex-primary "Midday Gap-Up Dip Buy" (default.yaml block, enabled here)
@@ -560,7 +560,8 @@ strategies:
   ST4-emadn-long-am-t1s05-FD:
     # moved to Graveyard 2026-11-03 (owner DM-N3; earlier trades stay in Testing 1; the dashboard merges them). 15 trades -0.578R (-0.737R w/o best day).
     # moved to Graveyard from Testing B 2026-11-25 after the close (owner GYH V1, Graveyard floor; from session 2026-11-27). Live record to 11-25 (all accounts, run 1, LR8 R after costs, identical signals once): 71 trades, 33 active days, -9.2R, avg -0.130R, shrunk -0.101, w/o best day -0.261R, last-5 avg -0.323R
-    enabled: true
+    enabled: false   # ARCHIVED 2026-12-28 after the close (owner GY-MOVE-1228; from session 2026-12-29): record kept, re-testable, never deleted (rule 20)
+    archived: {from: "2026-12-29", code: GY-MOVE-1228, reason: "whole live record to 12-24 (LR8): 35 sessions, 106 trades, -32.8R, last-10-session R -22.9; archived not retired because its 2-year backtest is still +0.135R/trade (research/workbench/owner_1228/NOTES.md)"}
     type: lab
     module: research/bdi/fullday/ST4-emadn-long-am-t1s05-FD.py
     min_adv: 95000000
@@ -2149,7 +2150,8 @@ strategies:
         n_tried_in_run: 3000
   intraday_momentum:
     # moved to Graveyard 2026-11-20 after the close (FOOTRACE-EXIT from Testing F, Friday review; from session 2026-11-23). Live record to 11-20 (all accounts, run 1, LR8 R after costs, identical signals once): 74 trades, 33 active days, -20.3R, avg -0.274R, w/o best day -0.293R, day t -2.10
-    enabled: true
+    retired: {from: "2026-12-29", code: GY-MOVE-1228, reason: "whole live record to 12-24 (LR8): 43 sessions, 89 trades, -24.5R, last-10-session R +0.4; owner-asked retirement of the GY bottom 3 with 25+ sessions (not RETIRE-R3: < 150 trades)"}
+    enabled: false   # RETIRED 2026-12-28 after the close (owner GY-MOVE-1228; from session 2026-12-29): terminal, record kept, never deleted
     former_primary: {demoted: "2026-10-11", first_testing_session: "2026-10-12", review_after_sessions: 10}
     tags: [graveyard, moved from Testing F 2026-11-20 (FOOTRACE-EXIT)]
   GEN-261027-09-ORBfailDn-Gapge2-Slope6ge0p03-LAM-BRvwlt0p5-t05s05-short:
@@ -3757,7 +3759,8 @@ strategies:
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3000
   MF1-945-flowsell-vwapup:   # moved from Testing F 2026-12-02 after the close (ROT-B4 Graveyard floor); from session 2026-12-03
-    enabled: true   # ROT-B4 Graveyard floor: block copied unchanged from Testing F (merged). live to 12-02 (all accounts, run 1, LR8 R after costs, identical signals once): 43 tr, 22 traded / 39 active days, -11.4R, avg -0.266, shrunk -0.182, w/o best day -0.407 (best-day share n/a), w/o top 2 -0.466, day t -0.03, last-5 -0.140; 12-02 alone +0.0R
+    retired: {from: "2026-12-29", code: GY-MOVE-1228, reason: "whole live record to 12-24 (LR8): 34 sessions, 112 trades, -49.2R, last-10-session R -40.9; owner-asked retirement of the GY bottom 3 with 25+ sessions (not RETIRE-R3: < 150 trades)"}
+    enabled: false   # RETIRED 2026-12-28 after the close (owner GY-MOVE-1228; from session 2026-12-29): terminal, record kept, never deleted
     type: lab
     module: research/primitives/marcoflow/MF-945-flowsell-vwapup.py
     min_adv: 95000000
@@ -5106,5 +5109,23 @@ strategies:
         max_overlap: 0.583
         overlap_with: GEN-261020-05-ORBfailDn-VWAPcrossesge4-SMA20dlem0p31-LUNCH-SPYgt0p25-holdtr-long
         n_tried_in_run: 3076
+  CWT05-flush-m075-v3-long:   # moved from Testing C 2026-12-28 after the close (owner GY-MOVE-1228, 2026-12-28 after the close; from session 2026-12-29)
+    enabled: true   # block copied unchanged from Testing C. live to 12-24 (LR8): 36 tr, 22 sessions, -8.2R, w/o best day -0.280, day t -0.87, last 10 -4.1R; Workbench owner_1228: no tune kept
+    type: lab
+    module: research/bdi/cwt/live/CWT05-flush-m075-v3-long.py
+    min_adv: 95000000
+    window: [950, 1500]
+    scale_out_r: null
+    testing2: {batch: cwt-2026-10-12, source: "B5-m0.75-v3-Dnone-t05s1-full", fill: false}
+    tags: [graveyard, "moved from Testing C 2026-12-28 (owner GY-MOVE-1228)"]
+  ST7-rsi50dn-long-pm-t1s1-FD:   # moved from Testing A 2026-12-28 after the close (owner GY-MOVE-1228, 2026-12-28 after the close; from session 2026-12-29)
+    enabled: true   # block copied unchanged from Testing A. live to 12-24 (LR8): 91 tr, 36 sessions, -12.1R, w/o best day -0.184, day t -0.96, last 10 -4.2R; Workbench owner_1228: no tune kept
+    type: lab
+    module: research/bdi/fullday/ST7-rsi50dn-long-pm-t1s1-FD.py
+    min_adv: 95000000
+    window: [950, 1500]
+    scale_out_r: null
+    twin_group: ST7-T1
+    tags: [graveyard, "moved from Testing A 2026-12-28 (owner GY-MOVE-1228)"]
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
 shadow_setups: []

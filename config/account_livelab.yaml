@@ -72,7 +72,6 @@ live:
     - GEN-261027-04-VWAPatrge0-Gaplem2-FromOpenlem2-PM-SPYdn-t1s1-short   # 5 traded sessions / 26 trades
     - LD2-qqq-dip015-breadthturn-tqqq-t05s1-long   # 6 traded sessions / 6 trades
     - NM-RWR3-ns3-qqqup-early-short   # 6 traded sessions / 11 trades
-    - CWT05-flush-m075-v3-long   # 12 traded sessions / 24 trades
     - CWT12-flag-s1-long   # 14 traded sessions / 23 trades
     - RW6-ns2-up3-short-FD   # 22 traded sessions / 189 trades
     - ULT-22-wb4-wide-etf-long   # NEW 2026-11-20 ultimate_1119 (Tier A); appended last so existing setups keep their priority
@@ -541,7 +540,7 @@ strategies:
     tags: [near-miss, swarm1017, forward-observation, q8, day-of-week]
   CWT05-flush-m075-v3-long:
     # moved from Testing 2 2026-11-04 (owner, low-rep rotation; from session 2026-11-05). 14 live trades so far; ~3.31/session lab.
-    enabled: true
+    enabled: false   # MOVED to the Graveyard (owner GY-MOVE-1228, 2026-12-28 after the close; from session 2026-12-29): record kept in Testing C's journal
     type: lab
     module: research/bdi/cwt/live/CWT05-flush-m075-v3-long.py
     min_adv: 95000000

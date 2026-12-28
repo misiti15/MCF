@@ -98,6 +98,10 @@ def test_map_moves_and_assignments_labels(monkeypatch):
     later |= rotb7
     rotb8 = {m.split(":")[0] for e in led if e.get("code") == "ROT-B8" for m in e.get("moves", [])}   # to the Graveyard 12-28
     later |= rotb8
+    gym1228 = {m.split(":")[0] for e in led if e.get("code") == "GY-MOVE-1228" for m in e.get("moves", [])}   # owner GY-MOVE-1228 to the Graveyard 12-29
+    later |= gym1228
+    gym1228_all = gym1228 | {m.split(":")[0].split(" (")[0] for e in led if e.get("code") == "GY-MOVE-1228"
+                             for m in e.get("retired", []) + e.get("archived", [])}   # GY-MOVE-1228 also retires 2 / archives 1
     seatfill = {p.split(" -> ")[0] for e in led if str(e.get("code", "")).startswith(("SEATFILL-", "GENMOVE-", "GEN-BATCH-", "WBDEPLOY-", "ORIGVAR-", "GEN-WEEKLY-", "GEN-FILL-"))
                 for p in e.get("placements", [])}   # daily seat fills (owner 2026-12-04), from 12-07; owner Gen moves (GENMOVE-*), from 12-15; owner GEN-BATCH-10 (2026-12-14, one-time), from 12-15; Workbench copies WBDEPLOY-* (rule 5), from 12-17; original-research variants ORIGVAR-* (owner 2026-12-18), from 12-21; weekly generator batches GEN-WEEKLY-* (owner GEN2), from 12-21
     seatfill_off = {r.split(" (")[0] for e in led if str(e.get("code", "")).startswith("SEATFILL-")
@@ -131,6 +135,7 @@ def test_map_moves_and_assignments_labels(monkeypatch):
         or (asg["asof_session"] >= "2026-12-21" and {c["setup"] for c in asg["last_change"]["changes"]} <= fri1218) \
         or (asg["asof_session"] >= "2026-12-21" and {c["setup"] for c in asg["last_change"]["changes"]} <= rotb7) \
         or (asg["asof_session"] >= "2026-12-28" and {c["setup"] for c in asg["last_change"]["changes"]} <= rotb8) \
+        or (asg["asof_session"] >= "2026-12-29" and {c["setup"] for c in asg["last_change"]["changes"]} <= gym1228_all) \
         or (asg["asof_session"] >= "2026-12-07" and asg["last_change"]["changes"]    # a Graveyard archive (GY-ARCHIVE-1206)
             and all(c["setup"] in gya1206 and c["from"] == ["graveyard"] and c["to"] == []
                     for c in asg["last_change"]["changes"])) \
