@@ -176,6 +176,11 @@ MOVED_ROTB8 = {
     "GEN-261022-03-NewHOD-Ret15mATRge0p12-SMA20dge0p59-LATE-QQQdn-t05s1-short": "testingf", # Testing F
     "GEN-261202-03-VWAPxDn-ORBfailDn-SMA20dlem0p17-LUNCH-SPYgt0p25-hold-long": "gen",       # Setup Generator
 }
+# GY-MOVE-1228 (owner 2026-12-28 after the close; from session 2026-12-29; ledger 2026-12-29-gy-move-1228)
+MOVED_GYM1228 = {
+    "CWT05-flush-m075-v3-long": "livelab",                                                  # Testing C
+    "ST7-rsi50dn-long-pm-t1s1-FD": "testing2",                                              # Testing A
+}
 # RETIRE-R3 (owner 2026-11-20, applied at the Friday review 2026-11-20, effective 2026-11-23): terminal, block kept
 # (enabled false + retired marker), out of setup_order
 RETIRED = {k for k, v in (yaml.safe_load((ROOT / "config/account_graveyard.yaml").read_text())["strategies"] or {}).items()
@@ -226,11 +231,11 @@ def test_only_its_own_setups_run(monkeypatch):
     own = set(raw) - guests
     rot = cfg["rotation"]
     on = _on(cfg)
-    assert own == MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4) | set(MOVED_L3C) | set(MOVED_FR1204) | set(MOVED_ROTB5) | set(MOVED_FR1211) | set(MOVED_ROTB6) | set(MOVED_FR1218) | set(MOVED_ROTB7) | set(MOVED_ROTB8)
+    assert own == MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4) | set(MOVED_L3C) | set(MOVED_FR1204) | set(MOVED_ROTB5) | set(MOVED_FR1211) | set(MOVED_ROTB6) | set(MOVED_FR1218) | set(MOVED_ROTB7) | set(MOVED_ROTB8) | set(MOVED_GYM1228)
     assert on == (own - set(MOVED_OUT) - ARCHIVED - RETIRED - set(rot["benched"])) | set(rot["guests"])
-    assert len(RETIRED) == 24 and not (RETIRED & ARCHIVED)   # 11 (2026-11-20) + 3 (2026-11-27) + 4 (2026-12-04) + 1 (2026-12-11) + 5 (2026-12-18)
-    assert len(ARCHIVED) == 39   # GY-ARCHIVE-20 18 (2026-11-19) + GYH V3 18 (2026-11-27) + GY-ARCHIVE-1206 3 (2026-12-07)
-    assert len(on) == 63          # Graveyard roster from session 2026-12-28 (60 + 3 ROT-B8 = 63); from session 2026-12-21 (54 + 6 ROT-B7 = 60; 51 + 8 FOOTRACE-EXIT - 5 RETIRE-R3 = 54, Friday review 12-18); from session 2026-12-17 (52 -> 51, ST1-REVIVE to Testing G); 2026-12-15 (45 -> 52, ROT-B6; 43 -> 40, GY-ARCHIVE-1206; 40 -> 44, ROT-B5; 44 + 2 FOOTRACE-EXIT - 1 RETIRE-R3 = 45, Friday review 12-11)
+    assert len(RETIRED) == 26 and not (RETIRED & ARCHIVED)   # + 2 GY-MOVE-1228 (2026-12-29); 11 (2026-11-20) + 3 (2026-11-27) + 4 (2026-12-04) + 1 (2026-12-11) + 5 (2026-12-18)
+    assert len(ARCHIVED) == 40   # + 1 GY-MOVE-1228 (2026-12-29); GY-ARCHIVE-20 18 (2026-11-19) + GYH V3 18 (2026-11-27) + GY-ARCHIVE-1206 3 (2026-12-07)
+    assert len(on) == 62          # Graveyard roster from session 2026-12-29 (63 + 2 moved - 2 retired - 1 archived = 62, GY-MOVE-1228); from session 2026-12-28 (60 + 3 ROT-B8 = 63); from session 2026-12-21 (54 + 6 ROT-B7 = 60; 51 + 8 FOOTRACE-EXIT - 5 RETIRE-R3 = 54, Friday review 12-18); from session 2026-12-17 (52 -> 51, ST1-REVIVE to Testing G); 2026-12-15 (45 -> 52, ROT-B6; 43 -> 40, GY-ARCHIVE-1206; 40 -> 44, ROT-B5; 44 + 2 FOOTRACE-EXIT - 1 RETIRE-R3 = 45, Friday review 12-11)
     st = build_strategies(cfg)
     assert {s.name for s in st} == on
     assert sorted(cfg["live"]["setup_order"]) == sorted((own - set(MOVED_OUT) - RETIRED) | guests)   # every setup has a priority (retired: none)
@@ -308,13 +313,17 @@ def test_moves_switched_off_at_source(monkeypatch):
         c = _cfg(monkeypatch, acct)
         assert k not in _on(c) and k not in c["live"]["setup_order"], k
     assert set(MOVED_ROTB8) <= gy_on
+    for k, acct in MOVED_GYM1228.items():   # GY-MOVE-1228 12-28: off at home, out of its order, on in the Graveyard
+        c = _cfg(monkeypatch, acct)
+        assert k not in _on(c) and k not in c["live"]["setup_order"], k
+    assert set(MOVED_GYM1228) <= gy_on
     assert set(MOVED_FR1204) - RETIRED <= gy_on   # RETIRE-R3 12-18 retired some of them
     assert set(MOVED_L3C) - RETIRED <= gy_on   # RETIRE-R3 12-18 retired some of them
     assert set(MOVED_ROTB3) <= gy_on
     assert set(MOVED_ROTB4) - RETIRED <= gy_on   # RETIRE-R3 2026-12-04: NS3, L3-rsi5hi-FD, RW1-FD, L3-lowdist-FD retired
     assert set(MOVED_FR1127) <= gy_on
-    assert set(MOVED_GYH) - RETIRED <= gy_on and not (ARCHIVED & gy_on)   # RETIRE-R3 2026-12-11: GEN-261019-04 retired
-    assert set(MOVED_FR) - ARCHIVED <= gy_on and not (RETIRED & gy_on)
+    assert set(MOVED_GYH) - RETIRED - ARCHIVED <= gy_on and not (ARCHIVED & gy_on)   # GY-MOVE-1228: ST4 archived   # RETIRE-R3 2026-12-11: GEN-261019-04 retired
+    assert set(MOVED_FR) - ARCHIVED - RETIRED <= gy_on and not (RETIRED & gy_on)   # GY-MOVE-1228: intraday_momentum retired
     for acct in ("testing", "testing2", "explore1", "livelab", "testingd", "testinge", "testingf", "gen"):
         assert not (RETIRED & _on(_cfg(monkeypatch, acct))), acct                # retired: out of every account
     assert "exhaustion_short" not in _on(_cfg(monkeypatch, "testingf"))       # RETIRE-R3 (its only home)
@@ -366,4 +375,4 @@ def test_dashboard_and_assignments_know_the_graveyard():
     bench = set(A.resting({"graveyard": st}, d.get("asof_session")))
     guests = {k for k, v in st.items() if isinstance(v, dict) and v.get("guest") and v.get("enabled")}
     assert d["labels"]["graveyard"] == "Graveyard" and set(d["accounts"]["graveyard"]) == \
-        ((MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4) | set(MOVED_L3C) | set(MOVED_FR1204) | set(MOVED_ROTB5) | set(MOVED_FR1211) | set(MOVED_ROTB6) | set(MOVED_FR1218) | set(MOVED_ROTB7) | set(MOVED_ROTB8)) - set(MOVED_OUT) - ARCHIVED - RETIRED - bench) | guests
+        ((MOVED_T1 | MOVED_T2 | MOVED_TE | set(MOVED_C3) | set(MOVED_FR) | set(MOVED_GYH) | set(MOVED_ROTB3) | set(MOVED_FR1127) | set(MOVED_ROTB4) | set(MOVED_L3C) | set(MOVED_FR1204) | set(MOVED_ROTB5) | set(MOVED_FR1211) | set(MOVED_ROTB6) | set(MOVED_FR1218) | set(MOVED_ROTB7) | set(MOVED_ROTB8) | set(MOVED_GYM1228)) - set(MOVED_OUT) - ARCHIVED - RETIRED - bench) | guests
