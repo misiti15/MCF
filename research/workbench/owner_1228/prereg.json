@@ -1,0 +1,236 @@
+{
+ "CWT05-flush-m075-v3-long": {
+  "role": "owner-1228",
+  "fit_last": "2026-11-10",
+  "proven": false,
+  "parent_fit": {
+   "n": 60,
+   "days": 21,
+   "avg": 0.1031,
+   "total": 6.19,
+   "wo": 0.0768,
+   "worst": -2.85,
+   "win": 0.75,
+   "best_share": 0.3
+  },
+  "n_configs": 24,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "CWT05-flush-m075-v3-long-WB1",
+    "pid": "G-spy-noadverse",
+    "text": "skip strongly adverse tape: SPY from open not >= 0.3% against the trade",
+    "spec": {
+     "parent": "CWT05-flush-m075-v3-long",
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       -0.3
+      ]
+     ]
+    },
+    "fit": {
+     "n": 49,
+     "days": 19,
+     "avg": 0.1797,
+     "total": 8.81,
+     "wo": 0.1539,
+     "worst": -1.8,
+     "win": 0.796,
+     "best_share": 0.21
+    },
+    "parts": [
+     "G-spy-noadverse"
+    ],
+    "display_name": "Panic Flush Reversal (deep, 3x volume) \u2014 WB1: skip strongly adverse tape: SPY from open not >= 0.3% against the trade"
+   },
+   {
+    "id": "CWT05-flush-m075-v3-long-WB2",
+    "pid": "G-spy-with",
+    "text": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "spec": {
+     "parent": "CWT05-flush-m075-v3-long",
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 38,
+     "days": 15,
+     "avg": 0.1465,
+     "total": 5.57,
+     "wo": 0.1083,
+     "worst": -1.8,
+     "win": 0.763,
+     "best_share": 0.34
+    },
+    "parts": [
+     "G-spy-with"
+    ],
+    "display_name": "Panic Flush Reversal (deep, 3x volume) \u2014 WB2: SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)"
+   }
+  ],
+  "name": "Panic Flush Reversal (deep, 3x volume)"
+ },
+ "ST7-rsi50dn-long-pm-t1s1-FD": {
+  "role": "owner-1228",
+  "fit_last": "2026-11-18",
+  "proven": false,
+  "parent_fit": {
+   "n": 74,
+   "days": 23,
+   "avg": 0.1358,
+   "total": 10.05,
+   "wo": 0.0611,
+   "worst": -3.31,
+   "win": 0.581,
+   "best_share": 0.59
+  },
+  "n_configs": 30,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "ST7-rsi50dn-long-pm-t1s1-FD-WB2",
+    "pid": "G-buyPressure-20%",
+    "text": "tighten buyPressure > 0 -> 0.2 (20%)",
+    "spec": {
+     "parent": "ST7-rsi50dn-long-pm-t1s1-FD",
+     "gates": [
+      [
+       "buyPressure",
+       ">",
+       0.2
+      ]
+     ]
+    },
+    "fit": {
+     "n": 36,
+     "days": 17,
+     "avg": 0.3179,
+     "total": 11.45,
+     "wo": 0.225,
+     "worst": -1.14,
+     "win": 0.639,
+     "best_share": 0.49
+    },
+    "parts": [
+     "G-buyPressure-20%"
+    ],
+    "display_name": "RSI Collapse Dip Buy (all day) \u2014 WB2: tighten buyPressure > 0 -> 0.2 (20%)"
+   },
+   {
+    "id": "ST7-rsi50dn-long-pm-t1s1-FD-WB3",
+    "pid": "G-rsi-10%",
+    "text": "tighten rsi <= 30 -> 27 (10%)",
+    "spec": {
+     "parent": "ST7-rsi50dn-long-pm-t1s1-FD",
+     "gates": [
+      [
+       "rsi",
+       "<=",
+       27.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 35,
+     "days": 14,
+     "avg": 0.2418,
+     "total": 8.46,
+     "wo": 0.1187,
+     "worst": -3.31,
+     "win": 0.629,
+     "best_share": 0.58
+    },
+    "parts": [
+     "G-rsi-10%"
+    ],
+    "display_name": "RSI Collapse Dip Buy (all day) \u2014 WB3: tighten rsi <= 30 -> 27 (10%)"
+   }
+  ],
+  "name": "RSI Collapse Dip Buy (all day)"
+ },
+ "ST7-rsi50dn-long-pm-t1s1-FD-WB1": {
+  "role": "owner-1228",
+  "fit_last": "2026-11-18",
+  "proven": false,
+  "parent_fit": {
+   "n": 54,
+   "days": 16,
+   "avg": 0.1634,
+   "total": 8.82,
+   "wo": 0.0611,
+   "worst": -3.31,
+   "win": 0.593,
+   "best_share": 0.67
+  },
+  "n_configs": 32,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "ST7-rsi50dn-long-pm-t1s1-FD-WB1-WB1",
+    "pid": "G-buyPressure-20%",
+    "text": "tighten buyPressure > 0 -> 0.2 (20%)",
+    "spec": {
+     "parent": "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
+     "gates": [
+      [
+       "buyPressure",
+       ">",
+       0.2
+      ]
+     ]
+    },
+    "fit": {
+     "n": 26,
+     "days": 12,
+     "avg": 0.4017,
+     "total": 10.44,
+     "wo": 0.303,
+     "worst": -1.09,
+     "win": 0.654,
+     "best_share": 0.54
+    },
+    "parts": [
+     "G-buyPressure-20%"
+    ],
+    "display_name": "RSI Collapse Dip Buy (all day) \u2014 WB1: skip when SPY up > 0.10% since 09:50 \u2014 WB1: tighten buyPressure > 0 -> 0.2 (20%)"
+   },
+   {
+    "id": "ST7-rsi50dn-long-pm-t1s1-FD-WB1-WB2",
+    "pid": "G-rsi-10%",
+    "text": "tighten rsi <= 30 -> 27 (10%)",
+    "spec": {
+     "parent": "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
+     "gates": [
+      [
+       "rsi",
+       "<=",
+       27.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 25,
+     "days": 10,
+     "avg": 0.3243,
+     "total": 8.11,
+     "wo": 0.1601,
+     "worst": -3.31,
+     "win": 0.68,
+     "best_share": 0.6
+    },
+    "parts": [
+     "G-rsi-10%"
+    ],
+    "display_name": "RSI Collapse Dip Buy (all day) \u2014 WB1: skip when SPY up > 0.10% since 09:50 \u2014 WB2: tighten rsi <= 30 -> 27 (10%)"
+   }
+  ],
+  "name": "RSI Collapse Dip Buy (all day) \u2014 WB1: skip when SPY up > 0.10% since 09:50"
+ }
+}

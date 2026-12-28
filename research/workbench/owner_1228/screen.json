@@ -1,0 +1,2193 @@
+{
+ "CWT05-flush-m075-v3-long": {
+  "skipped_parts": [],
+  "fit_sessions": 22,
+  "fit_first": "2026-10-12",
+  "fit_last": "2026-11-10",
+  "proven": false,
+  "parent_fit": {
+   "n": 60,
+   "days": 21,
+   "avg": 0.1031,
+   "total": 6.19,
+   "wo": 0.0768,
+   "worst": -2.85,
+   "win": 0.75,
+   "best_share": 0.3
+  },
+  "n_configs": 24,
+  "menu": [
+   {
+    "pid": "G-spy-noadverse",
+    "fam": "G",
+    "txt": "skip strongly adverse tape: SPY from open not >= 0.3% against the trade",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       -0.3
+      ]
+     ]
+    },
+    "stats": {
+     "n": 49,
+     "days": 19,
+     "avg": 0.1797,
+     "total": 8.81,
+     "wo": 0.1539,
+     "worst": -1.8,
+     "win": 0.796,
+     "best_share": 0.21
+    },
+    "ok": true,
+    "score": 0.1537
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 38,
+     "days": 15,
+     "avg": 0.1465,
+     "total": 5.57,
+     "wo": 0.1083,
+     "worst": -1.8,
+     "win": 0.763,
+     "best_share": 0.34
+    },
+    "ok": true,
+    "score": 0.0749
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 54,
+     "days": 17,
+     "avg": 0.1286,
+     "total": 6.95,
+     "wo": 0.1013,
+     "worst": -2.85,
+     "win": 0.778,
+     "best_share": 0.27
+    },
+    "ok": true,
+    "score": 0.05
+   },
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<=",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 58,
+     "days": 21,
+     "avg": 0.1178,
+     "total": 6.83,
+     "wo": 0.0916,
+     "worst": -3.32,
+     "win": 0.759,
+     "best_share": 0.28
+    },
+    "ok": false,
+    "score": 0.0295
+   },
+   {
+    "pid": "G-breadth-with",
+    "fam": "G",
+    "txt": "breadth on the trade's side (long: >= 0.5; short: <= 0.5)",
+    "delta": {
+     "gates": [
+      [
+       "breadth",
+       ">=",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 45,
+     "days": 17,
+     "avg": 0.1151,
+     "total": 5.18,
+     "wo": 0.0804,
+     "worst": -1.83,
+     "win": 0.756,
+     "best_share": 0.36
+    },
+    "ok": false,
+    "score": 0.0156
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 190M",
+    "delta": {
+     "min_adv": 190000000.0
+    },
+    "stats": {
+     "n": 36,
+     "days": 18,
+     "avg": 0.1159,
+     "total": 4.17,
+     "wo": 0.0709,
+     "worst": -3.32,
+     "win": 0.75,
+     "best_share": 0.46
+    },
+    "ok": false,
+    "score": 0.0069
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1430)",
+    "delta": {
+     "window": [
+      950,
+      1430
+     ]
+    },
+    "stats": {
+     "n": 60,
+     "days": 21,
+     "avg": 0.1031,
+     "total": 6.19,
+     "wo": 0.0768,
+     "worst": -2.85,
+     "win": 0.75,
+     "best_share": 0.3
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 60,
+     "days": 21,
+     "avg": 0.1031,
+     "total": 6.19,
+     "wo": 0.0768,
+     "worst": -2.85,
+     "win": 0.75,
+     "best_share": 0.3
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 60,
+     "days": 21,
+     "avg": 0.1031,
+     "total": 6.19,
+     "wo": 0.0768,
+     "worst": -2.85,
+     "win": 0.75,
+     "best_share": 0.3
+    },
+    "ok": false,
+    "score": 0.0
+   },
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 41,
+     "days": 18,
+     "avg": 0.0955,
+     "total": 3.92,
+     "wo": 0.0553,
+     "worst": -1.06,
+     "win": 0.756,
+     "best_share": 0.48
+    },
+    "ok": false,
+    "score": -0.0291
+   },
+   {
+    "pid": "G-win-late90",
+    "fam": "G",
+    "txt": "window starts 90 min later (1120)",
+    "delta": {
+     "window": [
+      1120,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 70,
+     "days": 21,
+     "avg": 0.0929,
+     "total": 6.5,
+     "wo": 0.0542,
+     "worst": -1.68,
+     "win": 0.757,
+     "best_share": 0.53
+    },
+    "ok": false,
+    "score": -0.0328
+   },
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 48,
+     "days": 17,
+     "avg": 0.0828,
+     "total": 3.98,
+     "wo": 0.0475,
+     "worst": -2.88,
+     "win": 0.75,
+     "best_share": 0.47
+    },
+    "ok": false,
+    "score": -0.0496
+   },
+   {
+    "pid": "G-win-early90",
+    "fam": "G",
+    "txt": "window ends 90 min earlier (1330)",
+    "delta": {
+     "window": [
+      950,
+      1330
+     ]
+    },
+    "stats": {
+     "n": 56,
+     "days": 20,
+     "avg": 0.077,
+     "total": 4.31,
+     "wo": 0.047,
+     "worst": -2.85,
+     "win": 0.732,
+     "best_share": 0.43
+    },
+    "ok": false,
+    "score": -0.0559
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 25,
+     "days": 15,
+     "avg": 0.0773,
+     "total": 1.93,
+     "wo": 0.0237,
+     "worst": -2.24,
+     "win": 0.72,
+     "best_share": 0.73
+    },
+    "ok": false,
+    "score": -0.0789
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 37,
+     "days": 15,
+     "avg": 0.0741,
+     "total": 2.74,
+     "wo": 0.026,
+     "worst": -1.8,
+     "win": 0.73,
+     "best_share": 0.69
+    },
+    "ok": false,
+    "score": -0.0798
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 54,
+     "days": 20,
+     "avg": 0.0639,
+     "total": 3.45,
+     "wo": 0.0316,
+     "worst": -2.85,
+     "win": 0.722,
+     "best_share": 0.54
+    },
+    "ok": false,
+    "score": -0.0844
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 49,
+     "days": 17,
+     "avg": 0.0511,
+     "total": 2.51,
+     "wo": 0.0141,
+     "worst": -2.85,
+     "win": 0.714,
+     "best_share": 0.75
+    },
+    "ok": false,
+    "score": -0.1147
+   },
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 35,
+     "days": 12,
+     "avg": 0.0425,
+     "total": 1.49,
+     "wo": 0.0016,
+     "worst": -2.85,
+     "win": 0.686,
+     "best_share": 0.96
+    },
+    "ok": false,
+    "score": -0.1358
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1020)",
+    "delta": {
+     "window": [
+      1020,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 58,
+     "days": 21,
+     "avg": 0.0369,
+     "total": 2.14,
+     "wo": 0.0048,
+     "worst": -4.37,
+     "win": 0.707,
+     "best_share": 0.88
+    },
+    "ok": false,
+    "score": -0.1382
+   },
+   {
+    "pid": "G-spy-strong",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.3
+      ]
+     ]
+    },
+    "stats": {
+     "n": 23,
+     "days": 11,
+     "avg": 0.0055,
+     "total": 0.13,
+     "wo": -0.0918,
+     "worst": -2.16,
+     "win": 0.696,
+     "best_share": 14.69
+    },
+    "ok": false,
+    "score": -0.2662
+   },
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 18,
+     "days": 12,
+     "avg": -0.0193,
+     "total": -0.35,
+     "wo": -0.081,
+     "worst": -1.09,
+     "win": 0.667,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.2802
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 28,
+     "days": 14,
+     "avg": -0.2045,
+     "total": -5.73,
+     "wo": -0.2301,
+     "worst": -2.18,
+     "win": 0.571,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.6145
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 8,
+     "days": 7,
+     "avg": -0.1815,
+     "total": -1.45,
+     "wo": -0.4033,
+     "worst": -1.12,
+     "win": 0.5,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.7647
+   }
+  ],
+  "picks": [
+   "G-spy-noadverse",
+   "G-spy-with"
+  ],
+  "combo": null
+ },
+ "ST7-rsi50dn-long-pm-t1s1-FD": {
+  "skipped_parts": [],
+  "fit_sessions": 28,
+  "fit_first": "2026-10-12",
+  "fit_last": "2026-11-18",
+  "proven": false,
+  "parent_fit": {
+   "n": 74,
+   "days": 23,
+   "avg": 0.1358,
+   "total": 10.05,
+   "wo": 0.0611,
+   "worst": -3.31,
+   "win": 0.581,
+   "best_share": 0.59
+  },
+  "n_configs": 30,
+  "menu": [
+   {
+    "pid": "G-buyPressure-20%",
+    "fam": "G",
+    "txt": "tighten buyPressure > 0 -> 0.2 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "buyPressure",
+       ">",
+       0.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 36,
+     "days": 17,
+     "avg": 0.3179,
+     "total": 11.45,
+     "wo": 0.225,
+     "worst": -1.14,
+     "win": 0.639,
+     "best_share": 0.49
+    },
+    "ok": true,
+    "score": 0.346
+   },
+   {
+    "pid": "G-buyPressure-10%",
+    "fam": "G",
+    "txt": "tighten buyPressure > 0 -> 0.1 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "buyPressure",
+       ">",
+       0.1
+      ]
+     ]
+    },
+    "stats": {
+     "n": 52,
+     "days": 21,
+     "avg": 0.2214,
+     "total": 11.51,
+     "wo": 0.2016,
+     "worst": -1.09,
+     "win": 0.615,
+     "best_share": 0.3
+    },
+    "ok": true,
+    "score": 0.2261
+   },
+   {
+    "pid": "G-rsi-20%",
+    "fam": "G",
+    "txt": "tighten rsi <= 30 -> 24 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "rsi",
+       "<=",
+       24.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 19,
+     "days": 9,
+     "avg": 0.2636,
+     "total": 5.01,
+     "wo": 0.1572,
+     "worst": -3.31,
+     "win": 0.684,
+     "best_share": 0.56
+    },
+    "ok": false,
+    "score": 0.2239
+   },
+   {
+    "pid": "G-rsi-10%",
+    "fam": "G",
+    "txt": "tighten rsi <= 30 -> 27 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "rsi",
+       "<=",
+       27.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 35,
+     "days": 14,
+     "avg": 0.2418,
+     "total": 8.46,
+     "wo": 0.1187,
+     "worst": -3.31,
+     "win": 0.629,
+     "best_share": 0.58
+    },
+    "ok": true,
+    "score": 0.1636
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 32,
+     "days": 13,
+     "avg": 0.256,
+     "total": 8.19,
+     "wo": 0.0886,
+     "worst": -1.09,
+     "win": 0.625,
+     "best_share": 0.72
+    },
+    "ok": true,
+    "score": 0.1477
+   },
+   {
+    "pid": "G-win-early90",
+    "fam": "G",
+    "txt": "window ends 90 min earlier (1330)",
+    "delta": {
+     "window": [
+      950,
+      1330
+     ]
+    },
+    "stats": {
+     "n": 65,
+     "days": 22,
+     "avg": 0.2008,
+     "total": 13.05,
+     "wo": 0.1214,
+     "worst": -3.31,
+     "win": 0.6,
+     "best_share": 0.45
+    },
+    "ok": true,
+    "score": 0.1253
+   },
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 43,
+     "days": 19,
+     "avg": 0.1828,
+     "total": 7.86,
+     "wo": 0.1226,
+     "worst": -1.42,
+     "win": 0.605,
+     "best_share": 0.38
+    },
+    "ok": true,
+    "score": 0.1085
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 190M",
+    "delta": {
+     "min_adv": 190000000.0
+    },
+    "stats": {
+     "n": 45,
+     "days": 19,
+     "avg": 0.1805,
+     "total": 8.12,
+     "wo": 0.1023,
+     "worst": -2.12,
+     "win": 0.6,
+     "best_share": 0.48
+    },
+    "ok": true,
+    "score": 0.0859
+   },
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 48,
+     "days": 19,
+     "avg": 0.1766,
+     "total": 8.48,
+     "wo": 0.1036,
+     "worst": -3.31,
+     "win": 0.604,
+     "best_share": 0.46
+    },
+    "ok": true,
+    "score": 0.0833
+   },
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 63,
+     "days": 21,
+     "avg": 0.1744,
+     "total": 10.99,
+     "wo": 0.0895,
+     "worst": -3.31,
+     "win": 0.571,
+     "best_share": 0.54
+    },
+    "ok": true,
+    "score": 0.067
+   },
+   {
+    "pid": "G-spy-noadverse",
+    "fam": "G",
+    "txt": "skip strongly adverse tape: SPY from open not >= 0.3% against the trade",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       -0.3
+      ]
+     ]
+    },
+    "stats": {
+     "n": 61,
+     "days": 18,
+     "avg": 0.1673,
+     "total": 10.21,
+     "wo": 0.0785,
+     "worst": -1.09,
+     "win": 0.607,
+     "best_share": 0.58
+    },
+    "ok": true,
+    "score": 0.0489
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 33,
+     "days": 14,
+     "avg": 0.2007,
+     "total": 6.62,
+     "wo": 0.0272,
+     "worst": -1.09,
+     "win": 0.606,
+     "best_share": 0.89
+    },
+    "ok": false,
+    "score": 0.031
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 72,
+     "days": 23,
+     "avg": 0.15,
+     "total": 10.8,
+     "wo": 0.0744,
+     "worst": -3.31,
+     "win": 0.597,
+     "best_share": 0.55
+    },
+    "ok": false,
+    "score": 0.0275
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 55,
+     "days": 18,
+     "avg": 0.1615,
+     "total": 8.88,
+     "wo": 0.0611,
+     "worst": -3.31,
+     "win": 0.618,
+     "best_share": 0.66
+    },
+    "ok": true,
+    "score": 0.0257
+   },
+   {
+    "pid": "G-fromOpen-20%",
+    "fam": "G",
+    "txt": "tighten fromOpen < -1 -> -1.2 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen",
+       "<",
+       -1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 57,
+     "days": 21,
+     "avg": 0.1548,
+     "total": 8.83,
+     "wo": 0.0576,
+     "worst": -3.31,
+     "win": 0.596,
+     "best_share": 0.67
+    },
+    "ok": false,
+    "score": 0.0155
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1020)",
+    "delta": {
+     "window": [
+      1020,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 72,
+     "days": 23,
+     "avg": 0.1411,
+     "total": 10.16,
+     "wo": 0.0647,
+     "worst": -3.31,
+     "win": 0.583,
+     "best_share": 0.58
+    },
+    "ok": false,
+    "score": 0.0089
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1430)",
+    "delta": {
+     "window": [
+      950,
+      1430
+     ]
+    },
+    "stats": {
+     "n": 71,
+     "days": 23,
+     "avg": 0.1402,
+     "total": 9.96,
+     "wo": 0.0626,
+     "worst": -3.31,
+     "win": 0.577,
+     "best_share": 0.59
+    },
+    "ok": false,
+    "score": 0.0059
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 73,
+     "days": 23,
+     "avg": 0.133,
+     "total": 9.71,
+     "wo": 0.057,
+     "worst": -3.31,
+     "win": 0.575,
+     "best_share": 0.61
+    },
+    "ok": false,
+    "score": -0.0069
+   },
+   {
+    "pid": "G-fromOpen-10%",
+    "fam": "G",
+    "txt": "tighten fromOpen < -1 -> -1.1 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen",
+       "<",
+       -1.1
+      ]
+     ]
+    },
+    "stats": {
+     "n": 62,
+     "days": 21,
+     "avg": 0.1391,
+     "total": 8.63,
+     "wo": 0.0489,
+     "worst": -3.31,
+     "win": 0.597,
+     "best_share": 0.68
+    },
+    "ok": false,
+    "score": -0.0089
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 68,
+     "days": 23,
+     "avg": 0.123,
+     "total": 8.36,
+     "wo": 0.0547,
+     "worst": -2.23,
+     "win": 0.574,
+     "best_share": 0.59
+    },
+    "ok": false,
+    "score": -0.0192
+   },
+   {
+    "pid": "G-spy-strong",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.3
+      ]
+     ]
+    },
+    "stats": {
+     "n": 18,
+     "days": 9,
+     "avg": 0.2589,
+     "total": 4.66,
+     "wo": -0.1024,
+     "worst": -1.35,
+     "win": 0.611,
+     "best_share": 1.26
+    },
+    "ok": false,
+    "score": -0.0404
+   },
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 41,
+     "days": 12,
+     "avg": 0.0835,
+     "total": 3.42,
+     "wo": 0.0554,
+     "worst": -3.31,
+     "win": 0.561,
+     "best_share": 0.61
+    },
+    "ok": false,
+    "score": -0.058
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 67,
+     "days": 22,
+     "avg": 0.0939,
+     "total": 6.29,
+     "wo": 0.0222,
+     "worst": -3.31,
+     "win": 0.567,
+     "best_share": 0.78
+    },
+    "ok": false,
+    "score": -0.0808
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 50,
+     "days": 19,
+     "avg": 0.1094,
+     "total": 5.47,
+     "wo": -0.0095,
+     "worst": -3.31,
+     "win": 0.56,
+     "best_share": 1.08
+    },
+    "ok": false,
+    "score": -0.097
+   },
+   {
+    "pid": "G-breadth-with",
+    "fam": "G",
+    "txt": "breadth on the trade's side (long: >= 0.5; short: <= 0.5)",
+    "delta": {
+     "gates": [
+      [
+       "breadth",
+       ">=",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 23,
+     "days": 12,
+     "avg": 0.0538,
+     "total": 1.24,
+     "wo": 0.0111,
+     "worst": -1.02,
+     "win": 0.609,
+     "best_share": 0.8
+    },
+    "ok": false,
+    "score": -0.132
+   },
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<=",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 31,
+     "days": 14,
+     "avg": 0.0705,
+     "total": 2.19,
+     "wo": -0.063,
+     "worst": -2.27,
+     "win": 0.548,
+     "best_share": 1.61
+    },
+    "ok": false,
+    "score": -0.1894
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 13,
+     "days": 11,
+     "avg": 0.0787,
+     "total": 1.02,
+     "wo": -0.0856,
+     "worst": -1.11,
+     "win": 0.692,
+     "best_share": 1.92
+    },
+    "ok": false,
+    "score": -0.2038
+   },
+   {
+    "pid": "G-win-late90",
+    "fam": "G",
+    "txt": "window starts 90 min later (1120)",
+    "delta": {
+     "window": [
+      1120,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 25,
+     "days": 15,
+     "avg": 0.0211,
+     "total": 0.53,
+     "wo": -0.1104,
+     "worst": -1.11,
+     "win": 0.6,
+     "best_share": 5.62
+    },
+    "ok": false,
+    "score": -0.2862
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 2,
+     "days": 2,
+     "avg": -0.3771,
+     "total": -0.75,
+     "wo": -0.5293,
+     "worst": -0.53,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -1.1033
+   }
+  ],
+  "picks": [
+   "G-buyPressure-20%",
+   "G-rsi-10%"
+  ],
+  "combo": null
+ },
+ "ST7-rsi50dn-long-pm-t1s1-FD-WB1": {
+  "skipped_parts": [],
+  "fit_sessions": 28,
+  "fit_first": "2026-10-12",
+  "fit_last": "2026-11-18",
+  "proven": false,
+  "parent_fit": {
+   "n": 54,
+   "days": 16,
+   "avg": 0.1634,
+   "total": 8.82,
+   "wo": 0.0611,
+   "worst": -3.31,
+   "win": 0.593,
+   "best_share": 0.67
+  },
+  "n_configs": 32,
+  "menu": [
+   {
+    "pid": "G-buyPressure-20%",
+    "fam": "G",
+    "txt": "tighten buyPressure > 0 -> 0.2 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "buyPressure",
+       ">",
+       0.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 26,
+     "days": 12,
+     "avg": 0.4017,
+     "total": 10.44,
+     "wo": 0.303,
+     "worst": -1.09,
+     "win": 0.654,
+     "best_share": 0.54
+    },
+    "ok": true,
+    "score": 0.4802
+   },
+   {
+    "pid": "G-buyPressure-10%",
+    "fam": "G",
+    "txt": "tighten buyPressure > 0 -> 0.1 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "buyPressure",
+       ">",
+       0.1
+      ]
+     ]
+    },
+    "stats": {
+     "n": 37,
+     "days": 16,
+     "avg": 0.3003,
+     "total": 11.11,
+     "wo": 0.3065,
+     "worst": -1.08,
+     "win": 0.649,
+     "best_share": 0.31
+    },
+    "ok": true,
+    "score": 0.3823
+   },
+   {
+    "pid": "G-rsi-10%",
+    "fam": "G",
+    "txt": "tighten rsi <= 30 -> 27 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "rsi",
+       "<=",
+       27.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 25,
+     "days": 10,
+     "avg": 0.3243,
+     "total": 8.11,
+     "wo": 0.1601,
+     "worst": -3.31,
+     "win": 0.68,
+     "best_share": 0.6
+    },
+    "ok": true,
+    "score": 0.2599
+   },
+   {
+    "pid": "G-qqq-with",
+    "fam": "G",
+    "txt": "QQQ from open on the trade's side",
+    "delta": {
+     "gates": [
+      [
+       "qqq_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 15,
+     "days": 7,
+     "avg": 0.3883,
+     "total": 5.82,
+     "wo": -0.0072,
+     "worst": -1.08,
+     "win": 0.667,
+     "best_share": 1.01
+    },
+    "ok": false,
+    "score": 0.1566
+   },
+   {
+    "pid": "G-noext-fo",
+    "fam": "G",
+    "txt": "not stretched from the open (|from open| < 0.5 ATR on the entry side)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       ">",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 33,
+     "days": 16,
+     "avg": 0.2077,
+     "total": 6.85,
+     "wo": 0.1299,
+     "worst": -1.42,
+     "win": 0.636,
+     "best_share": 0.43
+    },
+    "ok": true,
+    "score": 0.1131
+   },
+   {
+    "pid": "G-notmon",
+    "fam": "G",
+    "txt": "no Monday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 41,
+     "days": 11,
+     "avg": 0.2305,
+     "total": 9.45,
+     "wo": 0.1018,
+     "worst": -3.31,
+     "win": 0.659,
+     "best_share": 0.62
+    },
+    "ok": true,
+    "score": 0.1078
+   },
+   {
+    "pid": "G-spy-noadverse",
+    "fam": "G",
+    "txt": "skip strongly adverse tape: SPY from open not >= 0.3% against the trade",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">",
+       -0.3
+      ]
+     ]
+    },
+    "stats": {
+     "n": 41,
+     "days": 11,
+     "avg": 0.2191,
+     "total": 8.98,
+     "wo": 0.0884,
+     "worst": -1.08,
+     "win": 0.634,
+     "best_share": 0.66
+    },
+    "ok": true,
+    "score": 0.083
+   },
+   {
+    "pid": "G-spy-with",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side (short: SPY <= 0; long: SPY >= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 15,
+     "days": 6,
+     "avg": 0.3518,
+     "total": 5.28,
+     "wo": -0.068,
+     "worst": -1.08,
+     "win": 0.667,
+     "best_share": 1.12
+    },
+    "ok": false,
+    "score": 0.0593
+   },
+   {
+    "pid": "G-win-early",
+    "fam": "G",
+    "txt": "window ends 30 min earlier (1430)",
+    "delta": {
+     "window": [
+      950,
+      1430
+     ]
+    },
+    "stats": {
+     "n": 52,
+     "days": 16,
+     "avg": 0.1866,
+     "total": 9.7,
+     "wo": 0.0829,
+     "worst": -3.31,
+     "win": 0.596,
+     "best_share": 0.61
+    },
+    "ok": true,
+    "score": 0.045
+   },
+   {
+    "pid": "G-adv2x",
+    "fam": "G",
+    "txt": "liquidity floor (min_adv) -> 190M",
+    "delta": {
+     "min_adv": 190000000.0
+    },
+    "stats": {
+     "n": 35,
+     "days": 13,
+     "avg": 0.1841,
+     "total": 6.44,
+     "wo": 0.0812,
+     "worst": -2.12,
+     "win": 0.6,
+     "best_share": 0.61
+    },
+    "ok": true,
+    "score": 0.0408
+   },
+   {
+    "pid": "G-gapdir-with",
+    "fam": "G",
+    "txt": "gap on the trade's side (short: gap down; long: gap up)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       ">=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 48,
+     "days": 15,
+     "avg": 0.1886,
+     "total": 9.05,
+     "wo": 0.0754,
+     "worst": -3.31,
+     "win": 0.583,
+     "best_share": 0.65
+    },
+    "ok": true,
+    "score": 0.0395
+   },
+   {
+    "pid": "G-win-early90",
+    "fam": "G",
+    "txt": "window ends 90 min earlier (1330)",
+    "delta": {
+     "window": [
+      950,
+      1330
+     ]
+    },
+    "stats": {
+     "n": 50,
+     "days": 16,
+     "avg": 0.185,
+     "total": 9.25,
+     "wo": 0.0764,
+     "worst": -3.31,
+     "win": 0.58,
+     "best_share": 0.64
+    },
+    "ok": true,
+    "score": 0.0369
+   },
+   {
+    "pid": "G-spy950-0.10",
+    "fam": "G",
+    "txt": "tighten SPY since 09:50 <= +0.10% -> <= 0.00% (0.10)",
+    "delta": {
+     "gates": [
+      [
+       "spy_since950",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 48,
+     "days": 14,
+     "avg": 0.1862,
+     "total": 8.94,
+     "wo": 0.0726,
+     "worst": -3.31,
+     "win": 0.604,
+     "best_share": 0.66
+    },
+    "ok": true,
+    "score": 0.0343
+   },
+   {
+    "pid": "G-spy950-0.20",
+    "fam": "G",
+    "txt": "tighten SPY since 09:50 <= +0.10% -> <= -0.10% (0.20)",
+    "delta": {
+     "gates": [
+      [
+       "spy_since950",
+       "<=",
+       -0.1
+      ]
+     ]
+    },
+    "stats": {
+     "n": 25,
+     "days": 11,
+     "avg": 0.2444,
+     "total": 6.11,
+     "wo": 0.0116,
+     "worst": -3.31,
+     "win": 0.64,
+     "best_share": 0.96
+    },
+    "ok": false,
+    "score": 0.0315
+   },
+   {
+    "pid": "G-win-late",
+    "fam": "G",
+    "txt": "window starts 30 min later (1020)",
+    "delta": {
+     "window": [
+      1020,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 52,
+     "days": 15,
+     "avg": 0.1718,
+     "total": 8.94,
+     "wo": 0.0662,
+     "worst": -3.31,
+     "win": 0.596,
+     "best_share": 0.66
+    },
+    "ok": false,
+    "score": 0.0135
+   },
+   {
+    "pid": "G-vwap-side",
+    "fam": "G",
+    "txt": "entry on the far side of VWAP (short above VWAP; long below)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 53,
+     "days": 16,
+     "avg": 0.1707,
+     "total": 9.05,
+     "wo": 0.0672,
+     "worst": -3.31,
+     "win": 0.604,
+     "best_share": 0.65
+    },
+    "ok": false,
+    "score": 0.0134
+   },
+   {
+    "pid": "G-px20",
+    "fam": "G",
+    "txt": "price >= $20",
+    "delta": {
+     "gates": [
+      [
+       "entry",
+       ">=",
+       20.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 53,
+     "days": 16,
+     "avg": 0.1601,
+     "total": 8.48,
+     "wo": 0.0552,
+     "worst": -3.31,
+     "win": 0.585,
+     "best_share": 0.69
+    },
+    "ok": false,
+    "score": -0.0092
+   },
+   {
+    "pid": "G-range-lo",
+    "fam": "G",
+    "txt": "day range so far <= 1.2 daily ATR",
+    "delta": {
+     "gates": [
+      [
+       "day_range_atr",
+       "<=",
+       1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 48,
+     "days": 16,
+     "avg": 0.1487,
+     "total": 7.14,
+     "wo": 0.0516,
+     "worst": -2.23,
+     "win": 0.583,
+     "best_share": 0.69
+    },
+    "ok": false,
+    "score": -0.0242
+   },
+   {
+    "pid": "G-rsi-20%",
+    "fam": "G",
+    "txt": "tighten rsi <= 30 -> 24 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "rsi",
+       "<=",
+       24.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 15,
+     "days": 7,
+     "avg": 0.1886,
+     "total": 2.83,
+     "wo": 0.0023,
+     "worst": -3.31,
+     "win": 0.667,
+     "best_share": 0.99
+    },
+    "ok": false,
+    "score": -0.0336
+   },
+   {
+    "pid": "G-gapdir-against",
+    "fam": "G",
+    "txt": "gap against the trade (short: gap up; long: gap down)",
+    "delta": {
+     "gates": [
+      [
+       "gap",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 8,
+     "days": 7,
+     "avg": 0.2167,
+     "total": 1.73,
+     "wo": -0.0386,
+     "worst": -1.11,
+     "win": 0.75,
+     "best_share": 1.13
+    },
+    "ok": false,
+    "score": -0.0464
+   },
+   {
+    "pid": "G-fromOpen-20%",
+    "fam": "G",
+    "txt": "tighten fromOpen < -1 -> -1.2 (20%)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen",
+       "<",
+       -1.2
+      ]
+     ]
+    },
+    "stats": {
+     "n": 41,
+     "days": 15,
+     "avg": 0.1579,
+     "total": 6.47,
+     "wo": 0.0167,
+     "worst": -3.31,
+     "win": 0.61,
+     "best_share": 0.91
+    },
+    "ok": false,
+    "score": -0.0499
+   },
+   {
+    "pid": "G-spy-against",
+    "fam": "G",
+    "txt": "SPY from open against the trade (short: SPY >= 0; long: SPY <= 0)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 39,
+     "days": 11,
+     "avg": 0.0909,
+     "total": 3.54,
+     "wo": 0.066,
+     "worst": -3.31,
+     "win": 0.564,
+     "best_share": 0.59
+    },
+    "ok": false,
+    "score": -0.0676
+   },
+   {
+    "pid": "G-fromOpen-10%",
+    "fam": "G",
+    "txt": "tighten fromOpen < -1 -> -1.1 (10%)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen",
+       "<",
+       -1.1
+      ]
+     ]
+    },
+    "stats": {
+     "n": 45,
+     "days": 15,
+     "avg": 0.1383,
+     "total": 6.23,
+     "wo": 0.0086,
+     "worst": -3.31,
+     "win": 0.6,
+     "best_share": 0.95
+    },
+    "ok": false,
+    "score": -0.0776
+   },
+   {
+    "pid": "G-atr-lo",
+    "fam": "G",
+    "txt": "daily ATR <= 4% of price (skip the wildest names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 36,
+     "days": 11,
+     "avg": 0.1169,
+     "total": 4.21,
+     "wo": 0.0091,
+     "worst": -3.31,
+     "win": 0.556,
+     "best_share": 0.93
+    },
+    "ok": false,
+    "score": -0.0985
+   },
+   {
+    "pid": "G-atr-hi",
+    "fam": "G",
+    "txt": "daily ATR >= 2% of price (skip the slow names)",
+    "delta": {
+     "gates": [
+      [
+       "atr_d_pct",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 49,
+     "days": 16,
+     "avg": 0.105,
+     "total": 5.15,
+     "wo": 0.0052,
+     "worst": -3.31,
+     "win": 0.571,
+     "best_share": 0.96
+    },
+    "ok": false,
+    "score": -0.1143
+   },
+   {
+    "pid": "G-win-late90",
+    "fam": "G",
+    "txt": "window starts 90 min later (1120)",
+    "delta": {
+     "window": [
+      1120,
+      1500
+     ]
+    },
+    "stats": {
+     "n": 14,
+     "days": 8,
+     "avg": 0.1593,
+     "total": 2.23,
+     "wo": -0.066,
+     "worst": -1.07,
+     "win": 0.714,
+     "best_share": 1.33
+    },
+    "ok": false,
+    "score": -0.1312
+   },
+   {
+    "pid": "G-notfri",
+    "fam": "G",
+    "txt": "no Friday entries",
+    "delta": {
+     "gates": [
+      [
+       "dow",
+       "not_in",
+       [
+        4
+       ]
+      ]
+     ]
+    },
+    "stats": {
+     "n": 30,
+     "days": 12,
+     "avg": 0.1416,
+     "total": 4.25,
+     "wo": -0.0684,
+     "worst": -3.31,
+     "win": 0.567,
+     "best_share": 1.39
+    },
+    "ok": false,
+    "score": -0.1513
+   },
+   {
+    "pid": "G-ext-fo",
+    "fam": "G",
+    "txt": "stretched from the open into the entry (short: up >= 0.5 ATR from open; long: down >= 0.5 ATR)",
+    "delta": {
+     "gates": [
+      [
+       "fromOpen_atr",
+       "<=",
+       -0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 21,
+     "days": 8,
+     "avg": 0.0937,
+     "total": 1.97,
+     "wo": -0.1401,
+     "worst": -2.27,
+     "win": 0.524,
+     "best_share": 1.78
+    },
+    "ok": false,
+    "score": -0.2709
+   },
+   {
+    "pid": "G-vwap-other",
+    "fam": "G",
+    "txt": "entry on the trade side of VWAP (short below VWAP; long above)",
+    "delta": {
+     "gates": [
+      [
+       "vwap_atr",
+       ">",
+       0.0
+      ]
+     ]
+    },
+    "stats": {
+     "n": 1,
+     "days": 1,
+     "avg": -0.2249,
+     "total": -0.22,
+     "wo": null,
+     "worst": -0.22,
+     "win": 0.0,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.3883
+   },
+   {
+    "pid": "G-breadth-with",
+    "fam": "G",
+    "txt": "breadth on the trade's side (long: >= 0.5; short: <= 0.5)",
+    "delta": {
+     "gates": [
+      [
+       "breadth",
+       ">=",
+       0.5
+      ]
+     ]
+    },
+    "stats": {
+     "n": 9,
+     "days": 7,
+     "avg": -0.0372,
+     "total": -0.33,
+     "wo": -0.1662,
+     "worst": -1.08,
+     "win": 0.667,
+     "best_share": null
+    },
+    "ok": false,
+    "score": -0.4279
+   },
+   {
+    "pid": "G-spy-strong",
+    "fam": "G",
+    "txt": "SPY from open on the trade's side by >= 0.3% (long: >= +0.3; short: <= -0.3)",
+    "delta": {
+     "gates": [
+      [
+       "spy_fo",
+       ">=",
+       0.3
+      ]
+     ]
+    },
+    "stats": {
+     "n": 8,
+     "days": 3,
+     "avg": 0.518,
+     "total": 4.14,
+     "wo": -0.8724,
+     "worst": -1.08,
+     "win": 0.75,
+     "best_share": 1.42
+    },
+    "ok": false,
+    "score": -0.5789
+   }
+  ],
+  "picks": [
+   "G-buyPressure-20%",
+   "G-rsi-10%"
+  ],
+  "combo": null
+ }
+}
