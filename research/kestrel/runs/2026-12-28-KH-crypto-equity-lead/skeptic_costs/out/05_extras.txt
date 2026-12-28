@@ -1,0 +1,83 @@
+=== A. NBBO mid at the entry instant vs the t+2 open print (bp) ===
+                          n  mean  mean_abs  p99_abs  max_abs
+dst                                                          
+EDT (to 2026-10-30)    1240 -0.07      2.84    16.58    26.42
+EST (from 2026-11-02)   684 -0.21      3.80    20.98    39.25
+   for scale: the median |1-minute return| of these names is about 15-25 bp; a one-minute stamp slip would show a mean |gap| of that size, an hour's slip far more.
+
+=== B. sampled entry quotes wider than the live gate (30 bp) ===
+  all followers: 4.8% of 1924 entry quotes; by name (>= 2%):
+  HUT 44.3%, FIGR 37.6%, GLXY 8.2%
+
+=== per-name measured quote-crossing offsets, bp of price (entry vs the open print, exit vs the close print) ===
+           eo     xo    n  round_trip_cross_bp
+symbol                                        
+IREN     2.83   2.08  110                 4.90
+HOOD     3.12   3.07  160                 6.20
+BMNR     3.14   3.20  160                 6.34
+WULF     3.41   3.45  110                 6.86
+MSTR     3.78   3.72  110                 7.50
+RIOT     3.72   3.97  110                 7.69
+ETHU     5.04   2.78   45                 7.82
+CORZ     4.25   3.80  110                 8.06
+CIFR     5.10   5.27  110                10.37
+CLSK     5.50   5.30   99                10.80
+MARA     5.73   6.02  103                11.76
+CRCL     6.40   5.80  110                12.19
+BTDR     6.23   6.76   78                12.99
+COIN     6.99   6.61  159                13.60
+SBET     8.00   7.92   40                15.92
+GLXY     9.54   8.58  108                18.12
+FIGR    12.16  13.49   79                25.65
+HUT     17.65  15.46  103                33.11
+
+=== C. DEV rows of the frozen cells with holdout-period quote-crossing offsets (rough) ===
+  P0 (cell 2)  T1-long                  plain LR8      n  5495 / 189  avg -0.010  w/o best -0.016  w/o top2 -0.022  best-day share  n/a  day t -0.27
+  P0 (cell 2)  T1-long                  LR8-strict     n  5495 / 189  avg -0.046  w/o best -0.053  w/o top2 -0.058  best-day share  n/a  day t -1.93
+  P0 (cell 2)  T1-long                  Q1 cross + LR8 n  5495 / 189  avg -0.070  w/o best -0.077  w/o top2 -0.082  best-day share  n/a  day t -2.92
+  P0 (cell 2)  T1-short easy-to-borrow  plain LR8      n  5492 / 199  avg -0.036  w/o best -0.045  w/o top2 -0.049  best-day share  n/a  day t -2.64
+  P0 (cell 2)  T1-short easy-to-borrow  LR8-strict     n  5492 / 199  avg -0.073  w/o best -0.081  w/o top2 -0.085  best-day share  n/a  day t -4.54
+  P0 (cell 2)  T1-short easy-to-borrow  Q1 cross + LR8 n  5492 / 199  avg -0.097  w/o best -0.105  w/o top2 -0.109  best-day share  n/a  day t -5.74
+  cell 22      T1-long                  plain LR8      n  1767 / 205  avg -0.013  w/o best -0.016  w/o top2 -0.018  best-day share  n/a  day t -0.67
+  cell 22      T1-long                  LR8-strict     n  1767 / 205  avg -0.037  w/o best -0.039  w/o top2 -0.042  best-day share  n/a  day t -2.40
+  cell 22      T1-long                  Q1 cross + LR8 n  1767 / 205  avg -0.066  w/o best -0.069  w/o top2 -0.072  best-day share  n/a  day t -4.60
+  cell 22      T1-short easy-to-borrow  plain LR8      n  1137 / 208  avg +0.002  w/o best -0.002  w/o top2 -0.004  best-day share 195%  day t +0.07
+  cell 22      T1-short easy-to-borrow  LR8-strict     n  1137 / 208  avg -0.019  w/o best -0.023  w/o top2 -0.025  best-day share  n/a  day t -1.53
+  cell 22      T1-short easy-to-borrow  Q1 cross + LR8 n  1137 / 208  avg -0.056  w/o best -0.059  w/o top2 -0.061  best-day share  n/a  day t -4.36
+  cell 7       T1-long                  plain LR8      n  2658 / 115  avg +0.006  w/o best +0.001  w/o top2 -0.004  best-day share  87%  day t -0.34
+  cell 7       T1-long                  LR8-strict     n  2658 / 115  avg -0.028  w/o best -0.033  w/o top2 -0.038  best-day share  n/a  day t -1.94
+  cell 7       T1-long                  Q1 cross + LR8 n  2658 / 115  avg -0.054  w/o best -0.060  w/o top2 -0.065  best-day share  n/a  day t -3.12
+  cell 7       T1-short easy-to-borrow  plain LR8      n  2187 / 102  avg +0.009  w/o best -0.003  w/o top2 -0.010  best-day share 132%  day t -0.68
+  cell 7       T1-short easy-to-borrow  LR8-strict     n  2187 / 102  avg -0.026  w/o best -0.038  w/o top2 -0.045  best-day share  n/a  day t -2.31
+  cell 7       T1-short easy-to-borrow  Q1 cross + LR8 n  2187 / 102  avg -0.053  w/o best -0.065  w/o top2 -0.072  best-day share  n/a  day t -3.49
+
+=== D. easy-to-borrow short rows of recently listed names (first pack day = first day in daily/) ===
+  first pack day: {'GLXY': '2025-05-16', 'SBET': '2025-05-27', 'BMNR': '2025-06-05', 'CRCL': '2025-06-05', 'FIGR': '2025-09-11'}
+  dev      P0 (cell 2)  easy-to-borrow short rows 5492: 4.3% in a name's first 60 pack sessions (BMNR, CRCL, FIGR, GLXY)
+  dev      cell 22      easy-to-borrow short rows 1137: 3.7% in a name's first 60 pack sessions (BMNR)
+  dev      cell 7       easy-to-borrow short rows 2187: 4.2% in a name's first 60 pack sessions (BMNR, CRCL, FIGR, GLXY)
+  holdout  P0 (cell 2)  easy-to-borrow short rows 3035: 0.0% in a name's first 60 pack sessions (none)
+  holdout  cell 22      easy-to-borrow short rows 570: 0.0% in a name's first 60 pack sessions (none)
+  holdout  cell 7       easy-to-borrow short rows 1397: 0.0% in a name's first 60 pack sessions (none)
+
+=== E. cost tiers re-drawn with the measured round trip (holdout rows of P0; Q1 = crossing + plain LR8) ===
+        rows      px  strict_bp  low_tier_share  q1_bp
+symbol                                                
+HOOD     431   94.24       5.64            1.00   8.59
+MSTR     431  118.66       5.32            1.00   9.83
+IREN     431   39.63      10.78            0.61   9.91
+BMNR     431   17.56      14.86            0.00  13.45
+RIOT     431   20.00      13.69            0.00  14.19
+CRCL     431   75.26       6.31            1.00  14.90
+WULF     431   15.46      16.80            0.00  14.96
+CORZ     431   17.29      15.58            0.00  15.53
+COIN     431  158.42       4.79            1.00  15.83
+CIFR     431   15.81      21.17            0.00  20.73
+CLSK     401   12.32      23.99            0.00  22.61
+BTDR     338   11.19      22.43            0.00  23.99
+MARA     407   11.13      25.49            0.00  24.34
+GLXY     431   22.65      14.46            0.08  25.02
+FIGR     430   28.17      10.40            0.35  30.46
+SBET     101    7.98      31.24            0.00  31.46
+HUT      431   83.53       6.01            1.00  35.70
+  registered low tier: 2603 rows, charged 6.1 bp, measured 16.9 bp;  high tier: 4246 rows, charged 18.3 bp, measured 20.0 bp; rows with a measured round trip <= 10 bp: 15.8%

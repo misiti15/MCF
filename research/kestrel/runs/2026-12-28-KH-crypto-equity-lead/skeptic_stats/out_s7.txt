@@ -1,0 +1,40 @@
+
+===== DEV
+ cell 7: with a SPY 2-sigma minute +6.13 (111 sessions) vs bitcoin-only +1.44 (98): difference +4.69 bp, Welch t +1.31
+   bitcoin-only shocks (no SPY 2-sigma minute): n 131 / 98 | avg +1.44 | per-ev +2.27 | w/o best +1.63 | w/o top2 +1.08 | share 29% | day t +0.52
+   cell-7 events at  5 minutes (robustness): all n 325 / 161 | avg +4.75 | per-ev +4.29 | w/o best +3.81 | w/o top2 +3.48 | share 12% | day t +2.69
+                              bitcoin-only: n 131 / 98 | avg +1.44 | per-ev +2.27 | w/o best +1.63 | w/o top2 +1.08 | share 29% | day t +0.52
+   cell-7 events at 15 minutes (robustness): all n 325 / 161 | avg +7.69 | per-ev +4.52 | w/o best +3.81 | w/o top2 +3.12 | share 16% | day t +2.67
+                              bitcoin-only: n 131 / 98 | avg +6.29 | per-ev +5.93 | w/o best +4.86 | w/o top2 +3.87 | share 19% | day t +1.36
+   cell-7 events at 30 minutes (robustness): all n 325 / 161 | avg +9.44 | per-ev +5.35 | w/o best +4.45 | w/o top2 +3.65 | share 18% | day t +2.25
+                              bitcoin-only: n 131 / 98 | avg +2.45 | per-ev +6.02 | w/o best +4.72 | w/o top2 +3.56 | share 23% | day t +0.36
+ treasury group (MSTR, BMNR, SBET; min 2), P0 shocks, 5 minutes: n 609 / 202 | avg +6.35 | per-ev +5.63 | w/o best +5.07 | w/o top2 +4.58 | share 11% | day t +3.29
+   with a SPY 2-sigma minute: n 299 / 147 | avg +8.48 | per-ev +6.49 | w/o best +6.00 | w/o top2 +5.52 | share 8% | day t +2.76
+   bitcoin-only:              n 310 / 152 | avg +4.61 | per-ev +4.80 | w/o best +3.68 | w/o top2 +2.64 | share 25% | day t +2.14
+   MSTR: n 753 / 254 | avg +1.69 | per-ev +0.92 | w/o best +0.64 | w/o top2 +0.39 | share 30% | day t +1.00 | cost LR8-strict 4.3 bp, LR8 2.0 bp | raw carry +1.27
+   BMNR: n 552 / 184 | avg +7.18 | per-ev +4.55 | w/o best +3.67 | w/o top2 +2.99 | share 20% | day t +2.70 | cost LR8-strict 10.2 bp, LR8 4.5 bp | raw carry +5.20
+   SBET: n 480 / 147 | avg +8.77 | per-ev +9.01 | w/o best +7.60 | w/o top2 +6.52 | share 17% | day t +2.19 | cost LR8-strict 20.2 bp, LR8 9.7 bp | raw carry +6.39
+
+===== HOLDOUT
+ cell 7: with a SPY 2-sigma minute +10.32 (65 sessions) vs bitcoin-only +0.98 (64): difference +9.34 bp, Welch t +1.87
+   bitcoin-only shocks (no SPY 2-sigma minute): n 111 / 64 | avg +0.98 | per-ev +1.65 | w/o best +0.98 | w/o top2 +0.29 | share 41% | day t +0.27
+   cell-7 events at  5 minutes (robustness): all n 223 / 103 | avg +6.31 | per-ev +4.46 | w/o best +3.93 | w/o top2 +3.43 | share 13% | day t +2.27
+                              bitcoin-only: n 111 / 64 | avg +0.98 | per-ev +1.65 | w/o best +0.98 | w/o top2 +0.29 | share 41% | day t +0.27
+   cell-7 events at 15 minutes (robustness): all n 223 / 103 | avg +6.62 | per-ev +3.63 | w/o best +2.42 | w/o top2 +1.51 | share 35% | day t +1.49
+                              bitcoin-only: n 111 / 64 | avg -2.03 | per-ev -1.84 | w/o best -3.67 | w/o top2 -4.76 | share n/a | day t -0.32
+   cell-7 events at 30 minutes (robustness): all n 223 / 103 | avg +9.82 | per-ev +2.29 | w/o best +1.15 | w/o top2 -0.00 | share 50% | day t +1.61
+                              bitcoin-only: n 111 / 64 | avg -0.82 | per-ev -4.42 | w/o best -6.29 | w/o top2 -8.03 | share n/a | day t -0.09
+ treasury group (MSTR, BMNR, SBET; min 2), P0 shocks, 5 minutes: n 431 / 128 | avg +5.40 | per-ev +4.04 | w/o best +3.59 | w/o top2 +3.37 | share 12% | day t +2.53
+   with a SPY 2-sigma minute: n 186 / 84 | avg +7.76 | per-ev +6.05 | w/o best +5.46 | w/o top2 +4.88 | share 11% | day t +2.85
+   bitcoin-only:              n 245 / 103 | avg +1.94 | per-ev +2.50 | w/o best +1.68 | w/o top2 +1.15 | share 34% | day t +0.83
+   MSTR: n 431 / 128 | avg +5.51 | per-ev +3.39 | w/o best +3.03 | w/o top2 +2.69 | share 12% | day t +2.26 | cost LR8-strict 5.3 bp, LR8 2.3 bp | raw carry +5.40
+   BMNR: n 431 / 128 | avg +5.62 | per-ev +4.87 | w/o best +4.38 | w/o top2 +4.13 | share 11% | day t +2.36 | cost LR8-strict 14.9 bp, LR8 7.1 bp | raw carry +5.60
+   SBET: n 101 / 32 | avg +1.62 | per-ev +1.56 | w/o best -1.64 | w/o top2 -2.52 | share 200% | day t +0.39 | cost LR8-strict 31.2 bp, LR8 15.5 bp | raw carry +0.76
+
+===== full rows for cuts quoted in the report
+ HOLDOUT c7 without 2026-07: n 207 / 90 | avg +3.57 | per-ev +3.05 | w/o best +2.46 | w/o top2 +1.89 | share 20% | day t +1.23
+ DEV c7 without 2026-01: n 300 / 148 | avg +3.59 | per-ev +3.32 | w/o best +2.79 | w/o top2 +2.46 | share 17% | day t +1.97
+ HOLDOUT c22 without 2026-07: n 366 / 108 | avg -0.35 | per-ev +1.33 | w/o best +0.96 | w/o top2 +0.63 | share 29% | day t -0.22
+ DEV c22 without 2025-08: n 774 / 242 | avg +2.46 | per-ev +1.92 | w/o best +1.76 | w/o top2 +1.63 | share 9% | day t +2.42
+ HOLDOUT c7 2026-06..2026-09 (bitcoin -20, +7, +25, +6 %): n 127 / 61 | avg +9.59 | per-ev +7.45 | w/o best +6.55 | w/o top2 +5.88 | share 13% | day t +2.79
+ HOLDOUT c7 2026-10..2026-12 (bitcoin -8, -24, -19 %): n 96 / 42 | avg +1.55 | per-ev +0.51 | w/o best -0.82 | w/o top2 -1.99 | share 252% | day t +0.34

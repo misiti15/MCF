@@ -1,0 +1,130 @@
+=== KH-03 costs skeptic, step 1, split = dev (bar study, robustness check) ===
+
+##### P0 (cell 2): IBIT_1m_K3, set STK, hold 15 min, rows 11422, sessions 254
+  check sk_t1_gross_R    vs builder t1_gross_R_15   : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  check sk_t1_R_lr8      vs builder t1_R_lr8_15     : max |diff| 8.88e-16  rows differing > 1e-6: 0
+  check sk_t1_R_strict   vs builder t1_R_strict_15  : max |diff| 2.22e-16  rows differing > 1e-6: 0
+  check sk_t2_gross_R    vs builder t2_gross_R_15   : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  check sk_t2_R_lr8      vs builder t2_R_lr8_15     : max |diff| 2.22e-16  rows differing > 1e-6: 0
+  check sk_t2_R_strict   vs builder t2_R_strict_15  : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  stopped flag mismatches: 0;  stop rate 5.0%;  1R median 194 bp of price (p10 136, p90 291)
+  --- T1-long
+      before costs R       n  5495 / 189  avg +0.023  w/o best +0.016  w/o top2 +0.010  best-day share  31%  day t +1.23
+      after LR8 R          n  5495 / 189  avg -0.010  w/o best -0.016  w/o top2 -0.022  best-day share  n/a  day t -0.27
+      after LR8-strict R   n  5495 / 189  avg -0.046  w/o best -0.053  w/o top2 -0.058  best-day share  n/a  day t -1.93
+      before costs, bp     n  5495 / 189  avg +4.02  w/o best +2.63  w/o top2 +1.41  best-day share  35%  day t +1.14
+      cost charged, bp: LR8 6.4, LR8-strict 13.7  -> break-even round-trip cost 4.0 bp; cost / before-cost move: LR8 1.6x, strict 3.4x
+  --- T1-short ETB
+      before costs R       n  5492 / 199  avg -0.004  w/o best -0.013  w/o top2 -0.016  best-day share  n/a  day t -0.92
+      after LR8 R          n  5492 / 199  avg -0.036  w/o best -0.045  w/o top2 -0.049  best-day share  n/a  day t -2.64
+      after LR8-strict R   n  5492 / 199  avg -0.073  w/o best -0.081  w/o top2 -0.085  best-day share  n/a  day t -4.54
+      before costs, bp     n  5492 / 199  avg +0.47  w/o best -1.66  w/o top2 -2.53  best-day share 446%  day t -0.69
+      cost charged, bp: LR8 6.2, LR8-strict 13.4  -> break-even round-trip cost 0.5 bp; cost / before-cost move: LR8 13.3x, strict 28.4x
+  --- T2 pair both
+      before costs R       n 11422 / 254  avg +0.018  w/o best +0.016  w/o top2 +0.014  best-day share  12%  day t +1.04
+      after LR8 R          n 11422 / 254  avg -0.025  w/o best -0.027  w/o top2 -0.029  best-day share  n/a  day t -2.63
+      after LR8-strict R   n 11422 / 254  avg -0.078  w/o best -0.080  w/o top2 -0.082  best-day share  n/a  day t -7.06
+      before costs, bp     n 11422 / 254  avg +3.66  w/o best +3.22  w/o top2 +2.77  best-day share  14%  day t +1.02
+      cost charged, bp: LR8 8.5, LR8-strict 18.9  -> break-even round-trip cost 3.7 bp; cost / before-cost move: LR8 2.3x, strict 5.2x
+  --- T2 long
+      before costs R       n  5495 / 189  avg +0.033  w/o best +0.028  w/o top2 +0.025  best-day share  14%  day t +2.19
+      after LR8 R          n  5495 / 189  avg -0.010  w/o best -0.015  w/o top2 -0.018  best-day share  n/a  day t -0.39
+      after LR8-strict R   n  5495 / 189  avg -0.063  w/o best -0.067  w/o top2 -0.071  best-day share  n/a  day t -3.52
+      before costs, bp     n  5495 / 189  avg +6.20  w/o best +5.32  w/o top2 +4.43  best-day share  16%  day t +2.16
+      cost charged, bp: LR8 8.5, LR8-strict 19.0  -> break-even round-trip cost 6.2 bp; cost / before-cost move: LR8 1.4x, strict 3.1x
+  --- T2 short ETB
+      before costs R       n  5492 / 199  avg +0.002  w/o best -0.002  w/o top2 -0.006  best-day share 182%  day t -0.56
+      after LR8 R          n  5492 / 199  avg -0.041  w/o best -0.045  w/o top2 -0.049  best-day share  n/a  day t -3.42
+      after LR8-strict R   n  5492 / 199  avg -0.093  w/o best -0.097  w/o top2 -0.102  best-day share  n/a  day t -6.89
+      before costs, bp     n  5492 / 199  avg +0.94  w/o best -0.09  w/o top2 -1.09  best-day share 109%  day t -0.53
+      cost charged, bp: LR8 8.4, LR8-strict 18.7  -> break-even round-trip cost 0.9 bp; cost / before-cost move: LR8 8.9x, strict 19.9x
+  --- by group, T1 (long all + short easy-to-borrow), before-cost bp vs cost bp
+      EX   n  3322/254  before costs  +2.85 bp (day t +0.36, w/o best +2.06, w/o top2 +1.39)  LR8   3.1 bp  strict   7.1 bp  median price $79.71
+      MIN  n  6138/254  before costs  +1.53 bp (day t -0.22, w/o best +0.52, w/o top2 -0.17)  LR8   8.6 bp  strict  18.2 bp  median price $15.39
+      TRE  n  1527/254  before costs  +3.79 bp (day t +0.88, w/o best +2.88, w/o top2 +2.06)  LR8   4.2 bp  strict   9.0 bp  median price $61.84
+
+##### cell 22: ETHA_1m_K3, set ETH, hold 5 min, rows 3535, sessions 262
+  check sk_t1_gross_R    vs builder t1_gross_R_5    : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  check sk_t1_R_lr8      vs builder t1_R_lr8_5      : max |diff| 2.22e-16  rows differing > 1e-6: 0
+  check sk_t1_R_strict   vs builder t1_R_strict_5   : max |diff| 2.22e-16  rows differing > 1e-6: 0
+  check sk_t2_gross_R    vs builder t2_gross_R_5    : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  check sk_t2_R_lr8      vs builder t2_R_lr8_5      : max |diff| 1.11e-16  rows differing > 1e-6: 0
+  check sk_t2_R_strict   vs builder t2_R_strict_5   : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  stopped flag mismatches: 0;  stop rate 0.7%;  1R median 188 bp of price (p10 123, p90 351)
+  --- T1-long
+      before costs R       n  1767 / 205  avg +0.007  w/o best +0.004  w/o top2 +0.001  best-day share  42%  day t +0.73
+      after LR8 R          n  1767 / 205  avg -0.013  w/o best -0.016  w/o top2 -0.018  best-day share  n/a  day t -0.67
+      after LR8-strict R   n  1767 / 205  avg -0.037  w/o best -0.039  w/o top2 -0.042  best-day share  n/a  day t -2.40
+      before costs, bp     n  1767 / 205  avg +1.45  w/o best +0.69  w/o top2 +0.01  best-day share  53%  day t +0.68
+      cost charged, bp: LR8 3.9, LR8-strict 8.7  -> break-even round-trip cost 1.4 bp; cost / before-cost move: LR8 2.7x, strict 6.0x
+  --- T1-short ETB
+      before costs R       n  1137 / 208  avg +0.018  w/o best +0.015  w/o top2 +0.013  best-day share  20%  day t +1.33
+      after LR8 R          n  1137 / 208  avg +0.002  w/o best -0.002  w/o top2 -0.004  best-day share 195%  day t +0.07
+      after LR8-strict R   n  1137 / 208  avg -0.019  w/o best -0.023  w/o top2 -0.025  best-day share  n/a  day t -1.53
+      before costs, bp     n  1137 / 208  avg +3.67  w/o best +3.26  w/o top2 +2.88  best-day share  12%  day t +1.42
+      cost charged, bp: LR8 2.8, LR8-strict 6.4  -> break-even round-trip cost 3.7 bp; cost / before-cost move: LR8 0.8x, strict 1.8x
+  --- T2 pair both
+      before costs R       n  3535 / 262  avg +0.013  w/o best +0.011  w/o top2 +0.010  best-day share   9%  day t +2.21
+      after LR8 R          n  3535 / 262  avg -0.017  w/o best -0.018  w/o top2 -0.019  best-day share  n/a  day t -2.12
+      after LR8-strict R   n  3535 / 262  avg -0.055  w/o best -0.056  w/o top2 -0.057  best-day share  n/a  day t -7.73
+      before costs, bp     n  3535 / 262  avg +2.84  w/o best +2.59  w/o top2 +2.44  best-day share   9%  day t +2.71
+      cost charged, bp: LR8 6.1, LR8-strict 14.2  -> break-even round-trip cost 2.8 bp; cost / before-cost move: LR8 2.2x, strict 5.0x
+  --- T2 long
+      before costs R       n  1767 / 205  avg +0.015  w/o best +0.014  w/o top2 +0.012  best-day share  12%  day t +2.21
+      after LR8 R          n  1767 / 205  avg -0.014  w/o best -0.016  w/o top2 -0.017  best-day share  n/a  day t -0.94
+      after LR8-strict R   n  1767 / 205  avg -0.052  w/o best -0.054  w/o top2 -0.056  best-day share  n/a  day t -5.08
+      before costs, bp     n  1767 / 205  avg +3.28  w/o best +2.93  w/o top2 +2.58  best-day share  12%  day t +2.75
+      cost charged, bp: LR8 6.1, LR8-strict 14.1  -> break-even round-trip cost 3.3 bp; cost / before-cost move: LR8 1.9x, strict 4.3x
+  --- T2 short ETB
+      before costs R       n  1137 / 208  avg +0.012  w/o best +0.011  w/o top2 +0.009  best-day share  16%  day t +1.12
+      after LR8 R          n  1137 / 208  avg -0.011  w/o best -0.013  w/o top2 -0.015  best-day share  n/a  day t -1.13
+      after LR8-strict R   n  1137 / 208  avg -0.043  w/o best -0.045  w/o top2 -0.046  best-day share  n/a  day t -4.11
+      before costs, bp     n  1137 / 208  avg +2.46  w/o best +2.09  w/o top2 +1.74  best-day share  16%  day t +1.22
+      cost charged, bp: LR8 4.1, LR8-strict 9.5  -> break-even round-trip cost 2.5 bp; cost / before-cost move: LR8 1.7x, strict 3.9x
+  --- by group, T1 (long all + short easy-to-borrow), before-cost bp vs cost bp
+      EX   n  1664/262  before costs  +2.66 bp (day t +1.38, w/o best +2.14, w/o top2 +1.86)  LR8   2.2 bp  strict   5.1 bp  median price $149.74
+      LEV  n   389/193  before costs  -3.55 bp (day t -1.20, w/o best -5.42, w/o top2 -6.64)  LR8   3.4 bp  strict   7.9 bp  median price $57.83
+      TRE  n   851/201  before costs  +4.35 bp (day t +2.00, w/o best +3.58, w/o top2 +2.87)  LR8   6.0 bp  strict  13.1 bp  median price $22.64
+
+##### cell 7: IBIT_1m_K4, set STK, hold 5 min, rows 5030, sessions 161
+  check sk_t1_gross_R    vs builder t1_gross_R_5    : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  check sk_t1_R_lr8      vs builder t1_R_lr8_5      : max |diff| 2.22e-16  rows differing > 1e-6: 0
+  check sk_t1_R_strict   vs builder t1_R_strict_5   : max |diff| 2.22e-16  rows differing > 1e-6: 0
+  check sk_t2_gross_R    vs builder t2_gross_R_5    : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  check sk_t2_R_lr8      vs builder t2_R_lr8_5      : max |diff| 1.11e-16  rows differing > 1e-6: 0
+  check sk_t2_R_strict   vs builder t2_R_strict_5   : max |diff| 0.00e+00  rows differing > 1e-6: 0
+  stopped flag mismatches: 0;  stop rate 0.7%;  1R median 197 bp of price (p10 136, p90 293)
+  --- T1-long
+      before costs R       n  2658 / 115  avg +0.035  w/o best +0.030  w/o top2 +0.025  best-day share  15%  day t +1.04
+      after LR8 R          n  2658 / 115  avg +0.006  w/o best +0.001  w/o top2 -0.004  best-day share  87%  day t -0.34
+      after LR8-strict R   n  2658 / 115  avg -0.028  w/o best -0.033  w/o top2 -0.038  best-day share  n/a  day t -1.94
+      before costs, bp     n  2658 / 115  avg +7.27  w/o best +6.08  w/o top2 +4.85  best-day share  18%  day t +0.93
+      cost charged, bp: LR8 6.0, LR8-strict 13.0  -> break-even round-trip cost 7.3 bp; cost / before-cost move: LR8 0.8x, strict 1.8x
+  --- T1-short ETB
+      before costs R       n  2187 / 102  avg +0.040  w/o best +0.027  w/o top2 +0.021  best-day share  33%  day t +0.79
+      after LR8 R          n  2187 / 102  avg +0.009  w/o best -0.003  w/o top2 -0.010  best-day share 132%  day t -0.68
+      after LR8-strict R   n  2187 / 102  avg -0.026  w/o best -0.038  w/o top2 -0.045  best-day share  n/a  day t -2.31
+      before costs, bp     n  2187 / 102  avg +8.21  w/o best +6.27  w/o top2 +4.90  best-day share  26%  day t +0.74
+      cost charged, bp: LR8 6.0, LR8-strict 12.8  -> break-even round-trip cost 8.2 bp; cost / before-cost move: LR8 0.7x, strict 1.6x
+  --- T2 pair both
+      before costs R       n  5030 / 161  avg +0.030  w/o best +0.026  w/o top2 +0.024  best-day share  16%  day t +2.21
+      after LR8 R          n  5030 / 161  avg -0.011  w/o best -0.016  w/o top2 -0.018  best-day share  n/a  day t -1.88
+      after LR8-strict R   n  5030 / 161  avg -0.063  w/o best -0.067  w/o top2 -0.070  best-day share  n/a  day t -6.80
+      before costs, bp     n  5030 / 161  avg +6.27  w/o best +5.58  w/o top2 +5.16  best-day share  13%  day t +2.22
+      cost charged, bp: LR8 8.4, LR8-strict 18.7  -> break-even round-trip cost 6.3 bp; cost / before-cost move: LR8 1.3x, strict 3.0x
+  --- T2 long
+      before costs R       n  2658 / 115  avg +0.029  w/o best +0.025  w/o top2 +0.023  best-day share  14%  day t +1.28
+      after LR8 R          n  2658 / 115  avg -0.012  w/o best -0.016  w/o top2 -0.019  best-day share  n/a  day t -1.41
+      after LR8-strict R   n  2658 / 115  avg -0.063  w/o best -0.067  w/o top2 -0.069  best-day share  n/a  day t -4.68
+      before costs, bp     n  2658 / 115  avg +5.82  w/o best +4.98  w/o top2 +4.42  best-day share  16%  day t +1.15
+      cost charged, bp: LR8 8.4, LR8-strict 18.8  -> break-even round-trip cost 5.8 bp; cost / before-cost move: LR8 1.4x, strict 3.2x
+  --- T2 short ETB
+      before costs R       n  2187 / 102  avg +0.033  w/o best +0.023  w/o top2 +0.017  best-day share  32%  day t +1.36
+      after LR8 R          n  2187 / 102  avg -0.010  w/o best -0.020  w/o top2 -0.026  best-day share  n/a  day t -1.65
+      after LR8-strict R   n  2187 / 102  avg -0.062  w/o best -0.072  w/o top2 -0.078  best-day share  n/a  day t -5.23
+      before costs, bp     n  2187 / 102  avg +6.67  w/o best +5.14  w/o top2 +3.82  best-day share  26%  day t +1.39
+      cost charged, bp: LR8 8.3, LR8-strict 18.5  -> break-even round-trip cost 6.7 bp; cost / before-cost move: LR8 1.2x, strict 2.8x
+  --- by group, T1 (long all + short easy-to-borrow), before-cost bp vs cost bp
+      EX   n  1490/161  before costs  +5.55 bp (day t +0.91, w/o best +4.74, w/o top2 +4.07)  LR8   3.0 bp  strict   7.0 bp  median price $77.10
+      MIN  n  2672/161  before costs  +8.87 bp (day t +1.39, w/o best +7.53, w/o top2 +6.35)  LR8   8.1 bp  strict  17.1 bp  median price $15.70
+      TRE  n   683/161  before costs  +7.75 bp (day t +1.81, w/o best +6.30, w/o top2 +5.50)  LR8   4.3 bp  strict   9.3 bp  median price $56.90

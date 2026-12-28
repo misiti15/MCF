@@ -1,0 +1,66 @@
+JSON outputs (rows with a day t)
+  A           dev     results.json           rows  129 | distinct (cost bases merged)  129
+  A           dev     results_expl.json      rows   21 | distinct (cost bases merged)   21
+  C           dev     c2_results.json        rows   70 | distinct (cost bases merged)   70
+  C           dev     c3_results.json        rows  154 | distinct (cost bases merged)  154
+  C           dev     c4_results.json        rows  151 | distinct (cost bases merged)  151
+  C           dev     c5_results.json        rows   36 | distinct (cost bases merged)   36
+  freeze      dev     dev_results.json       rows  306 | distinct (cost bases merged)  180
+  holdout run holdout holdout_results.json   rows  308 | distinct (cost bases merged)  182
+Analyst B csv tables (DEV)
+  01_registered_trade_forms.csv      rows   63 | distinct   21
+  02_by_group_side.csv               rows  171 | distinct   57
+  03_cost_tiers_D17.csv              rows   48 | distinct   24
+  04_cost_vs_move.csv                rows  135 | distinct  135
+  05_delay_event_level.csv           rows   27 | distinct   27
+  05_delay_trade_forms.csv           rows   99 | distinct   42
+  05_path_around_entry.csv           rows   28 | distinct   28
+  07_no_stop_exploratory.csv         rows    8 | distinct    2
+  09_clock_exploratory.csv           rows   35 | distinct   20
+  10_other_cells_exploratory.csv     rows  372 | distinct  126
+  11_per_name_exploratory.csv        rows  176 | distinct  176
+  12_ex_long30_exploratory.csv       rows   66 | distinct   41
+
+TOTAL statistic rows written:
+  dev      rows with a day t  2095 | distinct signals (cost bases merged)  1440
+  holdout  rows with a day t   308 | distinct signals (cost bases merged)   182
+  (rows overlap across analysts: the 24 gated cells are in A, C and the freeze; the numbers are upper counts)
+  plus Analyst C's randomisation nulls: 3 (P0) + 5 cells x 1 = 8 nulls x 5,000 draws (not rows with a t)
+
+Bar sqrt(2 ln N) restated (one-sided day t):
+  N =     3 (holdout cells frozen                      ) bar 1.50 | chance that at least one of N independent null rows clears it 18.7% | Bonferroni-5% z 2.13
+  N =    24 (gated grid (registered DEV N)             ) bar 2.52 | chance that at least one of N independent null rows clears it 13.1% | Bonferroni-5% z 2.87
+  N =    47 (registered configurations                 ) bar 2.77 | chance that at least one of N independent null rows clears it 12.2% | Bonferroni-5% z 3.07
+  N =   190 (run's own count, registered + exploratory ) bar 3.24 | chance that at least one of N independent null rows clears it 10.8% | Bonferroni-5% z 3.47
+  N =   218 (family after the run                      ) bar 3.28 | chance that at least one of N independent null rows clears it 10.6% | Bonferroni-5% z 3.50
+  N =   182 (distinct holdout rows written             ) bar 3.23 | chance that at least one of N independent null rows clears it 10.8% | Bonferroni-5% z 3.46
+  N =   308 (holdout rows written                      ) bar 3.39 | chance that at least one of N independent null rows clears it 10.4% | Bonferroni-5% z 3.59
+  N =  1440 (distinct DEV rows written                 ) bar 3.81 | chance that at least one of N independent null rows clears it  9.4% | Bonferroni-5% z 3.98
+  N =  2095 (DEV rows written                          ) bar 3.91 | chance that at least one of N independent null rows clears it  9.2% | Bonferroni-5% z 4.07
+
+Largest day t among everything written (context for 'best of N'):
+  t +649.24 | C dev | c3_results.json/corr/IBIT -> CTL 1x funds/0
+  t +156.38 | C dev | c3_results.json/corr/IBIT -> LEV/0
+  t +101.16 | C dev | c3_results.json/corr/IBIT -> STK/0
+  t +88.56 | C dev | c3_results.json/corr/IBIT -> MIN/0
+  t +83.04 | C dev | c3_results.json/corr/BTC/USD spot (Alpaca) -> CTL 1x funds/0
+  t +82.36 | C dev | c3_results.json/corr/BTC/USD spot -> IBIT/0
+  t +50.65 | B dev | 05_path_around_entry.csv:TRE
+  t +50.65 | B dev | 05_path_around_entry.csv:MIN
+  t +50.62 | B dev | 05_path_around_entry.csv:STK
+  t +50.57 | B dev | 05_path_around_entry.csv:EX
+  t +29.51 | B dev | 05_path_around_entry.csv:TRE
+  t +27.36 | B dev | 05_path_around_entry.csv:STK
+  t +25.11 | B dev | 05_path_around_entry.csv:MIN
+  t +23.44 | B dev | 05_path_around_entry.csv:EX
+  t +7.25 | C dev | c5_results.json/catalogue_alt75/C1_top25/flags_per_placebo_minute
+  t +6.73 | C dev | c5_results.json/catalogue/C1_top25/flags_per_placebo_minute
+  t +5.65 | freeze dev | dev_results.json/P0_descriptive/capture_INFRA/C1/flags_per_event
+  t +5.65 | C dev | c5_results.json/catalogue/C1_top25/flags_per_event
+  t +5.60 | C dev | c5_results.json/catalogue_alt75/C1_big_1atr/flags_per_event
+  t +5.57 | C dev | c5_results.json/catalogue_alt75/C1_top25/flags_per_event
+  t +5.56 | C dev | c5_results.json/catalogue/C1_top25_within90/flags_per_event
+  t +4.82 | freeze dev | dev_results.json/cells/F1_cell22/delay/1/H
+  t +4.39 | B dev | 05_path_around_entry.csv:STK
+  t +4.34 | holdout run holdout | holdout_results.json/P0_descriptive/capture_INFRA/C1/flags_per_event
+  t +4.31 | freeze dev | dev_results.json/cells/F2_cell7/delay/1/H

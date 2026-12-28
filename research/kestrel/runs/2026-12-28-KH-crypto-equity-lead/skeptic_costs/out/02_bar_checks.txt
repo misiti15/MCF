@@ -1,0 +1,108 @@
+=== E. price-adjustment breaks: daily close -> next open gaps beyond +/-30% in the listed names ===
+symbol    session      pc   open       gap
+  BMNR 2025-06-30  4.2650  15.00  2.516999
+  BMNR 2025-07-01 33.4000  52.00  0.556886
+  ETHU 2025-04-07 35.6000  23.60 -0.337079
+  SBET 2025-05-30 80.3172 105.00  0.307316
+  SBET 2025-06-13 32.5500  10.25 -0.685100
+  WULF 2025-08-14  5.4600   7.20  0.318681
+
+==================== split = holdout ====================
+
+##### P0 (cell 2): IBIT_1m_K3, STK, 15 min; rows 6849
+  A. 1-min range, bp of price (median): entry bar t+2 31, shock bar t 42, same name's ordinary minute that session 23  -> entry bar = 1.35x ordinary (p75 1.99x, p90 2.83x)
+  B. tick floor and cost charged by group:
+         rows  med_px  cent_bp_med  share_px<10  share_px<20  rng_e_med  rng_base_med  strict_bp  lr8_bp
+     group                                                                                                   
+     EX     2154.0   68.89         1.45         0.01         0.08      26.90         19.08       8.32    3.81
+     MIN    3732.0   16.26         6.15         0.16         0.64      34.38         25.49      17.09    8.26
+     TRE     963.0   24.94         4.01         0.10         0.39      32.13         21.65      12.31    5.85
+  C. T1-short easy-to-borrow rows 3035: restriction in force on 20.8% (triggered earlier that session 12.9%, carried from the day before 10.3%); sessions touched 46 of 92
+       restricted T1-short before costs R  n   630 /  46  avg -0.068  w/o best -0.079  w/o top2 -0.088  best-day share  n/a  day t +0.16
+       restricted T1-short LR8-strict R    n   630 /  46  avg -0.130  w/o best -0.141  w/o top2 -0.151  best-day share  n/a  day t -0.97
+       free       T1-short before costs R  n  2405 /  91  avg +0.018  w/o best +0.009  w/o top2 +0.002  best-day share  53%  day t +0.65
+       free       T1-short LR8-strict R    n  2405 /  91  avg -0.043  w/o best -0.052  w/o top2 -0.059  best-day share  n/a  day t -1.24
+  D. follower bars missing between t+1 and the exit: rows with >= 1 missing 0.73%, >= 3 missing 0.03%, >= 5 missing 0.000% (max 3)
+  F. t+1 close -> t+2 open, signed by the shock side: mean -0.28 bp, median +0.00; t+2 open position inside its bar (0 = low, 1 = high): long rows 0.526, short rows 0.496
+
+##### cell 22: ETHA_1m_K3, ETH, 5 min; rows 1704
+  A. 1-min range, bp of price (median): entry bar t+2 28, shock bar t 47, same name's ordinary minute that session 19  -> entry bar = 1.45x ordinary (p75 2.06x, p90 3.03x)
+  B. tick floor and cost charged by group:
+        rows  med_px  cent_bp_med  share_px<10  share_px<20  rng_e_med  rng_base_med  strict_bp  lr8_bp
+     group                                                                                                  
+     EX     820.0  111.33         0.90         0.00         0.00      24.56         17.79       5.18    2.30
+     LEV    374.0   16.31         6.13         0.04         0.61      34.01         17.95      15.67    7.52
+     TRE    510.0   16.56         6.04         0.19         0.69      30.03         20.90      17.84    8.64
+  C. T1-short easy-to-borrow rows 570: restriction in force on 9.6% (triggered earlier that session 5.4%, carried from the day before 4.2%); sessions touched 13 of 95
+       restricted T1-short before costs R  n    55 /  13  avg -0.040  w/o best -0.078  w/o top2 -0.094  best-day share  n/a  day t -0.66
+       restricted T1-short LR8-strict R    n    55 /  13  avg -0.086  w/o best -0.120  w/o top2 -0.136  best-day share  n/a  day t -1.06
+       free       T1-short before costs R  n   515 /  94  avg +0.030  w/o best +0.017  w/o top2 +0.011  best-day share  43%  day t +1.10
+       free       T1-short LR8-strict R    n   515 /  94  avg -0.019  w/o best -0.031  w/o top2 -0.038  best-day share  n/a  day t -0.78
+  D. follower bars missing between t+1 and the exit: rows with >= 1 missing 0.18%, >= 3 missing 0.00%, >= 5 missing 0.000% (max 1)
+  F. t+1 close -> t+2 open, signed by the shock side: mean -0.22 bp, median +0.00; t+2 open position inside its bar (0 = low, 1 = high): long rows 0.520, short rows 0.501
+
+##### cell 7: IBIT_1m_K4, STK, 5 min; rows 3545
+  A. 1-min range, bp of price (median): entry bar t+2 36, shock bar t 50, same name's ordinary minute that session 23  -> entry bar = 1.51x ordinary (p75 2.23x, p90 3.04x)
+  B. tick floor and cost charged by group:
+         rows  med_px  cent_bp_med  share_px<10  share_px<20  rng_e_med  rng_base_med  strict_bp  lr8_bp
+     group                                                                                                   
+     EX     1115.0   69.27         1.44         0.00         0.09      31.61         19.55       8.36    3.83
+     MIN    1933.0   16.16         6.19         0.17         0.64      37.68         25.88      17.34    8.38
+     TRE     497.0   24.76         4.04         0.10         0.39      36.52         22.36      12.30    5.85
+  C. T1-short easy-to-borrow rows 1397: restriction in force on 20.6% (triggered earlier that session 13.2%, carried from the day before 9.8%); sessions touched 33 of 63
+       restricted T1-short before costs R  n   288 /  33  avg -0.021  w/o best -0.039  w/o top2 -0.051  best-day share  n/a  day t +0.46
+       restricted T1-short LR8-strict R    n   288 /  33  avg -0.080  w/o best -0.096  w/o top2 -0.104  best-day share  n/a  day t -0.70
+       free       T1-short before costs R  n  1109 /  62  avg +0.017  w/o best +0.005  w/o top2 -0.003  best-day share  71%  day t +0.28
+       free       T1-short LR8-strict R    n  1109 /  62  avg -0.043  w/o best -0.055  w/o top2 -0.061  best-day share  n/a  day t -1.76
+  D. follower bars missing between t+1 and the exit: rows with >= 1 missing 0.23%, >= 3 missing 0.00%, >= 5 missing 0.000% (max 1)
+  F. t+1 close -> t+2 open, signed by the shock side: mean -0.22 bp, median +0.00; t+2 open position inside its bar (0 = low, 1 = high): long rows 0.520, short rows 0.524
+
+==================== split = dev ====================
+
+##### P0 (cell 2): IBIT_1m_K3, STK, 15 min; rows 11422
+  A. 1-min range, bp of price (median): entry bar t+2 31, shock bar t 42, same name's ordinary minute that session 24  -> entry bar = 1.26x ordinary (p75 1.83x, p90 2.51x)
+  B. tick floor and cost charged by group:
+         rows  med_px  cent_bp_med  share_px<10  share_px<20  rng_e_med  rng_base_med  strict_bp  lr8_bp
+     group                                                                                                   
+     EX     3499.0   75.88         1.32         0.00         0.02      26.79         20.13       6.94    3.01
+     MIN    6138.0   15.40         6.50         0.17         0.75      33.94         26.45      17.38    8.20
+     TRE    1785.0   48.37         2.07         0.09         0.27      31.29         24.23      10.42    4.85
+  C. T1-short easy-to-borrow rows 5492: restriction in force on 13.0% (triggered earlier that session 5.7%, carried from the day before 9.0%); sessions touched 80 of 199
+       restricted T1-short before costs R  n   712 /  80  avg -0.009  w/o best -0.071  w/o top2 -0.082  best-day share  n/a  day t -1.41
+       restricted T1-short LR8-strict R    n   712 /  80  avg -0.066  w/o best -0.129  w/o top2 -0.141  best-day share  n/a  day t -3.06
+       free       T1-short before costs R  n  4780 / 199  avg -0.004  w/o best -0.008  w/o top2 -0.011  best-day share  n/a  day t -0.25
+       free       T1-short LR8-strict R    n  4780 / 199  avg -0.074  w/o best -0.077  w/o top2 -0.081  best-day share  n/a  day t -3.60
+  D. follower bars missing between t+1 and the exit: rows with >= 1 missing 1.30%, >= 3 missing 0.12%, >= 5 missing 0.018% (max 7)
+  F. t+1 close -> t+2 open, signed by the shock side: mean +0.10 bp, median +0.00; t+2 open position inside its bar (0 = low, 1 = high): long rows 0.492, short rows 0.522
+
+##### cell 22: ETHA_1m_K3, ETH, 5 min; rows 3535
+  A. 1-min range, bp of price (median): entry bar t+2 30, shock bar t 47, same name's ordinary minute that session 22  -> entry bar = 1.29x ordinary (p75 1.88x, p90 2.61x)
+  B. tick floor and cost charged by group:
+         rows  med_px  cent_bp_med  share_px<10  share_px<20  rng_e_med  rng_base_med  strict_bp  lr8_bp
+     group                                                                                                   
+     EX     1664.0  149.74         0.67         0.00         0.00      24.47         18.53       5.05    2.19
+     LEV     772.0   56.87         1.76         0.00         0.01      41.11         25.83       8.01    3.45
+     TRE    1099.0   20.79         4.81         0.14         0.45      34.38         26.40      14.73    6.84
+  C. T1-short easy-to-borrow rows 1137: restriction in force on 12.9% (triggered earlier that session 4.7%, carried from the day before 9.9%); sessions touched 34 of 208
+       restricted T1-short before costs R  n   147 /  34  avg +0.035  w/o best +0.024  w/o top2 +0.014  best-day share  36%  day t -0.31
+       restricted T1-short LR8-strict R    n   147 /  34  avg +0.002  w/o best -0.009  w/o top2 -0.019  best-day share 512%  day t -1.40
+       free       T1-short before costs R  n   990 / 203  avg +0.016  w/o best +0.012  w/o top2 +0.009  best-day share  27%  day t +1.31
+       free       T1-short LR8-strict R    n   990 / 203  avg -0.023  w/o best -0.027  w/o top2 -0.029  best-day share  n/a  day t -1.45
+  D. follower bars missing between t+1 and the exit: rows with >= 1 missing 0.31%, >= 3 missing 0.00%, >= 5 missing 0.000% (max 1)
+  F. t+1 close -> t+2 open, signed by the shock side: mean +0.06 bp, median +0.00; t+2 open position inside its bar (0 = low, 1 = high): long rows 0.479, short rows 0.530
+
+##### cell 7: IBIT_1m_K4, STK, 5 min; rows 5030
+  A. 1-min range, bp of price (median): entry bar t+2 35, shock bar t 51, same name's ordinary minute that session 25  -> entry bar = 1.38x ordinary (p75 2.00x, p90 2.75x)
+  B. tick floor and cost charged by group:
+         rows  med_px  cent_bp_med  share_px<10  share_px<20  rng_e_med  rng_base_med  strict_bp  lr8_bp
+     group                                                                                                   
+     EX     1568.0   73.46         1.36         0.00         0.02      30.16         20.69       7.00    3.03
+     MIN    2672.0   15.70         6.37         0.15         0.72      38.45         27.93      16.98    8.00
+     TRE     790.0   47.83         2.09         0.10         0.29      35.45         24.58      10.83    5.05
+  C. T1-short easy-to-borrow rows 2187: restriction in force on 15.5% (triggered earlier that session 6.0%, carried from the day before 12.4%); sessions touched 39 of 102
+       restricted T1-short before costs R  n   339 /  39  avg +0.023  w/o best -0.012  w/o top2 -0.034  best-day share 137%  day t +0.51
+       restricted T1-short LR8-strict R    n   339 /  39  avg -0.035  w/o best -0.072  w/o top2 -0.094  best-day share  n/a  day t -0.81
+       free       T1-short before costs R  n  1848 / 101  avg +0.043  w/o best +0.028  w/o top2 +0.020  best-day share  36%  day t +0.92
+       free       T1-short LR8-strict R    n  1848 / 101  avg -0.024  w/o best -0.039  w/o top2 -0.047  best-day share  n/a  day t -2.07
+  D. follower bars missing between t+1 and the exit: rows with >= 1 missing 0.30%, >= 3 missing 0.02%, >= 5 missing 0.000% (max 3)
+  F. t+1 close -> t+2 open, signed by the shock side: mean +0.08 bp, median +0.00; t+2 open position inside its bar (0 = low, 1 = high): long rows 0.484, short rows 0.508

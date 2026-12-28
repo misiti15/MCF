@@ -32,6 +32,12 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - Published intraday edges win 17-55% and make money on payoff; a 90% win rate implies negative skew. (docs/RESEARCH.md §3)
 - Gap mechanisms made −0.008R/trade live vs −0.140R for the rest (7/20 vs 4/115 robust); 89 unconditioned GEN setups
   lost −776R → mechanism + day-type condition required on new setups. (docs/BDI_CHARTER.md C3-MECH)
+- 2026-12-28: "After LR8" on bar prints leaves out the spread (LR8 sits on top of paper fills that already pay the
+  quote), and LR8-strict (1 cent a side) is right within ~2 bp only for penny-spread names under ~$30; above ~$50 it
+  is 1.5-6x too low (COIN 4.8 bp charged / 15.8 measured, HUT 6.0 / 35.7, HOOD 5.6 / 8.6, MSTR 5.3 / 9.8). Crypto
+  stocks: measured round trip (quote crossing + LR8) 18-19 bp vs 14 charged as LR8-strict and 6.7 as LR8; spread in
+  bp does not shrink with price. In a bar study state a trade "at the quote" too. (Alpaca SIP quotes sample, 160
+  holdout events, 2026-06..12; kestrel/runs/2026-12-28-KH-crypto-equity-lead/SKEPTIC_COSTS.md F1)
 
 ## 3. What works (as far as it goes)
 - Primary 10-06..11-19: only the three gap-down shorts made money (L3-gap-slope-fromopen-FD, RW3-FD, RW5-FD: 530
@@ -108,6 +114,12 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   equal-move no-news name to be a top-50 mover of the NEXT 90 minutes (4.69% vs 3.57%, 4,610 events, 93 sessions,
   w/o top 2 days +0.92 pts, day t 2.86; t 1.63 once turnover is matched), in no direction. KH-11.
   (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_STATS.md §6)
+- 2026-12-28: A bitcoin shock marks a nearby big move in a crypto stock but not its direction: same-direction
+  3-sigma IBIT minutes flagged 94 of 255 crypto-stock catalogue moves vs 65.6 expected from random minutes of the
+  same sessions (DEV, p < 0.001) and 51 of 97 vs 28.8 (holdout, p 0.0005), while opposite-direction shocks flagged
+  91 and 46; in the 30 min BEFORE a move starts: 18 same vs 31 opposite, 20 vs 21. Crypto stocks are < 2% of the
+  day's 50 movers (0.7-0.9 a session); precision lift nil (−0.18 / +0.10 pts). Catalogue overlap 57.7% (INFRA):
+  descriptive. KH-15. (kestrel/runs/2026-12-28-KH-crypto-equity-lead/SKEPTIC_STATS.md F7; NOTES.md §5)
 
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
@@ -132,6 +144,16 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   round7)
 - Spread-across-days filter in the generator: 0 of 925 profitable random setups pass. (explorer 2026-12-23-B-spread-filter)
 - Workbench copies / CWT14 / heat-fade / NS: return only through a mechanism change. (PROT-17)
+- 2026-12-28: Crypto shock → crypto stocks, 1-minute: FAIL. After a 3-sigma IBIT minute after 09:50 the 18 crypto
+  stocks (COIN, MSTR, HOOD, miners, treasuries) drift +1.8 bp beyond beta over 15 min on DEV (753 shocks, 254
+  sessions, day t +0.91) and +2.0 bp on the holdout (431 / 128, t +0.68; −0.6 bp per shock); 86-91% of the implied
+  move is made by the open 2 minutes later, 96-97% by +5 min; 0 of 15 trade-form rows positive after LR8-strict
+  (−0.061R to −0.100R; −0.081R to −0.114R at the quote). The one repeating cell (4 sigma, 5 min: +4.8 / +6.3 bp,
+  day t +2.69 / +2.27) is a joint bitcoin + SPY jolt (bitcoin-only +1.4 / +1.0 bp, t +0.52 / +0.27), Jun-Sep 2026
+  only, 1/4-1/20 of its cost. Ether leg (ETHA) did not hold; spot BTC/USD as the clock gives the same null. With
+  guild SC2 (IBIT 15-min shock → 9 crypto stocks, 30 / 60 min, 0 of 12; guild/1109) and mh-1121 (daily state, 0 of
+  16) the lag is closed at every speed above one minute; a lead of seconds would be a latency project (rule 26).
+  Bar study, ~343 configurations. (kestrel/runs/2026-12-28-KH-crypto-equity-lead/NOTES.md)
 
 ## 6. Prediction and models (lane M)
 - Hunch v2 CMB2 met its thin ship bar: 52.10% vs 51.60% always-down on 20 untouched sessions (+0.50 pp, day t 1.24);
@@ -234,6 +256,24 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   is a sharp, cheap event test: 93 sessions see 0.0096 ATR (3.4 bp, 0.039R), half an LR8-strict round trip, and the
   day t is well calibrated (null sd 0.96). A stock that has just moved costs ~2.4 bp more to trade than on a normal
   day, news or not. (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_STATS.md §4, §7; SKEPTIC_COSTS.md claim 10)
+- 2026-12-28: Split every cross-asset shock by whether SPY jumped in the same minute: half of 3-sigma IBIT minutes
+  coincide with a SPY 2-sigma minute, and all of KH-03's one repeating drift sat there (with SPY +6.1 / +10.3 bp,
+  day t +2.70 / +3.01; without +1.4 / +1.0 bp). "Larger than after SPY shocks" as two point values is not a test
+  (difference +3.6 bp, Welch t +1.05). (kestrel/runs/2026-12-28-KH-crypto-equity-lead/SKEPTIC_STATS.md F2; SKEPTIC_LEAK.md F2)
+- 2026-12-28: A placebo condition needs its own power figure: "event minus the same clock minute on the prior 5
+  sessions" had 19-46% power at t >= 1.5 (it needed +7.9 bp for 80%; the MDE had been computed for the drift, not
+  the excess) and 20% of events had no placebo. Quiet minutes of the SAME session (or >= 5,000 random-minute draws)
+  are the sharper control: same effect t +1.38 vs +2.28 / p 0.001. Also pick placebo minutes without looking at
+  what followed them. (kestrel/runs/2026-12-28-KH-crypto-equity-lead/SKEPTIC_STATS.md F3; SKEPTIC_LEAK.md F1)
+- 2026-12-28: Price an event entry at the NEXT bar's open, never at the event bar's close: 1x copies of the trigger
+  (FBTC, GBTC, BITO vs IBIT) show a fake +0.6 / +0.75 bp 15-min "lead" from the shock bar's close (day t +4.33 /
+  +3.69: a thinner fund's last print is earlier in the minute); at the t+2 open it is −0.03 / +0.03. A 1x-copy row
+  is a cheap bar-timing floor for any lead-lag study. (kestrel/runs/2026-12-28-KH-crypto-equity-lead/SKEPTIC_LEAK.md F4)
+- 2026-12-28: Short rows in a bar study: drop names under the short-sale restriction (10% under the prior close,
+  that day and the next) as MCF's setup code does; 10-21% of "easy-to-borrow" crypto-stock short rows after
+  down-shocks sat there and were the worst rows. Count statistic rows, not kinds of cut: KH-03's "190
+  configurations" were 2,095 DEV / 308 holdout statistic rows (bar 3.8, not 3.2). Write holdout outcome tables only
+  at the holdout step. (kestrel/runs/2026-12-28-KH-crypto-equity-lead/SKEPTIC_COSTS.md F3; SKEPTIC_STATS.md F4; SKEPTIC_LEAK.md F8)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -272,6 +312,17 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   covers ~45% of liquid names by count (71-75% by dollar volume). In 1-minute packs a liquid high-priced name can
   lack a bar in 16-41% of minutes (GRMN): a bar gap alone is not a halt. `earnings_cal_1222` picked the reaction
   day by that day's own volume on 13% of rows (small look-ahead). (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_COSTS.md §3-4, §6; SKEPTIC_LEAK.md §4)
+- 2026-12-28: Alpaca's own crypto venue (BTC/USD, ETH/USD 1-min bars) is too thin for a trigger: sparse
+  2025-03-14..2025-09-15 (a bar in 67-88% of minutes), 60%+ of bars built from quotes with no trade, off-market
+  prints (2025-09-10 12:02 ET: −113 bp then +104 bp). IBIT / ETHA 1-min bars are a clean clock: BTC/USD vs IBIT
+  correlate 0.951 at lag 0 and < 0.04 at ±1 min (lag 0 best on 99.7% of 383 sessions, both clock regimes); spot
+  confirms 99-100% of IBIT 3-sigma shocks. Crypto stamps are bar starts in UTC. (kestrel/runs/2026-12-28-KH-crypto-equity-lead/DISPATCH.md part 2c;
+  SKEPTIC_LEAK.md §3, F5)
+- 2026-12-28: Dollar volume summed from the 1-minute packs (09:30-15:59) is 0.79 of the stored daily figure
+  (quartiles 0.74-0.85; auction and off-exchange volume missing), so a daily $ floor applied to minute-built volume
+  is ~27% stricter ($95M acts like ~$120M; rebuilt mover catalogue overlaps the stored one at 57.7%). Scale the
+  floor or use daily bars. BITO has price-adjustment breaks at 2026-02-02, 10-06 and 11-18 (ATR / R columns wrong
+  for 14 sessions after each). (kestrel/runs/2026-12-28-KH-crypto-equity-lead/BUILD.md §7-8)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup

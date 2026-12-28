@@ -1,0 +1,142 @@
+=== Alpaca SIP quotes sample: coverage ===
+                   events  sessions  symbol_quotes  median_age_s  max_pages
+cell        leg                                                            
+P0 (cell 2) entry      40        35            662      0.207244          2
+            exit       40        35            662      0.245088          1
+cell 22     entry      50        40            259      0.096054          1
+            exit       50        40            259      0.120594          1
+cell 7      entry      70        51           1163      0.176510          3
+            exit       70        51           1161      0.213635          2
+
+=== 1. Quoted spread (NBBO, full width) at the ENTRY instant and at the EXIT instant, by name ===
+    (crossing once in and once out costs one full spread; LR8-strict / LR8 = what the study charged, mean bp)
+        n_entry  spread_bp_mean  spread_bp_med  spread_bp_p90  spread_c_med  ask_sz_med  exit_spread_bp_mean  exit_spread_bp_med  strict_bp  lr8_bp      px  true_LR8_basis_bp  strict_minus_true
+symbol                                                                                                                                                                                           
+SBET         40           14.71          15.44          19.31           1.0      3000.0                14.44               15.26      31.17   15.50    8.04              30.08               1.09
+MARA        103           11.73           9.53          18.03           1.0      3900.0                11.82                9.56      25.68   12.68   11.11              24.45               1.23
+BTDR         78           12.15          11.43          17.97           1.0       500.0                11.98               10.99      22.45   11.01   11.17              23.08              -0.63
+CLSK         99           11.40           8.74          18.26           1.0      1900.0                11.12                8.49      24.25   11.94   12.30              23.20               1.05
+WULF        110            7.27           7.57           9.51           1.0      1500.0                 7.29                7.67      16.82    8.11   15.44              15.40               1.42
+CIFR        110           10.70          11.75          15.62           1.0      1450.0                10.35               11.12      21.32   10.43   15.67              20.96               0.36
+ETHU         45            6.38           6.15           8.84           1.0      1000.0                 6.37                6.17      15.67    7.52   16.31              13.90               1.77
+CORZ        110            8.39           7.66          12.07           1.0       700.0                 7.51                7.37      15.62    7.50   17.23              15.45               0.17
+BMNR        160            5.73           5.67           7.90           1.0      1650.0                 5.81                5.74      14.79    7.07   17.61              12.83               1.95
+RIOT        110            7.74           6.14          14.25           1.0       600.0                 7.89                6.10      13.68    6.50   20.03              14.32              -0.63
+GLXY        110           18.68          15.95          29.26           3.0       200.0                16.97               14.62      14.50    6.92   22.66              24.75             -10.25
+FIGR         93           28.57          22.46          50.49           6.0       200.0                25.34               22.43      10.41    4.82   28.16              31.77             -21.36
+IREN        110            5.72           5.76           7.73           1.0       400.0                 5.36                5.54      10.81    5.02   39.58              10.56               0.25
+CRCL        110           12.55          11.42          19.64           8.0       100.0                11.94               11.25       6.31    2.71   75.79              14.95              -8.64
+HUT         106           31.44          28.55          52.78          21.0       100.0                30.79               26.38       6.02    2.59   83.04              33.71             -27.69
+HOOD        160            6.42           5.75          10.35           5.0       200.0                 6.35                5.75       5.63    2.39   94.24               8.77              -3.14
+MSTR        110            7.82           7.32          12.36           8.0       200.0                 7.28                6.42       5.32    2.33  118.68               9.88              -4.56
+COIN        160           12.52          11.72          19.15          18.0       100.0                12.70               12.11       4.78    2.23  159.72              14.84             -10.06
+ETHA         50            4.92           5.48           8.02           1.0     33450.0                 4.96                5.47        NaN     NaN     NaN                NaN                NaN
+IBIT        110            2.73           2.73           3.51           1.0     11150.0                 2.71                2.73        NaN     NaN     NaN                NaN                NaN
+
+##### P0 (cell 2): IBIT_1m_K3, STK, 15 min. Holdout rows 6846; with their own sampled quotes 614 on 40 events / 35 sessions
+  measured vs the study's prints (bp of price, mean): entry fill worse than the t+2 open by +6.07 (median +4.67); exit worse than the exit close by +5.23 (median +4.21); quoted spread at entry 11.64 bp, at exit 10.81 bp
+  cost per trade on these rows, bp: LR8 6.7; LR8-strict 14.1; Q1 (quote crossing + LR8) 18.0; Q2 (fills B) 30.4
+  --- DIRECT (sampled trades only)
+      T1-long                  M0b plain LR8 (registered)   n   320 /  20  avg -0.150  w/o best -0.175  w/o top2 -0.203  best-day share  n/a  day t -1.78
+      T1-long                  M0 LR8-strict (registered)   n   320 /  20  avg -0.183  w/o best -0.209  w/o top2 -0.236  best-day share  n/a  day t -2.18
+      T1-long                  Q1 quote crossing + LR8      n   320 /  20  avg -0.197  w/o best -0.222  w/o top2 -0.248  best-day share  n/a  day t -2.41
+      T1-long                  Q2 MCF fills B               n   320 /  20  avg -0.252  w/o best -0.277  w/o top2 -0.304  best-day share  n/a  day t -3.09
+      T1-short easy-to-borrow  M0b plain LR8 (registered)   n   287 /  17  avg +0.052  w/o best +0.014  w/o top2 -0.015  best-day share  74%  day t +0.69
+      T1-short easy-to-borrow  M0 LR8-strict (registered)   n   287 /  17  avg +0.020  w/o best -0.017  w/o top2 -0.047  best-day share 183%  day t +0.28
+      T1-short easy-to-borrow  Q1 quote crossing + LR8      n   287 /  17  avg -0.000  w/o best -0.037  w/o top2 -0.065  best-day share  n/a  day t +0.02
+      T1-short easy-to-borrow  Q2 MCF fills B               n   287 /  17  avg -0.053  w/o best -0.090  w/o top2 -0.118  best-day share  n/a  day t -0.67
+      T2 pair both sides       M0b plain LR8 (registered)   n   614 /  35  avg -0.021  w/o best -0.036  w/o top2 -0.050  best-day share  n/a  day t -0.35
+      T2 pair both sides       M0 LR8-strict (registered)   n   614 /  35  avg -0.073  w/o best -0.087  w/o top2 -0.101  best-day share  n/a  day t -1.89
+      T2 pair both sides       Q1 quote crossing + LR8      n   614 /  35  avg -0.083  w/o best -0.097  w/o top2 -0.110  best-day share  n/a  day t -2.26
+      T2 pair both sides       Q2 MCF fills B               n   614 /  35  avg -0.168  w/o best -0.181  w/o top2 -0.195  best-day share  n/a  day t -4.81
+  --- EXTRAPOLATED (each name's mean measured offsets applied to all 6846 holdout rows; 0 rows of names with no sample use the cell mean; IBIT round-trip spread 2.70 bp)
+      T1-long                  M0b plain LR8 (registered)   n  3763 / 106  avg -0.056  w/o best -0.063  w/o top2 -0.069  best-day share  n/a  day t -1.78
+      T1-long                  M0 LR8-strict (registered)   n  3763 / 106  avg -0.089  w/o best -0.096  w/o top2 -0.102  best-day share  n/a  day t -2.94
+      T1-long                  Q1 quote crossing + LR8      n  3763 / 106  avg -0.109  w/o best -0.116  w/o top2 -0.122  best-day share  n/a  day t -3.72
+      T1-long                  Q2 MCF fills B               n  3763 / 106  avg -0.163  w/o best -0.170  w/o top2 -0.176  best-day share  n/a  day t -5.65
+      T1-short easy-to-borrow  M0b plain LR8 (registered)   n  3034 /  92  avg -0.029  w/o best -0.037  w/o top2 -0.043  best-day share  n/a  day t -0.18
+      T1-short easy-to-borrow  M0 LR8-strict (registered)   n  3034 /  92  avg -0.061  w/o best -0.069  w/o top2 -0.075  best-day share  n/a  day t -1.23
+      T1-short easy-to-borrow  Q1 quote crossing + LR8      n  3034 /  92  avg -0.081  w/o best -0.088  w/o top2 -0.094  best-day share  n/a  day t -1.94
+      T1-short easy-to-borrow  Q2 MCF fills B               n  3034 /  92  avg -0.133  w/o best -0.139  w/o top2 -0.144  best-day share  n/a  day t -3.66
+      T2 pair both sides       M0b plain LR8 (registered)   n  6846 / 128  avg -0.049  w/o best -0.052  w/o top2 -0.054  best-day share  n/a  day t -1.75
+      T2 pair both sides       M0 LR8-strict (registered)   n  6846 / 128  avg -0.100  w/o best -0.103  w/o top2 -0.105  best-day share  n/a  day t -4.56
+      T2 pair both sides       Q1 quote crossing + LR8      n  6846 / 128  avg -0.114  w/o best -0.117  w/o top2 -0.119  best-day share  n/a  day t -5.37
+      T2 pair both sides       Q2 MCF fills B               n  6846 / 128  avg -0.197  w/o best -0.200  w/o top2 -0.202  best-day share  n/a  day t -9.87
+      T1-short ETB, no restriction M0 LR8-strict            n  2404 /  91  avg -0.043  w/o best -0.052  w/o top2 -0.059  best-day share  n/a  day t -1.24
+      T1-short ETB, no restriction Q1 quote crossing + LR8  n  2404 /  91  avg -0.065  w/o best -0.074  w/o top2 -0.081  best-day share  n/a  day t -1.95
+  --- before-cost T1 move vs round-trip cost, by group (all holdout rows; long + short easy-to-borrow)
+      EX   n  2151/128  before costs  -3.26 bp (day t -0.12)   LR8   3.8  LR8-strict   8.3  Q1 measured  17.0 bp
+      MIN  n  3732/128  before costs  -4.74 bp (day t +0.41)   LR8   8.3  LR8-strict  17.1  Q1 measured  19.7 bp
+      TRE  n   914/128  before costs  -1.54 bp (day t +0.51)   LR8   5.3  LR8-strict  11.2  Q1 measured  13.0 bp
+
+##### cell 22: ETHA_1m_K3, ETH, 5 min. Holdout rows 1704; with their own sampled quotes 209 on 50 events / 40 sessions
+  measured vs the study's prints (bp of price, mean): entry fill worse than the t+2 open by +5.10 (median +4.03); exit worse than the exit close by +4.38 (median +3.72); quoted spread at entry 8.20 bp, at exit 8.32 bp
+  cost per trade on these rows, bp: LR8 5.5; LR8-strict 11.6; Q1 (quote crossing + LR8) 15.0; Q2 (fills B) 25.8
+  --- DIRECT (sampled trades only)
+      T1-long                  M0b plain LR8 (registered)   n   135 /  29  avg +0.048  w/o best +0.028  w/o top2 +0.007  best-day share  44%  day t +0.75
+      T1-long                  M0 LR8-strict (registered)   n   135 /  29  avg +0.016  w/o best -0.005  w/o top2 -0.025  best-day share 130%  day t +0.09
+      T1-long                  Q1 quote crossing + LR8      n   135 /  29  avg -0.004  w/o best -0.024  w/o top2 -0.045  best-day share  n/a  day t -0.32
+      T1-long                  Q2 MCF fills B               n   135 /  29  avg -0.063  w/o best -0.082  w/o top2 -0.103  best-day share  n/a  day t -1.51
+      T1-short easy-to-borrow  M0b plain LR8 (registered)   n    54 /  17  avg -0.122  w/o best -0.150  w/o top2 -0.180  best-day share  n/a  day t -1.54
+      T1-short easy-to-borrow  M0 LR8-strict (registered)   n    54 /  17  avg -0.149  w/o best -0.176  w/o top2 -0.206  best-day share  n/a  day t -1.85
+      T1-short easy-to-borrow  Q1 quote crossing + LR8      n    54 /  17  avg -0.179  w/o best -0.206  w/o top2 -0.236  best-day share  n/a  day t -2.20
+      T1-short easy-to-borrow  Q2 MCF fills B               n    54 /  17  avg -0.230  w/o best -0.257  w/o top2 -0.287  best-day share  n/a  day t -2.80
+      T2 pair both sides       M0b plain LR8 (registered)   n   209 /  40  avg -0.014  w/o best -0.024  w/o top2 -0.033  best-day share  n/a  day t -1.13
+      T2 pair both sides       M0 LR8-strict (registered)   n   209 /  40  avg -0.069  w/o best -0.079  w/o top2 -0.085  best-day share  n/a  day t -3.14
+      T2 pair both sides       Q1 quote crossing + LR8      n   209 /  40  avg -0.105  w/o best -0.118  w/o top2 -0.130  best-day share  n/a  day t -3.01
+      T2 pair both sides       Q2 MCF fills B               n   209 /  40  avg -0.202  w/o best -0.213  w/o top2 -0.227  best-day share  n/a  day t -5.37
+  --- EXTRAPOLATED (each name's mean measured offsets applied to all 1704 holdout rows; 0 rows of names with no sample use the cell mean; ETHA round-trip spread 4.94 bp)
+      T1-long                  M0b plain LR8 (registered)   n   919 / 102  avg -0.010  w/o best -0.016  w/o top2 -0.022  best-day share  n/a  day t -0.04
+      T1-long                  M0 LR8-strict (registered)   n   919 / 102  avg -0.041  w/o best -0.048  w/o top2 -0.053  best-day share  n/a  day t -1.40
+      T1-long                  Q1 quote crossing + LR8      n   919 / 102  avg -0.063  w/o best -0.069  w/o top2 -0.074  best-day share  n/a  day t -2.40
+      T1-long                  Q2 MCF fills B               n   919 / 102  avg -0.119  w/o best -0.125  w/o top2 -0.130  best-day share  n/a  day t -4.88
+      T1-short easy-to-borrow  M0b plain LR8 (registered)   n   570 /  95  avg +0.001  w/o best -0.011  w/o top2 -0.020  best-day share 1614%  day t -0.03
+      T1-short easy-to-borrow  M0 LR8-strict (registered)   n   570 /  95  avg -0.025  w/o best -0.037  w/o top2 -0.046  best-day share  n/a  day t -1.08
+      T1-short easy-to-borrow  Q1 quote crossing + LR8      n   570 /  95  avg -0.055  w/o best -0.067  w/o top2 -0.076  best-day share  n/a  day t -2.31
+      T1-short easy-to-borrow  Q2 MCF fills B               n   570 /  95  avg -0.106  w/o best -0.117  w/o top2 -0.126  best-day share  n/a  day t -4.36
+      T2 pair both sides       M0b plain LR8 (registered)   n  1704 / 126  avg -0.030  w/o best -0.032  w/o top2 -0.034  best-day share  n/a  day t -3.70
+      T2 pair both sides       M0 LR8-strict (registered)   n  1704 / 126  avg -0.084  w/o best -0.087  w/o top2 -0.088  best-day share  n/a  day t -8.90
+      T2 pair both sides       Q1 quote crossing + LR8      n  1704 / 126  avg -0.111  w/o best -0.112  w/o top2 -0.114  best-day share  n/a  day t -11.31
+      T2 pair both sides       Q2 MCF fills B               n  1704 / 126  avg -0.206  w/o best -0.208  w/o top2 -0.209  best-day share  n/a  day t -19.96
+      T1-short ETB, no restriction M0 LR8-strict            n   515 /  94  avg -0.019  w/o best -0.031  w/o top2 -0.038  best-day share  n/a  day t -0.78
+      T1-short ETB, no restriction Q1 quote crossing + LR8  n   515 /  94  avg -0.049  w/o best -0.062  w/o top2 -0.068  best-day share  n/a  day t -1.95
+  --- before-cost T1 move vs round-trip cost, by group (all holdout rows; long + short easy-to-borrow)
+      EX   n   820/126  before costs  +2.25 bp (day t +0.09)   LR8   2.3  LR8-strict   5.2  Q1 measured  12.7 bp
+      LEV  n   201/ 91  before costs  -2.65 bp (day t +0.28)   LR8   7.6  LR8-strict  15.8  Q1 measured  15.4 bp
+      TRE  n   468/126  before costs  +5.24 bp (day t +0.89)   LR8   8.1  LR8-strict  16.8  Q1 measured  16.3 bp
+
+##### cell 7: IBIT_1m_K4, STK, 5 min. Holdout rows 3544; with their own sampled quotes 1081 on 70 events / 51 sessions
+  measured vs the study's prints (bp of price, mean): entry fill worse than the t+2 open by +6.05 (median +4.28); exit worse than the exit close by +6.22 (median +4.34); quoted spread at entry 12.30 bp, at exit 12.08 bp
+  cost per trade on these rows, bp: LR8 6.8; LR8-strict 14.2; Q1 (quote crossing + LR8) 19.1; Q2 (fills B) 31.6
+  --- DIRECT (sampled trades only)
+      T1-long                  M0b plain LR8 (registered)   n   588 /  31  avg -0.012  w/o best -0.027  w/o top2 -0.041  best-day share  n/a  day t -0.53
+      T1-long                  M0 LR8-strict (registered)   n   588 /  31  avg -0.044  w/o best -0.056  w/o top2 -0.069  best-day share  n/a  day t -1.34
+      T1-long                  Q1 quote crossing + LR8      n   588 /  31  avg -0.069  w/o best -0.082  w/o top2 -0.094  best-day share  n/a  day t -2.02
+      T1-long                  Q2 MCF fills B               n   588 /  31  avg -0.123  w/o best -0.135  w/o top2 -0.148  best-day share  n/a  day t -3.38
+      T1-short easy-to-borrow  M0b plain LR8 (registered)   n   487 /  26  avg -0.010  w/o best -0.027  w/o top2 -0.042  best-day share  n/a  day t -0.05
+      T1-short easy-to-borrow  M0 LR8-strict (registered)   n   487 /  26  avg -0.041  w/o best -0.059  w/o top2 -0.074  best-day share  n/a  day t -0.66
+      T1-short easy-to-borrow  Q1 quote crossing + LR8      n   487 /  26  avg -0.061  w/o best -0.078  w/o top2 -0.093  best-day share  n/a  day t -1.09
+      T1-short easy-to-borrow  Q2 MCF fills B               n   487 /  26  avg -0.114  w/o best -0.132  w/o top2 -0.147  best-day share  n/a  day t -2.12
+      T2 pair both sides       M0b plain LR8 (registered)   n  1081 /  51  avg +0.001  w/o best -0.005  w/o top2 -0.011  best-day share 427%  day t +0.82
+      T2 pair both sides       M0 LR8-strict (registered)   n  1081 /  51  avg -0.050  w/o best -0.056  w/o top2 -0.062  best-day share  n/a  day t -1.14
+      T2 pair both sides       Q1 quote crossing + LR8      n  1081 /  51  avg -0.063  w/o best -0.070  w/o top2 -0.076  best-day share  n/a  day t -1.74
+      T2 pair both sides       Q2 MCF fills B               n  1081 /  51  avg -0.147  w/o best -0.154  w/o top2 -0.160  best-day share  n/a  day t -4.89
+  --- EXTRAPOLATED (each name's mean measured offsets applied to all 3544 holdout rows; 0 rows of names with no sample use the cell mean; IBIT round-trip spread 2.73 bp)
+      T1-long                  M0b plain LR8 (registered)   n  2127 /  80  avg -0.022  w/o best -0.029  w/o top2 -0.036  best-day share  n/a  day t -1.04
+      T1-long                  M0 LR8-strict (registered)   n  2127 /  80  avg -0.053  w/o best -0.061  w/o top2 -0.068  best-day share  n/a  day t -2.23
+      T1-long                  Q1 quote crossing + LR8      n  2127 /  80  avg -0.080  w/o best -0.087  w/o top2 -0.095  best-day share  n/a  day t -3.25
+      T1-long                  Q2 MCF fills B               n  2127 /  80  avg -0.134  w/o best -0.140  w/o top2 -0.148  best-day share  n/a  day t -5.26
+      T1-short easy-to-borrow  M0b plain LR8 (registered)   n  1396 /  63  avg -0.020  w/o best -0.029  w/o top2 -0.035  best-day share  n/a  day t -0.46
+      T1-short easy-to-borrow  M0 LR8-strict (registered)   n  1396 /  63  avg -0.051  w/o best -0.060  w/o top2 -0.066  best-day share  n/a  day t -1.59
+      T1-short easy-to-borrow  Q1 quote crossing + LR8      n  1396 /  63  avg -0.078  w/o best -0.087  w/o top2 -0.094  best-day share  n/a  day t -2.60
+      T1-short easy-to-borrow  Q2 MCF fills B               n  1396 /  63  avg -0.131  w/o best -0.140  w/o top2 -0.146  best-day share  n/a  day t -4.48
+      T2 pair both sides       M0b plain LR8 (registered)   n  3544 / 103  avg -0.026  w/o best -0.030  w/o top2 -0.033  best-day share  n/a  day t -0.89
+      T2 pair both sides       M0 LR8-strict (registered)   n  3544 / 103  avg -0.077  w/o best -0.081  w/o top2 -0.083  best-day share  n/a  day t -3.93
+      T2 pair both sides       Q1 quote crossing + LR8      n  3544 / 103  avg -0.097  w/o best -0.099  w/o top2 -0.101  best-day share  n/a  day t -5.12
+      T2 pair both sides       Q2 MCF fills B               n  3544 / 103  avg -0.180  w/o best -0.183  w/o top2 -0.185  best-day share  n/a  day t -9.96
+      T1-short ETB, no restriction M0 LR8-strict            n  1108 /  62  avg -0.043  w/o best -0.055  w/o top2 -0.061  best-day share  n/a  day t -1.77
+      T1-short ETB, no restriction Q1 quote crossing + LR8  n  1108 /  62  avg -0.074  w/o best -0.085  w/o top2 -0.092  best-day share  n/a  day t -2.80
+  --- before-cost T1 move vs round-trip cost, by group (all holdout rows; long + short easy-to-borrow)
+      EX   n  1114/103  before costs  +1.16 bp (day t +0.70)   LR8   3.8  LR8-strict   8.4  Q1 measured  19.8 bp
+      MIN  n  1933/103  before costs  +1.56 bp (day t +0.64)   LR8   8.4  LR8-strict  17.3  Q1 measured  20.5 bp
+      TRE  n   476/103  before costs  +0.73 bp (day t +0.44)   LR8   5.4  LR8-strict  11.5  Q1 measured  12.6 bp

@@ -1,0 +1,77 @@
+cell 7 dev      SPY |z| >= 2 in t or t-1         H   n 194 / 111 sess | avg(day means) +6.13 | per event +5.66 | w/o best day +4.87 | w/o top2 +4.34 | best-day share 15% | day t +2.70
+                                                 raw n 194 / 111 sess | avg(day means) +5.76 | per event +10.35 | w/o best day +8.97 | w/o top2 +7.64 | best-day share 17% | day t +1.23
+cell 7 dev      no SPY move (crypto-only shock)  H   n 131 / 98 sess | avg(day means) +1.44 | per event +2.27 | w/o best day +1.63 | w/o top2 +1.08 | best-day share 29% | day t +0.52
+                                                 raw n 131 / 98 sess | avg(day means) -1.42 | per event +1.90 | w/o best day +0.81 | w/o top2 +0.03 | best-day share 59% | day t -0.36
+cell 7 holdout  SPY |z| >= 2 in t or t-1         H   n 112 / 65 sess | avg(day means) +10.32 | per event +7.25 | w/o best day +6.23 | w/o top2 +5.51 | best-day share 16% | day t +3.01
+                                                 raw n 112 / 65 sess | avg(day means) +8.24 | per event +3.45 | w/o best day +1.51 | w/o top2 -0.24 | best-day share 57% | day t +1.36
+cell 7 holdout  no SPY move (crypto-only shock)  H   n 111 / 64 sess | avg(day means) +0.98 | per event +1.65 | w/o best day +0.98 | w/o top2 +0.29 | best-day share 41% | day t +0.27
+                                                 raw n 111 / 64 sess | avg(day means) -3.64 | per event -1.18 | w/o best day -2.36 | w/o top2 -3.32 | best-day share n/a | day t -0.69
+cell 7 holdout tier 2y   all            n 128 / 62 sess | avg(day means) +9.26 | per event +7.30 | w/o best day +6.41 | w/o top2 +5.74 | best-day share 14% | day t +2.72
+cell 7 holdout tier 2y   crypto-only    n 69 / 41 sess | avg(day means) +2.59 | per event +2.07 | w/o best day +0.99 | w/o top2 -0.12 | best-day share 53% | day t +0.61
+cell 7 holdout tier 2y   with SPY move  n 59 / 36 sess | avg(day means) +14.54 | per event +13.42 | w/o best day +11.67 | w/o top2 +10.54 | best-day share 16% | day t +3.22
+cell 7 holdout tier live all            n 95 / 41 sess | avg(day means) +1.86 | per event +0.64 | w/o best day -0.71 | w/o top2 -1.89 | best-day share 206% | day t +0.40
+cell 7 holdout tier live crypto-only    n 42 / 23 sess | avg(day means) -1.89 | per event +0.96 | w/o best day -0.80 | w/o top2 -2.23 | best-day share 179% | day t -0.28
+cell 7 holdout tier live with SPY move  n 53 / 29 sess | avg(day means) +5.07 | per event +0.38 | w/o best day -1.47 | w/o top2 -3.04 | best-day share 466% | day t +0.98
+{
+ "clock": {
+  "rows": 238352,
+  "earliest_shock_minute": 20,
+  "latest_shock_minute": 355,
+  "earliest_shock_window_start_t0": 20,
+  "earliest_reference_minute": 19,
+  "entry_minus_shock_minute_counts_by_delay": {
+   "1": {
+    "1": 61071,
+    "2": 24
+   },
+   "2": {
+    "2": 116052,
+    "3": 107
+   },
+   "5": {
+    "5": 61048,
+    "6": 44
+   }
+  },
+  "entries_at_or_before_the_decision (m_e <= t)": 0,
+  "entries_in_the_minute_right_after_the_shock_bar_at_delay_2": 0,
+  "earliest_entry_minute_by_delay": {
+   "1": 21,
+   "2": 22,
+   "5": 25
+  },
+  "hedge_or_spy_entry_not_an_open": 0,
+  "reference_minute_not_before_t0": 0,
+  "beta_sessions_min": 15,
+  "beta_sessions_max": 20
+ },
+ "rows_dropped_only_by_a_future_bar_test (delay 2)": {
+  "h5": {
+   "dropped": 0,
+   "of": 116121
+  },
+  "h15": {
+   "dropped": 3,
+   "of": 116121
+  },
+  "h30": {
+   "dropped": 4,
+   "of": 116121
+  }
+ },
+ "exit_bar_offset_h5 (exit minute - (entry + h - 1))": {
+  "-2": 7,
+  "-1": 127,
+  "0": 115987
+ },
+ "exit_bar_offset_h15 (exit minute - (entry + h - 1))": {
+  "-2": 11,
+  "-1": 157,
+  "0": 115950
+ },
+ "exit_bar_offset_h30 (exit minute - (entry + h - 1))": {
+  "-2": 5,
+  "-1": 178,
+  "0": 115934
+ }
+}

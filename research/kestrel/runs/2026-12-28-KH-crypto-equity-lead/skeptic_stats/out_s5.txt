@@ -1,0 +1,105 @@
+################ (a) VERDICT RE-DERIVED (own aggregation; holdout) and (b) placebo power ################
+
+===== DEV P0
+ H                   n 753 / 254 | avg +1.82 | per-ev +1.73 | w/o best +1.39 | w/o top2 +1.11 | share 20% | day t +0.91
+ placebo excess      n 625 / 241 | avg -0.78 | per-ev -0.59 | w/o best -0.97 | w/o top2 -1.34 | share n/a | day t -0.31 | per-event cluster t -0.26 | SE of the avg 2.55 bp
+ placebo level (unpaired, placebo minutes clustered by their own session) n 1601 / 268 | avg +0.01 | per-ev +0.29 | w/o best +0.03 | w/o top2 -0.20 | share 90% | day t +0.01
+ placebo minutes per event with a placebo: mean 2.56; events without: 128
+
+===== HOLDOUT P0
+ H                   n 431 / 128 | avg +2.02 | per-ev -0.55 | w/o best -1.23 | w/o top2 -1.61 | share n/a | day t +0.68
+ placebo excess      n 343 / 116 | avg -0.18 | per-ev -2.43 | w/o best -3.30 | w/o top2 -3.92 | share n/a | day t -0.05 | per-event cluster t -0.81 | SE of the avg 3.66 bp
+ placebo level (unpaired, placebo minutes clustered by their own session) n 833 / 136 | avg +0.88 | per-ev +1.43 | w/o best +0.86 | w/o top2 +0.47 | share 41% | day t +0.53
+ placebo minutes per event with a placebo: mean 2.43; events without: 88
+   power of condition 4a (t >= 1.5) if the true excess were the DEV placebo excess (-0.78 bp): 4%
+   power of condition 4a (t >= 1.5) if the true excess were the whole DEV drift (+1.82 bp): 16%
+   excess needed for 80% power at t >= 1.5: 8.6 bp
+ conditions (mine): 1 False | 2 False | 3 False | 4a False | 4b True | 4c True | 5 False -> FAIL   [holdout_results.json: FAIL; same flags: True]
+   control avg 0.03, after SPY shocks 0.49, tiers 2y +3.67, live -0.83
+   (d) trade forms, registered entry: per-trade avg R (day t) before costs | after LR8 | after LR8-strict | mean cost strict R | gross / strict cost
+     T1_long       n  3765/106 | -0.026 (-0.72) | -0.056 (-1.79) | -0.089 (-2.96) | 0.060 | -43% | cost at which it breaks even: 0% of LR8
+     T1_short_etb  n  3035/ 92 | +0.000 (+0.78) | -0.029 (-0.18) | -0.061 (-1.23) | 0.059 | +0% | cost at which it breaks even: 1% of LR8
+     T2_both       n  6849/128 | -0.004 (+0.70) | -0.049 (-1.76) | -0.100 (-4.57) | 0.096 | -4% | cost at which it breaks even: 0% of LR8
+
+===== DEV c22
+ H                   n 832 / 262 | avg +2.98 | per-ev +2.25 | w/o best +2.10 | w/o top2 +1.98 | share 7% | day t +3.03
+ placebo excess      n 671 / 252 | avg +1.97 | per-ev +2.10 | w/o best +1.87 | w/o top2 +1.67 | share 12% | day t +1.57 | per-event cluster t +2.10 | SE of the avg 1.25 bp
+ placebo level (unpaired, placebo minutes clustered by their own session) n 1637 / 267 | avg +0.03 | per-ev -0.08 | w/o best -0.25 | w/o top2 -0.34 | share n/a | day t +0.05
+ placebo minutes per event with a placebo: mean 2.44; events without: 161
+
+===== HOLDOUT c22
+ H                   n 410 / 126 | avg +0.89 | per-ev +2.19 | w/o best +1.87 | w/o top2 +1.59 | share 16% | day t +0.60
+ placebo excess      n 319 / 121 | avg +0.81 | per-ev +2.22 | w/o best +1.83 | w/o top2 +1.44 | share 19% | day t +0.43 | per-event cluster t +1.45 | SE of the avg 1.88 bp
+ placebo level (unpaired, placebo minutes clustered by their own session) n 756 / 139 | avg +0.32 | per-ev -0.34 | w/o best -0.47 | w/o top2 -0.57 | share n/a | day t +0.54
+ placebo minutes per event with a placebo: mean 2.37; events without: 91
+   power of condition 4a (t >= 1.5) if the true excess were the DEV placebo excess (+1.97 bp): 33%
+   power of condition 4a (t >= 1.5) if the true excess were the whole DEV drift (+2.98 bp): 53%
+   excess needed for 80% power at t >= 1.5: 4.4 bp
+ conditions (mine): 1 False | 2 True | 3 False | 4a False | 4b False | 4c False | 5 False -> FAIL   [holdout_results.json: FAIL; same flags: True]
+   control avg None, after SPY shocks None, tiers 2y +2.38, live -1.44
+   (d) trade forms, registered entry: per-trade avg R (day t) before costs | after LR8 | after LR8-strict | mean cost strict R | gross / strict cost
+     T1_long       n   919/102 | +0.018 (+1.17) | -0.010 (-0.04) | -0.041 (-1.40) | 0.059 | +31% | cost at which it breaks even: 65% of LR8
+     T1_short_etb  n   570/ 95 | +0.023 (+0.87) | +0.001 (-0.03) | -0.025 (-1.08) | 0.048 | +48% | cost at which it breaks even: 104% of LR8
+     T2_both       n  1704/126 | +0.017 (+0.70) | -0.030 (-3.70) | -0.084 (-8.90) | 0.101 | +17% | cost at which it breaks even: 36% of LR8
+
+===== DEV c7
+ H                   n 325 / 161 | avg +4.75 | per-ev +4.29 | w/o best +3.81 | w/o top2 +3.48 | share 12% | day t +2.69
+ placebo excess      n 311 / 160 | avg +2.10 | per-ev +1.92 | w/o best +1.48 | w/o top2 +1.07 | share 23% | day t +1.03 | per-event cluster t +1.05 | SE of the avg 2.03 bp
+ placebo level (unpaired, placebo minutes clustered by their own session) n 993 / 248 | avg +0.23 | per-ev +1.34 | w/o best +1.07 | w/o top2 +0.88 | share 21% | day t +0.22
+ placebo minutes per event with a placebo: mean 3.19; events without: 14
+
+===== HOLDOUT c7
+ H                   n 223 / 103 | avg +6.31 | per-ev +4.46 | w/o best +3.93 | w/o top2 +3.43 | share 13% | day t +2.27
+ placebo excess      n 213 / 101 | avg +4.68 | per-ev +3.00 | w/o best +2.51 | w/o top2 +1.99 | share 18% | day t +1.38 | per-event cluster t +1.20 | SE of the avg 3.39 bp
+ placebo level (unpaired, placebo minutes clustered by their own session) n 616 / 136 | avg +0.14 | per-ev +0.20 | w/o best -0.28 | w/o top2 -0.57 | share 239% | day t +0.10
+ placebo minutes per event with a placebo: mean 2.89; events without: 10
+   power of condition 4a (t >= 1.5) if the true excess were the DEV placebo excess (+2.10 bp): 19%
+   power of condition 4a (t >= 1.5) if the true excess were the whole DEV drift (+4.75 bp): 46%
+   excess needed for 80% power at t >= 1.5: 7.9 bp
+ conditions (mine): 1 True | 2 True | 3 True | 4a False | 4b True | 4c True | 5 False -> FAIL   [holdout_results.json: FAIL; same flags: True]
+   control avg 0.19, after SPY shocks 2.71, tiers 2y +9.26, live +1.86
+   (d) trade forms, registered entry: per-trade avg R (day t) before costs | after LR8 | after LR8-strict | mean cost strict R | gross / strict cost
+     T1_long       n  2127/ 80 | +0.007 (+0.04) | -0.022 (-1.04) | -0.053 (-2.23) | 0.060 | +12% | cost at which it breaks even: 26% of LR8
+     T1_short_etb  n  1397/ 63 | +0.009 (+0.56) | -0.019 (-0.46) | -0.051 (-1.59) | 0.059 | +15% | cost at which it breaks even: 31% of LR8
+     T2_both       n  3545/103 | +0.019 (+1.79) | -0.026 (-0.89) | -0.077 (-3.93) | 0.096 | +19% | cost at which it breaks even: 42% of LR8
+
+################ (c) THE REGISTERED 24-CELL GRID ON BOTH BLOCKS (holdout column = ROBUSTNESS ONLY, never finalists) ################
+ cell | definition set h | DEV avg (t) | HOLDOUT n/sess avg per-ev (t) | holdout w/o top2 | same sign
+   1 | IBIT_1m_K3  STK  5 |  +2.50 (+1.77) | 431/128  +5.20  +2.94 (+2.59) | +2.44 | yes
+   2 | IBIT_1m_K3  STK 15 |  +1.82 (+0.91) | 431/128  +2.02  -0.55 (+0.68) | -1.61 | yes
+   3 | IBIT_1m_K3  STK 30 |  +2.19 (+0.77) | 431/128  -2.85  -4.59 (-0.75) | -5.94 | NO
+   4 | IBIT_1m_K3  MIN  5 |  +2.10 (+1.14) | 431/128  +7.14  +3.46 (+2.74) | +2.75 | yes
+   5 | IBIT_1m_K3  MIN 15 |  +0.88 (+0.35) | 431/128  +2.85  -1.89 (+0.74) | -3.40 | yes
+   6 | IBIT_1m_K3  MIN 30 |  +0.87 (+0.23) | 431/128  -4.49  -6.77 (-0.80) | -8.77 | NO
+   7 | IBIT_1m_K4  STK  5 |  +4.75 (+2.69) | 223/103  +6.31  +4.46 (+2.27) | +3.43 | yes
+   8 | IBIT_1m_K4  STK 15 |  +7.69 (+2.67) | 223/103  +6.62  +3.63 (+1.49) | +1.51 | yes
+   9 | IBIT_1m_K4  STK 30 |  +9.44 (+2.25) | 223/103  +9.82  +2.29 (+1.61) | -0.00 | yes
+  10 | IBIT_1m_K4  MIN  5 |  +5.18 (+2.18) | 223/103  +6.12  +4.54 (+1.86) | +3.15 | yes
+  11 | IBIT_1m_K4  MIN 15 |  +6.43 (+1.71) | 223/103  +6.38  +3.49 (+1.05) | +0.71 | yes
+  12 | IBIT_1m_K4  MIN 30 |  +7.59 (+1.27) | 223/103  +8.49  +2.39 (+1.01) | -1.05 | yes
+  13 | IBIT_5m_K3  STK  5 |  +1.46 (+0.86) | 304/111  +6.44  +4.00 (+2.51) | +3.35 | yes
+  14 | IBIT_5m_K3  STK 15 |  -0.56 (-0.20) | 304/111  +4.07  +1.95 (+1.23) | +0.47 | NO
+  15 | IBIT_5m_K3  STK 30 |  +1.08 (+0.29) | 304/111  +4.36  +3.06 (+0.98) | +1.55 | yes
+  16 | IBIT_5m_K3  MIN  5 |  +1.04 (+0.49) | 304/111  +7.05  +4.38 (+2.01) | +3.36 | yes
+  17 | IBIT_5m_K3  MIN 15 |  -3.64 (-1.01) | 304/111  +3.65  +1.53 (+0.73) | -0.31 | NO
+  18 | IBIT_5m_K3  MIN 30 |  -1.63 (-0.33) | 304/111  +4.38  +3.49 (+0.64) | +0.98 | NO
+  19 | IBIT_1m_K3  LEV  5 |  +3.60 (+1.70) | 416/122  +6.83  +4.04 (+2.06) | +3.18 | yes
+  20 | IBIT_1m_K3  LEV 15 |  +3.69 (+1.12) | 416/122  +2.38  +0.82 (+0.52) | -0.80 | yes
+  21 | IBIT_1m_K3  LEV 30 |  +5.41 (+1.30) | 416/122  -3.71  -3.05 (-0.77) | -5.14 | NO
+  22 | ETHA_1m_K3  ETH  5 |  +2.98 (+3.03) | 410/126  +0.89  +2.19 (+0.60) | +1.59 | yes
+  23 | ETHA_1m_K3  ETH 15 |  +2.80 (+1.70) | 410/126  +1.83  +1.57 (+0.77) | +0.60 | yes
+  24 | ETHA_1m_K3  ETH 30 |  +3.06 (+1.49) | 410/126  +2.51  +2.44 (+0.99) | +1.60 | yes
+ holdout: 21/24 cells positive, 8 with day t >= 1.5, 4 with t >= 2.13; rank correlation of DEV t and HOLDOUT t across the 24 cells: +0.36
+ DEV cells with t >= 2.52: [7, 8, 22]; their holdout t: [2.27, 1.49, 0.6]
+
+################ (e) CAPTURE: same-session chance level for C1 (catalogue INFRA: information only) ################
+
+===== DEV: top-25 moves in the 18 stocks 255 on 119 of 285 sessions; flagged by a real P0 shock 94 (36.9%)
+ top-25 moves in the 18 stocks per session: all sessions 0.89; event sessions (event-weighted) 0.87; placebo sessions (placebo-minute-weighted) 0.90  -> a session effect of 0.96x sits inside 'event minus placebo'
+ same-session random minutes (side = sign of bitcoin in the random minute): mean 65.6 flagged (25.7%), 5%..95% 53..78, max 91 | actual 94 -> one-sided p 0.0000; lift 1.43x
+ same-session random minutes (side = the real shocks' sides, reshuffled): mean 69.5 flagged (27.3%), 5%..95% 58..81, max 98 | actual 94 -> one-sided p 0.0015; lift 1.35x
+
+===== HOLDOUT: top-25 moves in the 18 stocks 97 on 45 of 141 sessions; flagged by a real P0 shock 51 (52.6%)
+ top-25 moves in the 18 stocks per session: all sessions 0.69; event sessions (event-weighted) 0.84; placebo sessions (placebo-minute-weighted) 0.59  -> a session effect of 1.41x sits inside 'event minus placebo'
+ same-session random minutes (side = sign of bitcoin in the random minute): mean 28.8 flagged (29.7%), 5%..95% 18..41, max 55 | actual 51 -> one-sided p 0.0005; lift 1.77x
+ same-session random minutes (side = the real shocks' sides, reshuffled): mean 31.6 flagged (32.6%), 5%..95% 21..43, max 55 | actual 51 -> one-sided p 0.0025; lift 1.61x

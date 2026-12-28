@@ -1,0 +1,84 @@
+
+===== DEV P0: IBIT_1m_K3 STK h15
+ map check vs builder rows: 753 events, side agrees 753, max abs diff 0.000000 bp, missing 0
+ actual              n 753 / 254 | avg +1.82 | per-ev +1.73 | w/o best +1.39 | w/o top2 +1.11 | share 20% | day t +0.91
+ all quiet minutes (|z|<2), every scored session in the block: n 85150 / 285 | avg +0.55 | per-ev +0.55 | w/o best +0.51 | w/o top2 +0.49 | share 6% | day t +3.81
+ paired same-session excess (event day mean - mean of that session's quiet minutes): avg +1.25 bp, day t +0.62, sessions 254; quiet baseline on event sessions +0.58 bp
+   same, per event   n 753 / 254 | avg +1.25 | per-ev +1.12 | w/o best +0.83 | w/o top2 +0.54 | share 26% | day t +0.62
+ null A_any_minute : mean +0.59 bp, sd 1.74, 5%..95% -2.27..+3.42, 99% +4.78 | actual +1.82 -> one-sided p 0.2380 (by day t: 0.2844), z +0.71
+ every minute by trigger |z| (no refractory; n = minutes):
+   |z| 0-1: n 64807 / 285 | avg +0.38 | per-ev +0.37 | w/o best +0.34 | w/o top2 +0.31 | share 8% | day t +2.43 | mean |trigger move| 3.6 bp | drift / move 10.3%
+   |z| 1-2: n 20343 / 285 | avg +1.04 | per-ev +1.11 | w/o best +1.05 | w/o top2 +0.99 | share 6% | day t +3.40 | mean |trigger move| 10.5 bp | drift / move 10.6%
+   |z| 2-3: n 4610 / 283 | avg +1.74 | per-ev +1.67 | w/o best +1.53 | w/o top2 +1.41 | share 9% | day t +1.95 | mean |trigger move| 17.9 bp | drift / move 9.3%
+   |z| 3-4: n 1285 / 242 | avg +0.95 | per-ev -0.17 | w/o best -0.53 | w/o top2 -0.76 | share n/a | day t +0.50 | mean |trigger move| 25.3 bp | drift / move -0.7%
+   |z| 4-+: n 625 / 161 | avg +7.74 | per-ev +4.23 | w/o best +2.94 | w/o top2 +2.23 | share 33% | day t +3.29 | mean |trigger move| 39.6 bp | drift / move 10.7%
+
+===== HOLDOUT P0: IBIT_1m_K3 STK h15
+ map check vs builder rows: 431 events, side agrees 431, max abs diff 0.000000 bp, missing 0
+ actual              n 431 / 128 | avg +2.02 | per-ev -0.55 | w/o best -1.23 | w/o top2 -1.61 | share n/a | day t +0.68
+ all quiet minutes (|z|<2), every scored session in the block: n 40387 / 141 | avg +0.12 | per-ev +0.12 | w/o best +0.07 | w/o top2 +0.04 | share 38% | day t +0.59
+ paired same-session excess (event day mean - mean of that session's quiet minutes): avg +1.88 bp, day t +0.63, sessions 128; quiet baseline on event sessions +0.14 bp
+   same, per event   n 431 / 128 | avg +1.88 | per-ev -0.70 | w/o best -1.38 | w/o top2 -1.77 | share n/a | day t +0.63
+ null A_any_minute : mean +0.24 bp, sd 2.32, 5%..95% -3.60..+4.12, 99% +5.85 | actual +2.02 -> one-sided p 0.2230 (by day t: 0.2802), z +0.76
+ every minute by trigger |z| (no refractory; n = minutes):
+   |z| 0-1: n 30414 / 141 | avg -0.03 | per-ev -0.06 | w/o best -0.11 | w/o top2 -0.15 | share n/a | day t -0.14 | mean |trigger move| 3.4 bp | drift / move -1.8%
+   |z| 1-2: n 9973 / 141 | avg +0.64 | per-ev +0.66 | w/o best +0.55 | w/o top2 +0.45 | share 17% | day t +1.34 | mean |trigger move| 9.9 bp | drift / move 6.7%
+   |z| 2-3: n 2549 / 141 | avg -1.45 | per-ev +0.18 | w/o best -0.09 | w/o top2 -0.31 | share 151% | day t -1.12 | mean |trigger move| 16.9 bp | drift / move 1.1%
+   |z| 3-4: n 773 / 121 | avg +6.22 | per-ev +3.58 | w/o best +3.16 | w/o top2 +2.81 | share 13% | day t +2.15 | mean |trigger move| 24.1 bp | drift / move 14.9%
+   |z| 4-+: n 500 / 103 | avg +7.47 | per-ev +3.51 | w/o best +2.89 | w/o top2 +2.35 | share 21% | day t +2.01 | mean |trigger move| 39.6 bp | drift / move 8.9%
+
+===== DEV c22: ETHA_1m_K3 ETH h5
+ map check vs builder rows: 832 events, side agrees 832, max abs diff 0.000000 bp, missing 0
+ actual              n 832 / 262 | avg +2.98 | per-ev +2.25 | w/o best +2.10 | w/o top2 +1.98 | share 7% | day t +3.03
+ all quiet minutes (|z|<2), every scored session in the block: n 79009 / 285 | avg +0.47 | per-ev +0.49 | w/o best +0.47 | w/o top2 +0.45 | share 5% | day t +6.21
+ paired same-session excess (event day mean - mean of that session's quiet minutes): avg +2.55 bp, day t +2.60, sessions 262; quiet baseline on event sessions +0.43 bp
+   same, per event   n 832 / 262 | avg +2.55 | per-ev +1.90 | w/o best +1.73 | w/o top2 +1.59 | share 10% | day t +2.60
+ null A_any_minute : mean +0.55 bp, sd 0.81, 5%..95% -0.79..+1.90, 99% +2.49 | actual +2.98 -> one-sided p 0.0018 (by day t: 0.0100), z +2.98
+ every minute by trigger |z| (no refractory; n = minutes):
+   |z| 0-1: n 59719 / 285 | avg +0.41 | per-ev +0.42 | w/o best +0.39 | w/o top2 +0.37 | share 8% | day t +4.65 | mean |trigger move| 5.7 bp | drift / move 7.4%
+   |z| 1-2: n 19290 / 285 | avg +0.77 | per-ev +0.70 | w/o best +0.66 | w/o top2 +0.63 | share 6% | day t +4.77 | mean |trigger move| 15.7 bp | drift / move 4.4%
+   |z| 2-3: n 4423 / 284 | avg +1.97 | per-ev +1.68 | w/o best +1.56 | w/o top2 +1.48 | share 8% | day t +4.16 | mean |trigger move| 26.7 bp | drift / move 6.3%
+   |z| 3-4: n 1274 / 243 | avg +1.47 | per-ev +1.20 | w/o best +0.96 | w/o top2 +0.81 | share 21% | day t +1.46 | mean |trigger move| 38.4 bp | drift / move 3.1%
+   |z| 4-+: n 751 / 183 | avg +6.15 | per-ev +2.72 | w/o best +2.35 | w/o top2 +2.10 | share 18% | day t +4.41 | mean |trigger move| 58.9 bp | drift / move 4.6%
+
+===== HOLDOUT c22: ETHA_1m_K3 ETH h5
+ map check vs builder rows: 410 events, side agrees 410, max abs diff 0.000000 bp, missing 0
+ actual              n 410 / 126 | avg +0.89 | per-ev +2.19 | w/o best +1.87 | w/o top2 +1.59 | share 16% | day t +0.60
+ all quiet minutes (|z|<2), every scored session in the block: n 37532 / 141 | avg +0.12 | per-ev +0.12 | w/o best +0.10 | w/o top2 +0.09 | share 15% | day t +1.40
+ paired same-session excess (event day mean - mean of that session's quiet minutes): avg +0.75 bp, day t +0.50, sessions 126; quiet baseline on event sessions +0.15 bp
+   same, per event   n 410 / 126 | avg +0.75 | per-ev +2.10 | w/o best +1.82 | w/o top2 +1.54 | share 15% | day t +0.50
+ null A_any_minute : mean +0.26 bp, sd 0.92, 5%..95% -1.25..+1.76, 99% +2.36 | actual +0.89 -> one-sided p 0.2454 (by day t: 0.3790), z +0.68
+ every minute by trigger |z| (no refractory; n = minutes):
+   |z| 0-1: n 27968 / 141 | avg +0.05 | per-ev +0.06 | w/o best +0.03 | w/o top2 +0.01 | share 41% | day t +0.58 | mean |trigger move| 4.7 bp | drift / move 1.2%
+   |z| 1-2: n 9564 / 141 | avg +0.38 | per-ev +0.31 | w/o best +0.27 | w/o top2 +0.23 | share 14% | day t +2.06 | mean |trigger move| 12.7 bp | drift / move 2.4%
+   |z| 2-3: n 2312 / 141 | avg +0.72 | per-ev +0.39 | w/o best +0.28 | w/o top2 +0.18 | share 28% | day t +1.35 | mean |trigger move| 21.4 bp | drift / move 1.8%
+   |z| 3-4: n 686 / 120 | avg +0.21 | per-ev +0.30 | w/o best +0.06 | w/o top2 -0.11 | share 80% | day t +0.18 | mean |trigger move| 30.4 bp | drift / move 1.0%
+   |z| 4-+: n 480 / 101 | avg +5.62 | per-ev +5.69 | w/o best +5.16 | w/o top2 +4.66 | share 11% | day t +2.97 | mean |trigger move| 49.1 bp | drift / move 11.6%
+
+===== DEV c7: IBIT_1m_K4 STK h5
+ map check vs builder rows: 325 events, side agrees 325, max abs diff 0.000000 bp, missing 0
+ actual              n 325 / 161 | avg +4.75 | per-ev +4.29 | w/o best +3.81 | w/o top2 +3.48 | share 12% | day t +2.69
+ all quiet minutes (|z|<2), every scored session in the block: n 84537 / 283 | avg +0.30 | per-ev +0.31 | w/o best +0.30 | w/o top2 +0.28 | share 6% | day t +3.81
+ paired same-session excess (event day mean - mean of that session's quiet minutes): avg +4.49 bp, day t +2.54, sessions 161; quiet baseline on event sessions +0.26 bp
+   same, per event   n 325 / 161 | avg +4.49 | per-ev +4.14 | w/o best +3.66 | w/o top2 +3.30 | share 12% | day t +2.54
+ null A_any_minute : mean +0.36 bp, sd 1.51, 5%..95% -2.14..+2.84, 99% +3.76 | actual +4.75 -> one-sided p 0.0014 (by day t: 0.0064), z +2.91
+ every minute by trigger |z| (no refractory; n = minutes):
+   |z| 0-1: n 64334 / 283 | avg +0.17 | per-ev +0.19 | w/o best +0.17 | w/o top2 +0.16 | share 9% | day t +1.97 | mean |trigger move| 3.6 bp | drift / move 5.3%
+   |z| 1-2: n 20203 / 283 | avg +0.76 | per-ev +0.71 | w/o best +0.68 | w/o top2 +0.65 | share 5% | day t +4.19 | mean |trigger move| 10.5 bp | drift / move 6.8%
+   |z| 2-3: n 4590 / 281 | avg +1.68 | per-ev +1.45 | w/o best +1.32 | w/o top2 +1.20 | share 10% | day t +2.85 | mean |trigger move| 17.8 bp | drift / move 8.1%
+   |z| 3-4: n 1281 / 240 | avg +3.44 | per-ev +0.98 | w/o best +0.68 | w/o top2 +0.39 | share 31% | day t +2.56 | mean |trigger move| 25.3 bp | drift / move 3.9%
+   |z| 4-+: n 625 / 161 | avg +4.00 | per-ev +0.31 | w/o best -0.02 | w/o top2 -0.34 | share 105% | day t +2.55 | mean |trigger move| 39.6 bp | drift / move 0.8%
+
+===== HOLDOUT c7: IBIT_1m_K4 STK h5
+ map check vs builder rows: 223 events, side agrees 223, max abs diff 0.000000 bp, missing 0
+ actual              n 223 / 103 | avg +6.31 | per-ev +4.46 | w/o best +3.93 | w/o top2 +3.43 | share 13% | day t +2.27
+ all quiet minutes (|z|<2), every scored session in the block: n 40387 / 141 | avg +0.04 | per-ev +0.03 | w/o best -0.01 | w/o top2 -0.03 | share 123% | day t +0.32
+ paired same-session excess (event day mean - mean of that session's quiet minutes): avg +6.32 bp, day t +2.28, sessions 103; quiet baseline on event sessions -0.00 bp
+   same, per event   n 223 / 103 | avg +6.32 | per-ev +4.35 | w/o best +3.85 | w/o top2 +3.31 | share 13% | day t +2.28
+ null A_any_minute : mean +0.15 bp, sd 1.96, 5%..95% -3.03..+3.44, 99% +4.64 | actual +6.31 -> one-sided p 0.0010 (by day t: 0.0162), z +3.14
+ every minute by trigger |z| (no refractory; n = minutes):
+   |z| 0-1: n 30414 / 141 | avg -0.07 | per-ev -0.08 | w/o best -0.11 | w/o top2 -0.13 | share n/a | day t -0.46 | mean |trigger move| 3.4 bp | drift / move -2.3%
+   |z| 1-2: n 9973 / 141 | avg +0.08 | per-ev +0.35 | w/o best +0.27 | w/o top2 +0.19 | share 24% | day t +0.28 | mean |trigger move| 9.9 bp | drift / move 3.6%
+   |z| 2-3: n 2549 / 141 | avg +0.42 | per-ev +0.97 | w/o best +0.81 | w/o top2 +0.68 | share 19% | day t +0.55 | mean |trigger move| 16.9 bp | drift / move 5.8%
+   |z| 3-4: n 773 / 121 | avg +3.66 | per-ev +2.88 | w/o best +2.25 | w/o top2 +1.87 | share 24% | day t +2.29 | mean |trigger move| 24.1 bp | drift / move 12.0%
+   |z| 4-+: n 500 / 103 | avg +5.55 | per-ev +3.73 | w/o best +2.60 | w/o top2 +2.20 | share 33% | day t +2.27 | mean |trigger move| 39.6 bp | drift / move 9.4%

@@ -1,0 +1,47 @@
+################ (1) independence of the cells ################
+ DEV: 196 of 325 cell-7 shocks (60%) are the same minute as a P0 shock; 326 of 832 ether shocks (39%) lie within 2 minutes of a P0 bitcoin shock
+   correlation of day means among the eight 5-minute cells: median +0.37; cell 7 vs cell 1 +0.51, vs cell 10 +0.91, vs cell 13 +0.36, vs cell 22 +0.23
+   sessions' mean over the three STK 5-minute cells (1, 7, 13): avg +2.96 bp, day t +2.32, sessions 261
+ HOLDOUT: 122 of 223 cell-7 shocks (55%) are the same minute as a P0 shock; 185 of 410 ether shocks (45%) lie within 2 minutes of a P0 bitcoin shock
+   correlation of day means among the eight 5-minute cells: median +0.32; cell 7 vs cell 1 +0.41, vs cell 10 +0.93, vs cell 13 +0.49, vs cell 22 +0.40
+   sessions' mean over the three STK 5-minute cells (1, 7, 13): avg +5.80 bp, day t +2.99, sessions 130
+
+################ (2) what the 5-minute drift is made of ################
+ DEV     cell 7  all                 n 325/161 | H  +4.75 (t +2.69) = stocks  +4.37 (t +1.43) + trigger leg  +0.42 (t +0.28) + SPY leg  -0.03 (t -0.02) | IBIT itself -0.27, SPY itself -0.22
+ DEV     cell 7  SPY 2-sigma minute  n 194/111 | H  +6.13 (t +2.70) = stocks  +5.76 (t +1.23) + trigger leg  -1.17 (t -0.55) + SPY leg  +1.54 (t +0.57) | IBIT itself +1.72, SPY itself -0.98
+ DEV     cell 7  no SPY 2-sigma      n 131/ 98 | H  +1.44 (t +0.52) = stocks  -1.42 (t -0.36) + trigger leg  +2.70 (t +1.40) + SPY leg  +0.16 (t +0.11) | IBIT itself -3.27, SPY itself -0.14
+ DEV     cell 1  all                 n 753/254 | H  +2.50 (t +1.77) = stocks  +1.85 (t +0.87) + trigger leg  +0.20 (t +0.22) + SPY leg  +0.45 (t +0.45) | IBIT itself -0.28, SPY itself -0.25
+ DEV     cell 1  SPY 2-sigma minute  n 373/180 | H  +2.01 (t +0.94) = stocks  +2.86 (t +0.88) + trigger leg  -0.49 (t -0.37) + SPY leg  -0.36 (t -0.23) | IBIT itself +0.75, SPY itself +0.27
+ DEV     cell 1  no SPY 2-sigma      n 380/187 | H  +2.23 (t +1.29) = stocks  +0.73 (t +0.30) + trigger leg  +0.73 (t +0.65) + SPY leg  +0.76 (t +0.79) | IBIT itself -0.90, SPY itself -0.57
+ DEV     cell 13 all                 n 479/210 | H  +1.46 (t +0.86) = stocks  +1.23 (t +0.50) + trigger leg  +0.53 (t +0.43) + SPY leg  -0.31 (t -0.25) | IBIT itself -1.03, SPY itself +0.39
+ DEV     cell 13 SPY 2-sigma minute  n 213/122 | H  -0.96 (t -0.37) = stocks  -1.36 (t -0.32) + trigger leg  +0.64 (t +0.32) + SPY leg  -0.23 (t -0.11) | IBIT itself -1.27, SPY itself +0.44
+ DEV     cell 13 no SPY 2-sigma      n 266/154 | H  +3.66 (t +1.82) = stocks  +3.70 (t +1.45) + trigger leg  +0.87 (t +0.63) + SPY leg  -0.92 (t -0.80) | IBIT itself -1.22, SPY itself +0.60
+ HOLDOUT cell 7  all                 n 223/103 | H  +6.31 (t +2.27) = stocks  +2.89 (t +0.64) + trigger leg  +3.26 (t +1.88) + SPY leg  +0.17 (t +0.09) | IBIT itself -4.25, SPY itself -0.29
+ HOLDOUT cell 7  SPY 2-sigma minute  n 112/ 65 | H +10.32 (t +3.01) = stocks  +8.24 (t +1.36) + trigger leg  +3.31 (t +1.44) + SPY leg  -1.23 (t -0.43) | IBIT itself -4.41, SPY itself +0.04
+ HOLDOUT cell 7  no SPY 2-sigma      n 111/ 64 | H  +0.98 (t +0.27) = stocks  -3.64 (t -0.69) + trigger leg  +1.70 (t +0.63) + SPY leg  +2.93 (t +1.52) | IBIT itself -2.73, SPY itself -1.13
+ HOLDOUT cell 1  all                 n 431/128 | H  +5.20 (t +2.59) = stocks  +5.19 (t +1.65) + trigger leg  +0.16 (t +0.13) + SPY leg  -0.14 (t -0.11) | IBIT itself -0.37, SPY itself +0.08
+ HOLDOUT cell 1  SPY 2-sigma minute  n 186/ 84 | H  +6.70 (t +2.45) = stocks  +7.45 (t +1.72) + trigger leg  -0.49 (t -0.28) + SPY leg  -0.27 (t -0.13) | IBIT itself +0.31, SPY itself +0.09
+ HOLDOUT cell 1  no SPY 2-sigma      n 245/103 | H  +2.47 (t +0.98) = stocks  +1.28 (t +0.34) + trigger leg  +1.12 (t +0.71) + SPY leg  +0.07 (t +0.04) | IBIT itself -1.60, SPY itself -0.07
+ HOLDOUT cell 13 all                 n 304/111 | H  +6.44 (t +2.51) = stocks  +9.03 (t +2.41) + trigger leg  -0.50 (t -0.29) + SPY leg  -2.08 (t -1.41) | IBIT itself +0.29, SPY itself +0.66
+ HOLDOUT cell 13 SPY 2-sigma minute  n 114/ 56 | H +14.49 (t +3.97) = stocks +13.99 (t +2.08) + trigger leg  +2.56 (t +0.98) + SPY leg  -2.06 (t -0.70) | IBIT itself -3.72, SPY itself +0.28
+ HOLDOUT cell 13 no SPY 2-sigma      n 190/ 86 | H  +0.76 (t +0.27) = stocks  +5.06 (t +1.33) + trigger leg  -2.00 (t -0.92) + SPY leg  -2.30 (t -1.79) | IBIT itself +1.51, SPY itself +0.98
+
+################ (3) conditions 4b / 4c as difference tests (holdout) ################
+ P0: cell minus 1x-fund control, paired by event: n 430 / 128 | avg +2.11 | per-ev -0.62 | w/o best -1.31 | w/o top2 -1.68 | share n/a | day t +0.72
+ P0: cell avg +2.02 (128 sessions) vs after SPY 3-sigma shocks +0.49 (116 sessions): difference +1.53 bp, Welch t +0.38, one-sided p 0.354
+ c7: cell minus 1x-fund control, paired by event: n 223 / 103 | avg +6.13 | per-ev +4.14 | w/o best +3.58 | w/o top2 +3.08 | share 14% | day t +2.24
+ c7: cell avg +6.31 (103 sessions) vs after SPY 3-sigma shocks +2.71 (116 sessions): difference +3.60 bp, Welch t +1.05, one-sided p 0.149
+
+################ (4) holdout: bar tier vs bitcoin regime ################
+ cell 7 holdout, tier x trailing-20-session bitcoin trend:
+   tier 2y   trend down: n 62 / 26 | avg +5.30 | per-ev +4.98 | w/o best +3.43 | w/o top2 +1.83 | share 37% | day t +1.37
+   tier 2y   trend up  : n 66 / 36 | avg +12.12 | per-ev +9.48 | w/o best +7.81 | w/o top2 +6.67 | share 20% | day t +2.36
+   tier live trend down: n 86 / 36 | avg +2.25 | per-ev +0.75 | w/o best -0.73 | w/o top2 -2.05 | share 192% | day t +0.42
+   tier live trend up  : n 9 / 5 | avg -0.93 | per-ev -0.49 | w/o best -3.77 | w/o top2 -8.53 | share n/a | day t -0.19
+   day-mean regression: const +6.61, Live-tier -5.31 (t -0.83), trend-up +4.57 (t +0.72); Live-tier sessions with trend up: 5 of 41; 2-year-tier with trend up: 36 of 62
+
+################ (5) capture: same-side vs opposite-side flags (catalogue INFRA: information only) ################
+ DEV: 255 top-25 moves in the 18 stocks (160 long, 95 short). A P0 shock in the SAME direction came first with half the move left: 94; a shock in the OPPOSITE direction came first with half the move left: 91; same / opposite 1.03 (binomial p 0.442)
+   timing only, entry inside the move (after its decision point, before its extreme): same direction 100, opposite 66; entry in the 30 minutes BEFORE the move's decision point: same 18, opposite 31
+ HOLDOUT: 97 top-25 moves in the 18 stocks (66 long, 31 short). A P0 shock in the SAME direction came first with half the move left: 51; a shock in the OPPOSITE direction came first with half the move left: 46; same / opposite 1.11 (binomial p 0.342)
+   timing only, entry inside the move (after its decision point, before its extreme): same direction 56, opposite 27; entry in the 30 minutes BEFORE the move's decision point: same 20, opposite 21

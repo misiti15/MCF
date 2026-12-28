@@ -1,0 +1,172 @@
+min session rows: 2025-03-31 | shocks: 2025-03-31
+
+===== DEV P0: IBIT_1m_K3 STK h15
+ registered row      n 753 / 254 | avg +1.82 | per-ev +1.73 | w/o best +1.39 | w/o top2 +1.11 | share 20% | day t +0.91
+ one-sided p (t, df=253) 0.1811 | Bonferroni x3 0.5432 | bootstrap p 0.1819
+ per-event mean, session-clustered: +1.73 t +1.02 | week-clustered t +0.91 (60 weeks)
+ mean of weekly means +1.38 t +0.56 (60 wk) | of monthly means +0.93 t +0.42 (15 mo)
+ lag-1 autocorr of day means +0.073 | sessions > 0: 133/254 (binomial p 0.245) | Wilcoxon p 0.0996 | median day mean +3.05 | median event +2.89
+ winsorised 1/99% events: avg +1.92 t +0.97
+ first event of day  n 254 / 254 | avg +2.22 | per-ev +2.22 | w/o best +1.64 | w/o top2 +1.11 | share 27% | day t +0.62
+ later events        n 499 / 182 | avg +3.27 | per-ev +1.48 | w/o best +0.95 | w/o top2 +0.60 | share 37% | day t +1.54
+ sessions with 1 event: 72 avg -2.41 t -0.46 | with 2+: 182 avg +3.50 t +1.90
+   part: stocks' own carry                        n 753 / 254 | avg +1.14 | per-ev +2.25 | w/o best +1.48 | w/o top2 +0.88 | share 35% | day t +0.36
+   part: minus b_T x trigger (give-back credit)   n 753 / 254 | avg +1.27 | per-ev +0.91 | w/o best +0.58 | w/o top2 +0.39 | share 36% | day t +0.91
+   part: minus b_S x SPY                          n 753 / 254 | avg -0.58 | per-ev -1.43 | w/o best -1.88 | w/o top2 -2.18 | share n/a | day t -0.43
+   mean b_T 0.83, mean b_S 2.13
+ 60-session beta H   n 657 / 220 | avg +2.08 | per-ev +1.85 | w/o best +1.55 | w/o top2 +1.26 | share 17% | day t +1.00
+ up                  n 367 / 189 | avg +4.34 | per-ev +4.54 | w/o best +3.94 | w/o top2 +3.36 | share 14% | day t +1.54
+ down                n 386 / 199 | avg -0.70 | per-ev -0.94 | w/o best -1.44 | w/o top2 -1.91 | share n/a | day t -0.27
+ by month (n, sessions, per-event, day avg, sum):
+   2025-03 2/1 -4.2 -4.2 -8 | 2025-04 51/17 +0.5 -0.9 +25 | 2025-05 52/19 -2.5 -3.1 -128 | 2025-06 47/19 +4.5 -0.4 +211 | 2025-07 61/20 -2.6 +0.3 -158 | 2025-08 57/20 +17.0 +18.5 +971 | 2025-09 25/14 +0.2 -11.1 +5 | 2025-10 102/23 -5.6 -4.9 -573 | 2025-11 57/16 -4.6 -9.8 -261 | 2025-12 38/18 +1.6 -0.1 +61 | 2026-01 57/19 +7.6 +10.3 +434 | 2026-02 88/19 +1.2 +2.6 +107 | 2026-03 44/19 +15.8 +14.4 +697 | 2026-04 38/18 -0.1 +8.7 -4 | 2026-05 34/12 -2.3 -6.6 -78
+   months per-event > 0: 8/15
+   leave-one-month-out: lowest day t +0.19 (avg +0.40) when 2025-08 is dropped
+ summed drift +1302 bp-events; top 5 days [('2025-04-04', 259.7), ('2025-04-09', 216.9), ('2025-09-25', 198.2), ('2025-08-15', 197.2), ('2026-03-02', 194.7)] = 82%; worst 3 [('2025-04-07', -226.9), ('2025-07-14', -230.6), ('2025-10-22', -259.8)]
+   w/o top 3 days: per-event +0.85, avg +1.34, day t +0.67
+   w/o top 5 days: per-event +0.32, avg +0.96, day t +0.48
+ name share of summed row drift: SBET 25%, BMNR 15%, HUT 14%, CORZ 10%, CLSK 10%, MSTR 8%, CRCL 8%, HOOD 8%, RIOT 7%, GLXY 7%, COIN 5%, WULF 3%, MARA 3%, FIGR 1%, CIFR -4%, BTDR -4%, BLSH -5%, IREN -11%
+ leave-one-name-out day t: min +0.77 (drop SBET, avg +1.51), max +1.06 (drop WULF)
+
+===== DEV c22: ETHA_1m_K3 ETH h5
+ registered row      n 832 / 262 | avg +2.98 | per-ev +2.25 | w/o best +2.10 | w/o top2 +1.98 | share 7% | day t +3.03
+ one-sided p (t, df=261) 0.0013 | Bonferroni x3 0.0040 | bootstrap p 0.0010
+ per-event mean, session-clustered: +2.25 t +2.90 | week-clustered t +3.24 (59 weeks)
+ mean of weekly means +3.11 t +3.26 (59 wk) | of monthly means +2.88 t +3.91 (15 mo)
+ lag-1 autocorr of day means -0.018 | sessions > 0: 148/262 (binomial p 0.021) | Wilcoxon p 0.0016 | median day mean +2.26 | median event +1.76
+ winsorised 1/99% events: avg +2.99 t +3.21
+ first event of day  n 262 / 262 | avg +5.23 | per-ev +5.23 | w/o best +4.76 | w/o top2 +4.43 | share 9% | day t +3.01
+ later events        n 570 / 203 | avg +2.30 | per-ev +0.87 | w/o best +0.69 | w/o top2 +0.51 | share 21% | day t +2.41
+ sessions with 1 event: 59 avg +2.88 t +0.97 | with 2+: 203 avg +3.01 t +3.21
+   part: stocks' own carry                        n 832 / 262 | avg +2.13 | per-ev +3.11 | w/o best +2.64 | w/o top2 +2.25 | share 16% | day t +1.13
+   part: minus b_T x trigger (give-back credit)   n 832 / 262 | avg +1.15 | per-ev -0.08 | w/o best -0.29 | w/o top2 -0.49 | share n/a | day t +0.95
+   part: minus b_S x SPY                          n 832 / 262 | avg -0.30 | per-ev -0.78 | w/o best -0.93 | w/o top2 -1.05 | share n/a | day t -0.42
+   mean b_T 0.81, mean b_S 1.57
+ 60-session beta H   n 689 / 224 | avg +2.04 | per-ev +1.18 | w/o best +1.04 | w/o top2 +0.90 | share 13% | day t +2.32
+ up                  n 412 / 205 | avg +3.89 | per-ev +2.95 | w/o best +2.73 | w/o top2 +2.53 | share 9% | day t +3.01
+ down                n 420 / 208 | avg +1.81 | per-ev +1.56 | w/o best +1.30 | w/o top2 +1.05 | share 17% | day t +1.38
+ by month (n, sessions, per-event, day avg, sum):
+   2025-03 1/1 +3.8 +3.8 +4 | 2025-04 84/21 +2.7 +4.8 +224 | 2025-05 66/19 +2.7 +3.0 +179 | 2025-06 45/18 -0.5 +2.0 -24 | 2025-07 60/20 +7.0 +4.7 +421 | 2025-08 58/20 +6.6 +9.2 +382 | 2025-09 29/13 +1.4 -0.5 +42 | 2025-10 102/23 -1.3 +1.4 -129 | 2025-11 65/17 +1.9 +2.6 +125 | 2025-12 46/20 +0.0 -1.2 +1 | 2026-01 63/19 -0.1 +1.7 -8 | 2026-02 88/19 +1.4 +1.4 +126 | 2026-03 50/18 +5.3 +5.3 +263 | 2026-04 43/20 +5.9 +6.0 +256 | 2026-05 32/14 +0.2 -1.0 +7
+   months per-event > 0: 12/15
+   leave-one-month-out: lowest day t +2.42 (avg +2.46) when 2025-08 is dropped
+ summed drift +1869 bp-events; top 5 days [('2025-07-18', 134.0), ('2025-05-09', 117.6), ('2025-05-14', 113.0), ('2025-07-01', 112.1), ('2026-04-14', 106.5)] = 31%; worst 3 [('2026-02-09', -90.6), ('2025-05-19', -98.7), ('2025-10-10', -166.2)]
+   w/o top 3 days: per-event +1.85, avg +2.77, day t +2.81
+   w/o top 5 days: per-event +1.59, avg +2.49, day t +2.57
+ name share of summed row drift: SBET 33%, BMNR 25%, COIN 21%, HOOD 19%, ETHU 2%
+ leave-one-name-out day t: min +2.53 (drop COIN, avg +2.75), max +3.04 (drop SBET)
+
+===== DEV c7: IBIT_1m_K4 STK h5
+ registered row      n 325 / 161 | avg +4.75 | per-ev +4.29 | w/o best +3.81 | w/o top2 +3.48 | share 12% | day t +2.69
+ one-sided p (t, df=160) 0.0039 | Bonferroni x3 0.0117 | bootstrap p 0.0040
+ per-event mean, session-clustered: +4.29 t +2.58 | week-clustered t +2.97 (56 weeks)
+ mean of weekly means +4.46 t +2.18 (56 wk) | of monthly means +4.21 t +2.05 (14 mo)
+ lag-1 autocorr of day means +0.030 | sessions > 0: 87/161 (binomial p 0.172) | Wilcoxon p 0.0045 | median day mean +5.26 | median event +2.46
+ winsorised 1/99% events: avg +4.65 t +2.69
+ first event of day  n 161 / 161 | avg +5.54 | per-ev +5.54 | w/o best +5.13 | w/o top2 +4.73 | share 8% | day t +2.37
+ later events        n 164 / 84 | avg +4.04 | per-ev +3.07 | w/o best +2.21 | w/o top2 +1.72 | share 29% | day t +1.53
+ sessions with 1 event: 77 avg +5.29 t +1.86 | with 2+: 84 avg +4.26 t +1.97
+   part: stocks' own carry                        n 325 / 161 | avg +4.37 | per-ev +6.94 | w/o best +5.84 | w/o top2 +5.01 | share 19% | day t +1.43
+   part: minus b_T x trigger (give-back credit)   n 325 / 161 | avg +0.42 | per-ev -1.55 | w/o best -2.35 | w/o top2 -2.61 | share n/a | day t +0.28
+   part: minus b_S x SPY                          n 325 / 161 | avg -0.03 | per-ev -1.10 | w/o best -2.08 | w/o top2 -2.43 | share n/a | day t -0.02
+   mean b_T 0.82, mean b_S 2.16
+ 60-session beta H   n 286 / 143 | avg +4.26 | per-ev +4.14 | w/o best +3.79 | w/o top2 +3.49 | share 10% | day t +2.35
+ up                  n 170 / 115 | avg +3.61 | per-ev +3.87 | w/o best +3.40 | w/o top2 +2.98 | share 13% | day t +1.51
+ down                n 155 / 102 | avg +6.12 | per-ev +4.76 | w/o best +3.63 | w/o top2 +3.00 | share 24% | day t +1.96
+ by month (n, sessions, per-event, day avg, sum):
+   2025-04 22/10 +1.3 +7.4 +29 | 2025-05 19/10 +0.7 -2.0 +14 | 2025-06 15/7 +6.0 +10.6 +90 | 2025-07 25/14 +11.6 +10.7 +290 | 2025-08 19/12 +4.2 +6.9 +79 | 2025-09 9/6 -0.2 -7.9 -2 | 2025-10 55/20 +0.8 -1.0 +41 | 2025-11 21/9 +2.6 +2.2 +54 | 2025-12 19/13 +6.0 +3.4 +114 | 2026-01 25/13 +15.9 +18.0 +398 | 2026-02 49/14 +3.2 +6.5 +158 | 2026-03 16/13 +10.5 +7.3 +168 | 2026-04 15/11 +6.0 +7.8 +90 | 2026-05 16/9 -8.0 -11.0 -128
+   months per-event > 0: 12/14
+   leave-one-month-out: lowest day t +1.97 (avg +3.59) when 2026-01 is dropped
+ summed drift +1395 bp-events; top 5 days [('2025-04-09', 167.3), ('2026-01-30', 127.7), ('2025-08-22', 103.2), ('2025-07-15', 93.9), ('2025-05-21', 91.6)] = 42%; worst 3 [('2026-05-21', -93.4), ('2025-08-13', -123.1), ('2025-04-07', -178.9)]
+   w/o top 3 days: per-event +3.18, avg +4.03, day t +2.32
+   w/o top 5 days: per-event +2.66, avg +3.78, day t +2.16
+ name share of summed row drift: CIFR 13%, SBET 11%, HUT 10%, BTDR 9%, CORZ 7%, WULF 7%, COIN 6%, FIGR 6%, IREN 6%, HOOD 5%, BMNR 5%, MARA 4%, CRCL 4%, RIOT 3%, CLSK 2%, MSTR 2%, BLSH 1%, GLXY -3%
+ leave-one-name-out day t: min +2.36 (drop SBET, avg +4.22), max +2.87 (drop IREN)
+
+===== HOLDOUT P0: IBIT_1m_K3 STK h15
+ registered row      n 431 / 128 | avg +2.02 | per-ev -0.55 | w/o best -1.23 | w/o top2 -1.61 | share n/a | day t +0.68
+ one-sided p (t, df=127) 0.2474 | Bonferroni x3 0.7423 | bootstrap p 0.2482
+ per-event mean, session-clustered: -0.55 t -0.25 | week-clustered t -0.23 (30 weeks)
+ mean of weekly means +2.14 t +0.66 (30 wk) | of monthly means +1.74 t +0.87 (7 mo)
+ lag-1 autocorr of day means +0.113 | sessions > 0: 65/128 (binomial p 0.465) | Wilcoxon p 0.5520 | median day mean +0.61 | median event -2.27
+ winsorised 1/99% events: avg +1.69 t +0.61
+ first event of day  n 128 / 128 | avg -3.90 | per-ev -3.90 | w/o best -5.50 | w/o top2 -6.79 | share n/a | day t -0.71
+ later events        n 303 / 104 | avg +1.61 | per-ev +0.86 | w/o best +0.34 | w/o top2 -0.18 | share 61% | day t +0.69
+ sessions with 1 event: 24 avg +8.63 t +0.73 | with 2+: 104 avg +0.49 t +0.21
+   part: stocks' own carry                        n 431 / 128 | avg +1.12 | per-ev -4.51 | w/o best -5.80 | w/o top2 -6.65 | share n/a | day t +0.22
+   part: minus b_T x trigger (give-back credit)   n 431 / 128 | avg +1.59 | per-ev +2.94 | w/o best +2.11 | w/o top2 +1.66 | share 30% | day t +0.77
+   part: minus b_S x SPY                          n 431 / 128 | avg -0.69 | per-ev +1.02 | w/o best +0.39 | w/o top2 -0.21 | share 62% | day t -0.30
+   mean b_T 0.85, mean b_S 2.31
+ 60-session beta H   n 431 / 128 | avg +2.51 | per-ev -0.30 | w/o best -0.97 | w/o top2 -1.54 | share n/a | day t +0.82
+ up                  n 238 / 106 | avg +4.15 | per-ev +1.53 | w/o best +0.26 | w/o top2 -0.42 | share 84% | day t +1.11
+ down                n 193 / 92 | avg +0.29 | per-ev -3.12 | w/o best -4.00 | w/o top2 -4.85 | share n/a | day t +0.07
+ tier 2y             n 260 / 81 | avg +3.67 | per-ev +1.47 | w/o best +0.87 | w/o top2 +0.33 | share 41% | day t +0.89
+ tier live           n 171 / 47 | avg -0.83 | per-ev -3.63 | w/o best -5.47 | w/o top2 -6.54 | share n/a | day t -0.22
+ tier difference (2y - live) +4.50 bp, Welch t +0.80, two-sided p 0.424
+ by month (n, sessions, per-event, day avg, sum):
+   2026-06 87/20 +1.4 +1.4 +125 | 2026-07 40/20 +4.1 -0.4 +163 | 2026-08 66/18 +1.4 +9.5 +92 | 2026-09 61/20 -1.5 +5.5 -92 | 2026-10 42/17 +5.4 +3.6 +229 | 2026-11 81/19 -5.2 -0.1 -422 | 2026-12 54/14 -6.1 -7.4 -332
+   months per-event > 0: 4/7
+   leave-one-month-out: lowest day t +0.26 (avg +0.79) when 2026-08 is dropped
+ summed drift -237 bp-events; top 5 days [('2026-11-02', 287.2), ('2026-10-16', 158.7), ('2026-11-12', 158.5), ('2026-08-07', 156.7), ('2026-09-11', 143.6)] = n/a; worst 3 [('2026-12-04', -229.6), ('2026-10-30', -229.7), ('2026-11-20', -259.5)]
+   w/o top 3 days: per-event -2.00, avg +0.76, day t +0.26
+   w/o top 5 days: per-event -2.76, avg -0.73, day t -0.27
+ name share of summed row drift: CIFR 94%, CORZ 61%, HUT 45%, CLSK 31%, GLXY 30%, IREN 24%, SBET 18%, WULF 8%, HOOD -1%, MARA -3%, FIGR -4%, CRCL -11%, RIOT -16%, COIN -27%, MSTR -29%, BTDR -54%, BMNR -66%
+ leave-one-name-out day t: min +0.57 (drop RIOT, avg +1.68), max +0.81 (drop CIFR)
+
+===== HOLDOUT c22: ETHA_1m_K3 ETH h5
+ registered row      n 410 / 126 | avg +0.89 | per-ev +2.19 | w/o best +1.87 | w/o top2 +1.59 | share 16% | day t +0.60
+ one-sided p (t, df=125) 0.2756 | Bonferroni x3 0.8267 | bootstrap p 0.2690
+ per-event mean, session-clustered: +2.19 t +1.98 | week-clustered t +1.82 (30 weeks)
+ mean of weekly means +0.12 t +0.07 (30 wk) | of monthly means +0.50 t +0.24 (7 mo)
+ lag-1 autocorr of day means +0.057 | sessions > 0: 73/126 (binomial p 0.045) | Wilcoxon p 0.0612 | median day mean +1.73 | median event +1.35
+ winsorised 1/99% events: avg +0.97 t +0.70
+ first event of day  n 126 / 126 | avg +1.50 | per-ev +1.50 | w/o best +0.76 | w/o top2 +0.15 | share 50% | day t +0.60
+ later events        n 284 / 104 | avg +1.52 | per-ev +2.49 | w/o best +2.13 | w/o top2 +1.80 | share 17% | day t +1.28
+ sessions with 1 event: 22 avg -5.83 t -0.93 | with 2+: 104 avg +2.32 t +1.91
+   part: stocks' own carry                        n 410 / 126 | avg +0.69 | per-ev +2.68 | w/o best +1.78 | w/o top2 +0.98 | share 35% | day t +0.23
+   part: minus b_T x trigger (give-back credit)   n 410 / 126 | avg +0.60 | per-ev +0.04 | w/o best -0.87 | w/o top2 -1.52 | share 2398% | day t +0.34
+   part: minus b_S x SPY                          n 410 / 126 | avg -0.39 | per-ev -0.53 | w/o best -0.98 | w/o top2 -1.19 | share n/a | day t -0.53
+   mean b_T 1.02, mean b_S 1.27
+ 60-session beta H   n 410 / 126 | avg +1.19 | per-ev +2.60 | w/o best +2.31 | w/o top2 +2.04 | share 12% | day t +0.80
+ up                  n 220 / 102 | avg +1.19 | per-ev +1.71 | w/o best +1.37 | w/o top2 +1.01 | share 23% | day t +0.59
+ down                n 190 / 95 | avg +2.91 | per-ev +2.74 | w/o best +2.25 | w/o top2 +1.86 | share 18% | day t +1.45
+ tier 2y             n 262 / 77 | avg +2.38 | per-ev +2.84 | w/o best +2.43 | w/o top2 +2.08 | share 17% | day t +1.36
+ tier live           n 148 / 49 | avg -1.44 | per-ev +1.03 | w/o best +0.08 | w/o top2 -0.38 | share 93% | day t -0.54
+ tier difference (2y - live) +3.82 bp, Welch t +1.20, two-sided p 0.235
+ by month (n, sessions, per-event, day avg, sum):
+   2026-06 91/19 +2.0 -1.0 +179 | 2026-07 44/18 +9.3 +8.4 +411 | 2026-08 59/17 +1.8 -0.2 +107 | 2026-09 64/21 +0.8 +2.7 +51 | 2026-10 45/18 +1.0 +1.1 +47 | 2026-11 73/19 +2.7 +2.6 +195 | 2026-12 34/14 -2.7 -10.0 -92
+   months per-event > 0: 6/7
+   leave-one-month-out: lowest day t -0.22 (avg -0.35) when 2026-07 is dropped
+ summed drift +897 bp-events; top 5 days [('2026-11-05', 141.6), ('2026-08-20', 123.5), ('2026-06-04', 107.4), ('2026-06-05', 101.1), ('2026-07-31', 92.8)] = 63%; worst 3 [('2026-06-29', -76.5), ('2026-09-15', -77.0), ('2026-08-19', -135.7)]
+   w/o top 3 days: per-event +1.35, avg +0.47, day t +0.31
+   w/o top 5 days: per-event +0.88, avg +0.01, day t +0.01
+ name share of summed row drift: BMNR 46%, COIN 25%, SBET 13%, ETHU 11%, HOOD 5%
+ leave-one-name-out day t: min +0.19 (drop BMNR, avg +0.28), max +0.91 (drop HOOD)
+
+===== HOLDOUT c7: IBIT_1m_K4 STK h5
+ registered row      n 223 / 103 | avg +6.31 | per-ev +4.46 | w/o best +3.93 | w/o top2 +3.43 | share 13% | day t +2.27
+ one-sided p (t, df=102) 0.0125 | Bonferroni x3 0.0376 | bootstrap p 0.0116
+ per-event mean, session-clustered: +4.46 t +2.02 | week-clustered t +1.93 (30 weeks)
+ mean of weekly means +5.35 t +1.77 (30 wk) | of monthly means +6.29 t +1.82 (7 mo)
+ lag-1 autocorr of day means +0.014 | sessions > 0: 63/103 (binomial p 0.015) | Wilcoxon p 0.0158 | median day mean +4.17 | median event +3.89
+ winsorised 1/99% events: avg +6.42 t +2.33
+ first event of day  n 103 / 103 | avg +1.45 | per-ev +1.45 | w/o best +0.59 | w/o top2 -0.17 | share 60% | day t +0.36
+ later events        n 120 / 59 | avg +8.98 | per-ev +7.05 | w/o best +5.96 | w/o top2 +5.28 | share 17% | day t +3.09
+ sessions with 1 event: 44 avg +8.25 t +1.52 | with 2+: 59 avg +4.87 t +1.80
+   part: stocks' own carry                        n 223 / 103 | avg +2.89 | per-ev +1.14 | w/o best +0.29 | w/o top2 -0.48 | share 75% | day t +0.64
+   part: minus b_T x trigger (give-back credit)   n 223 / 103 | avg +3.26 | per-ev +2.28 | w/o best +1.55 | w/o top2 +1.25 | share 35% | day t +1.88
+   part: minus b_S x SPY                          n 223 / 103 | avg +0.17 | per-ev +1.04 | w/o best +0.56 | w/o top2 +0.12 | share 47% | day t +0.09
+   mean b_T 0.86, mean b_S 2.30
+ 60-session beta H   n 223 / 103 | avg +7.25 | per-ev +5.20 | w/o best +4.60 | w/o top2 +4.17 | share 12% | day t +2.51
+ up                  n 134 / 80 | avg +3.74 | per-ev +3.14 | w/o best +2.38 | w/o top2 +1.67 | share 27% | day t +1.10
+ down                n 89 / 63 | avg +9.53 | per-ev +6.46 | w/o best +5.57 | w/o top2 +4.76 | share 15% | day t +2.53
+ tier 2y             n 128 / 62 | avg +9.26 | per-ev +7.30 | w/o best +6.41 | w/o top2 +5.74 | share 14% | day t +2.72
+ tier live           n 95 / 41 | avg +1.86 | per-ev +0.64 | w/o best -0.71 | w/o top2 -1.89 | share 206% | day t +0.40
+ tier difference (2y - live) +7.40 bp, Welch t +1.28, two-sided p 0.204
+ by month (n, sessions, per-event, day avg, sum):
+   2026-06 48/17 +5.0 +5.8 +242 | 2026-07 16/13 +22.8 +25.3 +364 | 2026-08 34/15 +2.6 +1.4 +89 | 2026-09 29/16 +8.6 +8.6 +250 | 2026-10 23/12 +0.3 -2.7 +6 | 2026-11 41/18 +1.3 +4.8 +53 | 2026-12 32/12 -0.3 +0.9 -10
+   months per-event > 0: 6/7
+   leave-one-month-out: lowest day t +1.23 (avg +3.57) when 2026-07 is dropped
+ summed drift +995 bp-events; top 5 days [('2026-09-16', 126.4), ('2026-11-20', 124.6), ('2026-06-04', 113.4), ('2026-11-04', 104.0), ('2026-08-20', 99.2)] = 57%; worst 3 [('2026-11-10', -101.1), ('2026-11-13', -102.8), ('2026-11-05', -114.4)]
+   w/o top 3 days: per-event +2.97, avg +5.33, day t +1.92
+   w/o top 5 days: per-event +2.07, avg +4.66, day t +1.67
+ name share of summed row drift: MARA 14%, BMNR 9%, COIN 8%, CRCL 7%, IREN 7%, WULF 6%, GLXY 6%, HUT 6%, RIOT 6%, FIGR 6%, CLSK 4%, MSTR 4%, BTDR 4%, CIFR 4%, SBET 3%, CORZ 3%, HOOD 2%
+ leave-one-name-out day t: min +2.16 (drop MARA, avg +6.01), max +2.36 (drop CIFR)
