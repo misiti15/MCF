@@ -10540,4 +10540,820 @@ strategies:
         max_overlap: 0.169
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3000
+  GEN-261229-01-Flow3ge1-SMA20dlem0p59-LAM-QQQgt0p6-holdtr-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing A; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-01-flow3-hi-lam-long.py
+    context:
+    - qqq_fo
+    min_adv: 150000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: LAM
+        geom: holdtr
+        min_adv: 150000000.0
+        conds:
+        - - flow3
+          - '>='
+          - 1.0
+        - - qqq_fo
+          - '>'
+          - 0.6
+        - - sma20_dist_pct
+          - <=
+          - -0.59
+      key: 6783ec00ba3e884e
+      screen:
+        train:
+          n: 401
+          exp_r: 0.0563
+          t: 0.68
+          win: 0.519
+          days: 48
+        valid:
+          n: 1008
+          exp_r: 0.051
+          t: 0.66
+          win: 0.504
+          days: 69
+        all:
+          n: 1409
+          exp_r: 0.0526
+          t: 0.87
+          win: 0.508
+          days: 117
+        per_day: 3.024
+        per_day_valid: 4.345
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.0677
+        exp_down: 0.0235
+        exp_flat: 0.0373
+        excess_train: 0.1337
+        excess_valid: 0.0491
+        tier1: true
+        score: 1.41
+        max_overlap: 0.5
+        overlap_with: LD3-st2-idxturn-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261229-02-Ret5mge0p32-BuyPresslem0p25-PDLdistlem0p59-AM-BRvwgt0p7-t05s1-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing B; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-02-ret5m-hi-am-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: AM
+        geom: t05s1
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.7
+        - - buyPressure
+          - <=
+          - -0.25
+        - - dist_pdl_atr
+          - <=
+          - -0.59
+        - - ret1
+          - '>='
+          - 0.32
+      key: 407df6d8a88ddf93
+      screen:
+        train:
+          n: 304
+          exp_r: 0.0567
+          t: 0.96
+          win: 0.743
+          days: 60
+        valid:
+          n: 271
+          exp_r: 0.0655
+          t: 1.02
+          win: 0.742
+          days: 51
+        all:
+          n: 575
+          exp_r: 0.0608
+          t: 1.42
+          win: 0.743
+          days: 111
+        per_day: 1.234
+        per_day_valid: 1.168
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1055
+        exp_down: -0.2142
+        exp_flat: 0.0395
+        excess_train: -0.0172
+        excess_valid: 0.131
+        tier1: true
+        score: 0.96
+        max_overlap: 0.464
+        overlap_with: GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long
+        n_tried_in_run: 3000
+  GEN-261229-03-RSIslopelem14-UpWickge0p44-Compress6le0p11-AM-SPYgt0p25-holdtr-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing A; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-03-rsislope-lo-am-long.py
+    context:
+    - spy_fo
+    min_adv: 50000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: AM
+        geom: holdtr
+        min_adv: 50000000.0
+        conds:
+        - - compress6_atr
+          - <=
+          - 0.11
+        - - rsiSlope
+          - <=
+          - -14.0
+        - - spy_fo
+          - '>'
+          - 0.25
+        - - upper_wick
+          - '>='
+          - 0.44
+      key: f4c44e7ef6545a62
+      screen:
+        train:
+          n: 546
+          exp_r: 0.0715
+          t: 0.52
+          win: 0.57
+          days: 56
+        valid:
+          n: 299
+          exp_r: 0.063
+          t: 0.98
+          win: 0.538
+          days: 54
+        all:
+          n: 845
+          exp_r: 0.0685
+          t: 0.74
+          win: 0.559
+          days: 110
+        per_day: 1.813
+        per_day_valid: 1.289
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2527
+        exp_down: -0.4997
+        exp_flat: -0.1602
+        excess_train: 0.1093
+        excess_valid: 0.0813
+        tier1: true
+        score: 0.77
+        max_overlap: 0.216
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261229-04-Ret15mlem0p19-MACDhge0p043-DayPosge0p84-LUNCH-SPYgt0p25-hold-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing A; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-04-ret15m-lo-lunch-long.py
+    context:
+    - spy_fo
+    min_adv: 50000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: LUNCH
+        geom: hold
+        min_adv: 50000000.0
+        conds:
+        - - day_pos
+          - '>='
+          - 0.84
+        - - macd_hist
+          - '>='
+          - 0.043
+        - - ret3
+          - <=
+          - -0.19
+        - - spy_fo
+          - '>'
+          - 0.25
+      key: 3998ecbc6919a74c
+      screen:
+        train:
+          n: 4177
+          exp_r: 0.077
+          t: 0.51
+          win: 0.483
+          days: 109
+        valid:
+          n: 5863
+          exp_r: 0.0462
+          t: 0.49
+          win: 0.478
+          days: 111
+        all:
+          n: 10040
+          exp_r: 0.059
+          t: 0.7
+          win: 0.48
+          days: 220
+        per_day: 21.545
+        per_day_valid: 25.272
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1959
+        exp_down: -0.7668
+        exp_flat: -0.289
+        excess_train: 0.0159
+        excess_valid: 0.0761
+        tier1: true
+        score: 0.74
+        max_overlap: 0.507
+        overlap_with: NM-RWN4-ns2-spyup05-notfri-short
+        n_tried_in_run: 3000
+  GEN-261229-05-RSIslopelem9-EMAdChgge0p094-ATRdge6p1-MID-SPYgt0p5-hold-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing G; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-05-rsislope-lo-mid-long.py
+    context:
+    - spy_fo
+    min_adv: 150000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: MID
+        geom: hold
+        min_adv: 150000000.0
+        conds:
+        - - atr_d_pct
+          - '>='
+          - 6.1
+        - - emaDiff_chg3
+          - '>='
+          - 0.094
+        - - rsiSlope
+          - <=
+          - -9.0
+        - - spy_fo
+          - '>'
+          - 0.5
+      key: c4e5527c95aa427d
+      screen:
+        train:
+          n: 617
+          exp_r: 0.8357
+          t: 1.13
+          win: 0.549
+          days: 51
+        valid:
+          n: 895
+          exp_r: 0.0643
+          t: 0.48
+          win: 0.473
+          days: 56
+        all:
+          n: 1512
+          exp_r: 0.3791
+          t: 1.15
+          win: 0.504
+          days: 107
+        per_day: 3.245
+        per_day_valid: 3.858
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.558
+        exp_down: -0.4337
+        exp_flat: -0.3994
+        excess_train: 0.0168
+        excess_valid: 0.1244
+        tier1: true
+        score: 0.73
+        max_overlap: 0.469
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261229-06-MACDhge0p12-ORBfailUp-LUNCH-QQQgt0p6-t1s1-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing G; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-06-macdh-hi-lunch-long.py
+    context:
+    - qqq_fo
+    min_adv: 95000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: LUNCH
+        geom: t1s1
+        min_adv: 95000000.0
+        conds:
+        - - macd_hist
+          - '>='
+          - 0.12
+        - - orb_fail_up
+          - ==
+          - 1.0
+        - - qqq_fo
+          - '>'
+          - 0.6
+      key: 92627990f2db7d0a
+      screen:
+        train:
+          n: 1578
+          exp_r: 0.1418
+          t: 1.21
+          win: 0.605
+          days: 71
+        valid:
+          n: 1852
+          exp_r: 0.0582
+          t: 1.07
+          win: 0.54
+          days: 84
+        all:
+          n: 3430
+          exp_r: 0.0967
+          t: 1.52
+          win: 0.57
+          days: 155
+        per_day: 7.361
+        per_day_valid: 7.983
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2212
+        exp_down: -0.553
+        exp_flat: -0.0816
+        excess_train: 0.0657
+        excess_valid: 0.0782
+        tier1: true
+        score: 1.32
+        max_overlap: 0.486
+        overlap_with: GEN-261228-04-ORBfailUp-MACDhge0p043-MID-BRvwgt0p7-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261229-07-UpWickge0p33-SMA20slopelem0p15-DayPosle0p042-AM-SPYgt0p5-hold-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing C; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-07-upwick-hi-am-long.py
+    context:
+    - spy_fo
+    min_adv: 50000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: AM
+        geom: hold
+        min_adv: 50000000.0
+        conds:
+        - - day_pos
+          - <=
+          - 0.042
+        - - sma20_slope_pct
+          - <=
+          - -0.15
+        - - spy_fo
+          - '>'
+          - 0.5
+        - - upper_wick
+          - '>='
+          - 0.33
+      key: 05c58132c3e05c0f
+      screen:
+        train:
+          n: 512
+          exp_r: 0.4378
+          t: 0.76
+          win: 0.4
+          days: 31
+        valid:
+          n: 630
+          exp_r: 0.0704
+          t: 0.44
+          win: 0.438
+          days: 36
+        all:
+          n: 1142
+          exp_r: 0.2351
+          t: 0.83
+          win: 0.421
+          days: 67
+        per_day: 2.451
+        per_day_valid: 2.716
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2361
+        exp_down: 0.6509
+        exp_flat: 0.1687
+        excess_train: -0.1508
+        excess_valid: 0.1023
+        tier1: true
+        score: 0.94
+        max_overlap: 0.389
+        overlap_with: GEN-261227-03-NewLOD-AM-SPYgt0p5-hold-long
+        n_tried_in_run: 3000
+  GEN-261229-08-RangeExpge1p1-DayRngVsPrevle0p52-FromPCATRlem0p68-MID-BRvwgt0p5-hold-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing G; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-08-rangeexp-hi-mid-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: MID
+        geom: hold
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.5
+        - - day_vs_prev_range
+          - <=
+          - 0.52
+        - - from_pc_atr
+          - <=
+          - -0.68
+        - - range_exp
+          - '>='
+          - 1.1
+      key: fd728025f326ab13
+      screen:
+        train:
+          n: 817
+          exp_r: 0.0801
+          t: 0.48
+          win: 0.41
+          days: 150
+        valid:
+          n: 1209
+          exp_r: 0.0992
+          t: 0.93
+          win: 0.476
+          days: 164
+        all:
+          n: 2026
+          exp_r: 0.0915
+          t: 0.99
+          win: 0.45
+          days: 314
+        per_day: 4.348
+        per_day_valid: 5.211
+        per_day_median60: 3.5
+        expected_live_per_day: 3.85
+        exp_up: 0.3455
+        exp_down: -0.2234
+        exp_flat: -0.0598
+        excess_train: 0.0346
+        excess_valid: 0.102
+        tier1: true
+        score: 0.73
+        max_overlap: 0.523
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261229-09-Ret15mATRlem0p069-BarsSinceHODge34-Eff6le0p069-MID-BRvwlt0p5-t1s05-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing A; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-09-ret15matr-lo-mid-long.py
+    context:
+    - breadth
+    min_adv: 50000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: MID
+        geom: t1s05
+        min_adv: 50000000.0
+        conds:
+        - - bars_since_hod
+          - '>='
+          - 34.0
+        - - breadth
+          - <
+          - 0.5
+        - - eff6
+          - <=
+          - 0.069
+        - - ret3_atr
+          - <=
+          - -0.069
+      key: 12484d54647720fc
+      screen:
+        train:
+          n: 289
+          exp_r: 0.0533
+          t: 0.61
+          win: 0.467
+          days: 84
+        valid:
+          n: 242
+          exp_r: 0.0371
+          t: 0.44
+          win: 0.438
+          days: 79
+        all:
+          n: 531
+          exp_r: 0.0459
+          t: 0.75
+          win: 0.454
+          days: 163
+        per_day: 1.139
+        per_day_valid: 1.043
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.3346
+        exp_down: -0.2018
+        exp_flat: 0.1067
+        excess_train: 0.0734
+        excess_valid: 0.068
+        tier1: true
+        score: 0.69
+        max_overlap: 0.099
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261229-10-Ret15mge0p19-BarsSinceHODge34-MID-BRvwgt0p5-t1s1-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing G; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-10-ret15m-hi-mid-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: MID
+        geom: t1s1
+        min_adv: 150000000.0
+        conds:
+        - - bars_since_hod
+          - '>='
+          - 34.0
+        - - breadth
+          - '>'
+          - 0.5
+        - - ret3
+          - '>='
+          - 0.19
+      key: a63299a5b97cba65
+      screen:
+        train:
+          n: 1051
+          exp_r: 0.0231
+          t: 0.37
+          win: 0.531
+          days: 136
+        valid:
+          n: 1548
+          exp_r: 0.0236
+          t: 0.38
+          win: 0.525
+          days: 138
+        all:
+          n: 2599
+          exp_r: 0.0234
+          t: 0.53
+          win: 0.527
+          days: 274
+        per_day: 5.577
+        per_day_valid: 6.672
+        per_day_median60: 4.0
+        expected_live_per_day: 4.4
+        exp_up: 0.1213
+        exp_down: -0.4269
+        exp_flat: -0.0534
+        excess_train: 0.0424
+        excess_valid: 0.0578
+        tier1: true
+        score: 0.62
+        max_overlap: 0.196
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261229-11-ORBfailUp-SMA50dge1p7-PM-QQQgt0p3-hold-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing E; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-11-orbfailup-pm-long.py
+    context:
+    - qqq_fo
+    min_adv: 20000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: PM
+        geom: hold
+        min_adv: 20000000.0
+        conds:
+        - - orb_fail_up
+          - ==
+          - 1.0
+        - - qqq_fo
+          - '>'
+          - 0.3
+        - - sma50_dist_pct
+          - '>='
+          - 1.7
+      key: 5ddf448f24ece758
+      screen:
+        train:
+          n: 551
+          exp_r: 0.3077
+          t: 0.89
+          win: 0.523
+          days: 87
+        valid:
+          n: 567
+          exp_r: 0.0406
+          t: 0.43
+          win: 0.446
+          days: 95
+        all:
+          n: 1118
+          exp_r: 0.1722
+          t: 0.95
+          win: 0.484
+          days: 182
+        per_day: 2.399
+        per_day_valid: 2.444
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.3464
+        exp_down: -0.007
+        exp_flat: -0.2529
+        excess_train: 0.0822
+        excess_valid: 0.1195
+        tier1: true
+        score: 0.68
+        max_overlap: 0.471
+        overlap_with: GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261229-12-ORBfailUp-Ret15mlem0p35-Compress6le0p091-LAM-QQQup-t1s1-long:
+    enabled: false   # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30) pick placed directly in Testing A; listed here switched off, as GEN-GRAD
+    type: lab
+    module: research/generator/modules/GEN-261229-12-orbfailup-lam-long.py
+    context:
+    - qqq_fo
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: LAM
+        geom: t1s1
+        min_adv: 95000000.0
+        conds:
+        - - compress6_atr
+          - <=
+          - 0.091
+        - - orb_fail_up
+          - ==
+          - 1.0
+        - - qqq_fo
+          - '>'
+          - 0.0
+        - - ret3
+          - <=
+          - -0.35
+      key: 053ad643e9422afc
+      screen:
+        train:
+          n: 275
+          exp_r: 0.1249
+          t: 1.64
+          win: 0.567
+          days: 68
+        valid:
+          n: 236
+          exp_r: 0.0145
+          t: 0.18
+          win: 0.508
+          days: 88
+        all:
+          n: 511
+          exp_r: 0.0739
+          t: 1.31
+          win: 0.54
+          days: 156
+        per_day: 1.097
+        per_day_valid: 1.017
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2351
+        exp_down: -0.2821
+        exp_flat: -0.071
+        excess_train: 0.1283
+        excess_valid: 0.0634
+        tier1: true
+        score: 0.43
+        max_overlap: 0.258
+        overlap_with: GEN-261021-06-ORBfailUp-Gapge1p2-MID-BRopgt0p5-hold-long
+        n_tried_in_run: 3000
 shadow_setups: []
