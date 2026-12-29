@@ -48,4 +48,36 @@ Control per variant (read-out only): the same rule without the prior-day conditi
 
 ## Results
 
-(filled in after scoring)
+Scored 2026-12-29 after the close, once, exactly as pre-registered (prereg commit d2aeda8bf6). Engine: 2-year screen (Setup Generator quick screen, costs in, locked block never read). 12 configurations scored: 6 variants + 6 controls. Not live numbers; no rule or config change falls inside the screen window (history to 2026-12).
+
+**Result: 0 of 6 variants are tier 1. Nothing admitted; both ideas go to the backlog as screened-failed (parked).** Best-day share is not shown because every total is negative.
+
+### Idea 1 — Midday flow day-hold, long SPY / QQQ
+
+| Variant | Train n / avg R (day t) | Valid n / avg R (day t) | All | Trades/day | Up / down / flat days | Avg R w/o best day | Tier 1 |
+|---|---|---|---|---|---|---|---|
+| M1 | 142 / -0.229 (t -2.57) | 121 / -0.005 (t -0.04) | 263 / -0.126 (t -1.66) | 0.564 | +0.28 / -0.73 / -0.13 | -0.155 | FAIL |
+| M2 | 110 / -0.097 (t -0.97) | 92 / -0.024 (t -0.16) | 202 / -0.064 (t -0.73) | 0.433 | +0.26 / -0.81 / -0.20 | -0.102 | FAIL |
+| M3 | 109 / -0.137 (t -1.32) | 98 / -0.157 (t -1.46) | 207 / -0.146 (t -1.96) | 0.444 | +0.17 / -0.76 / -0.12 | -0.165 | FAIL |
+| M1-ctrl(no flow) | 252 / -0.092 (t -0.97) | 235 / -0.017 (t -0.16) | 487 / -0.056 (t -0.78) | 1.045 | +0.51 / -0.59 / +0.03 | -0.076 | control |
+| M2-ctrl(no flow) | 136 / -0.105 (t -1.1) | 130 / +0.048 (t 0.35) | 266 / -0.030 (t -0.36) | 0.571 | +0.40 / -0.88 / -0.19 | -0.061 | control |
+
+(The M3 control is the same rule as the M1 control.) Read: the bar-proxy flow condition did not help. With flow the day-hold is negative on both legs for all three; without it (heavy-volume midday long) it is about zero. It is an up-day bet: +0.17 to +0.28R on up days, −0.73 to −0.81R on down days. The "flow vs up-day drift" trap the author himself found (his L0233) shows here too. True signed tape flow is untested (we have only the bar proxy).
+
+### Idea 2 — Prior-day-filtered breakout, long in-play stocks
+
+| Variant | Train n / avg R (day t) | Valid n / avg R (day t) | All | Trades/day | Up / down / flat days | Avg R w/o best day | Tier 1 |
+|---|---|---|---|---|---|---|---|
+| B1 | 2948 / -0.095 (t -1.44) | 3000 / -0.162 (t -2.76) | 5948 / -0.129 (t -2.89) | 12.764 | +0.15 / -0.74 / -0.29 | -0.137 | FAIL |
+| B2 | 2948 / -0.149 (t -3.17) | 3000 / -0.189 (t -3.84) | 5948 / -0.169 (t -4.95) | 12.764 | +0.03 / -0.56 / -0.30 | -0.178 | FAIL |
+| B3 | 1693 / -0.152 (t -2.71) | 1524 / -0.089 (t -1.13) | 3217 / -0.122 (t -2.56) | 6.903 | +0.03 / -0.65 / -0.21 | -0.142 | FAIL |
+| B1-ctrl(no pd) | 5051 / -0.132 (t -2.34) | 5409 / -0.128 (t -1.89) | 10460 / -0.130 (t -2.93) | 22.446 | +0.22 / -0.77 / -0.36 | -0.146 | control |
+| B2-ctrl(no pd) | 5051 / -0.155 (t -3.48) | 5409 / -0.181 (t -3.62) | 10460 / -0.169 (t -5.01) | 22.446 | +0.09 / -0.61 / -0.36 | -0.181 | control |
+| B3-ctrl(no pd) | 2502 / -0.191 (t -3.64) | 2363 / -0.074 (t -0.82) | 4865 / -0.134 (t -2.58) | 10.44 | +0.09 / -0.76 / -0.30 | -0.162 | control |
+
+Read: the in-play new-high breakout loses after costs with or without the prior-day condition (−0.09 to −0.19R per trade), in line with our live breakout record (`orb20_a` −0.159R). The prior-day filter is a small help in two of the three pairs (B1 train −0.095 vs −0.132; B3 train −0.152 vs −0.191) and worse in valid for B1 / B3; it does not turn the rule positive. Also an up-day bet (down days −0.56 to −0.74R).
+
+### What is salvageable (ideas only, nothing run)
+
+- Idea 1 needs a real flow input, not the 19-bar proxy: it stays tied to the untested backlog idea `sw-w5-tape-orderflow`.
+- Idea 2: the filter moved the number the right way on train; a stricter "yesterday closed strong" condition needs a prior-day close-location column the lab frame does not have yet.
