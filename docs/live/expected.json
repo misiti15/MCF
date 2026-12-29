@@ -1,7 +1,7 @@
 {
  "note": "Expected avg R per setup (owner 2026-12-20: backtests and replays considered on the leaderboard) and the MCF rank with the owner's session gates. Expected = empirical-Bayes blend: prior (shorts with a 2-year backtest: -0.096 + 0.52 x backtest avg R, max +0.05; else the side average of the other setups' live lots) nudged by the live record + half-weight Session replay (minus a 0.05R haircut), weight tau^2 / (tau^2 + 0.61^2 / days), tau 0.04 (2% at 5 days, 11% at 30). Evidence: research/composite_1219, research/factory_tier_1220, research/rank15_1220 (an ordering aid, not a verdict: no method beat 'most setups end below zero' at calling winners). Sessions = active live days; replay, shadow and backtest never count toward the gates. Rule changes inside the live window: LR8 cost basis from 11-12 (all R here on one LR8 basis), shadow mode 11-17, foot-race benching 11-19, ARENA U2 rulebook (-2R per-setup daily stop everywhere) 12-02, HALT-SCALE 12-03. Display only: C20, TOP30 / arena_priority and primary candidates are unchanged. Educational only — not financial advice.",
  "asof": "2026-12-28",
- "generated": "2026-12-28 17:37 ET",
+ "generated": "2026-12-28 23:05 ET",
  "engine": "Live (closed live lots, all accounts, LR8) + 2-year backtest prior (docs/live/bt_prior.json) + Session replay (docs/live/replay.json)",
  "method": {
   "sig": 0.61,
@@ -31,10 +31,10 @@
  "gates_note": "owner 2026-12-20: top 5 >= 18 sessions, top 10 >= 10, top 15 >= 5, 16+ any; re-evaluate ~2027-01-05",
  "counts": {
   "setups": 325,
-  "ranked": 157,
+  "ranked": 155,
   "with_backtest": 27,
-  "with_replay": 141,
-  "with_live": 143
+  "with_replay": 139,
+  "with_live": 141
  },
  "top": [
   "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
@@ -146,8 +146,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 149,
-   "rank_raw": 149,
+   "rank": 148,
+   "rank_raw": 148,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -417,9 +417,9 @@
   },
   "CWT05-flush-m075-v3-long": {
    "name": "Panic Flush Reversal (deep, 3x volume)",
-   "pool": "arena",
+   "pool": "graveyard",
    "accounts": [
-    "Testing C"
+    "Graveyard"
    ],
    "side": "long",
    "side_from": "live lots",
@@ -451,10 +451,10 @@
     "Session replay",
     "Live"
    ],
-   "rank": 154,
-   "rank_raw": 154,
-   "gate": "16+ (any)",
-   "gate_min_sessions": 0
+   "rank": null,
+   "rank_raw": null,
+   "gate": null,
+   "gate_min_sessions": null
   },
   "CWT05-flush-m075-v5-long": {
    "name": "Panic Flush Reversal (deep, 5x volume)",
@@ -492,8 +492,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 152,
-   "rank_raw": 152,
+   "rank": 151,
+   "rank_raw": 151,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2592,8 +2592,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 156,
-   "rank_raw": 156,
+   "rank": 154,
+   "rank_raw": 154,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -2787,8 +2787,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 143,
-   "rank_raw": 143,
+   "rank": 142,
+   "rank_raw": 142,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4351,8 +4351,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 151,
-   "rank_raw": 151,
+   "rank": 150,
+   "rank_raw": 150,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4392,8 +4392,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 145,
-   "rank_raw": 145,
+   "rank": 144,
+   "rank_raw": 144,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -4792,8 +4792,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 140,
-   "rank_raw": 140,
+   "rank": 139,
+   "rank_raw": 139,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -5360,8 +5360,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 147,
-   "rank_raw": 147,
+   "rank": 146,
+   "rank_raw": 146,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -5518,8 +5518,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 155,
-   "rank_raw": 155,
+   "rank": 153,
+   "rank_raw": 153,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -6611,8 +6611,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 150,
-   "rank_raw": 150,
+   "rank": 149,
+   "rank_raw": 149,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7226,8 +7226,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 142,
-   "rank_raw": 142,
+   "rank": 141,
+   "rank_raw": 141,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -7424,8 +7424,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 141,
-   "rank_raw": 141,
+   "rank": 140,
+   "rank_raw": 140,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -9006,17 +9006,15 @@
     "side average",
     "Live"
    ],
-   "rank": 148,
-   "rank_raw": 148,
+   "rank": 147,
+   "rank_raw": 147,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
   "MF1-945-flowsell-vwapup": {
    "name": "Early Sellers Above VWAP",
-   "pool": "graveyard",
-   "accounts": [
-    "Graveyard"
-   ],
+   "pool": "off",
+   "accounts": [],
    "side": "short",
    "side_from": "live lots",
    "sessions": 35,
@@ -11548,8 +11546,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 144,
-   "rank_raw": 144,
+   "rank": 143,
+   "rank_raw": 143,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -11744,10 +11742,8 @@
   },
   "ST4-emadn-long-am-t1s05-FD": {
    "name": "EMA Cross-Down Dip Buy (all day)",
-   "pool": "graveyard",
-   "accounts": [
-    "Graveyard"
-   ],
+   "pool": "off",
+   "accounts": [],
    "side": "long",
    "side_from": "live lots",
    "sessions": 36,
@@ -11867,9 +11863,9 @@
   },
   "ST7-rsi50dn-long-pm-t1s1-FD": {
    "name": "RSI Collapse Dip Buy (all day)",
-   "pool": "arena",
+   "pool": "graveyard",
    "accounts": [
-    "Testing A"
+    "Graveyard"
    ],
    "side": "long",
    "side_from": "live lots",
@@ -11901,10 +11897,10 @@
     "Session replay",
     "Live"
    ],
-   "rank": 139,
-   "rank_raw": 139,
-   "gate": "16+ (any)",
-   "gate_min_sessions": 0
+   "rank": null,
+   "rank_raw": null,
+   "gate": null,
+   "gate_min_sessions": null
   },
   "ST7-rsi50dn-long-pm-t1s1-FD-WB1": {
    "name": "RSI Collapse Dip Buy (all day) — WB1: skip when SPY up > 0.10% since 09:50",
@@ -11942,8 +11938,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 157,
-   "rank_raw": 157,
+   "rank": 155,
+   "rank_raw": 155,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -12467,8 +12463,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 146,
-   "rank_raw": 146,
+   "rank": 145,
+   "rank_raw": 145,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   },
@@ -12684,10 +12680,8 @@
   },
   "intraday_momentum": {
    "name": "Index Last-Half-Hour Momentum",
-   "pool": "graveyard",
-   "accounts": [
-    "Graveyard"
-   ],
+   "pool": "off",
+   "accounts": [],
    "side": "long",
    "side_from": "live lots",
    "sessions": 43,
@@ -12800,8 +12794,8 @@
     "Session replay",
     "Live"
    ],
-   "rank": 153,
-   "rank_raw": 153,
+   "rank": 152,
+   "rank_raw": 152,
    "gate": "16+ (any)",
    "gate_min_sessions": 0
   }
@@ -14751,7 +14745,7 @@
     "key": "failing",
     "title": "Failing",
     "rule": "At or below zero per trade. 'Failing' at 15+ sessions and 30+ trades, 'Struggling' below that (5+ sessions, 10+ trades). Worst first.",
-    "count": 58,
+    "count": 56,
     "rows": [
      {
       "setup": "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
@@ -14769,7 +14763,7 @@
       "best_share": null,
       "total_r": -14.66,
       "expected_avg_r": -0.1689,
-      "rank": 157,
+      "rank": 155,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "below zero, still short of 30 trades",
@@ -14845,7 +14839,7 @@
       "best_share": null,
       "total_r": -12.51,
       "expected_avg_r": -0.1589,
-      "rank": 156,
+      "rank": 154,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -14883,7 +14877,7 @@
       "best_share": null,
       "total_r": -12.45,
       "expected_avg_r": -0.1554,
-      "rank": 155,
+      "rank": 153,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -14906,44 +14900,6 @@
       }
      },
      {
-      "setup": "CWT05-flush-m075-v3-long",
-      "name": "Panic Flush Reversal (deep, 3x volume)",
-      "accounts": [
-       "Testing C"
-      ],
-      "pool": "arena",
-      "side": "long",
-      "sessions": 22,
-      "trades": 36,
-      "avg_r": -0.228,
-      "wo_best_r": -0.279,
-      "t_day": -0.87,
-      "best_share": null,
-      "total_r": -8.2,
-      "expected_avg_r": -0.1549,
-      "rank": 154,
-      "label": "Failing",
-      "near_retire": false,
-      "verdict": "losing over a fair sample",
-      "daytype": {
-       "up": {
-        "avg_r": 0.412,
-        "trades": 2
-       },
-       "flat": {
-        "avg_r": -0.07,
-        "trades": 22
-       },
-       "down": {
-        "avg_r": -0.624,
-        "trades": 12
-       },
-       "unknown": 0,
-       "down_day_only": false,
-       "text": "Up +0.41 (2) / Flat -0.07 (22) / Down -0.62 (12)"
-      }
-     },
-     {
       "setup": "orb20_a-WB3",
       "name": "20-Minute Opening Range Breakout — WB3: top 10 in play + price >= $20",
       "accounts": [
@@ -14959,7 +14915,7 @@
       "best_share": null,
       "total_r": -3.41,
       "expected_avg_r": -0.1527,
-      "rank": 153,
+      "rank": 152,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -14997,7 +14953,7 @@
       "best_share": null,
       "total_r": -4.02,
       "expected_avg_r": -0.1516,
-      "rank": 152,
+      "rank": 151,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -15035,7 +14991,7 @@
       "best_share": null,
       "total_r": -5.73,
       "expected_avg_r": -0.1504,
-      "rank": 150,
+      "rank": 149,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -15073,7 +15029,7 @@
       "best_share": null,
       "total_r": -4.85,
       "expected_avg_r": -0.1501,
-      "rank": 149,
+      "rank": 148,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "below zero, still short of 30 trades",
@@ -15149,7 +15105,7 @@
       "best_share": null,
       "total_r": -5.39,
       "expected_avg_r": -0.1483,
-      "rank": 144,
+      "rank": 143,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "below zero, still short of 30 trades",
@@ -15225,7 +15181,7 @@
       "best_share": null,
       "total_r": -3.55,
       "expected_avg_r": -0.1458,
-      "rank": 140,
+      "rank": 139,
       "label": "Struggling",
       "near_retire": false,
       "verdict": "losing hard, too few days to judge yet",
@@ -15245,44 +15201,6 @@
        "unknown": 0,
        "down_day_only": false,
        "text": "Up +0.18 (4) / Flat -0.61 (7) / Down –"
-      }
-     },
-     {
-      "setup": "ST7-rsi50dn-long-pm-t1s1-FD",
-      "name": "RSI Collapse Dip Buy (all day)",
-      "accounts": [
-       "Testing A"
-      ],
-      "pool": "arena",
-      "side": "long",
-      "sessions": 36,
-      "trades": 91,
-      "avg_r": -0.133,
-      "wo_best_r": -0.184,
-      "t_day": -0.96,
-      "best_share": null,
-      "total_r": -12.07,
-      "expected_avg_r": -0.1457,
-      "rank": 139,
-      "label": "Failing",
-      "near_retire": false,
-      "verdict": "losing over a fair sample",
-      "daytype": {
-       "up": {
-        "avg_r": 0.202,
-        "trades": 17
-       },
-       "flat": {
-        "avg_r": 0.021,
-        "trades": 37
-       },
-       "down": {
-        "avg_r": -0.44,
-        "trades": 37
-       },
-       "unknown": 0,
-       "down_day_only": false,
-       "text": "Up +0.20 (17) / Flat +0.02 (37) / Down -0.44 (37)"
       }
      },
      {
@@ -19233,7 +19151,7 @@
       "best_share": null,
       "total_r": -1.13,
       "expected_avg_r": -0.1459,
-      "rank": 141,
+      "rank": 140,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19309,7 +19227,7 @@
       "best_share": null,
       "total_r": -1.48,
       "expected_avg_r": -0.1465,
-      "rank": 142,
+      "rank": 141,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19347,7 +19265,7 @@
       "best_share": null,
       "total_r": -6.57,
       "expected_avg_r": -0.148,
-      "rank": 143,
+      "rank": 142,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19385,7 +19303,7 @@
       "best_share": null,
       "total_r": -7.25,
       "expected_avg_r": -0.1484,
-      "rank": 145,
+      "rank": 144,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19423,7 +19341,7 @@
       "best_share": null,
       "total_r": -4.12,
       "expected_avg_r": -0.1485,
-      "rank": 146,
+      "rank": 145,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19461,7 +19379,7 @@
       "best_share": null,
       "total_r": -5.84,
       "expected_avg_r": -0.1486,
-      "rank": 147,
+      "rank": 146,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19499,7 +19417,7 @@
       "best_share": null,
       "total_r": -2.88,
       "expected_avg_r": -0.1491,
-      "rank": 148,
+      "rank": 147,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19537,7 +19455,7 @@
       "best_share": null,
       "total_r": -11.87,
       "expected_avg_r": -0.151,
-      "rank": 151,
+      "rank": 150,
       "label": null,
       "near_retire": false,
       "verdict": "too early to tell",
@@ -19566,10 +19484,10 @@
    "proven": 6,
    "rising": 19,
    "oneday": 25,
-   "failing": 58,
+   "failing": 56,
    "early": 75,
-   "live": 183,
-   "left_out": 142
+   "live": 181,
+   "left_out": 144
   },
   "watch": [
    {
