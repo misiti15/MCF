@@ -84,6 +84,8 @@ live:
     - C5-NMW-S-short   # NEW ORIGVAR-1218 (owner request 2026-12-18; from session 2026-12-21) original-research variant, debatable / derived from NM1-cwt09-g10-vwaploss-short; appended last so existing setups keep their priority
     - GEN-261221-08-Flow3ge1-MACDhlem0p078-RSI14le28-LAM-SPYltm0p5-t1s1-short   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
     - GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
+    - GEN-261228-03-FlowShiftlem1p2-Slope6ge0p018-PM-QQQgt0p6-t1s1-long   # NEW GEN-EXTRA-1228 generator pick (from session 2026-12-29); appended last so existing setups keep their priority
+    - GEN-261228-05-EMAdChglem0p051-RSIslopege19-RVolDayle0p67-LUNCH-BRvwlt0p5-hold-long   # NEW GEN-EXTRA-1228 generator pick (from session 2026-12-29); appended last so existing setups keep their priority
 strategies:
   C5-NMW-S-short:
     # ORIGVAR-1218 (owner request 2026-12-18 "fill half the remaining seats with variants of the original research"; from session 2026-12-21).
@@ -1552,4 +1554,141 @@ strategies:
         overlap_with: GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short
         n_tried_in_run: 3000
 # PSHADOW 2026-11-22: Primary-only shadow list (config/default.yaml); this account shadows none of those.
+  GEN-261228-03-FlowShiftlem1p2-Slope6ge0p018-PM-QQQgt0p6-t1s1-long:
+    # GEN-EXTRA-1228 (extra Setup Generator batch of 5, owner ask 2026-12-28 "Run the new generator batch with the new replays and fill the empty seats", from session 2026-12-29): generator pick (tier 1, max overlap 0.383 < 0.60 with GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long), research/generator/runs/2026-12-28.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261228-03-flowshift-lo-pm-long.py
+    context:
+    - qqq_fo
+    min_adv: 50000000
+    window:
+    - 1300
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-28
+    gen:
+      date: '2026-12-28'
+      spec:
+        side: long
+        window: PM
+        geom: t1s1
+        min_adv: 50000000.0
+        conds:
+        - - flow_shift
+          - <=
+          - -1.2
+        - - qqq_fo
+          - '>'
+          - 0.6
+        - - slope6_atr
+          - '>='
+          - 0.018
+      key: 239ddd475c0a1a4e
+      screen:
+        train:
+          n: 2046
+          exp_r: 0.0368
+          t: 0.3
+          win: 0.533
+          days: 70
+        valid:
+          n: 2530
+          exp_r: 0.0304
+          t: 0.38
+          win: 0.521
+          days: 81
+        all:
+          n: 4576
+          exp_r: 0.0333
+          t: 0.47
+          win: 0.527
+          days: 151
+        per_day: 9.82
+        per_day_valid: 10.905
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1139
+        exp_down: -0.2998
+        exp_flat: -0.2235
+        excess_train: 0.0353
+        excess_valid: 0.0528
+        tier1: true
+        score: 0.55
+        max_overlap: 0.383
+        overlap_with: GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long
+        n_tried_in_run: 3000
+  GEN-261228-05-EMAdChglem0p051-RSIslopege19-RVolDayle0p67-LUNCH-BRvwlt0p5-hold-long:
+    # GEN-EXTRA-1228 (extra Setup Generator batch of 5, owner ask 2026-12-28 "Run the new generator batch with the new replays and fill the empty seats", from session 2026-12-29): generator pick (tier 1, max overlap 0.169 < 0.60 with LD2-qqq-dip015-breadthturn-tqqq-t05s1-long), research/generator/runs/2026-12-28.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261228-05-emadchg-lo-lunch-long.py
+    context:
+    - breadth
+    min_adv: 95000000
+    window:
+    - 1130
+    - 1400
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-28
+    gen:
+      date: '2026-12-28'
+      spec:
+        side: long
+        window: LUNCH
+        geom: hold
+        min_adv: 95000000.0
+        conds:
+        - - breadth
+          - <
+          - 0.5
+        - - emaDiff_chg3
+          - <=
+          - -0.051
+        - - rsiSlope
+          - '>='
+          - 19.0
+        - - rvol_day
+          - <=
+          - 0.67
+      key: 2b56b50ea534e304
+      screen:
+        train:
+          n: 179
+          exp_r: 0.0386
+          t: 0.27
+          win: 0.469
+          days: 63
+        valid:
+          n: 325
+          exp_r: 0.0813
+          t: 0.65
+          win: 0.483
+          days: 104
+        all:
+          n: 504
+          exp_r: 0.0661
+          t: 0.7
+          win: 0.478
+          days: 167
+        per_day: 1.082
+        per_day_valid: 1.401
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.4522
+        exp_down: -0.1422
+        exp_flat: 0.1032
+        excess_train: 0.0355
+        excess_valid: 0.1428
+        tier1: true
+        score: 0.52
+        max_overlap: 0.169
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
 shadow_setups: []
