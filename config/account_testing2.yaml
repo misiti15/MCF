@@ -80,6 +80,8 @@ live:
     - GEN-261227-01-MACDhge0p078-Slope6lem0p018-OPEN-BRvwlt0p4-hold-long   # NEW GEN-WEEKLY-1227 generator pick (from session 2026-12-28); appended last so existing setups keep their priority
     - GEN-261227-03-NewLOD-AM-SPYgt0p5-hold-long   # NEW GEN-WEEKLY-1227 generator pick (from session 2026-12-28); appended last so existing setups keep their priority
     - GEN-261227-05-EMAdChgge0p028-Ret15mATRlem0p04-PM-BRvwgt0p7-hold-long   # NEW GEN-WEEKLY-1227 generator pick (from session 2026-12-28); appended last so existing setups keep their priority
+    - GEN-261228-02-RSI7le20-SMA20slopege0p29-LATE-QQQdn-hold-long   # NEW GEN-EXTRA-1228 generator pick (from session 2026-12-29); appended last so existing setups keep their priority
+    - GEN-261228-04-ORBfailUp-MACDhge0p043-MID-BRvwgt0p7-holdtr-long   # NEW GEN-EXTRA-1228 generator pick (from session 2026-12-29); appended last so existing setups keep their priority
 # REPS2-LANE (owner yes 2026-11-18, research/reps2/NOTES.md section 3): the low-rep fast lane's rare-trigger setups
 # (< 0.5 signals/session where they live) run SHADOW-ONLY in Testing A (full universe since 11-12): no orders, slots,
 # latch or halt, never counted as live reps or toward On Deck / Primary minimums (SRCV1 weight 0). The list is
@@ -2355,4 +2357,138 @@ strategies:
         max_overlap: 0.462
         overlap_with: GEN-261023-02-Ret15mATRlem0p068-EMAdChgge0p028-ATRdge6-PM-BRopgt0p65-hold-long
         n_tried_in_run: 3110
+  GEN-261228-02-RSI7le20-SMA20slopege0p29-LATE-QQQdn-hold-long:
+    # GEN-EXTRA-1228 (extra Setup Generator batch of 5, owner ask 2026-12-28 "Run the new generator batch with the new replays and fill the empty seats", from session 2026-12-29): generator pick (tier 1, max overlap 0.316 < 0.60 with GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short), research/generator/runs/2026-12-28.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261228-02-rsi7-lo-late-long.py
+    context:
+    - qqq_fo
+    min_adv: 95000000
+    window:
+    - 1400
+    - 1500
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-28
+    gen:
+      date: '2026-12-28'
+      spec:
+        side: long
+        window: LATE
+        geom: hold
+        min_adv: 95000000.0
+        conds:
+        - - qqq_fo
+          - <
+          - 0.0
+        - - rsi7
+          - <=
+          - 20.0
+        - - sma20_slope_pct
+          - '>='
+          - 0.29
+      key: db0c488e34574c2a
+      screen:
+        train:
+          n: 426
+          exp_r: 0.0422
+          t: 0.34
+          win: 0.453
+          days: 92
+        valid:
+          n: 800
+          exp_r: 0.0217
+          t: 0.36
+          win: 0.496
+          days: 117
+        all:
+          n: 1226
+          exp_r: 0.0288
+          t: 0.5
+          win: 0.481
+          days: 209
+        per_day: 2.631
+        per_day_valid: 3.448
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1093
+        exp_down: -0.0556
+        exp_flat: 0.1202
+        excess_train: 0.2185
+        excess_valid: 0.1492
+        tier1: true
+        score: 0.59
+        max_overlap: 0.316
+        overlap_with: GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short
+        n_tried_in_run: 3000
+  GEN-261228-04-ORBfailUp-MACDhge0p043-MID-BRvwgt0p7-holdtr-long:
+    # GEN-EXTRA-1228 (extra Setup Generator batch of 5, owner ask 2026-12-28 "Run the new generator batch with the new replays and fill the empty seats", from session 2026-12-29): generator pick (tier 1, max overlap 0.535 < 0.60 with LD8-spy-dip030-breadthturn-spxl-holdtr-long), research/generator/runs/2026-12-28.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261228-04-orbfailup-mid-long.py
+    context:
+    - breadth
+    min_adv: 95000000
+    window:
+    - 1100
+    - 1300
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-28
+    gen:
+      date: '2026-12-28'
+      spec:
+        side: long
+        window: MID
+        geom: holdtr
+        min_adv: 95000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.7
+        - - macd_hist
+          - '>='
+          - 0.043
+        - - orb_fail_up
+          - ==
+          - 1.0
+      key: aa7dee5b0cf9d593
+      screen:
+        train:
+          n: 5694
+          exp_r: 0.0737
+          t: 0.7
+          win: 0.525
+          days: 98
+        valid:
+          n: 4375
+          exp_r: 0.0409
+          t: 0.28
+          win: 0.474
+          days: 76
+        all:
+          n: 10069
+          exp_r: 0.0594
+          t: 0.68
+          win: 0.503
+          days: 174
+        per_day: 21.607
+        per_day_valid: 18.858
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2805
+        exp_down: -0.6951
+        exp_flat: -0.376
+        excess_train: 0.0622
+        excess_valid: 0.0701
+        tier1: true
+        score: 0.53
+        max_overlap: 0.535
+        overlap_with: LD8-spy-dip030-breadthturn-spxl-holdtr-long
+        n_tried_in_run: 3000
 shadow_setups: []

@@ -76,6 +76,7 @@ live:
     - GEN-261205-05-Ret15mATRge0p16-BarsSinceLODge36-LUNCH-BRoplt0p35-hold-short   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
     - GEN-261205-11-VWAPxDn-Gaplem0p61-FromOpenATRge0p78-PM-SPYgt0p25-hold-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
     - GEN-261205-06-FlowShiftlem0p41-SMA20dlem0p94-ORHdistgem0p018-MID-BRopgt0p5-t05s1-long   # NEW GEN-BATCH-10 (owner 2026-12-14, one-time; from session 2026-12-15) generator pick (GENX-FILL style, research/generator/genx_1205); appended last so existing setups keep their priority
+    - GEN-261228-01-BullDiv-Gaplem1p2-OPEN-BRopgt0p65-hold-long   # NEW GEN-EXTRA-1228 generator pick (from session 2026-12-29); appended last so existing setups keep their priority
 strategies:
   RW6-ns2-up3-short-FD-WB2:
     # WBDEPLOY-1216 (Workbench round WB-TOP25-1216, owner request 2026-12-16; from session 2026-12-17): Workbench copy of RW6-ns2-up3-short-FD (Testing C (livelab)); one change: new layer: day range so far <= 1.2 daily ATR.
@@ -1545,5 +1546,72 @@ strategies:
         score: 0.41
         max_overlap: 0.447
         overlap_with: CWT13-vwapstretch-z05-long
+        n_tried_in_run: 3000
+  GEN-261228-01-BullDiv-Gaplem1p2-OPEN-BRopgt0p65-hold-long:
+    # GEN-EXTRA-1228 (extra Setup Generator batch of 5, owner ask 2026-12-28 "Run the new generator batch with the new replays and fill the empty seats", from session 2026-12-29): generator pick (tier 1, max overlap 0.33 < 0.60 with LD2-qqq-dip015-breadthturn-tqqq-t05s1-long), research/generator/runs/2026-12-28.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261228-01-bulldiv-open-long.py
+    context:
+    - breadth_open
+    min_adv: 20000000
+    window:
+    - 950
+    - 1030
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-28
+    gen:
+      date: '2026-12-28'
+      spec:
+        side: long
+        window: OPEN
+        geom: hold
+        min_adv: 20000000.0
+        conds:
+        - - breadth_open
+          - '>'
+          - 0.65
+        - - bull_div
+          - ==
+          - 1.0
+        - - gap
+          - <=
+          - -1.2
+      key: 74c67de00eb962fa
+      screen:
+        train:
+          n: 555
+          exp_r: 0.4069
+          t: 1.12
+          win: 0.405
+          days: 73
+        valid:
+          n: 869
+          exp_r: 0.1058
+          t: 0.67
+          win: 0.435
+          days: 60
+        all:
+          n: 1424
+          exp_r: 0.2231
+          t: 1.24
+          win: 0.423
+          days: 133
+        per_day: 3.056
+        per_day_valid: 3.746
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.3626
+        exp_down: -0.3097
+        exp_flat: -0.3341
+        excess_train: 0.051
+        excess_valid: 0.1321
+        tier1: true
+        score: 0.92
+        max_overlap: 0.33
+        overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3000
 shadow_setups: []

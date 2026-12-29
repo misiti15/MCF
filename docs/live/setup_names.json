@@ -2675,5 +2675,65 @@
    "per_day": 17.601,
    "expected_live_per_day": 0.0
   }
+ },
+ "GEN-261228-01-BullDiv-Gaplem1p2-OPEN-BRopgt0p65-hold-long": {
+  "name": "Generated: BullDiv OPEN long (BRopgt0p65, hold)",
+  "side": "long",
+  "what": "Buy on the first 5-minute bar closing 09:50-10:30 ET where the share of stocks above their open is above 0.65; 20-bar low with RSI above its low (frame column) = 1; open vs prior close % (frame column) <= -1.2 (stocks with 20-day average dollar volume >= $20M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-28",
+  "screen": {
+   "train_exp_r": 0.4069,
+   "valid_exp_r": 0.1058,
+   "per_day": 3.056,
+   "expected_live_per_day": 0.0
+  }
+ },
+ "GEN-261228-02-RSI7le20-SMA20slopege0p29-LATE-QQQdn-hold-long": {
+  "name": "Generated: RSI7le20 LATE long (QQQdn, hold)",
+  "side": "long",
+  "what": "Buy on the first 5-minute bar closing 14:00-15:00 ET where QQQ's move since its open (%) is below 0; RSI(7) on in-day 5-min closes <= 20; SMA20 slope over 5 bars % (frame column) >= 0.29 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-28",
+  "screen": {
+   "train_exp_r": 0.0422,
+   "valid_exp_r": 0.0217,
+   "per_day": 2.631,
+   "expected_live_per_day": 0.0
+  }
+ },
+ "GEN-261228-03-FlowShiftlem1p2-Slope6ge0p018-PM-QQQgt0p6-t1s1-long": {
+  "name": "Generated: FlowShiftlem1p2 PM long (QQQgt0p6, t1s1)",
+  "side": "long",
+  "what": "Buy on the first 5-minute bar closing 13:00-15:00 ET where QQQ's move since its open (%) is above 0.6; flow3 - flow9prev <= -1.2; least-squares slope of the last 6 closes per bar, in daily ATRs >= 0.018 (stocks with 20-day average dollar volume >= $50M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-28",
+  "screen": {
+   "train_exp_r": 0.0368,
+   "valid_exp_r": 0.0304,
+   "per_day": 9.82,
+   "expected_live_per_day": 0.0
+  }
+ },
+ "GEN-261228-04-ORBfailUp-MACDhge0p043-MID-BRvwgt0p7-holdtr-long": {
+  "name": "Generated: ORBfailUp, MACDhge0p043 MID long (BRvwgt0p7, holdtr)",
+  "side": "long",
+  "what": "Buy on the first 5-minute bar closing 11:00-13:00 ET where the share of stocks above their VWAP is above 0.7; closed above the OR high earlier today, now back below = 1; macdPct minus its in-day EMA9 (histogram) >= 0.043 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-28",
+  "screen": {
+   "train_exp_r": 0.0737,
+   "valid_exp_r": 0.0409,
+   "per_day": 21.607,
+   "expected_live_per_day": 0.0
+  }
+ },
+ "GEN-261228-05-EMAdChglem0p051-RSIslopege19-RVolDayle0p67-LUNCH-BRvwlt0p5-hold-long": {
+  "name": "Generated: EMAdChglem0p051, RSIslopege19 LUNCH long (BRvwlt0p5, hold)",
+  "side": "long",
+  "what": "Buy on the first 5-minute bar closing 11:30-14:00 ET where the share of stocks above their VWAP is below 0.5; emaDiff change over 3 bars <= -0.051; RSI(14) change over 3 bars (frame column) >= 19; mean volumeRatio since 09:50 (rvol proxy) <= 0.67 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+  "generated": "2026-12-28",
+  "screen": {
+   "train_exp_r": 0.0386,
+   "valid_exp_r": 0.0813,
+   "per_day": 1.082,
+   "expected_live_per_day": 0.0
+  }
  }
 }
