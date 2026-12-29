@@ -89,6 +89,7 @@ live:
     - GEN-261220-01-Flow3ge0p56-EMAdifflem0p46-Since950ATRge0p44-AM-BRvwgt0p6-t1s1-long   # NEW GEN-WEEKLY-1220 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
     - GEN-261221-13-MACDhlem0p12-DayRngVsPrevle0p34-ATRdge7p9-AM-SPYdn-t1s1-short   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
     - GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
+    - GEN-261229-02-Ret5mge0p32-BuyPresslem0p25-PDLdistlem0p59-AM-BRvwgt0p7-t05s1-long   # NEW GEN-EXTRA-1229 generator pick (from session 2026-12-30); appended last so existing setups keep their priority
 strategies:
   GEN-261205-21-RSI7le30-SMA50dge0p6-LATE-BRopgt0p65-t05s1-long:
     # SEATFILL-1206 (owner 2026-12-04 seat fill, Sunday 12-06 reserve; from session 2026-12-07): GENX-FILL (owner 2026-12-04, one-time) generator pick, research/generator/genx_1205 batch05; long (GENX-MIX); block copied unchanged.
@@ -1704,5 +1705,75 @@ strategies:
         score: 0.9
         max_overlap: 0.082
         overlap_with: GEN-261021-06-ORBfailUp-Gapge1p2-MID-BRopgt0p5-hold-long
+        n_tried_in_run: 3000
+  GEN-261229-02-Ret5mge0p32-BuyPresslem0p25-PDLdistlem0p59-AM-BRvwgt0p7-t05s1-long:
+    # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30): generator pick (batch 1; tier 1, max overlap 0.464 < 0.60 with GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long), research/generator/runs/2026-12-29.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261229-02-ret5m-hi-am-long.py
+    context:
+    - breadth
+    min_adv: 150000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: AM
+        geom: t05s1
+        min_adv: 150000000.0
+        conds:
+        - - breadth
+          - '>'
+          - 0.7
+        - - buyPressure
+          - <=
+          - -0.25
+        - - dist_pdl_atr
+          - <=
+          - -0.59
+        - - ret1
+          - '>='
+          - 0.32
+      key: 407df6d8a88ddf93
+      screen:
+        train:
+          n: 304
+          exp_r: 0.0567
+          t: 0.96
+          win: 0.743
+          days: 60
+        valid:
+          n: 271
+          exp_r: 0.0655
+          t: 1.02
+          win: 0.742
+          days: 51
+        all:
+          n: 575
+          exp_r: 0.0608
+          t: 1.42
+          win: 0.743
+          days: 111
+        per_day: 1.234
+        per_day_valid: 1.168
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.1055
+        exp_down: -0.2142
+        exp_flat: 0.0395
+        excess_train: -0.0172
+        excess_valid: 0.131
+        tier1: true
+        score: 0.96
+        max_overlap: 0.464
+        overlap_with: GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long
         n_tried_in_run: 3000
 shadow_setups: []

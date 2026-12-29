@@ -86,6 +86,7 @@ live:
     - GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short   # NEW GEN-FILL-1221 generator pick (from session 2026-12-21); appended last so existing setups keep their priority
     - GEN-261228-03-FlowShiftlem1p2-Slope6ge0p018-PM-QQQgt0p6-t1s1-long   # NEW GEN-EXTRA-1228 generator pick (from session 2026-12-29); appended last so existing setups keep their priority
     - GEN-261228-05-EMAdChglem0p051-RSIslopege19-RVolDayle0p67-LUNCH-BRvwlt0p5-hold-long   # NEW GEN-EXTRA-1228 generator pick (from session 2026-12-29); appended last so existing setups keep their priority
+    - GEN-261229-07-UpWickge0p33-SMA20slopelem0p15-DayPosle0p042-AM-SPYgt0p5-hold-long   # NEW GEN-EXTRA-1229 generator pick (from session 2026-12-30); appended last so existing setups keep their priority
 strategies:
   C5-NMW-S-short:
     # ORIGVAR-1218 (owner request 2026-12-18 "fill half the remaining seats with variants of the original research"; from session 2026-12-21).
@@ -1690,5 +1691,75 @@ strategies:
         score: 0.52
         max_overlap: 0.169
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
+        n_tried_in_run: 3000
+  GEN-261229-07-UpWickge0p33-SMA20slopelem0p15-DayPosle0p042-AM-SPYgt0p5-hold-long:
+    # GEN-EXTRA-1229 (extra Setup Generator batches, owner ask 2026-12-29 "Run another batch at end of day today to fill slots" / "run the generator until it fills the slots with long-focused setups that pass the backtesting", from session 2026-12-30): generator pick (batch 2; tier 1, max overlap 0.389 < 0.60 with GEN-261227-03-NewLOD-AM-SPYgt0p5-hold-long), research/generator/runs/2026-12-29.json; long (default --min-long 5); block copied unchanged.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261229-07-upwick-hi-am-long.py
+    context:
+    - spy_fo
+    min_adv: 50000000
+    window:
+    - 950
+    - 1100
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-12-29
+    gen:
+      date: '2026-12-29'
+      spec:
+        side: long
+        window: AM
+        geom: hold
+        min_adv: 50000000.0
+        conds:
+        - - day_pos
+          - <=
+          - 0.042
+        - - sma20_slope_pct
+          - <=
+          - -0.15
+        - - spy_fo
+          - '>'
+          - 0.5
+        - - upper_wick
+          - '>='
+          - 0.33
+      key: 05c58132c3e05c0f
+      screen:
+        train:
+          n: 512
+          exp_r: 0.4378
+          t: 0.76
+          win: 0.4
+          days: 31
+        valid:
+          n: 630
+          exp_r: 0.0704
+          t: 0.44
+          win: 0.438
+          days: 36
+        all:
+          n: 1142
+          exp_r: 0.2351
+          t: 0.83
+          win: 0.421
+          days: 67
+        per_day: 2.451
+        per_day_valid: 2.716
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: 0.2361
+        exp_down: 0.6509
+        exp_flat: 0.1687
+        excess_train: -0.1508
+        excess_valid: 0.1023
+        tier1: true
+        score: 0.94
+        max_overlap: 0.389
+        overlap_with: GEN-261227-03-NewLOD-AM-SPYgt0p5-hold-long
         n_tried_in_run: 3000
 shadow_setups: []
