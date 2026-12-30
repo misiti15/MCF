@@ -1,0 +1,196 @@
+Educational only — not financial advice
+
+== A. my raw-pack rebuild against the builder's columns (all eligible name-sessions, DEV + HOLDOUT) ==
+  rows: 461119
+  entry_minute_diff: 0
+  entry_price_maxabs: 0.0
+  no_entry_builder / mine: [131, 131]
+  valid90_diff: 0
+  note_valid90: builder valid90 also needs SPY bars; mine is the name only
+  px90_maxabs: 0.0
+  lo_pre_e_maxabs: 0.0
+  tl_valid builder / mine / both: [460711, 460711, 460711]
+  tl_stopped_diff: 0
+  tl_gross_R_maxabs: 0.0
+  tl_R_lr8_maxabs (mine uses the exit price for the exit slip and SEC): 0.001962252188505431
+  tl_R_lr8_meandiff (mine - builder): -1.6688641107501255e-05
+  tl_R_strict_maxabs: 8.881784197001252e-16
+  ts_valid builder / mine / both: [460711, 460711, 460711]
+  ts_stopped_diff: 0
+  ts_gross_R_maxabs: 0.0
+  ts_R_lr8_maxabs (mine uses the exit price for the exit slip and SEC): 0.00356451496919874
+  ts_R_lr8_meandiff (mine - builder): 1.698155800998148e-05
+  ts_R_strict_maxabs: 8.881784197001252e-16
+  lr8_vec vs mcf.costs.lot_costs, max abs $/share (6,000 trades): 2.220446049250313e-16
+
+== B. T-CONT rebuilt (own bars, own costs). avg = mean of session means; R = 0.25 x ATR14 ==
+  T-CONT (registered)        dev     long                                         gross_R   n 24,896 / 280 s | avg +0.035 | w/o best +0.027 | w/o top2 +0.022 | best-day share 23.8% | day t +1.42 | per-trade +0.031
+  T-CONT (registered)        dev     long                                         R_lr8     n 24,896 / 280 s | avg -0.026 | w/o best -0.035 | w/o top2 -0.040 | best-day share n/m | day t -1.07 | per-trade -0.030
+  T-CONT (registered)        dev     long                                         R_strict  n 24,896 / 280 s | avg -0.092 | w/o best -0.100 | w/o top2 -0.105 | best-day share n/m | day t -3.68 | per-trade -0.096
+  T-CONT (registered)        dev     short, all names                             gross_R   n 26,489 / 280 s | avg -0.025 | w/o best -0.030 | w/o top2 -0.035 | best-day share n/m | day t -1.15 | per-trade -0.022
+  T-CONT (registered)        dev     short, all names                             R_lr8     n 26,489 / 280 s | avg -0.085 | w/o best -0.090 | w/o top2 -0.095 | best-day share n/m | day t -3.82 | per-trade -0.082
+  T-CONT (registered)        dev     short, all names                             R_strict  n 26,489 / 280 s | avg -0.149 | w/o best -0.154 | w/o top2 -0.158 | best-day share n/m | day t -6.60 | per-trade -0.145
+  T-CONT (registered)        dev     short, easy to borrow + not restricted       gross_R   n 21,463 / 280 s | avg -0.041 | w/o best -0.045 | w/o top2 -0.050 | best-day share n/m | day t -1.72 | per-trade -0.038
+  T-CONT (registered)        dev     short, easy to borrow + not restricted       R_lr8     n 21,463 / 280 s | avg -0.101 | w/o best -0.106 | w/o top2 -0.110 | best-day share n/m | day t -4.20 | per-trade -0.100
+  T-CONT (registered)        dev     short, easy to borrow + not restricted       R_strict  n 21,463 / 280 s | avg -0.165 | w/o best -0.170 | w/o top2 -0.174 | best-day share n/m | day t -6.78 | per-trade -0.164
+  T-CONT (registered)        dev     short, NOT (easy to borrow + not restricted) gross_R   n 5,026 / 280 s | avg +0.050 | w/o best +0.042 | w/o top2 +0.035 | best-day share 15.8% | day t +1.88 | per-trade +0.048
+  T-CONT (registered)        dev     short, NOT (easy to borrow + not restricted) R_lr8     n 5,026 / 280 s | avg -0.006 | w/o best -0.014 | w/o top2 -0.021 | best-day share n/m | day t -0.23 | per-trade -0.007
+  T-CONT (registered)        dev     short, NOT (easy to borrow + not restricted) R_strict  n 5,026 / 280 s | avg -0.069 | w/o best -0.077 | w/o top2 -0.084 | best-day share n/m | day t -2.53 | per-trade -0.068
+  T-CONT (registered)        holdout long                                         gross_R   n 13,027 / 141 s | avg -0.051 | w/o best -0.058 | w/o top2 -0.065 | best-day share n/m | day t -1.84 | per-trade -0.049
+  T-CONT (registered)        holdout long                                         R_lr8     n 13,027 / 141 s | avg -0.110 | w/o best -0.117 | w/o top2 -0.124 | best-day share n/m | day t -3.94 | per-trade -0.108
+  T-CONT (registered)        holdout long                                         R_strict  n 13,027 / 141 s | avg -0.169 | w/o best -0.176 | w/o top2 -0.183 | best-day share n/m | day t -5.99 | per-trade -0.167
+  T-CONT (registered)        holdout short, all names                             gross_R   n 13,613 / 141 s | avg +0.003 | w/o best -0.005 | w/o top2 -0.014 | best-day share 274.2% | day t +0.10 | per-trade +0.002
+  T-CONT (registered)        holdout short, all names                             R_lr8     n 13,613 / 141 s | avg -0.054 | w/o best -0.063 | w/o top2 -0.071 | best-day share n/m | day t -1.70 | per-trade -0.056
+  T-CONT (registered)        holdout short, all names                             R_strict  n 13,613 / 141 s | avg -0.110 | w/o best -0.119 | w/o top2 -0.127 | best-day share n/m | day t -3.43 | per-trade -0.112
+  T-CONT (registered)        holdout short, easy to borrow + not restricted       gross_R   n 11,614 / 141 s | avg -0.001 | w/o best -0.009 | w/o top2 -0.017 | best-day share n/m | day t -0.04 | per-trade -0.003
+  T-CONT (registered)        holdout short, easy to borrow + not restricted       R_lr8     n 11,614 / 141 s | avg -0.058 | w/o best -0.066 | w/o top2 -0.073 | best-day share n/m | day t -1.76 | per-trade -0.059
+  T-CONT (registered)        holdout short, easy to borrow + not restricted       R_strict  n 11,614 / 141 s | avg -0.112 | w/o best -0.120 | w/o top2 -0.127 | best-day share n/m | day t -3.38 | per-trade -0.114
+  T-CONT (registered)        holdout short, NOT (easy to borrow + not restricted) gross_R   n 1,999 / 141 s | avg +0.016 | w/o best +0.002 | w/o top2 -0.010 | best-day share 90.7% | day t +0.36 | per-trade +0.027
+  T-CONT (registered)        holdout short, NOT (easy to borrow + not restricted) R_lr8     n 1,999 / 141 s | avg -0.047 | w/o best -0.062 | w/o top2 -0.074 | best-day share n/m | day t -1.04 | per-trade -0.036
+  T-CONT (registered)        holdout short, NOT (easy to borrow + not restricted) R_strict  n 1,999 / 141 s | avg -0.114 | w/o best -0.129 | w/o top2 -0.141 | best-day share n/m | day t -2.47 | per-trade -0.101
+
+== C. POST-HOC looks (not registered for the holdout; cannot pass anything) ==
+  T-REV (post-hoc)           dev     long                                         gross_R   n 26,489 / 280 s | avg +0.038 | w/o best +0.033 | w/o top2 +0.028 | best-day share 13.5% | day t +1.70 | per-trade +0.036
+  T-REV (post-hoc)           dev     long                                         R_lr8     n 26,489 / 280 s | avg -0.021 | w/o best -0.026 | w/o top2 -0.030 | best-day share n/m | day t -0.93 | per-trade -0.023
+  T-REV (post-hoc)           dev     long                                         R_strict  n 26,489 / 280 s | avg -0.083 | w/o best -0.088 | w/o top2 -0.093 | best-day share n/m | day t -3.70 | per-trade -0.086
+  T-REV (post-hoc)           dev     short, all names                             gross_R   n 24,896 / 280 s | avg -0.015 | w/o best -0.024 | w/o top2 -0.029 | best-day share n/m | day t -0.61 | per-trade -0.014
+  T-REV (post-hoc)           dev     short, all names                             R_lr8     n 24,896 / 280 s | avg -0.077 | w/o best -0.086 | w/o top2 -0.091 | best-day share n/m | day t -3.10 | per-trade -0.076
+  T-REV (post-hoc)           dev     short, all names                             R_strict  n 24,896 / 280 s | avg -0.144 | w/o best -0.152 | w/o top2 -0.157 | best-day share n/m | day t -5.72 | per-trade -0.142
+  T-REV (post-hoc)           dev     short, easy to borrow + not restricted       gross_R   n 19,583 / 280 s | avg -0.022 | w/o best -0.031 | w/o top2 -0.036 | best-day share n/m | day t -0.84 | per-trade -0.021
+  T-REV (post-hoc)           dev     short, easy to borrow + not restricted       R_lr8     n 19,583 / 280 s | avg -0.083 | w/o best -0.092 | w/o top2 -0.097 | best-day share n/m | day t -3.15 | per-trade -0.082
+  T-REV (post-hoc)           dev     short, easy to borrow + not restricted       R_strict  n 19,583 / 280 s | avg -0.147 | w/o best -0.156 | w/o top2 -0.161 | best-day share n/m | day t -5.57 | per-trade -0.146
+  T-REV (post-hoc)           dev     short, NOT (easy to borrow + not restricted) gross_R   n 5,313 / 280 s | avg -0.001 | w/o best -0.010 | w/o top2 -0.016 | best-day share n/m | day t -0.02 | per-trade +0.013
+  T-REV (post-hoc)           dev     short, NOT (easy to borrow + not restricted) R_lr8     n 5,313 / 280 s | avg -0.068 | w/o best -0.077 | w/o top2 -0.083 | best-day share n/m | day t -2.20 | per-trade -0.054
+  T-REV (post-hoc)           dev     short, NOT (easy to borrow + not restricted) R_strict  n 5,313 / 280 s | avg -0.141 | w/o best -0.150 | w/o top2 -0.156 | best-day share n/m | day t -4.53 | per-trade -0.127
+  T-REV (post-hoc)           holdout long                                         gross_R   n 13,613 / 141 s | avg -0.017 | w/o best -0.024 | w/o top2 -0.031 | best-day share n/m | day t -0.60 | per-trade -0.017
+  T-REV (post-hoc)           holdout long                                         R_lr8     n 13,613 / 141 s | avg -0.075 | w/o best -0.082 | w/o top2 -0.089 | best-day share n/m | day t -2.53 | per-trade -0.074
+  T-REV (post-hoc)           holdout long                                         R_strict  n 13,613 / 141 s | avg -0.131 | w/o best -0.138 | w/o top2 -0.145 | best-day share n/m | day t -4.39 | per-trade -0.130
+  T-REV (post-hoc)           holdout short, all names                             gross_R   n 13,027 / 141 s | avg +0.049 | w/o best +0.039 | w/o top2 +0.030 | best-day share 21.3% | day t +1.59 | per-trade +0.046
+  T-REV (post-hoc)           holdout short, all names                             R_lr8     n 13,027 / 141 s | avg -0.009 | w/o best -0.019 | w/o top2 -0.028 | best-day share n/m | day t -0.30 | per-trade -0.012
+  T-REV (post-hoc)           holdout short, all names                             R_strict  n 13,027 / 141 s | avg -0.067 | w/o best -0.077 | w/o top2 -0.086 | best-day share n/m | day t -2.13 | per-trade -0.070
+  T-REV (post-hoc)           holdout short, easy to borrow + not restricted       gross_R   n 10,939 / 141 s | avg +0.040 | w/o best +0.028 | w/o top2 +0.019 | best-day share 28.8% | day t +1.19 | per-trade +0.038
+  T-REV (post-hoc)           holdout short, easy to borrow + not restricted       R_lr8     n 10,939 / 141 s | avg -0.016 | w/o best -0.027 | w/o top2 -0.037 | best-day share n/m | day t -0.47 | per-trade -0.018
+  T-REV (post-hoc)           holdout short, easy to borrow + not restricted       R_strict  n 10,939 / 141 s | avg -0.070 | w/o best -0.082 | w/o top2 -0.091 | best-day share n/m | day t -2.06 | per-trade -0.072
+  T-REV (post-hoc)           holdout short, NOT (easy to borrow + not restricted) gross_R   n 2,088 / 141 s | avg +0.117 | w/o best +0.103 | w/o top2 +0.090 | best-day share 12.5% | day t +2.55 | per-trade +0.085
+  T-REV (post-hoc)           holdout short, NOT (easy to borrow + not restricted) R_lr8     n 2,088 / 141 s | avg +0.049 | w/o best +0.035 | w/o top2 +0.022 | best-day share 29.0% | day t +1.06 | per-trade +0.017
+  T-REV (post-hoc)           holdout short, NOT (easy to borrow + not restricted) R_strict  n 2,088 / 141 s | avg -0.023 | w/o best -0.037 | w/o top2 -0.050 | best-day share n/m | day t -0.48 | per-trade -0.056
+  -- blind long / blind short on names with NO catalogue history (CNT5 = 0): the market's drift in this trade form
+  blind no-history           dev     blind long, no-history names                 gross_R   n 244,688 / 280 s | avg +0.034 | w/o best +0.026 | w/o top2 +0.019 | best-day share 24.4% | day t +1.27 | per-trade +0.036
+  blind no-history           dev     blind long, no-history names                 R_strict  n 244,688 / 280 s | avg -0.101 | w/o best -0.110 | w/o top2 -0.116 | best-day share n/m | day t -3.73 | per-trade -0.097
+  blind no-history           dev     blind short, no-history names                gross_R   n 244,688 / 280 s | avg -0.015 | w/o best -0.020 | w/o top2 -0.026 | best-day share n/m | day t -0.56 | per-trade -0.017
+  blind no-history           dev     blind short, no-history names                R_strict  n 244,688 / 280 s | avg -0.152 | w/o best -0.157 | w/o top2 -0.163 | best-day share n/m | day t -5.63 | per-trade -0.152
+  blind no-history           holdout blind long, no-history names                 gross_R   n 137,998 / 141 s | avg -0.061 | w/o best -0.069 | w/o top2 -0.075 | best-day share n/m | day t -2.08 | per-trade -0.061
+  blind no-history           holdout blind long, no-history names                 R_strict  n 137,998 / 141 s | avg -0.184 | w/o best -0.192 | w/o top2 -0.198 | best-day share n/m | day t -6.10 | per-trade -0.183
+  blind no-history           holdout blind short, no-history names                gross_R   n 137,998 / 141 s | avg +0.057 | w/o best +0.048 | w/o top2 +0.039 | best-day share 17.6% | day t +1.67 | per-trade +0.057
+  blind no-history           holdout blind short, no-history names                R_strict  n 137,998 / 141 s | avg -0.062 | w/o best -0.072 | w/o top2 -0.081 | best-day share n/m | day t -1.78 | per-trade -0.062
+  -- paired by session: T-CONT gross R minus the blind same-direction gross R of no-history names
+  T-CONT minus blind         dev     long                                         gross_R   n 280 / 280 s | avg +0.001 | w/o best -0.002 | w/o top2 -0.004 | best-day share 294.3% | day t +0.07 | per-trade +0.001
+  T-CONT minus blind         dev     short                                        gross_R   n 280 / 280 s | avg -0.011 | w/o best -0.013 | w/o top2 -0.016 | best-day share n/m | day t -0.69 | per-trade -0.011
+  T-CONT minus blind         holdout long                                         gross_R   n 141 / 141 s | avg +0.011 | w/o best +0.005 | w/o top2 +0.000 | best-day share 54.4% | day t +0.53 | per-trade +0.011
+  T-CONT minus blind         holdout short                                        gross_R   n 141 / 141 s | avg -0.054 | w/o best -0.059 | w/o top2 -0.063 | best-day share n/m | day t -2.88 | per-trade -0.054
+
+== D. Who is on the repeat list: price, borrow, restriction (share of rows; feature-side, no outcome) ==
+                                   0                    1              2                      3                        4       5                  6          7             8                    9              10                     11                       12       13                 14         15
+block                             dev                  dev            dev                    dev                      dev     dev                dev        dev       holdout              holdout        holdout                holdout                  holdout  holdout            holdout    holdout
+group                    all eligible  no history (CNT5=0)  repeat (REP5)  repeat, prior side UP  repeat, prior side DOWN   lag 1  lag 1, prior DOWN  CNT5 >= 3  all eligible  no history (CNT5=0)  repeat (REP5)  repeat, prior side UP  repeat, prior side DOWN    lag 1  lag 1, prior DOWN  CNT5 >= 3
+rows                           296363               244949          51414                  24907                    26507   12232               6146       1127        164756               138098          26658                  13036                    13622     6338               3175        534
+median_price                    78.51                78.42          78.99                  73.45                     84.6   77.53              83.62       47.8         84.89                 84.9          84.86                  80.85                    88.85    83.78              89.04      54.93
+median_atr_pct                   3.07                 3.02           3.29                   3.38                      3.2     3.3               3.21       6.03          3.36                 3.32           3.54                    3.7                     3.41      3.5               3.37       4.38
+median_adv20_musd              210.45               207.73         221.41                 217.73                   225.05  215.53             220.57     300.85        204.46               203.65         207.67                 203.73                    212.0   200.38             205.98     209.15
+median_1R_bp                    76.65                75.48           82.1                  84.51                    80.05    82.6              80.37     151.06         83.85                82.82          88.51                  92.51                    85.15     87.7              84.15     109.17
+strict_cost_bp_mean              7.78                 7.75           7.91                   8.33                     7.51    8.02               7.61       9.73          7.67                 7.67           7.65                   8.02                     7.28     7.71               7.34       9.34
+strict_cost_R_mean                0.1                  0.1           0.09                    0.1                     0.09     0.1               0.09       0.08          0.09                 0.09           0.09                   0.09                     0.09     0.09               0.09       0.09
+lr8_cost_bp_mean                 3.46                 3.44           3.53                   3.74                     3.34    3.59               3.39        4.4          3.61                 3.61           3.61                   3.79                     3.43     3.64               3.46        4.4
+lr8_cost_R_mean                  0.04                 0.05           0.04                   0.04                     0.04    0.04               0.04       0.03          0.04                 0.04           0.04                   0.04                     0.04     0.04               0.04       0.04
+not_etb_pct                     18.85                19.05          17.92                  19.56                    16.39   19.56              17.62      38.24         15.32                15.77          12.99                  13.92                    12.11    14.63              13.17       36.7
+class_unknown_pct               15.36                15.74          13.54                  14.58                    12.56   14.69              13.37      24.93         10.91                11.44           8.16                   7.89                     8.41     9.15               9.23      18.73
+not_etb_known_class_pct           3.5                 3.31           4.39                   4.97                     3.83    4.86               4.25      13.31          4.41                 4.33           4.84                   6.03                     3.69     5.47               3.94      17.98
+ssr_prev_pct                     1.77                 1.44           3.34                   2.64                      4.0    7.66              10.64      13.93          2.31                 2.19           2.97                   2.63                     3.29     5.95               8.57       7.87
+ssr_today_pct                    0.61                 0.55           0.89                    0.8                     0.97    1.41               1.45       3.28           0.9                 0.89           0.94                   1.03                     0.86     1.63               1.32       4.31
+ssr_any_pct                      2.28                 1.91           4.03                   3.32                     4.69    8.77              11.62      16.59          3.01                 2.86           3.75                   3.51                     3.98     7.29               9.61       11.8
+lev_inv_pct                      3.61                 3.44            4.4                   4.19                      4.6     4.7               4.82      10.56          4.35                 4.28           4.73                   5.64                     3.85     5.27               4.09      17.23
+untradable_short_pct            20.02                 20.0          20.13                  21.35                    18.98   24.98               24.7      44.81         17.06                17.38          15.35                  16.05                    14.69    19.77              20.13      40.07
+px $5-10 %                       2.86                 2.78           3.27                   4.07                     2.51    3.47               2.73       5.68          2.99                 3.01           2.89                   3.44                     2.36     3.16               2.71       5.43
+px $10-20 %                      7.72                 7.58           8.39                    9.6                     7.26    8.71               7.39      13.84          7.11                 7.08           7.28                   8.42                     6.18     7.16               6.14       9.36
+px $20-50 %                     21.34                21.38          21.16                  22.19                    20.18   21.71               20.6       32.3         20.84                20.88          20.61                  21.91                    19.37    20.84              18.99      32.58
+px $50-100 %                    28.23                28.57           26.6                   26.3                    26.88   26.14              26.54      21.92         25.91                25.93          25.78                  25.03                    26.49    25.81              26.49      25.09
+px $100-250 %                    26.7                26.81          26.15                  25.14                     27.1   25.43              26.62       16.5         26.32                 26.4          25.89                  24.99                    26.75    25.58              26.61      14.79
+px $250+ %                      13.16                12.89          14.43                  12.69                    16.07   14.54              16.12       9.76         16.83                16.69          17.55                  16.21                    18.84    17.45              19.06      12.73
+
+== E. Short side of T-CONT (prior side DOWN): borrow and restriction; gross R by status (POST-HOC split) ==
+  dev     all                                        share 100.0%  gross: n 26,489 / 280 s | avg -0.025 | w/o best -0.030 | w/o top2 -0.035 | best-day share n/m | day t -1.15 | per-trade -0.022
+  dev     etb & free (registered tradable)           share  81.0%  gross: n 21,463 / 280 s | avg -0.041 | w/o best -0.045 | w/o top2 -0.050 | best-day share n/m | day t -1.72 | per-trade -0.038
+  dev     restricted (ssr)                           share   4.7%  gross: n 1,243 / 246 s | avg +0.018 | w/o best +0.006 | w/o top2 -0.004 | best-day share 67.2% | day t +0.36 | per-trade +0.029
+  dev     restricted, carried from yesterday         share   4.0%  gross: n 1,061 / 231 s | avg +0.063 | w/o best +0.050 | w/o top2 +0.039 | best-day share 21.0% | day t +1.17 | per-trade +0.060
+  dev     restricted, triggered today before entry   share   1.0%  gross: n 257 / 116 s | avg -0.187 | w/o best -0.227 | w/o top2 -0.263 | best-day share n/m | day t -1.89 | per-trade -0.099
+  dev     not etb, class known                       share   3.8%  gross: n 1,015 / 254 s | avg +0.087 | w/o best +0.068 | w/o top2 +0.053 | best-day share 22.0% | day t +1.50 | per-trade +0.098
+  dev     class unknown                              share  12.5%  gross: n 3,324 / 280 s | avg +0.025 | w/o best +0.017 | w/o top2 +0.010 | best-day share 32.8% | day t +0.86 | per-trade +0.039
+  dev     lag-1 prior-DOWN shorts: 6,142 rows; restricted 11.6%, not etb 17.6%, tradable 75.3%
+  holdout all                                        share 100.0%  gross: n 13,613 / 141 s | avg +0.003 | w/o best -0.005 | w/o top2 -0.014 | best-day share 274.2% | day t +0.10 | per-trade +0.002
+  holdout etb & free (registered tradable)           share  85.3%  gross: n 11,614 / 141 s | avg -0.001 | w/o best -0.009 | w/o top2 -0.017 | best-day share n/m | day t -0.04 | per-trade -0.003
+  holdout restricted (ssr)                           share   4.0%  gross: n 541 / 127 s | avg +0.151 | w/o best +0.122 | w/o top2 +0.099 | best-day share 20.3% | day t +1.91 | per-trade +0.083
+  holdout restricted, carried from yesterday         share   3.3%  gross: n 447 / 125 s | avg +0.108 | w/o best +0.077 | w/o top2 +0.049 | best-day share 29.0% | day t +1.27 | per-trade +0.037
+  holdout restricted, triggered today before entry   share   0.9%  gross: n 117 / 67 s | avg +0.400 | w/o best +0.315 | w/o top2 +0.262 | best-day share 22.3% | day t +2.14 | per-trade +0.222
+  holdout not etb, class known                       share   3.7%  gross: n 503 / 129 s | avg -0.000 | w/o best -0.035 | w/o top2 -0.054 | best-day share n/m | day t -0.00 | per-trade -0.031
+  holdout class unknown                              share   8.4%  gross: n 1,144 / 141 s | avg +0.019 | w/o best -0.004 | w/o top2 -0.020 | best-day share 121.9% | day t +0.33 | per-trade +0.041
+  holdout lag-1 prior-DOWN shorts: 3,173 rows; restricted 9.6%, not etb 13.1%, tradable 79.9%
+
+== F. Stop realism, the skipped 09:50 minute, 1R size (T-CONT rows; POST-HOC descriptive) ==
+                                                                               0          1         2          3
+block                                                                        dev        dev   holdout    holdout
+side                                                                        long      short      long      short
+n                                                                          24896      26489     13027      13613
+stop_rate                                                                   0.43      0.426     0.448      0.419
+stopped_in_entry_bar_pct                                                   0.161      0.098     0.107      0.095
+stopped_first_5min_pct                                                     3.663      2.907      3.14      2.924
+gap_through_pct_of_stops                                                   8.122     11.194     9.957     11.869
+mean_stop_fill_beyond_stop_bp                                              0.402      0.513     0.624      0.585
+mean_bar_extreme_beyond_stop_bp                                           12.593     10.923    11.913     11.043
+R_strict                                                                  -0.092     -0.149    -0.169      -0.11
+R_strict_stop_at_half_way_to_bar_extreme                                  -0.118     -0.171    -0.193     -0.132
+R_strict_stop_at_bar_extreme (bound)                                      -0.143     -0.194    -0.218     -0.154
+R_lr8                                                                     -0.026     -0.085     -0.11     -0.054
+R_lr8_plus_paper_stop_slip_4.6bp                                          -0.051     -0.112    -0.134     -0.079
+skipped_minute_drift_bp_mean (+ = moved with the trade before entry)      -0.749      0.441     0.855     -1.171
+skipped_minute_drift_R_mean                                               -0.005      0.002     0.009     -0.013
+skipped_minute_drift_day_t                                                -1.038      0.477     1.591     -2.088
+entry_bar_range_bp_median                                                 19.718     17.708     20.57     17.701
+window_median_1min_range_bp                                               12.181     10.885    12.454     11.088
+oneR_bp_p10                                                               47.285     43.654     51.75     48.916
+oneR_bp_median                                                             84.51     80.022    92.496     85.142
+oneR_bp_p90                                                              186.815    188.813   183.619     178.02
+position_usd_median                                                    14791.153  15620.617  13514.03   14681.28
+entry_bar_dollar_volume_median                                        630659.458  606083.97  502135.2  481592.52
+entry_bar_dv_below_position_pct                                            0.434      0.378     0.415      0.301
+entry_bar_dv_below_10x_position_pct                                       16.039     17.536    17.748      19.32
+bars_missing_in_window_pct_rows                                           31.543     36.298    35.726     39.359
+bars_missing_10plus_pct_rows                                               7.664      8.906     8.152        9.3
+
+== G. T-CONT by price bucket and by the registered cost tier (POST-HOC) ==
+      block            side    bucket     n  sessions  gross_R  gross_day_t  strict_R  strict_wo_best  strict_wo_top2  strict_day_t  strict_bp  lr8_bp
+0       dev            long     $5-10  1014       263    0.067        1.369    -0.260          -0.271          -0.280        -4.951     39.159  19.268
+1       dev            long    $10-20  2392       280    0.092        2.239    -0.117          -0.129          -0.139        -2.751     23.406  11.215
+2       dev            long    $20-50  5528       280    0.026        0.854    -0.121          -0.134          -0.141        -3.934     12.335   5.577
+3       dev            long   $50-100  6551       280    0.053        1.841    -0.054          -0.065          -0.070        -1.844      7.909   3.554
+4       dev            long  $100-250  6258       280    0.027        0.964    -0.063          -0.070          -0.076        -2.241      6.488   3.350
+5       dev            long     $250+  3153       280    0.011        0.353    -0.071          -0.078          -0.084        -2.152      5.663   3.336
+6       dev  short etb+free     $5-10   300       166   -0.062       -0.773    -0.494          -0.517          -0.541        -5.473     42.756  21.079
+7       dev  short etb+free    $10-20  1116       266   -0.117       -2.892    -0.372          -0.381          -0.389        -8.576     23.110  11.064
+8       dev  short etb+free    $20-50  3836       280   -0.045       -1.651    -0.210          -0.215          -0.220        -7.528     11.954   5.382
+9       dev  short etb+free   $50-100  5836       280   -0.034       -1.255    -0.152          -0.158          -0.163        -5.419      7.938   3.593
+10      dev  short etb+free  $100-250  6526       280   -0.029       -1.041    -0.123          -0.128          -0.133        -4.348      6.516   3.378
+11      dev  short etb+free     $250+  3849       280   -0.030       -0.986    -0.113          -0.119          -0.124        -3.709      5.666   3.344
+12  holdout            long     $5-10   448       133   -0.113       -1.859    -0.444          -0.461          -0.475        -6.601     42.505  21.152
+13  holdout            long    $10-20  1098       141   -0.075       -1.668    -0.291          -0.305          -0.315        -6.200     23.676  11.550
+14  holdout            long    $20-50  2856       141   -0.008       -0.233    -0.150          -0.161          -0.170        -4.150     12.535   5.868
+15  holdout            long   $50-100  3263       141   -0.024       -0.741    -0.129          -0.136          -0.144        -3.815      8.004   3.796
+16  holdout            long  $100-250  3255       141   -0.053       -1.483    -0.130          -0.139          -0.148        -3.605      6.476   3.528
+17  holdout            long     $250+  2107       141   -0.123       -3.608    -0.196          -0.205          -0.212        -5.645      5.784   3.617
+18  holdout  short etb+free     $5-10   142        86    0.003        0.031    -0.349          -0.385          -0.408        -3.229     39.258  19.515
+19  holdout  short etb+free    $10-20   604       141   -0.022       -0.371    -0.250          -0.265          -0.281        -3.939     23.085  11.253
+20  holdout  short etb+free    $20-50  2040       141    0.048        1.200    -0.101          -0.114          -0.123        -2.467     11.887   5.539
+21  holdout  short etb+free   $50-100  3101       141   -0.015       -0.407    -0.123          -0.133          -0.141        -3.269      7.936   3.780
+22  holdout  short etb+free  $100-250  3354       141   -0.023       -0.622    -0.109          -0.117          -0.125        -2.929      6.509   3.546
+23  holdout  short etb+free     $250+  2373       141    0.002        0.050    -0.069          -0.079          -0.090        -1.627      5.600   3.478
+
+registered rows rebuilt: 8 side x block cells (x3 cost bases); post-hoc looks in this script: 66

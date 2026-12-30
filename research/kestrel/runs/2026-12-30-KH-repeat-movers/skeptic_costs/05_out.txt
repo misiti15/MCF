@@ -1,0 +1,43 @@
+Educational only — not financial advice
+== a. displayed size at the touch against one MCF position (1R = 0.125% of $100,000; sizes read as shares) ==
+  holdout: n 1,974; position median $14,147; offer median $16,622, bid median $17,280; offer smaller than the position 43.1%; bid smaller 41.7%
+  dev: n 840; position median $14,204; offer median $7,899, bid median $7,494; offer smaller than the position 62.1%; bid smaller 61.9%
+
+== b. entries that pass / fail the live spread gate (spread <= 30 bp and <= 25% of the stop), repeats ==
+  holdout pass: 60.6% of entries; spread mean 10.3 bp, median 8.8; median price $61; in R mean 0.11
+  holdout fail: 39.4% of entries; spread mean 43.7 bp, median 36.7; median price $130; in R mean 0.44
+  dev pass: 62.6% of entries; spread mean 9.9 bp, median 8.2; median price $54; in R mean 0.10
+  dev fail: 37.4% of entries; spread mean 41.0 bp, median 34.1; median price $121; in R mean 0.43
+   (MCF Live journals, research/live_ready/NOTES.md: mean spread at signal 9.3 bp on trades that passed the gate)
+
+== c. T-REV at the quote, all rows, extrapolated with the step-4 half-spread table ==
+  holdout T-REV long (prior side down)       before costs           n 13,613 / 141 s | avg -0.017 | w/o best -0.024 | w/o top2 -0.031 | best-day share n/m | day t -0.60 | per-trade -0.017
+  holdout T-REV long (prior side down)       LR8-strict             n 13,613 / 141 s | avg -0.131 | w/o best -0.138 | w/o top2 -0.145 | best-day share n/m | day t -4.39 | per-trade -0.130
+  holdout T-REV long (prior side down)       Q1 at the quote + LR8  n 13,613 / 141 s | avg -0.272 | w/o best -0.279 | w/o top2 -0.286 | best-day share n/m | day t -9.51 | per-trade -0.272
+  holdout T-REV short, all (prior side up)   before costs           n 13,027 / 141 s | avg +0.049 | w/o best +0.039 | w/o top2 +0.030 | best-day share 21.3% | day t +1.59 | per-trade +0.046
+  holdout T-REV short, all (prior side up)   LR8-strict             n 13,027 / 141 s | avg -0.067 | w/o best -0.077 | w/o top2 -0.086 | best-day share n/m | day t -2.13 | per-trade -0.070
+  holdout T-REV short, all (prior side up)   Q1 at the quote + LR8  n 13,027 / 141 s | avg -0.189 | w/o best -0.199 | w/o top2 -0.208 | best-day share n/m | day t -6.23 | per-trade -0.192
+  holdout T-REV short, etb + free            before costs           n 10,939 / 141 s | avg +0.040 | w/o best +0.028 | w/o top2 +0.019 | best-day share 28.8% | day t +1.19 | per-trade +0.038
+  holdout T-REV short, etb + free            LR8-strict             n 10,939 / 141 s | avg -0.070 | w/o best -0.082 | w/o top2 -0.091 | best-day share n/m | day t -2.06 | per-trade -0.072
+  holdout T-REV short, etb + free            Q1 at the quote + LR8  n 10,939 / 141 s | avg -0.201 | w/o best -0.212 | w/o top2 -0.221 | best-day share n/m | day t -6.05 | per-trade -0.204
+  dev     T-REV long (prior side down)       before costs           n 26,489 / 280 s | avg +0.038 | w/o best +0.033 | w/o top2 +0.028 | best-day share 13.5% | day t +1.70 | per-trade +0.036
+  dev     T-REV long (prior side down)       LR8-strict             n 26,489 / 280 s | avg -0.083 | w/o best -0.088 | w/o top2 -0.093 | best-day share n/m | day t -3.70 | per-trade -0.086
+  dev     T-REV long (prior side down)       Q1 at the quote + LR8  n 26,489 / 280 s | avg -0.219 | w/o best -0.224 | w/o top2 -0.229 | best-day share n/m | day t -10.00 | per-trade -0.222
+  dev     T-REV short, all (prior side up)   before costs           n 24,896 / 280 s | avg -0.015 | w/o best -0.024 | w/o top2 -0.029 | best-day share n/m | day t -0.61 | per-trade -0.014
+  dev     T-REV short, all (prior side up)   LR8-strict             n 24,896 / 280 s | avg -0.144 | w/o best -0.152 | w/o top2 -0.157 | best-day share n/m | day t -5.72 | per-trade -0.142
+  dev     T-REV short, all (prior side up)   Q1 at the quote + LR8  n 24,896 / 280 s | avg -0.259 | w/o best -0.268 | w/o top2 -0.272 | best-day share n/m | day t -10.58 | per-trade -0.258
+  dev     T-REV short, etb + free            before costs           n 19,583 / 280 s | avg -0.022 | w/o best -0.031 | w/o top2 -0.036 | best-day share n/m | day t -0.84 | per-trade -0.021
+  dev     T-REV short, etb + free            LR8-strict             n 19,583 / 280 s | avg -0.147 | w/o best -0.156 | w/o top2 -0.161 | best-day share n/m | day t -5.57 | per-trade -0.146
+  dev     T-REV short, etb + free            Q1 at the quote + LR8  n 19,583 / 280 s | avg -0.276 | w/o best -0.285 | w/o top2 -0.290 | best-day share n/m | day t -10.76 | per-trade -0.276
+
+== d. break-even ==
+  holdout: B1 excess -0.0019 ATR = -0.008R = -1.45 bp of price per trade (frozen direction: continuation). Measured round trip (quote crossing + LR8): about 20 bp = 0.21R. Median 1R = 88 bp.
+  dev: B1 excess +0.0004 ATR = +0.001R = +0.06 bp of price per trade (frozen direction: continuation). Measured round trip (quote crossing + LR8): about 20 bp = 0.21R. Median 1R = 82 bp.
+
+== e. split-adjusted price basis (bars) against raw quotes, sampled rows ==
+  rows: 93 of 4,422 (2.10%); DEV 5.0%, HOLDOUT 2-year bars 1.3%, HOLDOUT Live session bars 0.2%
+  raw price / bar price: median 0.50, min 0.010, max 25.0; raw price higher than the bar price (later forward split) in 48% of them, lower (later reverse split) in 52%
+  LR8-strict on those rows: charged 7.3 bp on the bar price; on the real price it is 20.4 bp
+  raw price under $5 while the bar price passed the $5 floor: 9 rows
+
+post-hoc looks in this script: 11

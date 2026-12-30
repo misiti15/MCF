@@ -38,6 +38,14 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   stocks: measured round trip (quote crossing + LR8) 18-19 bp vs 14 charged as LR8-strict and 6.7 as LR8; spread in
   bp does not shrink with price. In a bar study state a trade "at the quote" too. (Alpaca SIP quotes sample, 160
   holdout events, 2026-06..12; kestrel/runs/2026-12-28-KH-crypto-equity-lead/SKEPTIC_COSTS.md F1)
+- 2026-12-30: Broad universe at the 09:51 entry (price $5+, ATR 1%+, $75M+ a day; repeat-mover names, which price and
+  borrow like any eligible name): quoted spread 21-23 bp mean, 15-16 bp median, 48-52 bp at the 90th percentile, and
+  about half that at 11:21 on the same names (12.3 / 8.6 bp). Crossing in and out + LR8 = about 21 bp against 3.6 bp
+  (LR8) and 7.5 bp (LR8-strict) charged. LR8-strict falls with price (29 bp at $5-10, 3.9 bp at $250+) while the
+  measured round trip does not (28 bp and 26 bp; lowest 15 bp at $20-50). With 1R = 0.25 x ATR14 (about 88 bp) a
+  round trip is 0.21R. 37-39% of 09:51 entries fail the live spread gate (30 bp or 25% of the stop); passing entries
+  average 10.3 bp (Live journals 9.3 bp). The displayed offer is about one MCF position. (Alpaca SIP quotes sample,
+  4,422 name-sessions, 201 sessions, 2025-04..2026-12; kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_COSTS.md F1, F3)
 
 ## 3. What works (as far as it goes)
 - Primary 10-06..11-19: only the three gap-down shorts made money (L3-gap-slope-fromopen-FD, RW3-FD, RW5-FD: 530
@@ -120,6 +128,25 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   91 and 46; in the 30 min BEFORE a move starts: 18 same vs 31 opposite, 20 vs 21. Crypto stocks are < 2% of the
   day's 50 movers (0.7-0.9 a session); precision lift nil (−0.18 / +0.10 pts). Catalogue overlap 57.7% (INFRA):
   descriptive. KH-15. (kestrel/runs/2026-12-28-KH-crypto-equity-lead/SKEPTIC_STATS.md F7; NOTES.md §5)
+- 2026-12-30: Repeat movers are real: a name on the (rebuilt) catalogue in the last 5 sessions makes today's list
+  6.50% vs 4.34% on DEV (51,414 name-sessions, 280 sessions, ratio 1.50) and 6.52% vs 3.98% on the holdout (26,658,
+  141 sessions, ratio 1.64, day t 11.6; 8.5-10 with carry; ratio 1.54 on 2-year history bars, 1.80 on Live session
+  bars). Yesterday's list (about 45 names) 10.9-11.1% (ratio 2.5-2.8), fading by lag to 1.2 at 5 sessions; 2
+  appearances 8-9%; 3+ 15-19% (3-4 names a session, 40-45% not shortable). Recent, not a name type (a membership
+  21-25 sessions ago gives 1.01); not earnings; holds on the stored Live Move Hunt list (ratio 2.0, 20 sessions). The
+  189-name repeat list holds 26.5% of the day's movers (13 of 50 vs 8 by chance). Bar study. (kestrel/runs/2026-12-30-KH-repeat-movers/NOTES.md §2, §5)
+- 2026-12-30: ...but it is not a 09:50 ranker feature and has no side. Added to a nine-fact 09:50 logistic, the flags
+  change recall@50 by −0.03 points (DEV, 175 sessions, t −0.13) and −0.19 (holdout, 141 sessions, t −0.74; floor
+  +1.0); best post-hoc rescue +0.80 (trees, 53 Live session-bar sessions, t 2.5; KH-17). The 09:50 facts (opening
+  range, opening volume, gap) carry 52-66% of the lift; the rest (holdout +1.23 points, t 5.0 with carry) sits in
+  names ranked 401+, a 3% hit rate. Direction relative to the prior catalogue move: excess over matched names
+  +0.0004 ATR (DEV, 51,385 events) and −0.0019 (holdout, 26,640 events, day t −0.57), power to see 0.033R; 13.4% of
+  the day's moves are on a repeat name on its prior side and 13.4% against it; 0 of 12 direction cells passed.
+  Traded with the prior side: −0.11 to −0.17R after LR8-strict, −0.26 to −0.29R at the quote; the reverse loses too.
+  KH-04 FAIL (bar study, 442 configurations). (kestrel/runs/2026-12-30-KH-repeat-movers/NOTES.md §2-3)
+- 2026-12-30: Lead only (post-hoc, one fixed setting): boosted trees on the same nine 09:50 facts find more movers in
+  50 names than the logistic: +2.62 points recall@50 on DEV (175 sessions, day t 6.4) and +1.25 on the holdout (141
+  sessions, w/o top 2 days +1.04, t 3.4). Who only. KH-21. (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_STATS.md §5)
 
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
@@ -313,6 +340,19 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-30: 23.3% of Live lots have a twin (same symbol, side and entry minute under another setup); twins share
   the never-worked label 93.6% of the time (63.5% if independent). Lot counts overstate independent trades; the
   slope t was 22.8 by lot, 19.2 by symbol-day, 5.5 by session. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_LEAK.md §7; SKEPTIC_STATS.md §1)
+- 2026-12-30: A raw lift that adds nothing to a top-K list is not "absorbed" until it is measured in probability
+  terms: fit the baseline, match it to each session's mover count, and compare the flagged names' actual rate with
+  the expected one. Repeat movers: recall@50 gain zero, yet the 09:50 facts carried only 52-66% of the lift (the
+  rest sat below rank 400). A 100-session fit made it look fully carried (+0.23 points, t 1.3); a cross-fit on 280
+  sessions showed +0.73 (t 4.8). (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_STATS.md §2.3)
+- 2026-12-30: A holdout-only positive on a weak baseline is an artefact until a stronger learner agrees: flags on the
+  %-ranked mover label were +1.17 points (t 4.39) on the holdout after +0.29 on DEV; with trees +0.18 (t 0.9), and
+  continuous prior-move sizes alone add +3.0 to +3.4 points. Per-session rates of a persistent effect are serially
+  correlated (lag-1 0.37): day t 13.7 became 9-10 with carry and session-and-symbol clustering. Count every holdout
+  row printed (151 here: bar 3.2, not 1.67). (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_STATS.md §2.1, §2.5, §7)
+- 2026-12-30: A long / short gap in an unhedged trade form is the tape until a blind trade of the non-event names is
+  shown beside it: "longs lose less" (DEV) reversed on the holdout, and "long prior-down repeats beat a blind long by
+  +0.044R (t 2.57)" was beta (hedged and matched −0.0037 ATR, t −0.74). (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_COSTS.md F2)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -371,6 +411,17 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-30: The Kestrel-M loaders (v0, v1, v2) pass `signals.info` to `cost_r_lr8`, so 114 multi-part exits
   before 2026-11-12 are costed as one part (largest error 0.10R, net +0.04R; no result moves). Pass the parsed
   `trades.meta` instead. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_LEAK.md §7)
+- 2026-12-30: The stored bar packs are a trailing volatility screen: a name is in a day's pack when its mean true
+  range over the PRIOR 14 sessions is about 1% or more (IVV / VOO / VTI go in and out; known before the open, so no
+  look-ahead, but quiet names are absent and ATR14 / ADV20 of in-and-out names span gaps: 1.2% of eligible rows).
+  The 2-year packs were pulled on more than one date: BITI, DXD, QID and RWM change price basis on 2026-02-02, 10-06
+  and 11-18, SNDK and BITO on 10-06 and 11-18; about 5% of 2025-26 rows sit on a split-adjusted price more than 3%
+  from the real quote, so cents-based costs and the $5 floor are off there (ratios are not). A 1.5x overnight-jump
+  screen with a 14-session hold handles it. (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_LEAK.md §1, §3; SKEPTIC_COSTS.md F6)
+- 2026-12-30: Survivorship can understate a Move Hunt rate: names later gone from the packs repeat at 9.64% vs a
+  5.75% base (ratio 1.68; 1,431 rows, 111 names) against 6.36% / 4.24% (1.50) for survivors, and the survivor-free
+  Live session tier shows the larger effect (1.80 vs 1.54). Direction and size for other rates are unmeasured
+  (KH-20). (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_LEAK.md §4)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
