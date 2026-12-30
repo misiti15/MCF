@@ -190,6 +190,23 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   move +0.64 (0.48..0.78), about a third of R's variance. Upper bound (uses the future): the top tenth by TRUE
   60-min move books +0.76R per lot after costs (best-day share 9%), vs +1.40R ranking by R itself. The missing
   piece is a direction read, not the stop / target geometry. (kestrel/runs/2026-12-28-KM-move-target/ANALYST_C.md; SKEPTIC_STATS.md claims 14-15)
+- 2026-12-30: **Kestrel-M v2** (never-worked label, best excursion < 0.15R; same 47,822 Live lots, 36 OOS sessions,
+  34,656 scored): FAIL (mechanical). The full model ranks the label (per-session AUC 0.598, day t 8.73; 0.581 on the
+  corrected label) but no better than the 8 stop / target / cost columns alone (0.600; difference −0.002, t −0.31,
+  95% −0.019..+0.014); stop width in ATRs alone scores 0.608. No R value: flagged tenth −0.093R (−0.099 w/o best
+  day, day t −5.40) vs −0.133R for the rest, gap +0.018R (t 0.66; −0.10R rejected, p 0.0001). ARENA from 12-02 is
+  inside the window; from ARENA alone the gap is −0.050R (t −1.20, 17 sessions): open, underpowered.
+  (kestrel/runs/2026-12-30-KM-never-worked/NOTES.md; research/kestrel/model/V2_RESULTS.md)
+- 2026-12-30: Size of the never-worked class (Live, 10-06..12-24, both sides, journal MFE < 0.15R; uses the future):
+  23.2% of lots, 43% of gross losses, −8,617R against −6,542R net for all lots; every other lot together +2,075R
+  (+0.058R per lot, +0.052 w/o best day, best-day share 15%, day t 3.72). Flat by side (23.5% / 22.9%), by time of
+  day (20-26%) and across 13 of the 15 largest families (17-26%; ULT 54% at −0.21R each); unchanged by ARENA.
+  (kestrel/runs/2026-12-30-KM-never-worked/BUILD_CHECKS.md §6; ANALYST_C.md §1)
+- 2026-12-30: In R units, never-worked is worst where it is rarest: by stop width in ATRs the tightest fifth is
+  15.5% never-worked at −0.190R per lot (day t −3.42), the widest 37.7% at −0.089R (day t −5.09). A
+  P(never-worked) flag picks wide-stop, near-target lots (median stop 2.30% vs 1.27%, target 0.18R vs 0.78R) whose
+  never-worked lots lose −0.33R vs −0.87R; its rank corr. with LR8 R is +0.052 (t 2.31), the wrong sign for a
+  warning. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_STATS.md §4; SKEPTIC_LEAK.md §5)
 
 ## 7. Process and measurement lessons
 - Verdict clock: median ~21 sessions from seat to verdict; slow setups are slow because signals are rare (none on 77%
@@ -282,6 +299,20 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-28: A randomly assembled 'family' looks different from the rest of its side 52% of the time on a lot-level t; a day-paired t gives 6.0% and a day bootstrap of the daily difference 5.6% (KQ-02 PL4, 1,000 shuffles, Live, resampled sessions). (kestrel/runs/2026-12-28-KQ-shared-day-t/NOTES.md)
 - 2026-12-28: Setups look almost unrelated on average day to day (+0.04 over 665 pairs) only because same-side links (+0.10 long-long, +0.21 short-short) and opposite-side links (-0.11) cancel; most of the side link is the market (falls to +0.03 / +0.04 / 0.00 market-adjusted); same family group stays at +0.29 (+0.16 adjusted) (KQ-02, analyst B only, not rebuilt by a skeptic). (kestrel/runs/2026-12-28-KQ-shared-day-t/NOTES.md)
 - 2026-12-28: At 17 sessions the 5% line for a day t is 2.12, not 2.0; reading against a flat 2.0 costs about 1 point of extra false alarms (5.8-7.1% vs 4.6-5.9%), still inside 3-8% (KQ-02). (kestrel/runs/2026-12-28-KQ-shared-day-t/NOTES.md)
+- 2026-12-30: A yes / no label with a threshold in R is partly arithmetic: a wide stop makes 0.15R far away and a
+  target under 0.15R closes winners as 'never worked' (1,012 Live lots, 2.9%: 74% never-worked, 57% of those won,
+  26% of the flagged tenth; without them AUC 0.598 → 0.570). Register a geometry-only control for EVERY label, drop
+  or separate target-capped lots, and pair fill-built inputs (`stop_pct`, `stop_atr`, `tgt_r`, `log_price`,
+  `dist_vwap_atr`) only with a label that starts after the fill. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_STATS.md §4; SKEPTIC_LEAK.md §3-4)
+- 2026-12-30: A label shuffle inside each session is not an empty null: it keeps session mix (30 refits centred
+  on AUC 0.517, 13 of 30 with day t >= 2). Shuffling over the whole training window gives 0.500 (sd 0.011, 0 of
+  10). Use the whole-window shuffle as the leak / noise null. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_STATS.md §1)
+- 2026-12-30: A setup's running rate ranks BELOW chance inside the setup (AUC 0.434, t −7.0): after a bad lot the
+  rate rises for the setup's later lots. Use running records across setups only, never as an inside-setup score.
+  (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_STATS.md §3)
+- 2026-12-30: 23.3% of Live lots have a twin (same symbol, side and entry minute under another setup); twins share
+  the never-worked label 93.6% of the time (63.5% if independent). Lot counts overstate independent trades; the
+  slope t was 22.8 by lot, 19.2 by symbol-day, 5.5 by session. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_LEAK.md §7; SKEPTIC_STATS.md §1)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -331,12 +362,21 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   is ~27% stricter ($95M acts like ~$120M; rebuilt mover catalogue overlaps the stored one at 57.7%). Scale the
   floor or use daily bars. BITO has price-adjustment breaks at 2026-02-02, 10-06 and 11-18 (ATR / R columns wrong
   for 14 sessions after each). (kestrel/runs/2026-12-28-KH-crypto-equity-lead/BUILD.md §7-8)
+- 2026-12-30: Journal `mfe_r` / `mae_r` (written by `Runner._excursions`) start at the floor of the entry minute,
+  so pre-fill prints count (1.2% of lots wrongly 'worked'; they average −1.196R); they are not floored at the
+  realised exit (below the lot's own gross exit on 20.7% of target exits; 0.6% of lots wrongly 'never-worked');
+  they are empty on reconcile-closed lots and on nearly every lot before 2026-10-13 (2.7%), and `mcf/report/brief.py`
+  counts empty as never-worked. Rebuild from 1-minute bars after the entry minute for any excursion study.
+  (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_LEAK.md §3-4; BUILD_CHECKS.md)
+- 2026-12-30: The Kestrel-M loaders (v0, v1, v2) pass `signals.info` to `cost_r_lr8`, so 114 multi-part exits
+  before 2026-11-12 are costed as one part (largest error 0.10R, net +0.04R; no result moves). Pass the parsed
+  `trades.meta` instead. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_LEAK.md §7)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
    whose direction comes from a mechanism rather than a guess? (lanes H, M: KM-08, KH-01, KH-05)
 2. Is there any entry-time information in MCF's own lots once the stop/target geometry is removed (move label instead
-   of R)? (KM-01 done 12-28: no, size only; KM-02, KM-05, KM-12, KM-14)
+   of R)? (KM-01 done 12-28: no, size only; KM-02 done 12-30: geometry only, no R; KM-05, KM-12, KM-14, KM-15)
 3. Can a within-setup ranker help any setup without becoming a short-sample filter (report only)? (KM-03)
 4. Do catalysts that arrive DURING the session (news, filings, crypto shocks) give direction that pre-open
    catalysts did not? (KH-02, KH-03, KH-07)

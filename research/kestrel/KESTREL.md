@@ -100,3 +100,6 @@ Explorer-A/B and the Indicator Explorer run to 2027-01-06; their open rows are *
 
 ## Kestrel-M status
 v0 (2026-12-26): see model/V0_RESULTS.md. Report-only; nothing reads it at run time.
+v2 (2026-12-30, KM-02 never-worked lots at entry): FAIL (mechanical) — ranks the label (0.598) no better than stop / target
+geometry alone (0.600) and the flag has no R value (+0.018R, t 0.66); see model/V2_RESULTS.md. Report-only; nothing
+reads it at run time.
