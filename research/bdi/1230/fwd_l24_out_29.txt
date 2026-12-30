@@ -1,0 +1,7 @@
+/tmp/claude-0/-home-user/9c6fc50d-b94d-5471-ba1f-4c82eb058810/scratchpad/bdi1230/research/bdi/1230/fwd_l24.py:19: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+  fo = (b.close / b.open.iloc[0] - 1) * 100; fo.index = fo.index + pd.Timedelta(minutes=1)   # labelled by bar close
+2026-12-29: SPY 09:50 +0.04% of open; low since 09:50 -0.41% at 13:44; A-state minutes 10:30-11:30 0
+9 non-GY: A n 0 avg +nan (sum +0.00) vs other 10:30-11:30 shorts n 7 avg -0.563
+Graveyard: A n 0 avg +nan (sum +0.00) vs other 10:30-11:30 shorts n 11 avg +0.209
+/tmp/claude-0/-home-user/9c6fc50d-b94d-5471-ba1f-4c82eb058810/scratchpad/bdi1230/research/bdi/1230/fwd_l24.py:41: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  F = F[~((F.date == D) & (F.hyp == "L24"))]; F = pd.concat([F, pd.DataFrame([row])], ignore_index=True); F.to_csv(fp, index=False)
