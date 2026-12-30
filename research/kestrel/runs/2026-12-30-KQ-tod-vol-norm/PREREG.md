@@ -20,10 +20,12 @@ Outside methods and pitfalls: `SOURCES.md`. What MCF already has (trigger census
 4. Second question (information): at an equal number of signals, does U2 pick bigger or better-directed next moves
    than U1, after the clock, ATR14, the stock's own usual hour and the opening range (KQ-01's best plain baseline)
    are taken out? If not, U2 only re-labels signals.
-5. 36 bar configurations, 3 Live read-outs and 8 sensitivity re-reads are fixed below. Fitted on Apr 2025 - Jun 2026,
+5. 40 bar configurations, 3 Live read-outs and 8 sensitivity re-reads are fixed below. Fitted on Apr 2025 - Jun 2026,
    scored ONCE on Jul - Dec 2026. "No lift: the clock adds nothing a trigger needs" is a valid result.
 6. A signal that is equally rare at 14:00 is a SMALLER move in %. Whether it clears a round trip of costs is shown
    next to every signed number. A pass here is a measurement, not a setup and not a filter.
+
+Amended once before any score by the design critic: see "Design review (pre-score)" at the end (changes R1-R12).
 
 What was looked at before this file was written: nothing in the bars. The context scout timed ONE pack (2025-06-02,
 FIT period, deleted) for schema and speed and took no statistic. Configurations scored so far: **0**.
@@ -62,7 +64,7 @@ unsigned next-hour RANGE. Nobody rescaled a trigger. Not claimed out of sample h
 | block | sessions | bar tier (source label) | use |
 |---|---|---|---|
 | warm-up | 2025-03-03..2025-03-31 (21) | 2-year history bars | trailing profiles only, never scored |
-| FIT | 2025-04-01..2025-12-31 (187 full) | 2-year history bars | thresholds, baseline fit (set F) |
+| FIT | 2025-04-01..2025-12-31 (187 full; fitted / scored only from the first session with 20 earlier shape sessions, expected 2025-04-22, section 4 R1) | 2-year history bars | thresholds, baseline fit (set F) |
 | VALIDATION | 2026-01-02..2026-06-30 (123; first 5 purged) | 2-year history bars | compare everything, pick U2* |
 | HOLDOUT | 2026-07-01..2026-12-23 (120 full; first 5 purged -> 115) | 2-year history bars to 2026-10-05, Live session bars from 2026-10-06 | scored ONCE on the frozen spec |
 
@@ -103,11 +105,14 @@ volume 0; forward information never used; a symbol with first bar m > 4 has no r
 5j..5j+4.
 
 **Decision times.** The decision is at tau:00, when the 5-minute bar ending at minute m_t - 1 has just closed.
-Profiles and Live read-outs use all 63 five-minute closes 09:50..15:00. The scored panels keep the 32 ten-minute
-closes 09:50, 10:00, ..., 15:00 (halves the panel; triggers are still 5-minute-bar quantities).
+Profiles and Live read-outs use all 63 five-minute closes 09:50..15:00. The scored panels keep the 31 ten-minute
+closes 09:50, 10:00, ..., 14:50 (halves the panel; triggers are still 5-minute-bar quantities). The 15:00 close is
+NOT scored (R2): its 60-minute window would end at 15:59 and take in the closing-auction minutes that no other
+bucket sees and that MCF never holds through. Every scored 60-minute window ends by 15:49, every 30-minute one by
+15:19; no window is shortened, so all rows have the same horizon.
 
 **Clock buckets (6, fixed):** B1 09:50-10:20, B2 10:30-11:20, B3 11:30-12:20, B4 12:30-13:20, B5 13:30-14:20,
-B6 14:30-15:00 (decision times; 4 / 6 / 6 / 6 / 6 / 4 ten-minute closes). "10:00" = B1, "14:00" = B5.
+B6 14:30-14:50 (decision times; 4 / 6 / 6 / 6 / 6 / 3 ten-minute closes). "10:00" = B1, "14:00" = B5.
 
 **Daily inputs** (rows dated before the session; the session's own daily bar excluded): `atr14` exactly as
 `mcf/features.py atr(daily, 14)` (simple mean of the last 14 true ranges, dollars); `prev_close`; `dv_med20`.
@@ -123,7 +128,8 @@ B6 14:30-15:00 (decision times; 4 / 6 / 6 / 6 / 6 / 4 ten-minute closes). "10:00
   >= 195 one-minute bars).
 - E7 price-basis guard: |ln(day open / prev_close)| <= ln 1.5 today and in each of the previous 14 K-sessions the
   stock traded (KH-04 screen for split / re-basis breaks: BITI, DXD, QID, RWM, SNDK, BITO and others).
-- Liquidity third by `dv_med20`: cut points = 33.33 / 66.67 percentiles over FIT eligible rows, frozen in `SPEC.json`.
+- Liquidity third by `dv_med20`: cut points = 33.33 / 66.67 percentiles over FIT eligible rows, computed once by the
+  builder (section 4, R1), frozen in `SPEC.json`.
 
 **Universe and survivorship (stated, not fixed).** The packs are a trailing volatility screen (a name is in a
 day's pack when its prior-14-session true range is about 1%+; quiet names absent; known before the open). The
@@ -151,7 +157,15 @@ the Explorer's), and market-context filters (`spy_fo`, `qqq_fo`: one series per 
 **U2 = U1 divided by a clock shape.** For quantity q, session d, stock s in liquidity third g, 5-minute close b:
 `a = |q in U1 units|`. All shapes use ONLY the K-sessions strictly before d (window: the previous 60, minimum 20)
 and are normalised to mean 1 over the 63 closes 09:50..15:00 (so the opening-auction bar never enters the
-normalisation and U2 differs from U1 by the clock SHAPE only, not by a level refresh; ATR14 stays the daily level):
+normalisation and U2 differs from U1 by the clock SHAPE only, not by a level refresh; ATR14 stays the daily level).
+**Shape rows (R1).** A full `elig` row needs 21 daily bars, and daily bars start 2025-03-03, so no row is `elig`
+before 2025-04-01 and a shape built from `elig` rows only would be missing for most of April 2025. Shape
+cross-sections therefore use "shape-eligible" rows: E1 (any block incl. warm-up), E3, E4, E5, prices >= 2.00, and
+`atr14` defined (15 daily bars, i.e. from session 2025-03-24); E6 / E7 and the 21-bar rule are not required for
+shape rows. A session is fitted on / scored only when >= 20 earlier shape sessions exist (expected first session
+2025-04-22; the builder logs the date; earlier FIT sessions count as warm-up). The liquidity cut points needed for
+the pooled shapes are computed BY THE BUILDER from `dv_med20` of FIT `elig` rows (a feature, no outcome) and copied
+unchanged into `SPEC.json`:
 
 | id | estimator (SOURCES) | definition of the un-normalised factor m(q, d, ., b) |
 |---|---|---|
@@ -167,10 +181,23 @@ Zarattini-style same-clock-time average, re-anchored on rows after 09:50). Today
 stocks at the same session and decision time (all bars closed, so known at the decision). It fires equally often
 by construction. If U2 does no better than UQ on what follows, no volatility profile is needed.
 
+**Reference UT (the clock alone, static; not a candidate; R3):** |U1| against a frozen per-decision-time threshold
+table: c_t = the 90th percentile of |U1| over the fitting rows of decision time t (31 numbers per quantity, no
+trailing profile, no liquidity third, no stock-specific part). U2-P1 is close to this by construction, so any
+time-invariance result U2* shares with UT is "the clock alone"; what U2* has beyond UT is the trailing window and
+(P2) the stock's own shape.
+
 **Thresholds.** One two-sided threshold per (q, unit series): c = the 90th percentile of |reading| over the fitting
-rows (all 32 decision times pooled, as the Generator pools; set F or set P). A row FIRES when |reading| >= c. So
+rows (all 31 decision times pooled, as the Generator pools; set F or set P). A row FIRES when |reading| >= c. So
 each series fires on 10% of fitting rows (about the 5% / 95% one-sided cuts the Generator uses). UQ fires at
-rank >= 0.90.
+rank >= 0.90; UT at |U1| >= c_t.
+
+**Matched firing counts on the scored block (R4).** Equal counts on the fitting rows do not guarantee equal counts
+later (a frozen level can go stale: KQ-01). For every unit series the scored block's fired rows, fired distinct
+symbol-sessions and firing rate are printed first. If the total fired rows of U2* and U1 on the holdout differ by
+more than 10% (relative), the walk-forward-threshold read S2 (both series at 10% of the previous 60 sessions, so
+counts match) becomes binding: a time-invariance test then passes only if theta > 0 and RR >= half its floor in S2
+as well. The INFO tests are rank-based and need no matching.
 
 ---
 
@@ -224,10 +251,22 @@ sqrt(T)); Newey-West t (5 Bartlett lags) on the pseudo-values; **gate t = the sm
 fired rows n, sessions, day t, theta without the best session, without the top 2, best-session share (largest
 positive pseudo-value / sum, when the sum is positive), and a session block bootstrap (blocks of 5, 2,000 draws)
 95% interval for RR. If the bootstrap interval includes 0 while gate t passes, the weaker reading stands.
-The same comparison is made for U1 vs U0 (what ATR14 already did) and for UQ vs U1 (reference).
+The same comparison is made for U1 vs U0 (what ATR14 already did), for UQ vs U1 and UT vs U1 (references), and
+head to head for U2* vs UT and U2* vs UQ (theta' = V(reference) - V(U2*): does the profile beat the clock alone?).
 
-**SIGN precondition.** SIGN is scored only if the composite V_SIGN(U1) is itself above zero with jackknife t >= 2
-on the holdout; otherwise it reads "nothing to flatten" and counts neither for nor against.
+**Precondition for every test (R5; was SIGN only).** RR is a ratio and is meaningless when V(U1) is near zero. A
+test is scored only if its composite V(U1) is above zero with jackknife t >= 2 on the holdout. Otherwise it reads
+"nothing to flatten": for SIGN that counts neither for nor against; for FIRE, SIZE-R or SIZE-REL it means the test
+cannot pass (there was no clock spread to remove) and the verdict names it.
+
+**Overlap (R6).** Decision times are 10 minutes apart and outcomes span 60, so one stock's forward move is counted
+up to six times and windows of neighbouring buckets overlap. No row-level t, p-value or standard error is ever
+reported: the session is the only unit (jackknife / per-session means). "n" is always given twice: fired rows AND
+fired distinct symbol-sessions. A fired row without an outcome (no print in m_t..m_t+4) is not scored; the share of
+such rows is shown per unit and bucket, and a U2*-minus-U1 gap above 1 percentage point is flagged in the notes.
+The 30-fired-rows floor is checked on DEV in stage 2 from firing counts only; if it would drop more than 10% of
+DEV sessions for any primary test, the floor may be lowered ONCE (to 20, then 10) before the freeze and written in
+`SPEC.json`; it is never changed after the freeze.
 
 **Always shown next to it (plain table, per quantity x unit x bucket, each with n, sessions, day t of the
 per-session mean, value w/o best day, w/o top 2 days, best-day share):** firing rate; mean |raw %| of the fired
@@ -238,14 +277,21 @@ rows in bp; mean `abs60` in R and in bp; lift over all rows; `cont` in R (raw an
 
 ## 7. Secondary test: INFORMATION (anything beyond the clock and KQ-01?)
 
-With a pooled shape the order of signals inside one decision time cannot change; U2 can only re-select ACROSS
-times (and across stocks for P2). So both tests pool all 32 decision times of a session.
+**Two forms of each IC, and which one is primary (R7).** POOLED form: one Spearman per session over the rows of
+all 31 decision times. WITHIN-SLOT form: one Spearman per session and decision time, averaged over the session's
+31 times. The pooled form can be won by the clock alone: the baseline residual is centred per decision time, so
+the clock component of |U1| is pure noise against it, and ANY clock fix (UQ, UT, U2) lifts the pooled IC without
+knowing anything new. The within-slot form cannot: UQ and UT leave the order inside a slot unchanged (their
+within-slot IC equals U1's exactly), and U2 changes it only through shape differences between stocks (liquidity
+thirds for P1 / P3, the stock's own shape for P2). **The primary INFO-SIZE and INFO-SIGN tests use the WITHIN-SLOT
+form** (slots with < 50 eligible rows skipped). The pooled form is reported next to it as "re-selection across
+times", always beside the same number for UT and UQ, and carries no verdict weight.
 
 - **Baseline (KQ-01's harder baseline, with the clock):** per decision time, pooled OLS on fitting rows of
   `ln rng60_r` on [1, ln(atr14 / p0), ln wr20, ln or20_r]; `wr20` = the stock's own mean `rng60_r` at that decision
   time over its valid sessions among the previous 20 (>= 15); `or20_r` = 09:30-09:49 range / (0.25 x atr14).
   Residual `e`. Coefficient sets F and P as in section 2.
-- **INFO-SIZE:** per session, Spearman rank correlation between |reading| and `e` over all eligible rows.
+- **INFO-SIZE:** per session, Spearman rank correlation between |reading| and `e` over eligible rows (both forms).
   d_s = IC(U2) - IC(U1), composite = mean over the 4 quantities. Also shown: the plain IC with `abs60` (no baseline)
   and the matched-count read: mean `e` and mean `abs60` of the top 10% of rows per session by |U2| minus the top 10%
   by |U1| (equal counts by construction).
@@ -262,12 +308,12 @@ times (and across stocks for P2). So both tests pool all 32 decision times of a 
 
 | group | what | count |
 |---|---|---|
-| A. 60-minute outcomes | 4 quantities x {U0, U1, U2-P1, U2-P2, U2-P3, UQ} | 24 |
+| A. 60-minute outcomes | 4 quantities x {U0, U1, U2-P1, U2-P2, U2-P3, UQ, UT} | 28 |
 | B. 30-minute outcomes | 4 quantities x {U0, U1, U2-P1} (SIZE-R, SIZE-REL, SIGN with `fwd30_r`; no gate) | 12 |
-| **Bar configurations** | A + B | **36** |
+| **Bar configurations** | A + B | **40** |
 | C. Live read-outs | L1, L2, L3 (section 10) | 3 |
-| D. Sensitivity re-reads (no gate, finalist + U0 / U1 / UQ only) | S1a, S1b, S2-S7 | 8 |
-| **Total** | | **47** |
+| D. Sensitivity re-reads (no gate except S2 under R4, finalist + U0 / U1 / UQ / UT only) | S1a, S1b, S2-S7 | 8 |
+| **Total** | | **51** |
 | Post-hoc additions | none (any addition is logged as post-hoc and cannot enter the verdict) | 0 |
 | Scored so far | | 0 |
 
@@ -277,12 +323,12 @@ bucket floor 30 fired rows, the baseline.
 **Finalist rule (VALIDATION, set F).** U2* = P1 unless P2 or P3 beats it by >= 0.02 on the selection score = the
 mean of RR over FIRE, SIZE-R, SIZE-REL and SIGN (composites, 60 min, each RR clipped to [-1, 1]; SIGN left out if
 its precondition fails on VALIDATION); the higher of the two then wins. All three are reported on DEV, failures
-first. Only U2* meets the holdout, next to U0, U1 and UQ.
+first. Only U2* meets the holdout, next to U0, U1, UQ and UT.
 
 **Primary tests (6; HOLDOUT, set P, U2* against U1, 60 minutes, composites):** FIRE, SIZE-R, SIZE-REL, SIGN,
 INFO-SIZE, INFO-SIGN. Everything else is secondary or descriptive.
 
-**Multiple-testing bar.** N = 47 gives sqrt(2 ln 47) = 2.78; bar = max(1.5, 2.78) rounded up: **gate t >= 3.0** on
+**Multiple-testing bar.** N = 51 gives sqrt(2 ln 51) = 2.80; bar = max(1.5, 2.80) rounded up: **gate t >= 3.0** on
 every primary test (covers up to 90 configurations, so the skeptics' counted re-reads fit under it).
 
 **Sensitivity re-reads (pre-registered; cannot change U2* or the verdict):**
@@ -296,7 +342,7 @@ every primary test (covers up to 90 configurations, so the skeptics' counted re-
 - S4: outcome window started one minute later (first actual open with m >= m_t + 1).
 - S5: `ret15` divided by sqrt(sum of squared P1 shapes of the three 5-minute absolute returns) (the textbook
   "variances add" rule) instead of its own-reading shape.
-- S6: high- vs low-activity sessions (session median `or20_r` above / below its previous-60-session median, known
+- S6 (counts as one configuration; both halves shown): high- vs low-activity sessions (session median `or20_r` above / below its previous-60-session median, known
   at 09:50): is the shape the same on wild and quiet days (multiplicative assumption)?
 - S7: up-fires and down-fires separately (Q1-Q3).
 
@@ -311,9 +357,14 @@ quantities (>= 2 of 3 for SIGN). Floors: **FIRE RR >= 50%; SIZE-R, SIZE-REL, SIG
 An information test passes when the composite mean d_s >= **+0.010 (INFO-SIZE) / +0.005 (INFO-SIGN)** AND gate
 t >= 3.0 AND the mean without the top 2 sessions > 0 AND best-session share < 50% AND d > 0 in both tiers.
 
-- **PASS** = FIRE, SIZE-R and SIZE-REL all pass and no primary test is worse. Tag "adds information" if INFO-SIZE
-  or INFO-SIGN passes AND U2* is not below UQ on that test (d(U2* - UQ) gate t > -2); otherwise tag "re-labels only:
-  nothing beyond the clock and KQ-01's baseline".
+- **PASS** = FIRE, SIZE-R and SIZE-REL all pass and no primary test is worse. Two tags are always attached (R3, R7):
+  (i) "adds information" only if INFO-SIZE or INFO-SIGN passes in the WITHIN-SLOT form (which no pure clock fix can
+  move); otherwise "re-labels only: nothing beyond the clock and KQ-01's baseline". (ii) "needs the profile" only
+  if U2* beats the static clock table UT head to head on SIZE-R or SIZE-REL (theta' = V(UT) - V(U2*) > 0 with gate
+  t >= 2) and is not worse than UT on the other (gate t > -2); otherwise "the clock alone does it: a per-time
+  threshold table (UT) or rank-in-slot (UQ) gives the same result, no volatility profile needed". The same
+  head-to-head numbers against UQ are printed beside it. A PASS with both negative tags is reported in the first
+  line as "PASS (clock alone, re-labels only)".
 - **PROMISING** = FIRE passes and exactly one of SIZE-R / SIZE-REL passes while the other is not worse; or FIRE,
   SIZE-R and SIZE-REL all reach half their floors with gate t >= 2.0.
 - **FAIL** = anything else. Named sub-cases to report: "equal rarity, not equal meaning" (FIRE only), "equal in
@@ -321,7 +372,8 @@ t >= 3.0 AND the mean without the top 2 sessions > 0 AND best-session share < 50
   removes the spread and U2 adds < 25%).
 - **INFRA** (no verdict) = fewer than 90 scored holdout sessions; more than 10% of a block's sessions not FULL; a U2
   shape missing on more than 5% of eligible rows; a failed look-ahead check; more than 10% of holdout sessions
-  dropped from a primary test by the 30-fired-rows floor; or ATR14 not reproducible from the daily bars.
+  dropped from a primary test by the fired-rows floor frozen in `SPEC.json`; scratch above 4 GB or a build that
+  cannot finish inside the budget after the fallbacks of section 11; or ATR14 not reproducible from the daily bars.
 
 SIGN and the two INFO tests do not gate PASS; they decide the tag and are reported with the same columns. A FIRE
 pass alone is never called a result (the clock's shape on this block is known from KQ-01). The mean `cont` of U2*
@@ -349,8 +401,9 @@ are listed beside the figures (10-23 ST-A, 10-29 -2R latch, 10-30 cost filter, 1
 lots, 11-23 burst brake, 12-02 ARENA-U2, 12-03 HALT-SCALE).
 
 - **L1 Stop in local-sigma units.** kappa = |entry - stop| / (0.25 x atr14 x expected `abs60` in R at that clock
-  from the U2*-style trailing shape of `abs60`, pooled P1 form). Inside-setup thirds of kappa: avg R, stop-out
-  rate, top minus bottom.
+  from the U2*-style trailing shape of `abs60`, pooled P1 form; the `abs60` shape exists for closes 09:50..14:50
+  only, so a lot signalled after 14:50 takes the 14:50 value and is counted). Inside-setup thirds of kappa: avg R,
+  stop-out rate, top minus bottom.
 - **L2 Trigger size, re-labelled.** side x `ret15` at the decision bar in U1 and in U2* units. Inside-setup thirds
   under each unit; (top minus bottom under U2*) minus (top minus bottom under U1).
 - **L3 Does R by clock get flatter?** Setup-demeaned R in three clock groups (09:50-11:29 / 11:30-13:29 /
@@ -381,36 +434,52 @@ any outcome column is computed or printed beyond row and NaN counts.
    2026-03-08, 2026-11-01. Duplicated (symbol, ts) rows counted and dropped.
 5. `atr14` equals a literal transcription of `mcf/features.py atr()` on a sample; date asserts (locked block,
    <= 2026-12-23) in code and after each load; footer check before any `1day` pack is opened.
-6. Holdout outcomes live in a separate file that nobody opens before stage 5. Disclosed: `wr20` and the `abs60`
-   rows of `shapes.parquet` on holdout sessions are trailing averages of EARLIER sessions' outcomes (legal at the
-   decision time, as in KQ-01); they carry only the clock's average shape, which is already known on this block.
-7. Thresholds, liquidity cuts, baseline coefficients and sigma_q are NOT built here (analysts, fitting rows only).
+6. Holdout outcomes live in a separate file that nobody opens before stage 5. `wr20` and the `abs60` shape rows on
+   holdout sessions are trailing averages of EARLIER holdout sessions' outcomes (legal at the decision time, as in
+   KQ-01) but they ARE holdout outcome information, so they are kept out of every pre-freeze file (R8): shapes are
+   split into `shapes_dev.parquet` (sessions <= 2026-06-30) and `shapes_hold.parquet` (holdout sessions, all
+   quantities), and `wr20` for holdout sessions exists only in `panel_hold_x`. Neither holdout file is opened before
+   the freeze; `shapes_hold` may be opened after the freeze for the Live read-out, `panel_hold_*` only in stage 5.
+7. Thresholds, baseline coefficients and sigma_q are NOT built here (analysts, fitting rows only). The liquidity
+   cut points ARE built here (R1: needed for the pooled shapes; from `dv_med20` of FIT `elig` rows, no outcome) and
+   written to `BUILD.md`; `liq` in the panels is filled with them.
+8. Shape perturbation (R1): removing E6 / E7 from shape rows must not let any bar of session d or later into the
+   shape of d (covered by check 1), and the first fitted session has >= 20 earlier shape sessions (logged).
 
 **Files (scratch, not in git):**
-- `panel_dev.parquet` — FIT + VAL, eligible rows, 32 decision times, x and y columns. About 24M rows.
+- `panel_dev.parquet` — FIT + VAL, eligible rows, 31 decision times, x and y columns. About 22M rows.
 - `panel_hold_x.parquet`, `panel_hold_y.parquet` — HOLDOUT features / outcomes, same row keys. About 9M rows.
   `panel_hold_y` is not opened before stage 5.
-- `live_x.parquet` — sessions 2026-10-06..2026-12-23, every symbol with p0 defined, all 63 five-minute closes,
-  x columns only (about 16M rows).
-- `shapes.parquet` — pooled shapes: `session, liq, k5` (0..62), `q` (fo / ret15 / vwapd / brange / abs60 / r5),
-  `shape_p1`, `shape_p3`, `n_sessions`.
+- `live_x.parquet` — sessions 2026-10-06..2026-12-23, all 63 five-minute closes, x columns only, restricted (R9)
+  to the symbol-sessions that have at least one closed lot in the nine arena journals (only `symbol` and `date`
+  are read from the journals for this list; expected under 2M rows instead of 16M).
+- `shapes_dev.parquet`, `shapes_hold.parquet` (check 6) — pooled shapes: `session, liq, k5` (0..62), `q` (fo /
+  ret15 / vwapd / brange / abs60 / r5), `shape_p1`, `shape_p3`, `n_sessions`. `abs60` rows exist for the 31 scored
+  closes only and are normalised to mean 1 over them.
+- **Size fallbacks (R9), in this order, each logged:** KQ-01 measured about 2,350 eligible stocks per decision
+  time (about 176 bytes a row on disk at 63 float64 columns). Here: float32, zstd, `symbol` dictionary-encoded,
+  one parquet part per month, raw packs deleted per session. After the first two months the builder projects the
+  final size; if the three panels would exceed 3.0 GB it (a) drops the columns that can be re-derived exactly
+  (`atr_pct`, `cost_stop_r`, `cost_mkt_r`: functions of `p0` and `atr14`), then (b) drops `n_bars_sofar` and
+  `wr_n20` (already inside `elig` / the `wr20` NaN rule). If still above 4 GB:
+  INFRA, stop. The analysts load column subsets, never the whole panel at once.
 - `symday.parquet` — `symbol, session, atr14, prev_close, dv_med20, o_day, or20_r, n_valid20, adj_ok, elig_static`.
 - `sessions.csv` (session, tier, release_tag, full, reason, spy_bars, n_symbols, k_idx, block, purge, fomc,
   daily_source, n_rows, n_elig), `BUILD_LOG.md`.
 
 **Panel columns (float32 unless said).**
 - Keys (8): `symbol`, `session` (date), `k5` (int8, 0..62), `m_t` (int16), `bucket` (int8, 1..6), `block`,
-  `purge` (int8), `tier` ("2y" / "live").
-- Eligibility (7): `p0`, `atr14`, `atr_pct` (= atr14 / p0), `liq` (int8, 0..2; -1 before cuts exist: analysts
-  assign from `dv_med20`), `dv_med20`, `n_bars_sofar` (int16), `elig` (int8).
+  `purge` (int8), `tier` ("2y" / "live"). `k5` in the scored panels takes the 31 even values 0, 2, ..., 60.
+- Eligibility (7): `p0`, `atr14`, `atr_pct` (= atr14 / p0), `liq` (int8, 0..2, from the builder's cuts),
+  `dv_med20`, `n_bars_sofar` (int16), `elig` (int8).
 - Triggers (8): `q0_fo`, `q0_ret15`, `q0_vwapd`, `q0_brange`, `q1_fo`, `q1_ret15`, `q1_vwapd`, `q1_brange`.
 - Per-stock shapes (5): `g2_fo`, `g2_ret15`, `g2_vwapd`, `g2_brange` (the final shrunk P2 shape), `n_own` (int8).
 - Baseline inputs (3): `wr20`, `wr_n20` (int8), `or20_r`.
 - Cost yardstick (2): `cost_stop_r`, `cost_mkt_r`.
 - Outcomes (7; `panel_dev` and `panel_hold_y` only): `p1`, `fwd30_r`, `fwd60_r`, `fwd60s_r` (S4), `rng60_r`,
   `n_bars_60` (int16), `y_floor` (int8).
-U2-P1 / U2-P3 = `q1_*` / the `shapes.parquet` value joined on (session, liq, k5, q); U2-P2 = `q1_*` / `g2_*`; UQ and
-`fwdadj` are computed by the analysts exactly as sections 4-5 say. Any change to this schema is a deviation.
+U2-P1 / U2-P3 = `q1_*` / the `shapes_*.parquet` value joined on (session, liq, k5, q); U2-P2 = `q1_*` / `g2_*`; UQ,
+UT and `fwdadj` are computed by the analysts exactly as sections 4-5 say. Any change to this schema is a deviation.
 
 ---
 
@@ -419,14 +488,15 @@ U2-P1 / U2-P3 = `q1_*` / the `shapes.parquet` value joined on (session, liq, k5,
 | stage | what | reads |
 |---|---|---|
 | 1 Build | packs -> panels, checks of section 11, `BUILD.md`; **nothing scored** | packs |
-| 2 DEV, 3 analysts | A = time-invariance (sections 6, 8 groups A-B); B = information (section 7) + baseline; C = shape quality (stability, tiers, S1-S7 on DEV) and the Live read-out code on `live_x` (run after stage 3) | `panel_dev`, `shapes`, `symday` |
+| 2 DEV, 3 analysts | A = time-invariance (sections 6, 8 groups A-B); B = information (section 7) + baseline; C = shape quality (stability, tiers, S1-S7 on DEV) and the Live read-out code on `live_x` (run after stage 3) | `panel_dev`, `shapes_dev`, `symday` (DEV sessions only) |
 | 3 Freeze | `SPEC.json` (U2*, thresholds set P, liquidity cuts, baseline coefficients set P, sigma_q, FOMC list, cap values) + `code/holdout.py`; sha256 of both written in `FREEZE.md`; committed and pushed | `panel_dev` |
-| 4 Two skeptics, BEFORE the holdout | look-ahead (section 11 re-done independently, bounce in `p1`, shape leakage), statistics (jackknife vs bootstrap on DEV, shuffled-clock null: bucket labels permuted within session >= 200 times must give V near 0 and RR near 0; multiple testing; one-day carry), costs and universe (yardstick vs at-the-quote, survivorship, tiers). Their numbers win; a required fix re-freezes with a new hash, disclosed | `panel_dev`, a few FIT packs |
+| 4 Two skeptics, BEFORE the holdout | look-ahead (section 11 re-done independently, bounce in `p1`, shape leakage), statistics (jackknife vs bootstrap on DEV, shuffled-clock null: bucket labels permuted within session >= 200 times must give V near 0 and RR near 0; multiple testing; one-day carry; and the clock-alone check R3: on VALIDATION, UT and UQ are run through the same three time-invariance tests so the head-to-head tags are not a surprise), costs and universe (yardstick vs at-the-quote, survivorship, tiers). Their numbers win; a required fix re-freezes with a new hash, disclosed | `panel_dev`, a few FIT packs |
 | 5 Holdout, ONCE | one run of the frozen `holdout.py`: all six primary tests, tables of section 6, references, S-reads, per tier / third / quantity | `panel_hold_x`, `panel_hold_y` |
 | 6 Post-holdout verification | independent re-computation from `SPEC.json` (same numbers or the discrepancy explained), hash check, no new cuts that could change the verdict; extra reads are counted and labelled post-hoc | holdout files |
 | 7 Notes | `NOTES.md` (failures first, plain English first, every configuration with n / sessions / day t / w/o best day / w/o top 2 / best-day share), `PROPOSALS.md` only if something survives | — |
 
-The Live read-out (section 10) runs after stage 3 and never opens `panel_hold_y`. A crash of the holdout script
+The Live read-out (section 10) runs after stage 3 (it needs `shapes_hold`, which is closed until the freeze) and
+never opens `panel_hold_x` / `panel_hold_y`. `symday.parquet` rows of holdout sessions hold features only. A crash of the holdout script
 before output is logged; a re-run after a bug fix is disclosed with both hashes.
 
 ---
@@ -438,3 +508,32 @@ on/off switch, no gate on a proven setup, no per-setup live filter (rule 26). No
 the holdout. If U2 passes, the most that follows is a proposal (PROPOSALS.md) to pre-register clock-scaled units as
 an option for NEW Generator setups, tested like any new setup; if it fails, the notes say what is still worth
 keeping (for example the bucket table of firing rates and forward moves, which no MCF study has had).
+
+---
+
+## 14. Design review (pre-score)
+
+Made by the design critic on 2026-12-30, after commit 7d73dc60 and BEFORE the build: no pack, panel or journal was
+read for it. Configurations scored so far: **0**. Each change, and why:
+
+| id | change | why |
+|---|---|---|
+| R1 | Shape cross-sections use "shape-eligible" rows (ATR14 defined, E3-E5, no E6 / E7, no 21-bar rule); a session is fitted / scored only with >= 20 earlier shape sessions (expected from 2025-04-22); the builder computes the liquidity cuts | Feasibility + consistency: `elig` needs 21 daily bars and daily bars start 2025-03-03, so `elig`-only shapes would be missing through most of April 2025 (INFRA by the 5% rule, or a silent short window). The old text also had the builder write shapes "by liquidity third" while forbidding it to compute the thirds |
+| R2 | Scored grid 31 closes 09:50..14:50 (15:00 dropped); B6 = 14:30-14:50 | A 60-minute window from 15:00 ends at 15:59 and holds the closing-auction minutes only in B6: the buckets would differ by the close, not by the trigger. All windows now end by 15:49 with one fixed horizon |
+| R3 | New reference UT (static per-decision-time threshold table on abs(U1)), +4 configurations; head-to-head U2* vs UT / UQ; PASS always carries the tag "needs the profile" or "the clock alone does it" | A pooled shape is almost a per-time threshold. Without UT the pass bar could be met by the clock alone and read as a volatility-profile result. UQ alone is not the right control (it also removes the day's level) |
+| R4 | Fired counts printed per unit on the scored block; if U2* and U1 differ by > 10%, S2 (walk-forward thresholds, matched counts) becomes binding | Thresholds were matched on FITTING rows only; a frozen level can drift (KQ-01), so the units could be compared at unequal counts on the holdout |
+| R5 | "Nothing to flatten" precondition (V(U1) > 0, t >= 2) for all four tests, not SIGN only | RR = 1 - V(U2)/V(U1) explodes when V(U1) is near zero; a pass on a ratio of two noises must be impossible |
+| R6 | Overlap rule: session is the only unit, no row-level t anywhere; n shown as fired rows AND distinct symbol-sessions; missing-outcome share per unit; the fired-rows floor may be lowered once on DEV counts before the freeze | 10-minute spacing with 60-minute outcomes counts one move up to six times; conditioning on a print in the next 5 minutes can differ by unit; the 30-row floor could silently drop quiet days for U1 only or trip INFRA |
+| R7 | Primary INFO tests use the WITHIN-SLOT IC; the pooled IC is descriptive, always beside UT / UQ; "adds information" needs the within-slot form | The baseline residual is centred per decision time, so removing ANY clock component from abs(U1) raises the pooled IC mechanically. The old tag ("passes vs U1 and not below UQ") could be earned by the clock alone |
+| R8 | Shapes split into `shapes_dev` / `shapes_hold`; holdout `wr20` only in `panel_hold_x`; analysts read DEV files only | The `abs60` shape rows of holdout sessions are averages of holdout outcomes; in one `shapes.parquet` read by the stage-2 analysts they were visible before the freeze |
+| R9 | `live_x` restricted to symbol-sessions with a Live lot; per-month zstd float32 parts; size projection after two months with fixed fallbacks, else INFRA | KQ-01's measured bytes per row put the original three panels (24M + 9M + 16M rows) at or above the 4 GB scratch limit |
+| R10 | Configuration count 47 -> 51 (bar 36 -> 40); sqrt(2 ln 51) = 2.80; gate t stays 3.0; S6 stated as one configuration | Count kept exact after R3; the bar was already rounded up to 3.0 |
+| R11 | L1: lots signalled after 14:50 take the 14:50 `abs60` shape value (counted) | Follows from R2 (no `abs60` outcome at later closes) |
+| R12 | Stage 4 adds the clock-alone check (UT / UQ through the three tests on VALIDATION) | So the head-to-head tags are examined by a skeptic before the single holdout run |
+
+Checked and left unchanged: profiles use sessions strictly before d and never today's bars; ATR14 / `prev_close` /
+`dv_med20` exclude the session's own daily bar (no "today's full range" in the level); `or20_r`, UQ and S6 use bars
+closed by the decision time; outcomes start at the next minute's open; FIRE alone is never a result; the split
+(FIT / VALIDATION / HOLDOUT once, 5-session purges, KQ-01 block re-use disclosed, no out-of-sample claim on the
+clock's shape); survivorship handled by per-tier reporting with "both tiers" in the pass rule; the SIZE-R floor is
+kept although hypothesis (b) expects it may fail (a strict bar is not a design fault).
