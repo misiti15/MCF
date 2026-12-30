@@ -1,0 +1,20 @@
+# Educational only — not financial advice
+row,n,sessions,avg,day_mean,avg_wo_best,avg_wo_top2,best_day_share,day_t
+controls T-CONT long | before costs,24896,280,0.03387,0.03432,0.02622,0.01852,0.22918,1.21445
+controls T-CONT long | after LR8-strict,24896,280,-0.09175,-0.09129,-0.09958,-0.10730,,-3.15988
+event minus controls T-CONT long | before costs,24896,280,-0.00245,0.00047,-0.00523,-0.00742,,0.03348
+controls T-CONT short etb & not ssr | before costs,21463,280,-0.01807,-0.02108,-0.02374,-0.02922,,-0.76713
+controls T-CONT short etb & not ssr | after LR8-strict,21463,280,-0.15505,-0.15666,-0.16071,-0.16619,,-5.57423
+event minus controls T-CONT short etb & not ssr | before costs,21463,280,-0.02026,-0.01973,-0.02356,-0.02686,,-1.29086
+controls T-CONT all sides | before costs,51385,280,0.00852,0.00852,0.00586,0.00323,0.31438,0.95189
+controls T-CONT all sides | after LR8-strict,51385,280,-0.11992,-0.11969,-0.12265,-0.12518,,-13.31886
+event minus controls T-CONT all sides | before costs,51385,280,-0.00459,-0.00413,-0.00632,-0.00780,,-0.43218
+controls T-REV long | before costs,26489,280,0.04085,0.04196,0.03361,0.02704,0.17979,1.50747
+controls T-REV long | after LR8-strict,26489,280,-0.08793,-0.08625,-0.09511,-0.10176,,-3.03484
+event minus controls T-REV long | before costs,26489,280,-0.00515,-0.00445,-0.00883,-0.01099,,-0.30199
+controls T-REV short etb & not ssr | before costs,19583,280,-0.01792,-0.01742,-0.02366,-0.02923,,-0.62607
+controls T-REV short etb & not ssr | after LR8-strict,19583,280,-0.14960,-0.14896,-0.15540,-0.16105,,-5.23958
+event minus controls T-REV short etb & not ssr | before costs,19583,280,-0.00290,-0.00448,-0.00659,-0.00966,,-0.32089
+controls T-REV all sides | before costs,51385,280,0.01364,0.01323,0.01112,0.00905,0.18777,1.52172
+controls T-REV all sides | after LR8-strict,51385,280,-0.11433,-0.11450,-0.11676,-0.11886,,-13.25763
+event minus controls T-REV all sides | before costs,51385,280,-0.00187,-0.00172,-0.00415,-0.00590,,-0.18922

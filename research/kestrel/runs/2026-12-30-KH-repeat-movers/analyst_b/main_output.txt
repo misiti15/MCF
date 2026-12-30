@@ -1,0 +1,162 @@
+Educational only — not financial advice
+rows 296363 sessions 280 2025-04-07 2026-05-21
+B1 events 51385 B2 events 51410
+
+=== 00_mde.csv ===
+horizon  placebo_events  sessions  sd_session_mean_atr  MDE_atr  MDE_R  placebo_mean_atr  placebo_day_t  median_cost_strict_R  median_cost_lr8_R  median_cost_strict_bp  median_cost_lr8_bp  median_atr_pct
+     90           51385       280               0.0261   0.0039 0.0155           -0.0012        -0.7734                0.0762             0.0332                 5.9336              2.3289          0.0329
+     cl           51410       280               0.0356   0.0053 0.0212           -0.0031        -1.4443                0.0762             0.0332                 5.9320              2.3282          0.0329
+
+=== 01_gated_B1_B12.csv ===
+                       row     n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share dev_bar   avg_R
+ B1 P0-WAY all repeats 90m 51385       280  0.0004  -0.0000  -0.0004      1.1336  0.1418    0.5143  0.0002     -0.0002     -0.0006         1.9688      no  0.0014
+      B2 all repeats CLOSE 51410       280 -0.0066  -0.0045  -0.0028      0.3288 -1.5176    0.4750 -0.0071     -0.0049     -0.0031         0.3071      no -0.0265
+             B3 lag 1, 90m 12225       280  0.0035   0.0022   0.0012      0.3702  0.5627    0.5179  0.0034      0.0020      0.0008         0.4272      no  0.0142
+           B4 lag 1, CLOSE 12231       280 -0.0139  -0.0047   0.0005      0.6638 -1.0083    0.5214 -0.0160     -0.0054      0.0005         0.6618      no -0.0556
+           B5 lag 2-5, 90m 39160       280 -0.0008  -0.0003   0.0001      0.5761 -0.3075    0.5214 -0.0008     -0.0004      0.0000         0.5498      no -0.0031
+          B6 prior up, 90m 24896       280  0.0037   0.0031   0.0026      0.1607  0.9868    0.5286  0.0028      0.0022      0.0017         0.2238      no  0.0149
+        B7 prior down, 90m 26489       280 -0.0024  -0.0016  -0.0009      0.3218 -0.6015    0.4464 -0.0022     -0.0014     -0.0006         0.3771      no -0.0097
+          B8 lag-1 up, 90m  6083       280  0.0006  -0.0008  -0.0020      2.4117  0.0720    0.5321 -0.0002      0.0035      0.0059        15.6263      no  0.0024
+        B9 lag-1 down, 90m  6142       280  0.0063   0.0044   0.0026      0.3029  0.7392    0.5036  0.0071      0.0049      0.0032         0.3056      no  0.0251
+     B10 CNT5>=2 SAME, 90m  2469       280 -0.0076  -0.0042  -0.0027      0.4486 -0.8050    0.5036 -0.0104     -0.0066     -0.0047         0.3720      no -0.0305
+    B11 CNT5>=2 MIXED, 90m  4654       280  0.0163   0.0143   0.0130      0.1248  2.1111    0.5643  0.0158      0.0144      0.0131         0.0873      no  0.0651
+B12 early move agrees, 90m 25158       280  0.0042   0.0033   0.0027      0.2235  1.2061    0.5536  0.0041      0.0030      0.0024         0.2663      no  0.0169
+
+=== 02_DB1_continuation_share.csv ===
+                                       row  level     n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share
+          DB1 continuation share − 50%, 90 0.4999 51385       280 -0.0001   0.0006   0.0011      8.9940 -0.0206    0.5000 -0.0002      0.0004      0.0010         2.8400
+DB1 control share (event's side) − 50%, 90 0.4995 51385       280 -0.0005  -0.0003  -0.0001      0.4656 -0.3363    0.4857 -0.0007     -0.0004     -0.0002         0.3553
+DB1 continuation share − control share, 90    NaN 51385       280  0.0005  -0.0002  -0.0008      1.3505  0.1290    0.5179  0.0004     -0.0002     -0.0007         1.3839
+          DB1 continuation share − 50%, cl 0.4986 51410       280 -0.0014  -0.0006  -0.0001      0.5747 -0.4241    0.4964 -0.0017     -0.0009     -0.0004         0.4888
+DB1 control share (event's side) − 50%, cl 0.5010 51410       280  0.0010   0.0005   0.0002      0.5001  0.6594    0.5143  0.0009      0.0005      0.0001         0.4800
+DB1 continuation share − control share, cl    NaN 51410       280 -0.0024  -0.0016  -0.0011      0.3352 -0.7706    0.4964 -0.0026     -0.0018     -0.0013         0.3284
+
+=== 03_DB2_DB3_levels.csv ===
+                                                 row     n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share
+                          DB2 all repeats 60m excess 51395       280  0.0009   0.0005   0.0001      0.4861  0.3864    0.5071  0.0008      0.0003     -0.0001         0.6129
+   DB3 event's own SPY-hedged move, 90m (no control) 51385       280  0.0008   0.0000  -0.0004      0.9596  0.2839    0.5000  0.0006     -0.0002     -0.0006         1.2624
+          DB3 event's own raw move, 90m (no control) 51385       280 -0.0017  -0.0011  -0.0005      0.3598 -0.5483    0.5071 -0.0019     -0.0013     -0.0007         0.3281
+  DB3 control's hedged move on the event's side, 90m 51385       280  0.0004   0.0001  -0.0001      0.8085  0.4010    0.5429  0.0004      0.0000     -0.0001         0.8788
+     DB3 control's raw move on the event's side, 90m 51385       280 -0.0003  -0.0000   0.0002      0.9207 -0.2654    0.5000 -0.0004     -0.0001      0.0002         0.7428
+              DB3 event's own SPY-hedged move, CLOSE 51410       280 -0.0041  -0.0024  -0.0011      0.4096 -0.9668    0.4679 -0.0045     -0.0027     -0.0013         0.4120
+                     DB3 event's own raw move, CLOSE 51410       280 -0.0073  -0.0056  -0.0039      0.2369 -1.6159    0.4464 -0.0079     -0.0060     -0.0043         0.2417
+DB3 control's hedged move on the event's side, CLOSE 51410       280  0.0025   0.0017   0.0012      0.3312  1.5094    0.5250  0.0026      0.0017      0.0012         0.3276
+                        DB3 own hedged 90m, prior up 24896       280  0.0008  -0.0001  -0.0009      1.1059  0.1575    0.4929 -0.0006      0.0008      0.0018         2.3739
+                           DB3 own raw 90m, prior up 24896       280  0.0043   0.0021   0.0007      0.5109  0.5319    0.5357  0.0031      0.0011     -0.0005         0.6330
+       DB3 control hedged 90m on that side, prior up 24896       280 -0.0030  -0.0022  -0.0014      0.2700 -0.6505    0.5107 -0.0034     -0.0026     -0.0019         0.2351
+                      DB3 own hedged 90m, prior down 26489       280  0.0011  -0.0011  -0.0021      1.9781  0.2086    0.5143  0.0018     -0.0004     -0.0015         1.2380
+                         DB3 own raw 90m, prior down 26489       280 -0.0074  -0.0060  -0.0048      0.1936 -1.0397    0.4893 -0.0066     -0.0053     -0.0040         0.1989
+     DB3 control hedged 90m on that side, prior down 26489       280  0.0035   0.0025   0.0015      0.2981  0.7660    0.5214  0.0040      0.0029      0.0019         0.2654
+
+=== 04_DB4_side_of_todays_move.csv ===
+                                                             row  level     n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share
+          DB4 best 90m move on the prior side − 50%, all repeats 0.4954 51385       280 -0.0046  -0.0039  -0.0033      0.1695 -1.2513    0.4786 -0.0048     -0.0040     -0.0034         0.1717
+               DB4 same, repeats − matched controls, all repeats 0.4999 51385       280 -0.0045  -0.0037  -0.0032      0.1784 -1.2396    0.4786 -0.0046     -0.0038     -0.0032         0.1832
+DB4 movers today: catalogue side = prior side − 50%, all repeats 0.5024  3318       280  0.0123   0.0106   0.0088      0.1449  1.0782    0.4786  0.0024      0.0002     -0.0018         0.9375
+                DB4 best 90m move on the prior side − 50%, lag 1 0.4908 12225       280 -0.0092  -0.0074  -0.0059      0.1946 -1.1364    0.4929 -0.0102     -0.0082     -0.0064         0.2008
+                     DB4 same, repeats − matched controls, lag 1 0.5017 12225       280 -0.0109  -0.0091  -0.0074      0.1657 -1.3867    0.5036 -0.0113     -0.0093     -0.0074         0.1823
+      DB4 movers today: catalogue side = prior side − 50%, lag 1 0.5015  1334       269  0.0190   0.0172   0.0154      0.0977  1.0013    0.4424  0.0015     -0.0038     -0.0077         3.5000
+              DB4 best 90m move on the prior side − 50%, lag 2-5 0.4968 39160       280 -0.0032  -0.0023  -0.0016      0.2760 -0.7790    0.4857 -0.0031     -0.0022     -0.0016         0.2967
+                   DB4 same, repeats − matched controls, lag 2-5 0.4993 39160       280 -0.0025  -0.0016  -0.0011      0.3523 -0.6468    0.4786 -0.0025     -0.0016     -0.0010         0.3707
+    DB4 movers today: catalogue side = prior side − 50%, lag 2-5 0.5030  1984       277 -0.0023  -0.0005   0.0014      0.7961 -0.1538    0.4332  0.0030      0.0005     -0.0020         0.8333
+             DB4 best 90m move on the prior side − 50%, prior up 0.4924 24896       280 -0.0076  -0.0058  -0.0045      0.2317 -0.8117    0.4679 -0.0072     -0.0052     -0.0039         0.2833
+                  DB4 same, repeats − matched controls, prior up 0.4951 24896       280 -0.0027  -0.0017  -0.0008      0.3692 -0.4504    0.4786 -0.0035     -0.0024     -0.0015         0.3218
+   DB4 movers today: catalogue side = prior side − 50%, prior up 0.5022  1806       274  0.0230   0.0212   0.0195      0.0794  1.4590    0.4599  0.0022     -0.0008     -0.0031         1.3750
+           DB4 best 90m move on the prior side − 50%, prior down 0.4963 26489       280 -0.0037  -0.0021  -0.0007      0.4375 -0.4006    0.4857 -0.0025     -0.0011      0.0002         0.5556
+                DB4 same, repeats − matched controls, prior down 0.5024 26489       280 -0.0061  -0.0046  -0.0034      0.2457 -0.9685    0.4679 -0.0057     -0.0042     -0.0030         0.2731
+ DB4 movers today: catalogue side = prior side − 50%, prior down 0.5026  1512       277 -0.0010   0.0008   0.0026      1.7842 -0.0616    0.4332  0.0026     -0.0020     -0.0047         1.7500
+            DB4 best 90m move on the prior side − 50%, CNT5 >= 2 0.5026  7123       280  0.0026   0.0012  -0.0001      0.5487  0.3140    0.4821  0.0006     -0.0011     -0.0026         2.6667
+                 DB4 same, repeats − matched controls, CNT5 >= 2 0.5029  7123       280 -0.0003   0.0020   0.0041      7.5883 -0.0315    0.4857 -0.0039     -0.0004      0.0026         0.9065
+  DB4 movers today: catalogue side = prior side − 50%, CNT5 >= 2 0.4802   781       237  0.0016  -0.0005  -0.0026      1.3009  0.0659    0.4262 -0.0198     -0.0046      0.0034         0.7742
+
+=== 05_descriptive_cuts.csv ===
+                                                           row     n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share   avg_R
+                                              DB5 lag_last = 1 12225       280  0.0035   0.0022   0.0012      0.3702  0.5627    0.5179  0.0034      0.0020      0.0008         0.4272  0.0142
+                                              DB5 lag_last = 2 10730       280  0.0053   0.0041   0.0032      0.2165  1.0782    0.5036  0.0054      0.0043      0.0032         0.2152  0.0211
+                                              DB5 lag_last = 3  9979       280 -0.0086  -0.0074  -0.0065      0.1387 -1.6517    0.4714 -0.0089     -0.0077     -0.0068         0.1455 -0.0343
+                                              DB5 lag_last = 4  9444       280 -0.0040  -0.0029  -0.0021      0.2712 -0.8420    0.4929 -0.0040     -0.0030     -0.0022         0.2557 -0.0159
+                                              DB5 lag_last = 5  9007       280  0.0031   0.0009  -0.0008      0.7014  0.5451    0.5143  0.0043      0.0020     -0.0001         0.5342  0.0123
+                                                  DB6 CNT5 = 1 44262       280 -0.0008  -0.0002   0.0002      0.7231 -0.3022    0.5143 -0.0008     -0.0003      0.0002         0.6722 -0.0031
+                                                  DB6 CNT5 = 2  5997       280  0.0014   0.0002  -0.0008      0.8296  0.2272    0.5250  0.0017      0.0005     -0.0007         0.7114  0.0056
+                                                 DB6 CNT5 = 3+  1126       252  0.0348   0.0313   0.0280      0.1041  2.0854    0.5794  0.0332      0.0284      0.0241         0.1525  0.1391
+                DB7 FLIP names (last two appearances opposite)  3552       280  0.0121   0.0097   0.0084      0.2038  1.5001    0.5536  0.0138      0.0121      0.0104         0.1266  0.0484
+                              DB9 entry at the 09:55 open, 90m 51382       280 -0.0003   0.0004   0.0009      2.2728 -0.1205    0.5393 -0.0004      0.0003      0.0008         1.6233 -0.0011
+                            DB9 entry at the 09:55 open, CLOSE 51406       280 -0.0068  -0.0047  -0.0029      0.3126 -1.5942    0.4857 -0.0072     -0.0051     -0.0031         0.2934 -0.0272
+                             DB10 B1 without 2025-04-07..04-11 50462       275  0.0005   0.0001  -0.0003      0.7532  0.2071    0.5164  0.0004     -0.0000     -0.0004         1.0726  0.0021
+                             DB10 B2 without 2025-04-07..04-11 50487       275 -0.0033  -0.0024  -0.0018      0.2498 -0.9481    0.4764 -0.0036     -0.0027     -0.0021         0.2388 -0.0130
+                     DB11 B1 without leveraged / inverse funds 49123       280  0.0007   0.0003  -0.0001      0.5660  0.2803    0.5179  0.0005      0.0001     -0.0003         0.7649  0.0029
+                           DB11 leveraged / inverse funds only  2262       276 -0.0057  -0.0034  -0.0012      0.3997 -0.5553    0.5145 -0.0063     -0.0035     -0.0007         0.4472 -0.0229
+                                 DB11 beside: class STOCK only 39300       280 -0.0006  -0.0001   0.0003      0.7834 -0.2455    0.5000 -0.0007     -0.0002      0.0002         0.6938 -0.0025
+                  DB13 LR8-strict cost tier low (<= / > 10 bp) 41527       280  0.0003  -0.0001  -0.0006      1.4521  0.1191    0.5000  0.0002     -0.0003     -0.0007         2.4907  0.0013
+                 DB13 LR8-strict cost tier high (<= / > 10 bp)  9858       280  0.0014   0.0004  -0.0003      0.6828  0.3312    0.4929  0.0004     -0.0007     -0.0014         3.0419  0.0055
+    DB14 prior up (continuation = long; reversal = short), all 24896       280  0.0037   0.0031   0.0026      0.1607  0.9868    0.5286  0.0028      0.0022      0.0017         0.2238  0.0149
+      DB14 prior up, etb and not ssr (a reversal short counts) 19583       280  0.0048   0.0041   0.0035      0.1422  1.2043    0.5571  0.0034      0.0029      0.0023         0.1684  0.0191
+                                  DB14 prior up, not shortable  5313       280  0.0020   0.0009   0.0000      0.5516  0.3482    0.5571  0.0005     -0.0005     -0.0015         2.0065  0.0081
+  DB14 prior down (continuation = short; reversal = long), all 26489       280 -0.0024  -0.0016  -0.0009      0.3218 -0.6015    0.4464 -0.0022     -0.0014     -0.0006         0.3771 -0.0097
+DB14 prior down, etb and not ssr (a continuation short counts) 21463       280 -0.0053  -0.0045  -0.0039      0.1423 -1.2885    0.4643 -0.0052     -0.0044     -0.0036         0.1546 -0.0211
+                                DB14 prior down, not shortable  5026       280  0.0171   0.0156   0.0142      0.0890  2.4881    0.5821  0.0106      0.0078      0.0062         0.2724  0.0683
+                          DB14 beside: ssr names (either side)  2071       269  0.0069   0.0044   0.0020      0.3701  0.5763    0.5316 -0.0116     -0.0063     -0.0011         0.4613  0.0277
+                                     DB15 prior move rank 1-10 20085       280  0.0049   0.0043   0.0038      0.1409  1.5809    0.5214  0.0050      0.0042      0.0037         0.1524  0.0198
+                                    DB15 prior move rank 11-25 31300       280 -0.0028  -0.0019  -0.0015      0.3236 -0.9569    0.4821 -0.0028     -0.0020     -0.0015         0.2926 -0.0111
+            DB16 early move does not agree (complement of B12) 26227       280 -0.0034  -0.0024  -0.0015      0.2865 -0.9484    0.4929 -0.0035     -0.0024     -0.0014         0.3198 -0.0136
+                     DB16 beside: early move strictly opposite 25948       280 -0.0033  -0.0023  -0.0014      0.2970 -0.9068    0.4929 -0.0034     -0.0022     -0.0012         0.3336 -0.0131
+
+=== 06_DB8_ordinary_move_control.csv ===
+                                                                                                             row  name_sessions      n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share
+DB8 ordinary-move names (CNT5 = 0, own larger side on the lag session), excess 90m, lag-weighted like the events   1145135.0000    280       280  0.0000  -0.0002  -0.0003     17.8197  0.0148    0.5143  0.0000     -0.0002     -0.0003        17.8197
+                                                      DB8 repeats − ordinary-move names (per-session difference)            NaN    280       280  0.0004  -0.0000  -0.0004      1.0741  0.1513    0.5357  0.0004     -0.0000     -0.0004         1.0741
+                                                DB8 beside: ordinary names, yesterday's larger side (lag 1 only)            NaN 232912       280 -0.0004   0.0000   0.0004      1.0631 -0.2409    0.5321 -0.0004      0.0000      0.0004         1.1193
+                                                          DB8 beside: lag-1 repeats − ordinary names' lag-1 side            NaN    280       280  0.0039   0.0028   0.0018      0.2826  0.6587    0.5321  0.0039      0.0028      0.0018         0.2826
+
+=== 07_DB12_cat95.csv ===
+                                                                                                             row  share_side_exact     n  sessions    avg  wo_best  wo_top2  best_share  day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share
+DB12 B1 on CAT95 ($95M floor; side = CAT75 side where also a CAT75 member, else the name's larger move that day)            0.8659 51095       280 0.0006   0.0002  -0.0001      0.6320 0.2557    0.5179  0.0006      0.0002     -0.0002         0.6982
+
+=== 08_trade_forms.csv ===
+                                   row            basis     n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share  stopped_share  cost_lr8_R  cost_strict_R  cost_lr8_bp  cost_strict_bp
+                T-CONT long, all names     before costs 24896       280  0.0348   0.0266   0.0216      0.2375  1.4227    0.5179  0.0314      0.0241      0.0184         0.2366         0.4297      0.0426         0.0961       2.4204          6.1307
+                T-CONT long, all names        after LR8 24896       280 -0.0264  -0.0234  -0.0205      0.1168 -1.0643    0.4536 -0.0298     -0.0267     -0.0237         0.1059         0.4297      0.0426         0.0961       2.4204          6.1307
+                T-CONT long, all names after LR8-strict 24896       280 -0.0922  -0.0891  -0.0860      0.0370 -3.6826    0.3964 -0.0956     -0.0924     -0.0893         0.0365         0.4297      0.0426         0.0961       2.4204          6.1307
+T-CONT short, etb and not ssr (counts)     before costs 21463       280 -0.0408  -0.0378  -0.0348      0.0773 -1.7165    0.4393 -0.0383     -0.0349     -0.0319         0.0926         0.4337      0.0411         0.0937       2.2142          5.4789
+T-CONT short, etb and not ssr (counts)        after LR8 21463       280 -0.1014  -0.0983  -0.0953      0.0342 -4.2043    0.3893 -0.0995     -0.0961     -0.0929         0.0388         0.4337      0.0411         0.0937       2.2142          5.4789
+T-CONT short, etb and not ssr (counts) after LR8-strict 21463       280 -0.1650  -0.1618  -0.1587      0.0229 -6.7798    0.3429 -0.1636     -0.1601     -0.1569         0.0254         0.4337      0.0411         0.0937       2.2142          5.4789
+      T-CONT short, all names (beside)     before costs 26489       280 -0.0254  -0.0224  -0.0196      0.1212 -1.1536    0.4571 -0.0219     -0.0187     -0.0157         0.1484         0.4260      0.0410         0.0929       2.2535          5.7657
+      T-CONT short, all names (beside)        after LR8 26489       280 -0.0852  -0.0821  -0.0793      0.0397 -3.8202    0.3964 -0.0819     -0.0786     -0.0755         0.0437         0.4260      0.0410         0.0929       2.2535          5.7657
+      T-CONT short, all names (beside) after LR8-strict 26489       280 -0.1485  -0.1454  -0.1425      0.0249 -6.6041    0.3321 -0.1454     -0.1420     -0.1389         0.0269         0.4260      0.0410         0.0929       2.2535          5.7657
+                 T-REV long, all names     before costs 26489       280  0.0375   0.0326   0.0279      0.1347  1.6971    0.4786  0.0357      0.0308      0.0259         0.1417         0.4036      0.0410         0.0929       2.2535          5.7657
+                 T-REV long, all names        after LR8 26489       280 -0.0208  -0.0178  -0.0151      0.1467 -0.9319    0.4214 -0.0229     -0.0199     -0.0170         0.1334         0.4036      0.0410         0.0929       2.2535          5.7657
+                 T-REV long, all names after LR8-strict 26489       280 -0.0834  -0.0803  -0.0775      0.0406 -3.7038    0.3786 -0.0857     -0.0826     -0.0795         0.0399         0.4036      0.0410         0.0929       2.2535          5.7657
+ T-REV short, etb and not ssr (counts)     before costs 19583       280 -0.0219  -0.0184  -0.0154      0.1635 -0.8438    0.4000 -0.0208     -0.0175     -0.0142         0.1624         0.4437      0.0413         0.0938       2.2406          5.7655
+ T-REV short, etb and not ssr (counts)        after LR8 19583       280 -0.0827  -0.0792  -0.0761      0.0467 -3.1533    0.3679 -0.0818     -0.0784     -0.0751         0.0446         0.4437      0.0413         0.0938       2.2406          5.7655
+ T-REV short, etb and not ssr (counts) after LR8-strict 19583       280 -0.1470  -0.1434  -0.1403      0.0281 -5.5681    0.3107 -0.1461     -0.1427     -0.1394         0.0267         0.4437      0.0413         0.0938       2.2406          5.7655
+       T-REV short, all names (beside)     before costs 24896       280 -0.0151  -0.0116  -0.0084      0.2370 -0.6123    0.4214 -0.0137     -0.0097     -0.0068         0.2972         0.4412      0.0426         0.0961       2.4204          6.1307
+       T-REV short, all names (beside)        after LR8 24896       280 -0.0773  -0.0737  -0.0705      0.0498 -3.0991    0.3536 -0.0758     -0.0717     -0.0688         0.0577         0.4412      0.0426         0.0961       2.4204          6.1307
+       T-REV short, all names (beside) after LR8-strict 24896       280 -0.1436  -0.1399  -0.1366      0.0287 -5.7167    0.3071 -0.1420     -0.1379     -0.1349         0.0329         0.4412      0.0426         0.0961       2.4204          6.1307
+
+=== 09_capture_C1.csv ===
+                                                                  row    level     n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share
+               C1 share of the day's 50 catalogue moves on REP5 names 183.6214   280       280  0.2659   0.2645   0.2633      0.0089 40.5188    1.0000  0.2659      0.2645      0.2633         0.0089
+    C1 ... on REP5 names, move on the prior side (a T-CONT direction)      NaN   280       280  0.1330   0.1320   0.1313      0.0107 32.9100    0.9964  0.1330      0.1320      0.1313         0.0107
+C1 ... on REP5 names, move against the prior side (a T-REV direction)      NaN   280       280  0.1329   0.1314   0.1301      0.0150 29.5877    0.9857  0.1329      0.1314      0.1301         0.0150
+               C1 continuation share − reversal share of the 50 moves      NaN   280       280  0.0001  -0.0009  -0.0017     13.0000  0.0130    0.4571  0.0001     -0.0009     -0.0017        13.0000
+                 C1 per repeat name: P(mover today on the prior side)      NaN 51385       280  0.0365   0.0362   0.0360      0.0111 31.9703    0.9964  0.0362      0.0360      0.0358         0.0107
+            C1 per repeat name: P(mover today against the prior side)      NaN 51385       280  0.0366   0.0362   0.0359      0.0133 28.8478    0.9857  0.0362      0.0358      0.0355         0.0150
+                    C1 matched controls: P(mover on the event's side)      NaN 51385       280  0.0220   0.0218   0.0217      0.0099 36.4343    1.0000  0.0220      0.0219      0.0218         0.0101
+               C1 matched controls: P(mover against the event's side)      NaN 51385       280  0.0222   0.0220   0.0219      0.0123 34.5252    1.0000  0.0222      0.0220      0.0219         0.0126
+                      C1 repeats: same-side rate − opposite-side rate      NaN 51385       280 -0.0001   0.0004   0.0008      5.1922 -0.0630    0.4571  0.0000     -0.0002     -0.0005        13.0000
+       C1 controls: same-side rate − opposite-side rate (chance line)      NaN 51385       280 -0.0003  -0.0002  -0.0001      0.2817 -0.6229    0.5036 -0.0002     -0.0001     -0.0001         0.3889
+
+=== 10_posthoc.csv ===
+                                                            row     n  sessions     avg  wo_best  wo_top2  best_share   day_t  pos_days  ev_avg  ev_wo_best  ev_wo_top2  ev_best_share   avg_R
+POST-HOC 1: B1 without hist_gap rows (builder's recommendation) 51114       280  0.0002  -0.0002  -0.0006      2.3644  0.0678    0.5036  0.0000     -0.0004     -0.0008        37.3880  0.0007
+                   POST-HOC 2: B1, DEV-fit sessions (first 100) 17686       100 -0.0024  -0.0013  -0.0003      0.4456 -0.5174    0.4700 -0.0027     -0.0015     -0.0004         0.4427 -0.0096
+                  POST-HOC 2: B1, DEV-score sessions (last 175) 32794       175  0.0024   0.0018   0.0013      0.2415  0.7808    0.5371  0.0022      0.0016      0.0011         0.2630  0.0095
+
+=== configurations scored ===
+             configs  rows
+kind                      
+capture            1    10
+descriptive       16    72
+gated             12    12
+post-hoc           2     3
+trade              2    18

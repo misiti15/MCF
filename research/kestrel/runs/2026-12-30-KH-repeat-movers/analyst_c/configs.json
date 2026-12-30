@@ -1,0 +1,108 @@
+{
+ "note": "Educational only \u2014 not financial advice",
+ "configs_scored": 17,
+ "list": [
+  {
+   "n": 1,
+   "cell": "T-CONT on B1",
+   "kind": "trade form",
+   "note": "long / short apart; gross, LR8, LR8-strict"
+  },
+  {
+   "n": 2,
+   "cell": "T-REV on B1",
+   "kind": "trade form",
+   "note": "long / short apart; gross, LR8, LR8-strict"
+  },
+  {
+   "n": 3,
+   "cell": "T-CONT / T-REV without 2025-04-07..04-11",
+   "kind": "trade form cut (DB10 reading)",
+   "note": "registered: every primary also without shock"
+  },
+  {
+   "n": 4,
+   "cell": "DB13 by LR8-strict cost tier",
+   "kind": "descriptive",
+   "note": "e90 in ATR and R, trade forms, cost beside"
+  },
+  {
+   "n": 5,
+   "cell": "DB14 long vs short, ssr / etb cuts",
+   "kind": "descriptive",
+   "note": "e90 by side and borrow / restriction flags"
+  },
+  {
+   "n": 6,
+   "cell": "B1 pooled mean of e90 (by-product of the size-vs-cost table)",
+   "kind": "gated cell seen by analyst C",
+   "note": "pooled, not the registered per-session statistic"
+  },
+  {
+   "n": 7,
+   "cell": "POST-HOC trade form vs matched controls' same-direction trade",
+   "kind": "exploratory, post-hoc",
+   "note": "cannot be a finalist"
+  },
+  {
+   "n": 8,
+   "cell": "POST-HOC T-CONT / T-REV without hist_gap rows",
+   "kind": "exploratory, post-hoc",
+   "note": "builder caveat 1"
+  },
+  {
+   "n": 9,
+   "cell": "C1 capture recall",
+   "kind": "capture",
+   "note": "share of the 50 moves on REP5 names; direction-matched; matched-control chance"
+  },
+  {
+   "n": 10,
+   "cell": "POST-HOC trade R split by today's outcome (hindsight)",
+   "kind": "exploratory, post-hoc",
+   "note": "not known at 09:50"
+  },
+  {
+   "n": 11,
+   "cell": "A1 (re-fit, needed for C2 and DA6)",
+   "kind": "gated cell re-computed by analyst C",
+   "note": "B+R vs B, recall@50, CAT75"
+  },
+  {
+   "n": 12,
+   "cell": "C2 capture precision",
+   "kind": "capture",
+   "note": "top-50 of B+R vs B vs base rate"
+  },
+  {
+   "n": 13,
+   "cell": "A5 (re-computed, reference for DA6)",
+   "kind": "gated cell re-computed by analyst C",
+   "note": "raw repeat rate, all DEV"
+  },
+  {
+   "n": 14,
+   "cell": "DA6 A1 on CAT95",
+   "kind": "descriptive",
+   "note": "elig95 universe, target y95, flags mem95_k / CNT5_95"
+  },
+  {
+   "n": 15,
+   "cell": "DA6 A5 on CAT95",
+   "kind": "descriptive",
+   "note": "P(y95|REP5_95) minus P(y95|elig95)"
+  },
+  {
+   "n": 16,
+   "cell": "POST-HOC A5 CAT75 split by adv20 floor ($75-95M vs >= $95M)",
+   "kind": "exploratory, post-hoc",
+   "note": "liquidity-floor sensitivity"
+  },
+  {
+   "n": 17,
+   "cell": "POST-HOC A1 / A5 CAT75 without hist_gap rows",
+   "kind": "exploratory, post-hoc",
+   "note": "builder caveat 1"
+  }
+ ]
+}
