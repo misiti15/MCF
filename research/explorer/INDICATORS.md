@@ -17,7 +17,7 @@ Each run takes the first `open` row (claim and push first), may take a second if
 | I2 | RSI (2, 5, 14; level and turn) | claimed 2026-12-28-03 ET |
 | I3 | Relative volume / cumulative volume profile vs normal | claimed 2026-12-28-05 ET |
 | I4 | Opening range (15/30 min) position and breaks | claimed 2026-12-28-09 ET |
-| I5 | Relative strength vs SPY / QQQ (since 09:50) | open |
+| I5 | Relative strength vs SPY / QQQ (since 09:50) | claimed 2026-12-30-13 ET |
 | I6 | Order-flow proxies used by setups (flowsell / flowbuy, heat) | open |
 | I7 | Gap size and gap fill progress | open |
 | I8 | ATR-scaled range and intraday volatility (incl. range expansion) | open |
