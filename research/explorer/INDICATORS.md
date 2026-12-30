@@ -31,7 +31,7 @@ Each run takes the first `open` row (claim and push first), may take a second if
 | I16 | Prior-day high / low and round-number distance (`dist_pdh_atr`, `dist_pdl_atr`, `dist_round_atr`; Hunch `pdh`, `pdl`, `d05`..`d100`) | open |
 | I17 | Market breadth (share of names up / above their open, universe median move; `breadth`, `breadth_open`, Hunch `breadth3`, `ew_*`) | open |
 | I18 | Trend quality: ADX / DI, efficiency ratio (`adx7`, `di_diff7`, `eff6`) | open |
-| I19 | Beta / peer-ETF residual moves and lead-lag (Hunch v2 `resid*`, `peer_*`, `spy_m1`) | open |
+| I19 | Beta / peer-ETF residual moves and lead-lag (Hunch v2 `peer_*`, lead-lag, `spy_m1`, the beta itself; v2's SPY residuals `resid*`: see I5) | open |
 | I20 | Tick size, tie rate and spread proxies (Hunch v2 `tick_*`, `tie10`, `roll_spread`) | open |
 
 ## Scoreboard (filled as runs finish)

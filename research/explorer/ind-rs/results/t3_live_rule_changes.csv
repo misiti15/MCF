@@ -1,0 +1,62 @@
+effective,ledger_id,kind,what
+2026-10-13,2026-10-13-per-lot-stacking,rule,up to 3 same-side lots per symbol in every account
+2026-10-23,2026-10-22-testing-setup-stop-off,rule,per-setup daily stop off in the testing accounts (Graveyard keeps -2R)
+2026-10-23,2026-10-22-setup-stop-latch,rule (added: not in I1's list),Owner LL-LATCH: the per-setup daily loss stop (max_setup_daily_loss_r) latches for the day once
+2026-10-26,2026-10-26-gen-caps-gx2,rule (added: not in I1's list),"Owner GX2: Setup Generator account caps 80 -> 200 slots / concurrent positions, 16 -> 48 per"
+2026-10-28,2026-10-27-primary-position-size-5k,rule (added: not in I1's list),"Owner: Primary position size ~$5,000 (slots 160 -> 61, max concurrent 160 -> 61, per-setup 100 ->"
+2026-10-28,2026-10-27-primary-position-size-4k,rule (added: not in I1's list),"Owner: Primary position size ~$4,000 instead of ~$5,000 (slots 61 -> 77, max concurrent 61 -> 77; per-setup stays"
+2026-10-29,2026-10-28-primary-setup-daily-stop-2R,rule,-2R per-setup daily stop in Testing H (then Primary) only
+2026-10-30,2026-10-29-testing-cost-filter-cf,rule,two testing accounts skip entries with round-trip cost above 0.15R
+2026-11-04,2026-11-03-uni1-testing2-top500,rule,Testing A trades a top-500 pool
+2026-11-12,2026-11-11-lr8-live-cost-model,rule,LR8 costs booked from here; earlier rows re-costed here to the same basis
+2026-11-12,2026-11-12-account-halt-300,rule,testing account halt 120R to 300R; caps raised
+2026-11-12,2026-11-11-lr1-half-day-flatten,rule (added: not in I1's list),"LR1: flatten at min(15:55, calendar close - 5 min) on every account (half days 11-27 / 12-24 flatten"
+2026-11-12,2026-11-11-lr3-primary-loss-stops-cost-r,rule (added: not in I1's list),LR3: Primary's -20R account halt and -2R per-setup latch count R after costs; the account halt also counts open lots' marks (less a market-exit
+2026-11-12,2026-11-11-lr5-position-check,rule (added: not in I1's list),"LR5: broker position vs journal lot check every poll on all accounts; a persistent mismatch is flagged (health.position_mismatch), blocks new entries in that symbol and"
+2026-11-12,2026-11-11-lr7-flatten-failure,rule (added: not in I1's list),"LR7: closing flatten retries every 20 s until close - 1 min, then an extended-hours close, alerts on failure; watchdog in act for Primary until calendar close + 5 min"
+2026-11-12,2026-11-12-ondeck-split-tape-off,rule (added: not in I1's list),ODX-1: split-tape short gate OFF in On Deck (testing)
+2026-11-12,2026-11-12-testing-a-full-universe,rule (added: not in I1's list),Testing A (testing2) trades the full universe again: UNI1 top-500 pool removed (REPV #2)
+2026-11-12,2026-11-12-testing-generic-cap-30,rule (added: not in I1's list),Generic per-setup cap 10 -> 30 open lots in Testing B / C / D / E / F (ODX-4 / REPV #7)
+2026-11-12,2026-11-12-gen-sizing-cap,rule (added: not in I1's list),"Gen: buying_power_multiple 3.8 -> 1.8, slots 200 -> 300 (REPV-1); per-setup cap 48 -> 150 (REPV #5)"
+2026-11-12,2026-11-12-graveyard-sizing-cap,rule (added: not in I1's list),"Graveyard: buying_power_multiple 3.8 -> 1.6, slots 200 -> 300 (REPV-11); per-setup cap 25 -> 75 (REPV-12); -2R latch kept"
+2026-11-17,2026-11-16-tsz1-testing-sizing,rule,half-size lots and twice the slots in Testing A-F
+2026-11-20,2026-11-20-gy-footrace,rule,Graveyard whole-session rotation
+2026-11-20,2026-11-20-stop-rounding,rule,stop and target rounding direction
+2026-11-23,2026-11-23-brake-burst,rule,at most 30 entries per setup in 10 minutes
+2026-11-30,2026-11-30-etf-stop50-av50,rule,one setup uses half stops in bursts
+2026-12-02,2026-12-02-arena-u2-rules,rule,"ARENA: one rulebook, 0.125% size, -2R per-setup stop, 0.15R cost filter"
+2026-12-02,2026-12-02-arena-shock-v,rule,SHOCK-V entry stop
+2026-12-02,2026-12-02-arena-top30-priority,rule (added: not in I1's list),"the top-30 setups on the leaderboard's new primary ranking C20 (first 20 lots per setup-day, R / (lots + 20)) are first in line in every testing [names a relative-strength setup: GEN-261026-03-NewLOD-Flow3le, NM-RWN3-ns3-spyup-early-shor, NM-RWN5-ns3-mon-weakrs-short, NM-RWN5-ns3-mon-weakrs-short]"
+2026-12-02,2026-12-02-arena-map,setup move,"26 setups change testing account to split conflicts (copies, family long/short, corr >= 0.75, shared symbol-days >= 25%) and even out the accounts (H [names a relative-strength setup: GEN-261026-03-NewLOD-Flow3le, NM-RWN5-ns3-mon-weakrs-short, NM-RWN5-ns3-mon-weakrs-short]"
+2026-12-02,2026-12-02-sr-steady1201-live-test,setup move,"the 3 best steady_1201 near-misses (R10F, R9D, R9F; did NOT pass the research bar) start a live paper test in the testing arenas, labelled 'Research: [names a relative-strength setup: SR-R10F-inplay-momentum-1100, SR-R9D-inplay-sectorstrength, SR-R9F-inplay-momentum-vote]"
+2026-12-03,2026-12-03-halt-scale-1202,rule,fixed -20R account halt removed; setup stop counts open R
+2026-12-03,2026-12-03-rot-b4,setup move,"Testing-arena rotation block 4 (ROT3 re-score, from session 2026-12-03): re-score on data to 12-02; 6 arena setups to the Graveyard (Graveyard floor,"
+2026-12-03,2026-12-03-gen-weekly-1202,setup move,Setup Generator weekly batch 2026-12-02: 5 machine-generated GEN setups for the Setup Generator paper account (exploration; no promotion
+2026-12-04,(none),note,"no account-wide rule change (size, stops, halts, filters, brakes) has an effective date from 2026-12-04 to 2026-12-30 in research/ledger.jsonl; only setup moves and new-setup batches"
+2026-12-07,2026-12-07-l3-copies-gy,setup move,"three losing L3 gap-slope copies move from testing to the Graveyard (owner yes 2026-12-04, conditional on still low performing after enough testing;"
+2026-12-07,2026-12-04-gen-extra-1204,setup move,Setup Generator extra batch 2026-12-04 (owner: double output this week): 5 machine-generated GEN setups for the Setup Generator paper account
+2026-12-07,2026-12-07-friday-review-1204,setup move,"Friday review 2026-12-04 (after the close): FOOTRACE-EXIT moves 4 arena setups to the Graveyard (2 Testing A, 1 Testing E, 1 Testing F); RETIRE-R3"
+2026-12-07,2026-12-07-seatfill-1204,setup move,"daily seat fill 2026-12-04 - 5 Tier A Workbench copies, 1 debatable Pyramid copy, 1 Gen graduate and 3 GENX shorts into the free seats of Testing B [names a relative-strength setup: GEN-261027-03-NewLOD-DayPosl]"
+2026-12-07,2026-12-07-seatfill-1204-fix,setup move,the debatable Pyramid copy GEN-261021-01-...-PYR4W2 is switched off in Testing B before its first session (failed a pre-registered clean 2021-22
+2026-12-07,2026-12-07-gy-archive-1206,setup move,"3 Graveyard setups archived (enabled false + archived marker, record kept, re-testable, never deleted); the two GY-ARCHIVE-20 Compass exemptions"
+2026-12-07,2026-12-07-seatfill-1206,setup move,"daily seat fill Sunday 2026-12-06 - the 6 seats reserved on 12-04 (Testing B 2, Testing E 4) get 6 GENX-FILL generator picks (4 long / 2 short); no"
+2026-12-09,2026-12-09-rot-b5,setup move,"Testing-arena rotation block 5 (ROT3 re-score, from session 2026-12-09): re-score on data to 12-08; 4 Workbench copies at the Graveyard floor move to"
+2026-12-10,2026-12-10-seatfill-1209,setup move,daily seat fill 2026-12-09 - 2 Gen graduates move Gen -> Testing A and D (the two accounts that pass the equal-opportunity audit with open seats); 5
+2026-12-14,2026-12-14-friday-review-1211,setup move,"Friday review 2026-12-11 (after the close): FOOTRACE-EXIT moves 2 arena setups to the Graveyard (1 Testing H, 1 Testing G); RETIRE-R3 retires 2"
+2026-12-15,2026-12-15-genmove-1214,setup move,"the two Gen-hosted Primary candidates (GEN-261022-02, GEN-261023-02) move Setup Generator -> Testing C (livelab) after a -2R per-setup stop replay"
+2026-12-15,2026-12-15-rot-b6,setup move,"Testing-arena rotation block 6 (ROT3 re-score, from session 2026-12-15): re-score on data to 12-14; 7 arena setups at the Graveyard floor move to the"
+2026-12-15,2026-12-15-gen-batch-10,setup move,"owner one-time batch of 10 GEN generator picks straight into free testing seats (Testing A 4, Testing F 4, Testing C 2; 5 long / 5 short), from"
+2026-12-17,2026-12-17-st1-revive,setup move,"owner moves ST1-ordn-long-pm-t05s1-FD from the Graveyard to Testing G (key testing), from session 2026-12-17; label 'debatable, rules-adjusted"
+2026-12-17,2026-12-17-wbdeploy-1216,setup move,"5 passing WB-TOP25-1216 Workbench copies into testing accounts A, C, D (2), F (first in priority order, twins apart; seat-fill queue item (a));"
+2026-12-21,2026-12-21-friday-review-1218,setup move,"Friday review 2026-12-18 (after the close): FOOTRACE-EXIT moves 8 arena setups to the Graveyard (Gen 1, Testing A 2, Testing G 1, Testing B 2,"
+2026-12-21,2026-12-21-rot-b7,setup move,"Testing-arena rotation block 7 (ROT3 re-score, from session 2026-12-21): re-score on data to 12-18 (after the Friday review FRIDAY-1218); 6 arena [names a relative-strength setup: GEN-261028-01-MACDhge0p12-Si]"
+2026-12-21,2026-12-21-origvar-1218,setup move,"1 original-research variant (C5-NMW-S-short, debatable / derived from NM1-cwt09-g10-vwaploss-short) into Testing C; 106 configs tried in 7 clusters;"
+2026-12-21,2026-12-21-gen-weekly-1220,setup move,"weekly Setup Generator batch of 5 (GEN2, default --min-long 5) placed in free testing seats (Testing G 3, Testing D 1, Testing B 1; all long), from"
+2026-12-21,2026-12-21-gen-fill-1221,setup move,"owner one-off Setup Generator seat fill (beyond the weekly 5): 9 GEN picks into free testing seats (Testing G 3, Testing D 2, Testing B 2, Testing C"
+2026-12-24,(calendar),note,half-day session (13:00 ET close); no session 12-25
+2026-12-28,2026-12-28-rot-b8,setup move,"Testing-arena rotation block 8 (ROT3 re-score, from session 2026-12-28): re-score on data to 12-24 (half day); 3 arena setups at the Graveyard floor [names a relative-strength setup: SR-R9F-inplay-momentum-vote]"
+2026-12-28,2026-12-28-gen-weekly-1227,setup move,"weekly Setup Generator batch of 5 (GEN2, default --min-long 5) placed in free testing seats (Testing A 3, Testing E 2; all long), from session"
+2026-12-29,2026-12-29-gy-move-1228,setup move,"GY-MOVE-1228 (owner 2026-12-28, after the close; from session 2026-12-29): Panic Flush Reversal CWT05-flush-m075-v3-long (Testing C) and RSI Collapse"
+2026-12-29,2026-12-29-gen-extra-1228,setup move,"extra Setup Generator batch of 5 (owner ask 2026-12-28; default --min-long 5) placed in free testing seats (Testing A 2, Testing C 2, Testing F 1;"
+2026-12-30,(calendar),note,journals were read at about 13:15 ET during this session: 12-30 is partial until re-extracted after the close; last complete session 2026-12-29
+2026-12-30,2026-12-30-gen-extra-1229,setup move,"extra Setup Generator batches (owner ask 2026-12-29; default --min-long 5), 12 tier-1 long picks placed in free testing seats (Testing A 5, Testing G"
