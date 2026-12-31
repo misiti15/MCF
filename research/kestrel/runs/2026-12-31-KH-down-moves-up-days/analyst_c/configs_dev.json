@@ -1,0 +1,126 @@
+{
+ "note": "Educational only \u2014 not financial advice",
+ "split": "dev",
+ "selftest": false,
+ "source": "DEV-score (2-year history bars)",
+ "bar": 3.1414881610888465,
+ "infra": {
+  "C1_events": 6358,
+  "floor": 2000,
+  "events_ok": true,
+  "top50_dropped_share": 0.00045714285714285713,
+  "dropped_ok": true,
+  "no_control_share": 0.0,
+  "control_ok": true,
+  "INFRA": false
+ },
+ "verdict_inputs": {
+  "split": "dev",
+  "C1_strict": {
+   "n": 6358.0,
+   "sessions": 175.0,
+   "avg": -0.17725198735742256,
+   "day_mean": -0.18211396724791074,
+   "dm_wo_best": -0.19314650740818715,
+   "dm_wo_top2": -0.20230501665662026,
+   "avg_wo_best": -0.18906986998313968,
+   "avg_wo_top2": -0.19939069890392797,
+   "best_day_share": null,
+   "day_t": -4.911136981356358,
+   "carry_t": -5.173873786484353
+  },
+  "C1_quote": {
+   "n": 6358.0,
+   "sessions": 175.0,
+   "avg": -0.3027451632985233,
+   "day_mean": -0.30609577475117133,
+   "dm_wo_best": -0.3169398526904962,
+   "dm_wo_top2": -0.32618378464775993,
+   "avg_wo_best": -0.31436998353109247,
+   "avg_wo_top2": -0.3247971649164598,
+   "best_day_share": null,
+   "day_t": -8.258637364949609,
+   "carry_t": -8.555579064592969
+  },
+  "C1_excess_strict": {
+   "n": 6358.0,
+   "sessions": 175.0,
+   "avg": -0.051920255977499066,
+   "day_mean": -0.05519336736362894,
+   "dm_wo_best": -0.06498089940801387,
+   "dm_wo_top2": -0.07153004771512857,
+   "avg_wo_best": -0.062410925562739965,
+   "avg_wo_top2": -0.06925003429779035,
+   "best_day_share": null,
+   "day_t": -1.8807558805498195,
+   "carry_t": -1.9536114870819026
+  },
+  "T1_dev_part_R_strict_gt_0": false,
+  "T4_dev_part_excess_gt_0": false
+ },
+ "configs": [
+  {
+   "n": 1,
+   "cell": "C1",
+   "kind": "registered",
+   "note": "P0-TRADE: shortable events in the top 50 of RDN950, 09:51 open"
+  },
+  {
+   "n": 2,
+   "cell": "C2",
+   "kind": "registered",
+   "note": "the same at 10:31 with RDN1030"
+  },
+  {
+   "n": 3,
+   "cell": "C3",
+   "kind": "registered",
+   "note": "side-free list: top 50 of RSF950, 09:51"
+  },
+  {
+   "n": 4,
+   "cell": "C4",
+   "kind": "registered",
+   "note": "the 10 highest-scored shortable events of RDN950, 09:51"
+  },
+  {
+   "n": 5,
+   "cell": "A1 / A2 own rebuild",
+   "kind": "rebuild",
+   "note": "gated cells of lane A re-implemented; not new configurations"
+  },
+  {
+   "n": 6,
+   "cell": "K1 flagged in advance",
+   "kind": "registered",
+   "note": "top 50 / 100, RDN vs RSF vs random, both anchors"
+  },
+  {
+   "n": 7,
+   "cell": "K2 flagged and tradable",
+   "kind": "registered",
+   "note": "funnel, both anchors"
+  },
+  {
+   "n": 8,
+   "cell": "K3 precision",
+   "kind": "registered",
+   "note": "top 50 and its shortable events vs base rate"
+  },
+  {
+   "n": 9,
+   "cell": "K4 tradability of the list",
+   "kind": "registered",
+   "note": "top 50 vs all eligible, both anchors"
+  },
+  {
+   "n": 10,
+   "cell": "PH1 C1 R split by whether the event made D25",
+   "kind": "post-hoc",
+   "note": "hindsight decomposition of the capture; cannot pass"
+  }
+ ],
+ "registered": 8,
+ "rebuilds": 1,
+ "post_hoc": 1
+}

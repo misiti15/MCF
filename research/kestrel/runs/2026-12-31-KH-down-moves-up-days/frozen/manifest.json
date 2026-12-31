@@ -1,0 +1,41 @@
+{
+ "files": {
+  "PREREG.md": "982fae5fc82ef29b1ebb703253e6c258884efefaaae2af0a10d07a452b6bfa4b",
+  "code/analyst_a_who.py": "399eecdc44baf57d7b9ef4abd79f94728d30201ac10cd1ca7ee519ce1217981d",
+  "code/analyst_b_anatomy.py": "e14d2033d0b1604594bb465df8ca618430bc24a4dd29361580c64264ee581ae8",
+  "code/analyst_c_trade_capture.py": "696f42bef6b5caf77cea58f48d1a589b0badfdf792d138b7a14ff43708de4707",
+  "code/build_kh06.py": "cbeab42ae28911720b95a2a51a283247f00f0eb2c872a39227e548896fb320e9",
+  "analyst_a/frozen_coefs.json": "ad0c971a119d5dc558ce7094ccc6deb97337501b66bcb810d47f4981c9057241",
+  "analyst_b/frozen_spec.json": "1fd493666f447bcc436c859976b4297e9043c496fb4a2662e378a7d1a5df5b41",
+  "analyst_c/frozen_c.json": "887d4a020cd916f8ad96912796f1db0942140ad422851926b9b6a74bb6467a53",
+  "frozen/ranker_coefs.json": "782006bfa6106cc7f79c00f4f329cd5185a26aeea9eaa7f1d25264d88f59ba12",
+  "build/sessions.csv": "3a823cd2a574ec38ea6cb30ac89017a535da229c4777bbe4a5b021d3b95ff83f",
+  "build/build_counts.json": "67b4ae42f90574c80538ceb2baf1f5f2ff44e0aca4c224e09b4b4fb221a88b88",
+  "build/daytype_holdout.csv": "507c3fa2fd6f8910363afb725d6130577f56be9382ee5862c8386f1ca73bde4b",
+  "analyst_b/dev_BA.csv": "e4a31719bec3d5fe1a27e0c09eeb939f7fd49b8f5551c9b7fcbebf7cf3b60765",
+  "analyst_b/dev_BB.csv": "8a3c60ce53b7fd0dc7e598c1be4550d86b8eb8b4389dc7fd612d61a252191bb1",
+  "analyst_b/dev_BC.csv": "84c2912a2eb8e1650bdd288e39dfeca1e17261ae014e3e848015b251fc011f00",
+  "analyst_b/dev_BD.csv": "bb5f9aae5cedde832436ffd14a8449600d3095f629b3e4893f57a166f5121828",
+  "analyst_b/dev_BT.csv": "a186736c59da10cf4971bb215526faa4596fbfad5f159ff5a12229e5f1d62e27",
+  "analyst_b/dev_P2.csv": "0f38aeaead3b3b3b8355f7a6f78f89ca348741652b2006eec259208134b13fd9",
+  "analyst_a/dev_rows.csv": "26e71ada05f56dd67693e7e65558a62a281b99ae92703cb2ce07463c9216b67e",
+  "analyst_c/configs_dev.json": "7159e8b732e61c0c4f4fb7215c1624b71dbfb6bca94bfee959f26978ec80100b"
+ },
+ "data_bytes": {
+  "universe06_dev.parquet": "d07b84f4e027ad5fa079cfee42ff7f181755fda1f2472104788c34c361b781d2",
+  "universe06_holdout.parquet": "3b2509b099612c193607939b0a99f8d756dcd31d25fcf5442c889cbc69d68f71",
+  "catalyst06_holdout.parquet": "cd7b98177db62aac9ca484ec08f95290afd5e1aa7115227e736b10ece64be484",
+  "dnlist950_holdout.parquet": "56b8fc6721859229e81a927997239d4842f93fe3023032bfbc9dc21c81480438",
+  "dnlist1030_holdout.parquet": "236e9ae016395735a3da61e707fde8c6f3f3f8876b18e6b44f966f9758def7c4",
+  "uplist950_holdout.parquet": "b049703e2ee8e6c33ab80c9d8a3f7d221d64ade9f32328c6d03633f42e7b8dbb",
+  "uplist1030_holdout.parquet": "7cb203f95491918a047eadf8d03d73dbc2b6b250785603b7817168e557b88f72"
+ },
+ "kh04_frozen_coefs": "96fc00cb3c4a2aae43f975c2cae4203ce15fcaea8101ee65a6b64beb8d06b964",
+ "this_script": "caef76163d3624abe3746e5a9021effe0446640684fe10084fd63e125a1eebd3",
+ "commands": [
+  "$PY code/analyst_a_who.py holdout",
+  "$PY code/analyst_b_anatomy.py holdout --data /home/user/kh06-scratch --out holdout/analyst_b",
+  "$PY code/analyst_c_trade_capture.py holdout --data /home/user/kh06-scratch --run . --out holdout/analyst_c --confirm-holdout"
+ ],
+ "note": "Educational only \u2014 not financial advice"
+}

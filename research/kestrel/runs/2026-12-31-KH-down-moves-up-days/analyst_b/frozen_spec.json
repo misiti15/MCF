@@ -1,0 +1,53 @@
+{
+ "head": "Educational only \u2014 not financial advice",
+ "what": "KH-06 analyst B frozen specification for lane B (ANATOMY). Lane B has no fitted weights: everything is a fixed definition. Frozen on DEV 2026-12-31 before any holdout read.",
+ "script": "code/analyst_b_anatomy.py",
+ "script_sha256": "e14d2033d0b1604594bb465df8ca618430bc24a4dd29361580c64264ee581ae8",
+ "holdout_command": "python code/analyst_b_anatomy.py holdout --data /home/user/kh06-scratch --out holdout/analyst_b   (ONCE; add --posthoc for the counted exploratory rows)",
+ "facts": {
+  "F1": "catalyst06_holdout F1_950/F1_1030",
+  "F2": "F2_950/F2_1030 (sub-row: F2pm_950)",
+  "F3": "F3_950/F3_1030; registered row = news_live sessions, back-filled shown apart",
+  "F4..F15": "universe06 F4_950..F15_950 and F4_1030..F15_1030 as built (PREREG section 6 thresholds; none re-cut)"
+ },
+ "matcher": {
+  "pool": "same session, eligible at the anchor, on neither 25-list",
+  "cell": "or20 quintile x atr_pct tercile x ladv tercile (builder bins; _1030 bins at 10:30)",
+  "pick": "5 nearest by |or20 difference|, ties A-Z; fewer than 5 -> all; none -> mover dropped and counted"
+ },
+ "statistics": {
+  "unit": "per-session value in percentage points",
+  "best_day": "the session that helps the sign of the mean most",
+  "day_t": "mcf.analytics.robust.day_t",
+  "carry_t": "Newey-West, 5 session lags",
+  "two_group_rows": "BC (S950 up-state vs other) and BD (ex-post up vs down): Welch t; carry t = Newey-West t of the dummy slope"
+ },
+ "bars": {
+  "dev": 3.14,
+  "holdout_gated": 2.54,
+  "lane_b_row_marked": 3.03,
+  "B1_size_floor_points": 5.0,
+  "B1_min_marked_names": 3,
+  "P1_band_points": 2.0
+ },
+ "B1": "per session with >= 3 earn_bad_950 names: (those in D25_950 \u2212 those in U25_950) / marked x 100; two-sided; verdict logic Y1-Y6 in b1_rows()",
+ "matching_residual_caveat": "DEV placebo P2 (first control minus the other four) is not zero for F5 at both anchors (+1.39 / +1.59 points, t 3.3 / 3.7) and F11 at 09:50 (\u22121.75, t \u22122.8): a holdout BA difference under about 2 points is inside the matcher's own residual and must not be called 'marked' even above the 3.03 bar",
+ "dev_tables": {
+  "dev_BA.csv": "e4a31719bec3d5fe1a27e0c09eeb939f7fd49b8f5551c9b7fcbebf7cf3b60765",
+  "dev_BB.csv": "8a3c60ce53b7fd0dc7e598c1be4550d86b8eb8b4389dc7fd612d61a252191bb1",
+  "dev_BC.csv": "84c2912a2eb8e1650bdd288e39dfeca1e17261ae014e3e848015b251fc011f00",
+  "dev_BD.csv": "bb5f9aae5cedde832436ffd14a8449600d3095f629b3e4893f57a166f5121828",
+  "dev_BT.csv": "a186736c59da10cf4971bb215526faa4596fbfad5f159ff5a12229e5f1d62e27",
+  "dev_MDE.csv": "9ef3b1bdb800300b824f4ea91647aaf8c131fe7b4c8b10a018a39b97ec5928ac",
+  "dev_P2.csv": "0f38aeaead3b3b3b8355f7a6f78f89ca348741652b2006eec259208134b13fd9",
+  "dev_match_counts.csv": "e5a8b00d975df746c15f8c364bdb4f23e7fcffc41f327b6cba1b74f0a53c4d19",
+  "dev_posthoc_BA.csv": "9103a9c62a922cdaa27656f3fe49ba068a198ed3df21ab906f6b8b57b65fc5f8",
+  "dev_posthoc_BB.csv": "db6e1f84264f29c93cd65a26023eeaabf9022b8f0c9045641f93bad4f53a8278",
+  "dev_posthoc_match_counts.csv": "1adbe38f744b8e3c8326c74935be0a3a46d89bea6202ffc46d37bcb1770634ba"
+ },
+ "configs_dev": {
+  "registered": 77,
+  "post_hoc": 33,
+  "detail": "BA 24, BB 24, BC 12, BD 12, BT 4, P2 1; post-hoc PH1 20, PH2 12, matcher or20 diagnostic 1"
+ }
+}

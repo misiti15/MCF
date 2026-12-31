@@ -1,0 +1,214 @@
+Educational only — not financial advice
+KH-06 analyst B, lane B anatomy. Block: DEV-score 2025-09-09..2026-05-21, 2-year history bars. Bar study; shares in percentage points.
+rows 197,597; sessions 175; facts ['F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'F13', 'F14', 'F15']
+
+=== dev_MDE.csv ===
+fact anchor subset  sessions  placebo_sd  placebo_mde  BA_sd  BA_mde
+  F4    950              175        4.88         0.92   8.79    1.66
+  F5    950              175        5.57         1.05   9.93    1.87
+  F6    950              175        4.29         0.81   5.03    0.95
+  F7    950              175        5.79         1.09  12.15    2.29
+  F8    950              175        8.01         1.51   8.91    1.68
+  F9    950              175        8.55         1.61  11.40    2.15
+ F10    950              175       11.48         2.16  17.41    3.28
+ F11    950              175        8.23         1.55  13.99    2.63
+ F12    950              175        9.10         1.71  17.30    3.26
+ F13    950              175        3.00         0.56   6.84    1.29
+ F14    950              175        4.73         0.89   5.14    0.97
+ F15    950              175        8.56         1.61  11.69    2.20
+  F4   1030              175        4.18         0.79   7.94    1.50
+  F5   1030              175        5.64         1.06  11.61    2.19
+  F6   1030              175        3.78         0.71   5.06    0.95
+  F7   1030              175        5.08         0.96  10.66    2.01
+  F8   1030              175        6.96         1.31   9.16    1.73
+  F9   1030              175        8.39         1.58  10.79    2.03
+ F10   1030              175       11.16         2.10  17.32    3.26
+ F11   1030              175        8.26         1.55  15.29    2.88
+ F12   1030              175        9.24         1.74  16.83    3.17
+ F13   1030              175        3.05         0.57   7.10    1.34
+ F14   1030              175        4.35         0.82   6.19    1.16
+ F15   1030              175        8.29         1.56  11.84    2.23
+
+=== dev_match_counts.csv ===
+   variant anchor  movers  movers_matched  dropped_no_control  share_dropped  with_5_controls  pairs  sessions  or20_pctl_movers  or20_pctl_ctrl1  or20_pctl_ctrl2to5  movers_in_top_or20_quintile
+registered    950    4375            4375                   0           0.00             4371  21867       175              0.72             0.72                0.71                         0.51
+registered   1030    4375            4375                   0           0.00             4375  21875       175              0.70             0.69                0.69                         0.48
+
+=== dev_P2.csv ===
+        row                     name subset tier  n_movers  sessions  mean  wo_best  wo_top2  best_share  day_t  carry_t
+  P2-F4-950                 gap down         all      4371       175  0.72     0.56     0.44        0.22   1.95     1.47
+  P2-F5-950                   gap up         all      4371       175  1.39     1.25     1.13        0.11   3.30     3.32
+  P2-F6-950     heavy drop yesterday         all      4371       175 -0.24    -0.19    -0.13        0.23  -0.75    -0.89
+  P2-F7-950                   run-up         all      4371       175  0.49     0.38     0.29        0.22   1.12     1.13
+  P2-F8-950      sector down, SPY up         all      4371       175  1.06     0.93     0.80        0.13   1.75     1.77
+  P2-F9-950       weaker than sector         all      4371       175  1.30     1.13     0.96        0.14   2.01     2.26
+ P2-F10-950               under VWAP         all      4371       175 -0.62    -0.41    -0.25        0.34  -0.71    -0.88
+ P2-F11-950               at the low         all      4371       175 -1.75    -1.62    -1.50        0.08  -2.81    -3.02
+ P2-F12-950       not a common stock         all      4371       175 -1.18    -1.04    -0.92        0.12  -1.72    -1.78
+ P2-F13-950 leveraged / inverse fund         all      4371       175 -0.02     0.03     0.07        2.85  -0.07    -0.06
+ P2-F14-950               restricted         all      4371       175  0.52     0.36     0.25        0.32   1.47     1.21
+ P2-F15-950       not easy to borrow         all      4371       175 -0.60    -0.47    -0.35        0.22  -0.92    -0.91
+ P2-F4-1030                 gap down         all      4375       175  0.87     0.73     0.66        0.17   2.77     2.55
+ P2-F5-1030                   gap up         all      4375       175  1.59     1.42     1.25        0.11   3.74     3.09
+ P2-F6-1030     heavy drop yesterday         all      4375       175 -0.53    -0.43    -0.37        0.20  -1.86    -1.95
+ P2-F7-1030                   run-up         all      4375       175  0.50     0.38     0.31        0.24   1.29     1.33
+ P2-F8-1030      sector down, SPY up         all      4375       175  0.47     0.34     0.21        0.29   0.90     1.08
+ P2-F9-1030       weaker than sector         all      4375       175  0.57     0.34     0.17        0.39   0.89     0.79
+P2-F10-1030               under VWAP         all      4375       175 -0.67    -0.48    -0.31        0.29  -0.80    -0.81
+P2-F11-1030               at the low         all      4375       175 -0.71    -0.53    -0.40        0.26  -1.13    -1.27
+P2-F12-1030       not a common stock         all      4375       175 -1.78    -1.64    -1.50        0.09  -2.55    -2.36
+P2-F13-1030 leveraged / inverse fund         all      4375       175 -0.18    -0.13    -0.08        0.31  -0.79    -0.72
+P2-F14-1030               restricted         all      4375       175  0.31     0.16     0.07        0.49   0.96     0.92
+P2-F15-1030       not easy to borrow         all      4375       175 -0.76    -0.65    -0.54        0.15  -1.21    -1.06
+
+=== dev_BA.csv ===
+        row                     name subset tier  n_movers  share_D25  share_ctrl  sessions  mean  wo_best  wo_top2  best_share  day_t  carry_t  recall_of_D25  precision  base_rate  lift_mean  lift_day_t
+  BA-F4-950                 gap down         all      4375       7.15        2.78       175  4.37     4.06     3.77        0.08   6.57     5.98           7.15      10.19       2.21      14.00        9.26
+  BA-F5-950                   gap up         all      4375      11.41        3.46       175  7.95     7.66     7.43        0.04  10.59     8.92          11.41      13.59       2.21      16.63       12.51
+  BA-F6-950     heavy drop yesterday         all      4375       2.88        2.77       175  0.11    -0.04    -0.17        1.32   0.30     0.30           2.88       2.60       2.21       0.92        1.81
+  BA-F7-950                   run-up         all      4375       9.35        4.80       175  4.55     4.20     3.92        0.08   4.95     4.12           9.35       6.13       2.21       4.87        6.60
+  BA-F8-950      sector down, SPY up         all      4375      14.86       15.59       175 -0.73    -0.59    -0.47        0.19  -1.09    -1.07          14.86       2.34       2.21      -0.08       -0.57
+  BA-F9-950       weaker than sector         all      4375      16.32       12.31       175  4.01     3.73     3.47        0.07   4.65     4.06          16.32       5.32       2.21       3.62       10.69
+ BA-F10-950               under VWAP         all      4375      53.10       51.45       175  1.64     1.37     1.13        0.17   1.25     1.03          53.10       2.33       2.21       0.23        3.42
+ BA-F11-950               at the low         all      4375      21.99       23.15       175 -1.16    -0.97    -0.78        0.17  -1.10    -0.93          21.99       1.74       2.21      -0.27       -2.53
+ BA-F12-950       not a common stock         all      4375      24.41       22.45       175  1.96     1.59     1.28        0.19   1.50     1.32          24.41       1.81       2.21      -0.35       -2.96
+ BA-F13-950 leveraged / inverse fund         all      4375       4.43        2.12       175  2.32     2.12     1.96        0.09   4.48     4.33           4.43       2.67       2.21       0.45        1.35
+ BA-F14-950               restricted         all      4375       4.43        2.92       175  1.51     1.39     1.28        0.09   3.89     4.07           4.43       4.00       2.21       2.71        5.14
+ BA-F15-950       not easy to borrow         all      4375      18.33       16.39       175  1.95     1.66     1.39        0.15   2.20     1.81          18.33       2.03       2.21      -0.15       -1.36
+ BA-F4-1030                 gap down         all      4375       6.74        2.75       175  3.99     3.62     3.45        0.10   6.65     4.95           6.74       9.61       2.24      13.44        9.05
+ BA-F5-1030                   gap up         all      4375      10.81        3.39       175  7.42     7.09     6.76        0.05   8.46     7.36          10.81      12.93       2.24      15.29       11.06
+ BA-F6-1030     heavy drop yesterday         all      4375       2.74        2.78       175 -0.04     0.04     0.11        2.12  -0.10    -0.10           2.74       2.49       2.24       0.91        1.77
+ BA-F7-1030                   run-up         all      4375       9.01        4.77       175  4.24     3.99     3.75        0.06   5.26     4.56           9.01       5.95       2.24       4.58        6.78
+ BA-F8-1030      sector down, SPY up         all      4375      13.28       14.13       175 -0.85    -0.59    -0.33        0.32  -1.23    -1.32          13.28       2.32       2.24      -0.12       -0.84
+ BA-F9-1030       weaker than sector         all      4375      17.90       13.28       175  4.61     4.34     4.10        0.07   5.66     4.82          17.90       4.47       2.24       2.41       10.62
+BA-F10-1030               under VWAP         all      4375      50.19       50.00       175  0.19    -0.06    -0.31        1.29   0.15     0.13          50.19       2.29       2.24       0.18        2.21
+BA-F11-1030               at the low         all      4375      22.86       18.53       175  4.32     4.06     3.82        0.07   3.74     3.54          22.86       2.42       2.24       0.65        2.97
+BA-F12-1030       not a common stock         all      4375      25.12       22.71       175  2.41     2.11     1.80        0.13   1.90     1.76          25.12       1.88       2.24      -0.30       -2.47
+BA-F13-1030 leveraged / inverse fund         all      4375       4.69        2.09       175  2.60     2.38     2.19        0.09   4.84     4.71           4.69       2.82       2.24       0.60        1.71
+BA-F14-1030               restricted         all      4375       5.23        2.90       175  2.33     2.17     2.04        0.07   4.98     5.02           5.23       4.34       2.24       2.97        5.27
+BA-F15-1030       not easy to borrow         all      4375      18.49       16.29       175  2.20     1.88     1.60        0.15   2.46     2.27          18.49       2.08       2.24      -0.12       -1.07
+
+=== dev_BB.csv ===
+        row                     name subset tier  n_D25  share_D25  share_U25  D25_with_fact  U25_with_fact  sessions  mean  wo_best  wo_top2  best_share  day_t  carry_t
+  BB-F4-950                 gap down         all   4375       7.15       8.66            313            379       175 -1.51    -1.06    -0.72        0.30  -1.87    -2.25
+  BB-F5-950                   gap up         all   4375      11.41      10.93            499            478       175  0.48    -0.02    -0.32        1.05   0.53     0.59
+  BB-F6-950     heavy drop yesterday         all   4375       2.88       3.43            126            150       175 -0.55    -0.28    -0.09        0.50  -1.02    -1.05
+  BB-F7-950                   run-up         all   4375       9.35       7.70            409            337       175  1.65     1.38     1.16        0.17   2.08     2.13
+  BB-F8-950      sector down, SPY up         all   4375      14.86      13.94            650            610       175  0.91     0.67     0.42        0.28   1.06     1.23
+  BB-F9-950       weaker than sector         all   4375      16.32      14.99            714            656       175  1.33     1.06     0.83        0.21   1.33     1.13
+ BB-F10-950               under VWAP         all   4375      53.10      48.18           2323           2108       175  4.91     4.57     4.25        0.07   2.88     2.48
+ BB-F11-950               at the low         all   4375      21.99      19.18            962            839       175  2.81     2.44     2.17        0.14   2.09     1.86
+ BB-F12-950       not a common stock         all   4375      24.41      26.58           1068           1163       175 -2.17    -1.89    -1.62        0.14  -1.68    -1.97
+ BB-F13-950 leveraged / inverse fund         all   4375       4.43       4.64            194            203       175 -0.21    -0.00     0.18        1.00  -0.29    -0.35
+ BB-F14-950               restricted         all   4375       4.43       5.21            194            228       175 -0.78    -0.60    -0.46        0.24  -1.67    -2.14
+ BB-F15-950       not easy to borrow         all   4375      18.33      21.85            802            956       175 -3.52    -3.24    -3.01        0.08  -3.04    -3.39
+ BB-F4-1030                 gap down         all   4375       6.74       8.50            295            372       175 -1.76    -1.24    -0.90        0.30  -2.17    -2.30
+ BB-F5-1030                   gap up         all   4375      10.81      10.38            473            454       175  0.43    -0.09    -0.49        1.21   0.44     0.51
+ BB-F6-1030     heavy drop yesterday         all   4375       2.74       3.18            120            139       175 -0.43    -0.23    -0.12        0.47  -0.91    -0.92
+ BB-F7-1030                   run-up         all   4375       9.01       8.43            394            369       175  0.57     0.32     0.12        0.44   0.72     0.67
+ BB-F8-1030      sector down, SPY up         all   4375      13.28      12.57            581            550       175  0.71     0.39     0.16        0.45   0.79     0.81
+ BB-F9-1030       weaker than sector         all   4375      17.90      16.59            783            726       175  1.30     1.08     0.88        0.18   1.36     1.46
+BB-F10-1030               under VWAP         all   4375      50.19      47.47           2196           2077       175  2.72     2.39     2.06        0.13   1.54     1.39
+BB-F11-1030               at the low         all   4375      22.86      21.85           1000            956       175  1.01     0.69     0.37        0.32   0.70     0.61
+BB-F12-1030       not a common stock         all   4375      25.12      28.14           1099           1231       175 -3.02    -2.74    -2.50        0.10  -2.36    -2.46
+BB-F13-1030 leveraged / inverse fund         all   4375       4.69       5.05            205            221       175 -0.37    -0.14     0.07        0.62  -0.48    -0.62
+BB-F14-1030               restricted         all   4375       5.23       6.49            229            284       175 -1.26    -1.15    -1.04        0.09  -2.75    -2.84
+BB-F15-1030       not easy to borrow         all   4375      18.49      22.77            809            996       175 -4.27    -4.00    -3.75        0.07  -3.79    -4.33
+
+=== dev_BC.csv ===
+   row                     name subset  sessions_a  sessions_b  mean_a  mean_b  mean  wo_best  wo_top2  day_t  carry_t  mde
+ BC-F4                 gap down                 52         123    4.02    4.52 -0.50    -0.30    -0.14  -0.33    -0.39 3.85
+ BC-F5                   gap up                 52         123    7.74    8.03 -0.29    -0.08     0.14  -0.17    -0.21 4.30
+ BC-F6     heavy drop yesterday                 52         123   -0.32    0.30 -0.62    -0.39    -0.24  -0.74    -0.76 2.10
+ BC-F7                   run-up                 52         123    2.74    5.31 -2.57    -2.33    -2.14  -1.50    -1.55 4.26
+ BC-F8      sector down, SPY up                 52         123   -1.80   -0.28 -1.52    -1.07    -0.74  -1.06    -1.14 3.55
+ BC-F9       weaker than sector                 52         123    3.46    4.24 -0.78    -0.40    -0.10  -0.42    -0.48 4.59
+BC-F10               under VWAP                 52         123    3.62    0.81  2.80     2.03     1.35   0.99     0.96 7.03
+BC-F11               at the low                 52         123    2.22   -2.59  4.80     4.00     3.42   2.16     2.19 5.53
+BC-F12       not a common stock                 52         123    4.03    1.09  2.94     1.72     0.80   0.96     1.02 7.60
+BC-F13 leveraged / inverse fund                 52         123    3.08    2.00  1.08     0.56     0.07   0.89     0.88 3.03
+BC-F14               restricted                 52         123    1.86    1.37  0.50     0.08    -0.18   0.54     0.61 2.28
+BC-F15       not easy to borrow                 52         123    3.92    1.11  2.81     1.89     1.02   1.35     1.59 5.17
+
+=== dev_BD.csv ===
+   row                     name subset  sessions_a  sessions_b  mean_a  mean_b  mean  wo_best  wo_top2  day_t  carry_t   mde  share_D25_flat
+ BD-F4                 gap down                 54          35    5.85    5.60  0.25    -0.09    -0.45   0.18     0.18  3.51            8.60
+ BD-F5                   gap up                 54          35   10.44   10.97 -0.53    -0.33    -0.13  -0.16    -0.14  8.20           12.19
+ BD-F6     heavy drop yesterday                 54          35    2.15    3.89 -1.74    -1.70    -1.65  -1.37    -1.44  3.17            2.93
+ BD-F7                   run-up                 54          35   10.07    5.03  5.05     4.18     3.36   2.37     2.46  5.29           10.65
+ BD-F8      sector down, SPY up                 54          35   11.48   12.80 -1.32    -1.10    -0.88  -0.31    -0.33 10.74           17.81
+ BD-F9       weaker than sector                 54          35   15.56   14.63  0.93     0.39     0.06   0.35     0.34  6.50           17.49
+BD-F10               under VWAP                 54          35   55.04   47.66  7.38     6.61     5.88   1.85     1.80  9.92           54.09
+BD-F11               at the low                 54          35   22.15   22.86 -0.71    -0.29     0.14  -0.20    -0.21  8.70           21.53
+BD-F12       not a common stock                 54          35   27.78   25.71  2.06     0.85    -0.25   0.44     0.42 11.64           21.77
+BD-F13 leveraged / inverse fund                 54          35    6.74    4.23  2.51     1.88     1.39   1.36     1.28  4.61            3.07
+BD-F14               restricted                 54          35    5.26    2.86  2.40     2.05     1.84   2.38     2.28  2.52            4.56
+BD-F15       not easy to borrow                 54          35   24.15   16.80  7.35     6.45     5.58   2.54     2.84  7.19           15.30
+
+=== dev_BT.csv ===
+row                                                                                               what expost_type  sessions  sessions_a  sessions_b   mean  median_session    sd  day_t  carry_t
+BT1                      DAYDN names: median share of the open-to-low fall made by the 09:49 close (%)         all       175         NaN         NaN  28.71           28.43 13.42    NaN      NaN
+BT1                      DAYDN names: median share of the open-to-low fall made by the 09:49 close (%)          up        54         NaN         NaN  31.26           32.11 14.23    NaN      NaN
+BT1                      DAYDN names: median share of the open-to-low fall made by the 09:49 close (%)        flat        86         NaN         NaN  30.28           28.41 12.46    NaN      NaN
+BT1                      DAYDN names: median share of the open-to-low fall made by the 09:49 close (%)        down        35         NaN         NaN  20.92           18.84 11.80    NaN      NaN
+BT1 DAYDN names: median share of the open-to-low fall made by the 09:49 close (%) — up minus down days   up − down        89       54.00       35.00  10.34             NaN   NaN   3.72     3.68
+BT2                      DAYDN names: median share of the open-to-low fall made by the 10:29 close (%)         all       175         NaN         NaN  46.79           48.24 14.94    NaN      NaN
+BT2                      DAYDN names: median share of the open-to-low fall made by the 10:29 close (%)          up        54         NaN         NaN  47.36           51.01 13.92    NaN      NaN
+BT2                      DAYDN names: median share of the open-to-low fall made by the 10:29 close (%)        flat        86         NaN         NaN  49.40           49.11 14.63    NaN      NaN
+BT2                      DAYDN names: median share of the open-to-low fall made by the 10:29 close (%)        down        35         NaN         NaN  39.49           40.29 15.26    NaN      NaN
+BT2 DAYDN names: median share of the open-to-low fall made by the 10:29 close (%) — up minus down days   up − down        89       54.00       35.00   7.87             NaN   NaN   2.46     2.64
+BT3                          D25_950 names with >= 1 ATR14 of fall left after the 09:51 entry open (%)         all       175         NaN         NaN  55.51           56.00 26.35    NaN      NaN
+BT3                          D25_950 names with >= 1 ATR14 of fall left after the 09:51 entry open (%)          up        54         NaN         NaN  49.11           44.00 25.09    NaN      NaN
+BT3                          D25_950 names with >= 1 ATR14 of fall left after the 09:51 entry open (%)        flat        86         NaN         NaN  52.51           54.00 25.00    NaN      NaN
+BT3                          D25_950 names with >= 1 ATR14 of fall left after the 09:51 entry open (%)        down        35         NaN         NaN  72.77           76.00 24.80    NaN      NaN
+BT3     D25_950 names with >= 1 ATR14 of fall left after the 09:51 entry open (%) — up minus down days   up − down        89       54.00       35.00 -23.66             NaN   NaN  -4.38    -3.80
+BT4                         D25_1030 names with >= 1 ATR14 of fall left after the 10:31 entry open (%)         all       175         NaN         NaN  40.85           36.00 25.99    NaN      NaN
+BT4                         D25_1030 names with >= 1 ATR14 of fall left after the 10:31 entry open (%)          up        54         NaN         NaN  34.15           32.00 24.26    NaN      NaN
+BT4                         D25_1030 names with >= 1 ATR14 of fall left after the 10:31 entry open (%)        flat        86         NaN         NaN  37.40           36.00 22.87    NaN      NaN
+BT4                         D25_1030 names with >= 1 ATR14 of fall left after the 10:31 entry open (%)        down        35         NaN         NaN  59.66           60.00 27.67    NaN      NaN
+BT4    D25_1030 names with >= 1 ATR14 of fall left after the 10:31 entry open (%) — up minus down days   up − down        89       54.00       35.00 -25.51             NaN   NaN  -4.46    -3.72
+
+=== dev_posthoc_match_counts.csv ===
+                                                 variant anchor  movers  movers_matched  dropped_no_control  share_dropped  with_5_controls  pairs  sessions  or20_pctl_movers  or20_pctl_ctrl1  or20_pctl_ctrl2to5  movers_in_top_or20_quintile
+      post-hoc PH1: common stocks only (movers and pool)    950    3307            3307                   0           0.00             3285  16479       175              0.75             0.75                0.74                         0.55
+post-hoc PH2: matched on the signed-gap quintile as well    950    4375            4278                  97           0.02             2423  17346       175              0.72             0.71                0.70                         0.51
+
+=== dev_posthoc_BA.csv ===
+                                                 variant        row                     name subset tier  n_movers  share_D25  share_ctrl  sessions  mean  wo_best  wo_top2  best_share  day_t  carry_t  recall_of_D25  precision  base_rate  lift_mean  lift_day_t
+      post-hoc PH1: common stocks only (movers and pool)  BA-F4-950                 gap down         all      3307       6.85        2.44       175  4.41     4.19     3.98        0.06   7.83     6.80           6.89      13.75       2.39      16.10        8.73
+      post-hoc PH1: common stocks only (movers and pool)  BA-F5-950                   gap up         all      3307      10.75        3.06       175  7.69     7.52     7.36        0.03  11.88     8.42          11.01      16.94       2.39      20.28       12.06
+      post-hoc PH1: common stocks only (movers and pool)  BA-F6-950     heavy drop yesterday         all      3307       2.69        2.70       175 -0.02     0.08     0.13        5.39  -0.05    -0.05           2.66       2.67       2.39       0.64        1.28
+      post-hoc PH1: common stocks only (movers and pool)  BA-F7-950                   run-up         all      3307       6.75        4.53       175  2.22     1.80     1.57        0.19   3.11     2.86           6.14       4.47       2.39       3.61        5.00
+      post-hoc PH1: common stocks only (movers and pool)  BA-F8-950      sector down, SPY up         all      3307      17.99       18.57       175 -0.58    -0.42    -0.29        0.27  -0.83    -0.85          18.84       2.51       2.39      -0.15       -1.11
+      post-hoc PH1: common stocks only (movers and pool)  BA-F9-950       weaker than sector         all      3307      19.63       15.00       175  4.63     4.37     4.16        0.06   4.81     4.51          19.66       5.63       2.39       3.71       11.49
+      post-hoc PH1: common stocks only (movers and pool) BA-F10-950               under VWAP         all      3307      54.45       51.41       175  3.03     2.78     2.53        0.09   2.36     1.78          54.25       2.57       2.39       0.27        4.55
+      post-hoc PH1: common stocks only (movers and pool) BA-F11-950               at the low         all      3307      21.17       21.86       175 -0.69    -0.46    -0.29        0.33  -0.68    -0.64          21.62       2.04       2.39      -0.21       -1.97
+      post-hoc PH1: common stocks only (movers and pool) BA-F14-950               restricted         all      3307       2.98        1.93       175  1.04     0.95     0.87        0.10   3.18     3.37           3.08       4.82       2.39       3.39        4.52
+      post-hoc PH1: common stocks only (movers and pool) BA-F15-950       not easy to borrow         all      3307       0.65        0.65       175 -0.00     0.04     0.06       13.13  -0.02    -0.02           0.67       2.54       2.39       0.00        0.01
+post-hoc PH2: matched on the signed-gap quintile as well  BA-F4-950                 gap down         all      4278       7.12        2.49       175  4.63     4.33     4.06        0.07   7.36     6.59           7.15      10.19       2.21      14.00        9.26
+post-hoc PH2: matched on the signed-gap quintile as well  BA-F5-950                   gap up         all      4278      11.49        4.11       175  7.38     7.16     6.96        0.03  10.86     9.06          11.41      13.59       2.21      16.63       12.51
+post-hoc PH2: matched on the signed-gap quintile as well  BA-F6-950     heavy drop yesterday         all      4278       2.87        2.73       175  0.14    -0.02    -0.15        1.18   0.34     0.36           2.88       2.60       2.21       0.92        1.81
+post-hoc PH2: matched on the signed-gap quintile as well  BA-F7-950                   run-up         all      4278       9.35        4.58       175  4.76     4.44     4.18        0.07   5.27     4.58           9.35       6.13       2.21       4.87        6.60
+post-hoc PH2: matched on the signed-gap quintile as well  BA-F8-950      sector down, SPY up         all      4278      14.85       15.04       175 -0.20    -0.03     0.10        0.86  -0.29    -0.30          14.86       2.34       2.21      -0.08       -0.57
+post-hoc PH2: matched on the signed-gap quintile as well  BA-F9-950       weaker than sector         all      4278      16.18       10.08       175  6.10     5.87     5.67        0.04   7.95     7.23          16.32       5.32       2.21       3.62       10.69
+post-hoc PH2: matched on the signed-gap quintile as well BA-F10-950               under VWAP         all      4278      53.08       50.60       175  2.48     2.22     2.00        0.11   2.00     1.72          53.10       2.33       2.21       0.23        3.42
+post-hoc PH2: matched on the signed-gap quintile as well BA-F11-950               at the low         all      4278      21.95       23.53       175 -1.58    -1.38    -1.20        0.13  -1.58    -1.30          21.99       1.74       2.21      -0.27       -2.53
+post-hoc PH2: matched on the signed-gap quintile as well BA-F12-950       not a common stock         all      4278      24.46       23.40       175  1.07     0.75     0.43        0.30   0.84     0.70          24.41       1.81       2.21      -0.35       -2.96
+post-hoc PH2: matched on the signed-gap quintile as well BA-F13-950 leveraged / inverse fund         all      4278       4.38        2.53       175  1.86     1.68     1.52        0.10   3.68     3.98           4.43       2.67       2.21       0.45        1.35
+post-hoc PH2: matched on the signed-gap quintile as well BA-F14-950               restricted         all      4278       4.45        2.52       175  1.93     1.79     1.66        0.08   4.96     5.14           4.43       4.00       2.21       2.71        5.14
+post-hoc PH2: matched on the signed-gap quintile as well BA-F15-950       not easy to borrow         all      4278      18.32       17.08       175  1.24     0.97     0.71        0.22   1.43     1.23          18.33       2.03       2.21      -0.15       -1.36
+
+=== dev_posthoc_BB.csv ===
+                                           variant        row                 name subset tier  share_D25  share_U25  sessions  mean  wo_best  wo_top2  best_share  day_t  carry_t
+post-hoc PH1: common stocks only (movers and pool)  BB-F4-950             gap down         all       6.85       8.13       175 -1.28    -1.05    -0.87        0.19  -1.72    -1.59
+post-hoc PH1: common stocks only (movers and pool)  BB-F5-950               gap up         all      10.75      10.79       175 -0.04     0.15     0.32        4.62  -0.05    -0.05
+post-hoc PH1: common stocks only (movers and pool)  BB-F6-950 heavy drop yesterday         all       2.69       3.70       175 -1.02    -0.69    -0.43        0.33  -1.72    -1.70
+post-hoc PH1: common stocks only (movers and pool)  BB-F7-950               run-up         all       6.75       6.16       175  0.58     0.16    -0.07        0.73   0.78     0.73
+post-hoc PH1: common stocks only (movers and pool)  BB-F8-950  sector down, SPY up         all      17.99      17.49       175  0.50     0.22    -0.04        0.55   0.53     0.55
+post-hoc PH1: common stocks only (movers and pool)  BB-F9-950   weaker than sector         all      19.63      18.16       175  1.47     1.19     0.94        0.19   1.25     1.08
+post-hoc PH1: common stocks only (movers and pool) BB-F10-950           under VWAP         all      54.45      48.37       175  6.07     5.73     5.39        0.06   3.74     2.98
+post-hoc PH1: common stocks only (movers and pool) BB-F11-950           at the low         all      21.17      17.87       175  3.30     2.93     2.65        0.12   2.81     2.50
+post-hoc PH1: common stocks only (movers and pool) BB-F14-950           restricted         all       2.98       4.33       175 -1.36    -1.17    -0.99        0.14  -2.84    -3.43
+post-hoc PH1: common stocks only (movers and pool) BB-F15-950   not easy to borrow         all       0.65       0.93       175 -0.28    -0.21    -0.14        0.25  -1.30    -1.27
+
+configurations run: 109  [('BA', 24), ('BB', 24), ('BC', 12), ('BD', 12), ('P2', 1), ('BT', 4), ('PH1', 20), ('PH2', 12)]
