@@ -1,0 +1,303 @@
+{
+ "seam": {
+  "sessions": {
+   "2025-05-01": {
+    "dev_fit_weights_held": true,
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 242092,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2025-06-23": {
+    "dev_fit_weights_held": true,
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 212789,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2025-08-13": {
+    "dev_fit_weights_held": true,
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 232787,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2025-10-02": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 240317,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2025-11-20": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 273141,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2026-01-15": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 240361,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2026-03-09": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 305689,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2026-04-28": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 273309,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2026-06-17": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 288959,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2026-08-07": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 270075,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2026-09-28": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 261492,
+    "cells_changed": 0,
+    "columns_changed": []
+   },
+   "2026-11-16": {
+    "s0_and_0940_0949_closes_identical": true,
+    "later_bars_removed": true,
+    "cells_compared": 280020,
+    "cells_changed": 0,
+    "columns_changed": []
+   }
+  },
+  "n_sessions": 12,
+  "cells_compared": 3121031,
+  "cells_changed": 0,
+  "columns_not_compared": {
+   "opt09": [
+    "sv_m",
+    "sv_S",
+    "sv_call_px",
+    "sv_put_px",
+    "sv_m_call",
+    "sv_m_put",
+    "sv_optn",
+    "sv_tau_today",
+    "sv_sig",
+    "sv_IM",
+    "sv_valid",
+    "sv_im_atr",
+    "sv_t3",
+    "n_ctrl_salvage"
+   ],
+   "why": "salvage straddle (DA16): decided after 09:50 by design"
+  },
+  "note": "First pass: the 3 DEV-fit sessions showed score_B / rank changes (2,030-2,278 cells each) because the DEV-fit refit used that session's truncated target: DEV-fit ranks are in-sample by construction and are never scored. Re-run with the committed DEV-fit weights held: 0 cells. The 9 DEV-score / purge / HOLDOUT sessions were 0 on the first pass."
+ },
+ "structure": {
+  "stock_footer_min_utc": "2025-03-03 14:30:00+00:00",
+  "option_min_date_param": "2025-04-07",
+  "opt_session_min_max": [
+   "2025-04-07",
+   "2026-12-23"
+  ],
+  "stored_window_bars": {
+   "rows": 5008105,
+   "min_minute": 10,
+   "max_minute": 59,
+   "meaning": "minutes after 09:30 ET; 10 = 09:40, 59 = 10:29"
+  },
+  "valid_leg_last_minute": {
+   "min": 15,
+   "max": 19,
+   "rule": "15..19 (bars starting 09:45..09:49)"
+  },
+  "salvage_minute": {
+   "rows": 36242,
+   "min": 20,
+   "max": 59
+  },
+  "entry_minute": {
+   "rows": 43772,
+   "min": 21,
+   "max": 29,
+   "entries_before_0951": 0,
+   "legs_more_than_3_min_apart": 0
+  },
+  "exit_minute": {
+   "rows": 41694,
+   "min_printed": 375,
+   "exit_not_after_entry": 0
+  },
+  "exit1130_minute": {
+   "rows": 38860,
+   "min": 110,
+   "max": 119
+  },
+  "contracts": {
+   "rows_with_pair": 208735,
+   "occ_symbol_mismatch": 0,
+   "expiry_days_min": 0,
+   "expiry_days_max": 8,
+   "strike_off_more_than_5pct": 1838,
+   "strike_off_more_than_20pct": 1119,
+   "valid_strike_off_more_than_5pct": 0,
+   "D0_share_of_valid": 0.24266431924882628
+  },
+  "parity_miss_valid": {
+   "over_1pct_of_S0": 565,
+   "over_5pct_of_S0": 0,
+   "rows": 47712
+  },
+  "cost_equality": {
+   "rows": 41694,
+   "max_abs_diff_vs_table_formula": 1.4210854715202004e-14,
+   "max_abs_diff_vs_idlib": 0.0,
+   "max_abs_diff_tight": 3.552713678800501e-15,
+   "idlib_FEE": 0.0005
+  },
+  "split_files": {
+   "opt09": {
+    "dev_max_session": "2026-05-21",
+    "holdout_min_session": "2026-06-01",
+    "dev_rows_not_dev": 0,
+    "holdout_rows_not_holdout": 0
+   },
+   "universe09": {
+    "dev_max_session": "2026-05-21",
+    "holdout_min_session": "2026-06-01",
+    "dev_rows_not_dev": 0,
+    "holdout_rows_not_holdout": 0
+   },
+   "outcomes09": {
+    "dev_max_session": "2026-05-21",
+    "holdout_min_session": "2026-06-01",
+    "dev_rows_not_dev": 0,
+    "holdout_rows_not_holdout": 0
+   },
+   "controls09": {
+    "dev_max_session": "2026-05-21",
+    "holdout_min_session": "2026-06-01",
+    "dev_rows_not_dev": 0,
+    "holdout_rows_not_holdout": 0
+   },
+   "trades09": {
+    "dev_max_session": "2026-05-21",
+    "holdout_min_session": "2026-06-01",
+    "dev_rows_not_dev": 0,
+    "holdout_rows_not_holdout": 0
+   }
+  },
+  "outcome_columns_in_universe09": [],
+  "outcome_columns_in_opt09": []
+ },
+ "independent_recompute": {
+  "rows": 20,
+  "largest_difference": {
+   "S0": 0.0,
+   "P": 0.0,
+   "sig": 2.6201263381153694e-14,
+   "IM": 4.1300296516055823e-14,
+   "D": 0,
+   "IM_r2": 3.852473895449293e-14
+  },
+  "note": "relative for sig / IM / IM_r2, absolute for S0 / P / D"
+ },
+ "bar_stamp_convention": {
+  "2025-07-15": {
+   "zone": "EDT",
+   "contract": "SPY250715C00626000",
+   "day_bars": 404,
+   "first_bar_utc": "13:30",
+   "expected_first_regular_bar_utc": "13:30",
+   "first_bar_not_before_open": true,
+   "last_bar_utc": "20:13",
+   "all_on_the_minute": true,
+   "stored_window_rows_equal_day_pull": true,
+   "test_bar_utc": "2025-07-15T14:05:00Z",
+   "trades_in_[t,t+60s)": 569,
+   "bar_n": 569,
+   "bar_v": 6465,
+   "trades_size_sum": 6465,
+   "last_trade_price_equals_bar_close": true,
+   "trade_count_equals_bar_n": true,
+   "volume_equals": true
+  },
+  "2026-01-13": {
+   "zone": "EST",
+   "contract": "SPY260113C00695000",
+   "day_bars": 403,
+   "first_bar_utc": "14:30",
+   "expected_first_regular_bar_utc": "14:30",
+   "first_bar_not_before_open": true,
+   "last_bar_utc": "21:14",
+   "all_on_the_minute": true,
+   "stored_window_rows_equal_day_pull": true,
+   "test_bar_utc": "2026-01-13T15:05:00Z",
+   "trades_in_[t,t+60s)": 672,
+   "bar_n": 672,
+   "bar_v": 4896,
+   "trades_size_sum": 4896,
+   "last_trade_price_equals_bar_close": true,
+   "trade_count_equals_bar_n": true,
+   "volume_equals": true
+  },
+  "2026-11-18": {
+   "zone": "EST",
+   "contract": "NVDA261118C00155000",
+   "day_bars": 472,
+   "first_bar_utc": "12:30",
+   "expected_first_regular_bar_utc": "14:30",
+   "first_bar_not_before_open": false,
+   "last_bar_utc": "21:07",
+   "all_on_the_minute": true,
+   "stored_window_rows_equal_day_pull": true,
+   "test_bar_utc": "2026-11-18T15:05:00Z",
+   "trades_in_[t,t+60s)": 348,
+   "bar_n": 348,
+   "bar_v": 1657,
+   "trades_size_sum": 1657,
+   "last_trade_price_equals_bar_close": true,
+   "trade_count_equals_bar_n": true,
+   "volume_equals": true
+  },
+  "2026-08-12": {
+   "zone": "EDT",
+   "contract": "NVDA260812C00222500",
+   "day_bars": 390,
+   "first_bar_utc": "13:30",
+   "expected_first_regular_bar_utc": "13:30",
+   "first_bar_not_before_open": true,
+   "last_bar_utc": "19:59",
+   "all_on_the_minute": true,
+   "stored_window_rows_equal_day_pull": true,
+   "test_bar_utc": "2026-08-12T14:05:00Z",
+   "trades_in_[t,t+60s)": 306,
+   "bar_n": 306,
+   "bar_v": 948,
+   "trades_size_sum": 948,
+   "last_trade_price_equals_bar_close": true,
+   "trade_count_equals_bar_n": true,
+   "volume_equals": true
+  }
+ }
+}
