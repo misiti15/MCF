@@ -1,34 +1,24 @@
 {
  "sessions": 4,
- "window": "2026-12-24 to 2026-12-30",
+ "window": "2026-12-28 to 2026-12-31",
  "setups": [
   {
    "setup": "GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short",
    "name": "Generated: Open RSI Surge Short (wide day)",
-   "trades": 8,
-   "win_rate": 0.5,
-   "avg_r": 0.095,
-   "pnl": 7.89,
+   "trades": 6,
+   "win_rate": 0.667,
+   "avg_r": 0.186,
+   "pnl": 8.41,
    "expected_r": null,
    "verdict": "too few trades"
   },
   {
-   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
-   "name": "Generated: Late Quiet-Day Short (QQQ down)",
-   "trades": 12,
-   "win_rate": 0.417,
-   "avg_r": -0.235,
-   "pnl": -18.22,
-   "expected_r": null,
-   "verdict": "negative so far"
-  },
-  {
    "setup": "GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long",
    "name": "Generated: Ret5mge0p063 AM long (BRopgt0p65, holdtr)",
-   "trades": 6,
-   "win_rate": 0.5,
-   "avg_r": -0.252,
-   "pnl": -12.64,
+   "trades": 4,
+   "win_rate": 0.75,
+   "avg_r": -0.161,
+   "pnl": -3.22,
    "expected_r": null,
    "verdict": "too few trades"
   },
@@ -43,6 +33,16 @@
    "verdict": "too few trades"
   },
   {
+   "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
+   "name": "Generated: Late Quiet-Day Short (QQQ down)",
+   "trades": 22,
+   "win_rate": 0.273,
+   "avg_r": -0.465,
+   "pnl": -53.69,
+   "expected_r": null,
+   "verdict": "negative so far"
+  },
+  {
    "setup": "ULT-HV1-etf-late-pop-fade-short-X",
    "name": "Late-Day ETF Pop Fade (WB4 mirror)",
    "trades": 1,
@@ -53,22 +53,32 @@
    "verdict": "too few trades"
   },
   {
-   "setup": "GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long",
-   "name": "Generated: Ret5mge0p32 MID long (BRopgt0p65, hold)",
-   "trades": 2,
-   "win_rate": 0.0,
-   "avg_r": -0.687,
-   "pnl": -23.9,
+   "setup": "GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long",
+   "name": "Generated: Ret15mATRlem0p068, RSIslopege19 AM long (QQQltm0p3, t1s1)",
+   "trades": 5,
+   "win_rate": 0.2,
+   "avg_r": -0.88,
+   "pnl": -21.0,
    "expected_r": null,
    "verdict": "too few trades"
   },
   {
    "setup": "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
    "name": "RSI Collapse Dip Buy (all day) \u2014 WB1: skip when SPY up > 0.10% since 09:50",
+   "trades": 2,
+   "win_rate": 0.0,
+   "avg_r": -1.111,
+   "pnl": -9.61,
+   "expected_r": null,
+   "verdict": "too few trades"
+  },
+  {
+   "setup": "GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short",
+   "name": "Generated: Z12lem1p2 LAM short (QQQltm0p6, t1s05)",
    "trades": 1,
    "win_rate": 0.0,
-   "avg_r": -1.164,
-   "pnl": -4.44,
+   "avg_r": -1.286,
+   "pnl": -1.59,
    "expected_r": null,
    "verdict": "too few trades"
   }
@@ -83,10 +93,10 @@
   },
   {
    "bucket": "10:30-11:30",
-   "trades": 1429,
-   "win_rate": 0.481,
-   "avg_r": -0.157,
-   "pnl": -1999.74
+   "trades": 1436,
+   "win_rate": 0.48,
+   "avg_r": -0.161,
+   "pnl": -2027.5
   },
   {
    "bucket": "11:30-13:00",
@@ -104,53 +114,55 @@
   },
   {
    "bucket": "14:00-16:00",
-   "trades": 880,
-   "win_rate": 0.476,
-   "avg_r": -0.086,
-   "pnl": -408.21
+   "trades": 890,
+   "win_rate": 0.472,
+   "avg_r": -0.094,
+   "pnl": -443.68
   }
  ],
  "note": "Paper results; a scorecard flags setups to review, it does not prove or disprove an edge.",
  "playing_time": {
   "account": "testing",
-  "day": "2026-12-30",
-  "window": "2026-10-09 to 2026-12-30",
+  "day": "2026-12-31",
+  "window": "2026-10-09 to 2026-12-31",
   "target_per_week": 15.0,
   "today": {
    "summary": {
     "sessions": 1,
     "setups": 22,
-    "signals": 29,
-    "entries": 5,
-    "trades": 5,
+    "signals": 121,
+    "entries": 17,
+    "trades": 17,
     "lost_to_other_setups": 0,
     "lost_share": 0.0,
     "skipped": {
-     "other": 14,
-     "borrow": 6,
-     "realism": 4
+     "daily_loss": 57,
+     "other": 23,
+     "borrow": 16,
+     "realism": 8
     },
-    "peak_open_positions": 4,
+    "peak_open_positions": 12,
     "silent": [],
     "crowded_out": [],
     "starved": [],
-    "watch": [],
+    "watch": [
+     "ST1-ordn-long-pm-t05s1-FD"
+    ],
     "slow": [
      "CWT09-gapdn-vwaploss-g10-short",
      "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
-     "NS1-rsidip-rsi5pop-long",
      "ULT-HV1-etf-late-pop-fade-short-X",
-     "ST1-ordn-long-pm-t05s1-FD"
+     "GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short"
     ],
-    "sim_trades": 24,
-    "sim_win_rate": 0.292,
-    "sim_avg_r": -0.443,
-    "sim_total_r": -10.62,
+    "sim_trades": 104,
+    "sim_win_rate": 0.298,
+    "sim_avg_r": -0.397,
+    "sim_total_r": -41.24,
     "sim_held_trades": 0,
     "sim_held_avg_r": null,
     "setups_live": 22,
     "slots": 400,
-    "earnings_excluded": 20,
+    "earnings_excluded": 31,
     "setup_source": "snapshot"
    },
    "setups": [
@@ -186,29 +198,30 @@
      "name": "Generated: Late Quiet-Day Short (QQQ down)",
      "priority": 2,
      "sessions": 1,
-     "signals": 20,
-     "entries": 3,
-     "trades": 3,
-     "entries_per_day": 3.0,
-     "signals_per_day": 20.0,
+     "signals": 85,
+     "entries": 10,
+     "trades": 10,
+     "entries_per_day": 10.0,
+     "signals_per_day": 85.0,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 15.0,
+     "weekly_pace": 50.0,
      "skipped": {
-      "borrow": 2,
-      "realism": 3,
-      "other": 12
+      "daily_loss": 57,
+      "borrow": 12,
+      "realism": 1,
+      "other": 5
      },
      "lost_to": {},
      "lost_to_higher_priority": 0,
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "ok",
-     "why": "15.0 entries/week",
-     "sim_trades": 17,
-     "sim_win_rate": 0.235,
-     "sim_avg_r": -0.517,
-     "sim_total_r": -8.79,
+     "why": "50.0 entries/week",
+     "sim_trades": 75,
+     "sim_win_rate": 0.24,
+     "sim_avg_r": -0.439,
+     "sim_total_r": -32.94,
      "sim_held_trades": 0,
      "sim_held_avg_r": null
     },
@@ -244,16 +257,16 @@
      "name": "Gap-Down VWAP Loss Short (10% gap)",
      "priority": 4,
      "sessions": 1,
-     "signals": 2,
+     "signals": 3,
      "entries": 0,
      "trades": 0,
      "entries_per_day": 0.0,
-     "signals_per_day": 2.0,
+     "signals_per_day": 3.0,
      "expected_per_day": null,
      "expected_source": null,
      "weekly_pace": 0.0,
      "skipped": {
-      "borrow": 2
+      "borrow": 3
      },
      "lost_to": {},
      "lost_to_higher_priority": 0,
@@ -261,10 +274,10 @@
      "took_from_others": 0,
      "verdict": "slow",
      "why": "no entries yet",
-     "sim_trades": 2,
-     "sim_win_rate": 1.0,
-     "sim_avg_r": 0.475,
-     "sim_total_r": 0.95,
+     "sim_trades": 3,
+     "sim_win_rate": 0.667,
+     "sim_avg_r": 0.27,
+     "sim_total_r": 0.81,
      "sim_held_trades": 0,
      "sim_held_avg_r": null
     },
@@ -282,7 +295,7 @@
      "expected_source": null,
      "weekly_pace": 5.0,
      "skipped": {
-      "realism": 1
+      "other": 1
      },
      "lost_to": {},
      "lost_to_higher_priority": 0,
@@ -292,8 +305,8 @@
      "why": "5.0 entries/week; ~12 weeks to 60 trades",
      "sim_trades": 1,
      "sim_win_rate": 0.0,
-     "sim_avg_r": -1.043,
-     "sim_total_r": -1.04,
+     "sim_avg_r": -1.236,
+     "sim_total_r": -1.24,
      "sim_held_trades": 0,
      "sim_held_avg_r": null
     },
@@ -302,27 +315,25 @@
      "name": "Big Gainer Dip-and-Pop",
      "priority": 6,
      "sessions": 1,
-     "signals": 1,
+     "signals": 0,
      "entries": 0,
      "trades": 0,
      "entries_per_day": 0.0,
-     "signals_per_day": 1.0,
+     "signals_per_day": 0.0,
      "expected_per_day": 0.92,
      "expected_source": "two-year lab, 5 busiest days out",
      "weekly_pace": 0.0,
-     "skipped": {
-      "other": 1
-     },
+     "skipped": {},
      "lost_to": {},
      "lost_to_higher_priority": 0,
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
-     "verdict": "slow",
-     "why": "no entries yet",
-     "sim_trades": 1,
-     "sim_win_rate": 0.0,
-     "sim_avg_r": -1.143,
-     "sim_total_r": -1.14,
+     "verdict": "quiet - wait",
+     "why": "no signals yet; only ~0.9 expected so far",
+     "sim_trades": 0,
+     "sim_win_rate": null,
+     "sim_avg_r": null,
+     "sim_total_r": 0.0,
      "sim_held_trades": 0,
      "sim_held_avg_r": null
     },
@@ -439,45 +450,16 @@
      "name": "Late-Day ETF Pop Fade (WB4 mirror)",
      "priority": 11,
      "sessions": 1,
-     "signals": 3,
-     "entries": 1,
-     "trades": 1,
-     "entries_per_day": 1.0,
-     "signals_per_day": 3.0,
-     "expected_per_day": null,
-     "expected_source": null,
-     "weekly_pace": 5.0,
-     "skipped": {
-      "borrow": 2
-     },
-     "lost_to": {},
-     "lost_to_higher_priority": 0,
-     "lost_to_earlier_lower_priority": 0,
-     "took_from_others": 0,
-     "verdict": "slow",
-     "why": "5.0 entries/week; ~12 weeks to 60 trades",
-     "sim_trades": 2,
-     "sim_win_rate": 0.0,
-     "sim_avg_r": -0.515,
-     "sim_total_r": -1.03,
-     "sim_held_trades": 0,
-     "sim_held_avg_r": null
-    },
-    {
-     "setup": "ST1-ordn-long-pm-t05s1-FD",
-     "name": "Opening-Range Breakdown Buy (all day)",
-     "priority": 12,
-     "sessions": 1,
      "signals": 1,
      "entries": 0,
      "trades": 0,
      "entries_per_day": 0.0,
      "signals_per_day": 1.0,
-     "expected_per_day": 3.49,
-     "expected_source": "two-year lab, 5 busiest days out",
+     "expected_per_day": null,
+     "expected_source": null,
      "weekly_pace": 0.0,
      "skipped": {
-      "other": 1
+      "borrow": 1
      },
      "lost_to": {},
      "lost_to_higher_priority": 0,
@@ -487,8 +469,35 @@
      "why": "no entries yet",
      "sim_trades": 1,
      "sim_win_rate": 1.0,
-     "sim_avg_r": 0.431,
-     "sim_total_r": 0.43,
+     "sim_avg_r": 0.086,
+     "sim_total_r": 0.09,
+     "sim_held_trades": 0,
+     "sim_held_avg_r": null
+    },
+    {
+     "setup": "ST1-ordn-long-pm-t05s1-FD",
+     "name": "Opening-Range Breakdown Buy (all day)",
+     "priority": 12,
+     "sessions": 1,
+     "signals": 0,
+     "entries": 0,
+     "trades": 0,
+     "entries_per_day": 0.0,
+     "signals_per_day": 0.0,
+     "expected_per_day": 3.49,
+     "expected_source": "two-year lab, 5 busiest days out",
+     "weekly_pace": 0.0,
+     "skipped": {},
+     "lost_to": {},
+     "lost_to_higher_priority": 0,
+     "lost_to_earlier_lower_priority": 0,
+     "took_from_others": 0,
+     "verdict": "watch",
+     "why": "no signals in 1 session(s), ~3.5 expected",
+     "sim_trades": 0,
+     "sim_win_rate": null,
+     "sim_avg_r": null,
+     "sim_total_r": 0.0,
      "sim_held_trades": 0,
      "sim_held_avg_r": null
     },
@@ -578,25 +587,28 @@
      "name": "Generated: Z12lem1p2 LAM short (QQQltm0p6, t1s05)",
      "priority": 16,
      "sessions": 1,
-     "signals": 0,
-     "entries": 0,
-     "trades": 0,
-     "entries_per_day": 0.0,
-     "signals_per_day": 0.0,
+     "signals": 19,
+     "entries": 1,
+     "trades": 1,
+     "entries_per_day": 1.0,
+     "signals_per_day": 19.0,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 0.0,
-     "skipped": {},
+     "weekly_pace": 5.0,
+     "skipped": {
+      "realism": 6,
+      "other": 12
+     },
      "lost_to": {},
      "lost_to_higher_priority": 0,
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
-     "verdict": "quiet - wait",
-     "why": "no signals in 1 session(s); too early to tell",
-     "sim_trades": 0,
-     "sim_win_rate": null,
-     "sim_avg_r": null,
-     "sim_total_r": 0.0,
+     "verdict": "slow",
+     "why": "5.0 entries/week; ~12 weeks to 60 trades",
+     "sim_trades": 18,
+     "sim_win_rate": 0.389,
+     "sim_avg_r": -0.374,
+     "sim_total_r": -6.73,
      "sim_held_trades": 0,
      "sim_held_avg_r": null
     },
@@ -605,25 +617,28 @@
      "name": "Generated: Ret15mATRlem0p068, RSIslopege19 AM long (QQQltm0p3, t1s1)",
      "priority": 17,
      "sessions": 1,
-     "signals": 0,
-     "entries": 0,
-     "trades": 0,
-     "entries_per_day": 0.0,
-     "signals_per_day": 0.0,
+     "signals": 11,
+     "entries": 5,
+     "trades": 5,
+     "entries_per_day": 5.0,
+     "signals_per_day": 11.0,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 0.0,
-     "skipped": {},
+     "weekly_pace": 25.0,
+     "skipped": {
+      "realism": 1,
+      "other": 5
+     },
      "lost_to": {},
      "lost_to_higher_priority": 0,
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
-     "verdict": "quiet - wait",
-     "why": "no signals in 1 session(s); too early to tell",
-     "sim_trades": 0,
-     "sim_win_rate": null,
-     "sim_avg_r": null,
-     "sim_total_r": 0.0,
+     "verdict": "ok",
+     "why": "25.0 entries/week",
+     "sim_trades": 6,
+     "sim_win_rate": 0.5,
+     "sim_avg_r": -0.204,
+     "sim_total_r": -1.22,
      "sim_held_trades": 0,
      "sim_held_avg_r": null
     },
@@ -766,18 +781,18 @@
   },
   "cumulative": {
    "summary": {
-    "sessions": 57,
+    "sessions": 58,
     "setups": 107,
-    "signals": 16545,
-    "entries": 5756,
-    "trades": 5756,
+    "signals": 16666,
+    "entries": 5773,
+    "trades": 5773,
     "lost_to_other_setups": 775,
     "lost_share": 0.047,
     "skipped": {
-     "borrow": 3542,
-     "other": 2147,
-     "realism": 2140,
-     "daily_loss": 1409,
+     "borrow": 3558,
+     "other": 2170,
+     "realism": 2148,
+     "daily_loss": 1466,
      "held_by_other": 775,
      "split_gate": 583,
      "setup_cap": 109,
@@ -855,10 +870,10 @@
      "RW5-heat30-flowsell-rsi5pop-gapdn-short",
      "RW7-gapdn-bounce-early-short"
     ],
-    "sim_trades": 10437,
-    "sim_win_rate": 0.43,
-    "sim_avg_r": -0.215,
-    "sim_total_r": -2244.8,
+    "sim_trades": 10541,
+    "sim_win_rate": 0.429,
+    "sim_avg_r": -0.217,
+    "sim_total_r": -2286.04,
     "sim_held_trades": 622,
     "sim_held_avg_r": 0.016
    },
@@ -867,15 +882,15 @@
      "setup": "GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long",
      "name": "Generated: Lunch Choppy RSI Turn Buy",
      "priority": 1,
-     "sessions": 19,
+     "sessions": 20,
      "signals": 240,
      "entries": 135,
      "trades": 135,
-     "entries_per_day": 7.11,
-     "signals_per_day": 12.63,
+     "entries_per_day": 6.75,
+     "signals_per_day": 12.0,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 35.5,
+     "weekly_pace": 33.8,
      "skipped": {
       "daily_loss": 18,
       "realism": 35,
@@ -886,7 +901,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "ok",
-     "why": "35.5 entries/week",
+     "why": "33.8 entries/week",
      "sim_trades": 105,
      "sim_win_rate": 0.467,
      "sim_avg_r": -0.102,
@@ -899,21 +914,21 @@
      "setup": "GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short",
      "name": "Generated: Late Quiet-Day Short (QQQ down)",
      "priority": 2,
-     "sessions": 19,
-     "signals": 696,
-     "entries": 162,
-     "trades": 162,
-     "entries_per_day": 8.53,
-     "signals_per_day": 36.63,
+     "sessions": 20,
+     "signals": 781,
+     "entries": 172,
+     "trades": 172,
+     "entries_per_day": 8.6,
+     "signals_per_day": 39.05,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 42.6,
+     "weekly_pace": 43.0,
      "skipped": {
       "held_by_other": 1,
-      "daily_loss": 234,
-      "borrow": 112,
-      "realism": 69,
-      "other": 118
+      "daily_loss": 291,
+      "borrow": 124,
+      "realism": 70,
+      "other": 123
      },
      "lost_to": {
       "GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long": 1
@@ -922,11 +937,11 @@
      "lost_to_earlier_lower_priority": 1,
      "took_from_others": 0,
      "verdict": "ok",
-     "why": "42.6 entries/week",
-     "sim_trades": 533,
-     "sim_win_rate": 0.66,
-     "sim_avg_r": 0.169,
-     "sim_total_r": 90.22,
+     "why": "43.0 entries/week",
+     "sim_trades": 608,
+     "sim_win_rate": 0.609,
+     "sim_avg_r": 0.094,
+     "sim_total_r": 57.27,
      "sim_held_trades": 1,
      "sim_held_avg_r": -0.061,
      "live_today": true
@@ -935,12 +950,12 @@
      "setup": "NM-RWN5-ns3-mon-weakrs-short-WB3",
      "name": "Monday Weak-RS NS3 Short (near-miss) \u2014 WB3: reclaim volume >= 0.45x, from 10:05",
      "priority": 3,
-     "sessions": 20,
+     "sessions": 21,
      "signals": 8,
      "entries": 2,
      "trades": 2,
      "entries_per_day": 0.1,
-     "signals_per_day": 0.4,
+     "signals_per_day": 0.38,
      "expected_per_day": null,
      "expected_source": null,
      "weekly_pace": 0.5,
@@ -953,7 +968,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "slow",
-     "why": "0.5 entries/week; ~120 weeks to 60 trades",
+     "why": "0.5 entries/week; ~126 weeks to 60 trades",
      "sim_trades": 6,
      "sim_win_rate": 0.833,
      "sim_avg_r": 0.386,
@@ -966,17 +981,17 @@
      "setup": "CWT09-gapdn-vwaploss-g10-short",
      "name": "Gap-Down VWAP Loss Short (10% gap)",
      "priority": 4,
-     "sessions": 33,
-     "signals": 451,
+     "sessions": 34,
+     "signals": 454,
      "entries": 33,
      "trades": 33,
-     "entries_per_day": 1.0,
-     "signals_per_day": 13.67,
+     "entries_per_day": 0.97,
+     "signals_per_day": 13.35,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 5.0,
+     "weekly_pace": 4.9,
      "skipped": {
-      "borrow": 385,
+      "borrow": 388,
       "realism": 15,
       "price": 5,
       "other": 13
@@ -986,11 +1001,11 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 8,
      "verdict": "slow",
-     "why": "5.0 entries/week; ~12 weeks to 60 trades",
-     "sim_trades": 417,
-     "sim_win_rate": 0.254,
-     "sim_avg_r": -0.435,
-     "sim_total_r": -181.45,
+     "why": "4.9 entries/week; ~12 weeks to 60 trades",
+     "sim_trades": 420,
+     "sim_win_rate": 0.257,
+     "sim_avg_r": -0.43,
+     "sim_total_r": -180.64,
      "sim_held_trades": 0,
      "sim_held_avg_r": null,
      "live_today": true
@@ -999,19 +1014,19 @@
      "setup": "ST7-rsi50dn-long-pm-t1s1-FD-WB1",
      "name": "RSI Collapse Dip Buy (all day) \u2014 WB1: skip when SPY up > 0.10% since 09:50",
      "priority": 5,
-     "sessions": 20,
-     "signals": 33,
-     "entries": 19,
-     "trades": 19,
+     "sessions": 21,
+     "signals": 35,
+     "entries": 20,
+     "trades": 20,
      "entries_per_day": 0.95,
-     "signals_per_day": 1.65,
+     "signals_per_day": 1.67,
      "expected_per_day": null,
      "expected_source": null,
      "weekly_pace": 4.8,
      "skipped": {
       "daily_loss": 2,
       "realism": 6,
-      "other": 6
+      "other": 7
      },
      "lost_to": {},
      "lost_to_higher_priority": 0,
@@ -1019,10 +1034,10 @@
      "took_from_others": 0,
      "verdict": "slow",
      "why": "4.8 entries/week; ~13 weeks to 60 trades",
-     "sim_trades": 14,
-     "sim_win_rate": 0.286,
-     "sim_avg_r": -0.473,
-     "sim_total_r": -6.62,
+     "sim_trades": 15,
+     "sim_win_rate": 0.267,
+     "sim_avg_r": -0.524,
+     "sim_total_r": -7.86,
      "sim_held_trades": 0,
      "sim_held_avg_r": null,
      "live_today": true
@@ -1031,15 +1046,15 @@
      "setup": "NS1-rsidip-rsi5pop-long",
      "name": "Big Gainer Dip-and-Pop",
      "priority": 6,
-     "sessions": 34,
+     "sessions": 35,
      "signals": 49,
      "entries": 30,
      "trades": 30,
-     "entries_per_day": 0.88,
-     "signals_per_day": 1.44,
+     "entries_per_day": 0.86,
+     "signals_per_day": 1.4,
      "expected_per_day": 0.92,
      "expected_source": "two-year lab, 5 busiest days out",
-     "weekly_pace": 4.4,
+     "weekly_pace": 4.3,
      "skipped": {
       "realism": 12,
       "price": 2,
@@ -1050,7 +1065,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 1,
      "verdict": "slow",
-     "why": "4.4 entries/week; ~14 weeks to 60 trades",
+     "why": "4.3 entries/week; ~14 weeks to 60 trades",
      "sim_trades": 19,
      "sim_win_rate": 0.842,
      "sim_avg_r": 0.293,
@@ -1063,7 +1078,7 @@
      "setup": "CWT04-backside-vwaptest-a25-short",
      "name": "Backside VWAP-Test Short (big runner)",
      "priority": 7,
-     "sessions": 20,
+     "sessions": 21,
      "signals": 1,
      "entries": 0,
      "trades": 0,
@@ -1093,15 +1108,15 @@
      "setup": "ETFDISP-late-dip-hidisp-long",
      "name": "Late-Day ETF Dip Buy, High-Dispersion Days",
      "priority": 8,
-     "sessions": 20,
+     "sessions": 21,
      "signals": 10,
      "entries": 9,
      "trades": 9,
-     "entries_per_day": 0.45,
-     "signals_per_day": 0.5,
+     "entries_per_day": 0.43,
+     "signals_per_day": 0.48,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 2.2,
+     "weekly_pace": 2.1,
      "skipped": {
       "held_by_other": 1
      },
@@ -1113,7 +1128,7 @@
      "lost_to_earlier_lower_priority": 1,
      "took_from_others": 0,
      "verdict": "slow",
-     "why": "2.2 entries/week; ~27 weeks to 60 trades",
+     "why": "2.1 entries/week; ~28 weeks to 60 trades",
      "sim_trades": 1,
      "sim_win_rate": 1.0,
      "sim_avg_r": 0.165,
@@ -1126,15 +1141,15 @@
      "setup": "GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short",
      "name": "Generated: Open RSI Surge Short (wide day)",
      "priority": 9,
-     "sessions": 20,
+     "sessions": 21,
      "signals": 99,
      "entries": 28,
      "trades": 28,
-     "entries_per_day": 1.4,
-     "signals_per_day": 4.95,
+     "entries_per_day": 1.33,
+     "signals_per_day": 4.71,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 7.0,
+     "weekly_pace": 6.7,
      "skipped": {
       "borrow": 7,
       "realism": 47,
@@ -1145,7 +1160,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "slow",
-     "why": "7.0 entries/week; ~9 weeks to 60 trades",
+     "why": "6.7 entries/week; ~9 weeks to 60 trades",
      "sim_trades": 71,
      "sim_win_rate": 0.465,
      "sim_avg_r": 0.066,
@@ -1158,7 +1173,7 @@
      "setup": "IDX2-spy075-0945-3x-trail",
      "name": "Index Dip Bounce 2 3x S&P",
      "priority": 10,
-     "sessions": 34,
+     "sessions": 35,
      "signals": 0,
      "entries": 0,
      "trades": 0,
@@ -1173,7 +1188,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "silent",
-     "why": "no signals in 34 session(s); no expected rate on file",
+     "why": "no signals in 35 session(s); no expected rate on file",
      "sim_trades": 0,
      "sim_win_rate": null,
      "sim_avg_r": null,
@@ -1186,28 +1201,28 @@
      "setup": "ULT-HV1-etf-late-pop-fade-short-X",
      "name": "Late-Day ETF Pop Fade (WB4 mirror)",
      "priority": 11,
-     "sessions": 20,
-     "signals": 30,
+     "sessions": 21,
+     "signals": 31,
      "entries": 13,
      "trades": 13,
-     "entries_per_day": 0.65,
-     "signals_per_day": 1.5,
+     "entries_per_day": 0.62,
+     "signals_per_day": 1.48,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 3.2,
+     "weekly_pace": 3.1,
      "skipped": {
-      "borrow": 17
+      "borrow": 18
      },
      "lost_to": {},
      "lost_to_higher_priority": 0,
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 1,
      "verdict": "slow",
-     "why": "3.2 entries/week; ~18 weeks to 60 trades",
-     "sim_trades": 17,
-     "sim_win_rate": 0.647,
+     "why": "3.1 entries/week; ~19 weeks to 60 trades",
+     "sim_trades": 18,
+     "sim_win_rate": 0.667,
      "sim_avg_r": 0.093,
-     "sim_total_r": 1.58,
+     "sim_total_r": 1.67,
      "sim_held_trades": 0,
      "sim_held_avg_r": null,
      "live_today": true
@@ -1216,15 +1231,15 @@
      "setup": "ST1-ordn-long-pm-t05s1-FD",
      "name": "Opening-Range Breakdown Buy (all day)",
      "priority": 12,
-     "sessions": 16,
+     "sessions": 17,
      "signals": 53,
      "entries": 40,
      "trades": 40,
-     "entries_per_day": 2.5,
-     "signals_per_day": 3.31,
+     "entries_per_day": 2.35,
+     "signals_per_day": 3.12,
      "expected_per_day": 3.49,
      "expected_source": "two-year lab, 5 busiest days out",
-     "weekly_pace": 12.5,
+     "weekly_pace": 11.8,
      "skipped": {
       "held_by_other": 2,
       "realism": 6,
@@ -1242,7 +1257,7 @@
      "lost_to_earlier_lower_priority": 6,
      "took_from_others": 1,
      "verdict": "slow",
-     "why": "12.5 entries/week; ~5 weeks to 60 trades",
+     "why": "11.8 entries/week; ~5 weeks to 60 trades",
      "sim_trades": 8,
      "sim_win_rate": 0.625,
      "sim_avg_r": -0.155,
@@ -1255,15 +1270,15 @@
      "setup": "GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long",
      "name": "Generated: UpWickge0p71 PM long (QQQgt0p6, t1s05)",
      "priority": 13,
-     "sessions": 7,
+     "sessions": 8,
      "signals": 48,
      "entries": 18,
      "trades": 18,
-     "entries_per_day": 2.57,
-     "signals_per_day": 6.86,
+     "entries_per_day": 2.25,
+     "signals_per_day": 6.0,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 12.9,
+     "weekly_pace": 11.2,
      "skipped": {
       "realism": 7,
       "other": 23
@@ -1273,7 +1288,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "slow",
-     "why": "12.9 entries/week; ~5 weeks to 60 trades",
+     "why": "11.2 entries/week; ~5 weeks to 60 trades",
      "sim_trades": 30,
      "sim_win_rate": 0.567,
      "sim_avg_r": 0.077,
@@ -1286,15 +1301,15 @@
      "setup": "GEN-261220-04-Ret5mge0p063-SMA50dlem0p56-BarsSinceHODle0-AM-BRopgt0p65-holdtr-long",
      "name": "Generated: Ret5mge0p063 AM long (BRopgt0p65, holdtr)",
      "priority": 14,
-     "sessions": 7,
+     "sessions": 8,
      "signals": 12,
      "entries": 6,
      "trades": 6,
-     "entries_per_day": 0.86,
-     "signals_per_day": 1.71,
+     "entries_per_day": 0.75,
+     "signals_per_day": 1.5,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 4.3,
+     "weekly_pace": 3.8,
      "skipped": {
       "other": 6
      },
@@ -1303,7 +1318,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "slow",
-     "why": "4.3 entries/week; ~14 weeks to 60 trades",
+     "why": "3.8 entries/week; ~16 weeks to 60 trades",
      "sim_trades": 6,
      "sim_win_rate": 0.5,
      "sim_avg_r": -0.302,
@@ -1316,15 +1331,15 @@
      "setup": "GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long",
      "name": "Generated: Ret5mge0p32 MID long (BRopgt0p65, hold)",
      "priority": 15,
-     "sessions": 7,
+     "sessions": 8,
      "signals": 5,
      "entries": 2,
      "trades": 2,
-     "entries_per_day": 0.29,
-     "signals_per_day": 0.71,
+     "entries_per_day": 0.25,
+     "signals_per_day": 0.62,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 1.4,
+     "weekly_pace": 1.2,
      "skipped": {
       "other": 3
      },
@@ -1333,7 +1348,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "slow",
-     "why": "1.4 entries/week; ~42 weeks to 60 trades",
+     "why": "1.2 entries/week; ~48 weeks to 60 trades",
      "sim_trades": 3,
      "sim_win_rate": 0.0,
      "sim_avg_r": -0.566,
@@ -1346,29 +1361,29 @@
      "setup": "GEN-261221-09-Z12lem1p2-DayRngVsPrevle0p34-VWAPcrossesle1-LAM-QQQltm0p6-t1s05-short",
      "name": "Generated: Z12lem1p2 LAM short (QQQltm0p6, t1s05)",
      "priority": 16,
-     "sessions": 7,
-     "signals": 4,
-     "entries": 2,
-     "trades": 2,
-     "entries_per_day": 0.29,
-     "signals_per_day": 0.57,
+     "sessions": 8,
+     "signals": 23,
+     "entries": 3,
+     "trades": 3,
+     "entries_per_day": 0.38,
+     "signals_per_day": 2.88,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 1.4,
+     "weekly_pace": 1.9,
      "skipped": {
-      "realism": 1,
-      "other": 1
+      "realism": 7,
+      "other": 13
      },
      "lost_to": {},
      "lost_to_higher_priority": 0,
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "slow",
-     "why": "1.4 entries/week; ~42 weeks to 60 trades",
-     "sim_trades": 2,
-     "sim_win_rate": 0.0,
-     "sim_avg_r": -1.161,
-     "sim_total_r": -2.32,
+     "why": "1.9 entries/week; ~32 weeks to 60 trades",
+     "sim_trades": 20,
+     "sim_win_rate": 0.35,
+     "sim_avg_r": -0.453,
+     "sim_total_r": -9.05,
      "sim_held_trades": 0,
      "sim_held_avg_r": null,
      "live_today": true
@@ -1377,19 +1392,20 @@
      "setup": "GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long",
      "name": "Generated: Ret15mATRlem0p068, RSIslopege19 AM long (QQQltm0p3, t1s1)",
      "priority": 17,
-     "sessions": 7,
-     "signals": 14,
-     "entries": 11,
-     "trades": 11,
-     "entries_per_day": 1.57,
-     "signals_per_day": 2.0,
+     "sessions": 8,
+     "signals": 25,
+     "entries": 16,
+     "trades": 16,
+     "entries_per_day": 2.0,
+     "signals_per_day": 3.12,
      "expected_per_day": null,
      "expected_source": null,
-     "weekly_pace": 7.9,
+     "weekly_pace": 10.0,
      "skipped": {
       "held_by_other": 1,
-      "realism": 1,
-      "price": 1
+      "realism": 2,
+      "price": 1,
+      "other": 5
      },
      "lost_to": {
       "CWT09-gapdn-vwaploss-g10-short": 1
@@ -1398,11 +1414,11 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 1,
      "verdict": "slow",
-     "why": "7.9 entries/week; ~8 weeks to 60 trades",
-     "sim_trades": 3,
-     "sim_win_rate": 0.333,
-     "sim_avg_r": -0.697,
-     "sim_total_r": -2.09,
+     "why": "10.0 entries/week; ~6 weeks to 60 trades",
+     "sim_trades": 9,
+     "sim_win_rate": 0.444,
+     "sim_avg_r": -0.368,
+     "sim_total_r": -3.31,
      "sim_held_trades": 1,
      "sim_held_avg_r": -1.049,
      "live_today": true
@@ -1411,12 +1427,12 @@
      "setup": "GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short",
      "name": "Generated: RangeExpge1p9 OPEN short (BRvwgt0p5, t1s1)",
      "priority": 18,
-     "sessions": 7,
+     "sessions": 8,
      "signals": 1,
      "entries": 0,
      "trades": 0,
      "entries_per_day": 0.0,
-     "signals_per_day": 0.14,
+     "signals_per_day": 0.12,
      "expected_per_day": null,
      "expected_source": null,
      "weekly_pace": 0.0,
@@ -1441,7 +1457,7 @@
      "setup": "GEN-261229-05-RSIslopelem9-EMAdChgge0p094-ATRdge6p1-MID-SPYgt0p5-hold-long",
      "name": "Generated: RSIslopelem9, EMAdChgge0p094 MID long (SPYgt0p5, hold)",
      "priority": 19,
-     "sessions": 1,
+     "sessions": 2,
      "signals": 0,
      "entries": 0,
      "trades": 0,
@@ -1456,7 +1472,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "quiet - wait",
-     "why": "no signals in 1 session(s); too early to tell",
+     "why": "no signals in 2 session(s); too early to tell",
      "sim_trades": 0,
      "sim_win_rate": null,
      "sim_avg_r": null,
@@ -1469,7 +1485,7 @@
      "setup": "GEN-261229-06-MACDhge0p12-ORBfailUp-LUNCH-QQQgt0p6-t1s1-long",
      "name": "Generated: MACDhge0p12, ORBfailUp LUNCH long (QQQgt0p6, t1s1)",
      "priority": 20,
-     "sessions": 1,
+     "sessions": 2,
      "signals": 0,
      "entries": 0,
      "trades": 0,
@@ -1484,7 +1500,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "quiet - wait",
-     "why": "no signals in 1 session(s); too early to tell",
+     "why": "no signals in 2 session(s); too early to tell",
      "sim_trades": 0,
      "sim_win_rate": null,
      "sim_avg_r": null,
@@ -1497,7 +1513,7 @@
      "setup": "GEN-261229-08-RangeExpge1p1-DayRngVsPrevle0p52-FromPCATRlem0p68-MID-BRvwgt0p5-hold-long",
      "name": "Generated: RangeExpge1p1 MID long (BRvwgt0p5, hold)",
      "priority": 21,
-     "sessions": 1,
+     "sessions": 2,
      "signals": 0,
      "entries": 0,
      "trades": 0,
@@ -1512,7 +1528,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "quiet - wait",
-     "why": "no signals in 1 session(s); too early to tell",
+     "why": "no signals in 2 session(s); too early to tell",
      "sim_trades": 0,
      "sim_win_rate": null,
      "sim_avg_r": null,
@@ -1525,7 +1541,7 @@
      "setup": "GEN-261229-10-Ret15mge0p19-BarsSinceHODge34-MID-BRvwgt0p5-t1s1-long",
      "name": "Generated: Ret15mge0p19 MID long (BRvwgt0p5, t1s1)",
      "priority": 22,
-     "sessions": 1,
+     "sessions": 2,
      "signals": 0,
      "entries": 0,
      "trades": 0,
@@ -1540,7 +1556,7 @@
      "lost_to_earlier_lower_priority": 0,
      "took_from_others": 0,
      "verdict": "quiet - wait",
-     "why": "no signals in 1 session(s); too early to tell",
+     "why": "no signals in 2 session(s); too early to tell",
      "sim_trades": 0,
      "sim_win_rate": null,
      "sim_avg_r": null,
@@ -4634,7 +4650,7 @@
    "sim_avg_r": 0.998,
    "daily": [],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -4757,7 +4773,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -4856,7 +4872,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -4934,7 +4950,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -4994,9 +5010,9 @@
    "recent_avg_r": null,
    "expected_r": 0.041,
    "score": 0.0202,
-   "sim_trades": 417,
-   "sim_win_rate": 0.254,
-   "sim_avg_r": -0.435,
+   "sim_trades": 420,
+   "sim_win_rate": 0.257,
+   "sim_avg_r": -0.43,
    "daily": [
     [
      "2026-11-12",
@@ -5096,7 +5112,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5174,7 +5190,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5231,7 +5247,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5295,7 +5311,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5394,7 +5410,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5486,7 +5502,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5585,7 +5601,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5649,7 +5665,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5741,7 +5757,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5826,7 +5842,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5875,8 +5891,8 @@
     "2026-12-24",
     "2026-12-28"
    ],
-   "recent_trades": 8,
-   "recent_avg_r": 0.095,
+   "recent_trades": 6,
+   "recent_avg_r": 0.186,
    "expected_r": null,
    "score": -0.0633,
    "sim_trades": 71,
@@ -5939,7 +5955,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -5958,25 +5974,25 @@
    "account": "testing",
    "live": true,
    "former_primary": false,
-   "trades": 162,
-   "sessions_traded": 9,
+   "trades": 172,
+   "sessions_traded": 10,
    "first": "2026-12-04",
-   "last": "2026-12-30",
-   "win_rate": 0.549,
-   "avg_r": 0.005,
-   "total_r": 0.74,
-   "pnl": 77.62,
-   "profit_factor": 1.28,
-   "avg_win_r": 0.545,
-   "avg_loss_r": 0.638,
-   "breakeven_wr": 0.539,
-   "t_stat": 0.08,
-   "n_win": 88,
-   "win_r_sum": 47.9306,
-   "loss_r_sum": 47.1918,
-   "r_sq_sum": 77.0868,
-   "win_pnl": 352.74,
-   "loss_pnl": 275.12,
+   "last": "2026-12-31",
+   "win_rate": 0.523,
+   "avg_r": -0.039,
+   "total_r": -6.67,
+   "pnl": 42.15,
+   "profit_factor": 1.14,
+   "avg_win_r": 0.54,
+   "avg_loss_r": 0.66,
+   "breakeven_wr": 0.55,
+   "t_stat": -0.73,
+   "n_win": 89,
+   "win_r_sum": 48.0923,
+   "loss_r_sum": 54.7661,
+   "r_sq_sum": 84.3989,
+   "win_pnl": 353.52,
+   "loss_pnl": 311.37,
    "days": [
     "2026-12-04",
     "2026-12-07",
@@ -5986,15 +6002,16 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
-   "recent_trades": 12,
-   "recent_avg_r": -0.235,
+   "recent_trades": 22,
+   "recent_avg_r": -0.465,
    "expected_r": null,
-   "score": 0.0041,
-   "sim_trades": 533,
-   "sim_win_rate": 0.66,
-   "sim_avg_r": 0.169,
+   "score": -0.0348,
+   "sim_trades": 608,
+   "sim_win_rate": 0.609,
+   "sim_avg_r": 0.094,
    "daily": [
     [
      "2026-12-04",
@@ -6049,21 +6066,27 @@
      3,
      -0.38,
      -5.69
+    ],
+    [
+     "2026-12-31",
+     10,
+     -7.413,
+     -35.47
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
-    "trades": 3,
-    "r": -0.38,
-    "pnl": -5.69
+    "date": "2026-12-31",
+    "trades": 10,
+    "r": -7.413,
+    "pnl": -35.47
    },
-   "mkt_n": 162,
-   "mkt_x_sum": -11.699721,
-   "mkt_y_sum": 0.738842,
-   "mkt_xx_sum": 8.7637,
-   "mkt_xy_sum": -6.503881,
-   "exmkt_r": -0.054,
-   "beta": -0.815
+   "mkt_n": 172,
+   "mkt_x_sum": -10.118082,
+   "mkt_y_sum": -6.673779,
+   "mkt_xx_sum": 9.063589,
+   "mkt_xy_sum": -7.551202,
+   "exmkt_r": -0.094,
+   "beta": -0.938
   },
   {
    "setup": "GEN-261220-03-UpWickge0p71-EMAdiffge0p29-PM-QQQgt0p6-t1s05-long",
@@ -6109,7 +6132,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6151,8 +6174,8 @@
     "2026-12-24",
     "2026-12-28"
    ],
-   "recent_trades": 6,
-   "recent_avg_r": -0.252,
+   "recent_trades": 4,
+   "recent_avg_r": -0.161,
    "expected_r": null,
    "score": -0.0581,
    "sim_trades": 6,
@@ -6173,7 +6196,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6214,8 +6237,8 @@
    "days": [
     "2026-12-24"
    ],
-   "recent_trades": 2,
-   "recent_avg_r": -0.687,
+   "recent_trades": 0,
+   "recent_avg_r": null,
    "expected_r": null,
    "score": -0.0625,
    "sim_trades": 3,
@@ -6230,7 +6253,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6249,54 +6272,61 @@
    "account": "testing",
    "live": true,
    "former_primary": false,
-   "trades": 2,
-   "sessions_traded": 1,
+   "trades": 3,
+   "sessions_traded": 2,
    "first": "2026-12-22",
-   "last": "2026-12-22",
-   "win_rate": 0.5,
-   "avg_r": 0.233,
-   "total_r": 0.47,
-   "pnl": 0.88,
-   "profit_factor": 1.27,
+   "last": "2026-12-31",
+   "win_rate": 0.333,
+   "avg_r": -0.273,
+   "total_r": -0.82,
+   "pnl": -0.71,
+   "profit_factor": 0.86,
    "avg_win_r": 1.279,
-   "avg_loss_r": 0.813,
-   "breakeven_wr": 0.389,
-   "t_stat": 0.22,
+   "avg_loss_r": 1.049,
+   "breakeven_wr": 0.451,
+   "t_stat": -0.35,
    "n_win": 1,
    "win_r_sum": 1.2789,
-   "loss_r_sum": 0.8125,
-   "r_sq_sum": 2.2958,
+   "loss_r_sum": 2.0984,
+   "r_sq_sum": 3.9493,
    "win_pnl": 4.2,
-   "loss_pnl": 3.32,
+   "loss_pnl": 4.91,
    "days": [
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-31"
    ],
-   "recent_trades": 0,
-   "recent_avg_r": null,
+   "recent_trades": 1,
+   "recent_avg_r": -1.286,
    "expected_r": null,
-   "score": 0.0212,
-   "sim_trades": 2,
-   "sim_win_rate": 0.0,
-   "sim_avg_r": -1.161,
+   "score": -0.0356,
+   "sim_trades": 20,
+   "sim_win_rate": 0.35,
+   "sim_avg_r": -0.453,
    "daily": [
     [
      "2026-12-22",
      2,
      0.466,
      0.88
+    ],
+    [
+     "2026-12-31",
+     1,
+     -1.286,
+     -1.59
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
-    "trades": 0,
-    "r": null,
-    "pnl": null
+    "date": "2026-12-31",
+    "trades": 1,
+    "r": -1.286,
+    "pnl": -1.59
    },
-   "mkt_n": 2,
-   "mkt_x_sum": 0.268951,
-   "mkt_y_sum": 0.466387,
-   "mkt_xx_sum": 0.066318,
-   "mkt_xy_sum": -0.194071,
+   "mkt_n": 3,
+   "mkt_x_sum": -0.046345,
+   "mkt_y_sum": -0.819511,
+   "mkt_xx_sum": 0.165729,
+   "mkt_xy_sum": 0.211368,
    "exmkt_r": null,
    "beta": null
   },
@@ -6306,36 +6336,37 @@
    "account": "testing",
    "live": true,
    "former_primary": false,
-   "trades": 11,
-   "sessions_traded": 2,
+   "trades": 16,
+   "sessions_traded": 3,
    "first": "2026-12-21",
-   "last": "2026-12-22",
-   "win_rate": 0.455,
-   "avg_r": -0.22,
-   "total_r": -2.42,
-   "pnl": -18.14,
-   "profit_factor": 0.61,
-   "avg_win_r": 0.665,
-   "avg_loss_r": 0.957,
-   "breakeven_wr": 0.59,
-   "t_stat": -0.82,
-   "n_win": 5,
-   "win_r_sum": 3.3267,
-   "loss_r_sum": 5.7436,
-   "r_sq_sum": 8.3854,
-   "win_pnl": 28.22,
-   "loss_pnl": 46.36,
+   "last": "2026-12-31",
+   "win_rate": 0.375,
+   "avg_r": -0.426,
+   "total_r": -6.82,
+   "pnl": -39.14,
+   "profit_factor": 0.43,
+   "avg_win_r": 0.567,
+   "avg_loss_r": 1.022,
+   "breakeven_wr": 0.643,
+   "t_stat": -2.04,
+   "n_win": 6,
+   "win_r_sum": 3.4007,
+   "loss_r_sum": 10.2186,
+   "r_sq_sum": 13.3989,
+   "win_pnl": 29.03,
+   "loss_pnl": 68.17,
    "days": [
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-31"
    ],
-   "recent_trades": 0,
-   "recent_avg_r": null,
+   "recent_trades": 5,
+   "recent_avg_r": -0.88,
    "expected_r": null,
-   "score": -0.078,
-   "sim_trades": 3,
-   "sim_win_rate": 0.333,
-   "sim_avg_r": -0.697,
+   "score": -0.1894,
+   "sim_trades": 9,
+   "sim_win_rate": 0.444,
+   "sim_avg_r": -0.368,
    "daily": [
     [
      "2026-12-21",
@@ -6348,21 +6379,27 @@
      10,
      -2.074,
      -13.13
+    ],
+    [
+     "2026-12-31",
+     5,
+     -4.401,
+     -21.0
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
-    "trades": 0,
-    "r": null,
-    "pnl": null
+    "date": "2026-12-31",
+    "trades": 5,
+    "r": -4.401,
+    "pnl": -21.0
    },
-   "mkt_n": 11,
-   "mkt_x_sum": -1.447677,
-   "mkt_y_sum": -2.416871,
-   "mkt_xx_sum": 0.671514,
-   "mkt_xy_sum": 1.722446,
-   "exmkt_r": 0.165,
-   "beta": 2.92
+   "mkt_n": 16,
+   "mkt_x_sum": -3.443862,
+   "mkt_y_sum": -6.817877,
+   "mkt_xx_sum": 1.633602,
+   "mkt_xy_sum": 3.865816,
+   "exmkt_r": 0.152,
+   "beta": 2.688
   },
   {
    "setup": "GEN-261221-14-RangeExpge1p9-DayPosle0p092-RSI14le36-OPEN-BRvwgt0p5-t1s1-short",
@@ -6399,7 +6436,7 @@
    "sim_avg_r": -1.251,
    "daily": [],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6443,7 +6480,7 @@
    "sim_avg_r": null,
    "daily": [],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6487,7 +6524,7 @@
    "sim_avg_r": null,
    "daily": [],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6531,7 +6568,7 @@
    "sim_avg_r": null,
    "daily": [],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6575,7 +6612,7 @@
    "sim_avg_r": null,
    "daily": [],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6619,7 +6656,7 @@
    "sim_avg_r": null,
    "daily": [],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6672,7 +6709,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -6799,7 +6836,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7017,7 +7054,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7074,7 +7111,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7250,7 +7287,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7335,7 +7372,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7392,7 +7429,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7470,7 +7507,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7569,7 +7606,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7696,7 +7733,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7837,7 +7874,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -7999,7 +8036,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -8056,7 +8093,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -8197,7 +8234,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -8345,7 +8382,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -8444,7 +8481,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -8620,7 +8657,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -8677,7 +8714,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -8818,7 +8855,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9008,7 +9045,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9065,7 +9102,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9164,7 +9201,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9284,7 +9321,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9376,7 +9413,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9524,7 +9561,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9637,7 +9674,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9785,7 +9822,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -9842,7 +9879,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10039,7 +10076,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10096,7 +10133,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10188,7 +10225,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10245,7 +10282,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10344,7 +10381,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10478,7 +10515,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10535,7 +10572,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10627,7 +10664,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10719,7 +10756,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10776,7 +10813,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10917,7 +10954,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -10974,7 +11011,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11185,7 +11222,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11305,7 +11342,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11362,7 +11399,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11454,7 +11491,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11518,7 +11555,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11624,7 +11661,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11688,7 +11725,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11808,7 +11845,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11928,7 +11965,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -11947,25 +11984,25 @@
    "account": "testing",
    "live": true,
    "former_primary": false,
-   "trades": 19,
-   "sessions_traded": 10,
+   "trades": 20,
+   "sessions_traded": 11,
    "first": "2026-12-04",
-   "last": "2026-12-30",
-   "win_rate": 0.368,
-   "avg_r": -0.431,
-   "total_r": -8.2,
-   "pnl": -23.98,
-   "profit_factor": 0.61,
+   "last": "2026-12-31",
+   "win_rate": 0.35,
+   "avg_r": -0.463,
+   "total_r": -9.25,
+   "pnl": -29.15,
+   "profit_factor": 0.57,
    "avg_win_r": 0.661,
-   "avg_loss_r": 1.069,
+   "avg_loss_r": 1.068,
    "breakeven_wr": 0.618,
-   "t_stat": -2.1,
+   "t_stat": -2.34,
    "n_win": 7,
    "win_r_sum": 4.6254,
-   "loss_r_sum": 12.8223,
-   "r_sq_sum": 18.0245,
+   "loss_r_sum": 13.8795,
+   "r_sq_sum": 19.1422,
    "win_pnl": 38.3,
-   "loss_pnl": 62.28,
+   "loss_pnl": 67.45,
    "days": [
     "2026-12-04",
     "2026-12-07",
@@ -11976,15 +12013,16 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
    ],
-   "recent_trades": 1,
-   "recent_avg_r": -1.164,
+   "recent_trades": 2,
+   "recent_avg_r": -1.111,
    "expected_r": null,
-   "score": -0.2102,
-   "sim_trades": 14,
-   "sim_win_rate": 0.286,
-   "sim_avg_r": -0.473,
+   "score": -0.2314,
+   "sim_trades": 15,
+   "sim_win_rate": 0.267,
+   "sim_avg_r": -0.524,
    "daily": [
     [
      "2026-12-04",
@@ -12045,21 +12083,27 @@
      1,
      -1.164,
      -4.44
+    ],
+    [
+     "2026-12-31",
+     1,
+     -1.057,
+     -5.17
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 1,
-    "r": -1.164,
-    "pnl": -4.44
+    "r": -1.057,
+    "pnl": -5.17
    },
-   "mkt_n": 19,
-   "mkt_x_sum": -0.644035,
-   "mkt_y_sum": -8.19689,
-   "mkt_xx_sum": 3.190578,
-   "mkt_xy_sum": 4.764431,
-   "exmkt_r": -0.383,
-   "beta": 1.416
+   "mkt_n": 20,
+   "mkt_x_sum": -1.165387,
+   "mkt_y_sum": -9.254083,
+   "mkt_xx_sum": 3.462386,
+   "mkt_xy_sum": 5.315601,
+   "exmkt_r": -0.381,
+   "beta": 1.407
   },
   {
    "setup": "ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD",
@@ -12119,7 +12163,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -12176,7 +12220,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -12275,7 +12319,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -12381,7 +12425,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -12430,8 +12474,8 @@
    "recent_avg_r": -0.631,
    "expected_r": null,
    "score": 0.0582,
-   "sim_trades": 17,
-   "sim_win_rate": 0.647,
+   "sim_trades": 18,
+   "sim_win_rate": 0.667,
    "sim_avg_r": 0.093,
    "daily": [
     [
@@ -12466,10 +12510,10 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
-    "trades": 1,
-    "r": -0.631,
-    "pnl": -4.0
+    "date": "2026-12-31",
+    "trades": 0,
+    "r": null,
+    "pnl": null
    },
    "mkt_n": 13,
    "mkt_x_sum": -1.266048,
@@ -12628,7 +12672,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -12797,7 +12841,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -12889,7 +12933,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -12988,7 +13032,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -13087,7 +13131,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -13186,7 +13230,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -13383,7 +13427,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -13615,7 +13659,7 @@
     ]
    ],
    "last_session": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "trades": 0,
     "r": null,
     "pnl": null
@@ -13629,5 +13673,5 @@
    "beta": 0.149
   }
  ],
- "generated": "2026-12-30 16:00 ET"
+ "generated": "2026-12-31 16:00 ET"
 }
