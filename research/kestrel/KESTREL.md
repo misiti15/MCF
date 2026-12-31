@@ -103,3 +103,7 @@ v0 (2026-12-26): see model/V0_RESULTS.md. Report-only; nothing reads it at run t
 v2 (2026-12-30, KM-02 never-worked lots at entry): FAIL (mechanical) — ranks the label (0.598) no better than stop / target
 geometry alone (0.600) and the flag has no R value (+0.018R, t 0.66); see model/V2_RESULTS.md. Report-only; nothing
 reads it at run time.
+v3 (2026-12-31, KM-03 within-setup ranking): FAIL — inside a setup, same session, the pooled model's rank skill is
++0.018 / +0.023 (day t 1.40 / 1.92; 2.0 needed) and its top quarter is worth −0.010R / +0.008R against the setup's
+other lots (+0.05R needed); stop / target / cost geometry alone ranks better (+0.043, t 4.51) but as entry friction,
+with no winning group; see model/V3_RESULTS.md. Report-only; never a per-setup filter; nothing reads it at run time.

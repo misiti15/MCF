@@ -328,6 +328,22 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   P(never-worked) flag picks wide-stop, near-target lots (median stop 2.30% vs 1.27%, target 0.18R vs 0.78R) whose
   never-worked lots lose −0.33R vs −0.87R; its rank corr. with LR8 R is +0.052 (t 2.31), the wrong sign for a
   warning. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_STATS.md §4; SKEPTIC_LEAK.md §5)
+- 2026-12-31: **Kestrel-M v3** (within-setup ranking; same 47,822 Live lots, 36 OOS sessions, 1,576 setup-session
+  cells of 5+ lots, 31,301 lots, 243 setups): FAIL. Rank skill inside cells +0.018 (day t 1.40) and +0.023 (t 1.92;
+  inputs z-scored inside the setup); top quarter minus rest −0.010R (t −0.57) / +0.008R (t 0.54); a +0.05R gap is
+  ruled out, a rank skill of 0.02-0.03 is not. Top quarters lose −0.143R / −0.129R (−0.152 / −0.133 w/o best day,
+  day t −3.84 / −3.95). Setups with gap > 0 / < 0: 89 / 80 and 85 / 84 of 169 (random 44-58%). Report only, never a
+  per-setup filter (STOP2). ARENA from 12-02 inside the window. (kestrel/runs/2026-12-31-KM-within-setup/NOTES.md; research/kestrel/model/V3_RESULTS.md)
+- 2026-12-31: Inside a setup the only thing that ranks lots is entry friction per R of stop. The 8 geometry + cost
+  columns alone: +0.043 (day t 4.51; Holm 0.022 over 329 cells), gap +0.030R (t 2.49), top quarter still −0.115R
+  (−0.126 w/o best day, day t −2.75). On R from the decision's reference price +0.011 (t 1.17); without the quote
+  columns +0.019; R gap −0.011R without GEN; win-rate gap −0.2 points. The 14 non-tape state columns add nothing to
+  it (models without the two SPY columns = control: +0.044 / +0.043). Third run where geometry + cost is the whole
+  story. (kestrel/runs/2026-12-31-KM-within-setup/SKEPTIC_LEAK.md §1-4; SKEPTIC_STATS.md §8)
+- 2026-12-31: Size on offer inside setups (uses the future): a perfect within-setup ranker's top quarter beats the
+  rest by +1.055R per lot (top quarter +0.637R, best-day share 6%, day t 19.1); rank skill converts at about 1.04R
+  per unit, so +0.05R needs about 0.05. Clipped-R variance vs chance: between setups 7.3% vs 0.8%, setup x day 27.4%
+  vs 4.3%, between symbols inside a cell 64.3% vs 91.5%. (kestrel/runs/2026-12-31-KM-within-setup/ANALYST_C.md §1-2)
 
 ## 7. Process and measurement lessons
 - Verdict clock: median ~21 sessions from seat to verdict; slow setups are slow because signals are rare (none on 77%
@@ -434,6 +450,22 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-30: 23.3% of Live lots have a twin (same symbol, side and entry minute under another setup); twins share
   the never-worked label 93.6% of the time (63.5% if independent). Lot counts overstate independent trades; the
   slope t was 22.8 by lot, 19.2 by symbol-day, 5.5 by session. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_LEAK.md §7; SKEPTIC_STATS.md §1)
+- 2026-12-31: Lots of one (setup, session) cell share one tape, so any score that follows the session's path is
+  biased inside cells: side x SPY drift ranks at −0.114 (day t −9.98; −0.136R) inside cells while its slope between
+  a setup's sessions is +0.80R; it alone held v3's primary at t 1.40 (+0.044, t 3.66 without the two columns). Not
+  a leak and not a signal to fade (the comparison group is known only after the session). Keep SPY drift, running
+  counts and the clock out of models scored inside cells until a path-neutral measure exists (KM-20).
+  (kestrel/runs/2026-12-31-KM-within-setup/SKEPTIC_LEAK.md §3; ANALYST_C.md §5)
+- 2026-12-31: The −2R latch decides which later lots exist, so entry order alone 'ranks' inside cells where it
+  binds: +0.054 (t 3.69), +0.047R on Graveyard-journal lots, +0.007 elsewhere; +0.051 (t 3.60) from ARENA, −0.002
+  before. A selection footprint, never 'earlier lots are better' and never a cap. Show every inside-setup score
+  with entry order taken out. (kestrel/runs/2026-12-31-KM-within-setup/PREREG.md Addendum A1; SKEPTIC_LEAK.md claim 16)
+- 2026-12-31: In a book averaging −0.13R, a score can lift R by picking lots whose R sits nearer zero without
+  picking winners (v3 W2: rank corr with |R| −0.046, t −4.46; gap +0.037R in losing cells, −0.030R in winning cells;
+  win-rate gap 0). Register the win-rate gap and the |R| rank beside any R gap. Fitted scores are 1.4-2.0x as spread
+  across sessions as random scores: take the detectable effect from the score's own spread or shuffled-target
+  refits (v3: 0.034-0.038 rank skill, 0.043-0.051R, not 0.018 / 0.032R). A lot-level permutation p would have
+  passed both v3 primaries (0.0025 / 0.0010); by session 0.083 / 0.029. (kestrel/runs/2026-12-31-KM-within-setup/SKEPTIC_STATS.md §2, §6, §8)
 - 2026-12-31: Up-day shorts, from the moves instead of from a rule: on days that end up (32 holdout sessions, known
   only at the close) the day's down-movers carry the same marks as its up-movers (0 of 16 facts differ) and a short
   of the 09:50 list makes −0.389R after LR8-strict vs −0.335R for a random short (1,238 trades, day t −6.7): the
@@ -558,6 +590,11 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-30: The Kestrel-M loaders (v0, v1, v2) pass `signals.info` to `cost_r_lr8`, so 114 multi-part exits
   before 2026-11-12 are costed as one part (largest error 0.10R, net +0.04R; no result moves). Pass the parsed
   `trades.meta` instead. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_LEAK.md §7)
+- 2026-12-31: The paper fill equals the quote stored at the decision (`signals.info` ask / bid) on 69.3% of Live
+  lots and is within 1 cent on 86.4%; the reference price is a bar close about 1.3 minutes old. 'Fill-built'
+  geometry is mostly quote-built. `mcf.research.meta.entry_meta` does not exist: for LR8 hand `trades.meta` to
+  `cost_r_lr8`, then reset `meta` to `signals.info` before features (research/kestrel/model/v3_build_dataset.py).
+  (kestrel/runs/2026-12-31-KM-within-setup/SKEPTIC_LEAK.md claim 12; BUILD_CHECKS.md §10)
 - 2026-12-30: The stored bar packs are a trailing volatility screen: a name is in a day's pack when its mean true
   range over the PRIOR 14 sessions is about 1% or more (IVV / VOO / VTI go in and out; known before the open, so no
   look-ahead, but quiet names are absent and ATR14 / ADV20 of in-and-out names span gaps: 1.2% of eligible rows).
@@ -610,7 +647,8 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
    already moving, side = none; KH-22..KH-28)
 2. Is there any entry-time information in MCF's own lots once the stop/target geometry is removed (move label instead
    of R)? (KM-01 done 12-28: no, size only; KM-02 done 12-30: geometry only, no R; KM-05, KM-12, KM-14, KM-15)
-3. Can a within-setup ranker help any setup without becoming a short-sample filter (report only)? (KM-03)
+3. Can a within-setup ranker help any setup without becoming a short-sample filter (report only)? (KM-03 done 12-31: no;
+   only entry friction ranks inside setups, no R, no winners; the yardstick itself needs a shared-tape fix: KM-19..KM-22)
 4. Do catalysts that arrive DURING the session (news, filings, crypto shocks) give direction that pre-open
    catalysts did not? (KH-02, KH-03, KH-07)
 5. Can we forecast how many big moves a day will have (move-rich days) without a day-type switch? (KH-08)
