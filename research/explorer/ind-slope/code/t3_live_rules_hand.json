@@ -1,0 +1,856 @@
+{
+"CWT04-backside-lh-a15-short": [
+"USES",
+"from_open",
+"against",
+"doubtful",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b1 needs a run from the open to the high of day >= a daily ATRs ((hod - open) / atr >= a), then a 40% give-back and a close below VWAP, short. A move-from-the-open rule, but measured open -> HIGH OF DAY, not open -> close (doubtful; counted USES)"
+],
+"CWT04-backside-vwaptest-a15-short": [
+"USES",
+"from_open",
+"against",
+"doubtful",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b1 needs a run from the open to the high of day >= a daily ATRs ((hod - open) / atr >= a), then a 40% give-back and a close below VWAP, short. A move-from-the-open rule, but measured open -> HIGH OF DAY, not open -> close (doubtful; counted USES)"
+],
+"CWT05-flush-m05-v3-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b5 = close fell >= m daily ATRs over 6 bars (a 30-min change: short return, not on the PREREG list) to below the prior low of day with a volume climax, then a close above the prior bar's high; the open is not used by b5"
+],
+"CWT05-flush-m05-v5-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b5 = close fell >= m daily ATRs over 6 bars (a 30-min change: short return, not on the PREREG list) to below the prior low of day with a volume climax, then a close above the prior bar's high; the open is not used by b5"
+],
+"CWT05-flush-m075-v3-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b5 = close fell >= m daily ATRs over 6 bars (a 30-min change: short return, not on the PREREG list) to below the prior low of day with a volume climax, then a close above the prior bar's high; the open is not used by b5"
+],
+"CWT05-flush-m075-v5-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b5 = close fell >= m daily ATRs over 6 bars (a 30-min change: short return, not on the PREREG list) to below the prior low of day with a volume climax, then a close above the prior bar's high; the open is not used by b5"
+],
+"CWT09-gapdn-bounce-g10-lowerhalf-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; a7 = gap <= -g% (I7), a bar high above VWAP by 10:30, then a close below VWAP / a lower-half bounce bar; the open is not used by a7"
+],
+"CWT09-gapdn-bounce-g5-lowerhalf-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; a7 = gap <= -g% (I7), a bar high above VWAP by 10:30, then a close below VWAP / a lower-half bounce bar; the open is not used by a7"
+],
+"CWT09-gapdn-vwaploss-g10-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; a7 = gap <= -g% (I7), a bar high above VWAP by 10:30, then a close below VWAP / a lower-half bounce bar; the open is not used by a7"
+],
+"CWT09-gapdn-vwaploss-g10-short-WB4": [
+"USES",
+"from_open",
+"with",
+"",
+"Workbench layer `m &= fromOpen < 0` (short only while the stock is below its open) on top of a7 (gap <= -10%, bar high above VWAP by 10:30, then a close below VWAP)"
+],
+"CWT09-gapdn-vwaploss-g5-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; a7 = gap <= -g% (I7), a bar high above VWAP by 10:30, then a close below VWAP / a lower-half bounce bar; the open is not used by a7"
+],
+"CWT12-coil-k4-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b4a = >= 3 touches of the high of day and nco narrow bars closing just under it; no average, slope or move-from-open test"
+],
+"CWT12-coil-k6-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b4a = >= 3 touches of the high of day and nco narrow bars closing just under it; no average, slope or move-from-open test"
+],
+"CWT12-flag-s1-long": [
+"USES",
+"from_open",
+"with",
+"doubtful",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b4b needs a push from the open to the high of day >= s daily ATRs, a 30-50% pullback above VWAP, then a close above the push high, long. Move from the open measured open -> HIGH OF DAY (doubtful; counted USES)"
+],
+"CWT13-vwapstretch-z05-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b2 = prior bar at the session extreme and >= z daily ATRs from VWAP (VWAP distance, I1), then a lower high / higher low; no average, slope or move-from-open test"
+],
+"CWT13-vwapstretch-z05-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b2 = prior bar at the session extreme and >= z daily ATRs from VWAP (VWAP distance, I1), then a lower high / higher low; no average, slope or move-from-open test"
+],
+"CWT13-vwapstretch-z075-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b2 = prior bar at the session extreme and >= z daily ATRs from VWAP (VWAP distance, I1), then a lower high / higher low; no average, slope or move-from-open test"
+],
+"CWT13-vwapstretch-z075-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b2 = prior bar at the session extreme and >= z daily ATRs from VWAP (VWAP distance, I1), then a lower high / higher low; no average, slope or move-from-open test"
+],
+"CWT14-failbrk-orl-p05-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-orl-p05-lowvol-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-orl-p10-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-orl-p10-long-WB5": [
+"NOT",
+"",
+"",
+"market_trend",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the 09:30-10:00 range low, close back inside within 3 bars; Workbench layer: SPY % since its 09:50 close above a floor (market-only)"
+],
+"CWT14-failbrk-orl-p10-lowvol-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-pdh-p05-lowvol-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-pdh-p10-lowvol-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-pdh-p10-short": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-pdl-p05-R2A-long": [
+"NOT",
+"",
+"",
+"",
+"pdl1a_lib: failed break of the prior-day low + cost cap + SPY prior-day-range regime (side by regime); no average, slope or move-from-open test"
+],
+"CWT14-failbrk-pdl-p05-R2A-short": [
+"NOT",
+"",
+"",
+"",
+"pdl1a_lib: failed break of the prior-day low + cost cap + SPY prior-day-range regime (side by regime); no average, slope or move-from-open test"
+],
+"CWT14-failbrk-pdl-p05-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-pdl-p05-lowvol-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-pdl-p10-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-pdl-p10-lowvol-long": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"CWT14-failbrk-pdl-p10-lowvol-long-WB3": [
+"NOT",
+"",
+"",
+"",
+"research/bdi/cwt/live/cwt_live_lib.py: fromOpen is read only to rebuild the day's OPEN PRICE; b3 = poke >= p ATR beyond the prior-day high / low or the 09:30-10:00 range, then a close back inside within 3 bars (lowvol: poke-bar volumeRatio < 1); a level rule, the open is not used by b3"
+],
+"ETFDISP-late-dip-hidisp-long": [
+"NOT",
+"",
+"",
+"market_trend",
+"ULT-32 leg E: ret3 <= cut, di_diff7 >= cut, ret12 >= cut, ATR floor (short returns + DI, I18 side) + prior-day dispersion floor + SPY from-open band skip; no own slope column"
+],
+"GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long": [
+"USES",
+"ma_dist",
+"band",
+"doubtful,market_trend",
+"after a breadth thrust (and fromOpen - spy_fo >= 0 at the thrust bar: relative strength, I5), the first bar whose LOW touches the in-day EMA9 of closes (l <= ema9) is the pullback; entry on a later close above that bar's high. Price against a moving average, computed by the module from `close` (the shuffle cannot see it; its from_open change is the I5 term). Doubtful: the EMA marks the pullback, the entry is a break of a bar high"
+],
+"GEN-POD1022-02-breadth-thrust-index-etf-holdtr-long": [
+"NOT",
+"",
+"",
+"market_trend",
+"breadth thrust + QQQ above its VWAP + SPY off its day low; trades the index ETFs; no own slope column"
+],
+"GEN-POD1022-03-wt-bull-flag-bailout-S-long": [
+"USES",
+"ma_dist",
+"with",
+"",
+"bull flag: every flag bar must close at or above the in-day EMA9 of closes - 0.05 ATR and above VWAP (c[t] >= ema[t] - 0.05a), then a close above the flag high, long. Price above a moving average, computed by the module from `close`; fromOpen only rebuilds the open price. (mask() could not be run here: geometry 'S+ts2' is unknown to this checkout's LabStrategy)"
+],
+"L3-gap-slope-fromopen-FD": [
+"USES",
+"ma_slope+from_open",
+"against",
+"",
+"short: sma20_slope_pct > 0.3724 and fromOpen > 3.46 (plus gap layer): shorts a rising average on a stock up from its open"
+],
+"L3-gap-slope-fromopen-FD-RQa-1230": [
+"USES",
+"ma_slope+from_open",
+"against",
+"",
+"short: sma20_slope_pct > 0.3724 and fromOpen > 3.46 (plus gap layer): shorts a rising average on a stock up from its open"
+],
+"L3-gap-slope-fromopen-FD-WB4": [
+"USES",
+"ma_slope+from_open",
+"against",
+"",
+"short: sma20_slope_pct > 0.3724 and fromOpen > 3.46 (plus gap layer): shorts a rising average on a stock up from its open"
+],
+"L3-gap-slope-lowdist-FD": [
+"USES",
+"ma_slope",
+"against",
+"",
+"short: sma20_slope_pct above a positive cut (0.3724 lowdist / 0.5965 rsi5hi) plus gap and a third layer: shorts a rising average"
+],
+"L3-gap-slope-lowdist-FD-WB4": [
+"USES",
+"ma_slope",
+"against",
+"",
+"short: sma20_slope_pct above a positive cut (0.3724 lowdist / 0.5965 rsi5hi) plus gap and a third layer: shorts a rising average"
+],
+"L3-gap-slope-rsi5hi-FD": [
+"USES",
+"ma_slope",
+"against",
+"",
+"short: sma20_slope_pct above a positive cut (0.3724 lowdist / 0.5965 rsi5hi) plus gap and a third layer: shorts a rising average"
+],
+"L3-gap-slope-rsi5hi-FD-WB4": [
+"USES",
+"ma_slope",
+"against",
+"",
+"short: sma20_slope_pct > 0.5965 and (Workbench cap) sma20_slope_pct <= 1.0: shorts a rising average, slope inside 0.60..1.0"
+],
+"L3-gap-slope-rsi5hi-FD-WB5": [
+"USES",
+"ma_slope",
+"against",
+"",
+"short: sma20_slope_pct above a positive cut (0.3724 lowdist / 0.5965 rsi5hi) plus gap and a third layer: shorts a rising average"
+],
+"LD1-ns1-breadthup-t05s1-long": [
+"USES",
+"from_open",
+"with",
+"market_trend",
+"long: RSI(14) crosses down through 40, RSI(5) >= 80, fromOpen > 2 (stock up > 2% from its open) + rising breadth gate"
+],
+"LD2-qqq-dip015-breadthturn-tqqq-t05s1-long": [
+"NOT",
+"",
+"",
+"market_trend",
+"index dip from its open then breadth turn; trades the leveraged index ETF; a market-only trend"
+],
+"LD3-st2-idxturn-t05s1-long": [
+"USES",
+"ma_slope+from_open",
+"band",
+"market_trend",
+"long: sma20_slope_pct crosses above 0 (with) and fromOpen < -3 (against: stock > 3% below its open), buyPressure > 0, close near VWAP + market gate"
+],
+"LD5-st2-breadthup-t05s1-long": [
+"USES",
+"ma_slope+from_open",
+"band",
+"market_trend",
+"long: sma20_slope_pct crosses above 0 (with) and fromOpen < -3 (against: stock > 3% below its open), buyPressure > 0, close near VWAP + market gate"
+],
+"LD6-spy-dip020atr-breadthturn-spxl-holdtr-long": [
+"NOT",
+"",
+"",
+"market_trend",
+"index dip from its open then breadth turn; trades the leveraged index ETF; a market-only trend"
+],
+"LD7-ns1-idxturn-holdtr-long": [
+"USES",
+"from_open",
+"with",
+"market_trend",
+"long: RSI(14) crosses down through 40, RSI(5) >= 80, fromOpen > 2 + SPY dip-then-turn gate"
+],
+"LD8-spy-dip030-breadthturn-spxl-holdtr-long": [
+"NOT",
+"",
+"",
+"market_trend",
+"index dip from its open then breadth turn; trades the leveraged index ETF; a market-only trend"
+],
+"LIQ-orl-sweep-open15-s25-long": [
+"NOT",
+"",
+"",
+"",
+"liq_live_lib.sweep: sweep of the opening-range / prior-day low, then a close back through the sweep leg's open; fromOpen only rebuilds the day's open price for the first k-minute bar; no move-from-open threshold"
+],
+"LIQ-pdl-sweep-open15-vwap-long": [
+"NOT",
+"",
+"",
+"",
+"liq_live_lib.sweep: sweep of the opening-range / prior-day low, then a close back through the sweep leg's open; fromOpen only rebuilds the day's open price for the first k-minute bar; no move-from-open threshold"
+],
+"MF1-945-flowsell-vwapup": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF1-945-flowsell-vwapup-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF2-open-rsimidhi-flowsell": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF2-open-rsimidhi-flowsell-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF2-open-rsimidhi-flowsell-FD-WB3": [
+"USES",
+"ma_slope",
+"with",
+"slope_in_score",
+"Workbench layer `sma20_slope_pct <= 0.05` on a short (do not short a rising average: wants the average flat or falling); the rest is the heat score, RSI band, buyPressure, gap cap"
+],
+"MF3-open-flowsell-rsi5hi": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF3-open-flowsell-rsi5hi-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF3-open-flowsell-rsi5hi-WB2": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF4-h40-open-flowsell": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF4-h40-open-flowsell-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF5-flowsell-vwapup-rsi5hi": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"MF5-flowsell-vwapup-rsi5hi-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"NM-HL-T75-pm-long": [
+"USES",
+"from_open",
+"against",
+"slope_in_score",
+"long: hard condition fromOpen < 0 (stock below its open) next to a score s >= 75 (score = heat parts - 5 x clip(fromOpen) - ...; momentumHeat is inside the score)"
+],
+"NM-MF3-qqqdn-gapdn-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"NM-RWN3-ns3-spyup-early-short": [
+"USES",
+"from_open+ma_dist",
+"band",
+"",
+"short: close crosses above VWAP, sma50_dist_pct > 0 (close above the 5-min SMA50: against) and fromOpen < -2 (stock down > 2% from its open: with); the NM-RW* copies add a market / weekday gate"
+],
+"NM-RWN4-ns2-spyup05-notfri-short": [
+"USES",
+"from_open+ma_dist",
+"against",
+"market_trend",
+"short: close crosses above the 5-min SMA50 (sma50_dist_pct > 0, prior <= 0), fromOpen > 2, RSI >= 60 + SPY up gate"
+],
+"NM-RWN5-ns3-mon-weakrs-short": [
+"USES",
+"from_open+ma_dist",
+"band",
+"",
+"short: close crosses above VWAP, sma50_dist_pct > 0 (close above the 5-min SMA50: against) and fromOpen < -2 (stock down > 2% from its open: with); the NM-RW* copies add a market / weekday gate"
+],
+"NM-RWN5-ns3-mon-weakrs-short-WB3": [
+"USES",
+"from_open+ma_dist",
+"band",
+"",
+"short: close crosses above VWAP, sma50_dist_pct > 0 (close above the 5-min SMA50: against) and fromOpen < -2 (stock down > 2% from its open: with); the NM-RW* copies add a market / weekday gate"
+],
+"NM-RWR1-exh150-gapdn-spyup-pm-short": [
+"USES",
+"ma_dist",
+"against",
+"market_trend",
+"short: sma20_dist_pct > 1.0 (close > 1% above the 5-min SMA20), RSI(5) > 90, bearish divergence, gap < -1 + SPY up gate"
+],
+"NM-RWR3-ns3-qqqup-early-short": [
+"USES",
+"from_open+ma_dist",
+"band",
+"",
+"short: close crosses above VWAP, sma50_dist_pct > 0 (close above the 5-min SMA50: against) and fromOpen < -2 (stock down > 2% from its open: with); the NM-RW* copies add a market / weekday gate"
+],
+"NM-RWR4-ns2-up3-qqqup-slopedn-short": [
+"USES",
+"from_open+ma_dist+ma_slope",
+"band",
+"market_trend",
+"short: close crosses above SMA50 (against), fromOpen > 3 (against), sma20_slope_pct < 0 (with), RSI >= 60 + QQQ up gate"
+],
+"NM1-cwt09-g10-vwaploss-short": [
+"USES",
+"from_open+ma_slope",
+"band",
+"",
+"short: a7 (gap <= -10%, VWAP loss) & fromOpen < 0 (with) & sma20_slope_pct > 0 (against)"
+],
+"NS1-rsidip-rsi5pop-long": [
+"USES",
+"from_open",
+"with",
+"",
+"long: RSI(14) crosses down through 40, RSI(5) >= 80, fromOpen > 2 (stock up > 2% from its open)"
+],
+"NS1-rsidip-rsi5pop-long-FD": [
+"USES",
+"from_open",
+"with",
+"",
+"long: RSI(14) crosses down through 40, RSI(5) >= 80, fromOpen > 2 (stock up > 2% from its open)"
+],
+"NS2-sma50break-overbought-short": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"short: close crosses above the 5-min SMA50 (sma50_dist_pct > 0, prior <= 0), fromOpen > 2 (NS2) / > 3 (RW6), RSI >= 60"
+],
+"NS2-sma50break-overbought-short-FD": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"short: close crosses above the 5-min SMA50 (sma50_dist_pct > 0, prior <= 0), fromOpen > 2 (NS2) / > 3 (RW6), RSI >= 60"
+],
+"NS3-failed-vwap-reclaim-short": [
+"USES",
+"from_open+ma_dist",
+"band",
+"",
+"short: close crosses above VWAP, sma50_dist_pct > 0 (close above the 5-min SMA50: against) and fromOpen < -2 (stock down > 2% from its open: with); the NM-RW* copies add a market / weekday gate"
+],
+"NS3-failed-vwap-reclaim-short-FD": [
+"USES",
+"from_open+ma_dist",
+"band",
+"",
+"short: close crosses above VWAP, sma50_dist_pct > 0 (close above the 5-min SMA50: against) and fromOpen < -2 (stock down > 2% from its open: with); the NM-RW* copies add a market / weekday gate"
+],
+"NS3V1-am-widestop-short": [
+"USES",
+"from_open+ma_dist",
+"band",
+"",
+"short: close crosses above VWAP, sma50_dist_pct > 0 (close above the 5-min SMA50: against) and fromOpen < -2 (stock down > 2% from its open: with); the NM-RW* copies add a market / weekday gate"
+],
+"NS4-pm-vwap-reclaim-oversold-short": [
+"USES",
+"from_open",
+"against",
+"",
+"short: close crosses above VWAP, RSI <= 30, fromOpen > 2 (stock up > 2% from its open)"
+],
+"NS4-pm-vwap-reclaim-oversold-short-FD": [
+"USES",
+"from_open",
+"against",
+"",
+"short: close crosses above VWAP, RSI <= 30, fromOpen > 2 (stock up > 2% from its open)"
+],
+"NS5-sma50-flush-oversold-long": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"long: close crosses below the 5-min SMA50 (sma50_dist_pct < 0, prior >= 0), RSI <= 30, fromOpen < -2"
+],
+"NS5-sma50-flush-oversold-long-FD": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"long: close crosses below the 5-min SMA50 (sma50_dist_pct < 0, prior >= 0), RSI <= 30, fromOpen < -2"
+],
+"RW1-gapdn-bounce-flowsell-short": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW1-gapdn-bounce-flowsell-short-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW1-gapdn-bounce-flowsell-short-FD-WB3": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW2-exhaustion-noon-adv150-short": [
+"USES",
+"ma_dist",
+"against",
+"",
+"short: sma20_dist_pct > 1.0 (close > 1% above the 5-min SMA20), RSI(5) > 90, bearish divergence"
+],
+"RW2-exhaustion-noon-adv150-short-FD": [
+"USES",
+"ma_dist",
+"against",
+"",
+"short: sma20_dist_pct > 1.0 (close > 1% above the 5-min SMA20), RSI(5) > 90, bearish divergence"
+],
+"RW3-gapdn-rsi5pop-flowsell-short": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW3-gapdn-rsi5pop-flowsell-short-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW3-gapdn-rsi5pop-flowsell-short-FD-WB4": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW3S-gapdn-flowsell-short-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW4-ns3-adv150-short-FD": [
+"USES",
+"from_open+ma_dist",
+"band",
+"",
+"short: close crosses above VWAP, sma50_dist_pct > 0 (close above the 5-min SMA50: against) and fromOpen < -2 (stock down > 2% from its open: with); the NM-RW* copies add a market / weekday gate"
+],
+"RW5-heat30-flowsell-rsi5pop-gapdn-short": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW5-heat30-flowsell-rsi5pop-gapdn-short-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW6-ns2-up3-short-FD": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"short: close crosses above the 5-min SMA50 (sma50_dist_pct > 0, prior <= 0), fromOpen > 2 (NS2) / > 3 (RW6), RSI >= 60"
+],
+"RW6-ns2-up3-short-FD-WB2": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"short: close crosses above the 5-min SMA50 (sma50_dist_pct > 0, prior <= 0), fromOpen > 2 (NS2) / > 3 (RW6), RSI >= 60"
+],
+"RW6G1-ns2-up3-vwap2sd-short": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"short: close crosses above the 5-min SMA50 (sma50_dist_pct > 0, prior <= 0), fromOpen > 2 (NS2) / > 3 (RW6), RSI >= 60"
+],
+"RW6G1-ns2-up3-vwap2sd-short-FD": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"short: close crosses above the 5-min SMA50 (sma50_dist_pct > 0, prior <= 0), fromOpen > 2 (NS2) / > 3 (RW6), RSI >= 60"
+],
+"RW6G1-ns2-up3-vwap2sd-short-FD-WB3": [
+"USES",
+"from_open+ma_dist",
+"against",
+"",
+"short: close crosses above the 5-min SMA50 (sma50_dist_pct > 0, prior <= 0), fromOpen > 2 (NS2) / > 3 (RW6), RSI >= 60"
+],
+"RW7-gapdn-bounce-early-short": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW7-gapdn-bounce-early-short-FD": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"RW7-gapdn-bounce-early-short-FD-WB3": [
+"NOT",
+"",
+"",
+"slope_in_score",
+"condition on the MarcoFlow heat score (heat <= -20 / -30): momentumHeat (= 8 x momentum) and trendHeat (= 5 x emaDiff) are parts of the score, no slope column is a condition of its own; other conditions: buyPressure, RSI, gap, VWAP side"
+],
+"ULT-05-withgap-cont-long": [
+"NOT",
+"",
+"",
+"market_trend",
+"gap on the trade's side + close on the trade's side of VWAP within a band + buyPressure + SPY since 09:50 not against; no own slope column"
+],
+"ULT-05-withgap-cont-short": [
+"NOT",
+"",
+"",
+"market_trend",
+"gap on the trade's side + close on the trade's side of VWAP within a band + buyPressure + SPY since 09:50 not against; no own slope column"
+],
+"ULT-07-pm-volatile-dip-long": [
+"USES",
+"from_open",
+"against",
+"market_trend",
+"long: (close - 09:30 open) / daily ATR <= -DROP (stock down from its open, open rebuilt from fromOpen) + SPY 60-min gate"
+],
+"ULT-09-failed-vwap-reclaim-short": [
+"USES",
+"from_open+ma_dist",
+"with",
+"market_trend",
+"short: gap <= +0.5%, fromOpen < 0, sma20_dist_pct <= -1.5 (close 1.5% below the 5-min SMA20) + SPY since 09:50 cap"
+],
+"ULT-13-st7-sharp-long": [
+"USES",
+"from_open",
+"against",
+"market_trend",
+"long: RSI(14) falls from >= 50 to <= RMAX, fromOpen <= -1.0, buyPressure > 0 + SPY band skip"
+],
+"ULT-14-snap-long": [
+"NOT",
+"",
+"",
+"market_trend",
+"ret3_atr beyond +-D (15-min change: short return, not on the PREREG list), di_diff7 (I18), buyPressure, + SPY gate; no own slope column"
+],
+"ULT-14-snap-short": [
+"NOT",
+"",
+"",
+"market_trend",
+"ret3_atr beyond +-D (15-min change: short return, not on the PREREG list), di_diff7 (I18), buyPressure, + SPY gate; no own slope column"
+],
+"ULT-22-wb4-wide-etf-long": [
+"NOT",
+"",
+"",
+"market_trend",
+"ret3 <= cut and ret12 >= cut (short returns), di_diff7 (I18), ATR floor + SPY band skip; no own slope column"
+],
+"ULT-HV1-etf-late-pop-fade-short-X": [
+"NOT",
+"",
+"",
+"",
+"H5V leg X (short): ret3 >= 0.75, di_diff7 <= cut, ret12 <= cut, ATR floor (short returns + DI); the file's fromOpen conditions belong to legs F / S / C / Q, not this setup"
+],
+"ULT-HV2-shock-snap-etf-long-K": [
+"NOT",
+"",
+"",
+"market_trend",
+"H5V leg K (long): ret1 <= -k x ATR% (one-bar drop) and volume climax + SPY band skip; the file's fromOpen conditions belong to other legs"
+],
+"exhaustion_short": [
+"USES",
+"ma_dist",
+"against",
+"",
+"short: sma20_dist_pct > 1.0 (close > 1% above the 5-min SMA20), RSI(5) > 90, bearish divergence"
+],
+"exhaustion_short-FD": [
+"USES",
+"ma_dist",
+"against",
+"",
+"short: sma20_dist_pct > 1.0 (close > 1% above the 5-min SMA20), RSI(5) > 90, bearish divergence"
+]
+}
