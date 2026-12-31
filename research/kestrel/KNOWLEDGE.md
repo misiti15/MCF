@@ -218,6 +218,27 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   guild SC2 (IBIT 15-min shock → 9 crypto stocks, 30 / 60 min, 0 of 12; guild/1109) and mh-1121 (daily state, 0 of
   16) the lag is closed at every speed above one minute; a lead of seconds would be a latency project (rule 26).
   Bar study, ~343 configurations. (kestrel/runs/2026-12-28-KH-crypto-equity-lead/NOTES.md)
+- 2026-12-30: Dealer gamma from real open interest → afternoon momentum or reversal: FAIL. A net gamma ratio from
+  start-of-day, same-day-expiry SPY open interest at the 09:50 price (calls +, puts −) does not sort the last half
+  hour or the afternoon: holdout 2026, 247 sessions, day's move x gamma coefficient −0.0117, t −0.83 (leverage-robust
+  −0.60; bar 2.39); continue-or-reverse rate −1.7 points per sd, t −0.39, sign opposite to DEV (352 sessions). DEV's
+  t −3.08 was April 2025 (−0.0117, t −0.53 without it). Trades after LR8 (2-year backtest): 15:30 momentum on
+  low-gamma days −0.168R (114 trades, w/o best day −0.209R, day t −2.33), 12:00 momentum on high-gamma days −0.082R
+  (64, −0.097R, t −1.64); all 18 trade rows negative; no pinning (50.4% of 228). Bonferroni 0 of 3,
+  Benjamini-Hochberg 0 of 18; 60 configurations. The signal tracks the morning move (+0.73), so control for it.
+  With outsider_1222 r03 (price proxy, −8.1 bp, day t −4.82) the Baltussen split is closed for public SPY data; a
+  gamma switch or gate would be rule 26 ask-first anyway. (kestrel/runs/2026-12-30-KQ-dealer-gamma/NOTES.md)
+- 2026-12-30: SPY's last half hour leans AGAINST the day's move, not with it: −2.7 to −3.3 bp to the 15:59 bar (day t
+  −2.57 DEV / −2.30 holdout; 352 / 247 sessions), −2.5 to −2.6 bp to the official close (t −1.95 / −2.08), w/o best
+  day −2.8 to −3.6 bp; −2.95 bp (t −2.53) without April 2025. Below cost: the fade loses −0.044R / −0.063R after LR8
+  and the momentum trade −0.18R (day t −4.1 to −4.2; 2-year backtest). Measurement, not a trade.
+  (kestrel/runs/2026-12-30-KQ-dealer-gamma/INTEGRATION.md §2)
+- 2026-12-30: Day size from option positioning: a lean, not a result. Call-heavy mornings had a smaller 09:50 →
+  close SPY range on both blocks (−0.107 / −0.144 per sd; negative in 28 of 28 re-fits) but the walk-forward lift
+  failed its bar: +2.42% on the holdout, Clark-West t 1.89 (1.45-2.16 across error lags; w/o best day +1.45%,
+  best-day share 40%, w/o top 2 days +1.01%; without the top 5 days −0.18%), and with the prior day's return in the
+  baseline +0.99% (t 1.21). Needs new sessions and a timely feed (KQ-24, KQ-25, KQ-27).
+  (kestrel/runs/2026-12-30-KQ-dealer-gamma/INTEGRATION.md §2, §8; SKEPTIC_2.md)
 
 ## 6. Prediction and models (lane M)
 - Hunch v2 CMB2 met its thin ship bar: 52.10% vs 51.60% always-down on 20 untouched sessions (+0.50 pp, day t 1.24);
@@ -400,6 +421,17 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   Bonferroni 2.50). A near-miss at such a bar (fresh names, t 2.02) was one session (36% of the sum) and one month;
   every stricter reading lowered it. Report a near-miss with its w/o-top-10-days value and never as 'a hair'.
   (kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_STATS.md §1, §6; SKEPTIC_LEAK.md §3)
+- 2026-12-30: On an interaction regression of intraday returns the Newey-West t overstated the evidence 1.5-2x
+  when a crash week was in the sample (one session held up to 52% of the weight): t −3.08 became −1.86
+  leverage-robust with a session-bootstrap p of 0.17, and a holdout secondary at −2.19 became −0.98 (92% one
+  session). Read the slope w/o the top 2 sessions, the session bootstrap and the leverage-robust t first (KQ-23).
+  (kestrel/runs/2026-12-30-KQ-dealer-gamma/SKEPTIC_2.md; INTEGRATION.md §4 S2-1)
+- 2026-12-30: A near-miss on a forecast-lift test is soft until its settings are varied: Clark-West t 1.89 against a
+  1.96 line ran 1.45-2.16 across error lags 0-20 and 1.50 without one session, and half the lift was a variable left
+  out of the baseline (the prior day's return). Put yesterday's return and range in every day-size baseline; fix one
+  p-value convention (one- or two-sided) for a Benjamini-Hochberg family and require lift > 0 for a forecast
+  survivor; score a holdout from ONE script (here four scripts scored it once each: no harm found, but a stated
+  deviation). (kestrel/runs/2026-12-30-KQ-dealer-gamma/INTEGRATION.md §4 S2-2..S2-5)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -477,6 +509,18 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   Live packs take the universe file dated the session day (build hour not stored; 2026-10-06 uses the next day's file)
   and 23 of 56 were fetched same-day (later splits unadjusted); 2-year packs hold about 5 inactive names of about
   4,300. KH-24. (kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_LEAK.md §1, §4-5)
+- 2026-12-30: Alpaca option open interest: `/v2/options/contracts?status=inactive&expiration_date=D` returns
+  expired contracts with their LAST open interest = the count at the close of D−1 (stamp D in early 2024, D−1
+  later: a label change; the count does not contain session D's trading, slope on D's move +0.003, t 0.17). Only
+  same-day-expiry contracts are look-ahead clean; later expiries show only their final value. 630 sessions gave
+  202,822 SPY rows, 72% with a value, median 310 contracts a session, 4 stale-stamp sessions in 2024. But at 23:14 ET
+  on 2026-12-30 the contracts expiring that day still showed the 12-28 stamp (1 observation): 'public before the
+  open' is not 'in this feed by 09:50' (KQ-25). Data kept: data/oi.csv.gz. (kestrel/runs/2026-12-30-KQ-dealer-gamma/BUILD.md; SKEPTIC_1.md §1)
+- 2026-12-30: Two SPY bar conventions that move results: (1) the raw prior close holds the dividend on ex-dividend
+  days (9 of 599 sessions; a forecast lift fell from +2.72%, t 2.41 to +2.30%, t 2.20): use a dividend-adjusted
+  prior close for returns and raw prices only against strikes (single-stock version: explorer A71); (2) the 15:59
+  bar is not the official close (96 bp apart on 2025-04-09; a coefficient moved from −0.0504 to −0.0773): name the
+  closing price in the pre-registration (KQ-26). (kestrel/runs/2026-12-30-KQ-dealer-gamma/SKEPTIC_1.md; INTEGRATION.md §4 S1-2, S1-3)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
