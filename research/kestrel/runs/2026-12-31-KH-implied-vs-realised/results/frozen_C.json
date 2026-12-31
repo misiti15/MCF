@@ -1,0 +1,22 @@
+{
+ "note": "Educational only — not financial advice. KH-09 lane C (TRADE) frozen spec. Nothing here was fitted: every value is the PREREG.md rule (sections 4-7) or the builder's stated choice (BUILD.md section 7). Written before any DEV return was read.",
+ "engine": "KH-09 option-bar straddle event study with the options_1206 cost model",
+ "source": "bar study: 2-year history bars + Live session bars + Alpaca option bars; spreads = 2026-12-04 snapshot (assumption)",
+ "blocks": {"dev": ["2025-09-09", "2026-05-21"], "holdout": ["2026-06-01", "2026-12-23"]},
+ "t_bar": {"dev": 2.72, "holdout": 2.50},
+ "value": "100 x (exit - entry - costs) / entry premium; per-session mean, then mean over sessions",
+ "costs": {"cm": "each leg each side: price x table spread x 1.5 / 2 + $0.0005 a share (builder columns *_ret_cm)", "tight": "x 0.5 (comparison only)", "short": "-gross - same cost"},
+ "control": {"matcher": "trade", "cell": ["session", "D_bucket", "im_atr_t3"], "dist": "abs ln IM difference", "k": 3, "ties": "A-Z", "event": "flag", "pool": "unflag (rank > 100)", "needs": "x_ok & abc & optv"},
+ "cells": {
+  "C1": {"gated": true, "filter": "flag & abc & x_ok", "col": "x_ret_cm"},
+  "C5": {"gated": true, "value": "C1 trade - mean of its controls", "min_names_per_session": 3, "reading": "PREREG section 5 first paragraph applies the 3-name rule to every difference cell; C5-all (>= 1 name) is printed beside it as a labelled post-hoc reading"},
+  "C2": {"filter": "flag & x_ok & list in lists", "lists": ["A", "B", "C", "D"], "col": "x_ret_cm"},
+  "C3": {"filter": "flag & abc & c_ok", "col": "c_ret_cm"},
+  "C4": {"filter": "C1 & D == 0", "col": "x_ret_cm"},
+  "C6": {"filter": "C1", "col": "-x_ret_gross - (x_ret_gross - x_ret_cm)"},
+  "C7": {"filter": "C1", "col": "x_ret_tight"},
+  "K1": "coverage funnel, counts only"
+ },
+ "exclusions": "rows outside E950 (SPY / QQQ anchor rows on sessions where they are not eligible) are out of every cell; SPY / QQQ inside E950 are ordinary names",
+ "mde": "2.49 x sd of the per-session mean of the matched control straddles / sqrt(sessions)"
+}

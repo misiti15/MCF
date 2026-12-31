@@ -1,0 +1,52 @@
+Educational only — not financial advice
+
+KH-09 HOLDOUT FREEZE — written 2026-12-31 17:20 ET by the holdout scorer, BEFORE any holdout score.
+Bar study (2-year history bars + Live session bars + Alpaca option bars). Not Live trades, not a 2-year backtest.
+
+sha256 of the frozen scripts and specs (the holdout run uses exactly these bytes):
+22a16b46af750c5bebb65b81fdcb7b979b57b8178422d18095a416e038432c04  code/holdout_A.py
+ac804db913f77ad93b83c034644e9f2fb3adedc0bbd14f1a2d89e41ab93c4b1e  code/holdout_B.py
+0d96539eb97f876abf04b1c051b845d94ae4e6526156d6a5e0fc031f50f20fdf  code/holdout_C.py
+fc14097e7018f6196a82f9780a7d98fc8ccb3db784896a0bc8ffb5215f18da74  results/frozen_A.json
+6737e7decef41cbb11f5740e5a873c70315b5210bfb673c94ea5f49bd742a4ea  results/frozen_B.json
+8f92b048e6cdd03fe92ba6543012b68e74287844f810c8db406e162b4af6c17e  results/frozen_C.json
+90e9190343579c26b6e89c943fa762d0abec9e6480409d6d614e5cef058fbbbf  PREREG.md
+frozen_B.json weights_sha256 (all 280 DEV sessions refit + DEV-fit set): 17a8408ddafb3534f5d980a5c1e8e5c7f166e777c84be228feaf50775132f73c
+
+sha256 of the HOLDOUT input files (hashed as bytes only; no row read before the freeze commit):
+b7367255e96e697e5ae428008130921a8ce9ff3fd40c74d17c8cbdb6357ef9d6  opt09_holdout.parquet
+35395c4a2381e53e3e4e8c575a553b39157b28837ef7b68599f7c74065f2bdc9  outcomes09_holdout.parquet
+f945d36302e4d820454bf9ee2584138c13cc55830d2a1d11372cd74596f3c631  controls09_holdout.parquet
+aff2eff5b90cd5600709f65b12a3f94aac3fb9cc28e86d3382b370178725673d  universe09_holdout.parquet
+10717c851b52228198827949b9e5f64d581f26bd2fd01c3bd02fb5cfc17cdfdd  trades09_holdout.parquet
+
+Review by the scorer (code read, nothing run on the holdout):
+- holdout_A.py: no fit. Constants asserted equal to frozen_A.json; controls re-matched and asserted equal to the builder's pairs;
+  Q re-derived. Thresholds = PREREG (rank <= 50 / > 100, 3 controls, cap 5, 3 names a session, 20 seeds, gap 10, bars 2.72 / 2.50,
+  floor +0.05). DA9 donors are drawn inside the scored block (list ranks only, no outcome used to choose).
+- holdout_B.py: no fit. Weights read from frozen_B.json "all280" (refit on the 280 DEV sessions, as PREREG section 5 requires);
+  DB6 median 0.5819 from DEV-score; K(s) from name counts; percentile ranks are within-session 09:50 facts.
+- holdout_C.py: no fit. Rules from frozen_C.json; returns and costs are builder columns (cost model = 12-04 spread x 1.5 + $0.05 a
+  contract a side); controls rebuilt and compared with the builder's file.
+- No plumbing change was needed; no script or spec was edited by the scorer.
+- PREREG names code/freeze_holdout.py + FROZEN.md for the freeze; the analysts wrote the weights straight into frozen_B.json and
+  this file takes the place of FROZEN.md (deviation in file names only).
+
+Readings fixed NOW, before the run (PREREG applied by its text):
+1. C5 for rule T3 = the literal version, sessions with >= 3 flagged trades with a control (PREREG section 5 first paragraph).
+   "C5-all" (>= 1 name) is a labelled post-hoc reading and cannot carry T3.
+2. A2 = sessions with >= 3 flagged same-day names (general rule of section 5); A4 = all flagged valid names, sessions with >= 3.
+3. WHO: verdict cell = B2 ("list too large": median OPTV on DEV-score 114 < 200). INFRA already failed on a COUNT (81 holdout
+   sessions with >= 5 movers in OPTV, floor 100; BUILD.md): the lane is "not measurable", its holdout numbers are description and
+   the W-rules are shown only as a mechanical read.
+4. HOLDOUT t bar 2.50 on both the day-clustered t and the carry t, 8 gated cells (A1-A4, B1, B2, C1, C5), all scored, no selection.
+   Any other row is description; a surprise needs |t| >= 3.2 and is a lead for a new pre-registration only.
+5. DEV side of every rule is already known: S4 fails on DEV (A4 -0.005), W1 fails on DEV (B2 +1.65, t 2.00), T1 fails on DEV
+   (C1 -6.73%). Best reachable verdicts before the run: SIZE PROMISING, WHO not measurable / FAIL, TRADE PROMISING.
+
+Commands (each run ONCE, from /home/user/MCF/.kestrel_wt):
+  PY=/home/user/kh09-scratch/venv/bin/python ; R=research/kestrel/runs/2026-12-31-KH-implied-vs-realised
+  $PY $R/code/holdout_A.py --block holdout --data /home/user/kh09-scratch
+  $PY $R/code/holdout_B.py --data /home/user/kh09-scratch --frozen $R/results/frozen_B.json --out $R/holdout
+  $PY $R/code/holdout_C.py --block holdout --data /home/user/kh09-scratch --out $R/holdout
+Alpaca / MarcoFlow requests by the scorer: 0.

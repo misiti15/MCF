@@ -1,0 +1,76 @@
+KH-09 lane A (SIZE) | block dev | sessions 175 2025-09-09..2026-05-21 | BAR STUDY (2-year history bars + Live session bars + Alpaca option bars); not Live trades, not a 2-year backtest
+Educational only - not financial advice. Prior: options as an MCF overlay 0 of 206 cells.
+flagged with a valid 09:50 straddle 1761; with >= 1 main control 1755 (0.3% without); outcome missing among OPTV 0
+
+MDE (from DA10 control-against-control, sd 0.2712, 173 sessions): 0.0513 in units of the implied move
+
+== gated ==
+A1  X flagged - X controls (R1, all expiries <= 8 days)         n= 1751 sess=173 mean=+0.2362 w/o best=+0.2295 w/o top2=+0.2232 best-day share=   3% day t=+8.00 carry t=+8.21 | levels flagged -0.0042 controls -0.2404
+A2  X0 same-day expiry, no model (min 3 names a session)       n=  345 sess= 36 mean=+0.1677 w/o best=+0.1521 w/o top2=+0.1377 best-day share=  12% day t=+2.71 carry t=+3.45 | levels flagged +0.0073 controls -0.1604
+A3  share Q > 1, flagged - controls, points                     n= 1751 sess=173 mean=+14.2717 w/o best=+13.9671 w/o top2=+13.6833 best-day share=   3% day t=+8.02 carry t=+8.16 | levels flagged +42.2555 controls +27.9837
+A4  level: mean X of flagged names (against 0)                  n= 1757 sess=173 mean=-0.0054 w/o best=-0.0128 w/o top2=-0.0202 best-day share=  n/a day t=-0.20 carry t=-0.25
+
+== descriptive (no gate) ==
+DA1 A1 under R2 (calendar clock)                                n= 1751 sess=173 mean=+0.3303 w/o best=+0.3204 w/o top2=+0.3116 best-day share=   4% day t=+7.86 carry t=+8.02 | levels flagged +0.4080 controls +0.0777
+DA2 A1 with VWAP legs                                           n= 1574 sess=171 mean=+0.2210 w/o best=+0.2138 w/o top2=+0.2069 best-day share=   4% day t=+7.17 carry t=+7.29 | levels flagged -0.0299 controls -0.2508
+DA3 A1 with the other matching (atr x price tercile, ladv)      n= 1747 sess=173 mean=+0.1972 w/o best=+0.1897 w/o top2=+0.1824 best-day share=   4% day t=+6.92 carry t=+7.13 | levels flagged -0.0039 controls -0.2011
+DA4 A1 uncapped                                                 n= 1751 sess=173 mean=+0.2370 w/o best=+0.2295 w/o top2=+0.2232 best-day share=   4% day t=+7.97 carry t=+8.25 | levels flagged -0.0034 controls -0.2404
+DA5 MX / IM (largest excursion), flagged - controls             n= 1751 sess=173 mean=+0.3271 w/o best=+0.3217 w/o top2=+0.3165 best-day share=   2% day t=+11.62 carry t=+12.55 | levels flagged +1.5618 controls +1.2347
+DA6 levels inside OPTV(s) (mean of per-session means; median pooled); anchor: SPY 0.73 median, 35% above
+    flagged    n=  1761 sess=175 mean Q=0.997 median Q=0.819 share Q>1=42.2% mean IM=3.05% mean |r|=2.94% IM/ATR=0.63 t(mean X)=-0.11 MX/IM=1.57
+    buffer     n=  1291 sess=175 mean Q=0.945 median Q=0.750 share Q>1=37.2% mean IM=2.65% mean |r|=2.50% IM/ATR=0.54 t(mean X)=-1.94 MX/IM=1.49
+    unflagged  n= 17040 sess=175 mean Q=0.833 median Q=0.653 share Q>1=31.8% mean IM=2.32% mean |r|=1.92% IM/ATR=0.46 t(mean X)=-6.99 MX/IM=1.34
+    SPY        n=   101 sess=101 mean Q=0.944 median Q=0.814 share Q>1=39.6% mean IM=0.57% mean |r|=0.54% IM/ATR=0.43 t(mean X)=-0.71 MX/IM=1.49
+    QQQ        n=   156 sess=156 mean Q=0.894 median Q=0.724 share Q>1=33.3% mean IM=0.67% mean |r|=0.60% IM/ATR=0.42 t(mean X)=-1.79 MX/IM=1.47
+DA7a stale A4: mean X of flagged with yesterday's volatility    n=  931 sess=149 mean=-0.0568 w/o best=-0.0727 w/o top2=-0.0805 best-day share=  n/a day t=-1.66 carry t=-1.59
+DA7a' today's A4 on the same names (those with a stale value)   n=  931 sess=149 mean=+0.0136 w/o best=+0.0004 w/o top2=-0.0105 best-day share=  97% day t=+0.39 carry t=+0.45
+DA7b stale A1: X_stale flagged - controls (same pairs)          n=  849 sess=142 mean=+0.1981 w/o best=+0.1844 w/o top2=+0.1770 best-day share=   8% day t=+4.84 carry t=+4.65 | levels flagged -0.0495 controls -0.2476
+DA7b' today's A1 on the same pairs (both with a stale value)    n=  849 sess=142 mean=+0.2551 w/o best=+0.2439 w/o top2=+0.2348 best-day share=   5% day t=+6.20 carry t=+6.64 | levels flagged +0.0185 controls -0.2366
+DA8 repricing ln(sigma / sigma yesterday), flagged - controls   n=  849 sess=142 mean=-0.0914 w/o best=-0.0937 w/o top2=-0.0958 best-day share=  n/a day t=-6.35 carry t=-4.06 | levels flagged -0.0954 controls -0.0040
+DA9 shuffled-session placebo, 20 seeds: mean +0.0192 (sd over seeds 0.0208, range -0.0332..+0.0494), names a seed 989, 9% of placebo names are truly flagged that day; placebo / A1 = 0.08
+DA10 control against control                                    n= 1748 sess=173 mean=+0.0165 w/o best=+0.0121 w/o top2=+0.0079 best-day share=  27% day t=+0.80 carry t=+0.74 | levels flagged -0.2294 controls -0.2459
+DA11 A1, rank 1-10                                            n=  387 sess= 93 mean=+0.2470 w/o best=+0.2250 w/o top2=+0.2065 best-day share=  10% day t=+4.34 carry t=+4.21 | levels flagged -0.0116 controls -0.2587
+DA11 A1, rank 11-25                                            n=  421 sess= 98 mean=+0.2024 w/o best=+0.1895 w/o top2=+0.1766 best-day share=   7% day t=+3.92 carry t=+5.61 | levels flagged -0.0552 controls -0.2576
+DA11 A1, rank 26-50                                            n=  691 sess=141 mean=+0.2128 w/o best=+0.2068 w/o top2=+0.2008 best-day share=   3% day t=+6.28 carry t=+6.52 | levels flagged -0.0129 controls -0.2257
+DA12 A1, sessions to expiry 0                                    n=  345 sess= 36 mean=+0.1561 w/o best=+0.1413 w/o top2=+0.1268 best-day share=  12% day t=+2.54 carry t=+3.15 | levels flagged -0.0031 controls -0.1593
+DA12 A1, sessions to expiry 1-2                                  n=  715 sess= 72 mean=+0.2131 w/o best=+0.2012 w/o top2=+0.1914 best-day share=   7% day t=+4.78 carry t=+3.99 | levels flagged -0.0012 controls -0.2143
+DA12 A1, sessions to expiry 3+                                   n=  683 sess= 65 mean=+0.3066 w/o best=+0.2897 w/o top2=+0.2735 best-day share=   7% day t=+6.07 carry t=+5.14 | levels flagged -0.0105 controls -0.3171
+DA12 A1, spread list A-C                                         n=  313 sess= 80 mean=+0.1568 w/o best=+0.1416 w/o top2=+0.1284 best-day share=  11% day t=+2.92 carry t=+3.19 | levels flagged -0.0973 controls -0.2541
+DA12 A1, spread list D                                           n= 1148 sess=165 mean=+0.2289 w/o best=+0.2204 w/o top2=+0.2121 best-day share=   4% day t=+6.48 carry t=+7.79 | levels flagged -0.0213 controls -0.2502
+DA12 A1, spread list none                                        n=   50 sess= 14 mean=+0.2434 w/o best=+0.1818 w/o top2=+0.1246 best-day share=  31% day t=+1.76 carry t=+2.15 | levels flagged -0.0141 controls -0.2576
+DA14a A1 without leveraged / inverse funds (both sides)         n= 1724 sess=173 mean=+0.2319 w/o best=+0.2252 w/o top2=+0.2188 best-day share=   3% day t=+7.73 carry t=+8.03 | levels flagged -0.0037 controls -0.2356
+DA14b A1, class-known common stocks only (both sides)           n= 1494 sess=173 mean=+0.2370 w/o best=+0.2306 w/o top2=+0.2243 best-day share=   3% day t=+7.80 carry t=+8.05 | levels flagged -0.0019 controls -0.2389
+DA13 (earnings) and DA15 (bar tier): HOLDOUT only - DEV has no earnings calendar and one bar tier.
+DA16 salvage window (first straddle 09:50-10:29), flagged - ctl n=  753 sess=138 mean=+0.1298 w/o best=+0.1215 w/o top2=+0.1142 best-day share=   7% day t=+3.14 carry t=+3.28 | levels flagged -0.1038 controls -0.2336
+DA16 salvage level: mean sv_X of flagged salvage names          n=  754 sess=138 mean=-0.1041 w/o best=-0.1144 w/o top2=-0.1233 best-day share=  n/a day t=-3.00 carry t=-3.00
+
+== exploratory, post-hoc (counted; none can be a finalist) ==
+PH1 A2 with min 2 names a session (the INFRA counting basis)    n=  345 sess= 36 mean=+0.1677 w/o best=+0.1521 w/o top2=+0.1377 best-day share=  12% day t=+2.71 carry t=+3.45 | levels flagged +0.0073 controls -0.1604
+PH2 matched on YESTERDAY's implied move: X_stale flagged - ctl  n=  929 sess=149 mean=+0.1710 w/o best=+0.1583 w/o top2=+0.1507 best-day share=   8% day t=+4.57 carry t=+4.39 | levels flagged -0.0566 controls -0.2275
+PH2' same pairs, today's X                                      n=  929 sess=149 mean=+0.1884 w/o best=+0.1781 w/o top2=+0.1687 best-day share=   6% day t=+4.73 carry t=+4.55 | levels flagged +0.0140 controls -0.1744
+PH2'' same pairs, repricing ln(sigma / sigma yesterday)         n=  929 sess=149 mean=-0.0423 w/o best=-0.0452 w/o top2=-0.0474 best-day share=  n/a day t=-2.88 carry t=-1.76 | levels flagged -0.0969 controls -0.0545
+PH3 A1 with min 1 name a session                                n= 1755 sess=175 mean=+0.2374 w/o best=+0.2308 w/o top2=+0.2246 best-day share=   3% day t=+8.13 carry t=+8.31 | levels flagged -0.0019 controls -0.2393
+PH3 DA11_1_10      min 1 name                                    n=  489 sess=160 mean=+0.3253 w/o best=+0.3130 w/o top2=+0.3013 best-day share=   4% day t=+6.05 carry t=+6.42 | levels flagged +0.0608 controls -0.2645
+PH3 DA11_11_25     min 1 name                                    n=  525 sess=164 mean=+0.2159 w/o best=+0.2018 w/o top2=+0.1916 best-day share=   7% day t=+4.70 carry t=+5.05 | levels flagged -0.0432 controls -0.2591
+PH3 DA11_26_50     min 1 name                                    n=  741 sess=172 mean=+0.2298 w/o best=+0.2147 w/o top2=+0.2060 best-day share=   7% day t=+6.09 carry t=+6.20 | levels flagged +0.0083 controls -0.2215
+PH3 DA12_D_0       min 1 name                                    n=  350 sess= 41 mean=+0.1669 w/o best=+0.1512 w/o top2=+0.1377 best-day share=  12% day t=+2.90 carry t=+3.45 | levels flagged -0.0033 controls -0.1702
+PH3 DA12_D_1-2     min 1 name                                    n=  722 sess= 77 mean=+0.2155 w/o best=+0.2044 w/o top2=+0.1953 best-day share=   6% day t=+5.04 carry t=+4.12 | levels flagged +0.0021 controls -0.2134
+PH3 DA12_D_3+      min 1 name                                    n=  683 sess= 65 mean=+0.3066 w/o best=+0.2897 w/o top2=+0.2735 best-day share=   7% day t=+6.07 carry t=+5.14 | levels flagged -0.0105 controls -0.3171
+PH3 DA12_list_A-C  min 1 name                                    n=  433 sess=156 mean=+0.2548 w/o best=+0.2457 w/o top2=+0.2375 best-day share=   4% day t=+6.03 carry t=+5.53 | levels flagged +0.0076 controls -0.2472
+PH3 DA12_list_D    min 1 name                                    n= 1167 sess=175 mean=+0.2409 w/o best=+0.2288 w/o top2=+0.2208 best-day share=   6% day t=+6.50 carry t=+7.07 | levels flagged +0.0067 controls -0.2342
+PH3 DA12_list_none min 1 name                                    n=  155 sess= 94 mean=+0.3310 w/o best=+0.3111 w/o top2=+0.2952 best-day share=   7% day t=+4.29 carry t=+4.77 | levels flagged +0.0610 controls -0.2699
+PH4a realised move / ATR, flagged - controls                    n= 1751 sess=173 mean=+0.2062 w/o best=+0.2025 w/o top2=+0.1987 best-day share=   2% day t=+11.95 carry t=+12.78 | levels flagged +0.6122 controls +0.4060
+PH4b implied move / ATR, flagged - controls (matching quality)  n= 1751 sess=173 mean=+0.0593 w/o best=+0.0568 w/o top2=+0.0549 best-day share=   5% day t=+7.38 carry t=+7.62 | levels flagged +0.6275 controls +0.5682
+PH4c ln IM, flagged - controls (matching quality)               n= 1751 sess=173 mean=+0.0335 w/o best=+0.0322 w/o top2=+0.0311 best-day share=   4% day t=+8.01 carry t=+6.28 | levels flagged -3.6182 controls -3.6517
+PH5 A1 with Q capped at 2 (tail check)                          n= 1751 sess=173 mean=+0.2009 w/o best=+0.1959 w/o top2=+0.1922 best-day share=   3% day t=+8.18 carry t=+8.27 | levels flagged -0.0729 controls -0.2738
+
+== bars (dev; day-clustered t and carry t must both clear 2.72) ==
+A1: mean > 0 True; t bar cleared True (day t +8.00, carry t +8.21)
+A2: mean > 0 True; t bar cleared False (day t +2.71, carry t +3.45)
+A3: mean > 0 True; t bar cleared True (day t +8.02, carry t +8.16)
+A4: mean > 0 False; t bar cleared False (day t -0.20, carry t -0.25)
+A1 >= +0.05 floor True; w/o best > 0 True; w/o top 2 > 0 True; best-day share < 50% True
+S6: DA9 under half of A1 True; DA10 inside +-0.03 True
+S7 (part): DA1, DA2, DA3 > 0 [True, True, True]
+
+wrote /home/user/MCF/.kestrel_wt/research/kestrel/runs/2026-12-31-KH-implied-vs-realised/results/lane_A_dev_posthoc.json and .csv

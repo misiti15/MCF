@@ -1,0 +1,110 @@
+{
+ "note": "Educational only - not financial advice. KH-09 lane A (SIZE) frozen spec. Lane A fits no coefficient: the list (rank / flag, frozen KH-04 weights on the HOLDOUT) and the matched pairs come from the builder files; the script re-matches and asserts equality.",
+ "params": {
+  "min_names_per_session": 3,
+  "cap_Q": 5.0,
+  "flag_rank_max": 50,
+  "unflag_rank_min": 101,
+  "controls_k": 3,
+  "placebo_seeds": 20,
+  "placebo_min_gap_sessions": 10,
+  "nw_lags": 5,
+  "mde_mult": 2.49,
+  "rank_bands": [
+   [
+    1,
+    10
+   ],
+   [
+    11,
+    25
+   ],
+   [
+    26,
+    50
+   ]
+  ],
+  "t_bar_dev": 2.72,
+  "t_bar_holdout": 2.5,
+  "A1_floor": 0.05,
+  "surprise_abs_t": 3.2,
+  "A2_registered_min_names": 3,
+  "posthoc_min_names": 1,
+  "posthoc_A2_min_names": 2
+ },
+ "rules": {
+  "cells": "PREREG.md section 5 lane A: A1-A4, DA1-DA16 (DA13, DA15 HOLDOUT only)",
+  "per_session_value": "mean over flagged names of (value - mean of its controls); sessions with fewer than 3 names left out",
+  "A2": "X0, D = 0 names, main controls (same D bucket), min 3 names a session (identical to min 2 on DEV: 36 sessions)",
+  "A4": "all flagged names with a valid 09:50 straddle, sessions with >= 3",
+  "DA2": "X_vw where valid_vw, both sides, main pairs",
+  "DA7": "X_stale on the main pairs (no re-match); A4 on flagged names with a stale value",
+  "DA9": "seed 0..19 numpy default_rng; donor session uniform among block sessions at least 10 positions away; pseudo-flag = donor rank <= 50, pool = donor rank > 100 (universe09 rank), names absent from the donor universe in neither; main matcher re-run",
+  "DA10": "X of control 1 minus mean X of controls 2-3",
+  "DA14": "filter applied to both sides on the main pairs (no re-match)",
+  "DA13": "both sides without earn_today | earn_to_exp",
+  "DA16": "sv_X on the salvage pairs",
+  "stats": "mean of per-session means, w/o best day, w/o top 2 days, best-day share, day-clustered t, Newey-West 5-lag carry t",
+  "posthoc": "PH1..PH5 only with --posthoc; never finalists"
+ },
+ "dev_reference": {
+  "A1": {
+   "n": 1751,
+   "sessions": 173,
+   "mean": 0.23618016864659233,
+   "wo_best": 0.22945944784098035,
+   "wo_top2": 0.22315943903280352,
+   "best_share": 0.03407176835192025,
+   "day_t": 7.996522486750893,
+   "nw_t": 8.205039779529875
+  },
+  "A2": {
+   "n": 345,
+   "sessions": 36,
+   "mean": 0.16768824165697505,
+   "wo_best": 0.15206093818930172,
+   "wo_top2": 0.13766204021840053,
+   "best_share": 0.11838169582566196,
+   "day_t": 2.714041845807367,
+   "nw_t": 3.4505297455897526
+  },
+  "A3": {
+   "n": 1751,
+   "sessions": 173,
+   "mean": 14.271726397524994,
+   "wo_best": 13.967104651774173,
+   "wo_top2": 13.68328655032256,
+   "best_share": 0.027001390300436613,
+   "day_t": 8.024388192998053,
+   "nw_t": 8.156674350542083
+  },
+  "A4": {
+   "n": 1757,
+   "sessions": 173,
+   "mean": -0.005393655004420924,
+   "wo_best": -0.012816285740146666,
+   "wo_top2": -0.02024813363103277,
+   "best_share": null,
+   "day_t": -0.20061336557038975,
+   "nw_t": -0.2504976749557456
+  },
+  "DA10": {
+   "n": 1748,
+   "sessions": 173,
+   "mean": 0.016450357420226967,
+   "wo_best": 0.012132709877746358,
+   "wo_top2": 0.007879335970840716,
+   "best_share": 0.2667284789846048,
+   "day_t": 0.7979492908398229,
+   "nw_t": 0.7449011122381965
+  }
+ },
+ "dev_mde": 0.05133332461923019,
+ "dev_files_sha256": {
+  "opt": "24fa60b95212c83e969a136ca460583f1c16f02f86800586ad69efcea1ddc6d8",
+  "outcomes": "57a33a735dfab11e00c618e4fdc83b59cc99973e3bc232cff4fd48de3b7658d0",
+  "controls": "958adeac3d9ea755463404254540fb2c37a0cb92bf80a9b99773655caa7dbdb2",
+  "universe": "832e58e74815a405121ee81df4d9fb0df51deb9b5b59d9a481851ec838b226a6"
+ },
+ "command_holdout": "/home/user/kh09-scratch/venv/bin/python research/kestrel/runs/2026-12-31-KH-implied-vs-realised/code/holdout_A.py --block holdout --data /home/user/kh09-scratch"
+}
