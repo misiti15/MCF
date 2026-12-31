@@ -1,0 +1,134 @@
+{
+ "note": "Educational only - not financial advice. Live, LR8 after costs, DEV sessions 2026-10-06..12-01 (before ARENA) redrawn; 42 surviving arena setups; 10% false-alarm rate per 30 active sessions; -0.40R step at session 26.",
+ "REG": {
+  "B-ROLL10": {
+   "threshold_s1": 1.931928185537181,
+   "threshold_frozen": 1.93193,
+   "far_confirm": 0.09810714285714288,
+   "far_series_p90": 0.14175,
+   "rmd20_eval": 12.898935286996267,
+   "pd20": 0.7431875822968698,
+   "pre_tau_alarm_share": 0.045976190476190476
+  },
+  "B-ROLLZ10": {
+   "threshold_s1": 3.011043424374684,
+   "threshold_frozen": 3.01104,
+   "far_confirm": 0.09875000000000002,
+   "far_series_p90": 0.15419999999999998,
+   "rmd20_eval": 14.489460220786649,
+   "pd20": 0.5334679458515733,
+   "pre_tau_alarm_share": 0.029785714285714283
+  },
+  "A-PH-d025": {
+   "threshold_s1": 5.642631540632165,
+   "threshold_frozen": 5.642632,
+   "far_confirm": 0.09807142857142859,
+   "far_series_p90": 0.13605,
+   "rmd20_eval": 13.342022576584084,
+   "pd20": 0.6621834721983983,
+   "pre_tau_alarm_share": 0.010892857142857143
+  },
+  "A-CUS-S-k025": {
+   "threshold_s1": 5.907451263571201,
+   "threshold_frozen": 5.907451,
+   "far_confirm": 0.09913095238095238,
+   "far_series_p90": 0.15414999999999995,
+   "rmd20_eval": 13.422533027433483,
+   "pd20": 0.6462010815308213,
+   "pre_tau_alarm_share": 0.014785714285714287
+  },
+  "B-BOC-l60-L10": {
+   "threshold_s1": 0.4690015931046952,
+   "threshold_frozen": 0.4690015931,
+   "far_confirm": 0.09980952380952383,
+   "far_series_p90": 0.17145000000000002,
+   "rmd20_eval": 16.471326856289785,
+   "pd20": 0.27735088463375923,
+   "pre_tau_alarm_share": 0.04295238095238095
+  }
+ },
+ "REG_delta_ROLL10_minus_PH": {
+  "delta": -0.4430872895878137,
+  "lo": -0.679429312949312,
+  "hi": -0.2190187360139174,
+  "n_second_faster": 12
+ },
+ "REG_delta_ROLLZ10_minus_PH": {
+  "delta": 1.147437644202568,
+  "lo": 1.0862449940446157,
+  "hi": 1.2096570423605166,
+  "n_second_faster": 42
+ },
+ "REG_delta_ROLLZ10_minus_CUS": {
+  "delta": 1.0669271933531692,
+  "lo": 0.9858332749145438,
+  "hi": 1.143374821803433,
+  "n_second_faster": 42
+ },
+ "REG_delta_ROLLZ10_minus_BOC": {
+  "delta": -1.9818666355031387,
+  "lo": -2.197438611637202,
+  "hi": -1.7456784789239528,
+  "n_second_faster": 1
+ },
+ "POSTHOC_own_level": {
+  "B-ROLL10": {
+   "threshold": 3.4232787564334255,
+   "far_confirm": 0.0994047619047619,
+   "far_series_p10": 0.005050000000000001,
+   "far_series_p50": 0.053,
+   "far_series_p90": 0.26439999999999997,
+   "far_series_max": 0.5205,
+   "series_far_over_25pct": 5,
+   "series_far_zero": 1,
+   "rmd20_eval": 14.94335816132391,
+   "pd20": 0.5217550001120717
+  },
+  "B-ROLLZ10": {
+   "threshold": 3.0110434243746838,
+   "far_confirm": 0.09875000000000002,
+   "far_series_p10": 0.050550000000000005,
+   "far_series_p50": 0.1055,
+   "far_series_p90": 0.15419999999999998,
+   "far_series_max": 0.1735,
+   "series_far_over_25pct": 0,
+   "series_far_zero": 0,
+   "rmd20_eval": 14.489460220786649,
+   "pd20": 0.5334679458515733
+  },
+  "A-PH-d025": {
+   "threshold": 5.642631540632166,
+   "far_confirm": 0.09807142857142859,
+   "far_series_p10": 0.061450000000000005,
+   "far_series_p50": 0.097,
+   "far_series_p90": 0.13605,
+   "far_series_max": 0.148,
+   "series_far_over_25pct": 0,
+   "series_far_zero": 0,
+   "rmd20_eval": 13.342022576584084,
+   "pd20": 0.6621834721983983
+  }
+ },
+ "POSTHOC_delta_ROLL10_minus_PH": {
+  "delta": 1.6013355847398287,
+  "lo": 0.7250981285821443,
+  "hi": 2.5114736027478046,
+  "n_second_faster": 29
+ },
+ "POSTHOC_frozen_ROLL10_on_own_level": {
+  "far_pooled": 0.5667499999999999,
+  "far_series_p10": 0.2159,
+  "far_series_p50": 0.5725,
+  "far_series_p90": 0.9349499999999998,
+  "series_far_over_25pct": 34,
+  "corr_far_with_dev_mean": -0.94309455245865
+ },
+ "dev_mean_of_session_mean_R_42_series": {
+  "mean": -0.10746701414039268,
+  "p10": -0.24232625,
+  "p50": -0.10973200000000001,
+  "p90": 0.026992705882352926,
+  "n_below_zero": 34,
+  "n_at_or_above_0p10": 1
+ }
+}
