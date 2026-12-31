@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-31",
+ "disclaimer": "Educational only \u2014 not financial advice.",
+ "today": {
+  "trades": 21,
+  "win_rate": 0.048,
+  "exp_r": -0.698,
+  "total_r": -14.65,
+  "pnl": -91.33,
+  "stop_exit_share": 0.476,
+  "pnl_adj": -96.46,
+  "slip_bps": 10.2
+ },
+ "yesterday": {
+  "trades": 19,
+  "win_rate": 0.421,
+  "exp_r": -0.242,
+  "total_r": -4.6,
+  "pnl": -43.04,
+  "stop_exit_share": 0.158,
+  "pnl_adj": -47.08,
+  "slip_bps": 4.1
+ },
+ "rolling5": {
+  "exp_r": -0.075,
+  "win_rate": 0.422,
+  "pnl": 27.798,
+  "slip_bps": 6.24,
+  "stop_exit_share": 0.094
+ },
+ "rolling20": {
+  "exp_r": -0.017,
+  "win_rate": 0.517,
+  "pnl": 14.36,
+  "slip_bps": 4.645,
+  "stop_exit_share": 0.216
+ },
+ "beat_rolling5": {
+  "exp_r": false,
+  "win_rate": false,
+  "slip_bps": false,
+  "stop_exit_share": false
+ },
+ "by_setup": {
+  "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short": {
+   "trades": 15,
+   "win_rate": 0.0,
+   "exp_r": -0.86,
+   "total_r": -12.9,
+   "pnl": -82.51,
+   "stop_exit_share": 0.667,
+   "pnl_adj": -86.74,
+   "slip_bps": 4.7
+  },
+  "GEN-261221-16-MACDhlem0p12-RVolDayle0p6-Compress6le0p13-LUNCH-BRvwlt0p5-hold-long": {
+   "trades": 4,
+   "win_rate": 0.25,
+   "exp_r": -0.335,
+   "total_r": -1.34,
+   "pnl": -5.83,
+   "stop_exit_share": 0.0,
+   "pnl_adj": -6.35,
+   "slip_bps": 17.2
+  },
+  "SR-R10F-inplay-momentum-1100": {
+   "trades": 1,
+   "win_rate": 0.0,
+   "exp_r": -0.01,
+   "total_r": -0.01,
+   "pnl": -0.04,
+   "stop_exit_share": 0.0,
+   "pnl_adj": -0.2,
+   "slip_bps": 62.0
+  },
+  "ULT-09-failed-vwap-reclaim-short": {
+   "trades": 1,
+   "win_rate": 0.0,
+   "exp_r": -0.398,
+   "total_r": -0.4,
+   "pnl": -2.95,
+   "stop_exit_share": 0.0,
+   "pnl_adj": -3.17,
+   "slip_bps": 11.6
+  }
+ },
+ "decisions": [
+  {
+   "status": "skipped",
+   "reason": "cost filter: stop-exit cost #R > #R",
+   "signals": 8,
+   "whatif_exp_r": -0.713,
+   "whatif_raw_total_r": -5.71,
+   "whatif_total_r": -6.11,
+   "whatif_n": 8,
+   "verdict": "rule saved R today"
+  },
+  {
+   "status": "skipped",
+   "reason": "not shortable/ETB",
+   "signals": 11,
+   "whatif_exp_r": -0.44,
+   "whatif_raw_total_r": -4.85,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  },
+  {
+   "status": "skipped",
+   "reason": "opposite side held",
+   "signals": 1,
+   "whatif_exp_r": 0.755,
+   "whatif_raw_total_r": 0.76,
+   "whatif_total_r": 0.71,
+   "whatif_n": 1,
+   "verdict": "rule cost us R today"
+  },
+  {
+   "status": "skipped",
+   "reason": "setup daily loss limit",
+   "signals": 9,
+   "whatif_exp_r": -0.426,
+   "whatif_raw_total_r": -3.83,
+   "whatif_total_r": -4.28,
+   "whatif_n": 9,
+   "verdict": "rule saved R today"
+  },
+  {
+   "status": "skipped",
+   "reason": "setup daily loss limit (open)",
+   "signals": 5,
+   "whatif_exp_r": -0.722,
+   "whatif_raw_total_r": -3.61,
+   "whatif_total_r": -3.86,
+   "whatif_n": 5,
+   "verdict": "rule saved R today"
+  },
+  {
+   "status": "skipped",
+   "reason": "spread #bps > max",
+   "signals": 2,
+   "whatif_exp_r": -0.689,
+   "whatif_raw_total_r": -1.38,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  },
+  {
+   "status": "skipped",
+   "reason": "spread is #% of stop distance",
+   "signals": 1,
+   "whatif_exp_r": 0.408,
+   "whatif_raw_total_r": 0.41,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  }
+ ],
+ "signals": {
+  "skipped": 37,
+  "submitted": 21
+ },
+ "health": {
+  "polls": 82,
+  "last_poll_s": 6.4,
+  "symbols_last_bar": 3845,
+  "last_bar": "15:53",
+  "data_stale": null,
+  "data_outages": [],
+  "outage_actions": [],
+  "earnings_excluded": 31,
+  "earnings_source": "alpaca-news",
+  "earnings_complete": false,
+  "session_close": "16:00",
+  "flatten_at": "15:55",
+  "early_close": false,
+  "kill": null,
+  "borrow_list": {
+   "symbols": 14456,
+   "at": "2026-12-31 15:14:14.865605-05:00"
+  },
+  "shadow": {
+   "run_id": 3,
+   "of_live": true,
+   "only_setups": 0,
+   "open_lots": 15,
+   "entered": 4,
+   "closed": 10,
+   "polls": 82,
+   "avg_ms": 3.8,
+   "live_avg_ms": 12065.9,
+   "share_of_poll": 0.0,
+   "only_every_n_polls": 1,
+   "quote_calls": 5,
+   "extras_deferred": 0,
+   "extras_cut": 0,
+   "errors": 0
+  },
+  "position_mismatch": [],
+  "position_check": {
+   "at": "2026-12-31 15:54:19.098167-05:00",
+   "symbols": 10,
+   "blocked": []
+  },
+  "partial_lots": [],
+  "risk_state": {
+   "halted": false,
+   "setup_stopped": [
+    "GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short"
+   ],
+   "trades_today": 21,
+   "realized_r": -14.648,
+   "r_basis": "R after costs",
+   "open_r": 0.0,
+   "halt_counts_open": true,
+   "realized_r_after_costs": -14.648,
+   "safety": {
+    "latch_counts_open": {
+     "enabled": true,
+     "latch_open_r": null,
+     "hits": {},
+     "open_r_by_strategy": {},
+     "unmarked_setups": [],
+     "open_marks_ok": true,
+     "fallbacks": {},
+     "fallbacks_total": 0,
+     "carried_marks": 0,
+     "carried_marks_total": 0
+    },
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 25,
+     "x_r": 62.5,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-31 15:54:19.098167-05:00",
+      "r": -13.725,
+      "drop_v1": 0.208,
+      "drop_v2": 1.427,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "netbeta_shadow": {
+     "enabled": false,
+     "budget_r_per_pct": 8.0,
+     "beta_source": "off",
+     "evaluated": 0,
+     "would_block": 0,
+     "would_block_by_setup": {},
+     "last": null
+    }
+   }
+  },
+  "flatten_failed": []
+ },
+ "findings": [
+  "Entry slippage averaged 10.2 bps against the signal price. Candidates: resting stop-entry orders at the broker, or streaming bars to cut polling latency."
+ ]
+}
