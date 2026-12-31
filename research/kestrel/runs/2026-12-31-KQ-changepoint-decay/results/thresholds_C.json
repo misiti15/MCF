@@ -1,0 +1,290 @@
+{
+ "note": "Educational only - not financial advice. Live, LR8 after costs. Thresholds calibrated on DEV noise only (sessions idx 0..39, 2026-10-06..12-01, before ARENA), CAL worlds 0..1999, e0 = +0.10R. Frozen: the HOLDOUT is scored from these values.",
+ "rule": "alarm = statistic >= threshold at a monitored session (t >= 16 and cumulative lots >= 30)",
+ "thresholds": {
+  "X1": {
+   "B-ROLL5": {
+    "a10": 2.138040896326992,
+    "a05": 2.3835948912221796,
+    "a20": 1.8594228155115675
+   },
+   "B-ROLL10": {
+    "a10": 1.931928185537181,
+    "a05": 2.2456304545903443,
+    "a20": 1.5650268556721256
+   },
+   "B-ROLL20": {
+    "a10": 1.5164019137485005,
+    "a05": 1.9262077913886415,
+    "a20": 1.0760872380551563
+   },
+   "B-ROLLZ5": {
+    "a10": 3.095502098215175,
+    "a05": 3.6750240940225862,
+    "a20": 2.539365045995856
+   },
+   "B-ROLLZ10": {
+    "a10": 3.011043424374684,
+    "a05": 3.6509704830240373,
+    "a20": 2.387141350226644
+   },
+   "B-ROLLZ20": {
+    "a10": 2.8624531735536918,
+    "a05": 3.5737508540174447,
+    "a20": 2.1207670143713613
+   },
+   "B-CUM": {
+    "a10": 32.030876923076924,
+    "a05": 62.460700000000024,
+    "a20": 17.457979999999992
+   },
+   "B-FOOT": {
+    "a10": 1.0143420404110033,
+    "a05": 1.4945069538627644,
+    "a20": 0.42327608069942924
+   }
+  },
+  "X2": {
+   "B-ROLL5": {
+    "a10": 2.119854026099817,
+    "a05": 2.3737245605268043,
+    "a20": 1.824864686463725
+   },
+   "B-ROLL10": {
+    "a10": 1.8740865483504516,
+    "a05": 2.1885704189594586,
+    "a20": 1.5198114213463636
+   },
+   "B-ROLL20": {
+    "a10": 1.462541644517104,
+    "a05": 1.8569823832531362,
+    "a20": 1.0298278526447138
+   },
+   "B-ROLLZ5": {
+    "a10": 3.096107121938736,
+    "a05": 3.668890146045981,
+    "a20": 2.541807665730241
+   },
+   "B-ROLLZ10": {
+    "a10": 3.0038850302924645,
+    "a05": 3.5944766910566206,
+    "a20": 2.383875716979165
+   },
+   "B-ROLLZ20": {
+    "a10": 2.8304399302196663,
+    "a05": 3.515649303934671,
+    "a20": 2.114385477410528
+   },
+   "B-CUM": {
+    "a10": 17.471987427860043,
+    "a05": 25.24500885204454,
+    "a20": 10.39637724253102
+   },
+   "B-FOOT": {
+    "a10": 0.8980841569759765,
+    "a05": 1.3963301261972216,
+    "a20": 0.2500848570147772
+   }
+  }
+ },
+ "x3_uses": "X1 thresholds",
+ "asis_points": {
+  "B-ROLL10": 0.0,
+  "B-CUM": 10.0,
+  "B-FOOT": 1.5
+ },
+ "asis_natural_far_cal": {
+  "B-ROLL10": 0.8918571428571429,
+  "B-CUM": 0.32320238095238096,
+  "B-FOOT": 0.04955952380952381
+ },
+ "outside_reimplementation_by_C": {
+  "warning": "C's own re-implementation of the two outside primaries, used only for the as-is comparison; compare threshold_a10 with analysts A / B before relying on it",
+  "a10": {
+   "A-CUS-S-k025": {
+    "threshold_a10": 5.907451263571201,
+    "far_confirm": 0.09913095238095238
+   },
+   "B-BOC-l60-L10": {
+    "threshold_a10": 0.46900159310469486,
+    "far_confirm": 0.09980952380952383
+   }
+  },
+  "rethresholds": [
+   {
+    "asis_rule": "B-ROLL10",
+    "asis_threshold": 0.0,
+    "natural_far_cal": 0.8918571428571429,
+    "outside": "A-CUS-S-k025",
+    "threshold": NaN,
+    "matchable": 0,
+    "far_cal": NaN,
+    "far_confirm": NaN
+   },
+   {
+    "asis_rule": "B-ROLL10",
+    "asis_threshold": 0.0,
+    "natural_far_cal": 0.8918571428571429,
+    "outside": "B-BOC-l60-L10",
+    "threshold": NaN,
+    "matchable": 0,
+    "far_cal": NaN,
+    "far_confirm": NaN
+   },
+   {
+    "asis_rule": "B-CUM",
+    "asis_threshold": 10.0,
+    "natural_far_cal": 0.32320238095238096,
+    "outside": "A-CUS-S-k025",
+    "threshold": 3.9083633168781438,
+    "matchable": 1,
+    "far_cal": 0.32320238095238096,
+    "far_confirm": 0.32094047619047616
+   },
+   {
+    "asis_rule": "B-CUM",
+    "asis_threshold": 10.0,
+    "natural_far_cal": 0.32320238095238096,
+    "outside": "B-BOC-l60-L10",
+    "threshold": 0.24602510021400217,
+    "matchable": 1,
+    "far_cal": 0.32320238095238096,
+    "far_confirm": 0.3215952380952381
+   },
+   {
+    "asis_rule": "B-FOOT",
+    "asis_threshold": 1.5,
+    "natural_far_cal": 0.04955952380952381,
+    "outside": "A-CUS-S-k025",
+    "threshold": 7.120408176279927,
+    "matchable": 1,
+    "far_cal": 0.04955952380952381,
+    "far_confirm": 0.04780952380952381
+   },
+   {
+    "asis_rule": "B-FOOT",
+    "asis_threshold": 1.5,
+    "natural_far_cal": 0.04955952380952381,
+    "outside": "B-BOC-l60-L10",
+    "threshold": 0.6202390898681905,
+    "matchable": 1,
+    "far_cal": 0.04955952380952381,
+    "far_confirm": 0.04923809523809524
+   }
+  ]
+ },
+ "anchor_B_ROLLZ10_X1": {
+  "threshold_cal": 3.011043424374684,
+  "far_confirm": 0.09875000000000002
+ },
+ "counts": {
+  "configurations": 8,
+  "alpha_levels": 3,
+  "series_types": 2,
+  "thresholds_main": 48,
+  "outside_rethresholds": 6
+ },
+ "dev_series": [
+  "CWT05-flush-m05-v3-long",
+  "CWT12-flag-s1-long",
+  "CWT13-vwapstretch-z05-long",
+  "CWT14-failbrk-pdl-p10-long",
+  "CWT14-failbrk-pdl-p10-lowvol-long",
+  "GEN-261019-04-EMAdChgge0p15-RSI14le22-MID-BRoplt0p5-t1s1-long",
+  "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short",
+  "L3-gap-slope-fromopen-FD",
+  "L3-gap-slope-lowdist-FD",
+  "L3-gap-slope-rsi5hi-FD",
+  "MF1-945-flowsell-vwapup",
+  "MF2-open-rsimidhi-flowsell-FD",
+  "MF3-open-flowsell-rsi5hi",
+  "MF3-open-flowsell-rsi5hi-FD",
+  "MF4-h40-open-flowsell",
+  "MF4-h40-open-flowsell-FD",
+  "MF5-flowsell-vwapup-rsi5hi",
+  "MF5-flowsell-vwapup-rsi5hi-FD",
+  "NM-AR-AM-gapdown-capitulation-long",
+  "NM-ETF-late-dip-di-long",
+  "NM-HL-T75-pm-long",
+  "NM-MF3-qqqdn-gapdn-FD",
+  "NS1-rsidip-rsi5pop-long",
+  "NS1-rsidip-rsi5pop-long-FD",
+  "NS3-failed-vwap-reclaim-short",
+  "NS3V1-am-widestop-short",
+  "NS4-pm-vwap-reclaim-oversold-short",
+  "NS4-pm-vwap-reclaim-oversold-short-FD",
+  "NS5-sma50-flush-oversold-long",
+  "NS5-sma50-flush-oversold-long-FD",
+  "RW1-gapdn-bounce-flowsell-short-FD",
+  "RW3-gapdn-rsi5pop-flowsell-short-FD",
+  "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
+  "RW6-ns2-up3-short-FD",
+  "RW7-gapdn-bounce-early-short-FD",
+  "ST4-emadn-long-am-t1s05-FD",
+  "ST7-rsi50dn-long-pm-t1s1-FD",
+  "ST8-volspikedn-long-pm-t1s1-FD",
+  "exhaustion_short",
+  "exhaustion_short-FD",
+  "intraday_momentum",
+  "orb20_a"
+ ],
+ "transfer": {
+  "series": [
+   "CWT05-flush-m05-v3-long",
+   "CWT12-flag-s1-long",
+   "CWT13-vwapstretch-z05-long",
+   "CWT14-failbrk-pdl-p10-long",
+   "CWT14-failbrk-pdl-p10-lowvol-long",
+   "GEN-261019-10-FlowShiftge0p42-SMA50dge1p7-PM-BRoplt0p5-t1s1-short",
+   "L3-gap-slope-fromopen-FD",
+   "L3-gap-slope-lowdist-FD",
+   "L3-gap-slope-rsi5hi-FD",
+   "MF1-945-flowsell-vwapup",
+   "MF2-open-rsimidhi-flowsell-FD",
+   "MF3-open-flowsell-rsi5hi",
+   "MF4-h40-open-flowsell",
+   "MF4-h40-open-flowsell-FD",
+   "MF5-flowsell-vwapup-rsi5hi",
+   "NM-HL-T75-pm-long",
+   "NS1-rsidip-rsi5pop-long",
+   "NS1-rsidip-rsi5pop-long-FD",
+   "NS3-failed-vwap-reclaim-short",
+   "NS4-pm-vwap-reclaim-oversold-short",
+   "NS4-pm-vwap-reclaim-oversold-short-FD",
+   "NS5-sma50-flush-oversold-long",
+   "RW1-gapdn-bounce-flowsell-short-FD",
+   "RW3-gapdn-rsi5pop-flowsell-short-FD",
+   "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD",
+   "RW6-ns2-up3-short-FD",
+   "RW7-gapdn-bounce-early-short-FD",
+   "ST4-emadn-long-am-t1s05-FD",
+   "ST7-rsi50dn-long-pm-t1s1-FD",
+   "ST8-volspikedn-long-pm-t1s1-FD",
+   "exhaustion_short",
+   "exhaustion_short-FD",
+   "intraday_momentum",
+   "orb20_a"
+  ],
+  "early_thresholds": {
+   "B-ROLL5": 2.1846324698900794,
+   "B-ROLL10": 2.0454887384886327,
+   "B-ROLL20": 1.6913083624055325,
+   "B-ROLLZ5": 3.064832158942235,
+   "B-ROLLZ10": 3.0226761020752324,
+   "B-ROLLZ20": 2.909265630967739,
+   "B-CUM": 18.490285714285715,
+   "B-FOOT": 0.961558443409052
+  },
+  "late_thresholds_reverse": {
+   "B-ROLL5": 2.0768589965154627,
+   "B-ROLL10": 1.800895080859511,
+   "B-ROLL20": 1.3629824749139838,
+   "B-ROLLZ5": 3.1998146576947497,
+   "B-ROLLZ10": 3.1137496593322482,
+   "B-ROLLZ20": 2.9414698514895004,
+   "B-CUM": 35.54997272727274,
+   "B-FOOT": 0.8088040125080495
+  }
+ },
+ "best_baseline_select": "B-ROLL10"
+}

@@ -1,0 +1,460 @@
+{
+ "note": "Educational only - not financial advice. Live, LR8 after costs, redrawn DEV sessions (idx 0..39). Agreement needed (PREREG 8): world-check values to 1e-9, anchor threshold within 1%, rate within 0.5 points.",
+ "world_check": {
+  "B": {
+   "rows": 25,
+   "same_keys": true,
+   "max_abs_diff_vs_A": 0.0
+  },
+  "C": {
+   "rows": 25,
+   "same_keys": true,
+   "max_abs_diff_vs_A": 0.0
+  }
+ },
+ "anchor": [
+  {
+   "series_type": "X1",
+   "alpha": 0.05,
+   "thr_A": 3.65097,
+   "far_confirm_A": 0.048619,
+   "thr_C": 3.65097,
+   "far_confirm_C": 0.048619,
+   "thr_rel_spread": 0.0,
+   "far_spread_points": 0.0,
+   "ok": true
+  },
+  {
+   "series_type": "X1",
+   "alpha": 0.1,
+   "thr_A": 3.011043,
+   "far_confirm_A": 0.09875,
+   "thr_C": 3.01104,
+   "far_confirm_C": 0.09875,
+   "thr_B": 3.011043424374684,
+   "far_confirm_B": 0.09875000000000002,
+   "thr_rel_spread": 1.1372730632132798e-06,
+   "far_spread_points": 1.3877787807814457e-15,
+   "ok": true
+  },
+  {
+   "series_type": "X1",
+   "alpha": 0.2,
+   "thr_A": 2.387141,
+   "far_confirm_A": 0.199167,
+   "thr_C": 2.38714,
+   "far_confirm_C": 0.199167,
+   "thr_rel_spread": 4.189113332857637e-07,
+   "far_spread_points": 0.0,
+   "ok": true
+  },
+  {
+   "series_type": "X2",
+   "alpha": 0.05,
+   "thr_A": 3.594477,
+   "far_confirm_A": 0.04975,
+   "thr_C": 3.59448,
+   "far_confirm_C": 0.04975,
+   "thr_rel_spread": 8.34613769951858e-07,
+   "far_spread_points": 0.0,
+   "ok": true
+  },
+  {
+   "series_type": "X2",
+   "alpha": 0.1,
+   "thr_A": 3.003885,
+   "far_confirm_A": 0.099119,
+   "thr_C": 3.00389,
+   "far_confirm_C": 0.099119,
+   "thr_rel_spread": 1.664511124844926e-06,
+   "far_spread_points": 0.0,
+   "ok": true
+  },
+  {
+   "series_type": "X2",
+   "alpha": 0.2,
+   "thr_A": 2.383876,
+   "far_confirm_A": 0.199702,
+   "thr_C": 2.38388,
+   "far_confirm_C": 0.199702,
+   "thr_rel_spread": 1.677939624424686e-06,
+   "far_spread_points": 0.0,
+   "ok": true
+  }
+ ],
+ "anchor_rmd20_per_series": [
+  {
+   "pair": "AB",
+   "rows": 3612,
+   "max_abs_rmd20_diff": 0.0005000000000023874,
+   "max_abs_nvalid_diff": 0.0
+  },
+  {
+   "pair": "AC",
+   "rows": 3570,
+   "max_abs_rmd20_diff": 0.0005000000000023874,
+   "max_abs_nvalid_diff": 0.0
+  },
+  {
+   "pair": "BC",
+   "rows": 3570,
+   "max_abs_rmd20_diff": 0.0,
+   "max_abs_nvalid_diff": 0.0
+  }
+ ],
+ "outside_primaries_C_copy_vs_owner": [
+  {
+   "config": "A-CUS-S-k025",
+   "owner": "A",
+   "owner_threshold": 5.907451,
+   "owner_far_confirm": 0.099131,
+   "C_copy": {
+    "warning": "C's own re-implementation of the two outside primaries, used only for the as-is comparison; compare threshold_a10 with analysts A / B before relying on it",
+    "a10": {
+     "A-CUS-S-k025": {
+      "threshold_a10": 5.907451263571201,
+      "far_confirm": 0.09913095238095238
+     },
+     "B-BOC-l60-L10": {
+      "threshold_a10": 0.46900159310469486,
+      "far_confirm": 0.09980952380952383
+     }
+    },
+    "rethresholds": [
+     {
+      "asis_rule": "B-ROLL10",
+      "asis_threshold": 0.0,
+      "natural_far_cal": 0.8918571428571429,
+      "outside": "A-CUS-S-k025",
+      "threshold": NaN,
+      "matchable": 0,
+      "far_cal": NaN,
+      "far_confirm": NaN
+     },
+     {
+      "asis_rule": "B-ROLL10",
+      "asis_threshold": 0.0,
+      "natural_far_cal": 0.8918571428571429,
+      "outside": "B-BOC-l60-L10",
+      "threshold": NaN,
+      "matchable": 0,
+      "far_cal": NaN,
+      "far_confirm": NaN
+     },
+     {
+      "asis_rule": "B-CUM",
+      "asis_threshold": 10.0,
+      "natural_far_cal": 0.32320238095238096,
+      "outside": "A-CUS-S-k025",
+      "threshold": 3.9083633168781438,
+      "matchable": 1,
+      "far_cal": 0.32320238095238096,
+      "far_confirm": 0.32094047619047616
+     },
+     {
+      "asis_rule": "B-CUM",
+      "asis_threshold": 10.0,
+      "natural_far_cal": 0.32320238095238096,
+      "outside": "B-BOC-l60-L10",
+      "threshold": 0.24602510021400217,
+      "matchable": 1,
+      "far_cal": 0.32320238095238096,
+      "far_confirm": 0.3215952380952381
+     },
+     {
+      "asis_rule": "B-FOOT",
+      "asis_threshold": 1.5,
+      "natural_far_cal": 0.04955952380952381,
+      "outside": "A-CUS-S-k025",
+      "threshold": 7.120408176279927,
+      "matchable": 1,
+      "far_cal": 0.04955952380952381,
+      "far_confirm": 0.04780952380952381
+     },
+     {
+      "asis_rule": "B-FOOT",
+      "asis_threshold": 1.5,
+      "natural_far_cal": 0.04955952380952381,
+      "outside": "B-BOC-l60-L10",
+      "threshold": 0.6202390898681905,
+      "matchable": 1,
+      "far_cal": 0.04955952380952381,
+      "far_confirm": 0.04923809523809524
+     }
+    ]
+   },
+   "rows": 84,
+   "max_abs_rmd20_diff": 0.0004899999999992133
+  },
+  {
+   "config": "B-BOC-l60-L10",
+   "owner": "B",
+   "owner_threshold": 0.4690015931,
+   "owner_far_confirm": 0.09980952381,
+   "C_copy": {
+    "warning": "C's own re-implementation of the two outside primaries, used only for the as-is comparison; compare threshold_a10 with analysts A / B before relying on it",
+    "a10": {
+     "A-CUS-S-k025": {
+      "threshold_a10": 5.907451263571201,
+      "far_confirm": 0.09913095238095238
+     },
+     "B-BOC-l60-L10": {
+      "threshold_a10": 0.46900159310469486,
+      "far_confirm": 0.09980952380952383
+     }
+    },
+    "rethresholds": [
+     {
+      "asis_rule": "B-ROLL10",
+      "asis_threshold": 0.0,
+      "natural_far_cal": 0.8918571428571429,
+      "outside": "A-CUS-S-k025",
+      "threshold": NaN,
+      "matchable": 0,
+      "far_cal": NaN,
+      "far_confirm": NaN
+     },
+     {
+      "asis_rule": "B-ROLL10",
+      "asis_threshold": 0.0,
+      "natural_far_cal": 0.8918571428571429,
+      "outside": "B-BOC-l60-L10",
+      "threshold": NaN,
+      "matchable": 0,
+      "far_cal": NaN,
+      "far_confirm": NaN
+     },
+     {
+      "asis_rule": "B-CUM",
+      "asis_threshold": 10.0,
+      "natural_far_cal": 0.32320238095238096,
+      "outside": "A-CUS-S-k025",
+      "threshold": 3.9083633168781438,
+      "matchable": 1,
+      "far_cal": 0.32320238095238096,
+      "far_confirm": 0.32094047619047616
+     },
+     {
+      "asis_rule": "B-CUM",
+      "asis_threshold": 10.0,
+      "natural_far_cal": 0.32320238095238096,
+      "outside": "B-BOC-l60-L10",
+      "threshold": 0.24602510021400217,
+      "matchable": 1,
+      "far_cal": 0.32320238095238096,
+      "far_confirm": 0.3215952380952381
+     },
+     {
+      "asis_rule": "B-FOOT",
+      "asis_threshold": 1.5,
+      "natural_far_cal": 0.04955952380952381,
+      "outside": "A-CUS-S-k025",
+      "threshold": 7.120408176279927,
+      "matchable": 1,
+      "far_cal": 0.04955952380952381,
+      "far_confirm": 0.04780952380952381
+     },
+     {
+      "asis_rule": "B-FOOT",
+      "asis_threshold": 1.5,
+      "natural_far_cal": 0.04955952380952381,
+      "outside": "B-BOC-l60-L10",
+      "threshold": 0.6202390898681905,
+      "matchable": 1,
+      "far_cal": 0.04955952380952381,
+      "far_confirm": 0.04923809523809524
+     }
+    ]
+   },
+   "rows": 84,
+   "max_abs_rmd20_diff": 0.0
+  }
+ ],
+ "x1_alpha10": [
+  {
+   "analyst": "A",
+   "config": "A-CUS-S-k025",
+   "threshold": 5.907451,
+   "far_confirm": 0.099131,
+   "far_p90": 0.15415,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "A",
+   "config": "A-CUS-S-k050",
+   "threshold": 3.853565,
+   "far_confirm": 0.098988,
+   "far_p90": 0.1744,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "A",
+   "config": "A-CUS-F-k025",
+   "threshold": 9.37105,
+   "far_confirm": 0.098262,
+   "far_p90": 0.14495,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "A",
+   "config": "A-CUS-F-k050",
+   "threshold": 5.853069,
+   "far_confirm": 0.099167,
+   "far_p90": 0.16155,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "A",
+   "config": "A-PH-d025",
+   "threshold": 5.642632,
+   "far_confirm": 0.098071,
+   "far_p90": 0.13605,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "A",
+   "config": "A-PH-d050",
+   "threshold": 3.614648,
+   "far_confirm": 0.099214,
+   "far_p90": 0.16225,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "B",
+   "config": "B-BOC-l20-L5",
+   "threshold": 0.5538583391,
+   "far_confirm": 0.09803571429,
+   "far_p90": 0.18905,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "B",
+   "config": "B-BOC-l20-L10",
+   "threshold": 0.7723424316,
+   "far_confirm": 0.0995952381,
+   "far_p90": 0.1815,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "B",
+   "config": "B-BOC-l60-L5",
+   "threshold": 0.2637608602,
+   "far_confirm": 0.09933333333,
+   "far_p90": 0.2032,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "B",
+   "config": "B-BOC-l60-L10",
+   "threshold": 0.4690015931,
+   "far_confirm": 0.09980952381,
+   "far_p90": 0.17145,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "B",
+   "config": "B-SR-d05",
+   "threshold": 6.456539448,
+   "far_confirm": 0.0986547619,
+   "far_p90": 0.14185,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "B",
+   "config": "B-SR-d10",
+   "threshold": 6.980527949,
+   "far_confirm": 0.09954761905,
+   "far_p90": 0.15955,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "C",
+   "config": "B-CUM",
+   "threshold": 32.0309,
+   "far_confirm": 0.0973571,
+   "far_p90": 0.21245,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "C",
+   "config": "B-FOOT",
+   "threshold": 1.01434,
+   "far_confirm": 0.0972262,
+   "far_p90": 0.1634,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "C",
+   "config": "B-ROLL10",
+   "threshold": 1.93193,
+   "far_confirm": 0.0981071,
+   "far_p90": 0.14175,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "C",
+   "config": "B-ROLL20",
+   "threshold": 1.5164,
+   "far_confirm": 0.099,
+   "far_p90": 0.17545,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "C",
+   "config": "B-ROLL5",
+   "threshold": 2.13804,
+   "far_confirm": 0.100345,
+   "far_p90": 0.12405,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "C",
+   "config": "B-ROLLZ10",
+   "threshold": 3.01104,
+   "far_confirm": 0.09875,
+   "far_p90": 0.1542,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "C",
+   "config": "B-ROLLZ20",
+   "threshold": 2.86245,
+   "far_confirm": 0.098369,
+   "far_p90": 0.138,
+   "in_band": true,
+   "uneven_calc": 0
+  },
+  {
+   "analyst": "C",
+   "config": "B-ROLLZ5",
+   "threshold": 3.0955,
+   "far_confirm": 0.0992738,
+   "far_p90": 0.17675,
+   "in_band": true,
+   "uneven_calc": 0
+  }
+ ],
+ "picked": {
+  "baseline": "B-ROLL10",
+  "outside": "A-PH-d025"
+ },
+ "agree": true
+}
