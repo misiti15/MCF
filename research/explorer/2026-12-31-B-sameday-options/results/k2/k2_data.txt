@@ -1,0 +1,126 @@
+== 1 locked block / duplicates
+panel rows in locked block: 0 | dup block-wave-symbol-date: 0 | dup S symbol-date: 0
+bar files days 2623 2016-04-01 2026-12-30 locked: 0
+daily locked rows: 0 | last day before / first after: 2024-10-31 2025-03-03
+   assets.parquet date cols [] locked rows 0
+   expiries.parquet date cols ['date'] locked rows 0
+   exp_W_screen.parquet date cols ['date'] locked rows 0
+   rank_W.parquet date cols ['day'] locked rows 0
+   rank_S.parquet date cols ['day'] locked rows 0
+   exp_S_2026.parquet date cols ['date'] locked rows 0
+   exp_W_all.parquet date cols ['date'] locked rows 0
+   dose_raw.csv date cols ['date'] locked rows 0
+   cand_W.csv date cols [] locked rows 0
+   cal.csv date cols ['date'] locked rows 0
+   quotes.csv date cols ['date'] locked rows 0
+== 2 timestamps: SPY volume share by bar index, days around the DST switches and in winter / summer
+  winter (Dec-Feb): days 564, share bar0 (09:30) 0.030, bar1 0.020, bar 42 (13:00) 0.0093, bar 76 0.038, bar 77 (15:55) 0.075; bars missing 0.0003
+  summer (Jun-Aug): days 707, share bar0 (09:30) 0.032, bar1 0.020, bar 42 (13:00) 0.0090, bar 76 0.039, bar 77 (15:55) 0.081; bars missing 0.0002
+  argmax-volume bar is 0 or 77 on share of days: 0.894 | days where bar 77 is empty: 0 | bar 0 empty: 0
+  SPY: |09:30 bar open / daily open - 1| median 0.00000, 99th pct 0.00013 ; |15:55 bar close / daily close - 1| median 0.00008, 99th 0.00109
+  days with < 26% of SPY volume after 13:05 (half days seen in bars): ['2016-11-25', '2017-07-03', '2017-11-24', '2018-07-03', '2018-11-23', '2018-12-24', '2019-07-03', '2019-11-29', '2019-12-24', '2020-11-27', '2020-12-24', '2021-11-26', '2022-11-25', '2023-07-03', '2023-11-24', '2024-07-03', '2025-07-03', '2025-11-28', '2025-12-24', '2026-11-27', '2026-12-24']
+  half days still in panel: []
+== 3 panel prices against raw bars (Block S, all rows)
+  rows 16887 missing raw 0 | max abs diff p0950 0.000000 p1300 0.000000 p1305 0.000000 p1555 0.000000
+  13:00 open vs 12:55 close: median |gap| bp 0.80, 95th 4.75 ; treated 0.48, control 0.99 (median)
+== 4 ATR20 / beta / prior close re-derived from the daily file (prior sessions only)
+  max |atr_pct - mine| 1.11e-16 ; max |prior_close_adj - mine| 2.27e-13 ; beta: max |diff| 0.0358, corr 1.00000, rows with |diff|>0.02: 8
+  split factors in window (raw / adjusted != 1 at any date):
+             first        last  fac_first  fac_last
+symbol                                             
+NFLX    2025-03-03  2025-11-14       10.0   9.99973
+  largest atr_pct rows:
+             date symbol   atr_pct      p0950  prior_close_adj           m            a    m_star    a_star  news_day
+13687  2025-07-30   BMNR  0.679281  34.060001            32.00  212.034490   -97.456185  0.025070  0.006728         0
+13686  2025-07-29   BMNR  0.655546  32.389999            35.11  -46.417446   -83.974995  0.003911 -0.005107         0
+13688  2025-07-31   BMNR  0.579302  35.715000            34.40  -25.231343  -411.144751  0.001325 -0.016528         0
+13685  2025-07-28   BMNR  0.570003  40.180000            39.80 -453.145499 -1045.393773 -0.076356 -0.180843         0
+13683  2025-07-24   BMNR  0.561913  39.910000            39.50  724.779802     6.965552  0.131759  0.000651         0
+13681  2025-07-22   BMNR  0.550144  40.910000            39.57 -182.541254   219.140422 -0.031965  0.028814         0
+13689  2025-08-01   BMNR  0.547705  31.995001            34.64 -181.350316    68.194746 -0.033287  0.005756         0
+13682  2025-07-23   BMNR  0.546360  39.470001            40.33  180.772537  -127.708842  0.019862 -0.037348         0
+  atr_pct by symbol (top 8 medians):
+symbol
+IREN    0.0888
+CRWV    0.0885
+NBIS    0.0813
+BMNR    0.0812
+COIN    0.0612
+MSTR    0.0612
+APP     0.0578
+HOOD    0.0563
+  |15:55 close / daily raw close - 1| > 3%: 0 | gap to 09:50 > 30% rows: 2
+== 5 flags against the sourced dates
+                                       n       first        last          ev
+wave treated post period period_w2                                          
+0    0       0    BEFORE UNUSED     5236  2025-05-01  2026-01-15  2026-02-02
+                  GAP    UNUSED      300  2026-01-16  2026-01-30  2026-02-02
+             1    AFTER  AFTER      3540  2026-07-13  2026-12-30  2026-02-02
+                         BEFORE     3300  2026-02-02  2026-07-10  2026-02-02
+1    1       0    BEFORE UNUSED     1408  2025-05-01  2026-01-15  2026-02-02
+                  GAP    UNUSED       80  2026-01-16  2026-01-30  2026-02-02
+             1    AFTER  AFTER       944  2026-07-13  2026-12-30  2026-02-02
+                         BEFORE      880  2026-02-02  2026-07-10  2026-02-02
+2    1       0    AFTER  BEFORE      330  2026-02-02  2026-07-10  2026-07-13
+                  BEFORE UNUSED      528  2025-05-01  2026-01-15  2026-07-13
+                  GAP    UNUSED       30  2026-01-16  2026-01-30  2026-07-13
+             1    AFTER  AFTER       311  2026-07-13  2026-12-30  2026-07-13
+  INTC last row: 2026-10-26 | pool names: 30 | GOOG in pool: False | wave-2 names in pool: set()
+== 6 expiry calendar, treated names, 2026 (Alpaca by exact date)
+                     mean  sum  size
+wave after weekday                  
+1    0     0        0.000    0    24
+           1        0.000    0    32
+           2        0.000    0    32
+           3        0.000    0    32
+           4        1.000   40    40
+     1     0        0.997  359   360
+           1        0.021    8   384
+           2        0.964  370   384
+           3        0.067   24   360
+           4        1.000  336   336
+2    0     0        0.000    0    72
+           1        0.000    0    81
+           2        0.000    0    81
+           3        0.111    9    81
+           4        1.000   75    75
+     1     0        0.984   62    63
+           1        0.000    0    65
+           2        0.969   63    65
+           3        0.000    0    59
+           4        1.000   59    59
+  Tue / Thu expiry days of treated names (holiday shifts):
+date
+2026-04-02    AAPL AMD AMZN AVGO GOOGL INTC META MSFT MU NVD...
+2026-05-26             AAPL AMZN AVGO GOOGL META MSFT NVDA TSLA
+2026-06-18    AAPL AMD AMZN AVGO GOOGL INTC META MSFT MU NVD...
+2026-07-02    AAPL AMD AMZN AVGO GOOGL INTC META MSFT MU NVD...
+  Fridays without an expiry flag: []
+  pool names with any Mon-Thu expiry day after 2026-02-02 (should be holiday shifts / month-end only):
+date
+2026-04-02    30
+2026-06-18    30
+2026-07-02    30
+  2026 weekday closures in the calendar: ['2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03', '2026-09-07', '2026-11-26', '2026-12-25']
+  holiday_week dates 2026 (weeks): ['2026-W01', '2026-W04', '2026-W08', '2026-W14', '2026-W22', '2026-W25', '2026-W27', '2026-W37', '2026-W48', '2026-W52']
+== 7 Block E flags
+                    n       first        last  tue_thu_exp
+wave symbol post                                          
+1    IWM    0     261  2021-11-01  2022-11-14            0
+            1     356  2022-11-15  2024-04-22            0
+     QQQ    0     261  2021-11-01  2022-11-14            0
+            1     356  2022-11-15  2024-04-22            0
+     SPY    0     261  2021-11-01  2022-11-14            0
+            1     356  2022-11-15  2024-04-22            0
+2    IWM    0     356  2022-11-15  2024-04-22            0
+            1     569  2024-04-23  2026-12-30            0
+     QQQ    0     356  2022-11-15  2024-04-22            0
+            1     569  2024-04-23  2026-12-30            0
+     SPY    0     356  2022-11-15  2024-04-22            0
+            1     569  2024-04-23  2026-12-30            0
+  share of Tue / Thu flagged as expiry day, by symbol and year:
+yq      2021  2022  2023  2024  2025  2026
+symbol                                    
+IWM      0.0  0.00   0.0  0.67   1.0   1.0
+QQQ      0.0  0.12   1.0  1.00   1.0   1.0
+SPY      0.0  0.12   1.0  1.00   1.0   1.0

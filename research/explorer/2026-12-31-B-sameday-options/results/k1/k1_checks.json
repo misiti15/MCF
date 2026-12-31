@@ -1,0 +1,262 @@
+[
+ {
+  "check": "K01",
+  "what": "reproduce C01 (analyst: -0.003, SE 0.030)",
+  "est": -0.0034,
+  "se": 0.03017,
+  "rows": 14553
+ },
+ {
+  "check": "K02",
+  "what": "C01 standard error four ways",
+  "se_day": 0.03017,
+  "se_name": 0.02808,
+  "se_twoway": 0.02744,
+  "se_day_newey_west5": 0.02617,
+  "lo90_twoway": -0.05304,
+  "lag1_autocorr_day_scores": -0.11307
+ },
+ {
+  "check": "K03",
+  "what": "C01 leave-one-out range",
+  "treated_min": -0.01555,
+  "treated_min_name": "GOOGL",
+  "treated_max": 0.01097,
+  "treated_max_name": "AMZN",
+  "control_min": -0.009,
+  "control_max": 0.00209,
+  "month_min": -0.01589,
+  "month_min_m": "2026-06",
+  "month_max": 0.01037,
+  "month_max_m": "2026-02"
+ },
+ {
+  "check": "K04",
+  "what": "pre-trend of the treated-minus-control slope gap inside BEFORE",
+  "months": 9,
+  "trend_per_month": -0.01068,
+  "trend_se": 0.00665,
+  "trend_t": -1.60466,
+  "gap_first_half": -0.03083,
+  "gap_second_half": -0.03415,
+  "half_diff": -0.00332,
+  "half_diff_se": 0.04464,
+  "gap_before_all": -0.03285,
+  "gap_before_se": 0.02223,
+  "gap_after_all": -0.03625,
+  "gap_after_se": 0.02046
+ },
+ {
+  "check": "K05",
+  "what": "Feb-Mar 2026 gap minus BEFORE gap; random-label p for that window alone and for the most negative of the 4 AFTER windows",
+  "febmar": -0.08649,
+  "aprjun": 0.01672,
+  "julsep": 0.01052,
+  "octdec": 0.00455,
+  "p_febmar_alone": 0.039,
+  "p_min_over_4_windows": 0.163,
+  "perm_sd_febmar": 0.04671
+ },
+ {
+  "check": "K06",
+  "what": "C01 permutation spread and what the verdict bars could ever show (SE 0.030)",
+  "perm_sd": 0.03024,
+  "perm_p_two_sided": 0.9156,
+  "perm_lo5": -0.05097,
+  "perm_hi95": 0.04824,
+  "true_0.0_p_not_supported": 0.50206,
+  "true_0.0_p_leaning_p10": 0.09999,
+  "true_0.0_p_holm_pass": 0.01255,
+  "true_-0.03_p_not_supported": 0.16233,
+  "true_-0.03_p_leaning_p10": 0.38533,
+  "true_-0.03_p_holm_pass": 0.10567,
+  "true_-0.05_p_not_supported": 0.04998,
+  "true_-0.05_p_leaning_p10": 0.64377,
+  "true_-0.05_p_holm_pass": 0.27765,
+  "true_-0.1_p_not_supported": 0.00049,
+  "true_-0.1_p_leaning_p10": 0.97824,
+  "true_-0.1_p_holm_pass": 0.8555
+ },
+ {
+  "check": "K07a",
+  "what": "control pool slope AFTER minus BEFORE (the 'market-wide 2026 shift')",
+  "before": 0.00651,
+  "after": -0.04885,
+  "chg": -0.05536,
+  "se": 0.02073,
+  "t": -2.6709,
+  "names_more_negative": 22,
+  "names": 30,
+  "sign_test_p_one_sided": 0.00806,
+  "name_level_mean_chg": -0.05658,
+  "name_level_t": -4.10944,
+  "treated_names_more_negative": 6,
+  "treated_name_mean_chg": -0.05883,
+  "treated_name_t": -2.13895
+ },
+ {
+  "check": "K07b",
+  "what": "AFTER split: slopes in Feb-Jun 2026",
+  "treated": -0.10768,
+  "treated_se": 0.0295,
+  "control": -0.05704,
+  "control_se": 0.02189,
+  "control_minus_before": -0.06355,
+  "se": 0.02602
+ },
+ {
+  "check": "K07b",
+  "what": "AFTER split: slopes in Jul-Dec 2026",
+  "treated": -0.06235,
+  "treated_se": 0.02151,
+  "control": -0.03942,
+  "control_se": 0.02054,
+  "control_minus_before": -0.04593,
+  "se": 0.02489
+ },
+ {
+  "check": "K07b",
+  "what": "AFTER split: slopes in Oct-Dec 2026",
+  "treated": -0.02665,
+  "treated_se": 0.03299,
+  "control": 0.00165,
+  "control_se": 0.03369,
+  "control_minus_before": -0.00486,
+  "se": 0.03651
+ },
+ {
+  "check": "K07c",
+  "what": "all 38 names pooled, slope change at every monthly cut date (is 2026-02 special?)",
+  "cut_2026_02_t": -2.99741,
+  "most_negative_t": -2.99741,
+  "at_cut": "2026-02",
+  "cuts": 14,
+  "cuts_with_t_below_minus2": 6
+ },
+ {
+  "check": "K07d",
+  "what": "same BEFORE / AFTER windows: 11 sector ETFs (SPY-hedged)",
+  "before": 0.00923,
+  "after": -0.06026,
+  "chg": -0.0695,
+  "se": 0.03132,
+  "t": -2.21901
+ },
+ {
+  "check": "K07d",
+  "what": "same BEFORE / AFTER windows: SPY (unhedged)",
+  "before": 0.08773,
+  "after": 0.06904,
+  "chg": -0.01869,
+  "se": 0.11068,
+  "t": -0.16886
+ },
+ {
+  "check": "K07d",
+  "what": "same BEFORE / AFTER windows: QQQ, IWM (SPY-hedged)",
+  "before": 0.0206,
+  "after": -0.02129,
+  "chg": -0.04189,
+  "se": 0.05708,
+  "t": -0.73381
+ },
+ {
+  "check": "K07e",
+  "what": "regime description: SPY morning move size (bp, |m|) and stock m* spread by window",
+  "spy_abs_m_before": 31.51881,
+  "spy_abs_m_after": 39.81366,
+  "sd_mstar_treated_before": 0.31588,
+  "sd_mstar_treated_after": 0.3217,
+  "sd_mstar_control_before": 0.36973,
+  "sd_mstar_control_after": 0.34149
+ },
+ {
+  "check": "K08",
+  "what": "comparability: treated vs control names; news-day drop share per cell; clipped rows",
+  "atr_pct_med_treated": 0.02875,
+  "atr_pct_med_control": 0.03583,
+  "dvol_med_treated": 11281429139.19125,
+  "dvol_med_control": 2324384018.353,
+  "news_drop_treated_before": 0.04403,
+  "news_drop_treated_after": 0.04825,
+  "news_drop_control_before": 0.04927,
+  "news_drop_control_after": 0.05073,
+  "clipped_share": 0.00014,
+  "slope_gap_before": -0.03285
+ },
+ {
+  "check": "K09a",
+  "what": "C01 with ranks (Spearman-type slope; not driven by big rows)",
+  "est": -0.03546,
+  "se": 0.04228,
+  "t": -0.83873
+ },
+ {
+  "check": "K09b",
+  "what": "C01 with signs only (same direction vs opposite)",
+  "est": 0.00282,
+  "se": 0.04016,
+  "t": 0.07017
+ },
+ {
+  "check": "K09c",
+  "what": "C01 slope on rows with |m*| >= 0.5 only",
+  "est": 0.02766,
+  "se": 0.04334,
+  "t": 0.63819,
+  "rows": 1821
+ },
+ {
+  "check": "K09d",
+  "what": "C01 in raw hedged bp (no ATR scaling: volatile names weigh more)",
+  "est": 0.02176,
+  "se": 0.04059,
+  "t": 0.53605
+ },
+ {
+  "check": "K09e",
+  "what": "C01 against the 15 calmer control names only",
+  "est": -0.01758,
+  "se": 0.0322,
+  "t": -0.54595
+ },
+ {
+  "check": "K09f",
+  "what": "C01 against the 15 more volatile control names only",
+  "est": 0.01152,
+  "se": 0.03934,
+  "t": 0.29277
+ },
+ {
+  "check": "K09g",
+  "what": "C01 keeping only expiry days in the treated-after cell",
+  "est": -0.01324,
+  "se": 0.0343,
+  "t": -0.38613,
+  "treated_after_rows": 1047
+ },
+ {
+  "check": "K10",
+  "what": "sector ETF slope, late minus early: other break years, drop one year, per ETF, years as the unit",
+  "t_2022_break": -2.35832,
+  "t_2021_break": -3.22032,
+  "most_negative_t": -3.22032,
+  "at_year": 2021,
+  "drop_year_weakest_t": -1.75166,
+  "drop_year_weakest": 2026,
+  "drop_2026_t": -1.75166,
+  "etfs_negative": 10,
+  "etfs": 11,
+  "yearly_mean_diff": -0.03053,
+  "yearly_t_9df": -2.14067,
+  "year_permutation_p_one_sided": 0.03463
+ },
+ {
+  "check": "K12",
+  "what": "Holm over every mechanism test looked at (18 incl. the Feb-Mar hint)",
+  "smallest": "C13",
+  "smallest_p": 0.113,
+  "holm_p_smallest": 1.0,
+  "negatives": 7
+ }
+]

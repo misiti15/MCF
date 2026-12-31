@@ -1,0 +1,43 @@
+     k                                                                                        what   rows  days  names     est      se       t    lo90    hi90  p_one_sided                                       analyst    b_t1    b_t0    b_c1    b_c0
+0  K14                                                                          C03 wave 2 vs pool   7105   228     33  0.0278  0.0662  0.4192 -0.0812  0.1368       0.6625                                +0.028 (0.066) -0.0348 -0.0818 -0.0380 -0.0572
+1  K15                                                C07 SPY+QQQ vs IWM Tue/Thu around 2022-11-15    556   191      3 -0.0577  0.0778 -0.7417 -0.1857  0.0703       0.2291                                -0.058 (0.078)  0.0776  0.1246  0.0370  0.0264
+2  K16                                                C08 IWM vs SPY+QQQ Tue/Thu around 2024-04-23    853   296      3  0.1432  0.0802  1.7859  0.0113  0.2752       0.9629                                +0.143 (0.080)  0.0095  0.0370 -0.0932  0.0776
+3  K17                                                     C08, afternoon starts at the 13:05 open    853   296      3  0.1581  0.0749  2.1096  0.0348  0.2814       0.9826                                           NaN -0.0054  0.0232 -0.0901  0.0967
+4  K18                                                                 C10 Block W Friday contrast  43572   521    118 -0.0209  0.0270 -0.7726 -0.0653  0.0236       0.2199                                -0.021 (0.027)  0.0083 -0.0152  0.0157 -0.0288
+5  K19                                                                 C19 placebo date 2025-09-08   6324   176     38 -0.0033  0.0445 -0.0746 -0.0765  0.0699       0.4703                                -0.003 (0.044) -0.0199 -0.0326  0.0142 -0.0017
+6  K20                                     C20 placebo group: 8 most liquid pool names vs other 22  11471   404     30 -0.0230  0.0329 -0.7012 -0.0771  0.0310       0.2416                                -0.023 (0.033) -0.0410  0.0314 -0.0514 -0.0020
+7  K21  All 38 names pooled: slope AFTER (2026-02-02..12-30) minus BEFORE (2025-05-01..2026-01-15)  14553   404     38 -0.0568  0.0189 -3.0012 -0.0880 -0.0257       0.0013  treated -0.059, control -0.055 (no SE given) -0.0558  0.0011     NaN     NaN
+8  K22                                                     K21 without its 2 most influential days  14478   402     38 -0.0452  0.0175 -2.5860 -0.0739 -0.0164       0.0049                                           NaN     NaN     NaN     NaN     NaN
+9  K23                                          All 38 names: slope 2026-10-01..12-30 minus BEFORE   8527   237     38 -0.0051  0.0321 -0.1576 -0.0580  0.0478       0.4374                                           NaN -0.0040  0.0011     NaN     NaN
+C35: gross -2.21 bp cost 2.08 bp first 2025-03-31 last 2026-12-30 by symbol {'IWM': 91, 'SPY': 79, 'QQQ': 69}
+      k                                                                               what    n  days     avg  wo_best  wo_top2  best_share   day_t   avg_bp                                                  analyst
+0   K24                               C35 re-derived (ETFs 0.5, 15:55, CONFIRM, after LR8)  239   132 -0.0825  -0.1260  -0.1547         NaN -0.4636  -4.2893          239 / 132, -2.2 / -4.4 bp, -0.086R, Day t -0.50
+1   K25   C02 control-after fade from the shared 13:00 price, before cost (analyst's cell)  770   197  0.1472   0.1208   0.1064      0.1981  3.3744  14.8707  770 / +14.9 bp / +0.147R / w/o best +0.121 / day t 3.37
+2  K27a                    same control rows, entry at the 13:05 open, hedged: BEFORE cost  770   197  0.1332   0.1069   0.0922      0.2167  3.4522  12.8324                                                      NaN
+3  K27b  same control rows, entry at the 13:05 open, hedged: AFTER LR8 (both legs + hedge)  770   197  0.0530   0.0268   0.0121      0.5055  1.5801   5.4791                                                      NaN
+4   K26   C02 treated-after fade from the shared 13:00 price, before cost (analyst's cell)  189   121  0.1625   0.1405   0.1233      0.1496  1.3276  14.9513  189 / +15.0 bp / +0.163R / w/o best +0.141 / day t 1.33
+5  K28a                    same treated rows, entry at the 13:05 open, hedged: BEFORE cost  189   121  0.1277   0.1036   0.0890      0.2018  0.9542  12.1507                                                      NaN
+6  K28b  same treated rows, entry at the 13:05 open, hedged: AFTER LR8 (both legs + hedge)  189   121  0.0576   0.0335   0.0187      0.4283 -0.0401   6.9013                                                      NaN
+cost of control fade bp: 7.35 ; in R 0.080 | treated 5.25 / 0.070
+control fade (13:05 entry, net R) by period:
+           size   mean
+per                   
+Feb-Jul10   442  0.087
+Jul13-Dec   328  0.007
+treated expiry days by number of call contracts listed: <10: 1, 10-30: 7, >30: 1281 ; smallest:
+             date symbol  weekday  expiry_n_calls
+28068  2026-10-19   INTC        0               1
+26663  2026-02-25   NVDA        2              16
+24637  2026-04-29   AMZN        2              29
+25012  2026-03-04   AVGO        2              30
+25138  2026-09-02   AVGO        2              30
+Tuesdays after a Monday holiday (2026-02-17, 2026-05-26, 2026-09-08), wave-1 expiry flags:
+            sum  size
+date                 
+2026-02-17    0     8
+2026-05-26    8     8
+2026-09-08    0     8
+     k                                                                            what    n  days     avg  wo_best  wo_top2  best_share   day_t  avg_bp
+0  K29  control names, 2026-07-13..12-30, ALL weekdays, 13:05 entry, hedged, after LR8  328    95  0.0073  -0.0187  -0.0327      3.5187  0.5443  3.9240
+1  K30           same, Mon / Wed / Fri only (Analyst 3's X3 days: -0.049R, 182 trades)  182    55 -0.0518  -0.0795  -0.1059         NaN -0.6244  5.0284
+2  K31                                                            same, Tue / Thu only  146    40  0.0811   0.0238  -0.0044      0.7152  1.4947  2.5473
