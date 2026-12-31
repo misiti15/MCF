@@ -1,0 +1,33 @@
+Educational only — not financial advice
+
+===== HOLDOUT (quote sample: 2248 C1 events, 1128 other shortable names, 141 sessions) =====
+## a. C1 minus other shortable names of the same session (a plain random short, not the registered matched one)
+  before costs           C1 +0.011 | others +0.078 | difference: n 141 / 141 s | avg -0.067 | w/o best -0.078 | w/o top2 -0.088 | best-day share n/a | day t -1.52 | carry t -1.45
+  LR8-strict             C1 -0.109 | others -0.030 | difference: n 141 / 141 s | avg -0.079 | w/o best -0.089 | w/o top2 -0.100 | best-day share n/a | day t -1.75 | carry t -1.66
+  measured quote Q1      C1 -0.252 | others -0.139 | difference: n 141 / 141 s | avg -0.113 | w/o best -0.124 | w/o top2 -0.134 | best-day share n/a | day t -2.58 | carry t -2.45
+  crossing charged (R)   C1 +0.200 | others +0.162 | difference: n 141 / 141 s | avg +0.038 | w/o best +0.036 | w/o top2 +0.034 | best-day share 6% | day t +5.97 | carry t +4.27
+## b. WHO among names that are shortable AND pass the live spread gate
+  gate pass: C1 events 1095 -> on the down list 9.3%, on the up list 9.3% | other shortable names 675 -> down list 1.63%, up list 1.33%
+  gate fail: C1 events 1153 -> on the down list 15.5%, on the up list 14.0% | other shortable names 453 -> down list 1.32%, up list 1.99%
+  precision, gate-pass minus gate-fail C1 events (points, paired by session): n 141 / 141 s | avg -4.51 | w/o best -4.85 | w/o top2 -5.17 | best-day share n/a | day t -3.07 | carry t -2.81
+  precision of gate-passing C1 events (per-session mean, %): n 141 / 141 s | avg +10.40 | w/o best +10.11 | w/o top2 +9.83 | best-day share 3% | day t +9.69 | carry t +9.85
+## c. capture funnel with the gate (sample shares applied to the registered counts)
+  flagged shortable down-movers in the sample 281 | pass the gate 36.3% | with >= 1R left 89.0% | both 32.7%
+  their short at Q1: all hits n 281 / 120 s | avg +0.721 | w/o best +0.651 | w/o top2 +0.613 | best-day share 10% | day t +3.95 | carry t +3.91 | gate-passing hits n 102 / 75 s | avg +0.639 | w/o best +0.526 | w/o top2 +0.463 | best-day share 19% | day t +2.42 | carry t +2.51
+  gate-passing C1 events at Q1 by outcome: hit +0.722 (n 102) | miss -0.227 (n 993)
+
+===== DEV (quote sample: 640 C1 events, 320 other shortable names, 40 sessions) =====
+## a. C1 minus other shortable names of the same session (a plain random short, not the registered matched one)
+  before costs           C1 -0.034 | others +0.076 | difference: n 40 / 40 s | avg -0.110 | w/o best -0.145 | w/o top2 -0.168 | best-day share n/a | day t -1.26 | carry t -1.13
+  LR8-strict             C1 -0.166 | others -0.038 | difference: n 40 / 40 s | avg -0.128 | w/o best -0.164 | w/o top2 -0.187 | best-day share n/a | day t -1.43 | carry t -1.32
+  measured quote Q1      C1 -0.307 | others -0.140 | difference: n 40 / 40 s | avg -0.166 | w/o best -0.202 | w/o top2 -0.224 | best-day share n/a | day t -1.87 | carry t -1.55
+  crossing charged (R)   C1 +0.206 | others +0.161 | difference: n 40 / 40 s | avg +0.045 | w/o best +0.039 | w/o top2 +0.035 | best-day share 14% | day t +3.17 | carry t +2.39
+## b. WHO among names that are shortable AND pass the live spread gate
+  gate pass: C1 events 328 -> on the down list 8.8%, on the up list 11.3% | other shortable names 201 -> down list 2.49%, up list 1.49%
+  gate fail: C1 events 312 -> on the down list 19.9%, on the up list 15.7% | other shortable names 119 -> down list 2.52%, up list 2.52%
+  precision, gate-pass minus gate-fail C1 events (points, paired by session): n 40 / 40 s | avg -8.92 | w/o best -9.66 | w/o top2 -10.36 | best-day share n/a | day t -2.91 | carry t -3.31
+  precision of gate-passing C1 events (per-session mean, %): n 40 / 40 s | avg +9.51 | w/o best +8.79 | w/o top2 +8.36 | best-day share 10% | day t +5.86 | carry t +8.28
+## c. capture funnel with the gate (sample shares applied to the registered counts)
+  flagged shortable down-movers in the sample 91 | pass the gate 31.9% | with >= 1R left 87.9% | both 25.3%
+  their short at Q1: all hits n 91 / 32 s | avg +0.588 | w/o best +0.367 | w/o top2 +0.188 | best-day share 40% | day t +1.54 | carry t +1.84 | gate-passing hits n 29 / 22 s | avg +0.375 | w/o best +0.120 | w/o top2 -0.054 | best-day share 69% | day t +0.82 | carry t +0.67
+  gate-passing C1 events at Q1 by outcome: hit +0.163 (n 29) | miss -0.272 (n 299)

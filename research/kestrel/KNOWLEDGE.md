@@ -184,6 +184,34 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-30: Lead only (11 sessions): on 4 of 5 holdout FOMC afternoons the noon list found 8-10% of the movers
   instead of 27.6% (the 6 DEV FOMC sessions were normal). The one place the list visibly stops working; never a
   switch. KH-26. (kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_STATS.md §4)
+- 2026-12-31: The 09:50 who-moves list has no side, tested on the down side directly: 50 names hold 6.3 of the day's
+  25 biggest down-movers (anchored at 09:50, ATR units; recall 25.2%, precision 12.6% vs base 2.15%) and 12.1% of the
+  same names are on the UP list. Twelve side-aware facts (gap side, 20-minute move side, strength vs SPY and vs the
+  sector fund, sector move, VWAP side, prior-day drop, run-up, restriction) add −0.79 points of recall@50 on the
+  holdout (164,756 name-sessions, 141 sessions, w/o best day −0.89, w/o top 2 −0.98, day t −1.52; DEV −1.37, 175
+  sessions; pooled −1.11, +2.0 excluded at t −5.3): "no lift in any form"; the same at 10:30 (−0.94), on SPY-up
+  mornings (−1.62, 47 sessions) and on common stocks (−0.80). Down-movers sit at both ends of every side fact. 0 of 32
+  facts separate the down list from the up list. Base rates beside it: yesterday's list scored today 9.1%, prior-close
+  facts 11.4%, + the first 20 minutes 26.0% (+14.7 points, t 14.0). KH-06 FAIL (bar study, about 368 configurations).
+  (kestrel/runs/2026-12-31-KH-down-moves-up-days/NOTES.md §1-3)
+- 2026-12-31: Earnings marks WHO, not WHICH WAY: 20-22% of names that reported since the prior close land in the
+  day's 25 down-movers and as many in the 25 up-movers (base 2.1%; n 1,632-1,932, 128-137 holdout sessions,
+  decision-time-clean marks; excess per session w/o top 2 +17.4 to +21.7 points, day t 9.5). A bad first reaction
+  (under the prior close at 09:49) gives down 18.3% / up 20.0%: −4.67 points on sessions with 3+ marks (836 marks, 66
+  sessions, t −1.80 / −2.19), pooled −1.67 (t −1.17); no continuation and no bounce. At 50 names the mark adds 0.00
+  points of recall (63% of earnings names are already listed), but inside the list an earnings name is a mover 30%
+  a side vs 10% (KH-29). A live-ingested headline since the prior close: 41.6% of down-movers, 30.5% of matched
+  controls, 41.0% of up-movers (44 sessions). (kestrel/runs/2026-12-31-KH-down-moves-up-days/NOTES.md §3; SKEPTIC_LEAK.md §4;
+  SKEPTIC_STATS.md §2.4-2.5)
+- 2026-12-31: Shorting the 09:50 list's shortable names at 09:51 (1R = 0.25 ATR, 90 minutes): +0.013R before costs,
+  −0.109R after LR8-strict (5,585 trades, 141 holdout sessions, w/o top 2 −0.127, day t −2.83; DEV −0.182), −0.252R
+  at the measured quote (2,248 sampled trades, t −5.79), no better than a matched random short (−0.032R, t −1.14;
+  −0.113R vs other shortable names at the quote). Tradable capture is far below bar capture: of 6.3 flagged
+  down-movers 5.0 are shortable and only 1.8 pass the live spread gate at 09:51 (1.6 with 1R left): 64% of the hits
+  sit in gate-failing names, and precision is 9.3% among gate-passing names vs 15.5% among gate-failing (paired
+  −4.5 points, t −3.07; DEV −8.9); break-even needs 24% hits. The 09:51 spread on listed names is 27 bp mean / 19 bp
+  median (0.33R of the stop), twice the 11:21 spread; the 09:51 open print is a mid (a market short gets 13 bp
+  less). KH-28, KH-31. (kestrel/runs/2026-12-31-KH-down-moves-up-days/SKEPTIC_COSTS.md §2-5; NOTES.md §4)
 
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
@@ -398,6 +426,10 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-30: 23.3% of Live lots have a twin (same symbol, side and entry minute under another setup); twins share
   the never-worked label 93.6% of the time (63.5% if independent). Lot counts overstate independent trades; the
   slope t was 22.8 by lot, 19.2 by symbol-day, 5.5 by session. (kestrel/runs/2026-12-30-KM-never-worked/SKEPTIC_LEAK.md §7; SKEPTIC_STATS.md §1)
+- 2026-12-31: Up-day shorts, from the moves instead of from a rule: on days that end up (32 holdout sessions, known
+  only at the close) the day's down-movers carry the same marks as its up-movers (0 of 16 facts differ) and a short
+  of the 09:50 list makes −0.389R after LR8-strict vs −0.335R for a random short (1,238 trades, day t −6.7): the
+  tide on any short (−0.24R per +1% of SPY). Bar study. (kestrel/runs/2026-12-31-KH-down-moves-up-days/NOTES.md §5)
 - 2026-12-30: A raw lift that adds nothing to a top-K list is not "absorbed" until it is measured in probability
   terms: fit the baseline, match it to each session's mover count, and compare the flagged names' actual rate with
   the expected one. Repeat movers: recall@50 gain zero, yet the 09:50 facts carried only 52-66% of the lift (the
@@ -432,6 +464,18 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   p-value convention (one- or two-sided) for a Benjamini-Hochberg family and require lift > 0 for a forecast
   survivor; score a holdout from ONE script (here four scripts scored it once each: no harm found, but a stated
   deviation). (kestrel/runs/2026-12-30-KQ-dealer-gamma/INTEGRATION.md §4 S2-2..S2-5)
+- 2026-12-31: A split by a day type known only at the close, of outcomes measured in the same window, is selection:
+  "on up days only 37.8% of down-movers have 1 ATR left at 09:51 vs 58.4% on down days" (t −3.3, both blocks) became
+  +4.1 points (t 0.71) and −7.0 (t −1.36) when split by the 09:50 SPY state; the 25th down move is simply smaller on
+  up days (0.87 vs 1.07 ATR). And check that a decision-time "state" is a proxy at all: SPY up over the first 20
+  minutes ends as an up day 23.4% of the time vs a 22.7% base (holdout; DEV 36.5% vs 30.9%).
+  (kestrel/runs/2026-12-31-KH-down-moves-up-days/SKEPTIC_STATS.md §2.2-2.3; SKEPTIC_LEAK.md §7)
+- 2026-12-31: A "side" gain needs the mirror list before it is believed: side-aware facts lifted the %-ranked down
+  list by +2.87 points (t 5.08, holdout) and the UP list by +1.82 with the same weights; the lift came from the
+  restriction flag and prior-day facts on unclassified leveraged products (common stocks +0.86 to +1.60, 0 since
+  October). Register the mirror as a gated control, and show a strong single mark's value at the list length used
+  (own earnings: +7.8 points vs controls, +0.00 at 50 names).
+  (kestrel/runs/2026-12-31-KH-down-moves-up-days/SKEPTIC_STATS.md §2.1, §2.4)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -521,6 +565,14 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   prior close for returns and raw prices only against strikes (single-stock version: explorer A71); (2) the 15:59
   bar is not the official close (96 bp apart on 2025-04-09; a coefficient moved from −0.0504 to −0.0773): name the
   closing price in the pre-registration (KQ-26). (kestrel/runs/2026-12-30-KQ-dealer-gamma/SKEPTIC_1.md; INTEGRATION.md §4 S1-2, S1-3)
+- 2026-12-31: Three lane-H data traps. (1) `research/earnings_cal_1222/build_calendar.py` picks the event day in a
+  45-day cluster by the largest FULL-DAY volume (known at 16:00; 1,033 of 7,750 events had a choice): not a
+  decision-time feature as built (precision 22.8% vs 20.0-22.4% clean). (2) In the KH-04 / 05 / 06 builders the
+  "prior close" after an excluded (half-day / short) pack is two sessions old and `prev_is_lag1` stays true (3 of 141
+  holdout sessions, 2.2% of rows). (3) The class file has no row for many leveraged single-stock and volatility
+  products (11% of rows, 30% of a %-ranked mover list; median absolute beta 4.0), so `lev_inv` misses them. Also: the
+  borrow flag is one snapshot (24 of 1,159 names flipped in 5 days) and the restriction flag a bar proxy.
+  (kestrel/runs/2026-12-31-KH-down-moves-up-days/SKEPTIC_LEAK.md §4-6; SKEPTIC_COSTS.md §6-7)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
@@ -534,4 +586,5 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 5. Can we forecast how many big moves a day will have (move-rich days) without a day-type switch? (KH-08)
 6. Are our t-stats honest given shared days across setups, and how many leaderboard records survive a haircut?
    (KQ-02, KQ-03, KQ-06)
-7. Up-day shorts (owner 12-22): what do the catalogue's big down-moves on up days have in common at 09:50/10:30? (KH-06)
+7. Up-day shorts (owner 12-22): what do the catalogue's big down-moves on up days have in common at 09:50/10:30? (KH-06 done 12-31: the same marks as
+   the up-movers, no side, short −0.25R at the quote; no decision-time handle on an up day yet: KH-30; KH-29, KH-31)

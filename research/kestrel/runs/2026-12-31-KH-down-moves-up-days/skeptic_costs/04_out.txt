@@ -1,0 +1,83 @@
+Educational only — not financial advice
+planned 5374 | with an entry quote 5374 | with both 5373 | median quote age s 0.01 | age > 15 s 2.1%
+rows whose quote is on another price basis (|print/mid - 1| > 5%): 46 (0.86%) -> rescaled
+
+## 1. measured spreads (Alpaca SIP quotes sample)
+HOLDOUT C1 events (shortable, top 50)                n  2248/141 | 09:51 spread  26.9 /  19.1 bp = 0.327R | 11:21  14.0 bp | round trip  20.5 bp (table assumed  13.6) | gate fail  51.3% (>30bp 33.1%, >25% of stop 49.6%)
+HOLDOUT C1 events that are down-movers (hits)        n   281/120 | 09:51 spread  33.9 /  26.2 bp = 0.413R | 11:21  19.0 bp | round trip  26.5 bp (table assumed  14.1) | gate fail  63.7% (>30bp 43.4%, >25% of stop 61.9%)
+HOLDOUT C1 events, not down-movers                   n  1967/141 | 09:51 spread  25.9 /  18.5 bp = 0.315R | 11:21  13.3 bp | round trip  19.6 bp (table assumed  13.5) | gate fail  49.5% (>30bp 31.7%, >25% of stop 47.9%)
+HOLDOUT C1 events on the UP list                     n   263/114 | 09:51 spread  31.5 /  24.0 bp = 0.406R | 11:21  16.8 bp | round trip  24.2 bp (table assumed  14.1) | gate fail  61.2% (>30bp 39.2%, >25% of stop 58.9%)
+HOLDOUT other shortable names (outside top 50)       n  1128/141 | 09:51 spread  23.3 /  16.2 bp = 0.244R | 11:21  12.7 bp | round trip  18.0 bp (table assumed  12.4) | gate fail  40.2% (>30bp 26.9%, >25% of stop 37.1%)
+HOLDOUT top-50 NOT shortable                         n   809/141 | 09:51 spread  26.5 /  13.9 bp = 0.226R | 11:21  14.9 bp | round trip  20.7 bp (table assumed  12.8) | gate fail  33.6% (>30bp 28.1%, >25% of stop 26.7%)
+HOLDOUT top-50 restricted                            n   317/123 | 09:51 spread  32.4 /  21.8 bp = 0.220R | 11:21  18.7 bp | round trip  25.6 bp (table assumed  12.7) | gate fail  40.7% (>30bp 38.2%, >25% of stop 28.1%)
+HOLDOUT C1 events, 2-year history bars tier          n  1408/ 88 | 09:51 spread  27.7 /  20.0 bp = 0.334R | 11:21  14.3 bp | round trip  21.0 bp (table assumed  13.7) | gate fail  52.5% (>30bp 34.8%, >25% of stop 50.5%)
+HOLDOUT C1 events, Live session bars tier            n   840/ 53 | 09:51 spread  25.7 /  18.3 bp = 0.314R | 11:21  13.6 bp | round trip  19.6 bp (table assumed  13.3) | gate fail  49.3% (>30bp 30.4%, >25% of stop 48.2%)
+HOLDOUT C1 events, S950 up-state                     n   752/ 47 | 09:51 spread  27.5 /  18.8 bp = 0.331R | 11:21  14.8 bp | round trip  21.1 bp (table assumed  13.8) | gate fail  50.4% (>30bp 34.2%, >25% of stop 49.2%)
+HOLDOUT C1 events, ex-post up (description)          n   504/ 32 | 09:51 spread  27.7 /  20.3 bp = 0.336R | 11:21  14.4 bp | round trip  21.0 bp (table assumed  13.6) | gate fail  53.0% (>30bp 34.9%, >25% of stop 51.8%)
+HOLDOUT C1 events, price <$10                        n    15/ 15 | 09:51 spread  14.0 /  12.6 bp = 0.141R | 11:21  14.2 bp | round trip  14.1 bp (table assumed  13.3) | gate fail   0.0% (>30bp 0.0%, >25% of stop 0.0%)
+HOLDOUT C1 events, price $10-20                      n   137/ 86 | 09:51 spread   9.1 /   7.6 bp = 0.086R | 11:21   7.4 bp | round trip   8.3 bp (table assumed   8.1) | gate fail   1.5% (>30bp 0.7%, >25% of stop 1.5%)
+HOLDOUT C1 events, price $20-50                      n   380/137 | 09:51 spread  13.9 /   9.4 bp = 0.148R | 11:21   7.0 bp | round trip  10.4 bp (table assumed   7.6) | gate fail  16.1% (>30bp 11.6%, >25% of stop 13.4%)
+HOLDOUT C1 events, price $50-100                     n   469/137 | 09:51 spread  24.6 /  18.7 bp = 0.286R | 11:21  12.5 bp | round trip  18.5 bp (table assumed  12.0) | gate fail  50.3% (>30bp 29.6%, >25% of stop 48.4%)
+HOLDOUT C1 events, price $100-250                    n   723/141 | 09:51 spread  33.0 /  25.9 bp = 0.407R | 11:21  16.8 bp | round trip  24.9 bp (table assumed  15.5) | gate fail  67.8% (>30bp 43.8%, >25% of stop 66.5%)
+HOLDOUT C1 events, price $250+                       n   524/138 | 09:51 spread  35.2 /  28.0 bp = 0.450R | 11:21  18.4 bp | round trip  26.8 bp (table assumed  18.0) | gate fail  69.5% (>30bp 46.6%, >25% of stop 67.7%)
+DEV sample C1 events (40 sessions)                   n   640/ 40 | 09:51 spread  25.8 /  18.0 bp = 0.339R | 11:21  14.7 bp | round trip  20.3 bp (table assumed  13.3) | gate fail  48.8% (>30bp 28.4%, >25% of stop 47.2%)
+DEV sample other shortable names                     n   320/ 40 | 09:51 spread  20.9 /  13.6 bp = 0.239R | 11:21  11.5 bp | round trip  16.2 bp (table assumed  12.3) | gate fail  37.2% (>30bp 21.6%, >25% of stop 35.0%)
+
+paired by session, C1 events minus other shortable names:
+  HOLDOUT 09:51 spread bp: n 141 / 141 s | avg +3.591 | w/o best +3.377 | w/o top2 +3.161 | best-day share 7% | day t +3.98 | carry t +3.05
+  HOLDOUT 09:51 spread in R: n 141 / 141 s | avg +0.083 | w/o best +0.079 | w/o top2 +0.076 | best-day share 6% | day t +7.66 | carry t +5.34
+  HOLDOUT gate-fail share: n 141 / 141 s | avg +11.082 | w/o best +10.580 | w/o top2 +10.207 | best-day share 5% | day t +5.11 | carry t +4.11
+  DEV 09:51 spread bp: n 40 / 40 s | avg +4.937 | w/o best +4.222 | w/o top2 +3.713 | best-day share 17% | day t +2.29 | carry t +1.95
+  DEV 09:51 spread in R: n 40 / 40 s | avg +0.100 | w/o best +0.091 | w/o top2 +0.084 | best-day share 11% | day t +4.11 | carry t +3.03
+  DEV gate-fail share: n 40 / 40 s | avg +11.562 | w/o best +10.256 | w/o top2 +9.046 | best-day share 14% | day t +3.11 | carry t +2.79
+  HOLDOUT gate-fail share, flagged down-movers minus other C1 events (points): n 120 / 120 s | avg +10.80 | w/o best +10.10 | w/o top2 +9.51 | best-day share 7% | day t +3.11 | carry t +3.01
+
+## 2. the 09:51 open print against the 09:51:00 quote (C1 events, both blocks)
+print - mid: mean -0.07 bp median abs 2.27 bp | print inside the quote 96.5% | a market SELL at the bid gets 13.28 bp (median 8.43) less than the print = 0.162R
+
+## 3. C1 re-costed at the measured quote
+[HOLDOUT, sampled rows, own quotes] gross n 2,248 / 141 s | avg +0.011 | w/o best -0.001 | w/o top2 -0.010 | best-day share 105% | day t +0.25 | carry t +0.27
+   LR8-strict                     n 2,248 / 141 s | avg -0.109 | w/o best -0.120 | w/o top2 -0.130 | best-day share n/a | day t -2.47 | carry t -2.65
+   registered quote line          n 2,248 / 141 s | avg -0.238 | w/o best -0.250 | w/o top2 -0.259 | best-day share n/a | day t -5.44 | carry t -5.71
+   Q1 measured quote              n 2,248 / 141 s | avg -0.252 | w/o best -0.264 | w/o top2 -0.274 | best-day share n/a | day t -5.79 | carry t -5.85 | charge 0.263
+   Q2 shadow fills B              n 2,248 / 141 s | avg -0.376 | w/o best -0.388 | w/o top2 -0.398 | best-day share n/a | day t -8.55 | carry t -8.55 | charge 0.388
+   passing the live spread gate (49%): gross -0.022 | Q1 n 1,095 / 141 s | avg -0.181 | w/o best -0.192 | w/o top2 -0.203 | best-day share n/a | day t -3.51 | carry t -4.00
+      mean spread of gate-passing entries: 10.4 bp (Live journals: 9.3 bp at the signal, research/live_ready/NOTES.md, quoted by KH-04's skeptic)
+   failing the gate: gross +0.029 | Q1 n 1,153 / 141 s | avg -0.331 | w/o best -0.348 | w/o top2 -0.361 | best-day share n/a | day t -6.22 | carry t -6.23
+   down-list share: gate pass 9.3% | gate fail 15.5%  || up-list share: pass 9.3% | fail 14.0%
+[DEV sample, sampled rows, own quotes] gross n 640 / 40 s | avg -0.034 | w/o best -0.068 | w/o top2 -0.102 | best-day share n/a | day t -0.41 | carry t -0.42
+   LR8-strict                     n 640 / 40 s | avg -0.166 | w/o best -0.201 | w/o top2 -0.236 | best-day share n/a | day t -1.95 | carry t -1.97
+   registered quote line          n 640 / 40 s | avg -0.296 | w/o best -0.331 | w/o top2 -0.366 | best-day share n/a | day t -3.46 | carry t -3.42
+   Q1 measured quote              n 640 / 40 s | avg -0.307 | w/o best -0.340 | w/o top2 -0.376 | best-day share n/a | day t -3.65 | carry t -3.49 | charge 0.273
+   Q2 shadow fills B              n 640 / 40 s | avg -0.441 | w/o best -0.476 | w/o top2 -0.511 | best-day share n/a | day t -5.13 | carry t -4.87 | charge 0.407
+   passing the live spread gate (51%): gross -0.103 | Q1 n 328 / 40 s | avg -0.262 | w/o best -0.312 | w/o top2 -0.351 | best-day share n/a | day t -2.49 | carry t -2.54
+      mean spread of gate-passing entries: 10.5 bp (Live journals: 9.3 bp at the signal, research/live_ready/NOTES.md, quoted by KH-04's skeptic)
+   failing the gate: gross +0.024 | Q1 n 312 / 40 s | avg -0.357 | w/o best -0.407 | w/o top2 -0.455 | best-day share n/a | day t -2.99 | carry t -2.95
+   down-list share: gate pass 8.8% | gate fail 19.9%  || up-list share: pass 11.3% | fail 15.7%
+
+[HOLDOUT, ALL C1 rows, own 09:51 / 11:21 table] rows without a cell: 0
+   before costs             n 5,585 / 141 s | avg +0.013 | w/o best +0.003 | w/o top2 -0.005 | best-day share 74% | day t +0.33 | carry t +0.34 | charge 0.0 | R a session 0.9
+   LR8-strict               n 5,585 / 141 s | avg -0.109 | w/o best -0.119 | w/o top2 -0.127 | best-day share n/a | day t -2.83 | carry t -2.94 | charge 0.122 | R a session -4.0
+   registered quote line    n 5,585 / 141 s | avg -0.240 | w/o best -0.249 | w/o top2 -0.257 | best-day share n/a | day t -6.26 | carry t -6.38 | charge 0.254 | R a session -9.2
+   Q1 measured quote        n 5,585 / 141 s | avg -0.283 | w/o best -0.292 | w/o top2 -0.300 | best-day share n/a | day t -7.61 | carry t -7.71 | charge 0.298 | R a session -10.9
+   Q2 shadow fills B        n 5,585 / 141 s | avg -0.410 | w/o best -0.418 | w/o top2 -0.426 | best-day share n/a | day t -10.88 | carry t -10.93 | charge 0.425 | R a session -16.0
+   Q1, S950 up-state              n 1,837 / 47 s | avg -0.247 | w/o best -0.273 | w/o top2 -0.297 | best-day share n/a | day t -3.39 | carry t -3.58
+   Q1, ex-post up (description)   n 1,238 / 32 s | avg -0.559 | w/o best -0.590 | w/o top2 -0.606 | best-day share n/a | day t -10.26 | carry t -12.02
+   Q1, 2-year history bars tier   n 3,495 / 88 s | avg -0.261 | w/o best -0.275 | w/o top2 -0.287 | best-day share n/a | day t -5.88 | carry t -7.35
+   Q1, Live session bars tier     n 2,090 / 53 s | avg -0.321 | w/o best -0.340 | w/o top2 -0.359 | best-day share n/a | day t -4.83 | carry t -4.42
+   mean crossing 0.234R | break-even: gross R a trade must reach +0.298 (Q1) / +0.425 (Q2); measured gross +0.023
+   expected gate-fail share over all C1 rows (table): 51.1% | among flagged down-movers 53.7%
+   capture a session of 25 down-movers: flagged & shortable 5.00 -> expected to pass the gate 2.31 -> and >= 1R of fall left 2.04
+
+[DEV, ALL C1 rows, own 09:51 / 11:21 table] rows without a cell: 0
+   before costs             n 6,358 / 175 s | avg -0.051 | w/o best -0.062 | w/o top2 -0.071 | best-day share n/a | day t -1.38 | carry t -1.43 | charge 0.0 | R a session -1.6
+   LR8-strict               n 6,358 / 175 s | avg -0.182 | w/o best -0.193 | w/o top2 -0.202 | best-day share n/a | day t -4.91 | carry t -5.17 | charge 0.132 | R a session -6.4
+   registered quote line    n 6,358 / 175 s | avg -0.306 | w/o best -0.317 | w/o top2 -0.326 | best-day share n/a | day t -8.26 | carry t -8.56 | charge 0.258 | R a session -11.0
+   Q1 measured quote        n 6,358 / 175 s | avg -0.343 | w/o best -0.354 | w/o top2 -0.363 | best-day share n/a | day t -9.48 | carry t -9.82 | charge 0.296 | R a session -12.4
+   Q2 shadow fills B        n 6,358 / 175 s | avg -0.476 | w/o best -0.487 | w/o top2 -0.496 | best-day share n/a | day t -12.98 | carry t -13.40 | charge 0.43 | R a session -17.2
+   Q1, S950 up-state              n 1,876 / 52 s | avg -0.366 | w/o best -0.390 | w/o top2 -0.409 | best-day share n/a | day t -6.50 | carry t -7.22
+   Q1, ex-post up (description)   n 1,914 / 54 s | avg -0.552 | w/o best -0.579 | w/o top2 -0.600 | best-day share n/a | day t -10.67 | carry t -11.21
+   Q1, 2-year history bars tier   n 6,358 / 175 s | avg -0.343 | w/o best -0.354 | w/o top2 -0.363 | best-day share n/a | day t -9.48 | carry t -9.82
+   mean crossing 0.229R | break-even: gross R a trade must reach +0.296 (Q1) / +0.430 (Q2); measured gross -0.045
+   expected gate-fail share over all C1 rows (table): 47.9% | among flagged down-movers 53.1%
+   capture a session of 25 down-movers: flagged & shortable 4.85 -> expected to pass the gate 2.27 -> and >= 1R of fall left 1.96

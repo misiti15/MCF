@@ -1,0 +1,139 @@
+Educational only — not financial advice
+
+================ DEV (175 sessions, 197,597 rows) ================
+## A. reproduce C1 (registered rows)
+C1 before costs                       n 6,358 / 175 s | avg -0.051 | w/o best -0.062 | w/o top2 -0.071 | best-day share n/a | day t -1.38 | carry t -1.43 | per-trade -0.045
+C1 LR8                                n 6,358 / 175 s | avg -0.117 | w/o best -0.128 | w/o top2 -0.137 | best-day share n/a | day t -3.17 | carry t -3.31 | per-trade -0.112
+C1 LR8-strict                         n 6,358 / 175 s | avg -0.182 | w/o best -0.193 | w/o top2 -0.202 | best-day share n/a | day t -4.91 | carry t -5.17 | per-trade -0.177
+C1 at the quote (11:21 table)         n 6,358 / 175 s | avg -0.306 | w/o best -0.317 | w/o top2 -0.326 | best-day share n/a | day t -8.26 | carry t -8.56 | per-trade -0.303
+C1 shadow fills B (analyst formula)   n 6,358 / 175 s | avg -0.439 | w/o best -0.450 | w/o top2 -0.459 | best-day share n/a | day t -11.70 | carry t -12.11 | per-trade -0.437
+stop rate 0.584
+
+## B. LR8 arithmetic against mcf.costs.lot_costs (600 sampled C1 shorts)
+builder LR8 $/share minus mcf.costs.lot_costs: max abs 0.002300 mean +0.000063 | in R: max 0.0008
+own LR8 (exit-price basis):       n 6,358 / 175 s | avg -0.117 | w/o best -0.128 | w/o top2 -0.137 | best-day share n/a | day t -3.17 | carry t -3.31
+own LR8-strict:                   n 6,358 / 175 s | avg -0.182 | w/o best -0.193 | w/o top2 -0.202 | best-day share n/a | day t -4.91 | carry t -5.17
+max |own - builder| R: lr8 0.0013 strict 0.0000
+
+## C. own recomputation of the short from the minute window
+rows 6358 of 6358 | max |gross diff| 0.00e+00 | stop flags differ 0 | p_e != 09:51-bar open on 0
+entry minute: share at 09:51 exactly 0.9852 | later 0.0148
+
+## D. charged cost per trade (R), C1 events
+LR8          mean 0.067 median 0.056 | stopped 0.085 not stopped 0.041
+LR8-strict   mean 0.132 median 0.110 | stopped 0.161 not stopped 0.093
+quote table  mean 0.258 median 0.237 | stopped 0.279 not stopped 0.228
+shadow B     mean 0.392 median 0.365 | stopped 0.431 not stopped 0.337
+1R in bp of price: median 74.7 mean 86.3
+ARENA cost filter (stop-exit cost > 0.15R, runner._realism formula): fails 22.3% of C1 events; of flagged down-movers 21.3%
+C1 LR8-strict, passing the cost filter: n 4,940 / 175 s | avg -0.154 | w/o best -0.167 | w/o top2 -0.177 | best-day share n/a | day t -3.93 | carry t -4.06
+
+## E. entry one minute later (09:52 open; stop reset; same exit instant) - timing sensitivity
+gross R at 09:51 open: n 6,272 / 175 s | avg -0.049 | w/o best -0.059 | w/o top2 -0.068 | best-day share n/a | day t -1.34 | carry t -1.39
+gross R at 09:52 open: n 6,272 / 175 s | avg -0.036 | w/o best -0.047 | w/o top2 -0.055 | best-day share n/a | day t -1.00 | carry t -1.08
+difference (late - on time): n 6,272 / 175 s | avg +0.013 | w/o best +0.010 | w/o top2 +0.007 | best-day share 25% | day t +1.07 | carry t +1.07
+
+## F. short-sale restriction (bar proxy: prior session low or today's regular-hours low before entry <= 0.90 x close before)
+top-50 rows with a valid trade 8746 | restricted 11.7% (carried from yesterday 5.0%, tripped today before 09:51 6.7%) | all eligible 2.5%
+flagged down-movers (top 50 & D25): 1228 | restricted 12.3% | not common 23.0% | common, not ETB 0.6% | shortable 69.1%
+C1 events already down >= 7% vs prior close at entry (a further 3% trips the rule): 2.2%
+C1 events that trip the rule DURING the 90 minutes (entry no longer possible at market from then): 0.99% | of flagged down-movers 2.2%
+BESIDE, not tradable - top-50 restricted (cannot be sold short at market): LR8-strict n 1,023 / 162 s | avg -0.183 | w/o best -0.200 | w/o top2 -0.217 | best-day share n/a | day t -2.89 | carry t -2.56 | gross -0.097
+BESIDE, not tradable - top-50 not common / class unknown: LR8-strict n 1,324 / 173 s | avg -0.097 | w/o best -0.119 | w/o top2 -0.138 | best-day share n/a | day t -1.37 | carry t -1.64 | gross +0.061
+BESIDE, not tradable - top-50 common, not ETB: LR8-strict n 41 / 37 s | avg +0.203 | w/o best +0.085 | w/o top2 -0.024 | best-day share 59% | day t +0.77 | carry t +0.92 | gross +0.429
+top-50 slots a session: shortable event 36.3 | restricted 5.8 | not common/unknown 9.8
+
+## G. borrow sensitivity (the ETB flag is ONE December-2026 snapshot): stricter liquidity proxies for 'could be borrowed then'
+C1 LR8-strict, price >= $10 and ADV20 >= $20M: share 99% | n 6,276 / 175 s | avg -0.177 | w/o best -0.189 | w/o top2 -0.198 | best-day share n/a | day t -4.78 | carry t -5.05
+C1 LR8-strict, price >= $20 and ADV20 >= $50M: share 92% | n 5,876 / 175 s | avg -0.160 | w/o best -0.173 | w/o top2 -0.182 | best-day share n/a | day t -4.13 | carry t -4.25
+C1 LR8-strict, price >= $20 and ADV20 >= $100M: share 82% | n 5,242 / 175 s | avg -0.161 | w/o best -0.178 | w/o top2 -0.188 | best-day share n/a | day t -4.07 | carry t -4.09
+C1 events: price < $10 1.3% | ADV20 < $20M 0.0% | median price 103.9 | median ADV20 $M 227
+
+## H. WHO signal restricted to names that can be shorted (rank and target inside shortable & valid rows)
+shortable down-movers a session (of 25): mean 18.17 | shortable universe a session 774
+[all sessions] recall@50 of shortable D25: RDN950 32.24% | RSF950 34.12% | random 6.49% | RDN - RSF: n 175 / 175 s | avg -1.88 | w/o best -2.00 | w/o top2 -2.09 | best-day share n/a | day t -2.95 | carry t -3.22
+   precision of the 50 shortable names: 11.6% down list, 12.6% up list | base 2.35%
+   short all 50 (RDN950): gross -0.055 | LR8-strict n 8,750 / 175 s | avg -0.187 | w/o best -0.196 | w/o top2 -0.205 | best-day share n/a | day t -5.44 | carry t -5.67
+   short all 50 (RSF950): gross -0.061 | LR8-strict n 8,750 / 175 s | avg -0.190 | w/o best -0.200 | w/o top2 -0.207 | best-day share n/a | day t -5.73 | carry t -5.97
+[S950 up-state] recall@50 of shortable D25: RDN950 31.27% | RSF950 34.19% | random 6.40% | RDN - RSF: n 52 / 52 s | avg -2.93 | w/o best -3.23 | w/o top2 -3.49 | best-day share n/a | day t -1.98 | carry t -1.56
+   precision of the 50 shortable names: 11.0% down list, 11.3% up list | base 2.23%
+   short all 50 (RDN950): gross -0.095 | LR8-strict n 2,600 / 52 s | avg -0.226 | w/o best -0.245 | w/o top2 -0.261 | best-day share n/a | day t -4.37 | carry t -5.14
+   short all 50 (RSF950): gross -0.092 | LR8-strict n 2,600 / 52 s | avg -0.217 | w/o best -0.240 | w/o top2 -0.259 | best-day share n/a | day t -3.78 | carry t -4.43
+[ex-post up days (description)] recall@50 of shortable D25: RDN950 31.71% | RSF950 32.45% | random 6.37% | RDN - RSF: n 54 / 54 s | avg -0.73 | w/o best -1.12 | w/o top2 -1.39 | best-day share n/a | day t -0.56 | carry t -0.55
+   precision of the 50 shortable names: 10.9% down list, 12.1% up list | base 2.20%
+   short all 50 (RDN950): gross -0.276 | LR8-strict n 2,700 / 54 s | avg -0.406 | w/o best -0.433 | w/o top2 -0.457 | best-day share n/a | day t -7.68 | carry t -9.10
+   short all 50 (RSF950): gross -0.301 | LR8-strict n 2,700 / 54 s | avg -0.430 | w/o best -0.453 | w/o top2 -0.470 | best-day share n/a | day t -9.21 | carry t -11.19
+
+## I. C1 by decision-time state and ex-post type (reproduction + level of all shortable names)
+C1 S950 up: LR8-strict n 1,876 / 52 s | avg -0.203 | w/o best -0.227 | w/o top2 -0.247 | best-day share n/a | day t -3.53 | carry t -4.07 | ALL shortable names: -0.125
+C1 ex-post up (description): LR8-strict n 1,914 / 54 s | avg -0.404 | w/o best -0.431 | w/o top2 -0.451 | best-day share n/a | day t -7.56 | carry t -7.85 | ALL shortable names: -0.362
+C1 ex-post down (description): LR8-strict n 1,283 / 35 s | avg +0.029 | w/o best -0.011 | w/o top2 -0.048 | best-day share 138% | day t +0.35 | carry t +0.35 | ALL shortable names: +0.217
+
+================ HOLDOUT (141 sessions, 164,756 rows) ================
+## A. reproduce C1 (registered rows)
+C1 before costs                       n 5,585 / 141 s | avg +0.013 | w/o best +0.003 | w/o top2 -0.005 | best-day share 74% | day t +0.33 | carry t +0.34 | per-trade +0.023
+C1 LR8                                n 5,585 / 141 s | avg -0.051 | w/o best -0.061 | w/o top2 -0.069 | best-day share n/a | day t -1.34 | carry t -1.38 | per-trade -0.042
+C1 LR8-strict                         n 5,585 / 141 s | avg -0.109 | w/o best -0.119 | w/o top2 -0.127 | best-day share n/a | day t -2.83 | carry t -2.94 | per-trade -0.100
+C1 at the quote (11:21 table)         n 5,585 / 141 s | avg -0.240 | w/o best -0.249 | w/o top2 -0.257 | best-day share n/a | day t -6.26 | carry t -6.38 | per-trade -0.231
+C1 shadow fills B (analyst formula)   n 5,585 / 141 s | avg -0.366 | w/o best -0.375 | w/o top2 -0.383 | best-day share n/a | day t -9.46 | carry t -9.57 | per-trade -0.358
+stop rate 0.529
+
+## B. LR8 arithmetic against mcf.costs.lot_costs (600 sampled C1 shorts)
+builder LR8 $/share minus mcf.costs.lot_costs: max abs 0.004010 mean +0.000065 | in R: max 0.0007
+own LR8 (exit-price basis):       n 5,585 / 141 s | avg -0.051 | w/o best -0.061 | w/o top2 -0.069 | best-day share n/a | day t -1.34 | carry t -1.38
+own LR8-strict:                   n 5,585 / 141 s | avg -0.109 | w/o best -0.119 | w/o top2 -0.127 | best-day share n/a | day t -2.83 | carry t -2.94
+max |own - builder| R: lr8 0.0009 strict 0.0000
+
+## C. own recomputation of the short from the minute window
+rows 5585 of 5585 | max |gross diff| 0.00e+00 | stop flags differ 0 | p_e != 09:51-bar open on 0
+entry minute: share at 09:51 exactly 0.983 | later 0.017
+
+## D. charged cost per trade (R), C1 events
+LR8          mean 0.064 median 0.055 | stopped 0.085 not stopped 0.041
+LR8-strict   mean 0.122 median 0.104 | stopped 0.154 not stopped 0.087
+quote table  mean 0.254 median 0.229 | stopped 0.276 not stopped 0.229
+shadow B     mean 0.381 median 0.355 | stopped 0.423 not stopped 0.334
+1R in bp of price: median 74.8 mean 86.1
+ARENA cost filter (stop-exit cost > 0.15R, runner._realism formula): fails 20.0% of C1 events; of flagged down-movers 19.1%
+C1 LR8-strict, passing the cost filter: n 4,468 / 141 s | avg -0.071 | w/o best -0.082 | w/o top2 -0.092 | best-day share n/a | day t -1.79 | carry t -1.78
+
+## E. entry one minute later (09:52 open; stop reset; same exit instant) - timing sensitivity
+gross R at 09:51 open: n 5,467 / 141 s | avg +0.009 | w/o best +0.001 | w/o top2 -0.008 | best-day share 95% | day t +0.25 | carry t +0.25
+gross R at 09:52 open: n 5,467 / 141 s | avg +0.029 | w/o best +0.020 | w/o top2 +0.011 | best-day share 31% | day t +0.77 | carry t +0.79
+difference (late - on time): n 5,467 / 141 s | avg +0.020 | w/o best +0.016 | w/o top2 +0.014 | best-day share 17% | day t +1.60 | carry t +1.37
+
+## F. short-sale restriction (bar proxy: prior session low or today's regular-hours low before entry <= 0.90 x close before)
+top-50 rows with a valid trade 7050 | restricted 8.4% (carried from yesterday 2.4%, tripped today before 09:51 6.0%) | all eligible 3.0%
+flagged down-movers (top 50 & D25): 890 | restricted 10.3% | not common 12.9% | common, not ETB 0.4% | shortable 79.2%
+C1 events already down >= 7% vs prior close at entry (a further 3% trips the rule): 1.5%
+C1 events that trip the rule DURING the 90 minutes (entry no longer possible at market from then): 0.77% | of flagged down-movers 2.7%
+BESIDE, not tradable - top-50 restricted (cannot be sold short at market): LR8-strict n 592 / 129 s | avg +0.051 | w/o best +0.016 | w/o top2 -0.013 | best-day share 69% | day t +0.53 | carry t +0.42 | gross +0.132
+BESIDE, not tradable - top-50 not common / class unknown: LR8-strict n 846 / 138 s | avg -0.174 | w/o best -0.196 | w/o top2 -0.215 | best-day share n/a | day t -2.53 | carry t -2.52 | gross +0.002
+BESIDE, not tradable - top-50 common, not ETB: LR8-strict n 27 / 24 s | avg -0.524 | w/o best -0.664 | w/o top2 -0.775 | best-day share n/a | day t -2.11 | carry t -3.09 | gross -0.240
+top-50 slots a session: shortable event 39.6 | restricted 4.2 | not common/unknown 7.0
+
+## G. borrow sensitivity (the ETB flag is ONE December-2026 snapshot): stricter liquidity proxies for 'could be borrowed then'
+C1 LR8-strict, price >= $10 and ADV20 >= $20M: share 99% | n 5,527 / 141 s | avg -0.108 | w/o best -0.117 | w/o top2 -0.125 | best-day share n/a | day t -2.79 | carry t -2.85
+C1 LR8-strict, price >= $20 and ADV20 >= $50M: share 93% | n 5,216 / 141 s | avg -0.095 | w/o best -0.105 | w/o top2 -0.113 | best-day share n/a | day t -2.42 | carry t -2.46
+C1 LR8-strict, price >= $20 and ADV20 >= $100M: share 82% | n 4,566 / 141 s | avg -0.096 | w/o best -0.107 | w/o top2 -0.116 | best-day share n/a | day t -2.34 | carry t -2.29
+C1 events: price < $10 1.0% | ADV20 < $20M 0.0% | median price 114.8 | median ADV20 $M 196
+
+## H. WHO signal restricted to names that can be shorted (rank and target inside shortable & valid rows)
+shortable down-movers a session (of 25): mean 19.51 | shortable universe a session 841
+[all sessions] recall@50 of shortable D25: RDN950 30.00% | RSF950 30.17% | random 5.95% | RDN - RSF: n 140 / 140 s | avg -0.17 | w/o best -0.30 | w/o top2 -0.42 | best-day share n/a | day t -0.30 | carry t -0.30
+   precision of the 50 shortable names: 11.6% down list, 10.5% up list | base 2.32%
+   short all 50 (RDN950): gross +0.018 | LR8-strict n 7,050 / 141 s | avg -0.102 | w/o best -0.112 | w/o top2 -0.120 | best-day share n/a | day t -2.74 | carry t -3.00
+   short all 50 (RSF950): gross +0.003 | LR8-strict n 7,050 / 141 s | avg -0.118 | w/o best -0.126 | w/o top2 -0.134 | best-day share n/a | day t -3.43 | carry t -3.42
+[S950 up-state] recall@50 of shortable D25: RDN950 31.20% | RSF950 31.64% | random 5.96% | RDN - RSF: n 46 / 46 s | avg -0.43 | w/o best -0.84 | w/o top2 -1.19 | best-day share n/a | day t -0.42 | carry t -0.53
+   precision of the 50 shortable names: 12.6% down list, 10.5% up list | base 2.37%
+   short all 50 (RDN950): gross +0.072 | LR8-strict n 2,350 / 47 s | avg -0.048 | w/o best -0.076 | w/o top2 -0.101 | best-day share n/a | day t -0.64 | carry t -0.64
+   short all 50 (RSF950): gross +0.057 | LR8-strict n 2,350 / 47 s | avg -0.062 | w/o best -0.085 | w/o top2 -0.107 | best-day share n/a | day t -0.92 | carry t -1.07
+[ex-post up days (description)] recall@50 of shortable D25: RDN950 34.98% | RSF950 34.64% | random 5.95% | RDN - RSF: n 32 / 32 s | avg +0.34 | w/o best -0.11 | w/o top2 -0.53 | best-day share 131% | day t +0.24 | carry t +0.26
+   precision of the 50 shortable names: 13.1% down list, 12.5% up list | base 2.27%
+   short all 50 (RDN950): gross -0.251 | LR8-strict n 1,600 / 32 s | avg -0.375 | w/o best -0.397 | w/o top2 -0.419 | best-day share n/a | day t -6.62 | carry t -6.16
+   short all 50 (RSF950): gross -0.246 | LR8-strict n 1,600 / 32 s | avg -0.370 | w/o best -0.390 | w/o top2 -0.409 | best-day share n/a | day t -6.32 | carry t -6.30
+
+## I. C1 by decision-time state and ex-post type (reproduction + level of all shortable names)
+C1 S950 up: LR8-strict n 1,837 / 47 s | avg -0.072 | w/o best -0.099 | w/o top2 -0.125 | best-day share n/a | day t -0.95 | carry t -1.02 | ALL shortable names: -0.020
+C1 ex-post up (description): LR8-strict n 1,238 / 32 s | avg -0.389 | w/o best -0.421 | w/o top2 -0.439 | best-day share n/a | day t -6.70 | carry t -7.45 | ALL shortable names: -0.338
+C1 ex-post down (description): LR8-strict n 1,510 / 39 s | avg +0.038 | w/o best +0.007 | w/o top2 -0.016 | best-day share 81% | day t +0.50 | carry t +0.79 | ALL shortable names: +0.149

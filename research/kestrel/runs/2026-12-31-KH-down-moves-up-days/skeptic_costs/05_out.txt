@@ -1,0 +1,38 @@
+Educational only — not financial advice
+
+===== DEV =====
+## survivorship: universe rows whose symbol is not in today's (2026-12-31) active tradable list, by bar tier
+  tier 2y: rows 197,597 | not active today 0.72% | D25 rows not active today 0.73% | D25 a session shortable 18.2
+## stop size of C1 events (1R = 0.25 x ATR14)
+  1R < 50 bp: 17.2% | 50-100: 54.9% | >= 100: 27.9%
+  C1 1R < 50 bp: gross -0.080 | LR8-strict n 1,094 / 161 s | avg -0.286 | w/o best -0.317 | w/o top2 -0.328 | best-day share n/a | day t -4.33 | carry t -4.57 | stop rate 0.6
+  C1 1R 50-100 bp: gross -0.019 | LR8-strict n 3,493 / 175 s | avg -0.149 | w/o best -0.164 | w/o top2 -0.176 | best-day share n/a | day t -3.23 | carry t -3.34 | stop rate 0.58
+  C1 1R >= 100 bp: gross -0.044 | LR8-strict n 1,771 / 175 s | avg -0.135 | w/o best -0.154 | w/o top2 -0.168 | best-day share n/a | day t -2.38 | carry t -2.22 | stop rate 0.58
+## engine level against Live (sanity; Live = setups' short trades, here = every shortable name / the list)
+  tier 2y, ex-post up (description): ALL shortable names short LR8 n 42,542 / 54 s | avg -0.301 | w/o best -0.321 | w/o top2 -0.332 | best-day share n/a | day t -6.69 | carry t -7.06
+  tier 2y, ex-post up (description): C1 LR8                        n 1,914 / 54 s | avg -0.340 | w/o best -0.367 | w/o top2 -0.388 | best-day share n/a | day t -6.37 | carry t -6.56
+  Live reference (DISPATCH row 1, research/bdi/upshort_1222): Live arena shorts on up days -0.471R, 4,647 trades, 15 sessions, w/o best day -0.543, day t -3.51
+## long side of the same events (is the loss a short-side loss or a two-stop loss)
+  C1 events LONG  gross n 6,358 / 175 s | avg +0.017 | w/o best +0.006 | w/o top2 -0.001 | best-day share 63% | day t +0.46 | carry t +0.44
+  C1 events SHORT gross n 6,358 / 175 s | avg -0.051 | w/o best -0.062 | w/o top2 -0.071 | best-day share n/a | day t -1.38 | carry t -1.43
+  both stops: sum per event n 6,358 / 175 s | avg -0.034 | w/o best -0.042 | w/o top2 -0.049 | best-day share n/a | day t -1.16 | carry t -1.28
+
+===== HOLDOUT =====
+## survivorship: universe rows whose symbol is not in today's (2026-12-31) active tradable list, by bar tier
+  tier 2y: rows 102,872 | not active today 0.49% | D25 rows not active today 0.82% | D25 a session shortable 19.8
+  tier live: rows 61,884 | not active today 0.10% | D25 rows not active today 0.15% | D25 a session shortable 19.4
+## stop size of C1 events (1R = 0.25 x ATR14)
+  1R < 50 bp: 11.9% | 50-100: 61.3% | >= 100: 26.9%
+  C1 1R < 50 bp: gross -0.103 | LR8-strict n 663 / 128 s | avg -0.299 | w/o best -0.317 | w/o top2 -0.334 | best-day share n/a | day t -4.15 | carry t -3.63 | stop rate 0.51
+  C1 1R 50-100 bp: gross -0.007 | LR8-strict n 3,421 / 141 s | avg -0.130 | w/o best -0.139 | w/o top2 -0.147 | best-day share n/a | day t -3.13 | carry t -3.20 | stop rate 0.53
+  C1 1R >= 100 bp: gross +0.061 | LR8-strict n 1,501 / 140 s | avg -0.028 | w/o best -0.052 | w/o top2 -0.076 | best-day share n/a | day t -0.42 | carry t -0.53 | stop rate 0.52
+## engine level against Live (sanity; Live = setups' short trades, here = every shortable name / the list)
+  tier 2y, ex-post up (description): ALL shortable names short LR8 n 14,376 / 17 s | avg -0.258 | w/o best -0.308 | w/o top2 -0.336 | best-day share n/a | day t -3.22 | carry t -4.18
+  tier 2y, ex-post up (description): C1 LR8                        n 665 / 17 s | avg -0.311 | w/o best -0.343 | w/o top2 -0.376 | best-day share n/a | day t -4.14 | carry t -4.35
+  tier live, ex-post up (description): ALL shortable names short LR8 n 12,540 / 15 s | avg -0.315 | w/o best -0.368 | w/o top2 -0.413 | best-day share n/a | day t -3.75 | carry t -4.75
+  tier live, ex-post up (description): C1 LR8                        n 573 / 15 s | avg -0.350 | w/o best -0.421 | w/o top2 -0.455 | best-day share n/a | day t -3.89 | carry t -4.49
+  Live reference (DISPATCH row 1, research/bdi/upshort_1222): Live arena shorts on up days -0.471R, 4,647 trades, 15 sessions, w/o best day -0.543, day t -3.51
+## long side of the same events (is the loss a short-side loss or a two-stop loss)
+  C1 events LONG  gross n 5,585 / 141 s | avg -0.046 | w/o best -0.055 | w/o top2 -0.062 | best-day share n/a | day t -1.31 | carry t -1.41
+  C1 events SHORT gross n 5,585 / 141 s | avg +0.013 | w/o best +0.003 | w/o top2 -0.005 | best-day share 74% | day t +0.33 | carry t +0.34
+  both stops: sum per event n 5,585 / 141 s | avg -0.033 | w/o best -0.044 | w/o top2 -0.050 | best-day share n/a | day t -1.17 | carry t -1.13
