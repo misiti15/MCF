@@ -1,0 +1,99 @@
+{
+ "head": "Educational only \u2014 not financial advice",
+ "split": "holdout",
+ "source": "HOLDOUT 2026-06-01..2026-12-23, 2-year history bars (88 sessions) + Live session bars (53)",
+ "dry_catalyst": false,
+ "rows": 164756,
+ "sessions": 141,
+ "facts": [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "F7",
+  "F8",
+  "F9",
+  "F10",
+  "F11",
+  "F12",
+  "F13",
+  "F14",
+  "F15"
+ ],
+ "configs": [
+  {
+   "id": "BA",
+   "kind": "descriptive",
+   "configs": 30
+  },
+  {
+   "id": "BB",
+   "kind": "descriptive",
+   "configs": 30
+  },
+  {
+   "id": "BC",
+   "kind": "descriptive",
+   "configs": 15
+  },
+  {
+   "id": "BD",
+   "kind": "descriptive",
+   "configs": 15
+  },
+  {
+   "id": "P2",
+   "kind": "placebo",
+   "configs": 1
+  },
+  {
+   "id": "BT",
+   "kind": "descriptive",
+   "configs": 4
+  },
+  {
+   "id": "B1",
+   "kind": "gated, two-sided (counted twice in the bars)",
+   "configs": 1
+  },
+  {
+   "id": "B1m",
+   "kind": "mirror",
+   "configs": 1
+  },
+  {
+   "id": "B1-state",
+   "kind": "descriptive",
+   "configs": 1
+  },
+  {
+   "id": "B1-expost",
+   "kind": "descriptive",
+   "configs": 1
+  },
+  {
+   "id": "P1",
+   "kind": "placebo",
+   "configs": 1
+  }
+ ],
+ "configs_total": 100,
+ "bars": {
+  "dev": 3.14,
+  "holdout_gated": 2.54,
+  "lane_b_row": 3.03
+ },
+ "b1": {
+  "infra_ok": true,
+  "Y1_t": false,
+  "Y2_robust": true,
+  "Y3_tiers": true,
+  "Y4_size": false,
+  "Y5_mirror": true,
+  "Y6_placebo": true,
+  "verdict": "FAIL"
+ },
+ "script_sha256": "e14d2033d0b1604594bb465df8ca618430bc24a4dd29361580c64264ee581ae8"
+}
