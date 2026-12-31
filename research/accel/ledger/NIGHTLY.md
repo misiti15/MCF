@@ -55,6 +55,22 @@ the old file. Size ~40 MB a year in git (plain JSON lines, compress well).
 | 2026-12-21 | 182 | `d36f5a713d112ff8430727baace7f4167c75f2cadac9836b771de1df7fab6519` | first in commit c2db90bc96 (2026-12-23, research/accel_1222/r2/predledger/ledger/); copied unchanged to rows/ on 2026-12-24 |
 | 2026-12-23 | 182 | `311fdfd12f300cd767941dd5af69c4a04c627b9946296975d842181d2e63d175` | first nightly run, 2026-12-24 |
 
+## Erratum 2026-12-31: the 12-25 holiday was counted as a session (fixed)
+
+- Bug: `nightly.py` took every `setups/<date>.json` roster file as a session, and the data branches hold one for
+  Fri 2026-12-25 (Christmas, market closed). Fix: `seats()` now skips dates that are not NYSE trading days
+  (`mcf.execution.market_calendar.is_trading_day`). `writer.py` and `score.py` are unchanged (same code sha256).
+- No row file was mis-dated: there is no `rows/2026-12-25.*`, and every row's `asof` is its own session.
+- Three published files carry the holiday inside two fields: `rows/2026-12-28.jsonl` (179 of 184 rows),
+  `2026-12-29.jsonl` (177 of 187) and `2026-12-30.jsonl` (177 of 199) have `seat_sessions_to_date` one too high, and
+  `P_rate` (the active-rate placeholder) slightly low (largest gap 0.07 / 0.06 / 0.05). P_avg, P_wo1, P_dayt, P_crt,
+  P_shrunk, P_flag, P_short, trades and active days are identical. None of the three is a block anchor, so no score
+  ever reads them. 12-21, 12-23 and 12-24 rebuild to their published hashes with the fix.
+- The ledger is append-only, so the three published files are NOT rewritten (their hashes stand). The corrected
+  rebuilds are in `rows/errata/` with their own manifests and `SHA256SUMS`; use those two fields from there.
+- Anchors with the fix: 12-01, 12-10, 12-21, **12-31** (block 12-22..12-31 = 7 sessions), then 2027-01-12.
+  The "matured block 12-21" print on 12-30 was the bug; that block was scored on 12-31 (`scores/2026-12-21.json`).
+
 Adapter check (2026-12-24): rebuilding 2026-12-21 from today's journals and setup rosters with `nightly.py --check`
 gives the identical file hash `d36f5a71...6519` (182 rows), so the nightly input path equals the backfill's truth
 tables. 2026-12-22 was not written (the owner asked for 12-23 as the first nightly row; 12-22 is not an anchor).
