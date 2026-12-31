@@ -1,0 +1,564 @@
+{
+ "note": "COUNTS of sessions only. Rows = decision-time state (known at 09:50 / 10:30); columns = EX-POST day type (SPY last close before 09:50 -> last close, +/-0.30%; known only at 16:00).",
+ "blocks": {
+  "dev_fit": {
+   "sessions": 100,
+   "expost_type": {
+    "flat": 42,
+    "up": 34,
+    "down": 24
+   },
+   "S950": {
+    "flat": 42,
+    "down": 29,
+    "up": 29
+   },
+   "S1030": {
+    "up": 37,
+    "flat": 37,
+    "down": 26
+   },
+   "BR950_true": 35,
+   "ORH1030_true": 34,
+   "S950_x_expost": {
+    "down": {
+     "down": 7,
+     "flat": 12,
+     "up": 10
+    },
+    "flat": {
+     "down": 12,
+     "flat": 20,
+     "up": 10
+    },
+    "up": {
+     "down": 5,
+     "flat": 10,
+     "up": 14
+    }
+   },
+   "S1030_x_expost": {
+    "down": {
+     "down": 11,
+     "flat": 10,
+     "up": 5
+    },
+    "flat": {
+     "down": 8,
+     "flat": 20,
+     "up": 9
+    },
+    "up": {
+     "down": 5,
+     "flat": 12,
+     "up": 20
+    }
+   },
+   "BR950_x_expost": {
+    "False": {
+     "down": 15,
+     "flat": 29,
+     "up": 21
+    },
+    "True": {
+     "down": 9,
+     "flat": 13,
+     "up": 13
+    }
+   },
+   "ORH1030_x_expost": {
+    "False": {
+     "down": 21,
+     "flat": 28,
+     "up": 17
+    },
+    "True": {
+     "down": 3,
+     "flat": 14,
+     "up": 17
+    }
+   },
+   "S950_x_S1030": {
+    "down": {
+     "down": 15,
+     "flat": 10,
+     "up": 4
+    },
+    "flat": {
+     "down": 10,
+     "flat": 18,
+     "up": 14
+    },
+    "up": {
+     "down": 1,
+     "flat": 9,
+     "up": 19
+    }
+   }
+  },
+  "dev_inner_purge": {
+   "sessions": 5,
+   "expost_type": {
+    "up": 2,
+    "flat": 2,
+    "down": 1
+   },
+   "S950": {
+    "flat": 4,
+    "up": 1
+   },
+   "S1030": {
+    "flat": 3,
+    "up": 1,
+    "down": 1
+   },
+   "BR950_true": 1,
+   "ORH1030_true": 1,
+   "S950_x_expost": {
+    "flat": {
+     "down": 0,
+     "flat": 2,
+     "up": 2
+    },
+    "up": {
+     "down": 1,
+     "flat": 0,
+     "up": 0
+    }
+   },
+   "S1030_x_expost": {
+    "down": {
+     "down": 1,
+     "flat": 0,
+     "up": 0
+    },
+    "flat": {
+     "down": 0,
+     "flat": 2,
+     "up": 1
+    },
+    "up": {
+     "down": 0,
+     "flat": 0,
+     "up": 1
+    }
+   },
+   "BR950_x_expost": {
+    "False": {
+     "down": 0,
+     "flat": 2,
+     "up": 2
+    },
+    "True": {
+     "down": 1,
+     "flat": 0,
+     "up": 0
+    }
+   },
+   "ORH1030_x_expost": {
+    "False": {
+     "down": 1,
+     "flat": 2,
+     "up": 1
+    },
+    "True": {
+     "down": 0,
+     "flat": 0,
+     "up": 1
+    }
+   },
+   "S950_x_S1030": {
+    "flat": {
+     "down": 0,
+     "flat": 3,
+     "up": 1
+    },
+    "up": {
+     "down": 1,
+     "flat": 0,
+     "up": 0
+    }
+   }
+  },
+  "dev_score": {
+   "sessions": 175,
+   "expost_type": {
+    "flat": 86,
+    "up": 54,
+    "down": 35
+   },
+   "S950": {
+    "flat": 69,
+    "down": 54,
+    "up": 52
+   },
+   "S1030": {
+    "up": 67,
+    "flat": 59,
+    "down": 49
+   },
+   "BR950_true": 64,
+   "ORH1030_true": 62,
+   "S950_x_expost": {
+    "down": {
+     "down": 13,
+     "flat": 28,
+     "up": 13
+    },
+    "flat": {
+     "down": 11,
+     "flat": 36,
+     "up": 22
+    },
+    "up": {
+     "down": 11,
+     "flat": 22,
+     "up": 19
+    }
+   },
+   "S1030_x_expost": {
+    "down": {
+     "down": 18,
+     "flat": 23,
+     "up": 8
+    },
+    "flat": {
+     "down": 11,
+     "flat": 38,
+     "up": 10
+    },
+    "up": {
+     "down": 6,
+     "flat": 25,
+     "up": 36
+    }
+   },
+   "BR950_x_expost": {
+    "False": {
+     "down": 21,
+     "flat": 59,
+     "up": 31
+    },
+    "True": {
+     "down": 14,
+     "flat": 27,
+     "up": 23
+    }
+   },
+   "ORH1030_x_expost": {
+    "False": {
+     "down": 30,
+     "flat": 61,
+     "up": 22
+    },
+    "True": {
+     "down": 5,
+     "flat": 25,
+     "up": 32
+    }
+   },
+   "S950_x_S1030": {
+    "down": {
+     "down": 33,
+     "flat": 15,
+     "up": 6
+    },
+    "flat": {
+     "down": 13,
+     "flat": 35,
+     "up": 21
+    },
+    "up": {
+     "down": 3,
+     "flat": 9,
+     "up": 40
+    }
+   }
+  },
+  "holdout_2y": {
+   "sessions": 88,
+   "expost_type": {
+    "flat": 47,
+    "down": 24,
+    "up": 17
+   },
+   "S950": {
+    "flat": 37,
+    "down": 26,
+    "up": 25
+   },
+   "S1030": {
+    "flat": 36,
+    "down": 27,
+    "up": 25
+   },
+   "BR950_true": 27,
+   "ORH1030_true": 22,
+   "S950_x_expost": {
+    "down": {
+     "down": 6,
+     "flat": 16,
+     "up": 4
+    },
+    "flat": {
+     "down": 11,
+     "flat": 19,
+     "up": 7
+    },
+    "up": {
+     "down": 7,
+     "flat": 12,
+     "up": 6
+    }
+   },
+   "S1030_x_expost": {
+    "down": {
+     "down": 8,
+     "flat": 16,
+     "up": 3
+    },
+    "flat": {
+     "down": 12,
+     "flat": 20,
+     "up": 4
+    },
+    "up": {
+     "down": 4,
+     "flat": 11,
+     "up": 10
+    }
+   },
+   "BR950_x_expost": {
+    "False": {
+     "down": 13,
+     "flat": 37,
+     "up": 11
+    },
+    "True": {
+     "down": 11,
+     "flat": 10,
+     "up": 6
+    }
+   },
+   "ORH1030_x_expost": {
+    "False": {
+     "down": 21,
+     "flat": 38,
+     "up": 7
+    },
+    "True": {
+     "down": 3,
+     "flat": 9,
+     "up": 10
+    }
+   },
+   "S950_x_S1030": {
+    "down": {
+     "down": 20,
+     "flat": 4,
+     "up": 2
+    },
+    "flat": {
+     "down": 5,
+     "flat": 19,
+     "up": 13
+    },
+    "up": {
+     "down": 2,
+     "flat": 13,
+     "up": 10
+    }
+   }
+  },
+  "holdout_live": {
+   "sessions": 53,
+   "expost_type": {
+    "flat": 23,
+    "up": 15,
+    "down": 15
+   },
+   "S950": {
+    "up": 22,
+    "down": 18,
+    "flat": 13
+   },
+   "S1030": {
+    "flat": 19,
+    "down": 17,
+    "up": 17
+   },
+   "BR950_true": 19,
+   "ORH1030_true": 10,
+   "S950_x_expost": {
+    "down": {
+     "down": 6,
+     "flat": 5,
+     "up": 7
+    },
+    "flat": {
+     "down": 3,
+     "flat": 7,
+     "up": 3
+    },
+    "up": {
+     "down": 6,
+     "flat": 11,
+     "up": 5
+    }
+   },
+   "S1030_x_expost": {
+    "down": {
+     "down": 11,
+     "flat": 4,
+     "up": 2
+    },
+    "flat": {
+     "down": 1,
+     "flat": 11,
+     "up": 7
+    },
+    "up": {
+     "down": 3,
+     "flat": 8,
+     "up": 6
+    }
+   },
+   "BR950_x_expost": {
+    "False": {
+     "down": 9,
+     "flat": 16,
+     "up": 9
+    },
+    "True": {
+     "down": 6,
+     "flat": 7,
+     "up": 6
+    }
+   },
+   "ORH1030_x_expost": {
+    "False": {
+     "down": 14,
+     "flat": 20,
+     "up": 9
+    },
+    "True": {
+     "down": 1,
+     "flat": 3,
+     "up": 6
+    }
+   },
+   "S950_x_S1030": {
+    "down": {
+     "down": 9,
+     "flat": 8,
+     "up": 1
+    },
+    "flat": {
+     "down": 5,
+     "flat": 4,
+     "up": 4
+    },
+    "up": {
+     "down": 3,
+     "flat": 7,
+     "up": 12
+    }
+   }
+  },
+  "holdout_all": {
+   "sessions": 141,
+   "expost_type": {
+    "flat": 70,
+    "down": 39,
+    "up": 32
+   },
+   "S950": {
+    "flat": 50,
+    "up": 47,
+    "down": 44
+   },
+   "S1030": {
+    "flat": 55,
+    "down": 44,
+    "up": 42
+   },
+   "BR950_true": 46,
+   "ORH1030_true": 32,
+   "S950_x_expost": {
+    "down": {
+     "down": 12,
+     "flat": 21,
+     "up": 11
+    },
+    "flat": {
+     "down": 14,
+     "flat": 26,
+     "up": 10
+    },
+    "up": {
+     "down": 13,
+     "flat": 23,
+     "up": 11
+    }
+   },
+   "S1030_x_expost": {
+    "down": {
+     "down": 19,
+     "flat": 20,
+     "up": 5
+    },
+    "flat": {
+     "down": 13,
+     "flat": 31,
+     "up": 11
+    },
+    "up": {
+     "down": 7,
+     "flat": 19,
+     "up": 16
+    }
+   },
+   "BR950_x_expost": {
+    "False": {
+     "down": 22,
+     "flat": 53,
+     "up": 20
+    },
+    "True": {
+     "down": 17,
+     "flat": 17,
+     "up": 12
+    }
+   },
+   "ORH1030_x_expost": {
+    "False": {
+     "down": 35,
+     "flat": 58,
+     "up": 16
+    },
+    "True": {
+     "down": 4,
+     "flat": 12,
+     "up": 16
+    }
+   },
+   "S950_x_S1030": {
+    "down": {
+     "down": 29,
+     "flat": 12,
+     "up": 3
+    },
+    "flat": {
+     "down": 10,
+     "flat": 23,
+     "up": 17
+    },
+    "up": {
+     "down": 5,
+     "flat": 20,
+     "up": 22
+    }
+   }
+  }
+ }
+}
