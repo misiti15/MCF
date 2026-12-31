@@ -85,9 +85,8 @@ failure and not evidence that small decay is absent.
 | 20 | Survivors | stated in words | S1: −0.247R vs −0.069R over the first 10 sessions | Limit is larger than first written |
 | 21 | As-is rule shapes (measurement only) | at the 32% rate of "−10R since session 16": CUSUM 9.4 vs 11.5 sessions; at the 5% rate of the FOOTRACE-EXIT shape: 15.3 vs 18.5; "rolling-10 mean <= 0" 89% natural rate, not matchable | not re-run by either skeptic; row 6's caveat applies (rates are nominal) | **Unverified by a skeptic**; treat as 2-3 sessions at most, likely less. No rule change is proposed |
 
-Where the skeptics differ from each other: S1 reads the like-for-like result as bar (a) "partial" (+1.15 to +1.18); S2
-shows that lead halves once realised rates are matched. Both are right about their own matching; the final range
-(0.5-1.2) carries both, and neither re-grades.
+Skeptics vs each other: S1 reads like for like as bar (a) "partial" (+1.15 to +1.18); S2 shows that lead halves once
+realised rates are matched. Each is right for its own matching; the range 0.5-1.2 carries both; neither re-grades.
 
 ## 4. Why the verdict line is FAIL and not PROMISING
 
@@ -122,7 +121,6 @@ leave-one-out and Holm corrections; R-DEV (in-sample: B-ROLL10 G −0.14R on 7 a
 | **Total** | **27 = 20 pre-registered + 7 post hoc** | every finalist is in HOLDOUT.md / FROZEN.md |
 
 ## 7. What could be salvaged (registered questions, not claims)
-
 Optimistic reading: the tool is cheap, clean (no look-ahead, stable thresholds on Live noise) and never slower than a
 rolling mean of the same kind. What is missing is evidence that half a session to one session matters, and any
 evidence at all from real alarms. Three questions worth registering, each on fresh sessions only:
@@ -140,7 +138,6 @@ Not salvage: any per-setup alarm rule, early exit, filter or gate. Alarms fired 
 nothing here supports acting on one, and rule 26 (no early-kill verdicts, no live filters from short samples) applies.
 
 ## 8. Proposals and files
-
 - **No PROPOSALS.md**: the verdict is FAIL and nothing is proposed. The existing monitoring rules are untouched.
 - Wording to carry into NOTES / KNOWLEDGE: "On a planted −0.40R drop in redrawn pre-ARENA sessions of 42 surviving
   setups, CUSUM / Page-Hinkley are about 0.5 to 1.2 active sessions faster than a rolling mean of the same kind (0.5
@@ -148,5 +145,6 @@ nothing here supports acting on one, and rule 26 (no early-kill verdicts, no liv
   sessions slower. A plain level rule is 0.4 sessions faster still only if it is told each setup's true level;
   without that it false-alarms on 57% of unchanged setups. No setting reaches the 2.0 sessions the bar asked for.
   Registered grade: FAIL. The real record had too few alarms to test (0 and 1; 8 needed, about 110 more sessions)."
-- Skeptic code and outputs: `code/s1_*.py`, `code/s2_*.py`, `results/s1_*`, `results/s2_*`. HOLDOUT.md failure 1 and its closing sentence are superseded by rows 3, 4 and 11 above (the file is left as scored).
+- Skeptic code and outputs: `code/s1_*.py`, `code/s2_*.py`, `results/s1_*`, `results/s2_*`.
+- HOLDOUT.md failure 1 and its closing sentence are superseded by rows 3, 4 and 11 above (the file is left as scored).
 - Scratch still on disk for a later stage: `/tmp/kq07/panel` (lots.parquet, db/) and `/tmp/kq07/alarms/perm_A|B|C.parquet`.
