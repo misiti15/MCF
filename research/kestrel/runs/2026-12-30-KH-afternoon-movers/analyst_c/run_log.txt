@@ -1,0 +1,226 @@
+INFRA counts: {'top50_rows': 8750, 'zero_side': 8, 'no_entry': 0, 'no_close_exit': 0, 'events_before_control': 8742, 'no_control': 0, 'dropped_share_entry_exit_side': 0.0009142857142857563, 'no_control_share': 0.0, 'events': 8742, 'sessions': 175, 'infra_events_ge_6000': True, 'infra_drop_le_10pct': True, 'infra_nocontrol_le_20pct': True, 'ctrl_n_mean': 5.0, 'entry_minute_counts': {'151': 8595, '152': 119, '153': 17, '154': 6, '155': 5}}
+MDE (printed before any event mean): {'note': 'Educational only — not financial advice', 'sessions': 175, 'placebo_sd_day_mean_ATR': 0.055945141361025436, 'MDE_ATR': 0.010530347384229458, 'MDE_ATR_in_R': 0.04212138953691783, 'placebo_sd_day_mean_tradeR': 0.19597392786135218, 'MDE_tradeR': 0.03688744881909682, 'median_cost_lr8_R': 0.032281367830875346, 'median_cost_strict_R': 0.07258536615724345, 'median_cost_quote_R': 0.17448898307128996, 'median_cost_lr8_bp': 2.359645062581071, 'median_cost_strict_bp': 5.956809104852054, 'median_cost_quote_bp': 17.085514763819756, 'underpowered_for_tradable_lean': False}
+                                                                row  level_R1200  level_R950        floor meets_dev     n  sessions     avg  day_mean  avg_wo_best  avg_wo_top2  dm_wo_best  dm_wo_top2  best_day_share   day_t  carry_t  sum_per_session
+0                       A1 rebuild: recall@50 R1200 − R950 (points)      30.6536     23.6396         +2.0      True   175       175  7.0140    7.0140       6.7490       6.5057      6.7490      6.5057          0.0433 11.4708  11.8898              NaN
+1  B1 rebuild: excess e, top 50 of R1200, 12:01 open to CLOSE (ATR)          NaN         NaN  |e| >= 0.05     False  8742       175 -0.0069   -0.0069      -0.0103      -0.0120     -0.0103     -0.0120             NaN -0.8927  -0.9168          -0.3443
+2             own hedged move on the morning side (ATR), no control          NaN         NaN          NaN       NaN  8742       175 -0.0074   -0.0074      -0.0116      -0.0132     -0.0116     -0.0132             NaN -0.8712  -0.9320          -0.3697
+3           matched controls' hedged move on the event's side (ATR)          NaN         NaN          NaN       NaN  8742       175 -0.0005   -0.0005      -0.0013      -0.0020     -0.0013     -0.0020             NaN -0.1517  -0.1671          -0.0254
+4                            own raw move on the morning side (ATR)          NaN         NaN          NaN       NaN  8742       175 -0.0008   -0.0008      -0.0049      -0.0088     -0.0049     -0.0088             NaN -0.0734  -0.0753          -0.0410
+B1 DEV mean of per-session means: -0.006903459881446139 -> C1 direction: rev
+                                  row          cost     n  sessions     avg  day_mean  avg_wo_best  avg_wo_top2  best_day_share   day_t  carry_t  stop_rate  win_share  mean_cost_R  sum_per_session
+0                      C2 T-CONT long  before costs  4404       175 -0.0036   -0.0016      -0.0137      -0.0230             NaN -0.0367  -0.0346     0.5733     0.3538       0.0000          -0.0902
+1                      C2 T-CONT long           LR8  4404       175 -0.0686   -0.0672      -0.0788      -0.0884             NaN -1.5185  -1.4394     0.5733     0.3515       0.0650          -1.7267
+2                      C2 T-CONT long    LR8-strict  4404       175 -0.1347   -0.1339      -0.1450      -0.1548             NaN -3.0125  -2.8648     0.5733     0.3440       0.1311          -3.3904
+3                      C2 T-CONT long  at the quote  4404       175 -0.2307   -0.2299      -0.2407      -0.2506             NaN -5.1658  -4.9509     0.5733     0.3281       0.2271          -5.8051
+4                  C2 T-CONT short ok  before costs  2988       174  0.0684    0.0514       0.0510       0.0347          0.2617  1.0297   1.1050     0.5382     0.3825       0.0000           1.1742
+5                  C2 T-CONT short ok           LR8  2988       174  0.0061   -0.0108      -0.0116      -0.0281          2.8913 -0.2144  -0.2302     0.5382     0.3778       0.0623           0.1045
+6                  C2 T-CONT short ok    LR8-strict  2988       174 -0.0562   -0.0727      -0.0742      -0.0908             NaN -1.4317  -1.5373     0.5382     0.3681       0.1245          -0.9644
+7                  C2 T-CONT short ok  at the quote  2988       174 -0.1759   -0.1897      -0.1943      -0.2108             NaN -3.7676  -4.0057     0.5382     0.3517       0.2443          -3.0212
+8          C2 T-CONT short, all names  before costs  4338       175  0.0574    0.0372       0.0293       0.0097          0.4949  0.8238   0.9605     0.5445     0.3787       0.0000           1.4223
+9          C2 T-CONT short, all names           LR8  4338       175 -0.0023   -0.0230      -0.0305      -0.0501             NaN -0.5051  -0.5885     0.5445     0.3739       0.0597          -0.0564
+10         C2 T-CONT short, all names    LR8-strict  4338       175 -0.0630   -0.0841      -0.0913      -0.1109             NaN -1.8373  -2.1437     0.5445     0.3656       0.1204          -1.5612
+11         C2 T-CONT short, all names  at the quote  4338       175 -0.1634   -0.1840      -0.1920      -0.2115             NaN -4.0663  -4.6481     0.5445     0.3504       0.2208          -4.0510
+12          C2 T-CONT long + short ok  before costs  7392       175  0.0255    0.0277       0.0139       0.0062          0.4585  0.8534   0.9732     0.5591     0.3654       0.0000           1.0773
+13          C2 T-CONT long + short ok           LR8  7392       175 -0.0384   -0.0361      -0.0501      -0.0578             NaN -1.1016  -1.2599     0.5591     0.3621       0.0639          -1.6228
+14          C2 T-CONT long + short ok    LR8-strict  7392       175 -0.1030   -0.1006      -0.1147      -0.1225             NaN -3.0549  -3.5011     0.5591     0.3538       0.1285          -4.3493
+15          C2 T-CONT long + short ok  at the quote  7392       175 -0.2085   -0.2059      -0.2203      -0.2279             NaN -6.2231  -7.0500     0.5591     0.3377       0.2341          -8.8090
+16  C2 T-CONT long + short, all names  before costs  8742       175  0.0267    0.0266       0.0127       0.0011          0.5272  0.7994   0.9331     0.5590     0.3662       0.0000           1.3322
+17  C2 T-CONT long + short, all names           LR8  8742       175 -0.0357   -0.0357      -0.0497      -0.0614             NaN -1.0644  -1.2436     0.5590     0.3626       0.0624          -1.7831
+18  C2 T-CONT long + short, all names    LR8-strict  8742       175 -0.0991   -0.0992      -0.1132      -0.1249             NaN -2.9385  -3.4366     0.5590     0.3547       0.1258          -4.9516
+19  C2 T-CONT long + short, all names  at the quote  8742       175 -0.1973   -0.1973      -0.2115      -0.2233             NaN -5.8413  -6.7997     0.5590     0.3392       0.2240          -9.8561
+20                      C1 T-REV long  before costs  4338       175 -0.0026   -0.0002      -0.0194      -0.0330             NaN -0.0048  -0.0051     0.5775     0.3564       0.0000          -0.0639
+21                      C1 T-REV long           LR8  4338       175 -0.0633   -0.0612      -0.0803      -0.0940             NaN -1.3661  -1.4550     0.5775     0.3513       0.0607          -1.5687
+22                      C1 T-REV long    LR8-strict  4338       175 -0.1246   -0.1228      -0.1417      -0.1554             NaN -2.7222  -2.9038     0.5775     0.3462       0.1220          -3.0880
+23                      C1 T-REV long  at the quote  4338       175 -0.2244   -0.2222      -0.2416      -0.2553             NaN -4.9524  -5.3857     0.5775     0.3333       0.2219          -5.5633
+24                  C1 T-REV short ok  before costs  3297       175  0.0205    0.0231       0.0114       0.0025          0.4469  0.4931   0.4601     0.5566     0.3749       0.0000           0.3866
+25                  C1 T-REV short ok           LR8  3297       175 -0.0449   -0.0426      -0.0541      -0.0631             NaN -0.8961  -0.8329     0.5566     0.3703       0.0654          -0.8462
+26                  C1 T-REV short ok    LR8-strict  3297       175 -0.1110   -0.1090      -0.1203      -0.1293             NaN -2.2743  -2.1104     0.5566     0.3652       0.1315          -2.0908
+27                  C1 T-REV short ok  at the quote  3297       175 -0.2204   -0.2179      -0.2285      -0.2377             NaN -4.5582  -4.1890     0.5566     0.3512       0.2409          -4.1522
+28          C1 T-REV short, all names  before costs  4404       175  0.0117    0.0213       0.0024      -0.0064          0.7954  0.5202   0.4361     0.5643     0.3692       0.0000           0.2937
+29          C1 T-REV short, all names           LR8  4404       175 -0.0532   -0.0440      -0.0626      -0.0714             NaN -1.0613  -0.8884     0.5643     0.3640       0.0649          -1.3398
+30          C1 T-REV short, all names    LR8-strict  4404       175 -0.1196   -0.1109      -0.1290      -0.1379             NaN -2.6452  -2.2133     0.5643     0.3597       0.1313          -3.0105
+31          C1 T-REV short, all names  at the quote  4404       175 -0.2153   -0.2068      -0.2248      -0.2338             NaN -4.9736  -4.1119     0.5643     0.3474       0.2270          -5.4183
+32           C1 T-REV long + short ok  before costs  7635       175  0.0074    0.0042      -0.0017      -0.0089          1.2288  0.1474   0.1498     0.5684     0.3644       0.0000           0.3226
+33           C1 T-REV long + short ok           LR8  7635       175 -0.0554   -0.0585      -0.0645      -0.0719             NaN -2.0385  -2.0962     0.5684     0.3595       0.0627          -2.4149
+34           C1 T-REV long + short ok    LR8-strict  7635       175 -0.1187   -0.1219      -0.1280      -0.1354             NaN -4.2127  -4.3640     0.5684     0.3544       0.1261          -5.1789
+35           C1 T-REV long + short ok  at the quote  7635       175 -0.2227   -0.2253      -0.2320      -0.2398             NaN -7.7620  -8.0828     0.5684     0.3411       0.2301          -9.7155
+36   C1 T-REV long + short, all names  before costs  8742       175  0.0046    0.0046      -0.0036      -0.0099          1.7677  0.1655   0.1611     0.5708     0.3628       0.0000           0.2298
+37   C1 T-REV long + short, all names           LR8  8742       175 -0.0582   -0.0582      -0.0665      -0.0729             NaN -2.0574  -2.0207     0.5708     0.3577       0.0628          -2.9085
+38   C1 T-REV long + short, all names    LR8-strict  8742       175 -0.1221   -0.1220      -0.1304      -0.1369             NaN -4.2798  -4.2258     0.5708     0.3530       0.1267          -6.0986
+39   C1 T-REV long + short, all names  at the quote  8742       175 -0.2198   -0.2198      -0.2281      -0.2348             NaN -7.7138  -7.6663     0.5708     0.3404       0.2244         -10.9815
+                                                                row          cost     n  sessions     avg  day_mean  avg_wo_best  avg_wo_top2    day_t  carry_t
+0                 POST-HOC matched controls, T-CONT long + short ok  before costs  7392       175  0.0157    0.0119       0.0088       0.0037   0.6042   0.6850
+1                 POST-HOC event − controls, T-CONT long + short ok  before costs  7392       175  0.0098    0.0158       0.0038      -0.0020   0.5988   0.6270
+2                 POST-HOC matched controls, T-CONT long + short ok    LR8-strict  7392       175 -0.1089   -0.1129      -0.1158      -0.1209  -5.6164  -6.2565
+3                 POST-HOC event − controls, T-CONT long + short ok    LR8-strict  7392       175  0.0060    0.0123      -0.0002      -0.0062   0.4541   0.4732
+4                 POST-HOC matched controls, T-CONT long + short ok  at the quote  7392       175 -0.2137   -0.2174      -0.2206      -0.2258 -10.6646 -11.2024
+5                 POST-HOC event − controls, T-CONT long + short ok  at the quote  7392       175  0.0051    0.0115      -0.0011      -0.0070   0.4278   0.4507
+6                  POST-HOC matched controls, T-REV long + short ok  before costs  7635       175 -0.0189   -0.0211      -0.0255      -0.0322  -1.0755  -1.0789
+7                  POST-HOC event − controls, T-REV long + short ok  before costs  7635       175  0.0263    0.0253       0.0222       0.0189   1.2297   1.3154
+8                  POST-HOC matched controls, T-REV long + short ok    LR8-strict  7635       175 -0.1439   -0.1461      -0.1505      -0.1572  -7.2687  -7.4675
+9                  POST-HOC event − controls, T-REV long + short ok    LR8-strict  7635       175  0.0252    0.0242       0.0211       0.0179   1.1516   1.2418
+10                 POST-HOC matched controls, T-REV long + short ok  at the quote  7635       175 -0.2470   -0.2488      -0.2536      -0.2602 -12.4139 -12.7462
+11                 POST-HOC event − controls, T-REV long + short ok  at the quote  7635       175  0.0244    0.0235       0.0202       0.0169   1.1208   1.1921
+12                     C2 T-CONT long [POST-HOC no leveraged funds]    LR8-strict  4260       175 -0.1408   -0.1468      -0.1514      -0.1611  -3.3261  -3.0587
+13                     C2 T-CONT long [POST-HOC no leveraged funds]  at the quote  4260       175 -0.2387   -0.2443      -0.2492      -0.2590  -5.5336  -5.1171
+14                 C2 T-CONT short ok [POST-HOC no leveraged funds]    LR8-strict  2951       174 -0.0547   -0.0668      -0.0729      -0.0891  -1.2935  -1.3649
+15                 C2 T-CONT short ok [POST-HOC no leveraged funds]  at the quote  2951       174 -0.1749   -0.1840      -0.1935      -0.2100  -3.5930  -3.7570
+16         C2 T-CONT short, all names [POST-HOC no leveraged funds]    LR8-strict  4159       175 -0.0615   -0.0786      -0.0853      -0.1060  -1.7098  -1.9666
+17         C2 T-CONT short, all names [POST-HOC no leveraged funds]  at the quote  4159       175 -0.1647   -0.1808      -0.1887      -0.2092  -3.9839  -4.4983
+18          C2 T-CONT long + short ok [POST-HOC no leveraged funds]    LR8-strict  7211       175 -0.1055   -0.1015      -0.1134      -0.1204  -3.1337  -3.5602
+19          C2 T-CONT long + short ok [POST-HOC no leveraged funds]  at the quote  7211       175 -0.2126   -0.2080      -0.2203      -0.2272  -6.3866  -7.1608
+20  C2 T-CONT long + short, all names [POST-HOC no leveraged funds]    LR8-strict  8419       175 -0.1016   -0.0998      -0.1134      -0.1228  -3.0620  -3.4688
+21  C2 T-CONT long + short, all names [POST-HOC no leveraged funds]  at the quote  8419       175 -0.2021   -0.1999      -0.2141      -0.2235  -6.1296  -6.9110
+22                      C1 T-REV long [POST-HOC no leveraged funds]    LR8-strict  4159       175 -0.1375   -0.1325      -0.1528      -0.1662  -2.9705  -3.1926
+23                      C1 T-REV long [POST-HOC no leveraged funds]  at the quote  4159       175 -0.2399   -0.2339      -0.2552      -0.2691  -5.2799  -5.7872
+24                  C1 T-REV short ok [POST-HOC no leveraged funds]    LR8-strict  3266       175 -0.1132   -0.1112      -0.1225      -0.1311  -2.3303  -2.1823
+25                  C1 T-REV short ok [POST-HOC no leveraged funds]  at the quote  3266       175 -0.2229   -0.2203      -0.2311      -0.2406  -4.6293  -4.2945
+26          C1 T-REV short, all names [POST-HOC no leveraged funds]    LR8-strict  4260       175 -0.1193   -0.1062      -0.1298      -0.1372  -2.3795  -2.0112
+27          C1 T-REV short, all names [POST-HOC no leveraged funds]  at the quote  4260       175 -0.2171   -0.2038      -0.2277      -0.2349  -4.5934  -3.8428
+28           C1 T-REV long + short ok [POST-HOC no leveraged funds]    LR8-strict  7425       175 -0.1268   -0.1273      -0.1349      -0.1423  -4.5305  -4.7117
+29           C1 T-REV long + short ok [POST-HOC no leveraged funds]  at the quote  7425       175 -0.2324   -0.2320      -0.2405      -0.2482  -8.2313  -8.5723
+30   C1 T-REV long + short, all names [POST-HOC no leveraged funds]    LR8-strict  8419       175 -0.1283   -0.1265      -0.1357      -0.1422  -4.5565  -4.5154
+31   C1 T-REV long + short, all names [POST-HOC no leveraged funds]  at the quote  8419       175 -0.2284   -0.2261      -0.2358      -0.2424  -8.1441  -8.0822
+                                                       row        K  movers_flagged_a_session  movers_a_session  random_level    n  sessions     avg  day_mean  avg_wo_best  avg_wo_top2  dm_wo_best  dm_wo_top2  best_day_share    day_t  carry_t meets_dev  fresh_movers_a_session  carried_movers_a_session
+0             K1 recall@50 R1200 (% of the afternoon list)  50.0000                   13.5829           44.8629        4.6568  175       175 30.6536   30.6536      30.4526      30.2788     30.4526     30.2788          0.0122  34.6692  22.0161       NaN                     NaN                       NaN
+1              K1 recall@50 R950 (% of the afternoon list)  50.0000                   10.5029           44.8629        4.6568  175       175 23.6396   23.6396      23.4744      23.3211     23.4744     23.3211          0.0127  28.7571  17.1133       NaN                     NaN                       NaN
+2              K1 recall@50 BMOV (% of the afternoon list)  50.0000                   12.7029           44.8629        4.6568  175       175 28.6470   28.6470      28.4107      28.1992     28.4107     28.1992          0.0139  30.0222  19.4493       NaN                     NaN                       NaN
+3              K1 recall@50 BCLK (% of the afternoon list)  50.0000                    3.8114           44.8629        4.6568  175       175  8.5131    8.5131       8.3996       8.3003      8.3996      8.3003          0.0190  20.3724  16.6235       NaN                     NaN                       NaN
+4                 K1 recall@50 random (analytic K / names)  50.0000                       NaN               NaN           NaN  175       175  4.6568    4.6568       4.6478       4.6406      4.6478      4.6406          0.0076 121.9064  52.3591       NaN                     NaN                       NaN
+5                       K1 recall@50 R1200 − R950 (points)  50.0000                       NaN               NaN           NaN  175       175  7.0140    7.0140       6.7490       6.5057      6.7490      6.5057          0.0433  11.4708  11.8898      True                     NaN                       NaN
+6                       K1 recall@50 R1200 − BMOV (points)  50.0000                       NaN               NaN           NaN  175       175  2.0066    2.0066       1.8026       1.6000      1.8026      1.6000          0.1068   3.4473   3.2347      True                     NaN                       NaN
+7                       K1 recall@50 R1200 − BCLK (points)  50.0000                       NaN               NaN           NaN  175       175 22.1405   22.1405      21.9314      21.7416     21.9314     21.7416          0.0151  23.0920  13.6835      True                     NaN                       NaN
+8                     K1 recall@50 R1200 − random (points)  50.0000                       NaN               NaN           NaN  175       175 25.9968   25.9968      25.7951      25.6276     25.7951     25.6276          0.0134  29.3398  18.5090      True                     NaN                       NaN
+9            K1 recall@100 R1200 (% of the afternoon list) 100.0000                   18.8914           44.8629        9.3136  175       175 42.5588   42.5588      42.3436      42.1289     42.3436     42.1289          0.0107  40.0629  25.1435       NaN                     NaN                       NaN
+10            K1 recall@100 R950 (% of the afternoon list) 100.0000                   15.2743           44.8629        9.3136  175       175 34.3750   34.3750      34.1272      33.9172     34.1272     33.9172          0.0129  33.5740  20.0379       NaN                     NaN                       NaN
+11            K1 recall@100 BMOV (% of the afternoon list) 100.0000                   17.0629           44.8629        9.3136  175       175 38.4924   38.4924      38.1924      37.9507     38.1924     37.9507          0.0135  34.6919  22.1593       NaN                     NaN                       NaN
+12            K1 recall@100 BCLK (% of the afternoon list) 100.0000                    6.8571           44.8629        9.3136  175       175 15.3269   15.3269      15.1929      15.0639     15.1929     15.0639          0.0144  25.6086  22.3720       NaN                     NaN                       NaN
+13               K1 recall@100 random (analytic K / names) 100.0000                       NaN               NaN           NaN  175       175  9.3136    9.3136       9.2955       9.2813      9.2955      9.2813          0.0076 121.9064  52.3591       NaN                     NaN                       NaN
+14                     K1 recall@100 R1200 − R950 (points) 100.0000                       NaN               NaN           NaN  175       175  8.1838    8.1838       7.8833       7.6662      7.8833      7.6662          0.0422  12.0423  12.0944      True                     NaN                       NaN
+15                     K1 recall@100 R1200 − BMOV (points) 100.0000                       NaN               NaN           NaN  175       175  4.0664    4.0664       3.9083       3.7830      3.9083      3.7830          0.0444   6.8529   6.4350      True                     NaN                       NaN
+16                     K1 recall@100 R1200 − BCLK (points) 100.0000                       NaN               NaN           NaN  175       175 27.2319   27.2319      26.9887      26.7445     26.9887     26.7445          0.0146  24.1994  14.3188      True                     NaN                       NaN
+17                   K1 recall@100 R1200 − random (points) 100.0000                       NaN               NaN           NaN  175       175 33.2452   33.2452      33.0294      32.8115     33.0294     32.8115          0.0122  31.1900  19.3759      True                     NaN                       NaN
+18           K1 recall@200 R1200 (% of the afternoon list) 200.0000                   24.9943           44.8629       18.6271  175       175 56.0735   56.0735      55.8570      55.6452     55.8570     55.6452          0.0096  51.9909  35.4011       NaN                     NaN                       NaN
+19            K1 recall@200 R950 (% of the afternoon list) 200.0000                   21.2114           44.8629       18.6271  175       175 47.6437   47.6437      47.4146      47.2010     47.4146     47.2010          0.0105  43.0743  27.1244       NaN                     NaN                       NaN
+20            K1 recall@200 BMOV (% of the afternoon list) 200.0000                   22.4229           44.8629       18.6271  175       175 50.3845   50.3845      50.1395      49.9091     50.1395     49.9091          0.0106  45.6411  32.1414       NaN                     NaN                       NaN
+21            K1 recall@200 BCLK (% of the afternoon list) 200.0000                   12.1543           44.8629       18.6271  175       175 27.1068   27.1068      26.9017      26.7305     26.9017     26.7305          0.0132  34.3394  28.6955       NaN                     NaN                       NaN
+22               K1 recall@200 random (analytic K / names) 200.0000                       NaN               NaN           NaN  175       175 18.6271   18.6271      18.5910      18.5625     18.5910     18.5625          0.0076 121.9064  52.3591       NaN                     NaN                       NaN
+23                     K1 recall@200 R1200 − R950 (points) 200.0000                       NaN               NaN           NaN  175       175  8.4299    8.4299       8.1174       7.8359      8.1174      7.8359          0.0426  10.1674  10.2695      True                     NaN                       NaN
+24                     K1 recall@200 R1200 − BMOV (points) 200.0000                       NaN               NaN           NaN  175       175  5.6890    5.6890       5.5383       5.4069      5.5383      5.4069          0.0321   9.1710   9.0339      True                     NaN                       NaN
+25                     K1 recall@200 R1200 − BCLK (points) 200.0000                       NaN               NaN           NaN  175       175 28.9667   28.9667      28.6983      28.4596     28.6983     28.4596          0.0149  24.2384  15.5105      True                     NaN                       NaN
+26                   K1 recall@200 R1200 − random (points) 200.0000                       NaN               NaN           NaN  175       175 37.4464   37.4464      37.2267      37.0136     37.2267     37.0136          0.0115  34.5690  23.0461      True                     NaN                       NaN
+27       K1 fresh movers in the top 50 of R1200, a session      NaN                       NaN               NaN           NaN  175       175  5.0857    5.0857       5.0345       4.9942      5.0345      4.9942          0.0157  26.7369  25.0311       NaN                 33.2971                       NaN
+28     K1 carried movers in the top 50 of R1200, a session      NaN                       NaN               NaN           NaN  175       175  8.4971    8.4971       8.4138       8.3468      8.4138      8.3468          0.0155  27.1356  18.4930       NaN                     NaN                   11.5657
+29  K1 share of the top 50 already on the morning list (%)      NaN                       NaN               NaN           NaN  175       175 43.6114   43.6114      43.4713      43.3410     43.4713     43.3410          0.0089  62.2748  49.3002       NaN                     NaN                       NaN
+                           row    K  base_rate  lift_x    n  sessions     avg  day_mean  avg_wo_best  avg_wo_top2  dm_wo_best  dm_wo_top2  best_day_share   day_t  carry_t
+0    K2 precision@50 R1200 (%)   50     4.1764  6.5045  175       175 27.1657   27.1657      27.0230      26.8902     27.0230     26.8902          0.0109 37.7386  24.3319
+1     K2 precision@50 R950 (%)   50     4.1764  5.0296  175       175 21.0057   21.0057      20.8736      20.7399     20.8736     20.7399          0.0120 30.0662  18.3486
+2     K2 precision@50 BMOV (%)   50     4.1764  6.0831  175       175 25.4057   25.4057      25.2069      25.0405     25.2069     25.0405          0.0135 31.6387  21.0903
+3     K2 precision@50 BCLK (%)   50     4.1764  1.8252  175       175  7.6229    7.6229       7.5172       7.4335      7.5172      7.4335          0.0195 20.6556  16.5628
+4   K2 precision@100 R1200 (%)  100     4.1764  4.5233  175       175 18.8914   18.8914      18.8046      18.7168     18.8046     18.7168          0.0103 43.9229  27.9621
+5    K2 precision@100 R950 (%)  100     4.1764  3.6572  175       175 15.2743   15.2743      15.1839      15.0925     15.1839     15.0925          0.0116 35.5322  21.7963
+6    K2 precision@100 BMOV (%)  100     4.1764  4.0855  175       175 17.0629   17.0629      16.9368      16.8439     16.9368     16.8439          0.0131 37.4758  24.4151
+7    K2 precision@100 BCLK (%)  100     4.1764  1.6419  175       175  6.8571    6.8571       6.7989       6.7399      6.7989      6.7399          0.0142 25.8937  21.9225
+8   K2 precision@200 R1200 (%)  200     4.1764  2.9923  175       175 12.4971   12.4971      12.4540      12.4191     12.4540     12.4191          0.0091 56.4904  40.6152
+9    K2 precision@200 R950 (%)  200     4.1764  2.5394  175       175 10.6057   10.6057      10.5603      10.5145     10.5603     10.5145          0.0100 46.4447  30.5271
+10   K2 precision@200 BMOV (%)  200     4.1764  2.6844  175       175 11.2114   11.2114      11.1609      11.1185     11.1609     11.1185          0.0102 49.3327  36.8066
+11   K2 precision@200 BCLK (%)  200     4.1764  1.4551  175       175  6.0771    6.0771       6.0345       5.9913      6.0345      5.9913          0.0127 34.0719  27.9881
+                                                         row  both_sides     n  sessions     avg  day_mean  avg_wo_best  avg_wo_top2  dm_wo_best  dm_wo_top2  best_day_share   day_t  carry_t  sum_per_session meets_dev
+0  K3 flagged movers: afternoon list side = morning side (%)    512.0000  2374       175 49.7894   49.1835      49.3401      48.9261     48.8914     48.6235          0.0195 34.8695  43.6681         675.4286       NaN
+1                          K3 unflagged movers: the same (%)    384.0000  5439       175 51.7742   51.7339      51.4540      51.2036     51.4853     51.2915          0.0135 45.8167  44.9574        1609.1429       NaN
+2                            K3 flagged − unflagged (points)         NaN   175       175 -2.5504   -2.5504      -2.8365      -3.0953     -2.8365     -3.0953             NaN -1.6585  -1.8630              NaN     False
+3                                  K3 flagged − 50% (points)         NaN   175       175 -0.8165   -0.8165      -1.1086      -1.3765     -1.1086     -1.3765             NaN -0.5789  -0.7250              NaN     False
+4               K3 flagged movers, morning up: same side (%)         NaN  1210       173 51.9008   51.3305      51.3400      50.9306     51.0475     50.7613          0.0239 27.5203  28.1149         363.0058       NaN
+5             K3 flagged movers, morning down: same side (%)         NaN  1164       174 47.5945   46.6446      46.7249      46.1538     46.3362     46.0242          0.0343 22.6325  27.9748         318.3908       NaN
+                                                                                        row     n  sessions    avg  day_mean  avg_wo_best  avg_wo_top2  dm_wo_best  dm_wo_top2  best_day_share   day_t  carry_t  median_left_ATR  median_left_R  median_list_move_ATR  median_left_pct  p25_left_R  p75_left_R  share_left_le_0  share_dec_1400_plus  median_ext_minute  median_cost_lr8_R  median_cost_strict_R  median_cost_quote_R  mean_cost_quote_R
+0  K4 flagged movers: 12:01 open to the best price of the list move (per-session median, R)  2891       175 2.9702    2.9702       2.9500       2.9322      2.9500      2.9322          0.0125 48.1250  35.7212           0.7002         2.8008                0.8782           2.3197      1.7797      3.9169           0.0841               0.2802           285.0000             0.0356                0.0796               0.1994             0.2211
+1                                                K4 unflagged movers: the same (comparison)  5857       175 3.0791    3.0791       3.0646       3.0516      3.0646      3.0516          0.0104 52.9630  39.3794           0.7408         2.9630                0.8119           2.1477      2.1353      3.9747           0.0381               0.3051           297.0000             0.0391                0.0894               0.2113             0.2391
+2                                                                      K4 flagged, up moves  1514       174 2.7125    2.7125       2.6759       2.6588      2.6759      2.6588          0.0192 29.9624  24.9700           0.6807         2.7230                0.8604           2.3305      1.7304      3.8681           0.0918               0.2787           289.0000             0.0348                0.0777               0.1930             0.2162
+3                                                                    K4 flagged, down moves  1377       173 2.9441    2.9441       2.9090       2.8881      2.9090      2.8881          0.0176 32.2633  26.9641           0.7087         2.8349                0.8950           2.2983      1.8434      3.9945           0.0755               0.2818           280.0000             0.0361                0.0816               0.2090             0.2264
+4                                                                   K4 flagged, fresh names  1022       172 2.8676    2.8676       2.8477       2.8284      2.8477      2.8284          0.0127 41.7735  33.5766           0.6674         2.6695                0.8307           2.4303      1.8006      3.8290           0.0675               0.2886           291.0000             0.0348                0.0795               0.1796             0.2038
+5                                                                 K4 flagged, carried names  1869       174 3.0069    3.0069       2.9868       2.9683      2.9868      2.9683          0.0124 40.9489  31.8342           0.7152         2.8609                0.9045           2.2228      1.7604      4.0112           0.0931               0.2755           283.0000             0.0359                0.0797               0.2111             0.2305
+                                                                                                      row  top50_mean  all_mean  top50_median  all_median       avg    day_t
+0                                      K5 LR8 cost (bp, round trip): top 50 − all E12 (per-session means)      3.6580    3.4913        2.3607      2.3815    0.1705   3.7872
+1                                           K5 LR8-strict cost (bp): top 50 − all E12 (per-session means)      8.1176    7.8163        5.9574      6.0011    0.3041   3.2404
+2   K5 at-the-quote cost (bp; 11:21 half-spread table extrapolated): top 50 − all E12 (per-session means)     16.7221   15.8923       17.0855     16.8796    0.8247  11.9454
+3                                                   K5 LR8 cost (R): top 50 − all E12 (per-session means)      0.0392    0.0440        0.0323      0.0355   -0.0052 -13.0130
+4                                            K5 LR8-strict cost (R): top 50 − all E12 (per-session means)      0.0881    0.0998        0.0726      0.0808   -0.0127 -14.0210
+5                                          K5 at-the-quote cost (R): top 50 − all E12 (per-session means)      0.2009    0.2206        0.1745      0.1917   -0.0221  -8.5922
+6                                               K5 half-spread (bp): top 50 − all E12 (per-session means)      6.5320    6.2005        7.1604      6.8250    0.3271   7.8446
+7                          K5 short-sale-restricted proxy ssr12 (%): top 50 − all E12 (per-session means)     11.6914    3.0851        0.0000      0.0000    8.6837  15.3676
+8                                             K5 easy to borrow (%): top 50 − all E12 (per-session means)     79.2114   80.2448      100.0000    100.0000   -1.2366  -1.7567
+9                                   K5 leveraged / inverse fund (%): top 50 − all E12 (per-session means)      3.6914    3.7889        0.0000      0.0000   -0.1058  -0.3381
+10                                               K5 class known (%): top 50 − all E12 (per-session means)     82.7314   83.9284      100.0000    100.0000   -1.3988  -2.3407
+11                                          K5 pack-gap history (%): top 50 − all E12 (per-session means)      0.7771    1.5160        0.0000      0.0000   -0.6755  -4.9578
+12                                       K5 on the morning list (%): top 50 − all E12 (per-session means)     43.6114    4.3253        0.0000      0.0000   39.2360  55.7607
+13                                               K5 entry price ($): top 50 − all E12 (per-session means)    137.8712  132.7556       78.2050     76.8900    5.5318   1.8865
+14                                      K5 ADV20 ($M, minute-built): top 50 − all E12 (per-session means)    464.6694  603.5452      186.5108    219.0842 -135.6936  -7.6896
+15                                       K5 ATR14 / prior close (%): top 50 − all E12 (per-session means)      4.4572    4.0177        3.7274      3.1511    0.4778   7.1689
+[
+{
+"n": 1,
+"cell": "A1 rebuild",
+"kind": "rebuild",
+"note": "gated cell re-implemented, not a new configuration"
+},
+{
+"n": 2,
+"cell": "B1 rebuild",
+"kind": "rebuild",
+"note": "gated cell re-implemented, not a new configuration"
+},
+{
+"n": 3,
+"cell": "C1 T-REV",
+"kind": "registered",
+"note": "P0-TRADE direction = sign of B1's DEV mean"
+},
+{
+"n": 4,
+"cell": "C2 T-CONT",
+"kind": "registered",
+"note": "the other direction, DEV only"
+},
+{
+"n": 5,
+"cell": "PH1 trade forms in matched controls (both directions)",
+"kind": "post-hoc",
+"note": "control comparison; cannot pass"
+},
+{
+"n": 6,
+"cell": "PH2 trade forms without leveraged / inverse funds",
+"kind": "post-hoc",
+"note": "named trap; cannot pass"
+},
+{
+"n": 7,
+"cell": "K1 flagged in advance",
+"kind": "registered",
+"note": "top 50 / 100 / 200; R1200 vs R950, BMOV, BCLK, random"
+},
+{
+"n": 8,
+"cell": "K2 precision",
+"kind": "registered",
+"note": "vs base rate"
+},
+{
+"n": 9,
+"cell": "K3 side of flagged movers",
+"kind": "registered",
+"note": "vs unflagged movers and 50%"
+},
+{
+"n": 10,
+"cell": "K4 what is left to take",
+"kind": "registered",
+"note": "hindsight size of the prize; not a trade result"
+},
+{
+"n": 11,
+"cell": "K5 tradability of the top 50",
+"kind": "registered",
+"note": "vs all of E12(s)"
+}
+]

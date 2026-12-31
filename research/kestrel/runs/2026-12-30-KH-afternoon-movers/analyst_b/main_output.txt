@@ -1,0 +1,73 @@
+Educational only — not financial advice
+fit rows 89915 sessions 100 | score rows 190012 sessions 175 2025-09-09 2026-05-21 | tiers ['2y']
+
+=== funnel (counts) ===
+{
+ "top50_rows": 8750,
+ "sessions": 175,
+ "dropped_no_entry": 0,
+ "dropped_zero_side": 8,
+ "dropped_no_exit": 0,
+ "dropped_share": 0.0009142857142857143,
+ "valid_events_before_match": 8742,
+ "unmatched": 0,
+ "unmatched_share": 0.0,
+ "events_B1": 8742,
+ "events_with_5_controls": 8742,
+ "events_with_lt5_controls": 0,
+ "median_ctrl_dist_mv950_atr": 0.026463692813803147,
+ "p90_ctrl_dist_mv950_atr": 0.21643265508796133,
+ "INFRA_events_ge_6000": true,
+ "INFRA_dropped_le_10pct": true,
+ "INFRA_unmatched_le_20pct": true,
+ "entry_minute_counts": {
+  "151": 8595,
+  "152": 119,
+  "153": 17,
+  "154": 6,
+  "155": 5
+ },
+ "entries_before_1201": 0
+}
+
+=== 01_mde.csv ===
+ placebo_events  sessions  sd_session_mean_atr  MDE_atr  MDE_R  size_floor_atr  underpowered_for_tradable_lean  placebo_mean_atr  placebo_day_t  placebo_carry_t  median_cost_quote_R  median_cost_strict_R  median_cost_lr8_R  median_cost_quote_bp  median_cost_strict_bp  median_cost_lr8_bp  median_atr_pct
+           8742       175               0.0559   0.0105 0.0421          0.0500                           False            0.0092         2.1783           2.2159               0.1745                0.0726             0.0323               17.0855                 5.9568              2.3596          0.0373
+
+=== 02_B1_gated.csv ===
+                                                                             row    n  sessions     avg  wo_best  wo_top2  best_share   day_t  carry_t  pos_days  ev_avg   avg_R  t_bar  clears_t  meets_size_floor dev_sign dev_condition_Y1
+B1 P0-WAY top 50 of R1200, 12:01 open to CLOSE, excess e (ATR; + = continuation) 8742       175 -0.0069  -0.0056  -0.0044      0.1871 -0.8927  -0.9168    0.4514 -0.0069 -0.0276 2.7900     False             False reversal          NOT MET
+
+=== 03_descriptive_DB1_DB11.csv ===
+                                                                           row  level      n  sessions     avg  wo_best  wo_top2  best_share   day_t  carry_t  pos_days  ev_avg   avg_R
+                                DB1 continuation share (hedged move > 0) − 50% 0.4933   8742       175 -0.0067  -0.0052  -0.0036      0.2374 -0.8267  -0.9022    0.4629 -0.0067     NaN
+                                   DB1 control share on the event's side − 50% 0.5001   8742       175  0.0001  -0.0008  -0.0016     12.7400  0.0156   0.0187    0.5714  0.0000     NaN
+                                        DB1 continuation share − control share    NaN   8742       175 -0.0068  -0.0053  -0.0038      0.2215 -0.8529  -0.9246    0.4571 -0.0068     NaN
+                                               DB2 90-minute horizon, excess e    NaN   8740       175  0.0035  -0.0012  -0.0021      1.3508  0.5502   0.5796    0.4914  0.0035  0.0140
+                                       DB2 beside: own hedged move, 90 minutes    NaN   8740       175  0.0029  -0.0024  -0.0034      1.8211  0.3982   0.4311    0.4971  0.0029  0.0116
+                         DB3 event's own SPY-hedged move to CLOSE (no control)    NaN   8742       175 -0.0074  -0.0058  -0.0044      0.2214 -0.8712  -0.9320    0.4629 -0.0074 -0.0296
+                                DB3 event's own raw move to CLOSE (no control)    NaN   8742       175 -0.0008   0.0019   0.0040      3.3658 -0.0734  -0.0753    0.5086 -0.0008 -0.0033
+                         DB3 beside: control's hedged move on the event's side    NaN   8742       175 -0.0005   0.0006   0.0015      2.2833 -0.1517  -0.1671    0.5429 -0.0005 -0.0020
+                            DB3 beside: control's raw move on the event's side    NaN   8742       175  0.0006  -0.0006  -0.0018      2.0256  0.1257   0.1200    0.5200  0.0006  0.0024
+        DB4 matched controls signed by their OWN morning move, hedged to CLOSE    NaN   8742       175 -0.0020  -0.0004   0.0008      0.8081 -0.3421  -0.3858    0.4971 -0.0020 -0.0080
+                       DB4 event's own hedged move − controls' own-signed move    NaN   8742       175 -0.0054  -0.0039  -0.0024      0.2843 -0.6977  -0.7158    0.4686 -0.0054 -0.0216
+    DB4 beside: every eligible name outside the top 50, own-signed hedged move    NaN 180462       175  0.0006   0.0001  -0.0004      0.8256  0.2238   0.2522    0.5257  0.0006  0.0026
+                                      DB5 morning move |mv_950| tercile: small 0.2150   2967       175  0.0016  -0.0004  -0.0025      1.2675  0.1704   0.1828    0.5029  0.0017  0.0066
+                                     DB5 morning move |mv_950| tercile: middle 0.5212   2808       175 -0.0158  -0.0132  -0.0108      0.1711 -1.3468  -1.2011    0.4914 -0.0160 -0.0634
+                                      DB5 morning move |mv_950| tercile: large 0.9703   2967       175 -0.0067  -0.0041  -0.0015      0.3896 -0.4765  -0.5056    0.5029 -0.0069 -0.0270
+                                DB6 morning up (continuation = long), excess e    NaN   4404       175 -0.0136  -0.0103  -0.0070      0.2502 -1.2434  -1.1717    0.5029 -0.0128 -0.0545
+                              DB6 morning up (continuation = long), own hedged    NaN   4404       175 -0.0182  -0.0146  -0.0112      0.2003 -1.5475  -1.3855    0.4457 -0.0176 -0.0728
+                                 DB6 morning up (continuation = long), own raw    NaN   4404       175 -0.0063  -0.0029   0.0005      0.5428 -0.4029  -0.3769    0.5029 -0.0076 -0.0253
+                             DB6 morning down (continuation = short), excess e    NaN   4338       175 -0.0013   0.0011   0.0032      1.8310 -0.1097  -0.1144    0.4800 -0.0009 -0.0051
+                           DB6 morning down (continuation = short), own hedged    NaN   4338       175  0.0042  -0.0002  -0.0034      1.0555  0.3343   0.3704    0.4800  0.0029  0.0168
+                              DB6 morning down (continuation = short), own raw    NaN   4338       175  0.0035  -0.0014  -0.0058      1.4119  0.2055   0.2212    0.4571  0.0060  0.0139
+               DB7 without leveraged / inverse funds (events and control pool)    NaN   8419       175 -0.0056  -0.0042  -0.0030      0.2417 -0.7407  -0.7224    0.4629 -0.0055 -0.0222
+        DB7 beside: leveraged / inverse fund events only (registered controls)    NaN    323       119 -0.0574  -0.0453  -0.0373      0.2178 -1.7881  -2.2293    0.4538 -0.0372 -0.2296
+                                                             DB8 FOMC sessions    NaN    300         6  0.0752   0.0344   0.0091      0.6187  1.6218   3.2734    0.6667  0.0752  0.3008
+                                                            DB8 other sessions    NaN   8442       169 -0.0098  -0.0085  -0.0073      0.1362 -1.2635  -1.3390    0.4438 -0.0098 -0.0393
+       DB10 entry at the open of the first bar starting 12:05..12:09, to CLOSE    NaN   8741       175 -0.0063  -0.0050  -0.0039      0.2107 -0.8139  -0.8304    0.4514 -0.0063 -0.0252
+     DB11 afternoon-list names, in the top 50: list side = morning side, − 50% 0.4918   2374       175 -0.0082  -0.0053  -0.0025      0.3499 -0.5789  -0.7250    0.4400 -0.0021     NaN
+DB11 afternoon-list names, outside the top 50: list side = morning side, − 50% 0.5173   5439       175  0.0173   0.0149   0.0129      0.1483  1.5356   1.5068    0.5086  0.0177     NaN
+               DB11 afternoon-list names, all: list side = morning side, − 50% 0.5117   7813       175  0.0117   0.0092   0.0071      0.2149  1.1606   1.1651    0.4914  0.0117     NaN
+
+configs scored: 11 rows printed: 30
