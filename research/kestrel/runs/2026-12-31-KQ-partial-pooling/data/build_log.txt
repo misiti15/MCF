@@ -1,0 +1,302 @@
+== whole-panel integrity (Live, LR8 after costs)
+raw closed run-1 lots 49389 | exact duplicates 21 | counted once 49368 | sessions 61 2026-10-06..2026-12-31 | setups 316
+whole-panel sd of lot R 0.881 | sd of market-adjusted lot R 0.744 | |r| > 5: 21
+lots by journal (raw): {'explore1': 1817, 'gen': 6092, 'graveyard': 16463, 'livelab': 1682, 'primary': 2487, 'testing': 5773, 'testing2': 8196, 'testingd': 2178, 'testinge': 2299, 'testingf': 2402}
+Graveyard-journal lots (counted once): 16463 | other journals: 32905
+entries before 09:50 ET: 0 | overnight lots: 24 | twin lots (KM-18): 13351
+split-basis lots (fill vs entry-minute bar off by > 25% / < 0.8): 78 symbols 7 dates 2026-10-09 .. 2026-11-18 | lots with no entry-minute bar (unchecked): 1270
+market-adjusted R filled: 49368 of 49368 | stop column mismatch (no adj): 0 | point-in-time beta fitted: 49082 | prior beta used: 286 | exit after last SPY bar (SPY return cut short): 80
+side: definition vs journal lots disagree for 0 setups; setups trading both sides: ['BEG-ORB-orb15-inplay-stopOR', 'SR-R10F-inplay-momentum-1100', 'SR-R9D-inplay-sectorstrength-1130', 'SR-R9F-inplay-momentum-vote', 'intraday_momentum', 'orb20_a', 'orb20_a-WB3']
+day tags: first SPY bar not 09:30 on 0 sessions; fewer than 20 bars before 09:50 on 0
+setup_session.csv rows 4775 | with market-adjusted R 4775 | rows with any Graveyard-journal lot 1193 | rows all-Graveyard 1193 | single-lot rows 1116 | median lots per row 4.0
+
+== COUNTS by family group
+     family_group  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+              BEG       2            2    48        22              32              34        0
+              CWT      33           30 14473        57             753             967     7341
+          ETFDISP       1            1    19        10              10               9        0
+              GEN     160          149 15644        52            1550            7284     3772
+              IDX       5            5    12         3              12               0        0
+               L3      10            3  2924        54             207             647      246
+               LD       7            7    91        29              65              25        0
+              LIQ       2            2   397        27              29               0      249
+               MF      12            5  2019        58             322             284      779
+               NM      16           13   967        49             238             259       48
+               NS      11            6  1800        57             293             180      682
+               RW      23            9  5752        58             543            1760     1348
+               SR       3            3   115        20              49             115       10
+               ST      12            9   991        56             257             179      416
+              ULT      10           10  1365        28             148             617      153
+ exhaustion_short       2            1   516        36              58               0      110
+        heat_fade       4            2  2063        41             119              67     1282
+intraday_momentum       1            1    89        43              43              13       15
+            orb20       2            1    83        39              47              28       12
+
+== COUNTS by side
+ side  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+ both       7            6   312        59             156             174       37
+ long     162          146 25887        61            2125            6406    10072
+short     147          107 23169        61            2494            5888     6354
+
+== COUNTS by mechanism
+  mech  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+  fail      46           42 17103        58             798            2742     8208
+  flow      44           29  7116        59             853            2355     1723
+   gap      35           25  7717        58             634            2302     1157
+   mom      29           27  2885        61             365             468     1229
+ other      46           42  3404        51             394            1611      447
+revert      87           75  8461        61            1300            2192     3079
+  vwap      29           26  2682        58             431             798      620
+
+== COUNTS by information source
+info_source  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+       flow      72           51 11473        59            1364            3812     2397
+        gap      20           12  6067        55             400             719     1393
+      index      10           10   148        52              99              31       15
+      level      31           23  9754        60             796             744     5793
+     market     155          144 15130        52            1524            6700     3598
+      price      10            5  1549        60             204             205      598
+     volume      18           16  5247        60             388             257     2669
+
+== COUNTS by is_gen
+ is_gen  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+      0     156          110 33724        61            3225            5184    12691
+      1     160          149 15644        52            1550            7284     3772
+
+== COUNTS by is_gen x information source
+ is_gen info_source  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+      0        flow      51           31  8937        59            1130            2606     1990
+      0         gap      20           12  6067        55             400             719     1393
+      0       index       9            9   142        52              96              31       15
+      0       level      31           23  9754        60             796             744     5793
+      0      market      18           17  2032        46             215             623      233
+      0       price      10            5  1549        60             204             205      598
+      0      volume      17           15  5243        60             384             256     2669
+      1        flow      21           20  2536        50             234            1206      407
+      1       index       1            1     6         3               3               0        0
+      1      market     137          127 13098        52            1309            6077     3365
+      1      volume       1            1     4         4               4               1        0
+
+== COUNTS by is_gen x mechanism
+ is_gen   mech  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+      0   fail      26           22 13166        58             545             852     6577
+      0   flow      24            9  4588        59             625            1152     1316
+      0    gap      25           15  6775        58             519            1844      772
+      0    mom      15           13  2030        60             283             191     1030
+      0  other       3            3   217        42              66              90        1
+      0 revert      51           39  5729        61             939             831     2603
+      0   vwap      12            9  1219        54             248             224      392
+      1   fail      20           20  3937        50             253            1890     1631
+      1   flow      20           20  2528        50             228            1203      407
+      1    gap      10           10   942        41             115             458      385
+      1    mom      14           14   855        43              82             277      199
+      1  other      43           39  3187        48             328            1521      446
+      1 revert      36           36  2732        50             361            1361      476
+      1   vwap      17           17  1463        46             183             574      228
+
+== COUNTS by era (0 = before ARENA 12-02, 1 = since)
+ arena_era  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+         0     249          202 36900        40            3016               0    12035
+         1     244          210 12468        21            1759           12468     4428
+
+== COUNTS by day type (09:50 drift)
+day_type3  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+     down     275          232 12940        13            1202            3648     3686
+     flat     285          232 22459        32            2120            3048     6915
+       up     275          232 13969        16            1453            5772     5862
+
+== COUNTS by gap tag
+  gap_tag  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+flat-open     298          246 16128        22            1626            4714     4630
+ gap-down     285          240 19251        21            1655            4453     6582
+   gap-up     287          241 13989        18            1494            3301     5251
+
+== COUNTS by day type 9 (c3score tag)
+            day_type9  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+flat-open / 0950 down     192          164  3647         4             366             471      933
+flat-open / 0950 flat     240          195  8402        12             770            1495     2010
+  flat-open / 0950 up     229          191  4079         6             490            2748     1687
+ gap-down / 0950 down     184          158  4612         4             372            1834     1203
+ gap-down / 0950 flat     228          191 10173        13             890            1219     3570
+   gap-down / 0950 up     229          191  4466         4             393            1400     1809
+   gap-up / 0950 down     239          202  4681         5             464            1343     1550
+   gap-up / 0950 flat     205          167  3884         7             460             334     1335
+     gap-up / 0950 up     249          209  5424         6             570            1624     2366
+
+== COUNTS by side x mechanism
+ side   mech  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+ both    mom       7            6   312        59             156             174       37
+ long   fail      28           26 13218        57             493            2306     6589
+ long   flow       9            9   992        44              95             480      176
+ long    gap      10           10  1533        46             142             553      374
+ long    mom      15           14  2179        52             163             198     1178
+ long  other      32           29  2596        50             246            1143      337
+ long revert      52           45  3476        61             762            1178     1153
+ long   vwap      16           16  1893        55             224             548      265
+short   fail      18           16  3885        56             305             436     1619
+short   flow      35           20  6124        59             758            1875     1547
+short    gap      25           15  6184        58             492            1749      783
+short    mom       7            7   394        29              46              96       14
+short  other      14           13   808        44             148             468      110
+short revert      35           30  4985        61             538            1014     1926
+short   vwap      13           10   789        54             207             250      355
+
+== COUNTS by side x information source
+ side info_source  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+ both       index       1            1    89        43              43              13       15
+ both      market       3            3   115        20              49             115       10
+ both      volume       3            2   108        43              64              46       12
+ long        flow      25           22  2719        57             387             935      659
+ long         gap       3            3  2015        30              60               0      467
+ long       index       9            9    59        22              56              18        0
+ long       level      15           12  6231        60             419             429     3870
+ long      market      95           89 10557        52             881            4762     3026
+ long       price       3            1   161        35              59              54       23
+ long      volume      12           11  4145        54             263             208     2027
+short        flow      47           29  8754        59             977            2877     1738
+short         gap      17            9  4052        55             340             719      926
+short       level      16           11  3523        55             377             315     1923
+short      market      57           52  4458        49             594            1823      562
+short       price       7            4  1388        54             145             151      575
+short      volume       3            3   994        32              61               3      630
+
+== COUNTS by side x day type
+ side day_type3  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+ both      down       7            6    62        13              34              33        8
+ both      flat       7            6   128        30              61              42       13
+ both        up       7            6   122        16              61              99       16
+ long      down     137          127  5931        13             527            1555     2136
+ long      flat     141          126 12571        32             922            1669     4398
+ long        up     143          129  7385        16             676            3182     3538
+short      down     131           99  6947        13             641            2060     1542
+short      flat     137          100  9760        32            1137            1337     2504
+short        up     125           97  6462        16             716            2491     2308
+
+== COUNTS by mechanism x information source
+  mech info_source  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+  fail         gap       4            4  2617        30              87               0      836
+  fail       level       7            6  4239        42             180             324     2889
+  fail      market      28           27  5537        51             344            2294     1840
+  fail      volume       7            6  4710        49             187             124     2643
+  flow        flow      44           29  7116        59             853            2355     1723
+   gap        flow       6            4  3068        56             156            1074      191
+   gap         gap      15            7  3421        55             303             700      557
+   gap      market      11           11  1018        41             123             469      399
+   gap      volume       3            3   210        39              52              59       10
+   mom        flow       5            4   429        35              47               8      267
+   mom       index       1            1    89        43              43              13       15
+   mom       level       3            3  1289        41              80               9      726
+   mom      market      17           17   970        44             131             392      209
+   mom      volume       3            2   108        43              64              46       12
+ other        flow       2            2    30        18              19              15        0
+ other       index       1            1     6         3               3               0        0
+ other       level       1            1   107        30              30              28        1
+ other      market      41           37  3257        48             338            1567      446
+ other      volume       1            1     4         4               4               1        0
+revert        flow      14           12   788        56             269             344      215
+revert       index       8            8    53        21              53              18        0
+revert       level      10            5  2971        59             288             194     1786
+revert      market      41           41  2885        50             405            1404      476
+revert       price      10            5  1549        60             204             205      598
+revert      volume       4            4   215        36              81              27        4
+  vwap        flow       1            1    42        20              20              16        1
+  vwap         gap       1            1    29        10              10              19        0
+  vwap       level      10            8  1148        54             218             189      391
+  vwap      market      17           17  1463        46             183             574      228
+
+== sessions per day-type level: {'flat': 32, 'up': 16, 'down': 13} | gap: {'flat-open': 22, 'gap-down': 21, 'gap-up': 18} | since ARENA: {'up': 9, 'flat': 6, 'down': 6}
+copy groups: 259 | with more than one member: 42 | setups that are copies: 69
+
+== COUNTS by CELL family group x side x mechanism x information source
+     family_group  side   mech info_source  setups  copy_groups  lots  sessions  setup_sessions  lots_arena_era  gy_lots
+              BEG  both    mom      volume       1            1    25        17              17              18        0
+              BEG  long    gap      volume       1            1    23        15              15              16        0
+              CWT  long   fail         gap       2            2  2011        30              57               0      466
+              CWT  long   fail       level       2            2  2911        34              61             320     2355
+              CWT  long   fail      market       2            2   981        34              38             309       16
+              CWT  long   fail      volume       5            4  3746        49             134             124     2013
+              CWT  long    mom       level       3            3  1289        41              80               9      726
+              CWT  long revert      volume       4            4   215        36              81              27        4
+              CWT  long   vwap       level       2            2   499        40              52              19       72
+              CWT short   fail         gap       1            1   602        27              27               0      369
+              CWT short   fail      market       1            1   460        13              13              67      193
+              CWT short   fail      volume       2            2   964        27              53               0      630
+              CWT short    gap         gap       5            4   497        40              96              53      311
+              CWT short revert       price       1            1    12         9               9               5        0
+              CWT short   vwap       level       3            3   286        39              52              34      186
+          ETFDISP  long revert      market       1            1    19        10              10               9        0
+              GEN  long   fail      market      15           15  3172        50             174            1553     1490
+              GEN  long   flow        flow       9            9   992        44              95             480      176
+              GEN  long    gap      market       7            7   661        29              73             343      364
+              GEN  long    mom      market       8            8   518        33              49             189      185
+              GEN  long  other       index       1            1     6         3               3               0        0
+              GEN  long  other      market      28           25  2391        47             186            1064      336
+              GEN  long  other      volume       1            1     4         4               4               1        0
+              GEN  long revert      market      18           18  1346        46             160             725      443
+              GEN  long   vwap      market      13           13  1352        46             152             513      192
+              GEN short   fail      market       5            5   765        38              79             337      141
+              GEN short   flow        flow      11           11  1536        50             133             723      231
+              GEN short    gap      market       3            3   281        35              42             115       21
+              GEN short    mom      market       6            6   337        24              33              88       14
+              GEN short  other        flow       1            1     8         6               6               3        0
+              GEN short  other      market      12           11   778        42             129             453      110
+              GEN short revert      market      18           18  1386        46             201             636       33
+              GEN short   vwap      market       4            4   111        28              31              61       36
+              IDX  long revert       index       5            5    12         3              12               0        0
+               L3 short    gap         gap      10            3  2924        54             207             647      246
+               LD  long    mom        flow       2            2    21         4               8               0        0
+               LD  long revert       index       3            3    41        21              41              18        0
+               LD  long revert      market       2            2    29        12              16               7        0
+              LIQ  long   fail         gap       1            1     4         3               3               0        1
+              LIQ  long   fail       level       1            1   393        26              26               0      248
+               MF short   flow        flow      12            5  2019        58             322             284      779
+               NM  long    gap      volume       1            1   157        29              29              40       10
+               NM  long  other       level       1            1   107        30              30              28        1
+               NM  long revert       price       3            1   161        35              59              54       23
+               NM short   fail      market       4            3   142        17              33              13        0
+               NM short    gap        flow       1            1   151        29              29              65        0
+               NM short    gap      market       1            1    76         8               8              11       14
+               NM short    gap      volume       1            1    30         8               8               3        0
+               NM short  other        flow       1            1    22        13              13              12        0
+               NM short revert      market       2            2   105        15              18              27        0
+               NM short   vwap       level       1            1    16        11              11               6        0
+               NS  long revert       level       4            2   410        52             112              53      134
+               NS short   fail       level       3            2   723        36              68               4      178
+               NS short revert       level       2            1   498        48              57              74      370
+               NS short   vwap       level       2            1   169        31              56              49        0
+               RW short   fail       level       1            1   212        25              25               0      108
+               RW short   flow        flow      12            4  2569        58             303             868      537
+               RW short    gap        flow       3            1  1904        56              80             646      105
+               RW short revert       price       4            2   860        50              78             146      465
+               RW short   vwap         gap       1            1    29        10              10              19        0
+               RW short   vwap       level       2            1   178        37              47              81      133
+               SR  both    mom      market       3            3   115        20              49             115       10
+               ST  long    mom        flow       2            1   351        26              26               0      267
+               ST  long revert        flow       6            4   416        55             158             125      148
+               ST  long   vwap        flow       1            1    42        20              20              16        1
+               ST short    mom        flow       1            1    57        13              13               8        0
+               ST short revert        flow       2            2   125        25              40              30        0
+              ULT  long    gap        flow       1            1   692        25              25             154        0
+              ULT  long  other      market       1            1    88        23              23              50        0
+              ULT  long revert        flow       4            4   205        28              55             160       67
+              ULT short   fail      market       1            1    17         7               7              15        0
+              ULT short    gap        flow       1            1   321        22              22             209       86
+              ULT short revert        flow       2            2    42        13              16              29        0
+ exhaustion_short short revert       price       2            1   516        36              58               0      110
+        heat_fade  long revert       level       2            1   622        34              58               0      334
+        heat_fade short revert       level       2            1  1441        37              61              67      948
+intraday_momentum  both    mom       index       1            1    89        43              43              13       15
+            orb20  both    mom      volume       2            1    83        39              47              28       12
+
+== estimability of static cells: cells 78 | >= 3 copy groups: 28 | >= 5: 14 | >= 10 sessions: 68 | >= 3 copy groups and >= 10 sessions: 27 | >= 5 copy groups and >= 15 sessions: 13 | lots in cells with >= 3 copy groups and >= 10 sessions: 30090 of 49368
+
+== estimability of cells x day type: cells 231 | >= 3 copy groups: 78 | >= 5: 36 | >= 10 sessions: 104 | >= 3 copy groups and >= 10 sessions: 60 | >= 5 copy groups and >= 15 sessions: 17 | lots in cells with >= 3 copy groups and >= 10 sessions: 28728 of 49368
+marginal sidexmech x day type: cells 45 | >= 3 copy groups and >= 10 sessions: 43
+marginal sidexinfo_source x day type: cells 48 | >= 3 copy groups and >= 10 sessions: 30
+marginal family_groupxside x day type: cells 79 | >= 3 copy groups and >= 10 sessions: 37
+marginal mech x day type: cells 21 | >= 3 copy groups and >= 10 sessions: 21
+marginal info_source x day type: cells 21 | >= 3 copy groups and >= 10 sessions: 21
+
+setups by active sessions: >= 5: 255 >= 10: 186 >= 15: 146 >= 20: 113 >= 30: 31
+per-session coverage of market-adjusted R: min 1.0 | sessions below 100%: []
+sessions with SPY return cut short (exit after last SPY bar): [{'date': '2026-10-06', 'n_exit_after_pack': 10}, {'date': '2026-10-07', 'n_exit_after_pack': 6}, {'date': '2026-10-12', 'n_exit_after_pack': 8}, {'date': '2026-11-13', 'n_exit_after_pack': 56}]
