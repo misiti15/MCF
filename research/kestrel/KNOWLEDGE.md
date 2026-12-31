@@ -46,6 +46,15 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   round trip is 0.21R. 37-39% of 09:51 entries fail the live spread gate (30 bp or 25% of the stop); passing entries
   average 10.3 bp (Live journals 9.3 bp). The displayed offer is about one MCF position. (Alpaca SIP quotes sample,
   4,422 name-sessions, 201 sessions, 2025-04..2026-12; kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_COSTS.md F1, F3)
+- 2026-12-30: Noon and the close are cheaper than the open but not free: the 50 names a 12:00 who-moves ranker picks
+  quote 13.9 bp mean / 9.8 median at 12:01 (0.15R at 1R = 0.25 x ATR14) and 10.4 bp at 15:55; other eligible names
+  10.1 / 7.8 bp (paired +3.86 bp, 141 sessions, day t 8.2). Round-trip crossing 12.2 bp. A bar-study cost must be the
+  charge per trade WITH the stop's slip: 0.064R LR8, 0.125R LR8-strict, 0.188R at the quote, 0.310R shadow fills B
+  (no-stop levels 0.043 / 0.091 / 0.17R; real = 4.3x LR8, 2.0x LR8-strict). The 12:01 open print is the mid; a market
+  order is 6.6-7.1 bp worse. 18.6% of the list fails the live spread gate (other names 8.8%). Break-even side accuracy
+  with a 1R stop: 52.9% LR8, 56.2% LR8-strict, 59.5% at the quote, 66% shadow fills B. Displayed quote size changes
+  unit (round lots to shares) inside 2025-26: no depth claim without a unit check. (Alpaca SIP quotes sample, 4,344
+  name-sessions, 181 sessions; kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_COSTS.md §2-3, §6)
 
 ## 3. What works (as far as it goes)
 - Primary 10-06..11-19: only the three gap-down shorts made money (L3-gap-slope-fromopen-FD, RW3-FD, RW5-FD: 530
@@ -147,6 +156,34 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-30: Lead only (post-hoc, one fixed setting): boosted trees on the same nine 09:50 facts find more movers in
   50 names than the logistic: +2.62 points recall@50 on DEV (175 sessions, day t 6.4) and +1.25 on the holdout (141
   sessions, w/o top 2 days +1.04, t 3.4). Who only. KH-21. (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_STATS.md §5)
+- 2026-12-30: At 12:00 a 50-name who-moves list holds 27.6% of the afternoon's 50 movers (12.3 of 45.3 a session; best
+  90-minute move from 12:00, 25 a side, ATR units) against 20.9% for the nine 09:50 facts carried forward: +6.67
+  points recall@50 on the holdout (158,076 name-sessions, 141 sessions, w/o best day +6.36, w/o top 2 +6.19, best-day
+  share 5%, day t 11.2, 9.2-9.8 with carry; DEV +7.01, 175 sessions; +6.06 on 2-year history bars, +7.67 on Live
+  session bars; common stocks only +5.45). Random 4.5%, clock-and-ATR 7.6%, morning range alone 23.8%; 38% in 100
+  names, 52% in 200. 77% of the afternoon list are fresh names (not on the morning list); a morning-list name makes it
+  21.3% of the time vs 3.3%. Bar study. (kestrel/runs/2026-12-30-KH-afternoon-movers/NOTES.md §2, §4)
+- 2026-12-30: ...but the noon list is 'the 09:50 facts + today's range' on names already moving, with no side. Fresh
+  movers: +1.31 points (t 2.02 / 1.95, bar 2.04 missed; +0.19 w/o the 10 best days; DEV +0.52). Against a baseline
+  FITTED the same way (nine 09:50 facts + four range facts) the 21-fact ranker adds −0.20 (DEV) and +0.78 (holdout, t
+  2.5): volume-vs-norm and price-position facts add under 1 point; plain morning range finds 70% of carried movers,
+  same as the ranker. About half the gain is a slow name property: today's noon list beats the 09:50 list on the NEXT
+  session's afternoon movers by +3.10 points (t 6.3; DEV +1.95) = stale ATR14 unit; on the % label +1.13 (median
+  session 0.00). Direction (continue vs reverse the 09:50-12:00 move, 12:01 to close, SPY-hedged, vs 5 matched names):
+  −0.0069 ATR (DEV, 8,742 events) and −0.0027 (holdout, 7,040 events, day t −0.42; 0.05 ATR ruled out). Traded either
+  way −0.18 to −0.19R at the quote (holdout post-hoc, day t −6). KH-05: WHO PROMISING 'carried names only'
+  (measurement), WAY FAIL, TRADE FAIL; 283 configurations. (kestrel/runs/2026-12-30-KH-afternoon-movers/NOTES.md §1-4;
+  SKEPTIC_STATS.md §2, §5)
+- 2026-12-30: Bar capture overstates tradable capture by about a third: of the 12.3 afternoon movers a noon list
+  flags, 9.1 pass the live spread gate and 8.3 remain once down-movers that cannot be market-shorted go (26.0% of
+  flagged movers fail the gate vs 16.2% of other listed names: paired +7.9 points, 139 sessions, w/o top 2 +6.6, day t
+  3.3). ATR-ranked lists favour names whose ATR is small next to their spread. The flags are not late (2.5% already
+  running at noon; 56% of flagged moves start at 13:00 or later), which is why a 12:01 entry with a 1R stop is stopped
+  40% of the time even with the side known (ceiling +1.23R before costs). KH-25, KH-28.
+  (kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_COSTS.md §5-6)
+- 2026-12-30: Lead only (11 sessions): on 4 of 5 holdout FOMC afternoons the noon list found 8-10% of the movers
+  instead of 27.6% (the 6 DEV FOMC sessions were normal). The one place the list visibly stops working; never a
+  switch. KH-26. (kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_STATS.md §4)
 
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
@@ -353,6 +390,16 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
 - 2026-12-30: A long / short gap in an unhedged trade form is the tape until a blind trade of the non-event names is
   shown beside it: "longs lose less" (DEV) reversed on the holdout, and "long prior-down repeats beat a blind long by
   +0.044R (t 2.57)" was beta (hedged and matched −0.0037 ATR, t −0.74). (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_COSTS.md F2)
+- 2026-12-30: A top-K gain over a baseline is only as good as the baseline's fit: the noon ranker beat the unfitted
+  morning range by +3.78 points (t 6.6) and met its pre-registered condition, yet against the same facts fitted like
+  the ranker it was +0.78 / −0.20. Register every baseline fitted the same way as the candidate. And test a same-day
+  who-moves list against a next-session placebo (same list, tomorrow's movers): what survives there is a slow name
+  property (stale unit), not today's information. (kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_STATS.md §2,
+  §5)
+- 2026-12-30: sqrt(2 ln N) as a holdout bar is loose for small N (N = 8 gives 2.04 = family error about 15%;
+  Bonferroni 2.50). A near-miss at such a bar (fresh names, t 2.02) was one session (36% of the sum) and one month;
+  every stricter reading lowered it. Report a near-miss with its w/o-top-10-days value and never as 'a hair'.
+  (kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_STATS.md §1, §6; SKEPTIC_LEAK.md §3)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -422,10 +469,19 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   5.75% base (ratio 1.68; 1,431 rows, 111 names) against 6.36% / 4.24% (1.50) for survivors, and the survivor-free
   Live session tier shows the larger effect (1.80 vs 1.54). Direction and size for other rates are unmeasured
   (KH-20). (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_LEAK.md §4)
+- 2026-12-30: ATR-unit mover lists with funds in fill with index clones on market-shock afternoons: 20% of holdout
+  afternoon movers (27% DEV) are not common stocks and on 8 of 141 sessions half or more are index funds and their
+  leveraged / inverse / volatility twins (2026-06-09: 36 of 42 movers on one 12:55 decision). Day t is safe (one value
+  a session); mover counts are not. The `lev` flag from explorer/2026-12-26-B-tradable-shorts classes.csv is false for
+  names without a class (10-13% of rows, incl. UVIX, FNGU, NVDX): use 'class-known common stocks' for a fund-free cut.
+  Live packs take the universe file dated the session day (build hour not stored; 2026-10-06 uses the next day's file)
+  and 23 of 56 were fetched same-day (later splits unadjusted); 2-year packs hold about 5 inactive names of about
+  4,300. KH-24. (kestrel/runs/2026-12-30-KH-afternoon-movers/SKEPTIC_LEAK.md §1, §4-5)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
-   whose direction comes from a mechanism rather than a guess? (lanes H, M: KM-08, KH-01, KH-05)
+   whose direction comes from a mechanism rather than a guess? (lanes H, M: KM-08, KH-01; KH-05 done 12-30: at 12:00 who = yes on names
+   already moving, side = none; KH-22..KH-28)
 2. Is there any entry-time information in MCF's own lots once the stop/target geometry is removed (move label instead
    of R)? (KM-01 done 12-28: no, size only; KM-02 done 12-30: geometry only, no R; KM-05, KM-12, KM-14, KM-15)
 3. Can a within-setup ranker help any setup without becoming a short-sample filter (report only)? (KM-03)

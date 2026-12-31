@@ -1,0 +1,110 @@
+Educational only — not financial advice
+KH-05 costs skeptic step 1. Bar study (2-year history bars + Live session bars); engine 'KH-04 bar-return event study with costs', 12:01 entry.
+
+================ DEV (175 sessions, 190,012 name-sessions) ================
+reproduce: recall@50 R1200 30.65% R950 23.64% morning range 28.65% | A1 n 175 / 175 s | avg +7.01 | w/o best +6.75 | w/o top2 +6.51 | best-day share 4% | day t +11.47 | carry t +11.89 | per-row +7.01
+
+-- A. cost model check (top-50 rows with an entry and a CLOSE exit) --
+rows 8,750; 1R = 0.25 x ATR14 exactly: max abs diff 0.00e+00; median 1R 93 bp of price, mean 110 bp
+  my re-computation vs the builder, side l: gross R max abs diff 0.00e+00; stopped flag differs on 0 rows; LR8 R mean diff (mine − builder) -0.00002R, max abs 0.0011R; strict mean diff +0.00000R
+  my re-computation vs the builder, side s: gross R max abs diff 0.00e+00; stopped flag differs on 0 rows; LR8 R mean diff (mine − builder) +0.00003R, max abs 0.0019R; strict mean diff +0.00000R
+  mcf.costs.lot_costs reference on 600 sampled trades: max abs diff to my vector formula $0.000000 a share; mean LR8 charge 0.0640R
+  charged, long: LR8 mean 0.0629R (median 0.0508); LR8-strict mean 0.1267R (median 0.1021); stop rate 57.5%; quoted 'no-stop' K5 figure: LR8 0.0392R, strict 0.0881R, at the quote (extrapolated) 0.2009R
+  charged, short: LR8 mean 0.0623R (median 0.0494); LR8-strict mean 0.1259R (median 0.1000); stop rate 55.5%; quoted 'no-stop' K5 figure: LR8 0.0392R, strict 0.0881R, at the quote (extrapolated) 0.2009R
+
+-- B. trade forms, both directions (reproduces analyst C) --
+  dev     T-REV (fade the 09:50-12:00 move)  long + short ok  before costs                               n 7,635 / 175 s | avg +0.004 | w/o best -0.004 | w/o top2 -0.011 | best-day share 206% | day t +0.15 | carry t +0.15 | per-row +0.007
+  dev     T-REV (fade the 09:50-12:00 move)  long + short ok  LR8                                        n 7,635 / 175 s | avg -0.059 | w/o best -0.067 | w/o top2 -0.074 | best-day share n/m | day t -2.04 | carry t -2.10 | per-row -0.055
+  dev     T-REV (fade the 09:50-12:00 move)  long + short ok  LR8-strict                                 n 7,635 / 175 s | avg -0.122 | w/o best -0.131 | w/o top2 -0.138 | best-day share n/m | day t -4.21 | carry t -4.36 | per-row -0.119
+  dev     T-REV (fade the 09:50-12:00 move)  long + short ok  at the quote (11:21 table, as registered)  n 7,635 / 175 s | avg -0.225 | w/o best -0.234 | w/o top2 -0.241 | best-day share n/m | day t -7.76 | carry t -8.08 | per-row -0.223
+  dev     T-CONT (follow it)                 long + short ok  before costs                               n 7,392 / 175 s | avg +0.028 | w/o best +0.016 | w/o top2 +0.004 | best-day share 43% | day t +0.85 | carry t +0.97 | per-row +0.026
+  dev     T-CONT (follow it)                 long + short ok  LR8                                        n 7,392 / 175 s | avg -0.036 | w/o best -0.048 | w/o top2 -0.060 | best-day share n/m | day t -1.10 | carry t -1.26 | per-row -0.038
+  dev     T-CONT (follow it)                 long + short ok  LR8-strict                                 n 7,392 / 175 s | avg -0.101 | w/o best -0.112 | w/o top2 -0.124 | best-day share n/m | day t -3.05 | carry t -3.50 | per-row -0.103
+  dev     T-CONT (follow it)                 long + short ok  at the quote (11:21 table, as registered)  n 7,392 / 175 s | avg -0.206 | w/o best -0.218 | w/o top2 -0.229 | best-day share n/m | day t -6.22 | carry t -7.05 | per-row -0.209
+
+-- C. short side of the top 50 (which shorts are real market shorts) --
+  dev T-REV shorts = morning-UP names: n 4404, ssr12_pct 8.4, ssr_am_pct 8.4, ssr_prev_day_pct 2.7, not_etb_pct 19.7, class_unknown_pct 16.3, real_market_short_pct 74.9, new_ssr_in_the_1200_bar_pct 0.0
+  dev T-CONT shorts = morning-DOWN names: n 4338, ssr12_pct 15.1, ssr_am_pct 15.0, ssr_prev_day_pct 3.5, not_etb_pct 21.9, class_unknown_pct 18.2, real_market_short_pct 68.9, new_ssr_in_the_1200_bar_pct 0.1
+  all eligible names: ssr12 3.1%, not easy to borrow 19.8%; top 50: ssr12 11.7%, not etb 20.8%
+
+-- D. capture honesty: when does a flagged mover's move start, and how much is left at the 12:01 open --
+  list moves: 8,750 (2,891 flagged = in the top 50); decision price of a 12:00 move vs the 11:59 close: median |decpx − c1159| 0.0 bp
+  dev flagged: list_moves 2891; per_session 16.52; move_starts_at_1200_pct 12.18; starts_1205_1255_pct 35.32; starts_1300_or_later_pct 52.51; same_side_as_morning_pct 49.43; at_30min_extreme_on_move_side_pct 22.83; at_session_extreme_on_move_side_pct 14.91; already_under_way_pct (starts 12:00 + morning side + at 30-min extreme) 1.31; pre_run_0950_1159_on_move_side_atr_median -0.01; list_move_atr_median 0.88; left_at_1201_open_atr_median 0.70; left_R_median 2.80; gone_between_decision_and_entry_atr_mean (12:00 starts) 0.04; less_than_1R_left_pct 15.12; clean_flag_pct (not under way, >= 1R left) 83.57
+  dev unflagged: list_moves 5859; per_session 33.48; move_starts_at_1200_pct 9.39; starts_1205_1255_pct 33.67; starts_1300_or_later_pct 56.94; same_side_as_morning_pct 51.03; at_30min_extreme_on_move_side_pct 23.69; at_session_extreme_on_move_side_pct 13.82; already_under_way_pct (starts 12:00 + morning side + at 30-min extreme) 1.84; pre_run_0950_1159_on_move_side_atr_median 0.01; list_move_atr_median 0.81; left_at_1201_open_atr_median 0.74; left_R_median 2.96; gone_between_decision_and_entry_atr_mean (12:00 starts) 0.03; less_than_1R_left_pct 8.18; clean_flag_pct (not under way, >= 1R left) 89.98
+  dev flagged, carried: list_moves 1869; per_session 10.68; move_starts_at_1200_pct 12.15; starts_1205_1255_pct 36.01; starts_1300_or_later_pct 51.85; same_side_as_morning_pct 48.48; at_30min_extreme_on_move_side_pct 22.53; at_session_extreme_on_move_side_pct 15.73; already_under_way_pct (starts 12:00 + morning side + at 30-min extreme) 1.18; pre_run_0950_1159_on_move_side_atr_median -0.06; list_move_atr_median 0.90; left_at_1201_open_atr_median 0.72; left_R_median 2.86; gone_between_decision_and_entry_atr_mean (12:00 starts) 0.05; less_than_1R_left_pct 16.21; clean_flag_pct (not under way, >= 1R left) 82.61
+  dev flagged, fresh: list_moves 1022; per_session 5.84; move_starts_at_1200_pct 12.23; starts_1205_1255_pct 34.05; starts_1300_or_later_pct 53.72; same_side_as_morning_pct 51.17; at_30min_extreme_on_move_side_pct 23.39; at_session_extreme_on_move_side_pct 13.41; already_under_way_pct (starts 12:00 + morning side + at 30-min extreme) 1.57; pre_run_0950_1159_on_move_side_atr_median 0.02; list_move_atr_median 0.83; left_at_1201_open_atr_median 0.67; left_R_median 2.67; gone_between_decision_and_entry_atr_mean (12:00 starts) 0.03; less_than_1R_left_pct 13.11; clean_flag_pct (not under way, >= 1R left) 85.32
+  per session: movers 44.9; flagged 13.6 (30.7%); flagged and not already under way 13.4 (30.2%); flagged, not under way AND >= 1R left at the 12:01 open 12.9 (29.2% of all movers; 30.8% of the movers that are 'clean' themselves)
+  R1200 − R950: all movers n 175 / 175 s | avg +7.01 | w/o best +6.75 | w/o top2 +6.51 | best-day share 4% | day t +11.47 | carry t +11.89 | per-row +7.01
+  R1200 − R950: CLEAN flags only (points of all movers) n 175 / 175 s | avg +6.58 | w/o best +6.32 | w/o top2 +6.07 | best-day share 5% | day t +10.93 | carry t +11.04 | per-row +6.58 | R950 clean hits 10.0, under-way hits 0.1 a session
+  R1200 − morning range: all movers n 175 / 175 s | avg +2.01 | w/o best +1.80 | w/o top2 +1.60 | best-day share 11% | day t +3.45 | carry t +3.23 | per-row +2.01
+  R1200 − morning range: CLEAN flags only (points of all movers) n 175 / 175 s | avg +2.08 | w/o best +1.88 | w/o top2 +1.69 | best-day share 10% | day t +3.68 | carry t +3.55 | per-row +2.08 | morning range clean hits 12.0, under-way hits 0.2 a session
+
+-- E. size of the prize before costs vs cost (top 50; side unknown) --
+  mean |12:01 open -> close| 1.57R (median 1.20R); with the 1R stop: right side +0.989R, wrong side -0.957R, coin flip +0.016R
+  cost LR8 0.063R -> side accuracy needed to break even 52.4% (coin flip + 2.4 points)
+  cost LR8-strict 0.126R -> side accuracy needed to break even 55.7% (coin flip + 5.7 points)
+  cost at the quote (registered table) 0.224R -> side accuracy needed to break even 60.7% (coin flip + 10.7 points)
+  HINDSIGHT (mover AND side known; not a trade result): flagged movers, engine trade on the list side, before costs: n 2,377 / 175 s | avg +1.244 | w/o best +1.223 | w/o top2 +1.207 | best-day share 2% | day t +17.72 | carry t +16.39 | per-row +1.254; stop rate 41.9% | K4 'left to the best price' median 3.06R
+
+================ HOLDOUT (141 sessions, 158,076 name-sessions) ================
+reproduce: recall@50 R1200 27.56% R950 20.89% morning range 23.78% | A1 n 141 / 141 s | avg +6.67 | w/o best +6.36 | w/o top2 +6.19 | best-day share 5% | day t +11.23 | carry t +9.78 | per-row +6.67
+
+-- A. cost model check (top-50 rows with an entry and a CLOSE exit) --
+rows 7,049; 1R = 0.25 x ATR14 exactly: max abs diff 0.00e+00; median 1R 86 bp of price, mean 103 bp
+  my re-computation vs the builder, side l: gross R max abs diff 0.00e+00; stopped flag differs on 0 rows; LR8 R mean diff (mine − builder) -0.00002R, max abs 0.0020R; strict mean diff +0.00000R
+  my re-computation vs the builder, side s: gross R max abs diff 0.00e+00; stopped flag differs on 0 rows; LR8 R mean diff (mine − builder) +0.00002R, max abs 0.0008R; strict mean diff +0.00000R
+  mcf.costs.lot_costs reference on 600 sampled trades: max abs diff to my vector formula $0.000000 a share; mean LR8 charge 0.0618R
+  charged, long: LR8 mean 0.0656R (median 0.0529); LR8-strict mean 0.1279R (median 0.1008); stop rate 54.2%; quoted 'no-stop' K5 figure: LR8 0.0427R, strict 0.0906R, at the quote (extrapolated) 0.2103R
+  charged, short: LR8 mean 0.0640R (median 0.0501); LR8-strict mean 0.1255R (median 0.0981); stop rate 48.9%; quoted 'no-stop' K5 figure: LR8 0.0427R, strict 0.0906R, at the quote (extrapolated) 0.2103R
+
+-- B. trade forms, both directions (POST-HOC on the holdout: cannot pass) --
+  holdout T-REV (fade the 09:50-12:00 move)  long + short ok  before costs                               n 6,340 / 141 s | avg +0.010 | w/o best +0.000 | w/o top2 -0.007 | best-day share 97% | day t +0.33 | carry t +0.33 | per-row +0.012
+  holdout T-REV (fade the 09:50-12:00 move)  long + short ok  LR8                                        n 6,340 / 141 s | avg -0.054 | w/o best -0.064 | w/o top2 -0.071 | best-day share n/m | day t -1.80 | carry t -1.79 | per-row -0.052
+  holdout T-REV (fade the 09:50-12:00 move)  long + short ok  LR8-strict                                 n 6,340 / 141 s | avg -0.115 | w/o best -0.124 | w/o top2 -0.132 | best-day share n/m | day t -3.78 | carry t -3.74 | per-row -0.113
+  holdout T-REV (fade the 09:50-12:00 move)  long + short ok  at the quote (11:21 table, as registered)  n 6,340 / 141 s | avg -0.225 | w/o best -0.235 | w/o top2 -0.243 | best-day share n/m | day t -7.37 | carry t -7.28 | per-row -0.224
+  holdout T-CONT (follow it)                 long + short ok  before costs                               n 6,235 / 141 s | avg +0.001 | w/o best -0.011 | w/o top2 -0.020 | best-day share 1337% | day t +0.03 | carry t +0.03 | per-row -0.007
+  holdout T-CONT (follow it)                 long + short ok  LR8                                        n 6,235 / 141 s | avg -0.063 | w/o best -0.075 | w/o top2 -0.084 | best-day share n/m | day t -1.91 | carry t -1.95 | per-row -0.071
+  holdout T-CONT (follow it)                 long + short ok  LR8-strict                                 n 6,235 / 141 s | avg -0.124 | w/o best -0.136 | w/o top2 -0.145 | best-day share n/m | day t -3.73 | carry t -3.80 | per-row -0.131
+  holdout T-CONT (follow it)                 long + short ok  at the quote (11:21 table, as registered)  n 6,235 / 141 s | avg -0.235 | w/o best -0.246 | w/o top2 -0.255 | best-day share n/m | day t -7.08 | carry t -7.02 | per-row -0.242
+  holdout/2y T-REV (fade the 09:50-12:00 move)  long + short ok  before costs                               n 3,971 / 88 s | avg -0.005 | w/o best -0.016 | w/o top2 -0.028 | best-day share n/m | day t -0.12 | carry t -0.12 | per-row -0.001
+  holdout/2y T-REV (fade the 09:50-12:00 move)  long + short ok  LR8                                        n 3,971 / 88 s | avg -0.069 | w/o best -0.081 | w/o top2 -0.093 | best-day share n/m | day t -1.87 | carry t -1.73 | per-row -0.066
+  holdout/2y T-REV (fade the 09:50-12:00 move)  long + short ok  LR8-strict                                 n 3,971 / 88 s | avg -0.130 | w/o best -0.142 | w/o top2 -0.155 | best-day share n/m | day t -3.50 | carry t -3.23 | per-row -0.127
+  holdout/2y T-REV (fade the 09:50-12:00 move)  long + short ok  at the quote (11:21 table, as registered)  n 3,971 / 88 s | avg -0.239 | w/o best -0.251 | w/o top2 -0.263 | best-day share n/m | day t -6.39 | carry t -5.88 | per-row -0.236
+  holdout/2y T-CONT (follow it)                 long + short ok  before costs                               n 3,903 / 88 s | avg -0.017 | w/o best -0.036 | w/o top2 -0.050 | best-day share n/m | day t -0.40 | carry t -0.44 | per-row -0.024
+  holdout/2y T-CONT (follow it)                 long + short ok  LR8                                        n 3,903 / 88 s | avg -0.082 | w/o best -0.101 | w/o top2 -0.116 | best-day share n/m | day t -1.95 | carry t -2.16 | per-row -0.089
+  holdout/2y T-CONT (follow it)                 long + short ok  LR8-strict                                 n 3,903 / 88 s | avg -0.144 | w/o best -0.163 | w/o top2 -0.178 | best-day share n/m | day t -3.40 | carry t -3.80 | per-row -0.151
+  holdout/2y T-CONT (follow it)                 long + short ok  at the quote (11:21 table, as registered)  n 3,903 / 88 s | avg -0.253 | w/o best -0.272 | w/o top2 -0.286 | best-day share n/m | day t -6.06 | carry t -6.68 | per-row -0.260
+  holdout/live T-REV (fade the 09:50-12:00 move)  long + short ok  before costs                               n 2,369 / 53 s | avg +0.034 | w/o best +0.008 | w/o top2 -0.004 | best-day share 75% | day t +0.66 | carry t +0.77 | per-row +0.034
+  holdout/live T-REV (fade the 09:50-12:00 move)  long + short ok  LR8                                        n 2,369 / 53 s | avg -0.030 | w/o best -0.055 | w/o top2 -0.067 | best-day share n/m | day t -0.57 | carry t -0.66 | per-row -0.029
+  holdout/live T-REV (fade the 09:50-12:00 move)  long + short ok  LR8-strict                                 n 2,369 / 53 s | avg -0.089 | w/o best -0.114 | w/o top2 -0.127 | best-day share n/m | day t -1.71 | carry t -1.93 | per-row -0.088
+  holdout/live T-REV (fade the 09:50-12:00 move)  long + short ok  at the quote (11:21 table, as registered)  n 2,369 / 53 s | avg -0.202 | w/o best -0.228 | w/o top2 -0.242 | best-day share n/m | day t -3.82 | carry t -4.36 | per-row -0.203
+  holdout/live T-CONT (follow it)                 long + short ok  before costs                               n 2,332 / 53 s | avg +0.030 | w/o best +0.009 | w/o top2 -0.012 | best-day share 71% | day t +0.57 | carry t +0.54 | per-row +0.023
+  holdout/live T-CONT (follow it)                 long + short ok  LR8                                        n 2,332 / 53 s | avg -0.032 | w/o best -0.054 | w/o top2 -0.075 | best-day share n/m | day t -0.60 | carry t -0.57 | per-row -0.040
+  holdout/live T-CONT (follow it)                 long + short ok  LR8-strict                                 n 2,332 / 53 s | avg -0.091 | w/o best -0.112 | w/o top2 -0.134 | best-day share n/m | day t -1.69 | carry t -1.59 | per-row -0.099
+  holdout/live T-CONT (follow it)                 long + short ok  at the quote (11:21 table, as registered)  n 2,332 / 53 s | avg -0.204 | w/o best -0.225 | w/o top2 -0.247 | best-day share n/m | day t -3.73 | carry t -3.36 | per-row -0.213
+
+-- C. short side of the top 50 (which shorts are real market shorts) --
+  holdout T-REV shorts = morning-UP names: n 3504, ssr12_pct 6.4, ssr_am_pct 6.4, ssr_prev_day_pct 2.3, not_etb_pct 15.0, class_unknown_pct 10.4, real_market_short_pct 80.0, new_ssr_in_the_1200_bar_pct 0.0
+  holdout T-CONT shorts = morning-DOWN names: n 3536, ssr12_pct 11.4, ssr_am_pct 11.4, ssr_prev_day_pct 2.1, not_etb_pct 14.9, class_unknown_pct 10.7, real_market_short_pct 77.2, new_ssr_in_the_1200_bar_pct 0.0
+  all eligible names: ssr12 3.8%, not easy to borrow 14.9%; top 50: ssr12 8.9%, not etb 15.0%
+
+-- D. capture honesty: when does a flagged mover's move start, and how much is left at the 12:01 open --
+  list moves: 7,050 (2,103 flagged = in the top 50); decision price of a 12:00 move vs the 11:59 close: median |decpx − c1159| 0.0 bp
+  holdout flagged: list_moves 2103; per_session 14.91; move_starts_at_1200_pct 11.55; starts_1205_1255_pct 32.14; starts_1300_or_later_pct 56.30; same_side_as_morning_pct 48.03; at_30min_extreme_on_move_side_pct 24.01; at_session_extreme_on_move_side_pct 13.74; already_under_way_pct (starts 12:00 + morning side + at 30-min extreme) 2.47; pre_run_0950_1159_on_move_side_atr_median -0.06; list_move_atr_median 0.76; left_at_1201_open_atr_median 0.62; left_R_median 2.48; gone_between_decision_and_entry_atr_mean (12:00 starts) 0.04; less_than_1R_left_pct 15.60; clean_flag_pct (not under way, >= 1R left) 81.93
+  holdout unflagged: list_moves 4947; per_session 35.09; move_starts_at_1200_pct 10.21; starts_1205_1255_pct 29.65; starts_1300_or_later_pct 60.14; same_side_as_morning_pct 49.38; at_30min_extreme_on_move_side_pct 24.22; at_session_extreme_on_move_side_pct 13.77; already_under_way_pct (starts 12:00 + morning side + at 30-min extreme) 2.53; pre_run_0950_1159_on_move_side_atr_median -0.00; list_move_atr_median 0.72; left_at_1201_open_atr_median 0.66; left_R_median 2.63; gone_between_decision_and_entry_atr_mean (12:00 starts) 0.03; less_than_1R_left_pct 8.63; clean_flag_pct (not under way, >= 1R left) 88.86
+  holdout flagged, carried: list_moves 1276; per_session 9.05; move_starts_at_1200_pct 11.05; starts_1205_1255_pct 32.68; starts_1300_or_later_pct 56.27; same_side_as_morning_pct 48.28; at_30min_extreme_on_move_side_pct 23.04; at_session_extreme_on_move_side_pct 13.95; already_under_way_pct (starts 12:00 + morning side + at 30-min extreme) 2.66; pre_run_0950_1159_on_move_side_atr_median -0.10; list_move_atr_median 0.80; left_at_1201_open_atr_median 0.63; left_R_median 2.52; gone_between_decision_and_entry_atr_mean (12:00 starts) 0.04; less_than_1R_left_pct 16.77; clean_flag_pct (not under way, >= 1R left) 80.56
+  holdout flagged, fresh: list_moves 827; per_session 5.87; move_starts_at_1200_pct 12.33; starts_1205_1255_pct 31.32; starts_1300_or_later_pct 56.35; same_side_as_morning_pct 47.64; at_30min_extreme_on_move_side_pct 25.51; at_session_extreme_on_move_side_pct 13.42; already_under_way_pct (starts 12:00 + morning side + at 30-min extreme) 2.18; pre_run_0950_1159_on_move_side_atr_median -0.03; list_move_atr_median 0.72; left_at_1201_open_atr_median 0.60; left_R_median 2.41; gone_between_decision_and_entry_atr_mean (12:00 starts) 0.04; less_than_1R_left_pct 13.78; clean_flag_pct (not under way, >= 1R left) 84.04
+  per session: movers 45.3; flagged 12.3 (27.6%); flagged and not already under way 12.0 (26.7%); flagged, not under way AND >= 1R left at the 12:01 open 11.5 (25.6% of all movers; 27.4% of the movers that are 'clean' themselves)
+  R1200 − R950: all movers n 141 / 141 s | avg +6.67 | w/o best +6.36 | w/o top2 +6.19 | best-day share 5% | day t +11.23 | carry t +9.78 | per-row +6.67
+  R1200 − R950: CLEAN flags only (points of all movers) n 141 / 141 s | avg +6.01 | w/o best +5.69 | w/o top2 +5.53 | best-day share 6% | day t +10.08 | carry t +8.93 | per-row +6.01 | R950 clean hits 8.8, under-way hits 0.2 a session
+  R1200 − morning range: all movers n 141 / 141 s | avg +3.78 | w/o best +3.66 | w/o top2 +3.55 | best-day share 4% | day t +6.64 | carry t +7.59 | per-row +3.78
+  R1200 − morning range: CLEAN flags only (points of all movers) n 141 / 141 s | avg +3.31 | w/o best +3.20 | w/o top2 +3.09 | best-day share 4% | day t +6.08 | carry t +6.29 | per-row +3.31 | morning range clean hits 10.0, under-way hits 0.3 a session
+
+-- E. size of the prize before costs vs cost (top 50; side unknown) --
+  mean |12:01 open -> close| 1.38R (median 1.07R); with the 1R stop: right side +0.946R, wrong side -0.926R, coin flip +0.010R
+  cost LR8 0.065R -> side accuracy needed to break even 52.9% (coin flip + 2.9 points)
+  cost LR8-strict 0.127R -> side accuracy needed to break even 56.2% (coin flip + 6.2 points)
+  cost at the quote (registered table) 0.232R -> side accuracy needed to break even 61.9% (coin flip + 11.9 points)
+  HINDSIGHT (mover AND side known; not a trade result): flagged movers, engine trade on the list side, before costs: n 1,737 / 141 s | avg +1.226 | w/o best +1.207 | w/o top2 +1.191 | best-day share 2% | day t +18.04 | carry t +18.52 | per-row +1.220; stop rate 39.8% | K4 'left to the best price' median 2.66R
+
+post-hoc looks in this script (holdout rows / cuts): 20; reproductions / checks: 6
