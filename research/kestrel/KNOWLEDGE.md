@@ -267,6 +267,14 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   best-day share 40%, w/o top 2 days +1.01%; without the top 5 days −0.18%), and with the prior day's return in the
   baseline +0.99% (t 1.21). Needs new sessions and a timely feed (KQ-24, KQ-25, KQ-27).
   (kestrel/runs/2026-12-30-KQ-dealer-gamma/INTEGRATION.md §2, §8; SKEPTIC_2.md)
+- 2026-12-31: Change-point detectors do not date a setup's decay meaningfully earlier than a rolling average
+  (KQ-07, FAIL). Live, LR8, redraws of the 40 pre-ARENA sessions of 42 surviving setups, a planted −0.40R step,
+  false alarms matched at 10% per 30 active sessions: the registered pair read −0.44 active sessions (−0.68 to
+  −0.22; Page-Hinkley slower than a rolling-10 mean; −0.61 at −0.60R) against a bar of 2.0 faster; BOCPD is 1 to 3
+  sessions slower than a rolling mean against the setup's own early level. Real record 12-07..12-23 (after ARENA
+  12-02): the two primaries rang 0 and 1 times, 8 needed: untested, about 110 more sessions (KQ-28). 27
+  configurations (20 + 7 post hoc). An acting per-setup alarm would be a rule 26 early-kill, ask first.
+  (kestrel/runs/2026-12-31-KQ-changepoint-decay/NOTES.md)
 
 ## 6. Prediction and models (lane M)
 - Hunch v2 CMB2 met its thin ship bar: 52.10% vs 51.60% always-down on 20 untouched sessions (+0.50 pp, day t 1.24);
@@ -476,6 +484,22 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   October). Register the mirror as a gated control, and show a strong single mark's value at the list length used
   (own earnings: +7.8 points vs controls, +0.00 at 50 names).
   (kestrel/runs/2026-12-31-KH-down-moves-up-days/SKEPTIC_STATS.md §2.1, §2.4)
+- 2026-12-31: How fast ANY sequential rule can flag a drop in one setup's record (Live, LR8, 20 configurations,
+  redrawn pre-ARENA sessions; sd of session mean R 0.62): a sudden −0.40R step takes a median 12-14 active sessions
+  (38-44% caught within 10, 65-74% within 20); −0.20R / −0.10R / −0.05R are caught within 20 sessions in 10-33% /
+  4-18% / 3-13% of worlds. Minimum detectable single-setup drop 0.39R at 20 sessions, 0.32R at 30, 0.26R at 45;
+  −0.10R needs about 302 sessions. Record length, not the detector. (kestrel/runs/2026-12-31-KQ-changepoint-decay/INTEGRATION.md §1, §5)
+- 2026-12-31 (post hoc, KQ-07 skeptics): a rolling mean of raw R is a LEVEL rule, not a change rule. It matched the
+  detectors only in worlds where every setup sat at a known +0.10R; on real levels (mean −0.107R, 1 of 42 that high)
+  its threshold fires on 57% of unchanged setups per 30 sessions instead of 10%, and "rolling-10 mean <= 0" fires on
+  89% of unchanged redraws. Like for like (rolling mean against the setup's own early level) CUSUM / Page-Hinkley
+  lead by 0.5 to 1.2 sessions. When comparing sequential rules, match the false-alarm rate realised inside the timed
+  window, not only the nominal one (5.3-8.8% for a nominal 10% halved the lead), and count first-monitored-session
+  alarms apart (14 of 34). (kestrel/runs/2026-12-31-KQ-changepoint-decay/SKEPTIC_1.md; SKEPTIC_2.md; INTEGRATION.md §3)
+- 2026-12-31 (post hoc, KQ-07 skeptic 1): a panel of setups with 16+ active sessions is survivors: arena series cut
+  earlier and later found in the Graveyard averaged −0.247R over their first 10 active sessions vs −0.069R for those
+  kept (KQ-30). Sequential thresholds also assume near-independent sessions (Live lag-1 −0.05): a synthetic +0.3
+  doubles every family's false-alarm rate to 20-27% (KQ-31). (kestrel/runs/2026-12-31-KQ-changepoint-decay/SKEPTIC_1.md; SKEPTIC_2.md)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -573,6 +597,12 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   products (11% of rows, 30% of a %-ranked mover list; median absolute beta 4.0), so `lev_inv` misses them. Also: the
   borrow flag is one snapshot (24 of 1,159 names flipped in 5 days) and the restriction flag a bar proxy.
   (kestrel/runs/2026-12-31-KH-down-moves-up-days/SKEPTIC_LEAK.md §4-6; SKEPTIC_COSTS.md §6-7)
+- 2026-12-31: Setup x session Live panel through 12-30 (48,897 lots counted once, 314 setups, 60 sessions; arena
+  32,546 lots, Graveyard 16,351 kept separate; idle sessions in their own file, not zero-R rows; rule-change dates
+  from the trading-branch ledger): `data/setup_day.csv` + `code/kq07_load.py` (`load_setup_day`, `eligible`,
+  hash-checked); exact match to the KQ-02 and decay_1222 panels. LR8 re-costing shows no step in per-lot cost at
+  11-12 or 12-02 within setup and exit type (stop-exit 0.061R vs 0.057R; arena 0.035R vs 0.033R per lot).
+  (kestrel/runs/2026-12-31-KQ-changepoint-decay/BUILD.md; SKEPTIC_1.md §8)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup
