@@ -1,0 +1,64 @@
+Educational only — not financial advice
+KH-09 lane C (TRADE), block = holdout: 141 sessions 2026-06-01..2026-12-23
+Bar study (2-year history bars + Live session bars + Alpaca option bars); engine: KH-09 option-bar straddle event study with the options_1206 cost model (12-04 spread snapshot = assumption). Prior: options as an MCF overlay 0 of 206 cells. MCF trades stock: a measurement, never a setup.
+
+trade controls rebuilt: 733 pairs; builder file 733; pairs not in both = 0
+MDE (2.49 x sd / sqrt(sessions)): control straddles sd 28.8 over 109 sessions -> 6.9 points of premium; with the C1 rows' own sd 36.7 over 115 -> 8.5
+
+All values in % of entry premium (differences in points). mean = mean of per-session means.
+                                                                             row       kind    n  sessions   mean  wo_best_day  wo_top2_days  best_day_share  day_t  carry_t  worst_day  green_days  pooled_mean  pooled_median  win_share
+            C1 long straddle, L50 x lists A-C, 09:51+ -> close, after cost model registered  287       115 -14.52       -16.07        -17.37             NaN  -4.24    -4.70     -92.15        0.19       -16.04         -19.87       0.22
+   C5 selection edge: C1 - matched unflagged controls (sessions with >= 3 names) registered  155        39  -5.01        -6.83         -7.95             NaN  -1.25    -1.97     -95.51        0.41        -4.39          -4.69       0.39
+C5-all the same, every session with >= 1 name (other reading of the 3-name rule)   post-hoc  251       109  -3.14        -4.74         -5.44             NaN  -0.85    -0.86    -185.18        0.39        -4.60          -5.67       0.38
+                             C2 flagged, all names with a spread row (lists A-D) registered 1156       141 -44.04       -44.83        -45.15             NaN -23.45   -20.44    -106.21        0.01       -45.03         -38.53       0.11
+                                                 C3 exit 11:20-11:29 (L50 x A-C) registered  286       115  -8.78       -10.57        -11.13             NaN  -3.59    -3.57     -41.52        0.19       -10.26         -14.19       0.19
+                                             C4 same-day expiry only (L50 x A-C) registered   89        44 -21.26       -25.53        -29.28             NaN  -2.20    -2.49     -92.51        0.30       -23.77         -46.93       0.29
+                       C6 mirror: SELL the C1 straddle, costs against the seller registered  287       115  -4.08        -4.89         -5.68             NaN  -1.04    -1.15    -217.04        0.50        -2.23           0.47       0.51
+                                  C7 C1 on the tight cost line (comparison only) registered  287       115  -8.38       -10.03        -11.42             NaN  -2.34    -2.59     -90.61        0.25       -10.01         -13.34       0.26
+                                                                 C1 before costs      level  287       115  -5.22        -6.93         -8.36             NaN  -1.43    -1.58     -90.11        0.28        -6.90         -10.01       0.30
+                                      C1 cost charged, % of premium (cost model)      level  287       115   9.30         9.14          9.00            0.03  26.28    29.50       1.36        1.00         9.14           8.76       1.00
+                            matched control straddles (unique), after cost model      level  562       109  -9.98       -11.40        -12.26             NaN  -3.61    -3.66     -86.67        0.20        -9.54         -13.14       0.22
+                                         matched control straddles, before costs      level  562       109  -1.30        -2.81         -3.74             NaN  -0.45    -0.44     -84.59        0.34        -0.88          -4.81       0.35
+                                                matched control straddles, tight      level  562       109  -4.25        -5.73         -6.64             NaN  -1.49    -1.49     -85.30        0.27        -3.83          -8.06       0.30
+                               matched control straddles, SOLD, after cost model      level  562       109  -7.38        -8.21         -8.94             NaN  -2.41    -2.34    -179.79        0.30        -7.78          -3.15       0.42
+                                   all unflagged A-C straddles, after cost model      level 6431       141  -8.57        -9.47        -10.03             NaN  -4.58    -4.17     -47.81        0.20        -8.33         -13.79       0.26
+                                         C5 flagged side (trades with a control)      level  251       109 -13.35       -14.68        -15.61             NaN  -4.08    -4.45     -92.51        0.23       -14.34         -18.52       0.22
+                                 C5 control side (mean of each trade's controls)      level  251       109 -10.21       -11.52        -12.32             NaN  -3.79    -3.95     -86.67        0.21        -9.74         -12.05       0.18
+                                                    C5 before costs (>= 3 names)      level  155        39  -4.46        -6.48         -7.58             NaN  -1.02    -1.59    -103.86        0.44        -3.86          -4.24       0.39
+                                                             C5-all before costs      level  251       109  -2.67        -4.45         -5.29             NaN  -0.68    -0.67    -195.83        0.42        -4.18          -5.06       0.40
+                                                                 C2 before costs      level 1156       141  -2.46        -3.24         -3.60             NaN  -1.72    -1.59     -58.01        0.37        -2.74          -8.35       0.35
+                                                                        C2 tight      level 1156       141 -16.40       -17.18        -17.50             NaN -11.38   -10.26     -74.15        0.13       -16.92         -19.02       0.22
+                                                                 C3 before costs      level  286       115   0.78        -1.18         -1.82            2.51   0.30     0.30     -34.83        0.34        -0.85          -5.46       0.34
+                                                                        C3 tight      level  286       115  -2.47        -4.37         -4.98             NaN  -0.97    -0.96     -36.61        0.28        -4.05          -8.11       0.26
+                         matched control straddles, 11:30 exit, after cost model      level  558       109 -10.20       -10.80        -11.37             NaN  -7.23    -8.74     -45.43        0.10        -8.45         -11.36       0.16
+                                                                 C4 before costs      level   89        44 -11.95       -16.65        -20.73             NaN  -1.16    -1.30     -90.11        0.30       -14.79         -39.50       0.29
+                    matched control straddles, same-day expiry, after cost model      level  146        35 -10.55       -15.08        -17.99             NaN  -1.18    -1.12     -86.67        0.31        -9.47         -32.08       0.36
+                                                     C6 mirror on the tight line      level  287       115   2.06         1.29          0.54            0.38   0.55     0.61    -198.91        0.66         3.80           6.59       0.65
+                                                                      C1 tier 2y      level  184        70 -13.01       -15.09        -16.55             NaN  -3.40    -3.90     -72.34        0.19       -14.80         -19.04       0.22
+                                                         C5 tier 2y (>= 3 names)      level  111        28  -5.25        -7.82         -9.05             NaN  -1.04    -1.62     -95.51        0.39        -4.73          -4.32       0.39
+                                                                  C5-all tier 2y      level  164        66   2.08        -0.51         -1.60            1.24   0.47     0.54     -95.51        0.42        -2.09          -3.91       0.40
+                                                                    C1 tier live      level  103        45 -16.86       -20.94        -22.80             NaN  -2.60    -2.86     -92.15        0.20       -18.25         -20.20       0.22
+                                                       C5 tier live (>= 3 names)      level   44        11  -4.42        -8.32        -10.61             NaN  -0.69    -1.58     -48.64        0.45        -3.55          -7.45       0.39
+                                                                C5-all tier live      level   87        43 -11.15       -12.80        -14.35             NaN  -1.78    -1.85    -185.18        0.33        -9.34          -8.41       0.33
+  note [C5 selection edge: C1 - matche]: sessions left out for < 3 names: 70; C1 trades without a control: 36 of 287
+  note [C5-all the same, every session]: labelled before any return was read; cannot carry T3
+  note [C6 mirror: SELL the C1 straddl]: worst name META 2026-09-21 -338% of premium; worst day -217%; undefined risk, never proposed
+
+K1 coverage funnel (counts):
+                                         step  names  median_a_session  sessions_with_any  catalogue_movers  movers_a_session
+                                          L50   7050             50.00                141              1533             10.87
+                               weekly-capable   3073             23.00                141               648              4.60
+                         valid 09:50 straddle   1059              7.00                141               245              1.74
+                            valid + lists A-C    274              2.00                110                54              0.38
+                    valid + A-C + entry print    262              1.00                109                52              0.37
+                           valid + A-C + exit    262              1.00                109                52              0.37
+C1 as traded: A-C + exit (valid not required)    287              2.00                115                56              0.40
+      all catalogue movers in E950 (any rank)   6544               NaN                141              6544             46.41
+                       movers: weekly-capable   2962               NaN                141              2962             21.01
+                       movers: valid straddle    712               NaN                141               712              5.05
+                          movers: valid + A-C    242               NaN                114               242              1.72
+                           movers: A-C + exit    274               NaN                119               274              1.94
+C1 exits by kind: {'print': 266, 'parity_put': 12, 'parity_call': 9}; A-C flagged candidates 319, entry print 288, exit 287
+
+configurations in this script: registered 8 (C1, C5, C2, C3, C4, C6, C7, K1), post-hoc 1 (C5-all); rows of kind 'level' are the same cells on another cost line / the control side / by tier, not new configurations
+t bar on this block: 2.5.  C1 mean -14.52% day t -4.24 carry t -4.70;  C5 -5.01 pts day t -1.25 carry t -1.97
