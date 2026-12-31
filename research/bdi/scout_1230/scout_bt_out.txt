@@ -1,0 +1,32 @@
+SCOUT-1230 | E2 2-year screen (lab frames + context + daily bars + gates), production + TOD costs | configs 4 (bar 1.499) | geometry t1s1 | locked block not read
+   frame rows 17346408, sessions 464 (2024-10-02 .. 2026-12-03); fromOpen abs median 0.843 (percent units expected)
+   stress sessions S1 24 of 464; sessions with any S2 bar 93
+== STRESSCONT1|S1|long: n 814 sessions 24 avg +0.073 day-t -0.54 w/o best day +0.001 w/o top2 -0.049 best-day share 98% total +59.0R
+   TRAIN n 334 avg +0.281 | VALID n 189 avg -0.159 | LATE n 291 avg -0.016
+   day type: down n 207 (7 d) avg -0.027 | flat n 70 (2 d) avg -0.177 | up n 537 (15 d) avg +0.144
+   control A (same rule, large caps, NON-stress): n 13898 sessions 440 avg -0.084
+   control B (same rule + stress, smaller names (rank 601-1000)): n 2198 sessions 24 avg +0.037
+   random entry 09:50..15:00 same symbol-days, same side (200): mean +0.047 p90 +0.085 -> pct 78%
+   PASS STRESSCONT1|S1|long: False
+== STRESSCONT1|S1|short: n 650 sessions 24 avg -0.063 day-t -2.69 w/o best day -0.157 w/o top2 -0.234 best-day share nan% total -41.3R
+   TRAIN n 183 avg -0.092 | VALID n 190 avg -0.237 | LATE n 277 avg +0.074
+   day type: down n 174 (7 d) avg +0.232 | flat n 62 (2 d) avg -0.245 | up n 414 (15 d) avg -0.160
+   control A (same rule, large caps, NON-stress): n 13595 sessions 437 avg -0.072
+   control B (same rule + stress, smaller names (rank 601-1000)): n 1717 sessions 24 avg -0.129
+   random entry 09:50..15:00 same symbol-days, same side (200): mean -0.034 p90 +0.001 -> pct 18%
+   PASS STRESSCONT1|S1|short: False
+== STRESSCONT1|S2|long: n 1085 sessions 85 avg -0.158 day-t -3.28 w/o best day -0.177 w/o top2 -0.191 best-day share nan% total -171.0R
+   TRAIN n 552 avg -0.197 | VALID n 373 avg -0.075 | LATE n 160 avg -0.216
+   day type: down n 787 (63 d) avg -0.164 | flat n 226 (15 d) avg -0.098 | up n 72 (7 d) avg -0.277
+   control A (same rule, large caps, NON-stress): n 14235 sessions 461 avg -0.074
+   control B (same rule + stress, smaller names (rank 601-1000)): n 2929 sessions 91 avg -0.205
+   random entry 09:50..15:00 same symbol-days, same side (200): mean -0.021 p90 +0.012 -> pct 0%
+   PASS STRESSCONT1|S2|long: False
+== STRESSCONT1|S2|short: n 1142 sessions 69 avg -0.081 day-t -3.76 w/o best day -0.133 w/o top2 -0.191 best-day share nan% total -92.6R
+   TRAIN n 595 avg -0.117 | VALID n 394 avg -0.166 | LATE n 153 avg +0.277
+   day type: down n 856 (52 d) avg +0.048 | flat n 208 (12 d) avg -0.393 | up n 78 (5 d) avg -0.664
+   control A (same rule, large caps, NON-stress): n 13544 sessions 459 avg -0.071
+   control B (same rule + stress, smaller names (rank 601-1000)): n 2699 sessions 82 avg -0.147
+   random entry 09:50..15:00 same symbol-days, same side (200): mean +0.143 p90 +0.174 -> pct 0%
+   PASS STRESSCONT1|S2|short: False
+Educational only - not financial advice.
