@@ -246,3 +246,92 @@ counts vs v2, cost-basis differences, missing shares, cell and coverage COUNTS o
 `research/kestrel/model/`: `PLAN_V3.md`, `v3_build_dataset.py`, `v3_train.py`, `v3_results.json`,
 `V3_RESULTS.md` (v3_* / V3_* only). Run folder: this file, BUILD_CHECKS.md, analyst and skeptic files, NOTES.md.
 Data, bars and the dataset stay in scratch (`…/scratchpad/km03/`), never in git.
+
+---
+
+## Addendum A (pre-scoring review), 2026-12-31
+
+Written by the pre-registration skeptic BEFORE any dataset, fit or outcome number of this run existed (the scratch
+folder held no data; no journal and no bar was read for this review). The original text above is unchanged.
+Evidence: `prereg_null_sim.py` in this folder: **synthetic data only** (made-up outcomes; the only real inputs are
+published counts: 36 OOS sessions, 34,656 OOS lots, 306 setups, ten largest setups about 20% of lots). Where this
+addendum and the text above disagree, the addendum rules. Nothing here can upgrade a verdict.
+
+### A0. What the review confirmed (no change)
+- With a score that is independent of the outcome, P-RHO and P-GAP have mean zero (synthetic, 120 runs of 36
+  sessions each): mean ρ_d −0.0005, mean G_d +0.0001R. Heavy score ties, outcomes clustered inside a cell, and
+  flatter or more skewed setup sizes do not move the mean. Cells of 5-6 lots do not bias either metric; the
+  mid-rank and "constant score → 0" rules are safe.
+- The day t behaves: under the null a day t ≥ 2.0 came up in 1-5% of runs (nominal one-sided 2.7%).
+- **Null sd of the 36-session mean (synthetic, sd of R 1.10, about 790 covered lots a session in about 58 cells):
+  ρ_d 0.0055-0.0068; G_d 0.014-0.016R.** Minimum detectable effect (formula of section 7): **ρ_d about 0.016-0.020;
+  G_d about 0.040-0.045R**, scaling with the real sd of R and rising to 0.025 / 0.058R if only about 425 lots a
+  session are covered. The run's own MDE (B0 on the real cells) replaces these.
+- The +0.05R bar cannot be met by chance (null share of runs with mean G_d ≥ +0.05R: 0-1.7%), but it sits at about
+  the MDE: with a true gap of exactly +0.05R leg 3 holds less than half the time. A leg-3 miss with legs 1-2
+  holding is therefore read as "PROMISING, R not shown at this sample size", as section 7 already says.
+- Setup means and z-score statistics use training rows only as written; scoring uses no estimated mean. Twins never
+  share a cell and the session stays the error unit. No text reads as a live per-setup filter.
+
+### A1. DEFECT (material): outcome-dependent cell membership (the −2R latch) biases both metrics for any score that follows entry order
+The −2R per-setup daily stop works on CLOSED R: a setup stops entering once its closed R of the day is ≤ −2
+(every account from 2026-12-02; some accounts before). So which lots EXIST in a (setup, session) cell depends on
+the outcomes of the cell's earlier lots, and a cell reaches 5 lots only if its early lots did not lose 2R. Inside
+surviving cells the early lots are therefore better than the late ones **by selection alone**, although a lot's
+expected R at the moment of entry is the same at every position (nothing is forecastable; the pooled relation of R
+with position is flat, the within-cell relation is not). The −20R account halt and SHOCK-V act the same way.
+
+Synthetic check (independent, identically distributed outcomes; no information in any score):
+| score | mean ρ_d | mean G_d | share of runs with day t ≥ 2.0 |
+|---|---|---|---|
+| pure noise, with latch | +0.0002 | +0.002R | 2.5% |
+| entry order (later = higher), −2R latch | −0.138 | −0.265R | 0% |
+| noise − 0.5 z(order) (earlier = higher), −2R latch | **+0.062** | **+0.127R** | **100%** |
+| the same, milder latch (−4R) | +0.025 | +0.049R | 94% |
+| entry order, no latch | −0.0002 | −0.001R | 3.3% |
+The synthetic latch binds more often than the real one may (unknown before the data are read), so the size is an
+upper illustration; the sign and the mechanism are exact. A fitted score that leans on `mins_from_open`,
+`setup_lots_today_before`, `day_lots_before` or `sym_lots_today_before` (all rise through a cell) would collect
+this as "rank skill". W3 carries only `mins_from_open`, so leg 2 does not cancel it, and the N1 / N2 / B0 nulls
+cannot see it (a noise score is unbiased). It would also be larger from ARENA than before it.
+
+**Fix (pre-registered now, before scoring):**
+1. **Entry order** o = the lot's rank by `entry_time` inside its cell (mid-ranks for equal times).
+2. **Order-neutral P-RHO (ρ°):** in each eligible cell, the partial rank correlation of the score with `r` given o:
+   rank the score, `r` and o in the cell (mid-ranks), take the least-squares line on rank(o) out of rank(score) and
+   out of rank(`r`), correlate the two residuals (0 when either residual is constant). Session value and day t
+   exactly as P-RHO. Synthetic: the +0.062 artefact becomes +0.004 (0.4 null sd); null sd about 10% larger.
+3. **Order-neutral P-GAP (G°):** as P-GAP, but the top k lots are taken by the residual of rank(score) on rank(o)
+   (same k, same tie rule). Synthetic: +0.127R becomes +0.017R (0.8 null sd): most, not all, of the artefact is
+   removed, so G° is a necessary condition only.
+4. **Verdict rule (can only downgrade):** every place sections 7-8 use ρ_d for leg 1 and leg 2, the order-neutral ρ°
+   must ALSO hold (leg 1: mean ρ° > 0 with day t ≥ 2.0; leg 2: paired ρ° difference M − W3 > 0 with paired day
+   t ≥ 2.0), and leg 3 needs mean G° > 0 as well. If leg 1 holds on ρ_d but not on ρ°, the verdict is
+   **"FAIL (entry-order / latch selection)"**: the rank skill is not separable from which lots a latched setup was
+   allowed to take. Holm stays on the two raw P-RHO p values; the ρ° conditions are extra hurdles, not extra tries.
+5. **New no-fit baseline B1** `s_early` = −o (earlier = higher), scored on P-RHO, P-GAP and both ARENA halves, shown
+   beside W1-W7 with the same robust columns. It measures the selection effect in the real cells and earns no
+   verdict. **Configuration count: 11** (7 fits + 2 nulls + B0 + B1).
+6. **Reported with it (decides nothing):** the within-cell rank correlation of each score with o; P-RHO for W1 / W2 /
+   W3 on cells whose setup did NOT reach −2R closed that session vs cells that did (cumulative closed `r` by
+   `exit_time`; labelled as conditioning on the outcome, descriptive only).
+7. Wording: an entry-order effect inside cells is **never** described as "earlier lots are better" or as a reason
+   to cap, skip or stop a setup's later lots (rule 26: daily trade caps, live per-setup filters). It is a selection
+   effect of the latch, not a forecast.
+
+### A2. Smaller fixes (ambiguity removed; none changes a bar)
+- **Tie order for P-GAP** (section 7 says "a fixed random order"): the key is `default_rng(6000).random(N)` assigned
+  to the OOS lots sorted by `lot_id` ascending, drawn once and reused by every score, null and baseline.
+- **Top / rest group table:** k / n is 20-33% depending on cell size, so the pooled "top avg R" and "rest avg R" mix
+  setups in different proportions; their difference is NOT the within-setup gap. The table is labelled
+  "descriptive, setup mix differs"; only G_d (and G°) is the within-setup statement.
+- **"Sum of gap × top lots" in the per-setup reading** is labelled "spread inside cells, not R available"; it is
+  never added up into an R-gained or R-saved figure (raw what-if sums are not a result, rule 26).
+- **Setup share condition of PASS** ("more than half of the setups … gap > 0"): twin copies and Workbench variants
+  count as separate setups and move together. The share must also be above one half with twins collapsed (section 9
+  check 4 data) and above the largest of the 20 B0 shares; otherwise the condition fails.
+- **S4 fifths:** fifth = floor(5 × (rank − 0.5) / n_c) with the P-GAP tie key; cells of 5-9 lots give one or two
+  lots a fifth, stated beside the line.
+- **Power note (no change):** the training target is demeaned by setup, not by (setup, session), so the fit may
+  spend splits on session-level columns that are nearly constant inside a cell. That lowers power, it does not bias
+  the metrics. No session-demeaned target is added (it would be a new configuration).
