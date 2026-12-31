@@ -233,3 +233,126 @@ is allowed only if labelled "post hoc, not pre-registered", counted, and it move
 - **Sources:** SOURCES.md (S1 zero prior mean; S2 forward calibration and the structural-break warning; S3 side is
   not a random effect; S5 REML over DerSimonian-Laird; S6 modified Hartung-Knapp; S7 boundary rule). 5 of the 7 were
   search-confirmed only, so every formula is re-derived in code, not copied.
+
+---
+
+## Addendum A (design review, before scoring) — 2026-12-31
+
+Written by the design reviewer after reading PREREG.md, BUILD.md and SOURCES.md and BEFORE any real group outcome was
+computed (configurations scored so far = 0). Findings and evidence: `PREREG_REVIEW.md`. The registered text above is
+unchanged. This addendum only TIGHTENS or CLARIFIES; where it differs from the text above, **this addendum is the
+binding version**. Numbers quoted here come from a simulation on SHUFFLED data only (labels permuted within side and
+every session's sign flipped, so every true mean is 0; effects then planted): `code/review_null_sim.py`,
+`data/review_null_sim.txt` (400 worlds for test (c), 1,000 for the bar).
+
+### A1. Binding changes to bars (tightenings)
+1. **(b) condition 1 — the bar is a t point, not a normal point.** Binding: |Day t| >= the two-sided t point on
+   (FIT active sessions − 1) df at p = 0.00318 (the p of the normal 2.95 for N = 78). That is 3.14 at 40 sessions,
+   3.22 at 30, 3.38 at 20, 3.55 at 15, 3.99 at 10. Never below 2.95. Reason: with 10-25 sessions a fixed 2.95 is far
+   too easy; on shuffled data "some group clears the bare bar" drops from 14.8% of null worlds to 8.2%.
+2. **(a) needs three placebos, not one.** "(a) cleared at a level" = p <= 0.0167 on ALL of:
+   (i) the registered label permutation within side;
+   (ii) **session sign-flip placebo**: real labels kept, every unit-session value of a FIT session multiplied by the
+   same random ±1 (1,000 draws, seed 20261231), stage 1 and M1 refitted, p = (1 + count of flipped tau² >= real) ÷
+   1,001. Reason: twin lots sit inside groups (FIT twin-lot share 50% long fail, 51% long CWT, 53% short MF, 65% long
+   volume against 3% for Setup Generator) and groups trade different calendars (long flow 23 FIT sessions, long GEN 31,
+   long revert 40), so shared days can look like a group effect that a label shuffle does not reproduce;
+   (iii) **label permutation within side x is_gen** (same 1,000, same seed). Reason: Setup Generator share runs from
+   0.07 to 1.00 across L1 groups and "market" / "GEN" are nearly the same units, so (i) alone cannot tell "mechanism"
+   from "generated vs hand-built".
+   All three p values are reported for both scores; only the primary score counts.
+3. **e2 now gates every use of a (b) flag.** If e2 is not met (computed with the A1.1 bar), (b) flags are printed as
+   "uncalibrated" and count toward neither PASS nor PROMISING. The PROMISING clause "PASS conditions hold except e2" is
+   withdrawn.
+4. **Sign hold needs a record.** A flagged group with fewer than 30 HOLDOUT lots or fewer than 5 HOLDOUT sessions is
+   "sign hold not assessable" = not met. (Counts: long index has 18 HOLDOUT lots; short mom 96; long mom 198.) For
+   PASS, at least one flagged L1 group must meet the sign hold AND at least half of all flagged L1 groups must meet it.
+5. **PASS also needs the pooled prediction to beat the side grand mean as a point value** (c3: MSE(P_grand) −
+   MSE(P_pool) > 0). Reason: M0 is zero-centred, so a common "everything is a little negative after costs" offset
+   makes tau > 0 and can pass c2 with no group differing from another (shuffled worlds with a flat −0.05 R offset and
+   no group differences: c2 met in 18%). If c1 and c2 hold but c3 does not, the grade is PROMISING and the text must
+   say "common offset from zero, not a mechanism difference".
+6. **PROMISING route "c1 met and MSE(P_zero) − MSE(P_pool) > 0 as a point value"** additionally needs that
+   difference > 0 in >= 80% of the HOLDOUT bootstrap draws. Null rate of the route: 4% as registered, 0% with this
+   (400 shuffled worlds); with real group spread tau 0.10 it is 29% and 26%.
+
+### A2. Clarifications (binding wording of ambiguous terms)
+- **"Raw mean" in (b) condition 2** = the group's FIT day-series mean on the PRIMARY score (unshrunk). **Condition 4**
+  = the group's FIT day-series mean on the raw LR8 score. "Excludes 0" is strict: 2.5th percentile > 0 or 97.5th < 0;
+  draws with tau² = 0 count as theta = 0. A valid draw = the group has at least 1 active unit and the fit converged.
+- **tau² = 0** means the fitted tau (sd) < 0.0005 R. Then every theta of that level is 0, condition 2 fails for every
+  group of that level and c2 fails, as registered. Shuffled-null worlds hit this boundary 28% of the time at L1, so it
+  is an expected outcome, not a fault.
+- **P_grand** = for each FIT session the equal-weighted mean of x(u,d) over ALL units of the side active that day
+  (eligible or not), then the mean over FIT sessions.
+- **Best day** is defined on the group day series y(g,d), not on lots; "without top 2" removes the two sessions with
+  the largest y x sign(mean).
+- **Eligibility lists are frozen from counts** (section 3: 39 FIT-eligible; 14 / 10 / 13 walk-forward-eligible). In
+  (e) worlds eligibility is recomputed by the same count rule after the label permutation.
+- **A / B tolerance.** The INFRA comparison is on the REGISTERED estimator: B also codes M0 / M1 by ML / REML
+  independently; method-of-moments is S3 only. Two taus both below 0.005 R agree.
+- **"Scored once" and order of work (binding).** (1) All FIT-side results — (a), (b), (e), FIT thetas and
+  P_pool / P_grand / P_raw for every level — are written to a file and hashed BEFORE any HOLDOUT R is aggregated by
+  any tag. (2) P7 is computed once by A and once by B from that frozen file. A re-run is allowed only for a documented
+  code bug, and both values are reported. (3) S5 (which fits on HOLDOUT sessions), S6, S7, S10 and all secondary (c)
+  rows run only after P7 is written down.
+- **(d) sessions needed** is reported at z_alpha = 1.96 (registered) AND at the study bar z_alpha = 2.95; the 2.95
+  figure is the headline (underestimate, do not overestimate). (d) is a statement about error bars of GROUP averages:
+  it is never a per-setup verdict, never a reason to judge a setup before 15 active days and 30 trades, and group
+  sessions are not "reps" for any setup (rule 26, rule 24).
+- **Reading across the ARENA boundary.** FIT is the old rulebook, HOLDOUT the new one (−2R per-setup daily stop on
+  closed R everywhere except the Graveyard, which cuts large negative unit-sessions; 1R = 0.125% of equity; ARENA-MAP
+  moved 26 setups; 17-64% of the HOLDOUT lots of 13 of the 14 L1 groups are Graveyard-journal lots, which are NOT under
+  the new rulebook).
+  So a miss on (c) or on a sign hold reads "did not carry across the rule change", not "the mechanism has no edge";
+  a hit is conservative. The S1 (Graveyard out) row of P7 is shown next to P7 for this reason.
+- **Wording guard (rule 26).** Results are written as "group X's average differs / does not differ from zero by
+  this much, with this error bar". No output may say or imply that a group or a day type should be traded, skipped,
+  gated, benched, sized up or down, or retired; a "reliably negative" group is a measurement, not a filter proposal.
+  (a2) reports only whether day type moves group results, never which day type favours which group as an action.
+
+### A3. What the holdout can and cannot show (power, shuffled data, L1, 14 groups, 21 sessions)
+| Planted truth (persists across both windows) | c1 met | c2 met | (c) = c1 AND c2 | c2 met, c1 not |
+|---|---|---|---|---|
+| nothing (null) | 44% | 2% | 0% | 2% |
+| group sd 0.03 R | 38% | 11% | 1% | 10% |
+| group sd 0.05 R | 36% | 26% | 3% | 23% |
+| group sd 0.10 R | 32% | 68% | 16% | 52% |
+| group sd 0.20 R | 29% | 99% | 28% | 71% |
+| one group +0.10 R, rest 0 | 39% | 6% | 0% | 6% |
+| every group −0.05 R, no differences | 36% | 18% | 2% | 16% |
+
+- **The registered main test (c) almost cannot be passed**: c1 ("beats its own raw average") gets HARDER as the true
+  group spread grows (the shrunk and raw numbers converge), while c2 ("beats zero") needs a large spread. Even at a
+  group sd of 0.20 R — far above anything prior work found — (c) is met 28% of the time. An addendum may not loosen
+  a bar, so (c) and the verdict rule stay as registered.
+- **Binding reading rule:** a grade below PASS is NOT evidence that mechanism groups carry no edge. The report must
+  print this table next to the verdict and must report **"c2 met, c1 not"** as a named descriptive outcome ("pooling
+  beats zero; not distinguishable from the raw group average"); it lifts no grade. c2 alone is the informative half:
+  2% false alarms, and it sees a group sd of 0.10 R about two times in three, 0.05 R one time in four.
+- The sign hold and tests (a) / (b) have the FIT power stated in section 5(e) (a planted +0.05 R seen about 10% of the
+  time at the bar, +0.10 R about 40%; slightly less with the A1.1 t point).
+
+### A4. Configurations counted (update to section 8)
+| # | Block | Count |
+|---|---|---|
+| section 8 as registered | | <= 68 |
+| A-a | (a) session sign-flip placebo, 3 levels x 2 scores (primary required, raw reported) | 6 |
+| A-b | (a) label permutation within side x is_gen, 3 levels x 2 scores | 6 |
+| | **All configurations** | **<= 80** |
+
+The group-bar N stays 78 (39 groups x 2 scores). Simulations so far, none on real outcomes and none counted as a scored
+configuration: the PREREG synthetic null (1 design, 2 variants) and the review's shuffled-data simulation (1 design,
+8 planted scenarios for (c), 1 bar comparison). The 80% draw share in A1.6 and the t point in A1.1 were chosen with
+that shuffled-data simulation in view; no real group figure existed when they were set.
+**Configurations scored on real R so far = 0.**
+
+### A5. Final binding verdict rule (replaces section 6 items 2-3; items 1 and 4 unchanged)
+- **PASS** if all: c1 AND c2 on the primary configuration; c3 point value > 0; e2 met; at least one L1 group clears
+  (b) with the A1.1 bar; at least one flagged L1 group meets the sign hold (A1.4) and at least half of the flagged L1
+  groups do.
+- **PROMISING** if not PASS and any: (a) cleared at >= 1 level under all three placebos (A1.2); c1 met AND
+  MSE(P_zero) − MSE(P_pool) > 0 as a point value AND > 0 in >= 80% of HOLDOUT draws; e2 met AND a group at any level
+  clears (b) and meets the sign hold; c1 AND c2 met but c3 not ("common offset").
+- **INFRA** and **FAIL** as registered. Whatever the grade: a measurement only, no action on setups, accounts, day
+  types or sizing follows from this study.
