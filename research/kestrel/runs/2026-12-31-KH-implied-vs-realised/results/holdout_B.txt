@@ -1,0 +1,49 @@
+Educational only — not financial advice
+bar study: 2-year history bars + Live session bars + Alpaca option bars (OPRA 1-minute trade bars); not Live trades, not a 2-year backtest; recall only, no trade and no cost line in lane B
+
+=== HOLDOUT (weights fitted on all 280 DEV sessions, frozen) ===
+sessions in block 141; with >= 5 catalogue movers in OPTV 81; median OPTV 106 (min 42); median K(s) 5; sessions where 50 >= OPTV 2; list-too-large rule True -> verdict cell B2
+MDE line (DB7, 20 seeds, 81 sessions): @50 MDE 0.61 pts (session sd 2.19); @K MDE 0.62 pts (session sd 2.25)
+DB7 noise placebo: @50 mean of seed means +0.04 (range -0.67..+0.31); @K -0.10 (range -0.73..+0.30)
+t bar 2.50 (day-clustered; the carry t must clear it too); floor +2.0 points on the verdict cell
+cell | n movers | sessions | new | base | mean diff | w/o best | w/o top2 | best-day share | day t | carry t | pooled
+B1 recall@50 F9o+IM - F9o | 542 | 81 | 81.00 | 76.50 | +4.49 | +3.84 | +3.38 | 16% | +2.76 | +4.37 | +4.98
+B2 recall@K(s) F9o+IM - F9o | 542 | 81 | 28.30 | 24.87 | +3.44 | +3.12 | +2.91 | 10% | +3.53 | +3.96 | +3.51
+DB1a im_atr alone - F9o @50 | 542 | 81 | 80.91 | 76.50 | +4.40 | +3.74 | +3.16 | 16% | +2.14 | +2.74 | +4.80
+DB1a im_atr alone - F9o @K | 542 | 81 | 24.47 | 24.87 | -0.40 | -1.15 | -1.71 | n/a | -0.20 | -0.27 | -0.92
+DB1b im_rel alone - F9o @50 | 542 | 81 | 60.00 | 76.50 | -16.50 | -17.33 | -17.97 | n/a | -5.75 | -6.13 | -16.97
+DB1b im_rel alone - F9o @K | 542 | 81 | 10.88 | 24.87 | -13.99 | -14.41 | -14.85 | n/a | -7.09 | -7.72 | -14.02
+DB3 F9o+STALE - F9o @50 | 542 | 81 | 79.17 | 76.50 | +2.67 | +2.21 | +1.87 | 18% | +2.52 | +3.00 | +2.77
+DB3 F9o+STALE - F9o @K | 542 | 81 | 25.79 | 24.87 | +0.92 | +0.58 | +0.33 | 38% | +0.78 | +0.89 | +1.11
+DB4 E950: F9+mark+IM - F9+mark @50 | 6544 | 141 | 23.61 | 23.12 | +0.49 | +0.45 | +0.42 | 9% | +3.01 | +3.07 | +0.49
+DB4 side: F9+mark - F9 @50 (E950) | 6544 | 141 | 23.12 | 23.72 | -0.60 | -0.65 | -0.68 | n/a | -3.10 | -3.36 | -0.60
+DB6 L50 n OPTV: P(y | im_atr >= median) - P(y | below) | 943 | 119 | 43.35 | 12.01 | +37.53 | +37.00 | +36.46 | 2% | +10.58 | +10.46 | n/a
+DB9 B1 without leveraged / inverse funds | 493 | 76 | 82.91 | 79.49 | +3.42 | +2.79 | +2.29 | 19% | +2.47 | +2.97 | +3.45
+DB9 B2 without leveraged / inverse funds | 493 | 76 | 30.20 | 26.05 | +4.15 | +3.67 | +3.27 | 13% | +3.58 | +3.82 | +4.06
+DB8 B1 tier 2y | 356 | 53 | 81.21 | 75.52 | +5.70 | +4.71 | +4.15 | 19% | +3.02 | +4.74 | +6.18
+DB8 B2 tier 2y | 356 | 53 | 27.53 | 24.61 | +2.92 | +2.43 | +2.08 | 18% | +2.35 | +2.83 | +3.09
+DB8 B1 tier live | 186 | 28 | 80.58 | 78.37 | +2.21 | +0.81 | -0.44 | 65% | +0.72 | +1.51 | +2.69
+DB8 B2 tier live | 186 | 28 | 29.77 | 25.36 | +4.41 | +3.84 | +3.34 | 16% | +2.85 | +2.83 | +4.30
+DB10 B1 without earn_today names | 408 | 63 | 79.33 | 73.21 | +6.12 | +5.30 | +4.84 | 15% | +3.22 | +4.36 | +6.37
+DB10 B2 without earn_today names | 408 | 63 | 24.02 | 19.16 | +4.86 | +4.29 | +3.90 | 13% | +3.40 | +4.57 | +4.90
+DB5 levels: ranker | list | sessions | movers | hits | recall % | precision % | median list
+F9o | 50 | 81 | 542 | 413 | 76.50 | 10.20 | 50
+F9o+IM | 50 | 81 | 542 | 440 | 81.00 | 10.86 | 50
+im_atr alone | 50 | 81 | 542 | 439 | 80.91 | 10.84 | 50
+im_rel alone | 50 | 81 | 542 | 321 | 60.00 | 7.93 | 50
+F9o+STALE | 50 | 81 | 542 | 428 | 79.17 | 10.57 | 50
+random (expected) | 50 | 81 | 542 | 253 | 46.98 | 6.24 | 50
+F9o | K(s) | 81 | 542 | 134 | 24.87 | 32.26 | 5
+F9o+IM | K(s) | 81 | 542 | 153 | 28.30 | 36.83 | 5
+im_atr alone | K(s) | 81 | 542 | 129 | 24.47 | 31.23 | 5
+im_rel alone | K(s) | 81 | 542 | 58 | 10.88 | 14.16 | 5
+F9o+STALE | K(s) | 81 | 542 | 140 | 25.79 | 33.70 | 5
+random (expected) | K(s) | 81 | 542 | 26 | 4.77 | 6.24 | 5
+Capture: 46.4 catalogue movers a session (6544 in 141); frozen L50 flags 23.4% of them; with weekly options at all 45.3%; with a valid 09:50 straddle 10.9%
+  bucket 1 no weekly options: 25.4 a session (54.7% of movers); flagged by L50 6.28 a session (24.7%)
+  bucket 2 weekly options, no valid straddle: 16.0 a session (34.4% of movers); flagged by L50 2.86 a session (17.9%)
+  bucket 3 valid 09:50 straddle (OPTV): 5.0 a session (10.9% of movers); flagged by L50 1.74 a session (34.4%)
+  L50 precision: all 21.7% | in OPTV 23.1% | weekly, no straddle 20.0% | no weekly 22.3%
+  OPTV movers a session 5.05; caught: {'F9o@K': 1.3617021276595744, 'F9o+IM@K': 1.6028368794326242, 'F9o@50': 3.921985815602837, 'F9o+IM@50': 4.148936170212766, 'L50_in_OPTV': 1.7375886524822695}
+DB3 share of the B lift given by yesterday's implied move: {'at50': 0.5946840561325616, 'atK': 0.26898205144819554}
+INFRA (WHO): {'sessions_ge5': 81, 'floor': 100, 'infra_fail': True} -> if infra_fail the lane is 'not measurable' (PREREG section 7), numbers are description
