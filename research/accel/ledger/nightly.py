@@ -38,6 +38,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 import writer  # noqa: E402  (byte-identical copy of the predledger writer)
+from mcf.execution.market_calendar import is_trading_day  # noqa: E402  (NYSE weekdays minus full-day closures)
 
 ROWS = HERE / "rows"
 START = "2026-10-06"
@@ -72,7 +73,7 @@ def seats(last: str) -> pd.DataFrame:
         names = (git("ls-tree", "--name-only", f"origin/{br}", "setups/", ok=True) or b"").decode().split()
         for n in names:
             d = n.split("/")[-1][:10]
-            if not (START <= d <= last):
+            if not (START <= d <= last) or not is_trading_day(d):   # a roster file on a market holiday (12-25) is not a session
                 continue
             try:
                 j = json.loads(git("show", f"origin/{br}:{n}"))

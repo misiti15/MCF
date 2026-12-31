@@ -22,7 +22,7 @@ Each run takes the first `open` row (claim and push first), may take a second if
 | I7 | Gap size and gap fill progress | claimed 2026-12-30-21 ET |
 | I8 | ATR-scaled range and intraday volatility (incl. range expansion) | claimed 2026-12-31-05 ET |
 | I9 | Slope / trend (EMA slopes, slope-from-open) | claimed 2026-12-31-09 ET |
-| I10 | New high / low of day and count-since events | open |
+| I10 | New high / low of day and count-since events | claimed 2026-12-31-17 ET |
 | I11 | Market context: Market Compass reading, SPY day type, QQQ up/down | open |
 | I12 | Bar micro-structure: last bars' body/wick, close location, streaks | open |
 | I13 | Sector / ETF leadership (sector ETF vs SPY) | open |
