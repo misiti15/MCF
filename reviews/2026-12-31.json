@@ -1,0 +1,259 @@
+{
+ "date": "2026-12-31",
+ "disclaimer": "Educational only \u2014 not financial advice.",
+ "today": {
+  "trades": 27,
+  "win_rate": 0.481,
+  "exp_r": -0.161,
+  "total_r": -4.36,
+  "pnl": -25.3,
+  "stop_exit_share": 0.667,
+  "pnl_adj": -31.32,
+  "slip_bps": 3.7
+ },
+ "yesterday": {
+  "trades": 79,
+  "win_rate": 0.62,
+  "exp_r": 0.333,
+  "total_r": 26.31,
+  "pnl": 121.82,
+  "stop_exit_share": 0.177,
+  "pnl_adj": 108.95,
+  "slip_bps": 5.6
+ },
+ "rolling5": {
+  "exp_r": 0.15,
+  "win_rate": 0.648,
+  "pnl": 34.978,
+  "slip_bps": 6.98,
+  "stop_exit_share": 0.127
+ },
+ "rolling20": {
+  "exp_r": 0.031,
+  "win_rate": 0.528,
+  "pnl": 2.153,
+  "slip_bps": 6.0,
+  "stop_exit_share": 0.249
+ },
+ "beat_rolling5": {
+  "exp_r": false,
+  "win_rate": false,
+  "slip_bps": true,
+  "stop_exit_share": false
+ },
+ "by_setup": {
+  "GEN-261023-06-RSI7le38-Ret15mge0p54-EMAdiffge0p29-LAM-SPYltm0p25-t1s05-short": {
+   "trades": 1,
+   "win_rate": 1.0,
+   "exp_r": 1.51,
+   "total_r": 1.51,
+   "pnl": 6.76,
+   "stop_exit_share": 0.0,
+   "pnl_adj": 6.65,
+   "slip_bps": 15.2
+  },
+  "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short": {
+   "trades": 16,
+   "win_rate": 0.625,
+   "exp_r": 0.137,
+   "total_r": 2.2,
+   "pnl": 11.79,
+   "stop_exit_share": 0.625,
+   "pnl_adj": 8.4,
+   "slip_bps": 5.4
+  },
+  "GEN-261205-23-RSI5ge88-BarRngATRge0p14-DayRngVsPrevge1p2-PM-BRoplt0p35-t1s1-short": {
+   "trades": 3,
+   "win_rate": 0.667,
+   "exp_r": -0.049,
+   "total_r": -0.15,
+   "pnl": -3.74,
+   "stop_exit_share": 0.333,
+   "pnl_adj": -4.14,
+   "slip_bps": 4.3
+  },
+  "GEN-261227-02-ORBfailUp-UpWickge0p44-FromOpenATRlem0p2-OPEN-BRoplt0p5-hold-long": {
+   "trades": 6,
+   "win_rate": 0.0,
+   "exp_r": -1.139,
+   "total_r": -6.83,
+   "pnl": -32.79,
+   "stop_exit_share": 1.0,
+   "pnl_adj": -34.56,
+   "slip_bps": -0.6
+  },
+  "LD8-spy-dip030-breadthturn-spxl-holdtr-long": {
+   "trades": 1,
+   "win_rate": 0.0,
+   "exp_r": -1.085,
+   "total_r": -1.09,
+   "pnl": -7.32,
+   "stop_exit_share": 1.0,
+   "pnl_adj": -7.66,
+   "slip_bps": -11.6
+  }
+ },
+ "decisions": [
+  {
+   "status": "skipped",
+   "reason": "cost filter: stop-exit cost #R > #R",
+   "signals": 11,
+   "whatif_exp_r": 0.314,
+   "whatif_raw_total_r": 3.45,
+   "whatif_total_r": 2.9,
+   "whatif_n": 11,
+   "verdict": "rule cost us R today"
+  },
+  {
+   "status": "skipped",
+   "reason": "not shortable/ETB",
+   "signals": 3,
+   "whatif_exp_r": -0.143,
+   "whatif_raw_total_r": -0.43,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  },
+  {
+   "status": "skipped",
+   "reason": "setup daily loss limit (open)",
+   "signals": 166,
+   "whatif_exp_r": 0.079,
+   "whatif_raw_total_r": 13.04,
+   "whatif_total_r": 4.74,
+   "whatif_n": 166,
+   "verdict": "rule cost us R today"
+  },
+  {
+   "status": "skipped",
+   "reason": "spread #bps > max",
+   "signals": 6,
+   "whatif_exp_r": -0.073,
+   "whatif_raw_total_r": -0.44,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  },
+  {
+   "status": "skipped",
+   "reason": "spread is #% of stop distance",
+   "signals": 12,
+   "whatif_exp_r": 0.058,
+   "whatif_raw_total_r": 0.69,
+   "whatif_total_r": null,
+   "whatif_n": 0,
+   "verdict": "not tradable (unfillable skip)"
+  }
+ ],
+ "signals": {
+  "skipped": 198,
+  "submitted": 27
+ },
+ "health": {
+  "polls": 90,
+  "last_poll_s": 3.4,
+  "symbols_last_bar": 3845,
+  "last_bar": "15:53",
+  "data_stale": null,
+  "data_outages": [],
+  "outage_actions": [],
+  "earnings_excluded": 31,
+  "earnings_source": "alpaca-news",
+  "earnings_complete": false,
+  "session_close": "16:00",
+  "flatten_at": "15:55",
+  "early_close": false,
+  "kill": null,
+  "borrow_list": {
+   "symbols": 14456,
+   "at": "2026-12-31 15:15:11.736834-05:00"
+  },
+  "shadow": {
+   "run_id": 3,
+   "of_live": true,
+   "only_setups": 0,
+   "open_lots": 74,
+   "entered": 0,
+   "closed": 31,
+   "polls": 90,
+   "avg_ms": 10.0,
+   "live_avg_ms": 6451.1,
+   "share_of_poll": 0.002,
+   "only_every_n_polls": 1,
+   "quote_calls": 0,
+   "extras_deferred": 0,
+   "extras_cut": 0,
+   "errors": 0
+  },
+  "position_mismatch": [],
+  "position_check": {
+   "at": "2026-12-31 15:54:09.392902-05:00",
+   "symbols": 7,
+   "blocked": []
+  },
+  "partial_lots": [],
+  "risk_state": {
+   "halted": false,
+   "setup_stopped": [
+    "GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short",
+    "GEN-261227-02-ORBfailUp-UpWickge0p44-FromOpenATRlem0p2-OPEN-BRoplt0p5-hold-long"
+   ],
+   "trades_today": 27,
+   "realized_r": -4.358,
+   "r_basis": "R after costs",
+   "open_r": 0.0,
+   "halt_counts_open": true,
+   "realized_r_after_costs": -4.358,
+   "safety": {
+    "latch_counts_open": {
+     "enabled": true,
+     "latch_open_r": null,
+     "hits": {},
+     "open_r_by_strategy": {},
+     "unmarked_setups": [],
+     "open_marks_ok": true,
+     "fallbacks": {},
+     "fallbacks_total": 0,
+     "carried_marks": 0,
+     "carried_marks_total": 0
+    },
+    "scaled_halt": {
+     "enabled": true,
+     "k": 4.0,
+     "sigma_r": null,
+     "n_setups": 25,
+     "x_r": 62.5,
+     "x_source": "fixed: floor x N"
+    },
+    "shock_v": {
+     "enabled": true,
+     "fired": null,
+     "last": {
+      "at": "2026-12-31 15:54:09.392902-05:00",
+      "r": -4.747,
+      "drop_v1": 0.327,
+      "drop_v2": 0.6,
+      "thr_v1": 16.0,
+      "thr_v2": 24.0,
+      "streak": 0
+     },
+     "skipped_samples": 0
+    },
+    "netbeta_shadow": {
+     "enabled": false,
+     "budget_r_per_pct": 8.0,
+     "beta_source": "off",
+     "evaluated": 0,
+     "would_block": 0,
+     "would_block_by_setup": {},
+     "last": null
+    }
+   }
+  },
+  "flatten_failed": []
+ },
+ "findings": [
+  "'cost filter: stop-exit cost #R > #R' (skipped) blocked 11 names that would have made +2.9R (corrected what-if). Track it for 20 sessions before loosening it.",
+  "'setup daily loss limit (open)' (skipped) blocked 166 names that would have made +4.7R (corrected what-if). Track it for 20 sessions before loosening it."
+ ]
+}
