@@ -56,8 +56,8 @@ failure and not evidence that small decay is absent.
    found in the Graveyard averaged −0.247R over their first 10 active sessions (median 9 sessions) against −0.069R for
    those that reached monitoring. "Earlier than the live rule" can only be shown on planted drops.
 6. **Thresholds are fragile outside this data** (synthetic, in no bar): day-to-day correlation of +0.3 doubles every
-   family's false-alarm rate (20-27%); heavy tails nearly double BOCPD's only (18.9%). Live lag-1 is −0.05.
-7. Block S noise is from before ARENA; nothing here says what the false-alarm rate is under the ARENA rulebook.
+   family's false-alarm rate (20-27%); heavy tails nearly double BOCPD's only (18.9%). Live lag-1 is −0.05. Block S
+   noise is from before ARENA: nothing here gives the false-alarm rate under the ARENA rulebook.
 
 ## 3. Claim -> analyst number -> skeptic number -> final
 
@@ -82,9 +82,8 @@ failure and not evidence that small decay is absent.
 | 17 | Scored once after the freeze | freeze 9b68b1e8 before the run | S1: freeze commit 10:34:49, first idx >= 40 output 10:35; 29 frozen files unchanged | **Firm** (to the minute) |
 | 18 | Alarms are not ARENA / ledger dates / moves / gaps | no clustering on ledger dates | S1: correlation with ledger entries −0.29; config change 0 (0.1 expected), move 1 (2.0), gap 1 (1.8); no step in the detectors' input at 12-02 | **Firm**: none found |
 | 19 | Dominant session 11-25 | removing it moves rates < 0.35 points | S2: the level rule leans on it (11.6% vs 9.0% with / without); others within 1 point | **Minor**; the level rule is the sensitive one |
-| 20 | Monte-Carlo s.e. of rates | 0.11-0.12 points | S2: 0.12-0.13 (shared days, design effect 1.35-1.55) | **0.12-0.13**. Cosmetic |
-| 21 | Survivors | stated in words | S1: −0.247R vs −0.069R over the first 10 sessions | Limit is larger than first written |
-| 22 | As-is rule shapes (measurement only) | at the 32% rate of "−10R since session 16": CUSUM 9.4 vs 11.5 sessions; at the 5% rate of the FOOTRACE-EXIT shape: 15.3 vs 18.5; "rolling-10 mean <= 0" 89% natural rate, not matchable | not re-run by either skeptic; row 6's caveat applies (rates are nominal) | **Unverified by a skeptic**; treat as 2-3 sessions at most, likely less. No rule change is proposed |
+| 20 | Survivors | stated in words | S1: −0.247R vs −0.069R over the first 10 sessions | Limit is larger than first written |
+| 21 | As-is rule shapes (measurement only) | at the 32% rate of "−10R since session 16": CUSUM 9.4 vs 11.5 sessions; at the 5% rate of the FOOTRACE-EXIT shape: 15.3 vs 18.5; "rolling-10 mean <= 0" 89% natural rate, not matchable | not re-run by either skeptic; row 6's caveat applies (rates are nominal) | **Unverified by a skeptic**; treat as 2-3 sessions at most, likely less. No rule change is proposed |
 
 Where the skeptics differ from each other: S1 reads the like-for-like result as bar (a) "partial" (+1.15 to +1.18); S2
 shows that lead halves once realised rates are matched. Both are right about their own matching; the final range
@@ -149,8 +148,5 @@ nothing here supports acting on one, and rule 26 (no early-kill verdicts, no liv
   sessions slower. A plain level rule is 0.4 sessions faster still only if it is told each setup's true level;
   without that it false-alarms on 57% of unchanged setups. No setting reaches the 2.0 sessions the bar asked for.
   Registered grade: FAIL. The real record had too few alarms to test (0 and 1; 8 needed, about 110 more sessions)."
-- HOLDOUT.md failure 1 and its closing sentence are superseded by rows 3, 4 and 11 above (the file is left as scored).
-- Files: PREREG.md, FROZEN.md, HOLDOUT.md, SKEPTIC_1.md, SKEPTIC_2.md; `results/holdout.json`, `select.csv`,
-  `s1_blockS.json`, `s1_posthoc.json`, `s1_regime.json`, `s2_delta_*.csv`, `s2_blockS_*.csv`, `s2_leaveout.csv`,
-  `s2_multitest.csv`, `s2_real.json`; code `code/s1_*.py`, `code/s2_*.py`.
+- Skeptic code and outputs: `code/s1_*.py`, `code/s2_*.py`, `results/s1_*`, `results/s2_*`. HOLDOUT.md failure 1 and its closing sentence are superseded by rows 3, 4 and 11 above (the file is left as scored).
 - Scratch still on disk for a later stage: `/tmp/kq07/panel` (lots.parquet, db/) and `/tmp/kq07/alarms/perm_A|B|C.parquet`.
