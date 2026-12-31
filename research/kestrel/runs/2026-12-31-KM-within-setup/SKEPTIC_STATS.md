@@ -59,7 +59,7 @@ entry order taken out; G_d = top quarter minus rest inside the cell, R per lot; 
 | 15 | W3's lift is "clear only from ARENA" (A, C) | **WEAKENED** — the halves differ at p 0.007 (rank skill) uncorrected, 0.23 after correction over the 32 half-comparisons |
 | 16 | Entry order (B1) shows the latch selection from ARENA (A) | **HELD** as a description (from ARENA +0.051, t 3.60); the half difference has p 0.042 uncorrected |
 | 17 | W3's skill is "friction per R, not direction" (C) | **HELD and sharpened** — not LR8 cost arithmetic (80% of the rank skill is there before costs); it is R-unit scale, with no win-rate gap |
-| 18 | Single columns inside cells: 8 of 26 pass Holm (C) | **HELD** — re-computed, same values; 5 hold under two-way clustering and without GEN |
+| 18 | Single columns inside cells: 8 of 26 pass Holm (C) | **HELD** — re-computed, same values; all 8 hold under two-way clustering and without GEN |
 | 19 | "atr_pct_prior / stop_pct_dec alone give a bigger gap than either fitted primary" (C) | **WEAKENED** — the gap is +0.08R in cells with a negative mean R and +0.02R (t 0.7) in the others: mostly a scale effect; on gross R neither survives BH |
 | 20 | Time-of-day, family, tercile, score-spread and busiest-setup pockets (C) | **BROKEN as findings** — 0 of 80 time-of-day cells, 0 of 480 busiest-setup cells and 0 family cells pass BH at 0.05 |
 | 21 | Counts: A "11 configurations, post-hoc 1"; C "494 numbers" (A, C) | **WEAKENED** — A's JSON holds 329 cells with a t; C's JSON holds 1,204 |
@@ -189,7 +189,7 @@ setup 687. Busiest families: GEN 12,294 lots (39%), CWT14 6,161 (20%), L3 2,346.
 - **Counts for NOTES.md.** Registered configurations 11 (536 fits). Analyst A: 329 cells with a t, 1 post-hoc
   calibration check (600 random scores), 0 post-hoc fits. Analyst B: 0 post-hoc. Analyst C: 0 fits; its JSON
   holds **1,204 t values** (it reports "494 numbers looked at": the 494 counts rows, each row carries up to four
-  metrics). This file: 0 fits, 1,458 t values, 3,400 null draws.
+  metrics). This file: 0 fits, 1,458 t values, 3,100 null draws.
 
 ## 6. Power: is "no lift" informative? Partly (claims 5, 6, 12)
 
@@ -215,8 +215,8 @@ The registered MDE uses the session standard error of a RANDOM score (SE0). A fi
   zero (W2 t 3.06 under every clustering). The fair sentence is: "a small rank skill inside setups probably
   exists (about 0.02-0.03); it is smaller than what stop / spread / volatility columns give alone, and it does
   not reach R".
-- With 36 sessions and this spread, a ρ_d of 0.027 needs about 72 sessions to reach 80% power; 0.02 needs about
-  130. The reserved sessions from 2026-12-28 cannot settle W1 / W2 on their own.
+- At the primaries' session spread (sd 0.071-0.078), a true ρ_d of 0.027 needs about 60-70 sessions for 80%
+  power and 0.02 needs about 105-130. The reserved sessions from 2026-12-28 cannot settle W1 / W2 on their own.
 
 ## 7. ARENA halves (claims 15, 16)
 
@@ -335,8 +335,8 @@ collapsed (ρ_d and ρ°, t 6.52). Nothing else:
 | `rvol_so_far` | +0.036 (3.81) | +0.033 / +0.031; 10% | +0.050 (4.79) / +0.021 (1.31) | 4.06 | +0.035 (2.00) | 0.010 | +0.005 (0.39); +0.001 / −0.004; 83% | +0.037 (3.95); +0.006 (0.44) |
 | `range_so_far_atr` | −0.026 (−2.71) | n/a | −0.019 (−1.60) / −0.034 (−2.17) | −2.49 | −0.000 (−0.02) | 0.19 | −0.017 (−1.05) | −0.019 (−2.18); −0.011 (−0.73) |
 
-  - 8 of 26 pass Holm (7 on the 24 registered inputs, counting both SPY columns). All of them hold in both
-    halves, under two-way clustering and without GEN, so the rank relations are real features of this sample.
+  - 8 of 26 pass Holm (all 8 are registered inputs; two are the SPY artefact). All but `rvol_so_far` (from ARENA
+    t 1.31) hold in both halves, and all hold under two-way clustering and without GEN, so the rank relations are real features of this sample.
   - Only three reach R at all (gap° t ≥ 2.9: the two volatility columns and the spread). Section 8 shows the
     volatility gap is mostly the R unit. On gross R the volatility columns fall to ρ° +0.04 / +0.035 and do not
     survive BH over C's tests (q 0.16 / 0.28); `log_adv` and `spread_bps` do.
