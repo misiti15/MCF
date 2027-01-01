@@ -395,3 +395,41 @@ KH-17), no learner search (KH-21), no pre-market volume (needs bars this study d
 model. No filter, gate, switch or sizing use. No read of the locked block or of sessions after 2026-12-23. No
 second look at the holdout. No change to any setup, config, ledger, backlog, inbox, registry or account by this
 stage.
+
+## Amendment 1 (2026-12-31, before any score; 0 of 69 configurations scored; HOLDOUT unopened)
+
+Written after the data build (`BUILD.md`, commit `ad01d4f9`) and before any analyst, freeze or holdout script
+exists. **What was known when this was written: build COUNTS only** (sessions, rows, names per list, headline
+name-sessions, file hashes, seam checks). No recall, precision, mover rate, lift or any other outcome by any
+feature has been computed or read by anyone in this run, on DEV or on the HOLDOUT. The amendment corrects two
+drafting errors in this file; it does not respond to a result, and it is not a data gap.
+
+**(a) INFRA floor on target names (section 8, "All lanes").**
+- Old wording: "any scored session with fewer than 40 target names".
+- New wording: **"either list (up 25 / down 25) incomplete in a scored session"**, i.e. fewer than 25 names on
+  the up list or fewer than 25 on the down list.
+- Reason: counts only. The target is two lists of 25; a name can be on both and then counts once in `y`
+  (section 4), so the number of DISTINCT names runs from 25 to 50 with both lists full. The old number measured
+  the overlap of the two lists, not the completeness of the data. The case that showed it: DEV 2026-10-30 has
+  25 up + 25 down with 11 names on both = 39 distinct names. Both lists are complete on all 43 sessions.
+- 2026-10-30 stays in DEV. No session is added or dropped.
+
+**(b) The gated target (section 4, "Target").**
+- Section 4 named the target two ways: "KH-04's CAT75 membership, unchanged" and "decision points every 5
+  minutes 09:50..15:30". KH-04's catalogue has decision points 09:50..15:00; 15:30 is KH-06's form.
+- Ruling: **the gated target is KH-04's label `y` (decision points to 15:00)**, the label the frozen s9
+  baseline was fitted on. All 4 gated cells (A1, A2, B1, C1) and all 65 descriptive configurations are scored
+  on `y`. `y_pct` stays KH-04's % label (DA6, DB6).
+- **`y1530`** (KH-06's lists, decision points to 15:30) is a **descriptive side check only**: the freeze may
+  print the gated cells once more on `y1530` beside the `y` values, labelled "side check, y1530". It adds no
+  gated cell, is not one of the 69 configurations, cannot change a verdict and cannot become a finalist. The two
+  labels differ on 9 of 50,658 name-sessions (2 DEV, 2 purge, 5 HOLDOUT): a count of rows, no outcome.
+
+**(c) Nothing else changes.** Same split (DEV 16 / purge 3 / HOLDOUT 24, same dates), same 69 configurations
+(4 gated, 65 descriptive), same bars, same news pull rules, same facts H1-H8, same matcher, same statistics,
+same t bars, floors and verdict rules, same leak checklist. Every other INFRA floor of section 8 stands as
+written.
+
+**Configurations scored so far = 0 of 69.** The scratch build is rebuilt from the committed
+`code/build_kh10.py` after this amendment is pushed; `code/check_build10.py` changes only in the amended floor
+check.
