@@ -215,3 +215,45 @@ session), `elig_next`, `next_in_block`.
   session and the first pull.
 - **Survivorship / classes**: as in KH-04 / KH-06 (`classes.csv` is a December 2026 snapshot; flags only).
 - REGISTRY.md, KNOWLEDGE.md, the backlog, the ledger, the inbox and every config were not touched.
+
+## 7. Rebuild (2026-12-31 21:24-21:44 ET, after PREREG Amendment 1; configurations scored so far = 0 of 69)
+
+The scratch folder had been deleted after the first pass. It was rebuilt from the committed
+`code/build_kh10.py` (unchanged, sha256 first 12 `90534abe8fbb`) with the re-run commands of section 1, AFTER
+PREREG Amendment 1 was committed and pushed (commit `e1702428`). Counts, hashes and numerical differences only:
+no recall, precision, mover rate or any other outcome by any feature was computed or read. The HOLDOUT files
+were written by the builder and read by the check script for counts and hashes only.
+
+**In plain words.**
+1. **The rebuild is identical to the first build.** All 10 scratch parquet files have the same sha256 and the
+   same rows x columns as the table in section 1 (`universe10_dev` `4d201b942c7b` 18,607 x 106; `movers10_dev`
+   `37d6cbb6eb3d` 1,600 x 17; `news10_dev` `25aac7800549` 21,656 x 10; `universe10_purge` `852e9805156c`;
+   `locked/universe10_holdout` `587b47fa84a1` 28,436 x 106; `locked/movers10_holdout` `cf209cfa5b39` 2,400 x 17;
+   `locked/news10_holdout` `9ea25fc41a20` 18,715 x 10; `locked/universe10_repro1019` `ef227e511711`;
+   `prelive_fit` `b11716c04f71` 296,363 x 27; `news_all` `22657881bcb2` 40,696 x 10).
+2. **The news re-pull returned the same items**: 40,696 items, not one added or removed against the first pull
+   35 minutes earlier (a difference of a few items was possible; there is none). `build/sessions.csv` is
+   byte-identical. `build/build_counts.json` differs in 3 of 372 values, all of them the pull clock times
+   (21:32-21:39 ET instead of 21:01-21:07 ET).
+3. **The amended INFRA floor passes; every INFRA floor now passes (12 of 12, `infra_all_pass` = true).**
+   "Either list (up 25 / down 25) incomplete in a scored session": 0 of 40 scored sessions (16 DEV + 24
+   HOLDOUT); every session has exactly 25 up and 25 down on `y` (and on `y1530`; the 3 purge sessions too).
+   For the record, the old count is still printed: DEV 2026-10-30 has 39 distinct names (11 on both lists).
+4. **The only code change** is the amended floor check in `code/check_build10.py` (`check_counts`: the floor
+   now counts `y_up` / `y_dn` per scored session; new sha256 first 12 `a4cfd8ffbadc`). `build/check_build.json`
+   differs from the first build in that one floor row and in `infra_all_pass` (6 of 396 values); structure,
+   news, s9 and seam checks are unchanged (seam: 12 of 12 sessions reproduced, 0 changed cells).
+5. `build/match_pool_counts.json` was not re-made (no committed script writes it); its inputs are the
+   byte-identical universe files, so the committed copy stands.
+6. Problems 1 and 2 at the top of this file are closed by Amendment 1: 2026-10-30 stays in DEV; the gated
+   target is `y` (KH-04's label, decision points to 15:00); `y1530` is a descriptive side check only.
+
+**Requests in the rebuild.** Alpaca: **828, all GET, news only** (21:32-21:39 ET, market closed, limit 130 a
+minute, 0 rate-limit answers). MarcoFlow: 0. GitHub: release-asset listings and 457 pack downloads + 24 pack
+re-downloads for the seam check, as in the first build. Run total for KH-10: 1,656 Alpaca GET. Locked block
+not read (earliest bar 2025-03-03); no session after 2026-12-23 opened. Scratch size 1.5 GB (0.5 GB venv).
+
+**Who opens what (unchanged).** Analysts before the freeze: `universe10_dev.parquet`, `movers10_dev.parquet`,
+`news10_dev.parquet` only. `locked/*` only by `code/holdout.py` after the freeze. `universe10_purge.parquet`:
+nobody. `prelive_fit.parquet`, `news_all.parquet`, `work/`, `kh06lists/`, `news/`, `news_raw/`, `daily/`,
+`catraw/`: builder / check files (they hold HOLDOUT rows or pre-live labels).

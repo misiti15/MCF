@@ -133,6 +133,12 @@ def check_counts(out: str, u: pd.DataFrame, st: pd.DataFrame) -> None:
             "all": uc["rows_all"], "live_tier_holdout": uc["live_tier_holdout_rows"]}
     f3 = c["f3_kh06_rows_44_sessions_from_2026-10-19"]
     sc = st[st.block10.isin(["dev", "holdout"]) & st.good]
+    # PREREG Amendment 1 (a): the floor is "either list (up 25 / down 25) incomplete in a scored session"
+    # (was: fewer than 40 DISTINCT target names; a name can be on both lists). Counts only.
+    ud = u[u.block10.isin(["dev", "holdout"])].groupby(["block10", "session"])[["y_up", "y_dn"]].sum()
+    short = lambda b: [f"{s} (up {int(r.y_up)}, down {int(r.y_dn)})" for s, r in ud.loc[b].iterrows()  # noqa: E731
+                       if int(r.y_up) < 25 or int(r.y_dn) < 25]
+    n_short = len(short("dev")) + len(short("holdout"))
     thin = lambda z: [f"{r.session} ({int(float(r.n_y))})" for r in z.itertuples() if float(r.n_y) < 40]  # noqa: E731
     floors = [
         ("live-ingested good sessions (DEV + purge + HOLDOUT)", c["live_ingested_sessions"], ">= 35", c["live_ingested_sessions"] >= 35),
@@ -140,9 +146,11 @@ def check_counts(out: str, u: pd.DataFrame, st: pd.DataFrame) -> None:
         ("HOLDOUT good sessions", c["sessions"]["holdout"], ">= 20 (planned 24)", c["sessions"]["holdout"] >= 20),
         ("scored sessions without a full Live session pack", int((~sc.full.astype(bool)).sum() + (sc.tier != "live").sum()), "0", bool(sc.full.astype(bool).all() and (sc.tier == "live").all())),
         ("median E(s), DEV / HOLDOUT", [c["n_E_median"]["dev"], c["n_E_median"]["holdout"]], ">= 800", min(c["n_E_median"].values()) >= 800),
-        ("scored sessions with fewer than 40 target names (distinct names on the 25 up + 25 down lists)",
-         {"dev": thin(sc[sc.block10 == "dev"]), "holdout": thin(sc[sc.block10 == "holdout"])}, "none",
-         c["sessions_with_fewer_than_40_target_names"] == 0),
+        ("scored sessions with either list (up 25 / down 25) incomplete [PREREG Amendment 1]",
+         {"dev": short("dev"), "holdout": short("holdout"), "sessions_checked": int(len(ud)),
+          "for_the_record_fewer_than_40_distinct_names": {"dev": thin(sc[sc.block10 == "dev"]),
+                                                          "holdout": thin(sc[sc.block10 == "holdout"])}},
+         "none", n_short == 0 and len(ud) == len(sc)),
         ("baseline file sha256 prefix", B.sha(B.COEF_FILE)[:16], B.COEF_SHA_PREFIX, B.sha(B.COEF_FILE).startswith(B.COEF_SHA_PREFIX)),
         ("E(s) rows vs KH-06 BUILD (DEV / HOLDOUT / all / live-tier HOLDOUT)", mine, kh06, mine == kh06),
         ("hl (KH-06 F3 form) name-sessions on the 44 sessions from 2026-10-19 vs KH-06's 13,570", f3, "within 3%", abs(f3 / 13570 - 1) <= 0.03),
