@@ -117,7 +117,7 @@ Rows with |day t| AND |carry t| >= 3.2 on the HOLDOUT:
 - **DB1 top gap tercile:** +2.57 (7.73% against 5.16%), n 2,416, w/o top 2 +1.88, share 22%, day t 3.28, carry
   t 4.84. DEV +6.46.
 - DB3 (unmatched, +1.60) and DB8 (+11.51): not fresh.
-- U5: swapped-in names sit in price buckets with a slightly wider table half-spread (+0.47 bp, 6.41 against
+- U5: swapped-in names sit in price buckets with a slightly wider table half-spread (+0.46 bp a session; pooled 6.41 against
   5.93 bp; day t 4.10): small, and the table understates 09:51.
 - DA11 (−5.39, day t −3.95, carry t −2.91) is one t short of the rule; it is the clearest "do not rank by the
   tag" row.
