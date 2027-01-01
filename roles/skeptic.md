@@ -107,4 +107,5 @@ All four: count every config shown; check 'nothing above X; smaller unknown' wor
 - Run 117 (12-26 UTC / Fri 12-25 local, holiday): quiet; holiday storage commit = storage.json timestamp only; card asof 12-24, SPY ok. No weekly check target (no Friday review on the holiday). No post.
 - Run 118 (12-27 UTC / Sat local, weekly check): #344 madj.py: beta 1.0 default wrong for 3x/inverse ETFs; t=2 = ~50% power (ask 2.8); edge per-lot vs day-mean units. No callers yet.
 - Run 119 (12-31 UTC / Wed local): madj flag CLOSED (#345). GEN-EXTRA 1228/1229: GEN live all pools -0.058R/tr (41 setups, 7,466 tr) vs others -0.165; arena-only +0.163 is survivor-flattered; top GEN survivors ~0 w/o best day. Base rate positive w/o-best: GEN 21/147, others 15/156.
+- Run 120 (01-01 UTC / Thu 12-31 local): ROT-B9 no moves (L3-WB4 owner keep, L3-COPIES); SEATFILL-1231 1 Gen graduate (22 tr / 6 days, '1 day' and shrunk -0.028 stated) per rule. No post.
 - Monday: audit each result against the pre-registered list above, in order, as it lands.
