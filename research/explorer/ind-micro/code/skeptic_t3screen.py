@@ -94,6 +94,14 @@ for x in PRIM:
         for ge, y in u.groupby("geom"):
             if len(y) >= 200 and y.date.nunique() >= 20: SP.append(dict(reading=x, group=grp, split="exit geometry", level=ge, **{k: v for k, v in fit(y)[0].items() if k in ("n", "days", "slope", "t")}))
         K = u.setup.to_numpy(); z = dm(u.z, K); r = dm(u.rr, K); D = pd.DataFrame(dict(zr=z * r, zz=z * z)).groupby(u.date.to_numpy()).sum().to_numpy(); idx = rng.integers(0, len(D), (4000, len(D))); bs = D[idx, 0].sum(1) / D[idx, 1].sum(1)
-        SP.append(dict(reading=x, group=grp, split="day-block bootstrap (4000)", level="2.5% / 97.5% = %.4f / %.4f ; share of draws > 0 = %.3f" % (np.quantile(bs, .025), np.quantile(bs, .975), (bs > 0).mean()), n=len(u), days=len(D), slope=o["slope"], t=o["t"]))
+        SP.append(dict(reading=x, group=grp, split="day-block bootstrap (4000)", level="2.5%% / 97.5%% = %.4f / %.4f ; share of draws > 0 = %.3f" % (np.quantile(bs, .025), np.quantile(bs, .975), (bs > 0).mean()), n=len(u), days=len(D), slope=o["slope"], t=o["t"]))
         SP.append(dict(reading=x, group=grp, split="days with a positive contribution", level="%d of %d (sign test p = %.3f)" % ((dc > 0).sum(), len(dc), stats.binomtest(int((dc > 0).sum()), len(dc)).pvalue), n=len(u), days=len(dc), slope=o["slope"], t=o["t"]))
 SP = pd.DataFrame(SP); SP.to_csv(OUT / "t3screen_months.csv", index=False); print(SP.round(4).to_string())
+# ---------- 5. USES minus NOT (same fits; not counted): difference of the two slopes, day-clustered on the joint per-day scores
+DF = []; AN = pd.read_csv(RES / "t3_screen_diffs.csv").set_index("reading")
+for x in RD:
+    S_ = {}
+    for grp in ("USES", "NOT"):
+        u = prep(t[t.group == grp], x); K = u.setup.to_numpy(); z = dm(u.z, K); r = dm(u.rr, K); Q = z @ z; b = z @ r / Q; S_[grp] = (b, pd.Series(z * (r - b * z) / Q).groupby(u.date.to_numpy()).sum())
+    d = S_["USES"][0] - S_["NOT"][0]; s = S_["USES"][1].sub(S_["NOT"][1], fill_value=0); G = len(s); se = np.sqrt((s ** 2).sum() * G / (G - 1)); DF.append(dict(reading=x, analyst_diff=AN.uses_minus_not[x], my_diff=d, analyst_t=AN.t[x], my_t=d / se, days=G))
+DF = pd.DataFrame(DF); DF.to_csv(OUT / "t3screen_diffs.csv", index=False); print(DF.round(4).to_string())
