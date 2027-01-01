@@ -108,3 +108,5 @@ Done 2027-01-01 before any fit, with no label, forward return or R read. Script:
 8. **Float16 storage** rounds the stored readings (about 3 significant digits); bins are cut on the stored values, and the pack is the single source for T1, T2 and T4.
 
 **Left open, stated so nobody fills it in later:** the 15 readings overlap heavily (`bb_out20`, `bb_re20`, `bb_walk20`, `bb_dz3`, `bb_xs20` are all functions of `bb_z20`), so several passing together is one finding, not several.
+
+**Pack spot-check (added when the build finished, 438 sessions 2025-04-04..2026-12-31; still no outcome read).** Stored values against a fresh `bb_feats` for the same 3 names x 3 sessions, bars 6..126: 0 missing-value mismatches in all 13 own-stock readings, largest relative difference 0.05% (float16 rounding), categories exact. `bb_xs20` equals the rank of the stored `bb_z20` among names that traded (largest difference 0.008, rounding ties); `bb_spy20` equals SPY's stored `bb_z20` exactly.
