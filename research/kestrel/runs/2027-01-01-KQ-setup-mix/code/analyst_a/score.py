@@ -185,7 +185,8 @@ def bucket(d, rcol, label, extra=None):
              day_t=R.day_t_daily(days), avg_wo_top2=R.wo_top_days(days, 2))
     if extra:
         for c in extra:
-            o["avg_" + c] = float(d[c].mean()) if n else float("nan")
+            # (fix after the real run, formatting only: "avg_" + "r" used to overwrite the row's own avg_r on market-adjusted rows)
+            o["avg_r_after_lr8" if c == "r" else "avg_" + c] = float(d[c].mean()) if n else float("nan")
     return o
 
 

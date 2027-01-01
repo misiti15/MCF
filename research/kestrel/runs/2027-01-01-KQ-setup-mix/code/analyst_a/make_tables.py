@@ -76,7 +76,10 @@ def kept_lines(n, view, tmin="10 lots in each bucket"):
                  f"{s.tally_groups} groups, {s.tally_lots:,} lots ({pct(s.tally_lot_share)}), {s.tally_sessions} sessions; A better in {s.tally_A_better}, "
                  f"B better in {s.tally_B_better}, sign test p {s.tally_sign_p:.3f}.")
     s = sm(n, view, 2)
-    o.append(f"- Paired day t of the pooled gap (sessions carrying both buckets): mean per-session gap {f3(s.paired_mean)}R over {s.paired_sessions} sessions, t {f1(s.paired_t)}.")
+    if s.paired_sessions == 0:
+        o.append("- Paired day t: not defined (whole-session flag: no session carries both buckets).")
+    else:
+        o.append(f"- Paired day t of the pooled gap (sessions carrying both buckets): mean per-session gap {f3(s.paired_mean)}R over {s.paired_sessions} sessions, t {f1(s.paired_t)}.")
     return o
 
 
@@ -174,7 +177,7 @@ out += ["", "## Buckets of the description cells (standard columns)", "",
         "| n | Cut | Population | Window | Bucket | Lots | Sessions | Avg R (row's view) | Avg R w/o best day | Best-day share | Day-clustered t | Avg R w/o top 2 days | Other view |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in B[B.n > 5].itertuples():
     c = CC.iloc[r.n - 1]
-    other = r.avg_r if c.r_view == "r_adjb" else getattr(r, "avg_r_adjb", np.nan)
+    other = getattr(r, "avg_r_after_lr8", np.nan) if c.r_view == "r_adjb" else getattr(r, "avg_r_adjb", np.nan)
     ol = "after LR8 " if c.r_view == "r_adjb" else ("market-adj " if r.n < 40 else "")
     bs = "n/a (total <= 0)" if not np.isfinite(r.best_day_share) else pct(r.best_day_share)
     out.append(f"| {r.n} | {c.cut} | {c.population} | {c.window} | {r.bucket} | {r.lots:,} | {r.sessions} | {f3(r.avg_r)} | {f3(r.avg_wo_best_day)} | {bs} | {f1(r.day_t)} | "
