@@ -291,3 +291,117 @@ cheap draws; T4 needs one pass over the packs. No part of the window is unreacha
 61 sessions (21 since ARENA) is a small number of clusters; C2 has only 3 setups, so its inside-setup answer is
 nearly the pooled one by construction; C1 and C3 share the stop distance; C4 and C5 flags are whole-session
 properties, so their inside-setup gaps compare different days, not the same day.
+
+---
+
+## Amendment 1 (pre-score design review), 2027-01-01
+
+Written by the design skeptic BEFORE any average R by bucket, setup or cell was computed in this run (the only new
+numbers are lot / session counts and flag statistics from `code/prereg_review_counts.py`, which reads no R column).
+Sections 1-11 above stand except where this amendment says otherwise; where they differ, this amendment binds.
+Reasons are in PREREG_REVIEW.md.
+
+### A1. Counts known before scoring (no R read)
+
+| Cut, primary window | A lots | B lots | Sessions | Setups | Setups with >= 10 lots each side | Share of A + B lots in them | V |
+|---|---|---|---|---|---|---|---|
+| C1 | 2,910 | 2,911 | 33 | 112 | 29 | 61% | 0.50 |
+| C2 | 428 | 102 | 25 | 3 | 3 | 100% | 0.96 |
+| C3 | 6,132 | 6,131 | 33 | 213 | 96 | 86% | 0.86 |
+| C4 | 3,788 | 1,713 | 12 (6 up, 6 down) | 185 | 26 | 38% | 0.51 |
+| C5 | 6,966 | 24,865 | 57 (17 / 40) | 306 | 85 | 45% | 0.54 |
+
+So the section 9.2 step-1 screen is already decided: C1, C2, C3 and C5 clear it; **C4 is "cannot tell" on its
+primary window** (12 tide sessions, under the 15-session rule, which applies to every cut as written). C4's tables are
+still printed; its ARENA-to-12-31 row (15 tide sessions) stays a description. The primary window is NOT moved to
+rescue it.
+
+### A2. Frozen numbers (replace "the 1/3 and 2/3 quantiles" wording in 6.3)
+
+- C1 breakpoints (8,731 arena short lots, PUB-1119, `stop_pct` in percent of entry): **0.8487 and 1.6256**.
+  Tight third = stop_pct <= 0.8487; wide third = stop_pct > 1.6256; the rest is the middle third.
+- C3 breakpoints (18,394 arena lots with a quote, PUB-1119): **0.04782 and 0.09724**. Low third = spread_frac <=
+  0.04782; high third = spread_frac > 0.09724.
+- Short lot = `side_lbl == "short"`. Analyst B must land on the same breakpoints to 4 significant figures from its
+  own build, or the difference is traced before any R is read.
+- Own-setup thirds (section 8): inside each setup with >= 30 lots in that window, lots ranked on the variable with
+  ties broken by order of entry time (`rank(method="first")`), cut into three equal parts; top vs bottom. Setups
+  where the variable takes one value only are dropped and counted.
+- Jackknife standard error = sqrt((n - 1) / n x sum of (figure without session i - mean of those)^2), n = sessions
+  with at least one lot in the figure.
+
+### A3. Verdict word per cut (replaces section 9.2; level 2, primary window, in this order)
+
+The original rule gave a word from the point value of I / G alone. With the A1 counts every cut but C4 would get a
+word whatever the data say, and a share taken over a pooled gap that is itself noise means nothing. New rule:
+
+1. **cannot tell**: the section 9.2 step-1 screen, unchanged.
+2. **pooled gap not re-measured**: the pooled gap G under this run's definition has the opposite sign to the
+   published one, or abs(jackknife t of G) < 2. I, W and F are still printed; no split word is given.
+3. Otherwise compute **D = I - W** (= 2 x I - G; it is positive exactly when the inside share is above one half, and
+   does not divide by G) and its jackknife t:
+   - **inside setups (firm)**: D >= 0, F has G's sign, and t of D >= +2.
+   - **which-setup effect (firm)**: D < 0 or F has the opposite sign to G, and t of D <= -2.
+   - **leaning inside setups / leaning which-setup**: the same point rule, abs(t of D) < 2.
+   - **depends on setup weighting**: I and F have opposite signs (SOURCES S3); not firm.
+4. Modifier, unchanged in meaning: "with an inside part established" when F clears the Bonferroni bar with G's sign.
+
+Bonferroni bars (two-sided 0.01 each, 5 tests), with the degrees of freedom fixed now: C1 and C3 32 (bar 2.74); C2
+24 (2.80); **whole-session flags use the smaller side's sessions - 1**: C5 16 (2.92), C4 5 (4.03). The T5 placebo
+override in section 8 still applies where it is higher.
+
+### A4. Verdict for the run (replaces the PASS / PROMISING / FAIL lines of section 9.3; INFRA unchanged)
+
+Counted over the 5 primary cuts (C4 is already out by A1, so at most 4 can be firm):
+
+- **PASS**: tool checks pass with T4 run and met; analysts agree; **at least 3 cuts get a firm word** (either
+  direction).
+- **PROMISING**: tool checks pass, analysts agree, 1 or 2 firm words; or 3+ firm words with T4 "not run".
+- **FAIL**: tool checks pass and no cut gets a firm word, or the analysts end with different words on 2 or more cuts.
+
+The headline stays the count by word: firm inside / firm which-setup / leaning (each way) / depends on weighting /
+pooled gap not re-measured / cannot tell. Any of these is a valid result.
+
+### A5. Other binding changes
+
+1. **Cost is partly a function of the cut variable (C1, C3).** R after LR8 costs charges more to tight stops and
+   wide spreads, and rows before 2026-11-12 (27 of PUB-1119's 33 sessions) carry the MODELLED LR8 cost. For C1 and C3
+   the before-cost gap (`r_gross`: G, I, W, F, jackknife t) is a required companion line at every level, with the
+   cost part (after-cost minus before-cost figure) shown. The word still rests on R after costs. This adds no
+   configuration (same cut, same window, a stated second print) and matches PROT-10's guard wording ("net and gross").
+2. **C2 level 3 (setup x session) is description only.** Of 63 setup-sessions 30 have lots on both sides of 13:00,
+   28 are before-only, 5 after-only, and 1 has >= 10 lots each side. Sessions where a setup was stopped for the day
+   by a per-setup latch before 13:00 (Primary from 10-29) can only be before-only, so the both-sides cells leave out
+   the worst mornings and lean toward the morning. The before-only / after-only counts and the no-overlap line are
+   printed beside it; no tally or sign test is read at that level. The same caution (afternoon lots exist only where
+   the setup was not already stopped) is printed under every table that uses time buckets since 12-02.
+3. **C1 / C3 published population.** The whatworks figures were "all accounts", which then included the Graveyard
+   (trading from 10-21). This run's verdict population is the arena only. To let a reader see why a re-measured
+   pooled figure differs from the published one without pooling the two, **2 description rows are added: Graveyard
+   C1 and C3 on PUB-1119** (own table). Configurations: 39 -> **41** (secondary, description only; Benjamini-Hochberg
+   now over 36 cells).
+4. **T4 is one more read of real R** (the KQ-01 known case, a different variable): counted as **1 reproduction, not
+   a configuration**; total reads of R = 41 + 1. T4 is fixed as: arena lots 2026-10-06..2026-12-24 with a pre-entry
+   range, `pk_rr` built by the KQ-01 code (`research/kestrel/runs/2026-12-27-KQ-vol-forecast/code/analyst_c.py`),
+   pooled thirds by `qcut`, own-setup thirds by `rank(method="first")` inside setups with >= 30 lots, R after LR8
+   costs, gap = active third minus quiet third. Count anchors first: 31,530 pooled lots; 204 setups and 30,388 lots
+   inside. A count miss above 1% is traced before the gap is read. T4 "not run" caps the run at PROMISING (A4).
+5. **T5 placebo: 1,000 draws per cut** (was 500; the 99th percentile of 500 draws rests on 5 values). For C5 the
+   permuted labels break the "one block of dates" shape of the real flag, so the placebo checks the size of the
+   error bar only; C5's note that rulebook and market cannot be separated stands.
+6. **C1 and C3 are not one cut counted twice**: Spearman rank correlation of stop_pct and spread_frac is -0.28 on
+   PUB-1119 arena lots (-0.28 on shorts); of the 2,910 wide-stop short lots 1,377 are also low-spread and 404
+   high-spread. Both stay in the family of 5. Skeptic item 9 (second half) is answered and need not be re-run.
+7. **C4 is a hindsight description** (already stated) and, being "cannot tell" on its primary window, supports no
+   statement about the tide inside setups beyond its printed tables. STRENGTHS section 6 already reports that every
+   tide cell is negative once market-adjusted; this run does not present that as new.
+8. **Order of the report**: cuts are listed C1, C3, C5, C4, C2, so the one cut defined on a single account (C2,
+   Testing H) does not lead the summary.
+9. **No proposal of any kind** follows from a word: not a 13:00 cut-off (PROT-08 backlog remedy), not a stop or
+   spread change (PROT-10, PROT-01), not a day-type switch, not a gate (rule 26). Words describe where a gap sits.
+
+### A6. Final configuration count
+
+Primary 5; secondary windows 14; market-adjusted view 10; own-setup thirds 4; Graveyard 6 (was 4); side table W1 2.
+**Total 41 configurations + 1 reproduction (T4).** Primary family 5 (Bonferroni); 36 description cells
+(Benjamini-Hochberg 10%, flag only).
