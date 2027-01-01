@@ -1,0 +1,15 @@
+**Report only.** This measures next-bar guess quality. Nothing here is a gate, a switch or a filter proposal (rule 26).
+Source for every number on this page: **2-year backtest bars** (1-min SIP, Hunch's 200 names), 16 test months 2025-09..2026-12, 336 sessions, 8,069,186 test rows at h = 1. Walk-forward by month, fit on up to 240 sessions before the month. No Live, Shadow or Session replay number is used. Nothing here is R, so no costs apply.
+
+## Result in short
+- **No reading alone beats the base rate at any horizon.** All 80 skills (16 readings x next bar, 2 bars, 3 bars, bar 2 alone, bar 3 alone) are below 0. Not one 95% CI is above 0.
+  - Next bar (h = 1): from -0.0014% (`mk_chk`, CI -0.0057 to +0.0029) to -0.0162% (`mk_qqq950`, CI -0.0246 to -0.0078, t -3.79). 10 of 16 CIs lie wholly below 0.
+  - h = 2: -0.0025% to -0.0338% (`mk_qqq950`, CI -0.0465 to -0.0211, t -5.22). h = 3: -0.0030% to -0.0375% (`mk_qmS950`, CI -0.0643 to -0.0107, t -2.74).
+  - Looking further ahead does not help: the loss is larger at h = 3 than at h = 1 for all 16 readings. Nothing appears at bar 2 or bar 3 alone either (best -0.0015% and -0.0005%).
+- **Months: no reading is near the bars.** Best is `mk_chk` with 8 of 16 months above 0 at h = 1; the bars are 12 (STRONG) and 10 (USEFUL). The other 15 have 2 to 7. At any label the highest count is 9 of 16.
+- **Direction: it has no stable sign, so there is nothing that "flips".** The top-minus-bottom-fifth gap changes sign between neighbouring months 5 to 11 times out of 15 (8.1 on average: a coin). Months are split 4 to 10 positive against 6 to 12 negative. No reading is significant with opposite signs in the two halves; the largest difference between halves is z 1.22. Six readings change sign between halves, none with |t| above 1.60 in either half.
+- **Why the skill is negative rather than 0:** a market-wide reading has one value per bar, so the table learned in training picks up the drift of those months and the next month does not repeat it. The calibration slope is 0 or below in 4 to 11 of 16 months. This is the pattern I1 saw for its three market-wide readings (-0.008% to -0.011%). Whether that is plain over-fitting of a one-value-per-bar column or real harm is not decided here: T1's placebo rows are the test of that.
+- **Check of the pipeline [added, 1 fit]:** `ret1` alone through this same code gives +0.0624% on I1's 332 sessions (I1 reported +0.0624%) and +0.0639% on the 336 (CI +0.0507 to +0.0772, t 9.47). So the negative numbers are not a code fault.
+- The day-clustered standard error is the larger of the two in most cases (date x bar se / day se: median 0.91, range 0.48 to 1.11), so the day-clustered CIs used here are the strict side.
+
+**For the verdict rule:** T4 gives no reading a month count that could support STRONG or USEFUL on its own. The verdict's month test is on PLUS over FULL and FULL over NOMKT (section 4, from T2).

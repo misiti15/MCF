@@ -1,0 +1,31 @@
+Notes on the direction table:
+- The month t values use about 21 days each, so 1.96 is a loose cut (2.09 is the 5% point at 20 df). At h = 1, 3 month cells are above +1.96 and 29 below -1.96 out of 256; they sit mostly in two months (9 in 2026-01, 9 in 2026-07) because the 16 readings move together. They are not 32 separate findings.
+- `qqq_ret1` is the one reading with a leaning: negative in 12 of 16 months, pooled -0.68 points (t -2.39), last 8 months -0.87 (t -2.58). That is a last-bar reversal, the thing `ret1` already shows (I1), and it still scores below the base rate as a table (-0.0062%, CI -0.0151 to +0.0027).
+- `t4_flip.csv` also carries I1's precision-weighted mean and Q test. Here a month's standard error rises with its spread (correlation up to +0.74), so the weighted mean leans negative and Q is too easy to fail: 4 of 16 readings have Q p < 0.05 at h = 1 (`mk_qqq950` p 0.0005, `mk_qmS950`, `mk_spy950`, `mk_chk` about 0.005). Read as "months differ", which agrees with the coin-like sign changes; the plain mean and median are printed next to them.
+
+## 4. PLUS over FULL and FULL over NOMKT: months and horizons — PLACEHOLDER (from the T2 analyst)
+
+**Not run here.** `code/t4_models.py` is ready (I1's script, versions FULL / NOMKT / PLUS, all 16 months counted, bar-clustered se added), but T2's prediction files did not exist when T4 finished (0 of 48 in the T2 scratch folder). These 4 planned configurations (2 comparisons x h = 2, 3) are **not scored yet**.
+To fill in after `t2.py fit`: `python code/t4_models.py PACK_DIR T2OUT_DIR results` writes `results/t4_models_months.csv` and `results/t4_models_horizon.csv`.
+
+| Comparison | Months above 0 (of 16; bars 12 / 10) | Skill h = 1 [95% CI] | h = 2 | h = 3 |
+|---|---|---|---|---|
+| PLUS over FULL | _to be joined from T2_ | _T2_ | _not run_ | _not run_ |
+| FULL over NOMKT | _to be joined from T2_ | _T2_ | _not run_ | _not run_ |
+
+## Configurations scored in T4
+- **64 planned fits scored** (16 readings x h = 2, h = 3, bar 2 alone, bar 3 alone). None failed, none dropped. The 16 h = 1 fits are T1's fits run again with the identical model and are not new configurations.
+- **1 [added]:** the `ret1` parity fit above.
+- **4 planned, not run:** the two model comparisons at h = 2 and 3 (wait for T2).
+- **Total scored by T4: 65.** Months, halves, day removals, the second standard error, log-loss and the common-row skill are splits or companions of the same fits.
+
+## Caveats
+- These bars are not a virgin holdout (used by the Hunch studies and I1-I10).
+- 13 of the 16 readings are one number per bar for all 200 names: at most 40,656 different values stand behind 8 million rows. Only the day-clustered numbers carry weight.
+- `mk_c30` / `mk_gate1` are missing before 10:00 and `mk_chk` before 10:30 (their own table cell).
+- Features are float16; categories and buckets were cut before rounding.
+- No tuning was done after seeing a result; no reading, bucket or horizon was picked from these tables.
+
+## Files
+- `results/t4_horizon.csv` (16 x 5 rows: skill, CIs, both standard errors, months), `results/t4_months.csv` (per reading x label x month), `results/t4_flip.csv`, `results/t4_halves.csv`, `charts/t4_monthly_skill.png`.
+- Code: `code/t4.py`, `code/t4_flip.py`, `code/t4_chart.py`, `code/t4_report.py` (+ `t4_head.txt`, `t4_tail.txt`), `code/t4_models.py` (not yet run).
