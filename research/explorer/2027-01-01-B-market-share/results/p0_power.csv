@@ -1,0 +1,248 @@
+# Educational only — not financial advice
+test,item,value,unit,note
+split,sessions with a lot (all arena accounts),61.0,sessions,2026-10-06..2026-12-31
+split,sessions with a qualifying-pool lot,61.0,sessions,
+split,early half = first floor(N/2) sessions,30.0,sessions,2026-10-06..2026-11-16
+split,late half,31.0,sessions,2026-11-17..2026-12-31 (N odd: the median session 2026-11-17 is the first late one)
+split,setups with >= 8 active days in each half (P4/P5),30.0,setups,all qualifying: True
+split,  of them long / short (first lot's side),10.0,long,20 short
+split,  of them still in the arena on 12-31,17.0,setups,
+split,  their lots early / late,2738.0,lots early,3948 late
+split,  median active days early / late,13.0,days early,13 late
+split,pool lots early / late (qualifying setups),6473.0,lots early,9410 late
+P1,all pool lots: lots,15883.0,lots,61 days
+P1,all pool lots: day-clustered SE of the mean rest,0.014269477426263852,R per lot,centred day totals
+P1,all pool lots: effective days (sum|e|)^2 / sum e^2,28.68337376164783,days,how many equal days the noise is worth
+P1,"all pool lots: smallest mean seen, 80% power, p < 0.05",0.0404472957262443,R per lot,"= 2.83 SE (flip test, simulated)"
+P1,"all pool lots: smallest mean seen, 80% power, p < 0.01 (Holm worst case of 5)",0.04847750761286925,R per lot,= 3.40 SE
+P1,without cut lots: lots,15475.0,lots,61 days
+P1,without cut lots: day-clustered SE of the mean rest,0.013649136179382718,R per lot,centred day totals
+P1,without cut lots: effective days (sum|e|)^2 / sum e^2,28.357750377697467,days,how many equal days the noise is worth
+P1,"without cut lots: smallest mean seen, 80% power, p < 0.05",0.03824032986257058,R per lot,"= 2.80 SE (flip test, simulated)"
+P1,"without cut lots: smallest mean seen, 80% power, p < 0.01 (Holm worst case of 5)",0.04581928229003765,R per lot,= 3.36 SE
+P1,without 6 fault / half days: lots,14489.0,lots,55 days
+P1,without 6 fault / half days: day-clustered SE of the mean rest,0.01429233737285423,R per lot,centred day totals
+P1,without 6 fault / half days: effective days (sum|e|)^2 / sum e^2,26.847904146170784,days,how many equal days the noise is worth
+P1,"without 6 fault / half days: smallest mean seen, 80% power, p < 0.05",0.03969819915115201,R per lot,"= 2.78 SE (flip test, simulated)"
+P1,"without 6 fault / half days: smallest mean seen, 80% power, p < 0.01 (Holm worst case of 5)",0.04818962436570917,R per lot,= 3.37 SE
+P2,all pool lots: lots,15883.0,lots,61 days
+P2,all pool lots: day-clustered SE of the mean market,0.0321091343475783,R per lot,centred day totals
+P2,all pool lots: effective days (sum|e|)^2 / sum e^2,14.04554187834376,days,how many equal days the noise is worth
+P2,"all pool lots: smallest mean seen, 80% power, p < 0.05",0.0872800778950747,R per lot,"= 2.72 SE (flip test, simulated)"
+P2,"all pool lots: smallest mean seen, 80% power, p < 0.01 (Holm worst case of 5)",0.10392719815458776,R per lot,= 3.24 SE
+P2,without cut lots: lots,15475.0,lots,61 days
+P2,without cut lots: day-clustered SE of the mean market,0.032960354126167116,R per lot,centred day totals
+P2,without cut lots: effective days (sum|e|)^2 / sum e^2,14.006381266535955,days,how many equal days the noise is worth
+P2,"without cut lots: smallest mean seen, 80% power, p < 0.05",0.08949361974763095,R per lot,"= 2.72 SE (flip test, simulated)"
+P2,"without cut lots: smallest mean seen, 80% power, p < 0.01 (Holm worst case of 5)",0.10615980724802992,R per lot,= 3.22 SE
+P2,without 6 fault / half days: lots,14489.0,lots,55 days
+P2,without 6 fault / half days: day-clustered SE of the mean market,0.035136477058900176,R per lot,centred day totals
+P2,without 6 fault / half days: effective days (sum|e|)^2 / sum e^2,13.141946206872742,days,how many equal days the noise is worth
+P2,"without 6 fault / half days: smallest mean seen, 80% power, p < 0.05",0.09421676308132508,R per lot,"= 2.68 SE (flip test, simulated)"
+P2,"without 6 fault / half days: smallest mean seen, 80% power, p < 0.01 (Holm worst case of 5)",0.11290018318772371,R per lot,= 3.21 SE
+P3,qualifying setups,84.0,setups,81 with >= 30 lots
+P3,Holm first-step level 0.05 / setups,0.0005952380952380953,p,"10/20001 = 0.000500: the prereg's own rule keeps 20,000 flips (see amendment)"
+P3,smallest p a day-flip test can give at 15 active days,6.103515625e-05,p,"below the Holm level, so reachable in principle"
+P3,day-clustered SE of avg rest: median setup,0.07730096813603335,R per lot,quartiles 0.054 / 0.120; min 0.009; not reachable on the 0-12 SE grid: 0 setups
+P3,"smallest avg rest seen, 80% power, raw p < 0.05: median setup",0.2361565763445504,R per lot,quartiles 0.179 / 0.363; min 0.048; not reachable on the 0-12 SE grid: 0 setups
+P3,  same AND avg > 0 AND w/o best day > 0: median setup,0.2361565763445504,R per lot,quartiles 0.179 / 0.363; min 0.048; not reachable on the 0-12 SE grid: 0 setups
+P3,"smallest avg rest seen, 80% power, Holm level: median setup",0.45622903560023215,R per lot,quartiles 0.358 / 0.672; min 0.107; not reachable on the 0-12 SE grid: 1 setups
+P3,  same AND avg > 0 AND w/o best day > 0 ('still earns'): median setup,0.45622903560023215,R per lot,quartiles 0.358 / 0.672; min 0.107; not reachable on the 0-12 SE grid: 1 setups
+P3,Holm-level smallest avg rest as a multiple of SE: median,5.3515625,SE,normal theory says 4.27 SE; few days and fat days cost the rest
+P3,setups whose Holm-level smallest visible avg rest is <= 0.10R,0.0,setups,
+P3,setups whose Holm-level smallest visible avg rest is <= 0.25R,13.0,setups,
+P3,setups whose raw-5% smallest visible avg rest is <= 0.10R,6.0,setups,
+P3,SD of rest across lots: median setup,0.7228121250263642,R,for scale
+P3,"Monte-Carlo SD of a p at the Holm level with 20,000 flips",0.00017246503802917167,p,= 29% of the level
+P3,"Monte-Carlo SD of a p at the Holm level with 200,000 flips",5.453823369197396e-05,p,= 9% of the level
+P4/P5,setups,30.0,setups,
+P4/P5,noise of a half's avg rest (root of sum of squared day totals / lots): median setup,0.14504177659533787,R per lot,"uncentred day totals, both halves averaged"
+P4/P5,"noise of a half's avg market part, same form: median setup",0.14054400281707907,R per lot,median ratio market noise / rest noise per setup 1.19
+P4/P5,setup-shuffle critical |Spearman| at p < 0.05,0.3615127919911012,rho,at p < 0.01: 0.464
+P4,"false-alarm rate at nominal 5%, no persistence, ONE sign per day shared by setups",0.0655,share,two-sided; positive side only 0.033; SD of Spearman 0.197 (setup-shuffle 0.186)
+P5,"false-alarm rate at nominal 5%, no persistence, ONE sign per day shared by setups",0.0655,share,positive side only 0.034; SD of D 0.177
+P4,"false-alarm rate at nominal 5%, no persistence, signs separate per setup (described)",0.0475,share,two-sided; positive side only 0.022; SD of Spearman 0.185 (setup-shuffle 0.186)
+P5,"false-alarm rate at nominal 5%, no persistence, signs separate per setup (described)",0.045,share,positive side only 0.017; SD of D 0.171
+P4/P5,"no persistence: chance that P4 alone gives PROMISING (positive, raw p < 0.10)",0.061,share,
+P4/P5,"no persistence: chance that P5 alone gives PROMISING (positive, raw p < 0.10)",0.06,share,
+P4/P5,no persistence: chance that P4 or P5 gives PROMISING,0.1105,share,the P3 yardstick route adds up to 5 points more
+P4/P5,"no persistence: Spearman(early rest, early net) in the sign-randomised worlds, mean",0.6236529477196885,rho,how alike the two early rankings are: the ceiling on what P5 can see
+P4,day-sign null: critical |Spearman| at 5% / 1%,0.381579532814238,rho,1%: 0.485
+P5,day-sign null: critical |D| at 5% / 1%,0.34932146829810895,D,1%: 0.457
+P4/P5,planted spread of true rest edge 0.020 R/lot: rho,0.0032131998516870585,rho,
+P4/P5,planted spread of true rest edge 0.020 R/lot: D,0.0003047830923248083,rho,
+P4/P5,planted spread of true rest edge 0.020 R/lot: rho_net,-0.003858361142009641,rho,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p4_05,0.03166666666666667,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p4_01,0.0033333333333333335,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p4_10,0.06666666666666667,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p4c_05,0.02,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p4c_01,0.0016666666666666668,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p5_05,0.043333333333333335,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p5_01,0.006666666666666667,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p5_10,0.06333333333333334,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p5c_05,0.021666666666666667,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: p5c_01,0.005,power,
+P4/P5,planted spread of true rest edge 0.020 R/lot: rho_rest_net_early,0.6299325176121616,rho,
+P4/P5,planted spread of true rest edge 0.020 R/lot: both,0.0,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: rho,0.06945791620318872,rho,
+P4/P5,planted spread of true rest edge 0.040 R/lot: D,0.021264367816091954,rho,
+P4/P5,planted spread of true rest edge 0.040 R/lot: rho_net,0.02774490174267705,rho,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p4_05,0.05333333333333334,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p4_01,0.018333333333333333,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p4_10,0.11333333333333333,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p4c_05,0.045,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p4c_01,0.018333333333333333,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p5_05,0.043333333333333335,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p5_01,0.016666666666666666,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p5_10,0.06666666666666667,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p5c_05,0.03166666666666667,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: p5c_01,0.011666666666666667,power,
+P4/P5,planted spread of true rest edge 0.040 R/lot: rho_rest_net_early,0.6366065999258435,rho,
+P4/P5,planted spread of true rest edge 0.040 R/lot: both,0.0016666666666666668,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: rho,0.1349543937708565,rho,
+P4/P5,planted spread of true rest edge 0.060 R/lot: D,0.027988876529477194,rho,
+P4/P5,planted spread of true rest edge 0.060 R/lot: rho_net,0.06434334445680384,rho,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p4_05,0.105,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p4_01,0.045,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p4_10,0.20666666666666667,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p4c_05,0.09333333333333334,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p4c_01,0.03333333333333333,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p5_05,0.041666666666666664,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p5_01,0.018333333333333333,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p5_10,0.08,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p5c_05,0.04,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: p5c_01,0.0033333333333333335,power,
+P4/P5,planted spread of true rest edge 0.060 R/lot: rho_rest_net_early,0.6484597701149426,rho,
+P4/P5,planted spread of true rest edge 0.060 R/lot: both,0.0033333333333333335,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: rho,0.22534816462736373,rho,
+P4/P5,planted spread of true rest edge 0.080 R/lot: D,0.0383522432332221,rho,
+P4/P5,planted spread of true rest edge 0.080 R/lot: rho_net,0.1094712643678161,rho,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p4_05,0.23,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p4_01,0.08166666666666667,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p4_10,0.3566666666666667,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p4c_05,0.19166666666666668,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p4c_01,0.065,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p5_05,0.05333333333333334,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p5_01,0.016666666666666666,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p5_10,0.09,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p5c_05,0.028333333333333332,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: p5c_01,0.011666666666666667,power,
+P4/P5,planted spread of true rest edge 0.080 R/lot: rho_rest_net_early,0.6704938820912124,rho,
+P4/P5,planted spread of true rest edge 0.080 R/lot: both,0.006666666666666667,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: rho,0.30486837226548014,rho,
+P4/P5,planted spread of true rest edge 0.100 R/lot: D,0.05001408972932889,rho,
+P4/P5,planted spread of true rest edge 0.100 R/lot: rho_net,0.1674794215795328,rho,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p4_05,0.395,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p4_01,0.17666666666666667,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p4_10,0.5133333333333333,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p4c_05,0.35,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p4c_01,0.14666666666666667,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p5_05,0.06,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p5_01,0.021666666666666667,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p5_10,0.1,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p5c_05,0.03833333333333333,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: p5c_01,0.0033333333333333335,power,
+P4/P5,planted spread of true rest edge 0.100 R/lot: rho_rest_net_early,0.7036440489432703,rho,
+P4/P5,planted spread of true rest edge 0.100 R/lot: both,0.011666666666666667,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: rho,0.39564553207267333,rho,
+P4/P5,planted spread of true rest edge 0.125 R/lot: D,0.04106859473489062,rho,
+P4/P5,planted spread of true rest edge 0.125 R/lot: rho_net,0.2467964404894327,rho,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p4_05,0.59,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p4_01,0.385,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p4_10,0.7066666666666667,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p4c_05,0.56,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p4c_01,0.32666666666666666,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p5_05,0.04833333333333333,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p5_01,0.013333333333333334,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p5_10,0.085,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p5c_05,0.015,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: p5c_01,0.0,power,
+P4/P5,planted spread of true rest edge 0.125 R/lot: rho_rest_net_early,0.7388490915832406,rho,
+P4/P5,planted spread of true rest edge 0.125 R/lot: both,0.013333333333333334,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: rho,0.4813807934742306,rho,
+P4/P5,planted spread of true rest edge 0.150 R/lot: D,0.05138227660363366,rho,
+P4/P5,planted spread of true rest edge 0.150 R/lot: rho_net,0.3048216536892844,rho,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p4_05,0.7766666666666666,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p4_01,0.5516666666666666,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p4_10,0.8633333333333333,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p4c_05,0.75,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p4c_01,0.5066666666666667,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p5_05,0.06166666666666667,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p5_01,0.013333333333333334,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p5_10,0.11,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p5c_05,0.011666666666666667,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: p5c_01,0.0016666666666666668,power,
+P4/P5,planted spread of true rest edge 0.150 R/lot: rho_rest_net_early,0.765193177604746,rho,
+P4/P5,planted spread of true rest edge 0.150 R/lot: both,0.013333333333333334,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: rho,0.6250611790878755,rho,
+P4/P5,planted spread of true rest edge 0.200 R/lot: D,0.05584427141268075,rho,
+P4/P5,planted spread of true rest edge 0.200 R/lot: rho_net,0.44063403781979976,rho,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p4_05,0.9716666666666667,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p4_01,0.905,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p4_10,0.985,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p4c_05,0.9583333333333334,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p4c_01,0.87,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p5_05,0.06333333333333334,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p5_01,0.008333333333333333,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p5_10,0.125,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p5c_05,0.0016666666666666668,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: p5c_01,0.0,power,
+P4/P5,planted spread of true rest edge 0.200 R/lot: rho_rest_net_early,0.8190129773822766,rho,
+P4/P5,planted spread of true rest edge 0.200 R/lot: both,0.011666666666666667,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: rho,0.7767934742306266,rho,
+P4/P5,planted spread of true rest edge 0.300 R/lot: D,0.04559658880237301,rho,
+P4/P5,planted spread of true rest edge 0.300 R/lot: rho_net,0.6264048943270301,rho,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p4_05,1.0,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p4_01,0.9983333333333333,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p4_10,1.0,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p4c_05,1.0,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p4c_01,0.995,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p5_05,0.065,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p5_01,0.016666666666666666,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p5_10,0.145,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p5c_05,0.0,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: p5c_01,0.0,power,
+P4/P5,planted spread of true rest edge 0.300 R/lot: rho_rest_net_early,0.8817441601779755,rho,
+P4/P5,planted spread of true rest edge 0.300 R/lot: both,0.02,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: rho,0.8968364849833148,rho,
+P4/P5,planted spread of true rest edge 0.500 R/lot: D,0.027192436040044492,rho,
+P4/P5,planted spread of true rest edge 0.500 R/lot: rho_net,0.8078976640711902,rho,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p4_05,1.0,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p4_01,1.0,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p4_10,1.0,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p4c_05,1.0,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p4c_01,1.0,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p5_05,0.06833333333333333,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p5_01,0.013333333333333334,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p5_10,0.11333333333333333,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p5c_05,0.0,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: p5c_01,0.0,power,
+P4/P5,planted spread of true rest edge 0.500 R/lot: rho_rest_net_early,0.9428772710418983,rho,
+P4/P5,planted spread of true rest edge 0.500 R/lot: both,0.018333333333333333,power,
+P4/P5,"80% power, P4 raw p < 0.05 (setup shuffle): planted spread needed",0.155982905982906,R per lot,"expected observed Spearman(early rest, late rest) 0.50, expected D +0.05"
+P4/P5,"80% power, P4 p < 0.01 (Holm worst case): planted spread needed",0.1851415094339623,R per lot,"expected observed Spearman(early rest, late rest) 0.58, expected D +0.05"
+P4/P5,"80% power, P4 raw p < 0.10 (PROMISING): planted spread needed",0.13989361702127662,R per lot,"expected observed Spearman(early rest, late rest) 0.45, expected D +0.05"
+P4/P5,"80% power, P4 day-sign null 5%: planted spread needed",0.162,R per lot,"expected observed Spearman(early rest, late rest) 0.52, expected D +0.05"
+P4/P5,"80% power, P4 day-sign null 1%: planted spread needed",0.19036697247706424,R per lot,"expected observed Spearman(early rest, late rest) 0.60, expected D +0.05"
+P4/P5,"80% power, P5 raw p < 0.05 (bootstrap): planted spread needed",,R per lot,not reached on the grid up to 0.50 R/lot
+P4/P5,"80% power, P5 p < 0.01 (Holm worst case): planted spread needed",,R per lot,not reached on the grid up to 0.50 R/lot
+P4/P5,"80% power, P5 raw p < 0.10 (PROMISING): planted spread needed",,R per lot,not reached on the grid up to 0.50 R/lot
+P4/P5,"80% power, P5 day-sign null 5%: planted spread needed",,R per lot,not reached on the grid up to 0.50 R/lot
+P4/P5,"80% power, P5 day-sign null 1%: planted spread needed",,R per lot,not reached on the grid up to 0.50 R/lot
+P4/P5,"80% power, P4 and P5 both p < 0.0125 (PASS route 2, best case): planted spread needed",,R per lot,not reached on the grid up to 0.50 R/lot
+leak,"standard error of the 40-day beta, per lot: median",0.40401396734361367,beta,quartiles 0.26 / 0.63; 90th pct 0.94
+leak,|SPY return in the lot's window|: median,19.00736703560668,bp,"90th pct 68 bp (size only, no sign)"
+leak,"pool: SD of market leaked into the mean rest, fresh error each symbol-day",0.0015252956972836604,R per lot,compare with P1's SE
+leak,"per setup: SD of leak in avg rest, fresh error each symbol-day: median",0.011162281181516211,R per lot,"quartiles 0.0076 / 0.0167; max 0.199; as a share of the setup's SE: median 14%, max 71%"
+leak,"P4/P5 setups, early half: SD of leak in avg rest, fresh error each symbol-day: median",0.018523153959532426,R per lot,max 0.037; against half noise 0.145
+leak,"P4/P5 setups, late half: SD of leak in avg rest, fresh error each symbol-day: median",0.012958613706333258,R per lot,max 0.031; against half noise 0.145
+leak,"pool: SD of market leaked into the mean rest, same error for a symbol all window (worst case)",0.0015010675205582686,R per lot,compare with P1's SE
+leak,"per setup: SD of leak in avg rest, same error for a symbol all window (worst case): median",0.011412423248190222,R per lot,"quartiles 0.0078 / 0.0171; max 0.185; as a share of the setup's SE: median 13%, max 66%"
+leak,"P4/P5 setups, early half: SD of leak in avg rest, same error for a symbol all window (worst case): median",0.019794957419157794,R per lot,max 0.037; against half noise 0.145
+leak,"P4/P5 setups, late half: SD of leak in avg rest, same error for a symbol all window (worst case): median",0.012918535582872117,R per lot,max 0.034; against half noise 0.145
+leak,"pool day totals: SD of leaked market (across draws, avg day)",3.0530389608889026,R per day,
+leak,pool day totals: SD across days of market,64.68678843418043,R per day,leak variance = 0.2% of it
+leak,pool day totals: SD across days of rest,39.68045834232452,R per day,leak variance = 0.6% of it
+leak,pool day totals: SD across days of net,84.53423466874628,R per day,leak variance = 0.1% of it
+leak,"lots with |beta| > 3 (leveraged / inverse ETFs), qualifying pool",3261.0,lots,their share of the leak variance 12%; median se_beta there 0.69
+leak,relative error se_beta / |beta|: median lot,0.2609637144805476,ratio,"lots where se_beta > |beta|: 2,126"
