@@ -1,0 +1,37 @@
+Educational only — not financial advice
+pull log: {'requests_this_run': 131, 'max_requests_in_any_60s': 30, 'name_sessions_planned': 2015, 'rows': 2015, 'seconds': 260}
+planned 2015 | a quote found 2015 (100.0%) | two-sided quote at most 15 s old at 09:51:00: 1950 (96.8%) | pages max 1 (5 = possibly cut)
+                                               0                  1                          2                                3                     4                          5                            6                                      7                                     8
+group                           swapped in (all)  swapped out (all)  s9 top 50, headline (all)  s9 top 50, no headline (seeded)  flagged movers (all)  unflagged movers (seeded)  flagged non-movers (seeded)  flagged movers NOT in s9 top 50 (all)  results-headline names in the sample
+n                                            354                352                        463                              288                   353                        288                          288                                    223                                   104
+quote %                                    100.0              100.0                      100.0                            100.0                 100.0                      100.0                        100.0                                  100.0                                 100.0
+spread bp median                           14.86              16.26                      17.95                            15.81                 19.33                      13.83                         14.0                                  18.02                                 24.71
+spread bp p75                              28.55               31.4                      35.31                            30.64                  34.9                      29.43                        27.71                                  29.31                                 48.24
+spread cents median                         20.0               10.0                       22.0                             13.5                  23.0                        7.0                         15.0                                   20.0                                  29.5
+spread in R median                          0.16               0.18                       0.18                             0.18                  0.21                       0.15                         0.14                                    0.2                                  0.24
+<= 30 bp %                                 76.55              72.16                      68.03                            73.61                 69.12                      75.69                        79.17                                  75.78                                 59.62
+<= ATR/16 %                                67.51              62.78                      60.04                            63.19                 53.82                      65.97                        70.83                                   58.3                                 51.92
+gate pass %                                64.12              59.66                      56.16                            60.76                 51.27                      63.54                        65.28                                   56.5                                 47.12
+common+ETB %                               95.48               82.1                      93.52                            79.86                 93.77                      63.54                        96.18                                  95.96                                 95.19
+gate AND common+ETB %                      61.58              44.89                      53.56                            44.44                 48.73                      34.72                         62.5                                  53.81                                 45.19
+spread+LR8 in R median                      0.19               0.23                       0.22                             0.23                  0.24                        0.2                         0.18                                   0.24                                  0.27
+spread+LR8 <= 0.15R %                      35.03              28.69                      30.67                            25.35                 24.93                      32.29                        40.28                                  27.35                                 26.92
+|09:51->15:54| / spread median               8.5               6.65                       7.54                             6.54                 11.33                      17.75                          7.5                                  12.26                                  8.74
+
+per-session differences (points of share)
+X30 U6 (registered, done post-hoc): gate pass, swapped-in minus swapped-out: 64.06 vs 59.72 | difference n 706 / 24 s | avg +4.33 | w/o best +2.67 | w/o top2 +1.13 | best-day share 41% | day t +1.01 | carry t +1.04 | + days 12/24
+X31 gate AND common+ETB, swapped-in minus swapped-out: 61.70 vs 44.63 | difference n 706 / 24 s | avg +17.07 | w/o best +14.82 | w/o top2 +13.01 | best-day share 17% | day t +3.89 | carry t +4.58 | + days 18/24
+X32 gate pass, flagged movers minus unflagged movers: 51.45 vs 63.54 | difference n 641 / 24 s | avg -12.09 | w/o best -14.29 | w/o top2 -16.20 | best-day share n/a | day t -2.53 | carry t -2.47 | + days 5/24
+X33 gate pass, headline minus no-headline names inside s9's top 50: 57.02 vs 60.76 | difference n 751 / 24 s | avg -3.74 | w/o best -4.99 | w/o top2 -6.09 | best-day share n/a | day t -1.11 | carry t -1.75 | + days 10/24
+X34 median spread (bp) at 09:51, swapped-in minus swapped-out (U5 said the table: +0.46 bp half-spread): 14.89 vs 16.38 | difference n 706 / 24 s | avg -1.49 | w/o best -2.12 | w/o top2 -2.77 | best-day share n/a | day t -0.93 | carry t -0.71 | + days 9/24
+
+movers a session that are flagged AND pass the gate AND are common+ETB (takeable as a name; direction unknown):
+      flagged_movers  gate  take  not_in_top50  not_in_top50_take
+mean            14.7   7.5   7.2           9.3                5.0
+min              5.0   1.0   0.0           1.0                0.0
+50%             16.0   8.0   8.0           9.0                5.5
+max             25.0  14.0  13.0          16.0               10.0
+pooled: 353 flagged movers -> gate 181 -> gate+borrow 172; of the 223 outside s9's top 50: 120
+swap table after the gate: swapped-in movers 29 -> gate+borrow 11; swapped-out movers 37 -> gate+borrow 13
+
+POST-HOC configurations in this script: 5 (X30-X34; X30 = the registered U6)

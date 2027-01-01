@@ -2,11 +2,20 @@ Educational only — not financial advice
 
 # KH-10 PROPOSALS
 
-**Trading, setups, exits, config: none.** Nothing was scored, so there is nothing to propose for any account, and nothing here goes to the backlog.
+**Trading, setups, exits, filters, sizing, config: none.**
 
-Research housekeeping only (for the next Kestrel run; no owner decision needed):
+All three lanes failed (NOTES.md). A headline before 09:50 adds no movers to the 09:50 list (−0.74 points of recall@50, 24 sessions, day t −0.95; bar study on Live session bars with live-ingested news), headline names do not move more after 09:50 than matched names, and half of the flagged movers fail the spread gate at 09:51. There is no mechanism left standing and no day-type condition to attach, so there is no setup idea. Nothing goes to `research/backlog.jsonl`. Nothing is applied.
 
-1. **Re-open KH-10 with a two-line PREREG amendment before any score**: floor = "both lists complete (25 up + 25 down) on every scored session"; target = `y` (KH-04's label, to 15:00), `y1530` as a disclosed side check. Then rebuild with the committed code (about 20 minutes, about 830 Alpaca GET, market closed) and score the 69 registered configurations, HOLDOUT once. No new configuration is added by the amendment.
-2. **Write INFRA floors on the thing they protect.** A floor meant to catch a short mover list should count list rows per side, not distinct names: a session's two lists share names (39-50 distinct of 50 on the 43 sessions built here).
-3. **Count before registering.** Where a floor depends on a count that needs no outcome (sessions, rows, list sizes), have the pre-registration read it from a prior run's build files (KH-06's `sessions.csv` had the list sizes) so a floor cannot fail on its own wording.
-4. **One target definition per lane.** KH-04's list stops at 15:00 and KH-06's at 15:30; a PREREG that cites "the catalogue list" should name the file and its last decision point.
+Not proposed, on purpose:
+- Any use of the headline tag as a filter, gate, watch-list switch or sizing tilt on existing setups (rule 26 ask-first; and the result gives no reason to ask).
+- A re-cut of these 43 sessions (other windows, other weights, sub-groups). Every weight and every cut tried after the fact also fails; more cuts would only be fitting.
+- A forward re-score of the tag. The small matched link in lane B (about +0.5 point) would need roughly 130 sessions to read and sits in names the price list already holds.
+
+Research housekeeping only (for later Kestrel runs; no owner decision needed):
+
+1. **Write data floors on the thing they protect.** A floor meant to catch a short mover list counts list rows per side, not distinct names (the two lists share names: 39-50 distinct of 50). A pre-registration that cites "the catalogue list" names the file and its last decision point.
+2. **Judge an added tag against a random tag, not against zero.** Adding any tag at a fixed weight to a ranked list costs about one point of recall by itself.
+3. **Keep a news test inside one season.** A fitting block in results season and a test block outside it flatters the fitting block (KH-34).
+4. **Clean the news tags before the next news study.** Drop items that do not name the company and attach holiday items to the next scored session (KH-35).
+
+Registry: KH-32, KH-33, KH-34 kept (texts revised with what this run found); KH-35 added.

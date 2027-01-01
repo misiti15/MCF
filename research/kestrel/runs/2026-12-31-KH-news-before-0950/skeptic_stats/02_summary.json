@@ -1,0 +1,150 @@
+{
+ "note": "Educational only - not financial advice",
+ "source": "bar study on Live session bars (pre-live fits: 2-year history bars to 2026-10-05, then Live session bars) with live-ingested news stamps",
+ "s9_reproduction_max_coef_gap": 4.4172941326969806e-07,
+ "refit_coefs": {
+  "R1 refit 2025-04-07..2026-05-21 (reproduction of s9)": {
+   "intercept": -6.1472697157657334,
+   "atr_pct_pr": 0.1019355077951345,
+   "ladv_pr": -0.19965067265781472,
+   "prng_pr": 0.20140754998825125,
+   "rr5_pr": 0.07876930961267213,
+   "pdv_pr": 0.6041723518858407,
+   "gap_pr": 0.8166274200401396,
+   "or20_pr": 2.232583472777426,
+   "rvol20_pr": 1.4006107644536,
+   "fo20_pr": -0.09519074923050282
+  },
+  "R2 refit 2025-04-07..2026-10-16": {
+   "intercept": -5.9668059362939445,
+   "atr_pct_pr": 0.05182531262074744,
+   "ladv_pr": -0.24796842798155583,
+   "prng_pr": 0.2143024663953792,
+   "rr5_pr": 0.1266121495755938,
+   "pdv_pr": 0.5721357708606427,
+   "gap_pr": 0.7235662950357031,
+   "or20_pr": 2.1611748122860015,
+   "rvol20_pr": 1.3324588885203326,
+   "fo20_pr": -0.10997518589007907
+  },
+  "R3 refit 2026-06-01..2026-10-16 (recent only)": {
+   "intercept": -5.442302663522342,
+   "atr_pct_pr": -0.1158222604243115,
+   "ladv_pr": -0.3542540478922973,
+   "prng_pr": 0.27376098315249375,
+   "rr5_pr": 0.26473805470382156,
+   "pdv_pr": 0.424087896878217,
+   "gap_pr": 0.45740578567443146,
+   "or20_pr": 1.918601996950316,
+   "rvol20_pr": 1.160399273417281,
+   "fo20_pr": -0.136038565049282
+  },
+  "R4 refit 2025-04-07..2026-10-16 + DEV": {
+   "intercept": -5.983892774505247,
+   "atr_pct_pr": 0.05538633560711256,
+   "ladv_pr": -0.26263850714459874,
+   "prng_pr": 0.21118881832831335,
+   "rr5_pr": 0.11554514419064423,
+   "pdv_pr": 0.5761912905575799,
+   "gap_pr": 0.7240308140157335,
+   "or20_pr": 2.1855866327077247,
+   "rvol20_pr": 1.3396316533653014,
+   "fo20_pr": -0.10661066755212278
+  },
+  "R5 refit DEV only (= DA1 baseline arm)": {
+   "intercept": -6.387728601721209,
+   "atr_pct_pr": 0.1576573380682393,
+   "ladv_pr": -0.6208048686037907,
+   "prng_pr": 0.12490795417915555,
+   "rr5_pr": -0.09645615864044671,
+   "pdv_pr": 0.6426607647353965,
+   "gap_pr": 0.6967801592593935,
+   "or20_pr": 2.7231918021654504,
+   "rvol20_pr": 1.489466104295877,
+   "fo20_pr": 0.02113115525995358
+  }
+ },
+ "kh04_coefs": {
+  "intercept": -6.147270065744916,
+  "coef": {
+   "atr_pct_pr": 0.10193567063779439,
+   "ladv_pr": -0.19965031425353652,
+   "prng_pr": 0.20140798814643596,
+   "rr5_pr": 0.07876924779882391,
+   "pdv_pr": 0.6041720310472094,
+   "gap_pr": 0.8166272109573508,
+   "or20_pr": 2.232583863248598,
+   "rvol20_pr": 1.4006103984108844,
+   "fo20_pr": -0.09519030750108955
+  }
+ },
+ "s9_recall50": {
+  "fit_span_280_sessions": 29.866299687167896,
+  "fit_span_sd": 13.826771596773227,
+  "post_fit_2026_06_to_10_16": 22.52038983017022,
+  "post_fit_sessions": 97,
+  "by_block": [
+   {
+    "block": "dev",
+    "sessions": 16,
+    "recall50": 32.35274712994849,
+    "sd": 11.928673904429848,
+    "random": 4.304830657365748,
+    "n_E": 1162.9375
+   },
+   {
+    "block": "holdout",
+    "sessions": 24,
+    "recall50": 22.371492296402163,
+    "sd": 7.949076616888242,
+    "random": 4.224852179506705,
+    "n_E": 1184.8333333333333
+   },
+   {
+    "block": "prelive",
+    "sessions": 387,
+    "recall50": 27.93085272856525,
+    "sd": 13.504722586937458,
+    "random": 4.66780640312229,
+    "n_E": 1086.4186046511627
+   },
+   {
+    "block": "purge",
+    "sessions": 3,
+    "recall50": 30.232963591626202,
+    "sd": 7.294669172332879,
+    "random": 4.151883984233689,
+    "n_E": 1205.0
+   },
+   {
+    "block": "repro1019",
+    "sessions": 1,
+    "recall50": 14.285714285714286,
+    "sd": NaN,
+    "random": 4.444444444444445,
+    "n_E": 1125.0
+   }
+  ]
+ },
+ "headline_weight": {
+  "frozen_ratio": 0.46853936383550715,
+  "holdout_in_sample_ratio": 0.16716238582536297,
+  "holdout_loso_mean_ratio": 0.1670443239257012,
+  "DEV first 8": 0.4800395350214388,
+  "DEV last 8": 0.4530872700579338,
+  "DEV, names without a results headline": 0.18327901279004472
+ },
+ "extra_configurations_part2": [
+  "A1 form on baseline R2 refit 2025-04-07..2026-10-16",
+  "A1 form on baseline R3 refit 2026-06-01..2026-10-16 (recent only)",
+  "A1 form on baseline R4 refit 2025-04-07..2026-10-16 + DEV",
+  "A1 on the HOLDOUT at fixed c/b = 0.1",
+  "A1 on the HOLDOUT at fixed c/b = 0.2",
+  "A1 on the HOLDOUT at fixed c/b = 0.3",
+  "A1 on the HOLDOUT at fixed c/b = 0.7",
+  "A1 on the HOLDOUT at fixed c/b = 1.0",
+  "A1 on the HOLDOUT at fixed c/b = 1.5",
+  "A1 with the weight fitted IN-SAMPLE on the HOLDOUT",
+  "A1 with the weight fitted leave-one-session-out on the HOLDOUT"
+ ]
+}

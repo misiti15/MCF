@@ -1,0 +1,93 @@
+Educational only — not financial advice
+== A. Reproduction (own top-k, own statistics; matcher imported)
+A1 reproduced: n 28,436 / 24 s | avg -0.74 | w/o best -1.06 | w/o top2 -1.38 | best-day share n/a | day t -0.95 | carry t -1.05 | + days 7/24 | levels 21.63 vs 22.37 | movers 239 vs 247 of 1113
+B1 reproduced: n 6,906 / 24 s | avg +0.73 | w/o best +0.58 | w/o top2 +0.47 | best-day share 23% | day t +2.02 | carry t +1.77 | + days 15/24 | levels 5.10 vs 4.37
+C1 reproduced: n 6,752 / 24 s | avg +0.24 | w/o best +0.15 | w/o top2 +0.07 | best-day share 38% | day t +0.73 | carry t +0.63 | + days 14/24 | levels 4.44 vs 4.20
+
+== B. Amendment 1 sensitivity (would the old reading - drop DEV 2026-10-30 - change the gated answer?)
+full-DEV refit: s9 1.060086 hl_any 0.496692 (frozen 1.060086 / 0.496692)
+DEV without 2026-10-30 (15 sessions): s9 1.048850 hl_any 0.502353, c/b 0.4790 (frozen 0.4685)
+X01 A1 with the S1 weight fitted on DEV without 2026-10-30: n 28,436 / 24 s | avg -0.74 | w/o best -1.06 | w/o top2 -1.38 | best-day share n/a | day t -0.95 | carry t -1.05 | + days 7/24 | names_differ_vs_frozen_list 8
+B1 / C1 carry no fitted weight: dropping a DEV session cannot change their HOLDOUT value.
+
+== C. Usability counts (HOLDOUT, per session)
+                           mean    min    50%    max
+flagged                   287.8  164.0  290.5  373.0
+flagged_res                 6.4    0.0    5.0   14.0
+flagged_in_top50           19.6    5.0   20.5   32.0
+movers                     46.4   41.0   46.0   50.0
+flagged_movers             14.9    5.0   16.0   25.0
+flagged_movers_in_top50     5.5    2.0    5.0   13.0
+flagged_movers_shortable   14.0    4.0   15.0   24.0
+swapped_in                 15.0   10.0   16.0   20.0
+swapped_in_hits             1.2    0.0    1.0    4.0
+swapped_out_hits            1.5    0.0    1.0    5.0
+top50_hits_s9              10.3    4.0   10.5   17.0
+top50_hits_S1              10.0    4.0   10.0   17.0
+pooled: precision of the tag 5.18% (358 of 6906) | base 3.91% | no headline 3.51% | s9 top 50 20.58% | S1 top 50 19.92%
+flagged movers: 358; already in s9 top 50: 131; new to the list via S1: 29; pushed out: 37
+  borrow flag, all eligible: common+ETB (snapshot) 71.1% | class unknown 13.7% | lev/inv 3.6% | n 28436
+  borrow flag, flagged: common+ETB (snapshot) 94.4% | class unknown 4.8% | lev/inv 0.1% | n 6906
+  borrow flag, flagged movers: common+ETB (snapshot) 93.6% | class unknown 6.4% | lev/inv 0.0% | n 358
+  borrow flag, unflagged movers: common+ETB (snapshot) 65.4% | class unknown 19.2% | lev/inv 8.5% | n 755
+  borrow flag, swapped in: common+ETB (snapshot) 95.3% | class unknown 4.5% | lev/inv 0.0% | n 359
+  borrow flag, swapped out: common+ETB (snapshot) 82.5% | class unknown 10.6% | lev/inv 1.9% | n 359
+  borrow flag, swapped-in hits: common+ETB (snapshot) 89.7% | class unknown 10.3% | lev/inv 0.0% | n 29
+  borrow flag, swapped-out hits: common+ETB (snapshot) 78.4% | class unknown 13.5% | lev/inv 2.7% | n 37
+
+== D. Is the fail an artefact of the DEV weight? weight grid scored on the HOLDOUT (post-hoc; an upper bound, not a result)
+X02 A1 form, c/b = 0.1 (frozen 0.47): n 28,436 / 24 s | avg -0.08 | w/o best -0.28 | w/o top2 -0.40 | best-day share n/a | day t -0.25 | carry t -0.27 | + days 4/24 | swaps_a_session 3.08
+X03 A1 form, c/b = 0.25 (frozen 0.47): n 28,436 / 24 s | avg -0.36 | w/o best -0.57 | w/o top2 -0.70 | best-day share n/a | day t -0.88 | carry t -0.98 | + days 6/24 | swaps_a_session 8.00
+X04 A1 form, c/b = 1.0 (frozen 0.47): n 28,436 / 24 s | avg -3.29 | w/o best -3.88 | w/o top2 -4.45 | best-day share n/a | day t -2.45 | carry t -1.93 | + days 5/24 | swaps_a_session 26.88
+X05 A1 form, c/b = 2.0 (frozen 0.47): n 28,436 / 24 s | avg -5.21 | w/o best -5.79 | w/o top2 -6.27 | best-day share n/a | day t -3.98 | carry t -2.94 | + days 5/24 | swaps_a_session 30.33
+X06 A1 form, weight FITTED ON THE HOLDOUT itself (in-sample oracle, c/b 0.167): n 28,436 / 24 s | avg -0.72 | w/o best -0.94 | w/o top2 -1.09 | best-day share n/a | day t -1.85 | carry t -2.06 | + days 3/24 | swaps_a_session 5.21
+
+== E. Sub-populations (post-hoc; 'no lift' hiding something?)
+X07 B1 form inside ladv tercile 1 of 3 (1 = least liquid): n 1,599 / 24 s | avg +1.69 | w/o best +1.12 | w/o top2 +0.93 | best-day share 36% | day t +2.25 | carry t +2.55 | + days 16/24 | unit 6.73, ctrl 5.04
+X08 B1 form inside ladv tercile 2 of 3 (1 = least liquid): n 2,063 / 24 s | avg +0.91 | w/o best +0.69 | w/o top2 +0.45 | best-day share 28% | day t +1.63 | carry t +1.40 | + days 15/24 | unit 5.49, ctrl 4.58
+X09 B1 form inside ladv tercile 3 of 3 (1 = least liquid): n 3,244 / 24 s | avg +0.07 | w/o best -0.13 | w/o top2 -0.31 | best-day share 273% | day t +0.16 | carry t +0.16 | + days 12/24 | unit 4.00, ctrl 3.93
+X10 B1 form, target y_up (who only: member of that list): n 6,906 / 24 s | avg +0.38 | w/o best +0.26 | w/o top2 +0.17 | best-day share 36% | day t +1.70 | carry t +1.80 | + days 16/24 | unit 2.81, ctrl 2.42
+X11 B1 form, target y_dn (who only: member of that list): n 6,906 / 24 s | avg +0.58 | w/o best +0.47 | w/o top2 +0.38 | best-day share 21% | day t +2.16 | carry t +1.65 | + days 17/24 | unit 2.86, ctrl 2.28
+X12 A1 lists, recall over y_up members: n 28,436 / 24 s | avg -1.33 | w/o best -1.74 | w/o top2 -2.00 | best-day share n/a | day t -1.36 | carry t -1.71 | + days 5/24 | S1 23.17, s9 24.50
+X13 A1 lists, recall over y_dn members: n 28,436 / 24 s | avg -0.50 | w/o best -1.04 | w/o top2 -1.45 | best-day share n/a | day t -0.47 | carry t -0.54 | + days 7/24 | S1 25.00, s9 25.50
+X14 B1 form, common+ETB names only (units and controls): n 6,509 / 24 s | avg +1.00 | w/o best +0.90 | w/o top2 +0.81 | best-day share 14% | day t +2.78 | carry t +2.01 | + days 19/24 | unit 5.05, ctrl 4.04
+X15 A1 lists, recall over common+ETB movers: n 28,436 / 24 s | avg +0.07 | w/o best -0.70 | w/o top2 -1.15 | best-day share 1088% | day t +0.06 | carry t +0.06 | + days 8/24
+X16 B1 form, exactly 2 items AND outside s9's top 50 (DC2-2 was +1.79): n 1,182 / 24 s | avg -0.15 | w/o best -0.37 | w/o top2 -0.57 | best-day share n/a | day t -0.31 | carry t -0.27 | + days 9/24 | unit 3.36, ctrl 3.51
+X17 B1 form, top gap tercile AND outside s9's top 50 (DB1 top gap was +2.57): n 2,044 / 24 s | avg +0.19 | w/o best -0.01 | w/o top2 -0.24 | best-day share 107% | day t +0.33 | carry t +0.44 | + days 11/24 | unit 3.77, ctrl 3.57
+X18 B1 form, units at s9 rank 51-100 (the names a re-order could pull in): n 406 / 24 s | avg -0.49 | w/o best -1.33 | w/o top2 -2.14 | best-day share n/a | day t -0.25 | carry t -0.34 | + days 8/24 | unit 8.01, ctrl 8.50
+results-headline names: 154; in s9 top 50 92; movers 52, of them in top 50 50; results names OUTSIDE top 50: 62 names, 2 movers (3.2%)
+
+== F. Direction-free move sizes after 09:50 (sizes only: no side, no trade, no simulator) and the cost line
+rows with a 09:51 bar and 11:21 / 15:54 prices: 97.5% (27,737)
+                       group     n  rx_atr_mean  rx_atr_med  best_atr_med  abs_to_1121_bp_med  abs_to_1554_bp_med  abs_to_1554_R_med  lr8_rt_bp_med  strict_rt_bp_med  lr8_rt_R_med  strict_rt_R_med  strict_R_p90  share_strict_le_0.15R  share_lr8_le_0.15R  share_abs1554_gt_2x_strict
+                all eligible 27737         0.38        0.31          0.44               65.19               99.54               1.06           2.50              5.92          0.03             0.07          0.16                  87.46               99.04                       91.10
+                 no headline 20951         0.39        0.31          0.43               63.61               98.38               1.04           2.62              6.14          0.03             0.07          0.17                  85.74               98.84                       90.82
+            flagged (hl_any)  6786         0.37        0.31          0.45               69.97              102.88               1.10           2.25              5.22          0.03             0.06          0.13                  92.75               99.65                       91.98
+flagged, no results headline  6632         0.37        0.31          0.45               69.44              101.30               1.09           2.25              5.22          0.03             0.06          0.13                  92.72               99.65                       91.90
+            results headline   154         0.48        0.40          0.68              109.63              194.47               1.90           2.26              5.20          0.03             0.06          0.11                  94.16               99.35                       95.45
+                   s9 top 50  1181         0.39        0.29          0.57               89.13              127.02               1.37           2.41              5.75          0.03             0.07          0.15                  89.92               99.58                       91.36
+         s9 top 50, headline   463         0.42        0.32          0.63              101.51              149.61               1.53           2.26              5.22          0.03             0.06          0.13                  93.30              100.00                       92.44
+      s9 top 50, no headline   718         0.36        0.27          0.55               81.71              113.96               1.27           2.58              6.08          0.03             0.07          0.17                  87.74               99.30                       90.67
+    outside top 50, headline  6323         0.37        0.31          0.44               67.85              100.48               1.08           2.25              5.22          0.03             0.06          0.13                  92.71               99.62                       91.95
+ outside top 50, no headline 20233         0.39        0.32          0.43               63.15               98.04               1.04           2.62              6.14          0.03             0.07          0.17                  85.67               98.82                       90.82
+                  swapped in   354         0.36        0.29          0.51               92.79              122.16               1.21           2.24              5.17          0.03             0.06          0.12                  94.92               99.72                       93.79
+                 swapped out   352         0.35        0.27          0.52               77.21              110.31               1.25           2.59              6.09          0.04             0.08          0.16                  88.35               99.15                       89.49
+                  movers (y)  1093         0.89        0.81          0.92              168.50              238.02               2.64           2.65              6.21          0.03             0.07          0.17                  86.28               98.63                       97.90
+              flagged movers   353         0.79        0.75          0.94              184.13              223.74               2.48           2.31              5.52          0.03             0.06          0.13                  93.77              100.00                       97.17
+            unflagged movers   740         0.93        0.84          0.90              161.39              239.77               2.76           2.88              6.67          0.04             0.08          0.19                  82.70               97.97                       98.24
+(rx_atr = range expansion beyond the 09:30-09:50 range, in ATR14; best_atr = KH-06 catalogue move after 09:50 from the best decision point, hindsight;
+ abs_to_* = |09:51 open -> 11:21 / 15:54|, no side; lr8 / strict = round-trip cost of a time exit, no stop; 1R = 0.25 x ATR14 as in the KH-04 engine.)
+X19 matched (B1 pairs) difference in rx_atr: headline names - controls: n 6,786 / 24 s | avg -0.012 | w/o best -0.014 | w/o top2 -0.016 | best-day share n/a | day t -1.87 | carry t -1.96 | + days 7/24 | unit 0.37, ctrl 0.38
+X20 matched (B1 pairs) difference in abs_cl_R: headline names - controls: n 6,786 / 24 s | avg -0.037 | w/o best -0.046 | w/o top2 -0.055 | best-day share n/a | day t -1.33 | carry t -1.42 | + days 12/24 | unit 1.42, ctrl 1.45
+X21 matched (B1 pairs) difference in abs_90_R: headline names - controls: n 6,786 / 24 s | avg +0.016 | w/o best +0.011 | w/o top2 +0.008 | best-day share 33% | day t +1.40 | carry t +1.87 | + days 16/24 | unit 0.91, ctrl 0.89
+X22 matched (B1 pairs) difference in best_atr: headline names - controls: n 6,786 / 24 s | avg +0.003 | w/o best +0.001 | w/o top2 +0.000 | best-day share 58% | day t +0.86 | carry t +0.92 | + days 14/24 | unit 0.49, ctrl 0.48
+X23 matched (C1 pairs) difference in rx_atr: non-results headline names - controls: n 6,632 / 24 s | avg -0.014 | w/o best -0.016 | w/o top2 -0.018 | best-day share n/a | day t -2.18 | carry t -2.19 | + days 5/24 | unit 0.37, ctrl 0.38
+X24 matched difference in rx_atr, units inside s9's top 50 (DB4_in form): n 463 / 24 s | avg +0.038 | w/o best +0.022 | w/o top2 +0.009 | best-day share 45% | day t +1.12 | carry t +1.46 | + days 14/24 | unit 0.41, ctrl 0.37
+X25 matched difference in abs_cl_R, units inside s9's top 50 (DB4_in form): n 463 / 24 s | avg +0.121 | w/o best +0.073 | w/o top2 +0.033 | best-day share 42% | day t +0.96 | carry t +1.19 | + days 12/24 | unit 1.87, ctrl 1.75
+X26 swapped-in minus swapped-out names, rx_atr: n 706 / 24 s | avg +0.018 | w/o best +0.008 | w/o top2 -0.003 | best-day share 57% | day t +0.71 | carry t +0.72 | + days 13/24 | swapped_in 0.37, swapped_out 0.35
+X27 swapped-in minus swapped-out names, abs_cl_R: n 706 / 24 s | avg +0.068 | w/o best +0.023 | w/o top2 -0.011 | best-day share 68% | day t +0.69 | carry t +0.75 | + days 11/24 | swapped_in 1.66, swapped_out 1.60
+X28 mean rx_atr of S1's top 50 minus s9's top 50: n 27,737 / 24 s | avg +0.003 | w/o best +0.000 | w/o top2 -0.002 | best-day share 95% | day t +0.45 | carry t +0.44 | + days 13/24 | S1 0.39, s9 0.39
+X29 mean abs_cl_R of S1's top 50 minus s9's top 50: n 27,737 / 24 s | avg +0.019 | w/o best +0.005 | w/o top2 -0.007 | best-day share 77% | day t +0.62 | carry t +0.65 | + days 11/24 | S1 1.79, s9 1.77
+cost line, matched: LR8-strict round trip 0.075R headline names vs 0.089R controls (difference n 6,786 / 24 s | avg -0.014 | w/o best -0.014 | w/o top2 -0.015 | best-day share n/a | day t -13.49 | carry t -13.50 | + days 0/24)
+
+POST-HOC configurations in this script: 29

@@ -212,6 +212,23 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   −4.5 points, t −3.07; DEV −8.9); break-even needs 24% hits. The 09:51 spread on listed names is 27 bp mean / 19 bp
   median (0.33R of the stop), twice the 11:21 spread; the 09:51 open print is a mid (a market short gets 13 bp
   less). KH-28, KH-31. (kestrel/runs/2026-12-31-KH-down-moves-up-days/SKEPTIC_COSTS.md §2-5; NOTES.md §4)
+- 2026-12-31: A company headline before 09:50 (since the prior close) adds nothing to the 09:50 who-moves list: added
+  recall@50 over the nine price facts −0.74 points (21.63% vs 22.37%, 239 vs 247 of 1,113 movers; 28,436
+  name-sessions, 24 holdout sessions 2026-11-16..12-23, w/o best day −1.06, w/o top 2 −1.38, day t −0.95; DEV +0.45);
+  +1.0 is rejected at the plain 5% level (upper bound +0.60); every weight 0.1-2.0 loses recall, a weight fitted on
+  the holdout gives −0.72, a random tag of the same width −1.13; the same on 6 baselines and with headlines before
+  09:00 only (−1.09). The tag is wide (288 names a session, 24% of liquid names, 5.2% movers vs 20.6% for the list).
+  Against names with equal gap / opening range / early volume: +0.73 points (5.10% vs 4.37%, n 6,906, w/o top 2
+  +0.47, t 2.02 / 1.77; about +0.5 after the matcher's bias), all of it in names already listed (outside the top 50
+  −0.18, n 6,436; in % labels −0.59); non-results headlines +0.24 (t 0.73). Headline names make no larger range after
+  09:50 than matched names (−0.012 ATR, t −1.87). Not a newsy-name trait either (5-session-shifted tag −0.49). KH-10
+  FAIL in all lanes (bar study on Live session bars + live-ingested news, 153 configurations). (kestrel/runs/2026-12-31-KH-news-before-0950/NOTES.md §3-5; SKEPTIC_STATS.md §4-6)
+- 2026-12-31: Results headlines on an off-season block (154 name-sessions, 24 sessions): 32.5% movers vs 11.8% for
+  matched controls, but +8.4 points net of the matcher's own placebo (t 1.71 / 1.29) and +7.5 with equal price score
+  (n 112, t 1.5); 50 of 52 such movers were already in the price list and 2 of the 62 results names outside it
+  moved. Flagged movers pass the 09:51 spread gate less often than unflagged movers (51.3% vs 63.5%, −12.1 points,
+  n 641, w/o top 2 −16.2, day t −2.53; Alpaca SIP quotes sample): 7.2 of 14.7 a session pass gate + borrow. KH-29, KH-34.
+  (kestrel/runs/2026-12-31-KH-news-before-0950/SKEPTIC_LEAK.md §1; SKEPTIC_STATS.md §1; SKEPTIC_USE.md §3)
 
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
@@ -516,6 +533,14 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   October). Register the mirror as a gated control, and show a strong single mark's value at the list length used
   (own earnings: +7.8 points vs controls, +0.00 at 50 names).
   (kestrel/runs/2026-12-31-KH-down-moves-up-days/SKEPTIC_STATS.md §2.1, §2.4)
+- 2026-12-31: Three yardstick lessons from KH-10. (1) Adding ANY tag at a fixed weight to a ranked list costs recall
+  by itself (random tag −1.13 points, sd 0.49): judge an added feature against a shuffled tag, not against zero.
+  (2) A nearest-neighbour matcher inside coarse cells leans positive for a random mark (+0.19 points; one
+  control-vs-control draw gave +0.48, se 0.41) and controls end up with a lower price score: two 'strong' rows
+  (+20.7, +13.3) fell to +7.5 / +5.6 with a caliper on the score. (3) A fitting block in results season flatters
+  every news row (matched lift +3.03 on DEV, +0.73 after; s9's own recall 32.4% on DEV vs 22.4-22.5% before and
+  after). Also: a data floor written on distinct names instead of list rows stopped the first pass (INFRA); fixed by
+  a dated PREREG amendment on counts only, before any score. (kestrel/runs/2026-12-31-KH-news-before-0950/SKEPTIC_STATS.md §4-5, §8; NOTES.md §1)
 - 2026-12-31: How fast ANY sequential rule can flag a drop in one setup's record (Live, LR8, 20 configurations,
   redrawn pre-ARENA sessions; sd of session mean R 0.62): a sudden −0.40R step takes a median 12-14 active sessions
   (38-44% caught within 10, 65-74% within 20); −0.20R / −0.10R / −0.05R are caught within 20 sessions in 10-33% /
@@ -572,9 +597,17 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   day by that day's own volume on 13% of rows (small look-ahead). (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_COSTS.md §3-4, §6; SKEPTIC_LEAK.md §4)
 - 2026-12-31: The day's 25 up + 25 down catalogue lists share names: 39-50 DISTINCT names a session on 43 Live
   session-bar sessions 2026-10-20..12-23 (2026-10-30: 11 names on both lists). Write data floors on list rows per
-  side, never on distinct names. Every news item stamped 09:30-09:49 sits in the 09:30-09:35 sweep (4,019 of 4,019
-  attached); 2,222 of 12,406 pre-09:50 headline name-sessions have ONLY that batch, visibility by 09:50 unproven.
-  Results items are 13.6% of headline rows 10-20..11-10 vs 2.2% 11-16..12-23. (kestrel/runs/2026-12-31-KH-news-before-0950/BUILD.md)
+  side, never on distinct names. (kestrel/runs/2026-12-31-KH-news-before-0950/BUILD.md)
+- 2026-12-31: Alpaca news feed facts (live-ingested, 2026-10-20..12-23; 40,696 items, one symbol each, one source,
+  never edited). (1) Items are tagged by ticker across exchanges: up to 14% of pre-09:50 headline name-sessions have
+  no item naming the company (980 of 6,906; upper bound), and about 28 of 154 'results' rows were another company
+  (Roche under ROP, VINCI under DG, TELUS under T): noise toward zero (KH-35). (2) Every item stamped 09:30-09:49
+  sits in the 09:30-09:35 sweep; 2,222 of 12,406 headline rows rest only on it; its ids precede every later item and
+  675 of 675 were in the same-day log, but visibility by 09:50 is inferred, not measured (KH-13). (3) Items stamped
+  over a holiday / half-day attach to no scored session (140 names on 2026-11-30). (4) A re-pull on 2027-01-01
+  matched the stored December log (2,080 of 2,080); October-November cannot be checked. (5) Results items are 13.6%
+  of headline rows 10-20..11-10 vs 2.2% 11-16..12-23. (6) The 11:21 half-spread table understates 09:51 (7.9 bp
+  median measured vs 5.9-6.4). (kestrel/runs/2026-12-31-KH-news-before-0950/SKEPTIC_LEAK.md §3-5; SKEPTIC_USE.md §1)
 - 2026-12-28: Alpaca's own crypto venue (BTC/USD, ETH/USD 1-min bars) is too thin for a trigger: sparse
   2025-03-14..2025-09-15 (a bar in 67-88% of minutes), 60%+ of bars built from quotes with no trade, off-market
   prints (2025-09-10 12:02 ET: −113 bp then +104 bp). IBIT / ETHA 1-min bars are a clean clock: BTC/USD vs IBIT
