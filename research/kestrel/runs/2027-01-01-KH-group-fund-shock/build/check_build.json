@@ -1,0 +1,332 @@
+{
+ "note": "Educational only \u2014 not financial advice. Build checks: counts only.",
+ "packs": {
+  "sessions": [
+   "2025-06-10",
+   "2025-08-07",
+   "2025-09-11",
+   "2025-12-10",
+   "2026-02-26",
+   "2026-04-13",
+   "2026-05-15",
+   "2026-06-04",
+   "2026-07-20",
+   "2026-09-11",
+   "2026-09-17",
+   "2026-12-04"
+  ],
+  "minutes_checked": 44,
+  "fact_cells_compared": 793712,
+  "fact_cells_changed": 0,
+  "pr_cells_compared": 793712,
+  "pr_cells_changed": 0,
+  "label_cells_compared": 496070,
+  "label_cells_changed": 0,
+  "shock_lists_compared": 179,
+  "shock_lists_changed": 0,
+  "stored_rows_compared": 1129888,
+  "stored_cells_changed": 0,
+  "plain_label_rows": 49607,
+  "plain_label_y_mismatch": 0,
+  "plain_ranked_mismatch": 0,
+  "plain_fact_cells": 347249,
+  "plain_fact_cells_off": 0,
+  "plain_trades": 750,
+  "plain_trades_off": 0,
+  "fund_grid_cells": 159120,
+  "fund_grid_cells_off": 0,
+  "e_names_unranked_at_checked_minutes": 0,
+  "e_names_at_checked_minutes": 49607,
+  "pass": true,
+  "note": "percentile ranks are taken among the RANKED names (>= 5 bars in t+1..t+90, PREREG section 6), so the ranked set is held fixed in the percentile comparison; the count of unranked E(s) names at the checked minutes is shown"
+ },
+ "files": {
+  "files": {
+   "dev": {
+    "shocks15_parts": [
+     "devscore"
+    ],
+    "shocks15_max_session": "2026-05-21",
+    "units15_parts": [
+     "devscore"
+    ],
+    "units15_max_session": "2026-05-21",
+    "pool15_parts": [
+     "devscore"
+    ],
+    "pool15_max_session": "2026-05-21",
+    "ctrlmin15_parts": [
+     "devscore"
+    ],
+    "ctrlmin15_max_session": "2026-05-21",
+    "daycat15_parts": [
+     "devscore"
+    ],
+    "daycat15_max_session": "2026-05-21",
+    "shock_minute_range": [
+     20,
+     293
+    ],
+    "min_gap_between_shocks_of_a_fund": 31,
+    "joint_flag_mismatch": 0,
+    "abs_z_min": 3.000003890399783,
+    "stale_guard_violations": 0,
+    "unit_rows_not_in_pool": 0,
+    "unit_or_pool_symbols_not_STOCK": 0,
+    "units_without_sigma": 0,
+    "n_tagged_mismatch": 0,
+    "label_positives_per_minute_min_max": [
+     38,
+     50
+    ],
+    "minutes_with_positives_outside_25_50": 0,
+    "tagged_members_flagged_pool_ok": 0,
+    "tagged_group_differs_from_pool_group": 0,
+    "m0_missing_rows": 0,
+    "m0_score_off": 0,
+    "matched_controls_recomputed_units": 400,
+    "matched_controls_off": 0
+   },
+   "holdout": {
+    "shocks15_parts": [
+     "holdout"
+    ],
+    "shocks15_max_session": "2026-12-23",
+    "units15_parts": [
+     "holdout"
+    ],
+    "units15_max_session": "2026-12-23",
+    "pool15_parts": [
+     "holdout"
+    ],
+    "pool15_max_session": "2026-12-23",
+    "ctrlmin15_parts": [
+     "holdout"
+    ],
+    "ctrlmin15_max_session": "2026-12-23",
+    "daycat15_parts": [
+     "holdout"
+    ],
+    "daycat15_max_session": "2026-12-23",
+    "shock_minute_range": [
+     20,
+     293
+    ],
+    "min_gap_between_shocks_of_a_fund": 31,
+    "joint_flag_mismatch": 0,
+    "abs_z_min": 3.000110644878114,
+    "stale_guard_violations": 0,
+    "unit_rows_not_in_pool": 0,
+    "unit_or_pool_symbols_not_STOCK": 0,
+    "units_without_sigma": 0,
+    "n_tagged_mismatch": 0,
+    "label_positives_per_minute_min_max": [
+     40,
+     50
+    ],
+    "minutes_with_positives_outside_25_50": 0,
+    "tagged_members_flagged_pool_ok": 0,
+    "tagged_group_differs_from_pool_group": 0,
+    "m0_missing_rows": 1801952,
+    "m0_all_empty_before_the_freeze": true
+   },
+   "m0fit_devfit.parquet": {
+    "parts": [
+     "devfit"
+    ],
+    "sessions": 100,
+    "grid_minutes": [
+     20,
+     50,
+     80,
+     110,
+     140,
+     170,
+     200,
+     230,
+     260,
+     290
+    ]
+   },
+   "locked/m0fit_devscore.parquet": {
+    "parts": [
+     "devscore",
+     "inner_purge"
+    ],
+    "sessions": 180,
+    "grid_minutes": [
+     20,
+     50,
+     80,
+     110,
+     140,
+     170,
+     200,
+     230,
+     260,
+     290
+    ]
+   }
+  },
+  "window": {
+   "packs_reduced": 457,
+   "earliest_footer_min_utc": "2025-03-03 14:30:00+00:00",
+   "latest_session": "2026-12-23",
+   "release_tags": [
+    "bars-2026-10",
+    "bars-2026-11",
+    "bars-2026-12",
+    "bars2y-2025-03",
+    "bars2y-2025-04",
+    "bars2y-2025-05",
+    "bars2y-2025-06",
+    "bars2y-2025-07",
+    "bars2y-2025-08",
+    "bars2y-2025-09",
+    "bars2y-2025-10",
+    "bars2y-2025-11",
+    "bars2y-2025-12",
+    "bars2y-2026-01",
+    "bars2y-2026-02",
+    "bars2y-2026-03",
+    "bars2y-2026-04",
+    "bars2y-2026-05",
+    "bars2y-2026-06",
+    "bars2y-2026-07",
+    "bars2y-2026-08",
+    "bars2y-2026-09",
+    "bars2y-2026-10"
+   ],
+   "raw_packs_left_on_disk": 0
+  },
+  "day_list_vs_stored_catalogue": {
+   "all": {
+    "common_sessions": 20,
+    "stored_rows": 1000,
+    "on_the_rebuilt_day_list": 599,
+    "share": 0.599
+   },
+   "lite-1m": {
+    "common_sessions": 13,
+    "stored_rows": 650,
+    "on_the_rebuilt_day_list": 363,
+    "share": 0.5585
+   },
+   "lite-5m": {
+    "common_sessions": 1,
+    "stored_rows": 33,
+    "on_the_rebuilt_day_list": 20,
+    "share": 0.6061
+   },
+   "tradable": {
+    "common_sessions": 21,
+    "stored_rows": 1017,
+    "on_the_rebuilt_day_list": 439,
+    "share": 0.4317
+   },
+   "bar_55pct_on_set_all": true
+  },
+  "secrets_scan": {
+   "credential_values_checked": 13,
+   "files_scanned": 28,
+   "hits": 0
+  },
+  "violations": 0,
+  "pass": true
+ },
+ "plan": {
+  "later_sessions_scrambled": {
+   "sessions": [
+    "2025-09-26",
+    "2025-11-12",
+    "2025-12-09",
+    "2025-12-26",
+    "2026-02-12",
+    "2026-03-31",
+    "2026-06-05",
+    "2026-07-23",
+    "2026-07-30",
+    "2026-09-18",
+    "2026-11-04",
+    "2026-12-07"
+   ],
+   "sigma_cells": 197376,
+   "sigma_cells_changed": 0,
+   "shock_rows": 248,
+   "shock_rows_changed": 0,
+   "ctl_rows": 1349,
+   "ctl_rows_changed": 0,
+   "pass": true
+  },
+  "map_later_closes_scrambled": {
+   "months": [
+    "2025-09",
+    "2026-02",
+    "2026-06",
+    "2026-12"
+   ],
+   "rows": 4028,
+   "rows_changed": 0,
+   "pass": true
+  },
+  "map_recomputed_2026_03": {
+   "stocks_independent": 1007,
+   "stocks_builder": 1007,
+   "best_fund_differs": 0,
+   "corr_off_by_more_than_1e-9": 0,
+   "members_independent": 261,
+   "members_builder": 261,
+   "members_not_in_both": 0,
+   "pass": true
+  },
+  "shocks_recomputed": {
+   "fund_sessions": 40,
+   "shocks_builder": 69,
+   "shocks_independent": 69,
+   "lists_differ": 0,
+   "joint_flags_differ": 0,
+   "pass": true
+  },
+  "spy_k3_vs_kh03": {
+   "window": [
+    "2025-03-31",
+    "2026-05-21"
+   ],
+   "good_sessions": 285,
+   "events_here": 826,
+   "sessions_with_an_event_here": 232,
+   "kh03_build_md": "826 events on 232 sessions (285 scored)",
+   "pass": true
+  },
+  "E_rows_vs_kh05": {
+   "here": 472227,
+   "kh05_kh04_eligible_rows": 472227,
+   "by_split_here": {
+    "dev": 296363,
+    "holdout": 164756,
+    "purge": 6217,
+    "warmup2": 4891
+   },
+   "by_split_kh05": {
+    "dev": 296363,
+    "holdout": 164756,
+    "purge": 6217,
+    "warmup2": 4891
+   },
+   "pass": true
+  },
+  "E_later_sessions_removed": {
+   "cut_sessions": [
+    "2025-11-12",
+    "2026-08-19"
+   ],
+   "rows": 6766,
+   "cells": 162384,
+   "cells_changed": 0,
+   "rows_lost_or_added": 0,
+   "pass": true,
+   "note": "hs_x_bp / adv_t (half-spread table cell) use block-wide dollar-volume thirds, as in KH-05: a cost input, not compared here"
+  },
+  "pass": true
+ }
+}

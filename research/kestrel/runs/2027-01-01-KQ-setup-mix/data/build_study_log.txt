@@ -1,0 +1,36 @@
+Educational only - not financial advice. KQ-16 build log: counts, coverage and match rates only (Live = journal run 1 after LR8 costs; what-if = run 2, a different source).
+Live lots (journal run 1): raw 49389, duplicate key setup|symbol|date|HH:MM dropped 21, counted once 49368; sessions 61 2026-10-06..2026-12-31; setups 316
+arena 32905 (before ARENA 24865, since 8040); Graveyard 16463
+  non-null r: 49368 of 49368
+  non-null r_gross: 49368 of 49368
+  non-null r_adjb: 49368 of 49368
+  non-null stop_pct: 49368 of 49368
+  non-null spread_frac: 49365 of 49368
+  non-null tide3: 49368 of 49368
+entries before 09:50 ET: 0; entry minute range 590..930
+C1 breakpoints this build 0.848668 / 1.625622 on 8731 lots (frozen (0.8487, 1.6256)); C3 0.047822 / 0.097237 on 18394 lots (frozen (0.04782, 0.09724)); equal to 4 significant figures: [True, True, True, True]
+own-setup thirds (arena; top = highest value of the variable):
+  c1_own_pub: population 8731 lots / 114 setups; kept 8153 lots / 63 setups; dropped 578 lots / 51 setups under 30 lots, 0 lots / 0 setups with one value; top 2740 mid 2718 bot 2695
+  c1_own_full: population 16903 lots / 154 setups; kept 16349 lots / 107 setups; dropped 554 lots / 47 setups under 30 lots, 0 lots / 0 setups with one value; top 5491 mid 5444 bot 5414
+  c3_own_pub: population 18394 lots / 219 setups; kept 17315 lots / 121 setups; dropped 1079 lots / 98 setups under 30 lots, 0 lots / 0 setups with one value; top 5813 mid 5769 bot 5733
+  c3_own_full: population 32902 lots / 316 setups; kept 31770 lots / 214 setups; dropped 1132 lots / 102 setups under 30 lots, 0 lots / 0 setups with one value; top 10671 mid 10579 bot 10520
+T4 count anchors (KQ-01: 31,530 pooled lots; 204 setups, 30,388 lots inside): this build {'arena_lots_to_1224': 31831, 'pooled_lots': 31533, 'own_setups': 204, 'own_lots': 30391}; pooled_lots 31533 vs 31530 (+0.01%); own_setups 204 vs 204 (+0.00%); own_lots 30391 vs 30388 (+0.01%)
+  arena lots to 12-24 without pk_rr: 298 = window under 15 minutes 3 + no bar in the window 295
+  pre-entry window minutes with a bar (all lots with a window >= 15 min): 2588803 of 2706747 = 95.64%; lots with every minute present 36153 of 49360
+T7 panel anchors {'arena_before': 24865, 'arena_since_to_1224': 6966, 'core_lots': 530, 'core_before13': 428} -> MATCH (registered 24,865 / 6,966 / 530 / 428)
+W1 what-if spread-gate blocks to 2026-11-19 (run 2, NOT Live): rows 3238 (arena 1805, Graveyard 1433); Testing H 132 rows, 132 counted once (published 132); arena counted once 1798; entries before 09:50 5; what-if r_multiple equals sign x (exit - entry) / stop distance within 0.001R on 100.0% of rows
+configurations written to cut_counts.csv: 41 (registered 41) by block {'primary': 5, 'secondary window': 14, 'market-adjusted': 10, 'own-setup thirds': 4, 'graveyard': 6, 'side table W1 (What-if vs Live)': 2}
+primary cuts, counts only (lots A / B, sessions, setups, setups >= 10 each side, lot share in them, V):
+  C1 PUB-1119: 2911 / 2911, 33 sessions (33 A, 32 B), 112 setups, 29 with >= 10 each, 61%, V 0.50 -> DIFFERS FROM Amendment A1
+  C2 PUB-1119: 428 / 102, 25 sessions (24 A, 20 B), 3 setups, 3 with >= 10 each, 100%, V 0.96 -> matches Amendment A1
+  C3 PUB-1119: 6130 / 6131, 33 sessions (33 A, 33 B), 213 setups, 96 with >= 10 each, 86%, V 0.86 -> DIFFERS FROM Amendment A1
+  C4 ARENA-PUB: 3788 / 1713, 12 sessions (12 A, 12 B), 185 setups, 26 with >= 10 each, 38%, V 0.50 -> matches Amendment A1
+  C5 TO-1224: 6966 / 24865, 57 sessions (17 A, 40 B), 306 setups, 85 with >= 10 each, 45%, V 0.54 -> matches Amendment A1
+match vs KQ-10 setup_session.csv: rows KQ-10 4775, this build 4775, in both 4775, only one side 0; lot count equal 100.00%, summed R after LR8 costs equal (within 0.0005R) 100.00%, summed market-adjusted R equal 100.00%
+coverage_by_session.csv: 61 sessions; sessions where under 99% of lots with a >= 15-minute window have a pre-entry range: [('2026-12-02', 598, 740), ('2026-12-15', 288, 570)]
+wrote data/study_lots.csv.gz 1,874,008 bytes
+wrote data/w1_whatif_blocks.csv.gz 49,967 bytes
+wrote data/cut_counts.csv 5,795 bytes
+wrote data/coverage_by_session.csv 7,450 bytes
+wrote data/breakpoints.json 1,407 bytes
+wrote /tmp/claude-0/-home-user-MCF/db7e5a58-55f3-50b2-831a-cb27a4342ec2/scratchpad/kq/out/study_lots.parquet 12,230,034 bytes, 49368 rows, 79 columns
