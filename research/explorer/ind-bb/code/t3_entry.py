@@ -1,6 +1,6 @@
 """I14 / T3 Live, step 2 (BLIND): the Bollinger / z-score readings at entry for every closed Live trade (run kind "paper"), Graveyard included as its own account.
 This script never reads R, P/L, exit or price columns of the journals: the SQL selects ids, setup, side, date, symbol and signal time only.
-usage: MCF_ROOT=/home/user/MCF python t3_entry.py JOURNALS BARS1 LIVEBARS PREVBARS DAILY SCRATCH [PACK]       env END=YYYY-MM-DD (default 2026-12-31)
+usage: MCF_ROOT=/home/user/MCF python t3_entry.py JOURNALS BARS1 LIVEBARS PREVBARS DAILY_RAW DAILY_SPLIT SCRATCH [PACK]       env END=YYYY-MM-DD (default 2026-12-31)
 Adapted from ../../ind-micro/code/t3_entry.py (I12). What differs is the bar anchoring, fixed in PREREG.md "Critic review" point 7 (one form only):
   M = the LAST COMPLETE MINUTE before the signal (minute m covers 09:30 + m .. + m + 1 min; M = floor(seconds since 09:30 / 60) - 1, capped at the session's last minute).
   3-min bars are stepped BACK from M inside the session: bar k covers minutes r0 + 3k .. r0 + 3k + 2 with r0 = (M + 1) mod 3, so the leading 0-2 minutes (a part-bar) are dropped
@@ -17,9 +17,12 @@ Readings, the SAME formulas as bblib.py (`bb_feats`), at the newest bar:
 Carry-over (as in bblib: the bar sigma and the ATR run on from earlier sessions): the PREVIOUS session's Hunch 3-min bars (09:30 grid, mcf.hunch.data.bars3) are put in front of
 today's stepped bars for the sigma and the ATR only (returns never cross the day boundary; the ATR's true range does, as in Hunch). bblib carries the whole history; one session
 is 130 bars, after which the weight left on older bars is about 1% (sigma, at the open) and 0.01% (ATR). No previous session on disk -> in-day only (counted).
-Daily closes for bb_z20d: Alpaca 1Day bars (raw, SIP) for every traded symbol, the 19 sessions before the trade's day (a name with fewer than 19 daily bars there = missing).
-bblib uses the last 1-min close of each session instead (no closing auction), so the two differ slightly; the pack check prints by how much. Raw prices: if two neighbouring
-values of the 20 differ by more than 40% (a split or a data error) the reading is set to missing and counted.
+Daily closes for bb_z20d: Alpaca 1Day bars (SIP) for every traded symbol, the 19 sessions before the trade's day (a name with fewer than 19 daily bars there = missing).
+Price basis (found in the first blind run, fixed before any R was loaded): the 200 names' 1-min bars on disk are SPLIT-ADJUSTED, the minute bars fetched for the other symbols
+are RAW. So the prior closes are the split-adjusted daily closes, times k: k = 1 for the 200 names; k = raw / adjusted daily close of the trade's own day for the others (the
+split factor still to come after that day; a ratio of two closes of the same bar, so no price information). Both sides of the z-score are then on one basis, also when a split
+falls inside the 19 sessions (counted as `split_in_window`). A first version with raw daily closes and a "40% jump = missing" guard was dropped for this exact form.
+bblib uses the last 1-min close of each session instead of the official close (no closing auction), so the two differ slightly; the pack check prints by how much.
 Readings are stored UNSIGNED; t3_live.py multiplies the signed ones by the side.
 PACK given: input-against-input check on Hunch's 200 names for trades whose minute M ends a Hunch bar ((M + 1) mod 3 = 0, b = (M + 1) / 3 - 1 in 6..126): the reading here
 against the pack's own cell. No outcome is read.
@@ -59,7 +62,7 @@ def wilder(tr, n=14):
     return float(pd.Series(tr).ewm(alpha=1.0 / n, adjust=False, min_periods=n).mean().iloc[-1])
 def cell(mo, M, prev, dprev):
     """the 6 readings at minute M. mo = today's minute arrays; prev = (h, l, c) of the previous session's Hunch 3-min bars or None; dprev = the 19 prior daily closes or None"""
-    o = dict.fromkeys(READ, NAN); o.update(nbars=0, filled_last=0, no_prev=int(prev is None), split_guard=0); m_o, m_h, m_l, m_c = mo
+    o = dict.fromkeys(READ, NAN); o.update(nbars=0, filled_last=0, no_prev=int(prev is None)); m_o, m_h, m_l, m_c = mo
     s = stepped(m_o, m_h, m_l, m_c, M)
     if s is not None:
         h, l, c, fl = s; n = len(c); o.update(nbars=n, filled_last=int(fl)); px = c[-1]
@@ -73,11 +76,8 @@ def cell(mo, M, prev, dprev):
             H, L, C = (np.r_[prev[i], x] for i, x in enumerate((h, l, c))) if prev is not None else (h, l, c); pc = np.r_[np.nan, C[:-1]]; tr = np.fmax(H - L, np.fmax(np.abs(H - pc), np.abs(L - pc))); atr = wilder(tr)
             if np.isfinite(atr) and atr > 0: o["kc_z20"] = float(np.clip((px - pd.Series(c).ewm(span=20, min_periods=7).mean().iloc[-1]) / atr, -20, 20))
         if dprev is not None:
-            v = np.r_[dprev, px]
-            if np.abs(np.diff(np.log(v))).max() > np.log(1.4): o["split_guard"] = 1
-            else:
-                mean = v.mean(); var = max((v * v).mean() - mean * mean, 0)
-                if var > 1e-12: o["bb_z20d"] = float(np.clip((px - mean) / np.sqrt(var), -8, 8))
+            v = np.r_[dprev, px]; mean = v.mean(); var = max((v * v).mean() - mean * mean, 0)
+            if var > 1e-12: o["bb_z20d"] = float(np.clip((px - mean) / np.sqrt(var), -8, 8))
     j = (M + 1) // 5 - 1
     if j >= 11:
         C5 = m_c[:5 * (j + 1)].reshape(j + 1, 5); c5 = np.full(j + 1, np.nan)
@@ -90,7 +90,7 @@ def cell(mo, M, prev, dprev):
 if __name__ == "__main__":
     from mcf.hunch import data as D
     from mcf.data.bars import close_min
-    J, B1, LB, PB, DAILY, SC = (Path(a) for a in sys.argv[1:7]); PK = Path(sys.argv[7]) if len(sys.argv) > 7 else None; SC.mkdir(parents=True, exist_ok=True); end = os.environ.get("END", "2026-12-31"); P = []
+    J, B1, LB, PB, DAILY, DSPLIT, SC = (Path(a) for a in sys.argv[1:8]); PK = Path(sys.argv[8]) if len(sys.argv) > 8 else None; SC.mkdir(parents=True, exist_ok=True); end = os.environ.get("END", "2026-12-31"); P = []
     for f in sorted(glob.glob(str(J / "*.db")) + glob.glob(str(J / "graveyard" / "*.db"))):
         c = sqlite3.connect(f"file:{f}?mode=ro", uri=True); q = pd.read_sql(SQL, c); c.close(); q.insert(0, "account", NAME[Path(f).stem]); P.append(q)
     t = pd.concat(P, ignore_index=True); t["date"] = t.date.str[:10]; n = len(t); out = int((~t.date.between(A, end)).sum()); t = t[t.date.between(A, end)].reset_index(drop=True); assert t.date.min() > "2025-02-28"
@@ -100,12 +100,15 @@ if __name__ == "__main__":
     t["M"] = np.minimum(np.floor(t.sec / 60).astype(int) - 1, t.date.map(lim) - 1)
     have = {p.stem for p in B1.glob("*.parquet")}; t["in200"] = t.symbol.isin(have)
     cal = sorted(set(pd.read_parquet(B1 / "SPY.parquet", columns=["close"]).index.strftime("%Y-%m-%d"))); prv = dict(zip(cal[1:], cal[:-1])); ci = {d: i for i, d in enumerate(cal)}
-    dl = pd.read_parquet(DAILY); assert dl.date.min() > "2025-02-28"; dl = {s: (g.date.to_numpy(), g.c.to_numpy(float)) for s, g in dl.sort_values("date").groupby("symbol")}
-    def dprev(s, d):
-        if s not in dl: return None
-        dd, cc = dl[s]; k = np.searchsorted(dd, d)          # rows strictly before d
-        if k < 19 or ci[d] - ci.get(dd[k - 19], -99) != 19: return None      # exactly the 19 sessions before d
-        return cc[k - 19:k]
+    dl = pd.read_parquet(DSPLIT).merge(pd.read_parquet(DAILY), on=["symbol", "date"], suffixes=("", "_raw")); assert dl.date.min() > "2025-02-28"; dl = {s: (g.date.to_numpy(), g.c.to_numpy(float), g.c_raw.to_numpy(float)) for s, g in dl.sort_values("date").groupby("symbol")}
+    def dprev(s, d, adjusted):
+        """(the 19 prior daily closes on the basis of the day's minute bars, 1 if a split falls inside the window) or (None, 0)"""
+        if s not in dl: return None, 0
+        dd, cc, cr = dl[s]; k = np.searchsorted(dd, d)          # rows strictly before d
+        if k < 19 or ci[d] - ci.get(dd[k - 19], -99) != 19: return None, 0      # exactly the 19 sessions before d
+        if k >= len(dd) or dd[k] != d: return None, 0            # the day's own daily bar is needed for the basis
+        q = cr[k - 19:k + 1] / cc[k - 19:k + 1]; sw = int(q.max() / q.min() > 1.001)
+        return cc[k - 19:k] * (1.0 if adjusted else q[-1]), sw
     def load(dirs, d):
         fs = [x / f"{d}.parquet" for x in dirs if (x / f"{d}.parquet").exists()]
         if not fs: return {}
@@ -121,17 +124,17 @@ if __name__ == "__main__":
             mo = minute_arrays(m1, lim[d]); prev = None
             if mp is not None and len(mp):
                 b3 = D.bars3(mp.astype(float).sort_index(), close_for=close_min); prev = (b3.h.to_numpy(float), b3.l.to_numpy(float), b3.c.to_numpy(float))
-            dp = dprev(s, d); first = int(np.flatnonzero(np.isfinite(mo[3]))[0]) if np.isfinite(mo[3]).any() else 10 ** 6
+            dp, sw = dprev(s, d, s in B); first = int(np.flatnonzero(np.isfinite(mo[3]))[0]) if np.isfinite(mo[3]).any() else 10 ** 6
             for M in sorted(set(gs.M)):
                 if M < 2: continue
-                rows.append(dict(symbol=s, date=d, M=M, first_min=first, **cell(mo, M, prev, dp)))
+                rows.append(dict(symbol=s, date=d, M=M, first_min=first, split_in_window=sw, **cell(mo, M, prev, dp)))
         print(d, len(g), "trades", flush=True)
     F = pd.DataFrame(rows); t = t.merge(F, on=["symbol", "date", "M"], how="left", validate="m:1")
     t["why_missing"] = np.where(t.M < 2, "signal before the first 3-min bar closed (09:33)", np.where(t.first_min.isna(), "no 1-min bars for the symbol-day", np.where(t.first_min > t.M, "name had not traded yet by that minute", "")))
     t = t.drop(columns="signal_time"); t.to_parquet(SC / "t3_entry.parquet", index=False); t["pool"] = np.where(t.account == "Graveyard", "Live Graveyard", "Live")
     c = t.groupby("pool").apply(lambda g: pd.Series(dict(trades=len(g), sessions=g.date.nunique(), symbols=g.symbol.nunique(), symbol_days=g.groupby(["symbol", "date"]).ngroups, trades_on_the_200_names=int(g.in200.sum()),
         dropped_signal_before_0933=int((g.M < 2).sum()), dropped_no_bars=int(g.why_missing.str.startswith("no 1-min").sum()), dropped_not_traded_yet=int(g.why_missing.str.startswith("name had").sum()),
-        **{f"no_{r}": int(g[r].isna().sum()) for r in READ}, signal_before_1030=int((g.M < 59).sum()), reading_bar_had_no_trade=int((g.filled_last == 1).sum()), no_previous_session_bars=int((g.no_prev == 1).sum()), daily_split_guard=int((g.split_guard == 1).sum()),
+        **{f"no_{r}": int(g[r].isna().sum()) for r in READ}, signal_before_1030=int((g.M < 59).sum()), reading_bar_had_no_trade=int((g.filled_last == 1).sum()), no_previous_session_bars=int((g.no_prev == 1).sum()), split_in_daily_window=int((g.split_in_window == 1).sum()),
         fewer_than_20_bars=int((g.nbars < 20).sum()), distinct_symbol_date_minute=g.groupby(["symbol", "date", "M"]).ngroups, long_share=float((g.side == 1).mean()))))
     c.T.to_csv(SC / "t3_entry_coverage.csv"); pd.set_option("display.width", 220); print(c.T.round(3).to_string()); print(t[READ].describe(percentiles=[.01, .25, .5, .75, .99]).round(4).T.to_string())
     print("side x reading (signed ones):"); print((t[SIGNED].mul(t.side, axis=0)).describe(percentiles=[.01, .25, .5, .75, .99]).round(4).T.to_string())
