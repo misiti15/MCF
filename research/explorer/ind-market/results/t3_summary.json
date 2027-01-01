@@ -1,0 +1,475 @@
+{
+ "note": "Educational only - not financial advice. Report only: no gate / switch / filter (rule 26).",
+ "configs": {
+  "planned": 54,
+  "added": 8,
+  "total": 62
+ },
+ "live_primary": {
+  "mk_spy950|USES": {
+   "n": 8307,
+   "days": 55,
+   "setups": 72,
+   "slope": 0.0758,
+   "lo": 0.0251,
+   "hi": 0.1264,
+   "day_t": 2.999,
+   "p": 0.0041,
+   "p_holm4": 0.0123,
+   "wording": "passes",
+   "best_day": "2026-11-20",
+   "best_day_share": 0.242,
+   "slope_wo_best": 0.0589,
+   "slope_wo_top2": 0.0518,
+   "slope_wo_1125": 0.0681
+  },
+  "mk_spy950|NOT": {
+   "n": 23482,
+   "days": 61,
+   "setups": 160,
+   "slope": 0.0639,
+   "lo": 0.0232,
+   "hi": 0.1047,
+   "day_t": 3.14,
+   "p": 0.0026,
+   "p_holm4": 0.0105,
+   "wording": "passes",
+   "best_day": "2026-11-20",
+   "best_day_share": 0.239,
+   "slope_wo_best": 0.0467,
+   "slope_wo_top2": 0.0179,
+   "slope_wo_1125": 0.0364
+  },
+  "mk_w60v|USES": {
+   "n": 8307,
+   "days": 55,
+   "setups": 70,
+   "slope": 0.0361,
+   "lo": -0.006,
+   "hi": 0.0782,
+   "day_t": 1.717,
+   "p": 0.0917,
+   "p_holm4": 0.1833,
+   "wording": "no separation shown",
+   "best_day": "2026-12-10",
+   "best_day_share": 0.242,
+   "slope_wo_best": 0.0271,
+   "slope_wo_top2": 0.018,
+   "slope_wo_1125": 0.0438
+  },
+  "mk_w60v|NOT": {
+   "n": 23535,
+   "days": 61,
+   "setups": 154,
+   "slope": 0.0113,
+   "lo": -0.0317,
+   "hi": 0.0542,
+   "day_t": 0.525,
+   "p": 0.6019,
+   "p_holm4": 0.6019,
+   "wording": "no separation shown",
+   "best_day": "2026-10-15",
+   "best_day_share": 0.879,
+   "slope_wo_best": -0.0011,
+   "slope_wo_top2": -0.0092,
+   "slope_wo_1125": 0.0156
+  }
+ },
+ "live_checks": {
+  "mk_spy950|USES|one trade per bet (stock, side, 5-min bar)": {
+   "n": 8089,
+   "days": 55,
+   "slope": 0.0755,
+   "day_t": 2.994
+  },
+  "mk_spy950|USES|one observation per date x 5-min bar x side": {
+   "n": 2256,
+   "days": 55,
+   "slope": 0.0881,
+   "day_t": 3.527
+  },
+  "mk_spy950|USES|effective side (side flipped for inverse products)": {
+   "n": 8307,
+   "days": 55,
+   "slope": 0.0847,
+   "day_t": 2.735
+  },
+  "mk_spy950|USES|without leveraged / inverse symbols": {
+   "n": 7292,
+   "days": 55,
+   "slope": 0.0773,
+   "day_t": 2.639
+  },
+  "mk_spy950|NOT|one trade per bet (stock, side, 5-min bar)": {
+   "n": 19093,
+   "days": 61,
+   "slope": 0.0612,
+   "day_t": 2.928
+  },
+  "mk_spy950|NOT|one observation per date x 5-min bar x side": {
+   "n": 4597,
+   "days": 61,
+   "slope": 0.0523,
+   "day_t": 3.041
+  },
+  "mk_spy950|NOT|effective side (side flipped for inverse products)": {
+   "n": 23482,
+   "days": 61,
+   "slope": 0.0637,
+   "day_t": 2.77
+  },
+  "mk_spy950|NOT|without leveraged / inverse symbols": {
+   "n": 21503,
+   "days": 61,
+   "slope": 0.0656,
+   "day_t": 3.08
+  },
+  "mk_w60v|USES|one trade per bet (stock, side, 5-min bar)": {
+   "n": 8088,
+   "days": 55,
+   "slope": 0.0368,
+   "day_t": 1.771
+  },
+  "mk_w60v|USES|one observation per date x 5-min bar x side": {
+   "n": 2245,
+   "days": 55,
+   "slope": 0.0498,
+   "day_t": 2.811
+  },
+  "mk_w60v|USES|effective side (side flipped for inverse products)": {
+   "n": 8382,
+   "days": 55,
+   "slope": 0.034,
+   "day_t": 1.215
+  },
+  "mk_w60v|USES|without leveraged / inverse symbols": {
+   "n": 7301,
+   "days": 55,
+   "slope": 0.0379,
+   "day_t": 1.654
+  },
+  "mk_w60v|NOT|one trade per bet (stock, side, 5-min bar)": {
+   "n": 19077,
+   "days": 61,
+   "slope": 0.0141,
+   "day_t": 0.695
+  },
+  "mk_w60v|NOT|one observation per date x 5-min bar x side": {
+   "n": 4586,
+   "days": 61,
+   "slope": 0.0026,
+   "day_t": 0.139
+  },
+  "mk_w60v|NOT|effective side (side flipped for inverse products)": {
+   "n": 23640,
+   "days": 61,
+   "slope": 0.0108,
+   "day_t": 0.445
+  },
+  "mk_w60v|NOT|without leveraged / inverse symbols": {
+   "n": 21599,
+   "days": 61,
+   "slope": 0.0151,
+   "day_t": 0.651
+  },
+  "mk_spy950|USES|DAY level: one observation per day (day's mean centred R on day's mean reading)": {
+   "n": 55,
+   "days": 55,
+   "slope": 0.112,
+   "day_t": 1.352
+  },
+  "mk_spy950|USES|WITHIN day: setup + date fixed effects": {
+   "n": 8307,
+   "days": 55,
+   "slope": 0.08,
+   "day_t": 3.192
+  },
+  "mk_spy950|NOT|DAY level: one observation per day (day's mean centred R on day's mean reading)": {
+   "n": 61,
+   "days": 61,
+   "slope": 0.1241,
+   "day_t": 1.524
+  },
+  "mk_spy950|NOT|WITHIN day: setup + date fixed effects": {
+   "n": 23482,
+   "days": 61,
+   "slope": 0.0604,
+   "day_t": 2.984
+  },
+  "mk_w60v|USES|DAY level: one observation per day (day's mean centred R on day's mean reading)": {
+   "n": 55,
+   "days": 55,
+   "slope": 0.0745,
+   "day_t": 0.777
+  },
+  "mk_w60v|USES|WITHIN day: setup + date fixed effects": {
+   "n": 8307,
+   "days": 55,
+   "slope": 0.0344,
+   "day_t": 1.736
+  },
+  "mk_w60v|NOT|DAY level: one observation per day (day's mean centred R on day's mean reading)": {
+   "n": 61,
+   "days": 61,
+   "slope": -0.0641,
+   "day_t": -0.744
+  },
+  "mk_w60v|NOT|WITHIN day: setup + date fixed effects": {
+   "n": 23535,
+   "days": 61,
+   "slope": 0.0135,
+   "day_t": 0.619
+  }
+ },
+ "graveyard": {
+  "mk_spy950|USES": {
+   "n": 2668,
+   "days": 28,
+   "setups": 23,
+   "slope": 0.083,
+   "lo": -0.0659,
+   "hi": 0.232,
+   "day_t": 1.144,
+   "p": 0.2625
+  },
+  "mk_spy950|NOT": {
+   "n": 13141,
+   "days": 50,
+   "setups": 76,
+   "slope": 0.0687,
+   "lo": -0.0009,
+   "hi": 0.1384,
+   "day_t": 1.983,
+   "p": 0.053
+  },
+  "mk_w60v|USES": {
+   "n": 2589,
+   "days": 28,
+   "setups": 22,
+   "slope": 0.1004,
+   "lo": -0.0242,
+   "hi": 0.225,
+   "day_t": 1.653,
+   "p": 0.11
+  },
+  "mk_w60v|NOT": {
+   "n": 13429,
+   "days": 50,
+   "setups": 73,
+   "slope": 0.016,
+   "lo": -0.0515,
+   "hi": 0.0834,
+   "day_t": 0.475,
+   "p": 0.6367
+  },
+  "mk_qqq950|USES": {
+   "n": 2668,
+   "days": 28,
+   "setups": 23,
+   "slope": 0.0665,
+   "lo": -0.0806,
+   "hi": 0.2135,
+   "day_t": 0.927,
+   "p": 0.362
+  },
+  "mk_qqq950|NOT": {
+   "n": 13141,
+   "days": 50,
+   "setups": 76,
+   "slope": 0.0488,
+   "lo": -0.0217,
+   "hi": 0.1192,
+   "day_t": 1.391,
+   "p": 0.1705
+  },
+  "mk_qmS950|USES": {
+   "n": 2668,
+   "days": 28,
+   "setups": 23,
+   "slope": 0.0145,
+   "lo": -0.1215,
+   "hi": 0.1505,
+   "day_t": 0.219,
+   "p": 0.8283
+  },
+  "mk_qmS950|NOT": {
+   "n": 13141,
+   "days": 50,
+   "setups": 76,
+   "slope": 0.0052,
+   "lo": -0.0491,
+   "hi": 0.0595,
+   "day_t": 0.191,
+   "p": 0.8491
+  },
+  "mk_bkt_held|USES": {
+   "n": 2590,
+   "days": 28,
+   "setups": 22,
+   "slope": 0.0081,
+   "lo": -0.113,
+   "hi": 0.1292,
+   "day_t": 0.138,
+   "p": 0.8914
+  },
+  "mk_bkt_held|NOT": {
+   "n": 13112,
+   "days": 50,
+   "setups": 75,
+   "slope": 0.0419,
+   "lo": -0.0124,
+   "hi": 0.0963,
+   "day_t": 1.549,
+   "p": 0.1277
+  },
+  "mk_c30|USES": {
+   "n": 2615,
+   "days": 28,
+   "setups": 22,
+   "slope": 0.0897,
+   "lo": -0.0161,
+   "hi": 0.1956,
+   "day_t": 1.739,
+   "p": 0.0934
+  },
+  "mk_c30|NOT": {
+   "n": 12222,
+   "days": 50,
+   "setups": 73,
+   "slope": 0.012,
+   "lo": -0.0487,
+   "hi": 0.0728,
+   "day_t": 0.399,
+   "p": 0.6919
+  }
+ },
+ "screen_200_hunch_names": {
+  "mk_spy950|USES": {
+   "n": 12012,
+   "days": 92,
+   "setups": 87,
+   "slope": -0.055,
+   "lo": -0.1452,
+   "hi": 0.0352,
+   "day_t": -1.211,
+   "p": 0.2291
+  },
+  "mk_spy950|NOT": {
+   "n": 60889,
+   "days": 92,
+   "setups": 164,
+   "slope": -0.0208,
+   "lo": -0.0537,
+   "hi": 0.012,
+   "day_t": -1.259,
+   "p": 0.2113
+  },
+  "mk_w60v|USES": {
+   "n": 12077,
+   "days": 92,
+   "setups": 86,
+   "slope": -0.0104,
+   "lo": -0.0707,
+   "hi": 0.05,
+   "day_t": -0.341,
+   "p": 0.7341
+  },
+  "mk_w60v|NOT": {
+   "n": 63016,
+   "days": 92,
+   "setups": 162,
+   "slope": -0.0017,
+   "lo": -0.0324,
+   "hi": 0.029,
+   "day_t": -0.109,
+   "p": 0.9136
+  },
+  "mk_qqq950|USES": {
+   "n": 12012,
+   "days": 92,
+   "setups": 87,
+   "slope": -0.0519,
+   "lo": -0.1469,
+   "hi": 0.0431,
+   "day_t": -1.085,
+   "p": 0.2807
+  },
+  "mk_qqq950|NOT": {
+   "n": 60889,
+   "days": 92,
+   "setups": 164,
+   "slope": -0.0206,
+   "lo": -0.0545,
+   "hi": 0.0133,
+   "day_t": -1.207,
+   "p": 0.2307
+  },
+  "mk_qmS950|USES": {
+   "n": 12012,
+   "days": 92,
+   "setups": 87,
+   "slope": -0.0254,
+   "lo": -0.0888,
+   "hi": 0.0381,
+   "day_t": -0.794,
+   "p": 0.429
+  },
+  "mk_qmS950|NOT": {
+   "n": 60889,
+   "days": 92,
+   "setups": 164,
+   "slope": -0.0139,
+   "lo": -0.047,
+   "hi": 0.0192,
+   "day_t": -0.834,
+   "p": 0.4062
+  },
+  "mk_bkt_held|USES": {
+   "n": 12012,
+   "days": 92,
+   "setups": 87,
+   "slope": -0.0046,
+   "lo": -0.0808,
+   "hi": 0.0717,
+   "day_t": -0.119,
+   "p": 0.9058
+  },
+  "mk_bkt_held|NOT": {
+   "n": 60889,
+   "days": 92,
+   "setups": 164,
+   "slope": -0.0179,
+   "lo": -0.048,
+   "hi": 0.0122,
+   "day_t": -1.182,
+   "p": 0.2404
+  },
+  "mk_c30|USES": {
+   "n": 11507,
+   "days": 92,
+   "setups": 80,
+   "slope": -0.0046,
+   "lo": -0.069,
+   "hi": 0.0599,
+   "day_t": -0.14,
+   "p": 0.8888
+  },
+  "mk_c30|NOT": {
+   "n": 58800,
+   "days": 92,
+   "setups": 161,
+   "slope": 0.0004,
+   "lo": -0.032,
+   "hi": 0.0329,
+   "day_t": 0.026,
+   "p": 0.9795
+  }
+ },
+ "live": {
+  "trades": 32926,
+  "sessions": 61,
+  "graveyard_trades": 16463,
+  "graveyard_sessions": 50
+ },
+ "rule_changes_in_window": 309
+}
