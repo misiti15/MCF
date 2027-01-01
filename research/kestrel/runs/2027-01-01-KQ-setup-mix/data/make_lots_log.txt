@@ -1,0 +1,23 @@
+Educational only - not financial advice. KQ-16 data step log (counts only; Live = run 1, what-if = run 2).
+lots raw 49389 counted once 49368 sessions 61 2026-10-06 .. 2026-12-31 setups 316
+arena lots 32905 graveyard lots 16463 | before ARENA arena 24865 since 8040
+non-null stop_pct: 49368 of 49368 | by month {'2026-10': 11436, '2026-11': 24675, '2026-12': 13257}
+non-null tgt_r: 37559 of 49368 | by month {'2026-10': 10836, '2026-11': 19615, '2026-12': 7108}
+non-null bid: 49365 of 49368 | by month {'2026-10': 11433, '2026-11': 24675, '2026-12': 13257}
+non-null spread_bps: 49365 of 49368 | by month {'2026-10': 11433, '2026-11': 24675, '2026-12': 13257}
+non-null spread_frac: 49365 of 49368 | by month {'2026-10': 11433, '2026-11': 24675, '2026-12': 13257}
+non-null stop_cost_r: 19437 of 49368 | by month {'2026-10': 161, '2026-11': 10973, '2026-12': 8303}
+non-null quote_age_s: 45293 of 49368 | by month {'2026-10': 7361, '2026-11': 24675, '2026-12': 13257}
+non-null mae_r: 48084 of 49368 | by month {'2026-10': 10347, '2026-11': 24484, '2026-12': 13253}
+non-null r_adjb: 49368 of 49368 | by month {'2026-10': 11436, '2026-11': 24675, '2026-12': 13257}
+non-null family_group: 49368 of 49368 | by month {'2026-10': 11436, '2026-11': 24675, '2026-12': 13257}
+non-null day_type3: 49368 of 49368 | by month {'2026-10': 11436, '2026-11': 24675, '2026-12': 13257}
+non-null tide3: 49368 of 49368 | by month {'2026-10': 11436, '2026-11': 24675, '2026-12': 13257}
+stop_pct <= 0 or missing: 0  spread_frac > 0.25 among taken lots: 537
+meta flags: {'costs=lr8': 22219, '': 11424, 'touch_fill': 8080, 'touch_fill;costs=lr8': 7149, 'spy_exit;costs=lr8': 98, 'touch_fill;exit_parts=target:13@134.497,flatten:15@134.87': 1, 'touch_fill;costs=lr8;exit_parts=target:1@311.16,flatten:1@322': 1, 'costs=lr8;exit_parts=stop:2@181.51,flatten:1@181.31': 1}
+entry hour (ET) lot counts: {9: 3014, 10: 17837, 11: 10732, 12: 6146, 13: 5734, 14: 5442, 15: 463}  entries at/after 13:00: 11639
+side lots: {'long': 26099, 'short': 23269}
+tide3 sessions (SPY 09:50 -> calendar close, +-0.25%): {'flat': 22, 'up': 20, 'down': 19} | since ARENA: {'down': 8, 'up': 7, 'flat': 6} | to 12-24 since ARENA: {'up': 6, 'down': 6, 'flat': 5}
+setups with >= 30 counted-once lots: 214  with >= 30 arena lots: 214  short setups (all lots short) with >= 30 lots: 107
+what-if rows (run 2, NOT Live): 88498 | top reasons: {'not shortable/ETB': 15988, 'spread #bps > max': 15512, 'setup daily loss limit': 13774, 'halted': 10700, 'cost filter: stop-exit cost #R > #R': 6367, 'spread is #% of stop distance': 5051, 'burst brake': 4427, 'max positions for this setup': 4133}
+what-if 'spread is #% of stop distance': 5051 2026-10-06 .. 2026-12-31 by account {'graveyard': 2002, 'testing2': 849, 'gen': 659, 'testing': 463, 'testingf': 235, 'primary': 213, 'explore1': 183, 'testingd': 164, 'testinge': 152, 'livelab': 131} | to 2026-11-19 primary 132 all accounts 3238
