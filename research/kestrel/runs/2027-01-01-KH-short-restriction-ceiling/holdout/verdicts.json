@@ -1,0 +1,257 @@
+{
+ "head": "Educational only \u2014 not financial advice",
+ "mode": "holdout",
+ "t_gate": 2.5,
+ "lane_A": {
+  "A1": {
+   "mean": 4.660055051531835,
+   "bar": 10.0,
+   "day_t": -0.3535677166989956,
+   "carry_t": -0.3061356782258446,
+   "P1": false,
+   "P2": false,
+   "ci": [
+    2.775572765597226,
+    6.544537337466443
+   ],
+   "interval_reaches_bar": false,
+   "P3": false,
+   "A10a": 4.08059449550363,
+   "P4": false,
+   "A12": 3.6601685366682233,
+   "P5": true,
+   "A15": 16.71681164985605,
+   "A15_sessions": 13,
+   "verdict": "FAIL",
+   "infra": []
+  },
+  "A2": {
+   "mean": 6.1101571027897,
+   "bar": 15.0,
+   "day_t": 1.0263804006380493,
+   "carry_t": 0.8603854116798063,
+   "P1": false,
+   "P2": false,
+   "ci": [
+    3.9901751544641475,
+    8.230139051115254
+   ],
+   "interval_reaches_bar": false,
+   "reading": "under the bar / not shown"
+  },
+  "A3": {
+   "mean": -0.3555197411886017,
+   "day_t": -0.38452148836280114,
+   "carry_t": -0.35919230067293395,
+   "sessions": 52,
+   "holds": false,
+   "infra": false
+  },
+  "Q2_dated_flag_coverage_ok": true,
+  "proxy_validated": true
+ },
+ "lane_B": {
+  "B1": -0.0024750356329104094,
+  "day_t": -0.15234975647647936,
+  "carry_t": -0.15873622200452644,
+  "ci": [
+   -0.03431670018623274,
+   0.029366628920411923
+  ],
+  "S1_size_and_t": false,
+  "S1_dev_sign_nominal": false,
+  "S2": false,
+  "S3": false,
+  "S4": false,
+  "S5": true,
+  "S6": true,
+  "S7": true,
+  "B20a_2y": 0.005268254270063211,
+  "B20b_live": -0.015196154759224222,
+  "B21": -0.0024750356329104094,
+  "B24": 0.005749631872984958,
+  "B25": 0.008594728494803135,
+  "B26": -0.01879997033825222,
+  "B26_day_t": -0.8294786718642659,
+  "B27": 0.010442361132185225,
+  "S1": false,
+  "infra": false,
+  "x_dropped_share": 0.09918319719953325,
+  "verdict": "FAIL",
+  "B2": {
+   "mean": -0.015039078758853896,
+   "day_t": -0.885549204810629,
+   "carry_t": -1.0383335385129955,
+   "sessions": 138,
+   "ci": [
+    -0.048325308600432354,
+    0.018247151082724566
+   ],
+   "at_bar": false,
+   "infra": false
+  }
+ },
+ "lane_C": {
+  "C1": 16.62968441814596,
+  "day_t": 3.6571805351480693,
+  "carry_t": 3.6856761224607006,
+  "ci": [
+   10.396964638387203,
+   22.862404197904716
+  ],
+  "sessions": 52,
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "C1_2y_restriction_only": 8.031422600388119,
+  "C1_live_restriction_only": 10.824704142011836,
+  "infra": false,
+  "M4_mean": 0.0012829451056574834,
+  "M4_day_t": 1.2644764779095818,
+  "M4": "not shown",
+  "verdict": "PASS"
+ },
+ "run_verdict": "A FAIL / B FAIL / C PASS",
+ "surprises_abs_day_t_ge_3p2": [
+  {
+   "lane": "A",
+   "row": "A15",
+   "block": "HOLDOUT Live",
+   "S950": "",
+   "cost": "",
+   "mean": 16.71681164985605,
+   "day_t": 10.752241404089947,
+   "carry_t": 13.879127219766136
+  },
+  {
+   "lane": "B",
+   "row": "B7",
+   "block": "HOLDOUT all (141)",
+   "S950": "",
+   "cost": "",
+   "mean": -0.027888936474907946,
+   "day_t": -4.226698708384394,
+   "carry_t": -4.4736737058896665
+  },
+  {
+   "lane": "B",
+   "row": "B8",
+   "block": "HOLDOUT all (141)",
+   "S950": "",
+   "cost": "",
+   "mean": -0.02889262031370111,
+   "day_t": -3.513840592273808,
+   "carry_t": -3.875842912805909
+  },
+  {
+   "lane": "B",
+   "row": "B7",
+   "block": "HOLDOUT 2y",
+   "S950": "",
+   "cost": "",
+   "mean": -0.03743870904900934,
+   "day_t": -4.311452565093169,
+   "carry_t": -4.6338692751509205
+  },
+  {
+   "lane": "B",
+   "row": "B8",
+   "block": "HOLDOUT 2y",
+   "S950": "",
+   "cost": "",
+   "mean": -0.03468709275855462,
+   "day_t": -3.3038628296892094,
+   "carry_t": -3.5557572361652414
+  },
+  {
+   "lane": "CT",
+   "row": "C-T1",
+   "block": "HOLDOUT Live dated flag",
+   "S950": "all",
+   "cost": "at the quote",
+   "mean": -0.2885328883497265,
+   "day_t": -4.392940301585268,
+   "carry_t": -4.388329773421249
+  },
+  {
+   "lane": "CT",
+   "row": "C-T2",
+   "block": "HOLDOUT Live dated flag",
+   "S950": "all",
+   "cost": "at the quote",
+   "mean": -0.2868991892939252,
+   "day_t": -4.365900634263864,
+   "carry_t": -4.382394148521925
+  },
+  {
+   "lane": "CT",
+   "row": "C-T1",
+   "block": "HOLDOUT Live restriction only",
+   "S950": "all",
+   "cost": "at the quote",
+   "mean": -0.2885328883497265,
+   "day_t": -4.392940301585268,
+   "carry_t": -4.388329773421249
+  },
+  {
+   "lane": "CT",
+   "row": "C-T2",
+   "block": "HOLDOUT Live restriction only",
+   "S950": "all",
+   "cost": "at the quote",
+   "mean": -0.2888967838662935,
+   "day_t": -4.396006871494401,
+   "carry_t": -4.389121064833107
+  },
+  {
+   "lane": "CT",
+   "row": "C-T1",
+   "block": "HOLDOUT 2y undated etb",
+   "S950": "all",
+   "cost": "at the quote",
+   "mean": -0.20906521568266276,
+   "day_t": -4.780672569687438,
+   "carry_t": -5.899607785583907
+  },
+  {
+   "lane": "CT",
+   "row": "C-T2",
+   "block": "HOLDOUT 2y undated etb",
+   "S950": "all",
+   "cost": "at the quote",
+   "mean": -0.20449647406756158,
+   "day_t": -4.653742366314909,
+   "carry_t": -5.708985232785511
+  },
+  {
+   "lane": "CT",
+   "row": "C-T3",
+   "block": "HOLDOUT 2y undated etb",
+   "S950": "all",
+   "cost": "at the quote",
+   "mean": -0.755108610094407,
+   "day_t": -3.6338139287435,
+   "carry_t": -4.818155714954006
+  },
+  {
+   "lane": "CT",
+   "row": "C-T3",
+   "block": "HOLDOUT 2y undated etb",
+   "S950": "down",
+   "cost": "LR8",
+   "mean": -0.956975293338944,
+   "day_t": -11.198845390192126,
+   "carry_t": -14.698655044922628
+  },
+  {
+   "lane": "CT",
+   "row": "C-T3",
+   "block": "HOLDOUT 2y undated etb",
+   "S950": "down",
+   "cost": "LR8-strict",
+   "mean": -1.0813729468375821,
+   "day_t": -12.824004816571996,
+   "carry_t": -23.66931064843964
+  }
+ ]
+}

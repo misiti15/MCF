@@ -229,6 +229,29 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   moved. Flagged movers pass the 09:51 spread gate less often than unflagged movers (51.3% vs 63.5%, −12.1 points,
   n 641, w/o top 2 −16.2, day t −2.53; Alpaca SIP quotes sample): 7.2 of 14.7 a session pass gate + borrow. KH-29, KH-34.
   (kestrel/runs/2026-12-31-KH-news-before-0950/SKEPTIC_LEAK.md §1; SKEPTIC_STATS.md §1; SKEPTIC_USE.md §3)
+- 2027-01-01: The short-sale restriction (10% under the prior close: no short at or under the bid that day and the
+  next) is NOT what caps short-side capture on the liquid ATR-ranked 25 down-moves: 4.66 points of move size are
+  closed to a MARKET short at each move's best minute (Live session bars, 1,325 rows, 53 sessions, w/o best day
+  4.11, w/o top 2 3.79, interval 2.78..6.54; DEV 5.05; 2-year bars 3.66; range 3.7-5.1); 9.6 / 12.6 points sit in
+  names restricted at some minute of the move / session. Takeable for a market short: 95.3% restriction only, 89.4%
+  with that morning's borrow flag, 85-87% on the stored Live catalogue, but 56% / 38% on %-ranked lists (liquid /
+  wider universe, mostly funds). Zero on 28 of 53 days, top 5 days hold 43%, and it follows yesterday's trips
+  (r 0.44). The spread gate binds instead: 42.7% of restriction- and borrow-free flagged movers pass it at 09:51
+  (Alpaca SIP quotes sample, 110 names), about 2 names a session. Never say '95% takeable' without list, 'market
+  short', 'best minute' and 'before the spread gate'. KH-16 lane A FAIL (bar study, 80 pre-registered, 761 rows).
+  KH-36..KH-39. (kestrel/runs/2027-01-01-KH-short-restriction-ceiling/NOTES.md §1-2; SKEPTIC_COSTS.md findings 2-5; SKEPTIC_STATS.md F14-F15)
+- 2027-01-01: A name that trips the −10% line neither stalls nor keeps falling: next 30 minutes vs matched 7-9.5%
+  falls −0.0025 atr14 (1,544 trips, 111 holdout sessions, day t −0.15, interval −0.034..+0.029; with DEV −0.0008,
+  −0.021..+0.019, 330 sessions); the same as at a +10% mirror and a −7% placebo where no rule exists; not halts.
+  Day 2 (carried names vs near-misses) −0.024 pooled (t −2.17, 407 sessions): small, unsettled. Spreads do not
+  widen at the trip (+1.9 bp, t 0.67). KH-16 lane B FAIL. (kestrel/runs/2027-01-01-KH-short-restriction-ceiling/NOTES.md §1, §3; SKEPTIC_STATS.md F6-F12)
+- 2027-01-01: Of flagged 09:50 down-movers with 1R left, 16.6% (51 of 300, 52 Live-tier sessions, w/o best day
+  15.0, w/o top 2 13.7, best-day share 16%, day t 3.66 vs 5 but 2.08 vs the 10-point bar) were closed to a market
+  short at 09:51 under restriction + that broker's morning flag: a level, carried by inverse / leveraged funds (12
+  of 13 borrow-only losses). Common stocks 9.2 (t 1.93), no more than the rest of their list (9.0); restriction only
+  9.3 / 8.0 / 10.8 on three blocks; base rate of all liquid names 7.9%. Shorting the takeable rows: −0.093R on bar
+  open + LR8, −0.287R at the quote (2,038 trades, 52 sessions, w/o top 2 −0.323, t −4.37). Not a correction factor
+  for stock short lists. (kestrel/runs/2027-01-01-KH-short-restriction-ceiling/NOTES.md §1 item 5, §5; SKEPTIC_STATS.md F1-F5; SKEPTIC_LEAK.md findings 2-4)
 
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
@@ -557,6 +580,14 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   earlier and later found in the Graveyard averaged −0.247R over their first 10 active sessions vs −0.069R for those
   kept (KQ-30). Sequential thresholds also assume near-independent sessions (Live lag-1 −0.05): a synthetic +0.3
   doubles every family's false-alarm rate to 20-27% (KQ-31). (kestrel/runs/2026-12-31-KQ-changepoint-decay/SKEPTIC_1.md; SKEPTIC_2.md)
+- 2027-01-01: Three yardstick lessons from KH-16. (1) Set a 'share not takeable' null from the base rate of the
+  whole universe and of the rest of the same list, not a round number: C1's 5-point null sat under both (7.9%,
+  11.9%). (2) LR8 on a bar-open entry is not the Live cost basis (LR8 sits on fills that already crossed the
+  spread): show 'at the quote' as the cost-in line for bar studies (−0.093R vs −0.287R). (3) A ceiling read at each
+  move's best minute is the kindest reading: show it at a fixed clock and 'any minute of the move' beside (4.4 /
+  4.7 / 9.6 / 12.6 points); and ATR-ranked vs %-ranked lists differ 5-7x (4.7 vs 25-35). Also: a neighbour's
+  skeptic number on the same holdout (KH-06: 10.3% restricted) makes a later 'first reading' a re-measurement.
+  (kestrel/runs/2027-01-01-KH-short-restriction-ceiling/SKEPTIC_STATS.md F1; SKEPTIC_COSTS.md findings 5, 9; SKEPTIC_LEAK.md finding 3)
 
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
@@ -678,6 +709,16 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   hash-checked); exact match to the KQ-02 and decay_1222 panels. LR8 re-costing shows no step in per-lot cost at
   11-12 or 12-02 within setup and exit type (stop-exit 0.061R vs 0.057R; arena 0.035R vs 0.033R per lot).
   (kestrel/runs/2026-12-31-KQ-changepoint-decay/BUILD.md; SKEPTIC_1.md §8)
+- 2027-01-01: Restriction flag by minute (`code/build_kh16.py`: 1-minute low at or under 0.90 x the prior DAILY-pack
+  close, carried through the next session) is verified: 18 sessions rebuilt from raw packs with 0 differences, 60
+  of 60 trips on SIP prints in the trip minute, 0 of 30 near-misses, 16.7x short-exempt share (13 sessions); not
+  checked against the exchange list. Traps: the 15:59 bar is up to 32 bp from the close; 3 of 1,606 trips are
+  ex-dividend artefacts; the minute-built ATR14 runs 2-14% high after short packs (2026-11-30..12-23: December R
+  5-14% small); the borrow flag is one broker's morning reading and flips (SOXS shortable 33% of mornings, SDS
+  17%; 5.4% of names a day), though it equals the Live gate (2,351 of 2,351). Live fact for Explorer B28: the paper
+  broker filled 200 of 1,779 short trades (11.2%, one account, 2026-10-06..12-23, ARENA from 12-02 inside) in
+  proxy-restricted names, 157 at or under the bid; all MCF entries are market orders, no central restriction check.
+  (kestrel/runs/2027-01-01-KH-short-restriction-ceiling/SKEPTIC_LEAK.md findings 1, 4-9; SKEPTIC_COSTS.md findings 8, 12-13)
 
 ## Open questions Kestrel is chasing
 1. **Size is predictable, direction is not** — can a move-size forecast (who moves, how far) be turned into a setup

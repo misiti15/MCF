@@ -1,0 +1,78 @@
+{
+ "rows": {
+  "registered": 80,
+  "gated_tests": 8,
+  "dev_scorings": 128,
+  "holdout_rows_written": 318,
+  "skeptic_stats_rows_before_this_script": {
+   "01_rederive.csv": 14,
+   "02_lane_b_rows.csv": 90,
+   "03_lane_c.csv": 24
+  }
+ },
+ "surprise_line": {
+  "two_sided_p_at_3p2_normal": 0.0013742758758317208,
+  "expected_false_hits_in_holdout_rows": 0.4370197285144872
+ },
+ "lane_A_live": {
+  "sessions": 53,
+  "sessions_zero": 28,
+  "sessions_ge_10": 9,
+  "share_of_summed_BLK_in_top5_sessions": 0.4289846012972,
+  "corr_BLK_with_list_size_S": 0.007689008615185686,
+  "corr_BLK_with_carried_names": 0.44302321484855584,
+  "corr_BLK_with_trips_today": -0.08404372225380206,
+  "lag1_autocorr_BLK": 0.07215970849662753,
+  "corr_BLK_today_with_trips_yesterday": 0.4130078203031623,
+  "BLK_by_S950": {
+   "down": {
+    "mean": 3.861102417770949,
+    "sessions": 18
+   },
+   "flat": {
+    "mean": 4.635245051705564,
+    "sessions": 13
+   },
+   "up": {
+    "mean": 5.3284040245062645,
+    "sessions": 22
+   }
+  },
+  "BLK_mean_top_third_sessions_by_list_size": 3.751502123023169,
+  "BLK_mean_bottom_third_sessions_by_list_size": 3.672515964164894
+ },
+ "A15_classifier": {
+  "sessions": 13,
+  "ratio_mean": 16.71681164985606,
+  "ratio_min": 10.264587627735793,
+  "names_proxy_restricted": 2844,
+  "names_other": 63911,
+  "thr_0.02": {
+   "share_of_proxy_restricted_names_with_exempt_share_ge_thr": 0.7869777945050809,
+   "share_of_other_names_with_exempt_share_ge_thr": 0.0715878562272831,
+   "names_ge_thr": 6168,
+   "of_which_proxy_restricted": 0.33900778210116733,
+   "other_names_ge_thr_count": 4077
+  },
+  "thr_0.05": {
+   "share_of_proxy_restricted_names_with_exempt_share_ge_thr": 0.6119683853970643,
+   "share_of_other_names_with_exempt_share_ge_thr": 0.031658794402205405,
+   "names_ge_thr": 3429,
+   "of_which_proxy_restricted": 0.4741907261592301,
+   "other_names_ge_thr_count": 1803
+  },
+  "thr_0.1": {
+   "share_of_proxy_restricted_names_with_exempt_share_ge_thr": 0.42754986827248775,
+   "share_of_other_names_with_exempt_share_ge_thr": 0.014802198381064424,
+   "names_ge_thr": 1979,
+   "of_which_proxy_restricted": 0.5740272865083376,
+   "other_names_ge_thr_count": 843
+  },
+  "in_uliq_only_thr_0.05": {
+   "restricted_ge": 0.5313059033989267,
+   "others_ge": 0.018508474576271187,
+   "n_restricted": 559,
+   "others_ge_count": 273
+  }
+ }
+}
