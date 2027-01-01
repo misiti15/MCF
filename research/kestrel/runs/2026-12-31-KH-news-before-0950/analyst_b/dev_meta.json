@@ -1,0 +1,78 @@
+{
+ "source": "bar study on Live session bars with live-ingested Alpaca news stamps; DEV 16 sessions",
+ "universe_sha256_12": "4d201b942c7b",
+ "code_sha256_12": "5d50a21212d6",
+ "counts": {
+  "rows": 18607,
+  "sessions": 16,
+  "hl_any_units": 5500,
+  "matched_units": 5500,
+  "units_without_control": 0,
+  "units_with_fewer_than_5_controls": 43,
+  "pairs": 27431,
+  "distinct_control_rows": 9996,
+  "max_times_one_row_is_a_control": 53,
+  "cells_with_units": 706,
+  "median_pool_per_cell": 17.0,
+  "min_pool_per_cell": 1,
+  "s9_gap_unit_to_control_median": 0.07640952404728107,
+  "s9_gap_unit_to_control_p95": 0.367884324029516,
+  "s9_sd_all_rows": 1.0211926146597095
+ },
+ "mde": {
+  "shuffle_seeds": 20,
+  "shuffle_sd_per_session_value": 1.3062270518744574,
+  "shuffle_mean_of_16_session_mean": 0.2959627897101319,
+  "shuffle_sd_of_16_session_mean": 0.3507951358765597,
+  "real_sd_per_session_value_DEV": 2.042520644133785,
+  "MDE_shuffle_sd_16sessions_t2.4": 1.0645750472776827,
+  "MDE_shuffle_sd_16sessions_t1.71": 0.8392508808293389,
+  "MDE_shuffle_sd_24sessions_t2.4": 0.8692218862432003,
+  "MDE_shuffle_sd_24sessions_t1.71": 0.6852454747377377,
+  "MDE_real_sd_16sessions_t2.4": 1.6646543249690346,
+  "MDE_real_sd_16sessions_t1.71": 1.312319513855957,
+  "MDE_real_sd_24sessions_t2.4": 1.3591845647637686,
+  "MDE_real_sd_24sessions_t1.71": 1.0715043961481245
+ },
+ "db2_placebo": {
+  "cell": "DB2_PB1",
+  "label": "control-against-control for DB2's matcher (control, not a configuration)",
+  "n_units": 5250,
+  "n_matched": 5250,
+  "dropped_no_control": 0,
+  "unit_rate": 3.792052707114379,
+  "ctrl_rate": 3.126762164380831,
+  "ratio": 1.2127729925583548,
+  "sessions": 16,
+  "avg": 0.6652905427335479,
+  "wo_best": 0.4986042845434902,
+  "wo_top2": 0.31100459058231095,
+  "best_share": 0.2973874018426645,
+  "best_day": "2026-10-27",
+  "best_day_value": 3.1655844155844157,
+  "worst_day": "2026-10-23",
+  "worst_day_value": -1.258503401360544,
+  "day_t": 1.9254819630480575,
+  "carry_t": 1.860335480416014,
+  "pos_days": 11,
+  "sd": 1.3820758760687353
+ },
+ "configurations": {
+  "registered_lane_B": 22,
+  "scored_on_DEV": 22,
+  "note": "DB8 scored on its DEV part only; B1 is a DEV read, its gate is HOLDOUT",
+  "post_hoc": 4,
+  "controls_not_configurations": [
+   "shuffle x 20 seeds",
+   "DB2_PB1"
+  ]
+ },
+ "dev_rule_reads": {
+  "Y3_DEV_B1_positive": true,
+  "B1_minus_PB1": 2.4615175461772525,
+  "ratio": 1.775845976666966,
+  "PB2_over_B1": -0.03637298438927699,
+  "PB2_over_X1_same_11_sessions": -0.03184875607375859,
+  "DB5": 2.6897131497548052
+ }
+}

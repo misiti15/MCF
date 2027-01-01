@@ -1,0 +1,131 @@
+{
+ "note": "Educational only - not financial advice",
+ "block": "holdout",
+ "source": "bar study on Live session bars with live-ingested Alpaca news stamps",
+ "target": "y (KH-04, decision points to 15:00); y1530 side check only",
+ "universe": "/home/user/kh10-scratch/locked/universe10_holdout.parquet",
+ "universe_sha256": "587b47fa84a1d0102c77af52f0e684a8c7f4084c8ce0856b5bd2b376ecb1b134",
+ "rows": 28436,
+ "sessions": 24,
+ "movers_y": 1113,
+ "hl_any_rows": 6906,
+ "registered_configurations_scored": 68,
+ "not_done": [
+  "U6 (no stored 09:51 quote sample; costs skeptic only)"
+ ],
+ "side_checks_not_counted": [
+  "A1-y1530",
+  "A2-y1530",
+  "A1-on-DA8-sessions",
+  "B1-PB1",
+  "B1-on-PB2-sessions",
+  "B1-y1530",
+  "C1-PB1",
+  "C1-y1530"
+ ],
+ "coefs_sha256": "1161aa7c08461f1d2396d99fd93f143b6779d81468406c39ff3c6c3f8ecf88e2",
+ "script_sha256": "07047d5228efa985e2c8058a9701c9f83abc15d8fb01f2aec7ae4da6cec4e2ff",
+ "verdicts": {
+  "lane_A": {
+   "verdict": "FAIL \u2014 no lift over the price facts (effects above the printed MDE are ruled out)",
+   "rules": {
+    "W1": false,
+    "W2": false,
+    "W3": true,
+    "W4": false,
+    "W5": false,
+    "W6": false
+   },
+   "t_min_day_carry": -1.0488197176089649,
+   "A2_second_reading_holds": false,
+   "A2_t_min": -1.4487158430015687,
+   "W5_DA8": -0.10445780379335175,
+   "W5_A1_same_sessions": -0.7413704884262802,
+   "W6_hl_strict": -1.2725348338540394
+  },
+  "lane_B": {
+   "verdict": "FAIL",
+   "rules": {
+    "Y1": false,
+    "Y2_cell": true,
+    "Y2_net": false,
+    "Y3": true,
+    "Y4": true,
+    "Y5": true,
+    "Y2": false
+   },
+   "t_min_day_carry": 1.7733307163103094,
+   "net_of_PB1": 0.25432406329179796,
+   "ratio": 1.1670832078325333,
+   "Y4_PB2": -0.48768152292236105,
+   "Y4_B1_same_sessions": 0.7302329285450159
+  },
+  "lane_C": {
+   "verdict": "FAIL",
+   "rules": {
+    "Z1": false,
+    "Z2_cell": true,
+    "Z2_net": false,
+    "Z3": true,
+    "Z2": false
+   },
+   "t_min_day_carry": 0.6289038371995682,
+   "net_of_PB1": -0.23619443913278804,
+   "units": 6752
+  },
+  "descriptive_rows_with_abs_t_ge_3.2_day_and_carry": [
+   "DB1_gap_t3_2",
+   "DB3",
+   "DB4_in",
+   "DB8",
+   "DC3",
+   "U5"
+  ]
+ },
+ "mde_realised": {
+  "A1": {
+   "sd": 3.8425519621552375,
+   "MDE_t2.40": 2.5570058893965544,
+   "MDE_t1.71": 2.015799121395443
+  },
+  "A2": {
+   "sd": 3.82786566647735,
+   "MDE_t2.40": 2.547232971577451,
+   "MDE_t1.71": 2.0080947045871316
+  },
+  "B1": {
+   "sd": 1.7700852401033207,
+   "MDE_t2.40": 1.1778938653934206,
+   "MDE_t1.71": 0.9285850411230339
+  },
+  "C1": {
+   "sd": 1.6072091673158209,
+   "MDE_t2.40": 1.0695088438084883,
+   "MDE_t1.71": 0.8431404075422744
+  }
+ },
+ "match_fairness_B1": {
+  "units": 6906,
+  "matched": 6906,
+  "no_control": 0,
+  "fewer_than_5_controls": 34,
+  "s9_units": -3.3573969031870403,
+  "s9_controls": -3.3641898861236372,
+  "or20_pr_units": 0.5741102573950155,
+  "or20_pr_controls": 0.5703226455118997,
+  "gap_pr_units": 0.5091424065645929,
+  "gap_pr_controls": 0.5081381007989598,
+  "rvol20_pr_units": 0.534886792261254,
+  "rvol20_pr_controls": 0.5269735713349533,
+  "ladv_pr_units": 0.5921629142369595,
+  "ladv_pr_controls": 0.467377786570441,
+  "common_units": 0.9474370112945265,
+  "common_controls": 0.7292402741577372
+ },
+ "DB8_blocks": [
+  "dev",
+  "holdout",
+  "repro1019"
+ ],
+ "DB8_sessions": 41
+}
