@@ -67,3 +67,25 @@ then disclosed with before and after.
   lose on earlier years. This audit does not repair that; it measures one week's weight only.
 - Each study keeps its own engine label (2-year screen / 2-year backtest / event study); numbers from different
   engines are never added together.
+
+## Addendum 1 (2027-01-01, before scoring): the frozen list
+- `INVENTORY.csv` is frozen: 74 rows = the pool + 73 items found by three inventory readers (verdict lines and
+  file heads only; no statistic computed). Column `plan` says what happens to each: RESCORE (a committed dated
+  per-day or per-trade file holds the window), NOT CHECKED (summary numbers only; rebuilding each engine is outside
+  this run and they are listed by name), WINDOW NOT IN RECORD, DUPLICATE.
+- **Scope note, decided before scoring:** no Explorer study has an overall PASS or PROMISING on multi-year history.
+  So the "studies" group is mostly positive sub-results inside FAIL studies plus older near-misses, finalists and
+  admitted setups. The PASS / FAIL rates are therefore reported for two groups kept apart: (a) items whose own
+  verdict was positive (PASS, PROMISING, finalist, admitted, "meets"), (b) positive sub-results of FAIL studies.
+  The verdict rule uses the pool and group (a)+(b) together as "studies"; if fewer than 10 study items can be
+  scored, the studies side is reported as description and the verdict rests on the pool alone.
+- Where an item has several rules in one file (for example three near-miss files), each rule with a with-window
+  average > 0 counts as one item; the count of rules scored is reported.
+- Each RESCORE item must first reproduce its published headline from the file (within rounding); if it does not,
+  it is reported as NOT REPRODUCED with both numbers and left out of the rates.
+- Pool rebuild: reproduction gate passed 200 of 200 (results/repro.json). The LR8 top-up is B1's formula applied to
+  both sides (slightly conservative for longs); LR8 is the primary basis, the screen's own cost is shown beside it.
+  Labels use the per-trade average; the equal-day average is shown beside it.
+- Disclosure: one inventory reader's shell output showed the first lines of two committed files with earlier,
+  owner-authorised one-time locked-block scores (research/bdi/stack1009/locked.json, research/longhold/locked.json).
+  No locked-block market data was read and those figures are used nowhere here.
