@@ -1,0 +1,21 @@
+## Configurations scored in T4
+- **64 planned fits scored** (16 readings x h = 2, h = 3, bar 2 alone, bar 3 alone). None failed, none dropped. The 16 h = 1 fits are T1's fits run again with the identical model and are not new configurations.
+- **33 [added]:** the `ret1` parity fit (1) and the tie check of bar 2 alone / bar 3 alone for all 16 readings (32; written and committed before it was scored, applied to all readings alike).
+- **4 planned (2 model comparisons x h = 2, 3):** see section 4 for whether they were scored.
+- Months, halves, day removals, the second standard error, log-loss and the common-row skill are splits or companions of the same fits.
+
+## Caveats
+- These bars are not a virgin holdout (used by the Hunch studies and I1-I11).
+- "Alone" is not "adds": 6 of the 16 are v2's own inputs, and `ms_pos3` / `ms_clv3` are largely rebuilt from them (R-squared 0.78 / 0.66).
+- The reversal may be bid-ask bounce; nothing on this page separates the two. `clv0` is exactly +-1 on 15.5% of rows (tick lumpiness on low-priced names).
+- The 2- and 3-bar skills of the 3-bar readings fall more slowly than those of the 1-bar readings (`ms_body3` +0.034 / +0.030 / +0.027, `ms_hhll` +0.008 / +0.008 / +0.007). Bar 2 and bar 3 alone show nothing for them, and their return gap does not grow (-0.62 / -0.71 / -0.73 bp), so this was not traced to a real later move; the cause (ties or per-name base rates are candidates) is not isolated here.
+- The day-clustered standard error is the larger of the two in most cases (date x bar se / day se: median 0.93, range 0.62 to 1.16), so the day-clustered ranges used here are mostly the strict side.
+- Features are float16; categories are whole numbers and survive it.
+- No tuning was done after seeing a result; no reading, bucket or horizon was picked from these tables.
+
+## Files
+- `results/t4_horizon.csv` (16 x 5 rows: skill, ranges, both standard errors, months), `results/t4_months.csv` (per reading x label x month), `results/t4_flip.csv`, `results/t4_halves.csv`, `results/t4_tie.csv` [added], `results/t4_parity.csv` [added]; `results/t4_models_horizon.csv`, `t4_models_months.csv` only once section 4 is filled.
+- Charts: `charts/t4_skill_by_reading.png`, `charts/t4_monthly_skill.png`, `charts/t4_skill_by_horizon.png`.
+- Code: `code/t4.py`, `t4_flip.py`, `t4_tie.py`, `t4_chart.py`, `t4_report.py` (+ `t4_head.txt`, `t4_notes.txt`, `t4_tail.txt`), `t4_models.py`.
+
+Educational only — not financial advice

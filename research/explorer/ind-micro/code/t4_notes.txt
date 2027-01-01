@@ -1,0 +1,7 @@
+Notes on the direction table:
+- The month t values use about 21 days each, so 1.96 is a loose cut (2.09 is the 5% point at 20 df).
+- Size differs between months even though the sign does not: `clv0` runs from -2.7 to -7.0 points, `m_last_clv` from -4.2 to -7.4. 2026-02 is the weak month (10 of 16 readings below the base rate that month; no other month has more than 4).
+- `uwick` is the only reading whose halves differ at |z| above 2 (z -2.24: +2.66 points in the first 8 months, +1.90 in the last 8; same sign, both t above 8). With 16 readings one such z is expected by chance.
+- `t4_flip.csv` also carries I1's precision-weighted mean and Q test. Q says the months differ in SIZE for 13 of 16 readings at h = 1 (p < 0.05); with every month on the same side that is a statement about strength, not about direction.
+- Categories (`ms_streak`, `ms_hhll`, `ms_updn5`, `ms_inout`, `ms_engulf`, `ms_pin`): "top / bottom fifth" = the cells above / below the training 80% / 20% points; for `ms_engulf` and `ms_pin` that is the +1 flag against the -1 flag (about 26,000 to 31,000 rows a month each side).
+- At bar 2 alone and bar 3 alone the sign changes between months 4 to 12 times out of 15 (7 and 5 readings change sign between halves): no direction there.

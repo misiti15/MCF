@@ -29,7 +29,7 @@ ax.set_yticks(y); ax.set_yticklabels([nm(r) for r in order], fontsize=8, color=I
 ax.grid(axis="x", color="#e6e6e6", lw=.8); ax.set_axisbelow(True)
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.spines["bottom"].set_color("#cccccc")
-ax.set_title("I12 bar shape: how much each reading alone improves the guess of the next 3-min bar\n2-year backtest bars, 336 sessions 2025-09..2026-12. Blue = whole range above 0, red = whole range below 0, grey = range includes 0.\nRight: the skill and how many of 16 months were above 0.", fontsize=9, loc="left", color=INK)
+ax.set_title("I12 bar shape: how much each reading alone improves the guess of the next 3-min bar\n2-year backtest bars, 336 sessions 2025-09..2026-12. Right: the skill and how many of 16 months were above 0.\nBlue = whole range above 0, red = whole range below 0, grey = range includes 0.", fontsize=9, loc="left", color=INK)
 fig.text(0.01, 0.005, FOOT, fontsize=7, color=SUB); fig.tight_layout(rect=(0, 0.015, 1, 1)); fig.savefig(C / "t4_skill_by_reading.png"); plt.close(fig); print("saved t4_skill_by_reading.png")
 
 # 2. by month (h = 1)
@@ -38,4 +38,4 @@ heat(p, "I12 bar shape: Brier skill of each reading alone, by month (next 3-min 
 
 # 3. by horizon
 LN = {"h1": "next bar", "h2": "2 bars later", "h3": "3 bars later", "m2": "bar 2 alone", "m3": "bar 3 alone"}; q = T.pivot(index="reading", columns="label", values="skill").loc[order, list(LN)]
-heat(q, "I12 bar shape: does the skill last beyond the next bar? Brier skill of each reading alone, % over its own base rate\n2-year backtest bars, 336 sessions. \"2 / 3 bars later\" = close then against this close; \"bar 2 / bar 3 alone\" = that bar's own move only.\nBlue = above 0, red = below.", "t4_skill_by_horizon.png", [nm(r) for r in order], list(LN.values()), w=8, h=6.4, fs=7.5)
+heat(q, "I12 bar shape: does the skill last beyond the next bar?\nBrier skill of each reading alone, % over its own base rate. 2-year backtest bars, 336 sessions.\n\"2 / 3 bars later\" = the close then against this close.\n\"bar 2 / bar 3 alone\" = that bar's own move only. Blue = above 0, red = below.", "t4_skill_by_horizon.png", [nm(r) for r in order], list(LN.values()), w=8, h=6.4, fs=7.5)

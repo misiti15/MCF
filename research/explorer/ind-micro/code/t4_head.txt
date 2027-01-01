@@ -1,0 +1,20 @@
+**Report only.** This measures next-bar guess quality. Nothing here is a gate, a switch or a filter proposal (rule 26).
+Source for every number on this page: **2-year backtest bars** (1-min SIP, Hunch's 200 names), 16 test months 2025-09..2026-12, 336 sessions, 8,069,186 test rows at h = 1. Walk-forward by month, fit on up to 240 sessions before the month. No Live, Shadow or Session replay number is used. Nothing here is R, so no costs apply.
+"v2 has it" = the reading is already one of Hunch v2's own inputs (`clv0`, `body`, `uwick`, `lwick`, `clv1`, `m_last_clv`); the 10 `ms_*` readings are new.
+
+## Result in short
+- **Alone, bar shape is steady month after month.** 15 of 16 readings beat the base rate on the next bar with the whole 95% range above 0, and 15 of 16 are above 0 in at least 12 of 16 months (the plan's STRONG month bar; this month count is for readings ALONE, the verdict's month test is on the model comparisons in section 4).
+  - Best: `m_last_clv` (close location of the last 1-minute bar; v2 has it) **+0.1442%** [+0.1269, +0.1615], t 16.3, 16 of 16 months, worst month +0.074%. Then `clv0` (v2 has it) **+0.1332%** [+0.1152, +0.1511], t 14.6, 16 of 16.
+  - Best new reading: `ms_pos3` (close location inside the 3-bar range) **+0.0859%** [+0.0715, +0.1002], t 11.7, 16 of 16 months; then `ms_streak` +0.0512% (t 10.1, 15 of 16). `ms_pos3` overlaps v2's inputs most (R-squared 0.78, pack check), so "alone" says little about "adds".
+  - The one that does nothing: `clv1` (the bar before; v2 has it) +0.0006% [-0.0011, +0.0023], 7 of 16 months.
+  - No result leans on one day: best day's share is 1.4% to 6.4% for the 15, and every one keeps its sign and size without the top 2 days.
+  - For scale: `ret1` alone is +0.0639% on the same rows, so `m_last_clv` and `clv0` alone are about twice the last bar's move alone.
+- **Direction never flips: it is a reversal, every month.** A bar that closed near its high is followed by an up bar LESS often. Top-minus-bottom fifth: `m_last_clv` -5.6 points (t -32), `clv0` -5.1 (t -25), `ms_pos3` -4.0, `body` -3.9; negative in 16 of 16 months for 12 readings, and `uwick` (big upper wick = closed low) positive in 16 of 16. Only `clv1` has no sign (7 up / 9 down months). No reading is significant with opposite signs in the two halves.
+  - In money terms the gap is small: top against bottom fifth differ by about -1.5 bp (`m_last_clv`) and -1.2 bp (`clv0`) of next-bar return.
+  - A steady reversal after a close at the high is exactly what bid-ask bounce looks like (the plan's first suspect). T4 cannot tell bounce from a real move; T1's first-minute label and T2's bounce check do that.
+- **Horizon: all of it happens in the next bar.** Skill at 2 and 3 bars is lower (`clv0` +0.133 -> +0.073 -> +0.052; `m_last_clv` +0.144 -> +0.075 -> +0.054), and the return gap between the top and bottom fifth stays the same size from bar 1 to bar 3 (`clv0` -1.23 / -1.30 / -1.32 bp): bar 1's move is carried along, neither extended nor given back.
+  - **Bar 2 alone and bar 3 alone: nothing.** Largest are `ms_updn5` +0.0106% / +0.0087% (t 9.2 / 6.8) and `m_last_clv` +0.0034% / +0.0035%, but these come from ties, not direction: an unchanged close counts as "not up", and the readings tell names that tie often from names that do not. On rows where that bar's close changed **[added check, 32 fits]** all 32 are at or below 0 (31 negative, range -0.0032% to +0.0002%, no 95% range above 0).
+- **Pipeline check [added, 1 fit]:** `ret1` alone through this code gives +0.0624% on I1's 332 sessions (I1 reported +0.0624%) and +0.0639% on the 336 (t 9.47).
+- **Section 4 (PLUS over FULL, FULL over NOMICRO by month and horizon) is a marked gap** unless the table there is filled: the T2 fits were not finished when T4 ended.
+
+**For the verdict rule:** alone, the readings are stable enough; whether they ADD to Hunch v2 (which already holds the two best ones) is T2's question, and its month count goes in section 4.
