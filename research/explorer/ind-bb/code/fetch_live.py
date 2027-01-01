@@ -1,8 +1,8 @@
 """I14 / T3 Live: 1-min SIP bars 09:30 .. 16:00 for every TRADED symbol-day (closed Live trades, run kind 'paper', Graveyard included) whose symbol is not among Hunch's 200
 names already on disk (BARS1). Alpaca GET only, keys from the environment (never printed or written), one request at a time, at most ~70 requests a minute.
 Copied from ../../ind-micro/code/fetch_live.py (I12; itself I1's). The SQL reads symbol and date only: no R, no prices.
-[I14 addition] After the minute bars: DAILY bars (1Day, raw, SIP) 2026-08-20..2026-12-31 for EVERY traded symbol (the 200 names included, so bb_z20d has one form for all trades)
--> OUTDIR/../daily.parquet. 2026 dates only: the locked block (2024-11-01..2025-02-28) is never requested.
+[I14 addition] After the minute bars: DAILY bars (1Day, SIP) 2026-08-20..2026-12-31 for EVERY traded symbol (the 200 names included, so bb_z20d has one form for all trades),
+once raw (-> OUTDIR/../daily.parquet, the price basis of the minute bars fetched here) and once split-adjusted (-> daily_split.parquet, the basis of the 200 names' bars on disk). 2026 dates only: the locked block (2024-11-01..2025-02-28) is never requested.
 env MODE=prev: the same pull for the session before each traded symbol-day (own OUTDIR), no daily bars.
 usage: fetch_live.py JOURNAL_DIR BARS1 OUTDIR        one parquet per session in OUTDIR; prints DONE at the end.      Educational only - not financial advice."""
 import glob, os, sqlite3, sys, time
@@ -50,14 +50,14 @@ def day(d):
     x.to_parquet(f); print(d, len(syms), "symbols asked,", x.symbol.nunique(), "with bars,", len(x), "bars, requests so far", nreq[0], flush=True)
 print(len(sd), "symbol-days outside the", len(have), "names on disk;", sd.symbol.nunique(), "symbols,", sd.date.nunique(), "sessions", flush=True)
 for d in sorted(sd.date.unique()): day(d)
-def daily():
-    f = OUT.parent / "daily.parquet"
+def daily(adj, name):
+    f = OUT.parent / name
     if f.exists() or not ALLSYM: return
     out = []
     for i in range(0, len(ALLSYM), 100):
         tok = None
         while True:
-            p = dict(symbols=",".join(ALLSYM[i:i + 100]), timeframe="1Day", start="2026-08-20", end="2026-12-31", limit=10000, adjustment="raw", feed="sip")
+            p = dict(symbols=",".join(ALLSYM[i:i + 100]), timeframe="1Day", start="2026-08-20", end="2026-12-31", limit=10000, adjustment=adj, feed="sip")
             if tok: p["page_token"] = tok
             j = get(p)
             for s, b in (j.get("bars") or {}).items():
@@ -65,6 +65,6 @@ def daily():
             tok = j.get("next_page_token")
             if not tok: break
     x = pd.concat(out); x["date"] = x.t.str[:10]; x = x[["symbol", "date", "c"]]; assert x.date.min() >= "2026-08-20"; x.to_parquet(f)
-    print("daily bars:", len(ALLSYM), "symbols asked,", x.symbol.nunique(), "with bars,", len(x), "rows,", x.date.min(), "..", x.date.max(), "requests so far", nreq[0], flush=True)
-daily()
+    print(f"daily bars ({adj}):", len(ALLSYM), "symbols asked,", x.symbol.nunique(), "with bars,", len(x), "rows,", x.date.min(), "..", x.date.max(), "requests so far", nreq[0], flush=True)
+daily("raw", "daily.parquet"); daily("split", "daily_split.parquet")      # raw = the basis of the fetched minute bars; split-adjusted = the basis of the 200 names' bars on disk
 print("DONE")

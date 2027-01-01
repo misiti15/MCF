@@ -1,0 +1,53 @@
+closed Live trades 49389 | outside 2026-10-06..2026-12-31: 0 | kept 49389 (16463 Graveyard), sessions 61, no signal time 0
+pool                              Live  Live Graveyard
+trades                       32926.000       16463.000
+sessions                        61.000          50.000
+symbols                       2201.000        1862.000
+symbol_days                  18414.000       11659.000
+trades_on_the_200_names       8605.000        3731.000
+dropped_signal_before_0933       0.000           0.000
+dropped_no_bars                  0.000           0.000
+dropped_not_traded_yet           0.000           0.000
+no_bb_z20                      424.000         368.000
+no_bb_z12_5m                  6522.000        5348.000
+no_bb_width20                  424.000         368.000
+no_bb_squeeze                  424.000         368.000
+no_kc_z20                      424.000         368.000
+no_bb_z20d                      31.000          13.000
+signal_before_1030            6522.000        5348.000
+reading_bar_had_no_trade         6.000           3.000
+no_previous_session_bars         0.000           0.000
+split_in_daily_window          178.000          91.000
+fewer_than_20_bars            6525.000        5348.000
+distinct_symbol_date_minute  28482.000       14120.000
+long_share                       0.486           0.613
+              count    mean     std     min      1%     25%     50%     75%      99%      max
+bb_z20      48597.0  0.1529  1.3768 -4.1288 -2.6154 -0.9528  0.1646  1.3034   2.8023   4.1035
+bb_z12_5m   37519.0  0.2223  1.4151 -3.2721 -2.5720 -0.9579  0.3407  1.4408   2.6604   3.2942
+bb_width20  48597.0  7.0612  3.0808  0.4665  2.3870  4.7822  6.4837  8.7091  16.3439  26.5440
+bb_squeeze  48597.0 -0.1514  0.4405 -1.9445 -1.2827 -0.4328 -0.0645  0.1320   0.7984   1.8269
+kc_z20      48597.0  0.1682  1.5459 -8.8392 -3.6616 -0.8111  0.1731  1.1841   3.7514   8.4655
+bb_z20d     49345.0 -0.2956  1.2831 -4.0451 -2.6441 -1.3262 -0.4765  0.7537   2.5001   3.9234
+side x reading (signed ones):
+             count    mean     std     min      1%     25%     50%     75%     99%     max
+bb_z20     48597.0 -0.5411  1.2752 -4.1288 -2.8837 -1.5198 -0.7389  0.4047  2.4103  3.8486
+bb_z12_5m  37519.0 -0.6249  1.2889 -3.2942 -2.7234 -1.6580 -0.8989  0.3402  2.3627  3.1214
+kc_z20     48597.0 -0.5979  1.4355 -8.4655 -4.0504 -1.5316 -0.5708  0.3504  2.8468  8.8392
+bb_z20d    49345.0  0.0350  1.3163 -3.9078 -2.5624 -1.0639  0.0880  1.1348  2.6190  4.0451
+seconds from the last complete minute's end to the signal: {'count': 49389.0, 'mean': 32.0, 'std': 17.0, 'min': 0.0, '50%': 33.0, '90%': 54.0, '99%': 59.0, 'max': 60.0}
+minute M: {'count': 49389.0, 'mean': 131.0, 'std': 88.0, 'min': 19.0, '1%': 19.0, '50%': 104.0, '99%': 326.0, 'max': 359.0}
+minutes from the 5-min bar used by bb_z12_5m to M: {0: 18475, 1: 21435, 2: 7346, 3: 1681, 4: 452}
+correlation of the readings (unsigned):
+            bb_z20  bb_z12_5m  bb_width20  bb_squeeze  kc_z20  bb_z20d
+bb_z20       1.000      0.971      -0.117      -0.072   0.922    0.044
+bb_z12_5m    0.971      1.000      -0.086      -0.039   0.898    0.075
+bb_width20  -0.117     -0.086       1.000       0.729  -0.081   -0.011
+bb_squeeze  -0.072     -0.039       0.729       1.000  -0.029   -0.003
+kc_z20       0.922      0.898      -0.081      -0.029   1.000    0.051
+bb_z20d      0.044      0.075      -0.011      -0.003   0.051    1.000
+pack check bb_z20: cells 3540, both present 3540, median abs diff 0.00016, 99% abs diff 0.0009, max abs diff 0.0019, cells differing by > 2% (and > 0.02): 0, correlation 1.00000, missing here only 0, missing in the pack only 0
+pack check bb_z12_5m: cells 3540, both present 2792, median abs diff 0.00016, 99% abs diff 0.0009, max abs diff 0.0010, cells differing by > 2% (and > 0.02): 0, correlation 1.00000, missing here only 0, missing in the pack only 0
+pack check bb_width20: cells 3540, both present 3540, median abs diff 0.00637, 99% abs diff 0.0705, max abs diff 0.2651, cells differing by > 2% (and > 0.02): 6, correlation 0.99999, missing here only 0, missing in the pack only 0
+pack check bb_squeeze: cells 3540, both present 3540, median abs diff 0.00003, 99% abs diff 0.0004, max abs diff 0.0005, cells differing by > 2% (and > 0.02): 0, correlation 1.00000, missing here only 0, missing in the pack only 0
+pack check kc_z20: cells 3540, both present 3540, median abs diff 0.00013, 99% abs diff 0.0010, max abs diff 0.0096, cells differing by > 2% (and > 0.02): 0, correlation 1.00000, missing here only 0, missing in the pack only 0
+pack check bb_z20d: cells 3540, both present 3540, median abs diff 0.00176, 99% abs diff 0.0162, max abs diff 0.0494, cells differing by > 2% (and > 0.02): 11, correlation 0.99999, missing here only 0, missing in the pack only 0
