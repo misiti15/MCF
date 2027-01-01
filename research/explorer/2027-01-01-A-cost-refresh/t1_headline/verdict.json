@@ -1,0 +1,268 @@
+{
+ "label": "Live (paper, run 1), 10 journals, TEST 2026-12-02..12-31, costs in. E = frozen LIVE-L minus realised, R/trade; E<0 = backtests under-charge",
+ "verdict": "PROMISING",
+ "verdict_note": "",
+ "direction": "backtests UNDER-charge",
+ "pooled": {
+  "n": 12065,
+  "E": -0.013731297864544786,
+  "lo": -0.018739799643378227,
+  "hi": -0.008255545388252006,
+  "t_sess": -4.376287628406383,
+  "n_sess": 21
+ },
+ "pooled_lr8_research": {
+  "n": 12065,
+  "E": -0.05081406801378868,
+  "lo": -0.05599849934176166,
+  "hi": -0.045525793173189034,
+  "t_sess": -16.649189011018663,
+  "n_sess": 21
+ },
+ "pooled_bps": -0.5219915548637072,
+ "realised_R": 0.12082186331109311,
+ "predicted_R": 0.10709056544654832,
+ "realised_bps": 14.430812730931004,
+ "predicted_bps": 13.908821176067296,
+ "n_primary": 15,
+ "n_MISS": 4,
+ "n_UNRESOLVED": 0,
+ "miss_cells": [
+  "10-20|stop",
+  "20-50|stop",
+  "50-100|stop",
+  "100+|stop"
+ ],
+ "unresolved_cells": [],
+ "a6a_fit_cell_share_reweighted": {
+  "n": 12065,
+  "E": -0.014583360593142601,
+  "lo": -0.01920575673674661,
+  "hi": -0.009444074208961215,
+  "t_sess": -5.235213561142175,
+  "n_sess": 21
+ },
+ "a6a_class": "PASS-size",
+ "pooled_class": "PASS-size",
+ "testing_only": {
+  "n": 7748,
+  "E": -0.010877232738428194,
+  "lo": -0.01688218572371111,
+  "hi": -0.004722545323675342,
+  "t_sess": -3.0597727480588,
+  "n_sess": 21
+ },
+ "testing_class": "PASS-size",
+ "graveyard_only": {
+  "n": 4317,
+  "E": -0.01885367372675266,
+  "lo": -0.027081562473233428,
+  "hi": -0.010749167196125958,
+  "t_sess": -3.752689192024612,
+  "n_sess": 21
+ },
+ "graveyard_class": "PROMISING-size",
+ "sensitivities": {
+  "own-window clip (PREREG original)": {
+   "n": 12065,
+   "E": -0.014266972241289934,
+   "lo": -0.019265908314028073,
+   "hi": -0.008838343009477492,
+   "t_sess": -4.566377119975009,
+   "n_sess": 21
+  },
+  "no winsorising": {
+   "n": 12065,
+   "E": -0.015348084585823861,
+   "lo": -0.02144537074569256,
+   "hi": -0.009111066294443438,
+   "t_sess": -4.295884221957554,
+   "n_sess": 21
+  },
+  "without 12-24 (half day)": {
+   "n": 11773,
+   "E": -0.013202567007159034,
+   "lo": -0.01825227703662237,
+   "hi": -0.007580156296744648,
+   "t_sess": -4.078316908661042,
+   "n_sess": 20
+  },
+  "Testing accounts only (9 journals)": {
+   "n": 7748,
+   "E": -0.010877232738428194,
+   "lo": -0.01688218572371111,
+   "hi": -0.004722545323675342,
+   "t_sess": -3.0597727480588,
+   "n_sess": 21
+  },
+  "Graveyard alone": {
+   "n": 4317,
+   "E": -0.01885367372675266,
+   "lo": -0.027081562473233428,
+   "hi": -0.010749167196125958,
+   "t_sess": -3.752689192024612,
+   "n_sess": 21
+  },
+  "A9 bound: moved stops kept (one-direction bound)": {
+   "n": 12387,
+   "E": -0.000311456876894051,
+   "lo": -0.005229168903795753,
+   "hi": 0.0051314247023092965,
+   "t_sess": -0.4397985934088601,
+   "n_sess": 21
+  },
+  "[added] without holdtr family (all kinds)": {
+   "n": 10114,
+   "E": -0.013091530388729058,
+   "lo": -0.019691184785337455,
+   "hi": -0.006091872403190512,
+   "t_sess": -3.3276460793517373,
+   "n_sess": 21
+  }
+ },
+ "a9_info": {
+  "n_added": 322,
+  "share_at_lower_bound": 0.9875776397515528,
+  "stop_kind_E_with_moved": {
+   "n": 3636,
+   "E": 0.002409334027760417,
+   "lo": -0.007810149920416809,
+   "hi": 0.013753899790914605,
+   "t_sess": 0.12869927739707754,
+   "n_sess": 21
+  }
+ },
+ "added_stop_holdtr": {
+  "stop_all": {
+   "n": 3314,
+   "E": -0.04618278632369024,
+   "lo": -0.05184670687723511,
+   "hi": -0.04048784848982096,
+   "t_sess": -10.658465610686013,
+   "n_sess": 21
+  },
+  "stop_ex_holdtr": {
+   "n": 2764,
+   "E": -0.04518639060107631,
+   "lo": -0.052293140561250076,
+   "hi": -0.0378638185853691,
+   "t_sess": -9.766255859438916,
+   "n_sess": 21
+  },
+  "stop_holdtr_only": {
+   "n": 550,
+   "E": -0.0511901277369718,
+   "lo": -0.0639809771084514,
+   "hi": -0.03795700619135723,
+   "t_sess": -3.474801733587852,
+   "n_sess": 21
+  },
+  "fit_stop_holdtr_only": {
+   "n": 509,
+   "E": -0.03587872106205514
+  }
+ },
+ "clip_share": {
+  "FIT": {
+   "at_lo": 0.010027716358880135,
+   "at_hi": 0.010027716358880135
+  },
+  "GAP": {
+   "at_lo": 0.0009861932938856016,
+   "at_hi": 0.0039447731755424065
+  },
+  "TEST": {
+   "at_lo": 0.004144218814753419,
+   "at_hi": 0.010443431413178616
+  }
+ },
+ "own_window_bounds": [
+  -0.3073461533342498,
+  0.6121191939379756
+ ],
+ "frozen_bounds": [
+  -0.37908245983580396,
+  0.6083743926204911
+ ],
+ "fit_in_sample_E": -1.2244525820264561e-05,
+ "gap": {
+  "n": 2028,
+  "E": -0.005532894164912309,
+  "E_lr8res": -0.04809180881605364,
+  "sessions": [
+   {
+    "date": "2026-11-27",
+    "n": 666.0,
+    "E": 0.00593
+   },
+   {
+    "date": "2026-11-30",
+    "n": 583.0,
+    "E": -0.00299
+   },
+   {
+    "date": "2026-12-01",
+    "n": 779.0,
+    "E": -0.01723
+   }
+  ]
+ },
+ "sessions": {
+  "n": 21,
+  "n_negative": 18,
+  "min": -0.03504892931660804,
+  "max": 0.025743372231387743,
+  "median": -0.01578048771897533,
+  "first11": -0.013147605317431922,
+  "last10": -0.01458773836056418
+ },
+ "weeks": [
+  {
+   "week": "2026-W49",
+   "n": 2303,
+   "E": 0.00125,
+   "first": "2026-12-02",
+   "last": "2026-12-04"
+  },
+  {
+   "week": "2026-W50",
+   "n": 2978,
+   "E": -0.02372,
+   "first": "2026-12-07",
+   "last": "2026-12-11"
+  },
+  {
+   "week": "2026-W51",
+   "n": 3674,
+   "E": -0.01658,
+   "first": "2026-12-14",
+   "last": "2026-12-18"
+  },
+  {
+   "week": "2026-W52",
+   "n": 1598,
+   "E": -0.01044,
+   "first": "2026-12-21",
+   "last": "2026-12-24"
+  },
+  {
+   "week": "2026-W53",
+   "n": 1512,
+   "E": -0.01342,
+   "first": "2026-12-28",
+   "last": "2026-12-31"
+  }
+ ],
+ "bootstrap": "session-clustered, 21 TEST dates, 2,000 draws, seed 20270101, percentile 5/95; somewhat too narrow with 21 clusters",
+ "parity_gate": "FAILED strict reading in one non-primary cell (5-10|stop, 0.002R); track run on coordinator instruction",
+ "configs": [
+  "1 frozen LIVE-L, A1 bounds (primary)",
+  "2 LR8-research on the same trades",
+  "4 sensitivity: own-window 1/99 clip",
+  "5 sensitivity: no clip",
+  "6 sensitivity: without 12-24",
+  "7 sensitivity: Testing only",
+  "8 A9 bound run: moved stops kept",
+  "[added] 9 stop cells without the holdtr trailing-stop family (no verdict)"
+ ]
+}
