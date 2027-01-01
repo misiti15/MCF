@@ -80,7 +80,78 @@ live:
     - GEN-261229-06-MACDhge0p12-ORBfailUp-LUNCH-QQQgt0p6-t1s1-long   # NEW GEN-EXTRA-1229 generator pick (from session 2026-12-30); appended last so existing setups keep their priority
     - GEN-261229-08-RangeExpge1p1-DayRngVsPrevle0p52-FromPCATRlem0p68-MID-BRvwgt0p5-hold-long   # NEW GEN-EXTRA-1229 generator pick (from session 2026-12-30); appended last so existing setups keep their priority
     - GEN-261229-10-Ret15mge0p19-BarsSinceHODge34-MID-BRvwgt0p5-t1s1-long   # NEW GEN-EXTRA-1229 generator pick (from session 2026-12-30); appended last so existing setups keep their priority
+    - GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short   # moved in SEATFILL-1231 (Gen graduate, from session 2027-01-04); appended last so existing setups keep their priority
 strategies:
+  GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short:   # moved from Setup Generator 2026-12-31 after the close (Gen graduate, SEATFILL-1231); from session 2027-01-04
+    # SEATFILL-1231 (owner 2026-12-04 seat-fill rule; from session 2027-01-04): Gen graduate (>= 20 live trades, total R > 0, avg R w/o best day > 0): 22 tr / 6 days, +10.23R, avg +0.465, w/o best day +0.249, w/o top 2 days +0.128, best day 12-30 = 56% of R (1 day), day t 1.21 (live Gen, LR8). Few reps: not a verdict.
+    enabled: true
+    type: lab
+    module: research/generator/modules/GEN-261125-08-macdh-lo-lam-short.py
+    context:
+    - breadth
+    min_adv: 95000000
+    window:
+    - 1030
+    - 1200
+    refire: false
+    scale_out_r: null
+    tags:
+    - generated
+    - gen-2026-11-25
+    gen:
+      date: '2026-11-25'
+      spec:
+        side: short
+        window: LAM
+        geom: holdtr
+        min_adv: 95000000.0
+        conds:
+        - - adx7
+          - '>='
+          - 57.0
+        - - bar_range_atr
+          - '>='
+          - 0.18
+        - - breadth
+          - <
+          - 0.3
+        - - macd_hist
+          - <=
+          - -0.12
+      key: 486031cabd205785
+      screen:
+        train:
+          n: 2652
+          exp_r: 0.1536
+          t: 0.97
+          win: 0.549
+          days: 85
+        valid:
+          n: 1450
+          exp_r: 0.1154
+          t: 0.4
+          win: 0.493
+          days: 47
+        all:
+          n: 4102
+          exp_r: 0.1401
+          t: 0.97
+          win: 0.529
+          days: 132
+        per_day: 9.197
+        per_day_valid: 6.84
+        per_day_median60: 0.0
+        expected_live_per_day: 0.0
+        exp_up: -0.7541
+        exp_down: 0.1662
+        exp_flat: 0.2049
+        excess_train: 0.1279
+        excess_valid: 0.1053
+        tier1: true
+        score: 0.65
+        max_overlap: 0.5
+        overlap_with: CWT04-backside-lh-a25-short
+        n_tried_in_run: 3148
   # ---- Index open-dip bounce V1: QQQ down >= 1.0% from the open by 09:55 (owner 2026-10-15, research/bdi/idxdip1015). Long only.
   IDX1-qqq100-0955-TQQQ-trail:
     enabled: false   # moved to Live Lab 2026-11-04 (owner, low-rep rotation); from session 2026-11-05
