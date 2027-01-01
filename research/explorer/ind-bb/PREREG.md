@@ -83,3 +83,28 @@ Splits, monthly tables and companion metrics of one fit are not extra configurat
 
 ## Not allowed
 No tuning after a result, no threshold or band picked from the tables, no per-setup Live filter or gate proposal (rule 26), no change to Hunch v2, no locked block, no orders.
+
+## Critic review (before scoring)
+Done 2027-01-01 before any fit, with no label, forward return or R read. Script: `code/prereg_check.py` (input against input only).
+
+**Checked, no bug found (`bblib.py` unchanged, no pack rebuild needed).**
+- **Plain-loop recomputation:** AAPL, SPY, RWM (thin) x sessions 2026-12-24 (13:00 half day), 12-30, 12-31 = 330 bars per name. All 13 own-stock readings and `m1c` match `bblib.bb_feats`: 0 missing-value mismatches, largest difference 1e-10 (`bb_z20d` 8e-6, from float32 prices in its squared-sum form), categories and `bb_walk20` exact.
+- **Point in time:** 1-min data cut after bar b's last minute and everything rebuilt, 38 cut points per name (114 in all): every reading at b identical (difference 0). No reading uses a bar after b.
+- **`bb_z12_5m` alignment:** the bar used is j = floor(3(b+1)/5) - 1, so 5(j+1) <= 3(b+1) always (asserted on every row): the 5-min bar is complete at the 3-min close, and is 0 to 2 minutes old.
+- **`bb_z20d`:** the prior 19 session closes come from `rolling(19).sum().shift(1)` over session last closes, so today's own close is never in it; only the current bar's close is added. The loop version agrees.
+- **Day boundaries:** every in-day window, lag and run restarts each session (`groupby(date)`); the bar sigma and ATR carry over from earlier sessions only. bblib's bar sigma equals Hunch v2's own (`r0_bp / z0`) to 1e-15.
+- **Hunch's back-fill of no-trade bars at the start of a session** (`bars3`: `.bfill()`) puts a later close into bars before a name's first trade. It cannot reach a scored row: rows need a trade at b, so the first trade is at or before b. Left as is (Hunch code, not ours).
+- **Cross-name readings:** `bb_xs20` ranks only names that traded in that same bar; `bb_spy20` is SPY's value at the same bar. For SPY's own rows `bb_spy20` = `bb_z20` (1 name of 200; noted, not changed).
+- **Configuration count:** 47 + 6 + 36 + 30 = 119 always, up to 152 with the conditionals. Agrees with the table.
+
+**Clarified (each one only tightens; no reading added, verdict rule not loosened).**
+1. **Missing cell = time of day (missing control).** `bb_z12_5m` and `bb_z60` do not exist before the bar closing 10:30 (b < 19: 13 of the 121 guessable bars); `bb_dz3` and `bb_re20` miss the first 3 and 1. In `Bin1` the missing cell would then score the early-session base rate, which is not a band reading. So for every reading T1 also prints the skill **on rows where the reading exists** (same fit, same rows' base-rate reference), and a Holm or queue-bar pass counts only if it also holds on those rows. Same fit, not an extra configuration.
+2. **After-last-bar control, exact form:** `ret1` quintiles cut on the training rows; cell = quintile x the reading's bin (missing its own bin), shrunk with k = 2000 to the training base rate; scored as paired Brier skill of the two-way table over `ret1` alone (the same 5 quintiles, same k), day-clustered 95% CI.
+3. **WEAK wording:** a Holm pass whose after-last-bar CI is not above 0, or whose first-minute skill is <= 0, is reported as "WEAK (last-bar echo / bounce)", next to the reading's name. The verdict word does not change; the label is mandatory.
+4. **Which "incremental":** the verdict line names the comparison that carried it. FULL over NOZ alone says v2's existing `z10` / `zopen` matter; it is not evidence that the 15 new readings add anything and must not be written up as such. The months count and the bounce check are for that same comparison (already in the rule).
+5. **Queue bar and Holm** are on the next-bar label, Brier skill, positive side only, t from `ielib.skill` (day-clustered), as I1.
+6. **PLACEBO, exact form:** seed 0; one random permutation of the pack's sessions per name, the same permutation for all 15 columns of that name (values move by bar number b; a half-day source leaves later bars missing); drawn once over all sessions, before any fit.
+7. **T3 bar anchoring (one form only):** `bb_z20`, `bb_width20`, `bb_squeeze`, `kc_z20` use 3-min bars stepped back from the last complete minute before the signal, inside the session from 09:30, a leading part-bar dropped, same minimum bar counts as the table; `bb_z12_5m` uses the 09:30 five-minute grid, last bar complete at the signal minute (the form the setups themselves read); `bb_z20d` = prior 19 daily closes + the last complete minute's close. A second anchoring would be [added] and counted.
+8. **Float16 storage** rounds the stored readings (about 3 significant digits); bins are cut on the stored values, and the pack is the single source for T1, T2 and T4.
+
+**Left open, stated so nobody fills it in later:** the 15 readings overlap heavily (`bb_out20`, `bb_re20`, `bb_walk20`, `bb_dz3`, `bb_xs20` are all functions of `bb_z20`), so several passing together is one finding, not several.
