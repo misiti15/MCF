@@ -1,0 +1,263 @@
+Educational only — not financial advice
+DEV rows 18,607, sessions 16, movers y 721, base rate 3.87%
+MDE line (C1, per-session matched difference, points):
+  sd real 1.16: MDE 80% power  16 DEV: 0.95 (t 2.40) / 0.75 (t 1.71);  24 HOLDOUT: 0.77 (t 2.40) / 0.61 (t 1.71)
+  sd shuffle 1.25: MDE 80% power  16 DEV: 1.02 (t 2.40) / 0.80 (t 1.71);  24 HOLDOUT: 0.83 (t 2.40) / 0.65 (t 1.71)
+  shuffled flag, 20 seeds: mean of C1 +0.126, sd of the 20 means 0.293
+
+== B1-form cells on DEV (points of P(mover); unit rate vs matched-control rate) ==
+cell | n | ses | avg | w/o best | w/o top2 | best share | day t | carry t | unit% | ctrl% | ratio | dropped | best day
+B1 (rebuild) hl_any | 5500 | 16 | +3.03 | +2.70 | +2.46 | 16% | +5.93 | +7.76 | +6.93 | +3.90 | +1.78 | 0 | 2026-10-28 [rebuild]
+PB1 (rebuild) control vs control, hl_any units | 5496 | 16 | +0.57 | +0.07 | -0.28 | 89% | +0.79 | +0.86 | — | — | — |  | 2026-10-27 [rebuild]
+C1 hl_other | 4751 | 16 | +0.59 | +0.37 | +0.27 | 40% | +2.01 | +2.70 | +3.49 | +2.91 | +1.20 | 0 | 2026-11-06 [registered]
+C1 net of PB1 (per-session C1 - PB1) | 4751 | 16 | +0.02 | -0.26 | -0.56 | 1,388% | +0.02 | +0.02 | — | — | — |  | 2026-10-23 [derived]
+C1 side check, y1530 | 4751 | 16 | +0.54 | +0.33 | +0.22 | 43% | +1.85 | +2.28 | +3.47 | +2.93 | +1.18 | 0 | 2026-11-06 [side]
+DC1 hl_on | 2539 | 16 | +3.03 | +2.69 | +2.41 | 17% | +5.38 | +7.32 | +6.96 | +3.93 | +1.77 | 0 | 2026-10-28 [registered]
+DC1 hl_pm | 2663 | 16 | +4.41 | +4.04 | +3.66 | 14% | +6.03 | +8.86 | +8.82 | +4.41 | +2.00 | 0 | 2026-10-28 [registered]
+DC1 hl_open | 1636 | 16 | +1.99 | +1.58 | +1.33 | 25% | +2.87 | +4.66 | +5.83 | +3.84 | +1.52 | 0 | 2026-10-23 [registered]
+DC2 exactly 1 item | 3764 | 16 | +2.77 | +2.43 | +2.20 | 18% | +5.08 | +5.13 | +6.37 | +3.61 | +1.77 | 0 | 2026-10-28 [registered]
+DC2 exactly 2 items | 1215 | 16 | +4.09 | +3.17 | +2.42 | 27% | +2.99 | +3.86 | +8.38 | +4.30 | +1.95 | 0 | 2026-11-06 [registered]
+DC2 3+ items | 521 | 16 | +3.07 | +2.33 | +1.81 | 29% | +2.04 | +3.63 | +8.24 | +5.17 | +1.59 | 0 | 2026-10-28 [registered]
+DC3 hl_res | 749 | 16 | +19.32 | +18.02 | +16.58 | 13% | +5.67 | +7.90 | +29.90 | +10.58 | +2.83 | 0 | 2026-10-20 [registered]
+DC4 hl_fresh | 496 | 11 | +8.09 | +6.75 | +6.04 | 24% | +4.37 | +3.90 | +13.63 | +5.55 | +2.46 | 0 | 2026-10-29 [registered]
+DC4 hl_any, not fresh | 3465 | 11 | +2.71 | +2.29 | +1.86 | 23% | +4.30 | +6.68 | +6.09 | +3.37 | +1.81 | 0 | 2026-10-28 [registered]
+DC5 first item EARN | 1093 | 16 | +11.17 | +10.26 | +9.36 | 14% | +6.60 | +6.34 | +17.86 | +6.69 | +2.67 | 0 | 2026-10-28 [registered]
+DC5 first item MNA | 209 | 16 | +1.23 | +0.36 | -0.26 | 72% | +0.86 | +0.75 | +4.68 | +3.45 | +1.36 | 0 | 2026-11-02 [registered]
+DC5 first item OFFER | 107 | 16 | +1.53 | +0.30 | -0.63 | 82% | +0.72 | +0.70 | +5.80 | +4.27 | +1.36 | 0 | 2026-10-30 [registered]
+DC5 first item FDA | 121 | 16 | +0.75 | -0.00 | -0.82 | 100% | +0.48 | +0.52 | +3.98 | +3.23 | +1.23 | 0 | 2026-10-29 [registered]
+DC5 first item LEGAL | 69 | 15 | +6.73 | +3.64 | +1.15 | 50% | +1.55 | +1.25 | +8.78 | +2.04 | +4.29 | 0 | 2026-10-20 [registered]
+DC5 first item ANALYST | 1447 | 16 | +0.58 | +0.15 | -0.08 | 76% | +0.92 | +0.96 | +4.11 | +3.53 | +1.16 | 0 | 2026-11-06 [registered]
+DC5 first item DEAL | 615 | 16 | +1.70 | +1.43 | +1.19 | 22% | +2.53 | +2.06 | +4.39 | +2.68 | +1.64 | 0 | 2026-10-28 [registered]
+DC5 first item OTHER | 1839 | 16 | +0.93 | +0.69 | +0.43 | 30% | +2.11 | +3.65 | +3.71 | +2.79 | +1.33 | 0 | 2026-11-06 [registered]
+X1 post-hoc: PB1 on C1's own units (hl_other) | 4747 | 16 | -0.08 | -0.22 | -0.33 | —% | -0.24 | -0.31 | — | — | — |  | 2026-10-22 [posthoc]
+X2 post-hoc: hl_other and hl_strict (09:30 batch-only names out) | 3827 | 16 | +0.76 | +0.57 | +0.46 | 30% | +2.68 | +4.12 | +3.66 | +2.90 | +1.26 | 0 | 2026-11-06 [posthoc]
+X3 post-hoc: hl_other and first item not EARN kind | 4308 | 16 | +0.48 | +0.28 | +0.15 | 45% | +1.52 | +2.21 | +3.38 | +2.90 | +1.17 | 0 | 2026-11-06 [posthoc]
+X4 post-hoc: hl_other, only item(s) in the 09:30 batch | 924 | 16 | -0.08 | -0.36 | -0.56 | —% | -0.14 | -0.15 | +2.87 | +2.95 | +0.97 | 0 | 2026-11-06 [posthoc]
+X5 post-hoc: hl_other, common stocks only (units and controls) | 4530 | 16 | +0.57 | +0.33 | +0.17 | 45% | +1.44 | +1.88 | +3.52 | +2.95 | +1.19 | 3 | 2026-11-06 [posthoc]
+
+== C1 matching fairness (units vs their controls; no outcome) ==
+{
+ "s9": {
+  "units": -3.5078992978378234,
+  "controls": -3.5137859251059376
+ },
+ "gap_pr": {
+  "units": 0.48551090666904734,
+  "controls": 0.4882223668433769
+ },
+ "or20_pr": {
+  "units": 0.5382229208421645,
+  "controls": 0.5354546260912868
+ },
+ "rvol20_pr": {
+  "units": 0.4972433257140935,
+  "controls": 0.49617406204317865
+ },
+ "ladv_pr": {
+  "units": 0.5918744331875436,
+  "controls": 0.46034363124721017
+ },
+ "atr_pct_pr": {
+  "units": 0.5102180836875574,
+  "controls": 0.49805079581590034
+ },
+ "prev_close": {
+  "units": 114.235,
+  "controls": 120.68199999999999
+ },
+ "controls_per_unit": {
+  "mean": 4.986108187749948,
+  "share_under_5": 0.008419280151547043
+ },
+ "distinct_controls": 9788,
+ "pairs": 23689,
+ "common_share": {
+  "units": 0.9541149231740687,
+  "controls": 0.7337582844358141
+ }
+}
+
+== U1 width, DEV ==
+headline names a session: median 332, min 258, max 414; share of E(s) mean 29.5% (min 22.6, max 35.6); with a results headline: 749 of 5500 = 13.6% (per session 4..103, median 50)
+             n_E  hl_any  hl_res  hl_other  hl_strict  movers  movers_hl_any  movers_hl_res  movers_hl_other  share_any  share_res_of_flag
+session                                                                                                                                   
+2026-10-20  1129     330      18       312        245      47             24              7               17  29.229407           5.454545
+2026-10-21  1128     316      27       289        264      45             19             13                6  28.014184           8.544304
+2026-10-22  1134     324      53       271        250      46             23             13               10  28.571429          16.358025
+2026-10-23  1141     258      17       241        216      50             19              8               11  22.611744           6.589147
+2026-10-26  1120     311       4       307        249      42             16              0               16  27.767857           1.286174
+2026-10-27  1119     322      47       275        256      41             27             22                5  28.775693          14.596273
+2026-10-28  1118     318      63       255        253      40             29             25                4  28.443649          19.811321
+2026-10-29  1158     347     103       244        282      43             30             23                7  29.965458          29.682997
+2026-10-30  1143     333      64       269        282      39             21             15                6  29.133858          19.219219
+2026-11-02  1162     414      21       393        348      47             26              7               19  35.628227           5.072464
+2026-11-03  1167     385      58       327        328      44             26             17                9  32.990574          15.064935
+2026-11-04  1185     350      61       289        295      49             26             18                8  29.535865          17.428571
+2026-11-05  1196     377      99       278        318      47             17              9                8  31.521739          26.259947
+2026-11-06  1225     331      59       272        291      48             31             16               15  27.020408          17.824773
+2026-11-09  1251     400      24       376        330      44             22              8               14  31.974420           6.000000
+2026-11-10  1231     384      31       353        316      49             22              8               14  31.194151           8.072917
+
+== U2 overlap with the results mark, DEV ==
+{
+ "movers": 721,
+ "movers_flagged": 378,
+ "movers_hl_res": 209,
+ "movers_hl_other_only": 169,
+ "share_flagged_movers_with_res": 55.29100529100529,
+ "share_of_all_movers_flagged": 52.42718446601942,
+ "share_of_all_movers_res": 28.9875173370319,
+ "share_of_all_movers_other_only": 23.43966712898752,
+ "rate_res": 27.903871829105476,
+ "rate_other": 3.5571458640286253,
+ "rate_none": 2.6169222552834364,
+ "base": 3.8748857956682965,
+ "share_flagged_movers_with_res_per_session": {
+  "n": null,
+  "sessions": 16,
+  "avg": 53.17613447982174,
+  "wo_best": 50.97408367502824,
+  "wo_top2": 48.794983831710155,
+  "best_day": "2026-10-28",
+  "best_share": 0.10132235235201736,
+  "day_t": 9.091076823702428,
+  "carry_t": 11.010308759411952,
+  "pos_days": 15,
+  "sd": 23.397067481018272,
+  "worst": 0.0
+ }
+}
+         not_res  res  movers_not_res  movers_res
+hl_kind                                          
+ANALYST     1436   11              57           5
+DEAL         599   16              20           6
+EARN         443  650              20         174
+FDA          118    3               4           1
+LEGAL         68    1               4           1
+MNA          199   10               9           2
+OFFER        104    3               4           1
+OTHER       1784   55              51          19
+
+== A1 rebuild on DEV, leave-one-session-out (analyst C's independent code) ==
+{
+ "n": 721,
+ "sessions": 16,
+ "avg": 0.44615995826893695,
+ "wo_best": 0.0759039554868662,
+ "wo_top2": -0.2849746997072952,
+ "best_day": "2026-10-23",
+ "best_share": 0.8405057268136935,
+ "day_t": 0.5939571511888122,
+ "carry_t": 0.7856477548181949,
+ "pos_days": 7,
+ "sd": 3.004660907783954,
+ "worst": -4.444444444444443,
+ "recall_s9": 32.35274712994848,
+ "recall_S1": 32.798907088217426,
+ "b_full": 1.0600856976017947,
+ "c_full": 0.4966918783654647,
+ "ratio_c_over_b_full": 0.46853936383550715,
+ "ratio_loso_min": 0.43327844141604094,
+ "ratio_loso_max": 0.5269285420027076
+}
+
+== U3 where movers sit by s9 rank, DEV ==
+                  group     n  top 50  51-100  beyond 100  top 50 %  51-100 %  beyond 100 %
+             all movers   721     230      78         413      31.9      10.8          57.3
+flagged movers (hl_any)   378     191      46         141      50.5      12.2          37.3
+          movers hl_res   209     156      25          28      74.6      12.0          13.4
+        movers hl_other   169      35      21         113      20.7      12.4          66.9
+    movers, no headline   343      39      32         272      11.4       9.3          79.3
+      all flagged names  5500     555     376        4569      10.1       6.8          83.1
+              all names 18607     800     800       17007       4.3       4.3          91.4
+                    size  sum   mean
+band       hl_any                   
+51-100     False     424   32   7.55
+           True      376   46  12.23
+beyond 100 False   12438  272   2.19
+           True     4569  141   3.09
+top 50     False     245   39  15.92
+           True      555  191  34.41
+
+== U4 swap table of A1 (LOSO S1 vs s9, top 50), DEV ==
+{
+ "swaps_per_session_mean": 10.625,
+ "swaps_min": 3,
+ "swaps_max": 15,
+ "swapped_in_n": 170,
+ "swapped_out_n": 170,
+ "in_hits": 24,
+ "out_hits": 21,
+ "hit_rate_in": 14.117647058823529,
+ "hit_rate_out": 12.352941176470589,
+ "in_all_flagged": true,
+ "out_none_flagged": true,
+ "in_res_share": 35.294117647058826,
+ "in_hits_res": 15,
+ "in_hits_other": 9,
+ "hit_rate_diff_per_session": {
+  "n": 340,
+  "sessions": 16,
+  "avg": 3.3492722555222554,
+  "wo_best": 1.754375254375254,
+  "wo_top2": 0.2923861852433287,
+  "best_day": "2026-10-23",
+  "best_share": 0.5089300971979845,
+  "day_t": 1.058762854971653,
+  "carry_t": 1.363352880980902,
+  "pos_days": 7,
+  "sd": 12.653531392020465,
+  "worst": -15.384615384615383
+ },
+ "net_movers_per_session": {
+  "n": 340,
+  "sessions": 16,
+  "avg": 0.1875,
+  "wo_best": 0.0,
+  "wo_top2": -0.14285714285714285,
+  "best_day": "2026-10-23",
+  "best_share": 1.0,
+  "day_t": 0.5447047794019222,
+  "carry_t": 0.7181799247390495,
+  "pos_days": 7,
+  "sd": 1.3768926368215255,
+  "worst": -2.0
+ }
+}
+            swapped_in  in_hits  swapped_out  out_hits  net_movers
+session                                                           
+2026-10-20          11        1           11         1           0
+2026-10-21          13        1           13         3          -2
+2026-10-22          13        2           13         1           1
+2026-10-23          11        3           11         0           3
+2026-10-26          12        1           12         1           0
+2026-10-27           7        1            7         0           1
+2026-10-28           3        0            3         0           0
+2026-10-29           7        2            7         1           1
+2026-10-30           9        4            9         2           2
+2026-11-02          14        1           14         3          -2
+2026-11-03          11        1           11         2          -1
+2026-11-04          11        1           11         0           1
+2026-11-05           8        1            8         0           1
+2026-11-06          12        3           12         4          -1
+2026-11-09          13        1           13         1           0
+2026-11-10          15        1           15         2          -1
+
+== U5 cost profile (hs_x = KH-04 11:21 half-spread table by price bucket, bp; understates 09:51) ==
+                      swapped in  swapped out  s9 top 50 (all)  swapped-in hits  swapped-out hits
+n                         170.00       170.00           800.00            24.00             21.00
+price_median               99.47        91.02           105.98           111.21            107.93
+price_under_20_share        6.47        10.59             8.50             4.17              9.52
+atr_pct_median              3.17         2.98             3.08             3.94              3.89
+adv20_median_musd         207.08       149.32           167.88           134.62            181.79
+hs_x_bp_mean                6.18         6.21             6.36             6.15              6.62
+common_share               96.47        78.24            90.12            91.67             76.19
+lev_inv_share               0.00         5.29             2.12             0.00              9.52
+etb_share                  97.06        82.94            91.62            91.67             76.19
+or20_pr_mean                0.90         0.93             0.95             0.94              0.95
+gap_pr_mean                 0.69         0.80             0.86             0.56              0.73
+ladv_pr_mean                0.50         0.40             0.44             0.37              0.46
+
+U6 spread gate at 09:51: NOT DONE (no stored quote sample; costs skeptic only).
+
+Configurations scored by analyst C on DEV: registered lane C 23 of 24 (U6 not done), post-hoc exploratory 5; rebuilds of B1 / PB1 / A1 and the y1530 side check are not new configurations.
