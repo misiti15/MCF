@@ -1,0 +1,257 @@
+{
+ "note": "Educational only - not financial advice",
+ "source": "bar study on Live session bars with live-ingested Alpaca news stamps (HOLDOUT 24 sessions 2026-11-16..2026-12-23)",
+ "S1_weight": {
+  "frozen_b": 1.0600856976017947,
+  "frozen_c": 0.4966918783654647,
+  "frozen_ratio": 0.46853936383550715,
+  "my_b": 1.0600856976017947,
+  "my_c": 0.4966918783654647,
+  "my_ratio": 0.46853936383550715
+ },
+ "counts": {
+  "rows": 28436,
+  "movers": 1113,
+  "hl_any": 6906,
+  "hl_other": 6752,
+  "hits_s9": 247,
+  "hits_S1": 239,
+  "hits_A2": 235,
+  "B1_units": 6906,
+  "C1_units": 6752,
+  "PB1_units": 6905,
+  "swapped_in": 359,
+  "in_hits": 29,
+  "out_hits": 37
+ },
+ "A1_weight_without_2026-10-30": {
+  "ratio": 0.4789554642382271,
+  "A1": -0.7413704884262802
+ },
+ "floor_tests": {
+  "A1_vs_+1.0": {
+   "t": -2.2201230805961876,
+   "p_one_sided": 0.018272851693667897
+  },
+  "A2_vs_+1.0": {
+   "t": -2.6944641122876334,
+   "p_one_sided": 0.006470219824306756
+  },
+  "B1net_vs_+1.0": {
+   "t": -1.2835121402511094,
+   "p_one_sided": 0.10604713438246458
+  },
+  "C1net_vs_+0.5": {
+   "t": -1.2860920313679842,
+   "p_one_sided": 0.10560396279365396
+  }
+ },
+ "perm": {
+  "A1_within_session": {
+   "observed": -0.7413704884262802,
+   "null_mean": -1.12888369094219,
+   "null_sd": 0.4912360415378817,
+   "null_q05": -1.938218055742348,
+   "null_q95": -0.33628435388621886,
+   "p_ge": 0.21489255372313842,
+   "p_le": 0.7856071964017991,
+   "shuffles": 2000
+  },
+  "A2_within_session": {
+   "observed": -1.105345959371542,
+   "null_mean": -1.0750102047295917,
+   "null_sd": 0.4954762785121842,
+   "null_q05": -1.891625483322658,
+   "null_q95": -0.2667990370885009,
+   "p_ge": 0.5327336331834083,
+   "p_le": 0.46776611694152925,
+   "shuffles": 2000
+  },
+  "A1_within_session_x_s9_band": {
+   "observed": -0.7413704884262802,
+   "null_mean": -0.9227578789603045,
+   "null_sd": 0.4773830658682084,
+   "null_q05": -1.6942324294838875,
+   "null_q95": -0.12439568850220169,
+   "p_ge": 0.35082458770614694,
+   "p_le": 0.6496751624187906,
+   "shuffles": 2000
+  },
+  "A2_within_session_x_s9_band": {
+   "observed": -1.105345959371542,
+   "null_mean": -1.5659725734568954,
+   "null_sd": 0.53059427240459,
+   "null_q05": -2.4426653443058792,
+   "null_q95": -0.7075439681815087,
+   "p_ge": 0.2098950524737631,
+   "p_le": 0.7906046976511744,
+   "shuffles": 2000
+  },
+  "B1_within_session_x_cell": {
+   "observed": 0.7302329285450159,
+   "null_mean": 0.19327532409523912,
+   "null_sd": 0.3286034234456949,
+   "null_q05": -0.3721811273232878,
+   "null_q95": 0.7052073071651755,
+   "p_ge": 0.043912175648702596,
+   "p_le": 0.9580838323353293,
+   "shuffles": 500
+  },
+  "B1_within_session": {
+   "observed": 0.7302329285450159,
+   "null_mean": 0.11956999535404617,
+   "null_sd": 0.28530907353793916,
+   "null_q05": -0.3133598809254971,
+   "null_q95": 0.581773229004457,
+   "p_ge": 0.021956087824351298,
+   "p_le": 0.9800399201596807,
+   "shuffles": 500
+  },
+  "C1_vs_B1_cell_null": {
+   "observed": 0.23971442612042973,
+   "null_mean": 0.19327532409523912,
+   "null_sd": 0.3286034234456949,
+   "null_q05": -0.3721811273232878,
+   "null_q95": 0.7052073071651755,
+   "p_ge": 0.43313373253493015,
+   "p_le": 0.5688622754491018,
+   "shuffles": 500
+  }
+ },
+ "multiple_testing": {
+  "tested_rows": 64,
+  "t_crit_gated_4_one_sided": 2.3978750646571103,
+  "t_crit_4_plus_KH06_look_one_sided": 2.4998667394946676,
+  "t_crit_all_rows_two_sided": 3.8675305943662046,
+  "t_crit_81_two_sided": 3.962588727975778,
+  "bonferroni_survivors": [
+   "DB8",
+   "DB4_in",
+   "DC3",
+   "U5"
+  ],
+  "holm_survivors": [
+   "DB8",
+   "DB4_in",
+   "DC3",
+   "U5"
+  ],
+  "bh_survivors": [
+   "DB8",
+   "DB4_in",
+   "DC3",
+   "U5",
+   "DB3",
+   "DB1_gap_t3_2",
+   "DB2",
+   "DB1_rvol_t3_2"
+  ],
+  "expected_rows_abs_t_ge_2_by_chance": 3.6764511354932967,
+  "rows_abs_tmin_ge_2": 17,
+  "rows_abs_tmin_ge_2_positive": 13,
+  "rows_abs_tmin_ge_2_negative": 4
+ },
+ "mde": {
+  "A1": {
+   "sd": 3.8425519621552375,
+   "se": 0.7843576347842192,
+   "MDE80_t2.40": 2.555068175970441,
+   "MDE80_t1.71": 2.013861407969329,
+   "MDE50_t240": 1.8824583234821262,
+   "power_at_floor": 0.14989524142700072
+  },
+  "A2": {
+   "sd": 3.82786566647735,
+   "se": 0.7813598072323469,
+   "MDE80_t2.40": 2.5453026641233567,
+   "MDE80_t1.71": 2.006164397133037,
+   "MDE50_t240": 1.8752635373576325,
+   "power_at_floor": 0.15097521413491588
+  },
+  "B1": {
+   "sd": 1.7700852401033207,
+   "se": 0.3613171366237486,
+   "MDE80_t2.40": 1.177001250805799,
+   "MDE80_t1.71": 0.9276924265354123,
+   "MDE50_t240": 0.8671611278969967,
+   "power_at_floor": 0.6450790626247236
+  },
+  "B1-PB1": {
+   "sd": 2.8461367853515327,
+   "se": 0.5809652385230389,
+   "MDE80_t2.40": 1.8925114341542184,
+   "MDE80_t1.71": 1.4916454195733213,
+   "MDE50_t240": 1.3943165724552935,
+   "power_at_floor": 0.2692108950573173
+  },
+  "C1": {
+   "sd": 1.6072091673158209,
+   "se": 0.32807019748726635,
+   "MDE80_t2.40": 1.0686983639990406,
+   "MDE80_t1.71": 0.8423299277328266,
+   "MDE50_t240": 0.7873684739694392,
+   "power_at_floor": 0.21142895598507772
+  },
+  "C1-PB1": {
+   "sd": 2.8043105522264256,
+   "se": 0.572427494438105,
+   "MDE80_t2.40": 1.8646994804757206,
+   "MDE80_t1.71": 1.4697245093134281,
+   "MDE50_t240": 1.373825986651452,
+   "power_at_floor": 0.07832372616444505
+  },
+  "shuffle_sd_of_mean_A1": 0.4912360415378817
+ },
+ "results_rows_in_top50": {
+  "hl_res_units": 154,
+  "hl_res_movers": 52,
+  "hl_res_movers_in_s9_top50": 50,
+  "hl_res_in_top50": 92
+ },
+ "season": {
+  "dev_res_share_of_flag": 13.618181818181819,
+  "holdout_res_share_of_flag": 2.229944975383724,
+  "dev_flag_share": 29.558768205514053,
+  "holdout_flag_share": 24.286116190744128,
+  "dev_base_rate": 3.8748857956682965,
+  "holdout_base_rate": 3.9140526093684063
+ },
+ "extra_configurations_part1": [
+  {
+   "name": "A1 with the headline weight fitted without DEV 2026-10-30",
+   "note": "Amendment 1 sensitivity"
+  },
+  {
+   "name": "within-session shuffle of hl_any, A1 / A2 (control, 2,000 shuffles)",
+   "note": "control, not a configuration"
+  },
+  {
+   "name": "within-cell and within-session shuffle of hl_any, B1 (control, 500 shuffles each)",
+   "note": "control, not a configuration"
+  },
+  {
+   "name": "X1 DB4_in, controls also inside s9 top 50 (session only, 5 nearest s9)",
+   "note": "post-hoc"
+  },
+  {
+   "name": "X2 DB4_in, registered cells + s9 caliper 0.10",
+   "note": "post-hoc"
+  },
+  {
+   "name": "X3 inside s9 top 50, unmatched: P(y|hl) - P(y|no hl)",
+   "note": "post-hoc"
+  },
+  {
+   "name": "X4 DC3 with s9 caliper 0.10",
+   "note": "post-hoc"
+  },
+  {
+   "name": "X5 B1 with ladv tercile + common added to the match",
+   "note": "post-hoc"
+  },
+  {
+   "name": "X6 PB1 form on the X5 match",
+   "note": "post-hoc placebo"
+  }
+ ]
+}
