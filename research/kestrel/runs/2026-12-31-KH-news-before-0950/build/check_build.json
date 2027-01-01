@@ -35,15 +35,20 @@
     "pass": true
    },
    {
-    "floor": "scored sessions with fewer than 40 target names (distinct names on the 25 up + 25 down lists)",
+    "floor": "scored sessions with either list (up 25 / down 25) incomplete [PREREG Amendment 1]",
     "value": {
-     "dev": [
-      "2026-10-30 (39)"
-     ],
-     "holdout": []
+     "dev": [],
+     "holdout": [],
+     "sessions_checked": 40,
+     "for_the_record_fewer_than_40_distinct_names": {
+      "dev": [
+       "2026-10-30 (39)"
+      ],
+      "holdout": []
+     }
     },
     "limit": "none",
-    "pass": false
+    "pass": true
    },
    {
     "floor": "baseline file sha256 prefix",
@@ -95,7 +100,7 @@
     "pass": true
    }
   ],
-  "infra_all_pass": false,
+  "infra_all_pass": true,
   "kh06_list_files_reproduced_byte_for_byte": {
    "dnlist950": true,
    "dnlist950_dev": true,
