@@ -570,6 +570,11 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   covers ~45% of liquid names by count (71-75% by dollar volume). In 1-minute packs a liquid high-priced name can
   lack a bar in 16-41% of minutes (GRMN): a bar gap alone is not a halt. `earnings_cal_1222` picked the reaction
   day by that day's own volume on 13% of rows (small look-ahead). (kestrel/runs/2026-12-28-KH-midsession-news/SKEPTIC_COSTS.md §3-4, §6; SKEPTIC_LEAK.md §4)
+- 2026-12-31: The day's 25 up + 25 down catalogue lists share names: 39-50 DISTINCT names a session on 43 Live
+  session-bar sessions 2026-10-20..12-23 (2026-10-30: 11 names on both lists). Write data floors on list rows per
+  side, never on distinct names. Every news item stamped 09:30-09:49 sits in the 09:30-09:35 sweep (4,019 of 4,019
+  attached); 2,222 of 12,406 pre-09:50 headline name-sessions have ONLY that batch, visibility by 09:50 unproven.
+  Results items are 13.6% of headline rows 10-20..11-10 vs 2.2% 11-16..12-23. (kestrel/runs/2026-12-31-KH-news-before-0950/BUILD.md)
 - 2026-12-28: Alpaca's own crypto venue (BTC/USD, ETH/USD 1-min bars) is too thin for a trigger: sparse
   2025-03-14..2025-09-15 (a bar in 67-88% of minutes), 60%+ of bars built from quotes with no trade, off-market
   prints (2025-09-10 12:02 ET: −113 bp then +104 bp). IBIT / ETHA 1-min bars are a clean clock: BTC/USD vs IBIT
