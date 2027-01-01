@@ -60,7 +60,6 @@ live:
   - GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-short   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
-  - GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261125-09-NewLOD-Gaplem2-FromOpenlem2-MID-SPYdn-t1s1-short   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261125-10-ORBfailUp-VWAPatrge0p25-PM-QQQgt0p3-holdtr-long   # NEW 2026-11-25 GEN2 restart batch (from session 2026-11-27); appended last so existing setups keep their priority
   - GEN-261202-01-MACDhlem0p12-ATRdge4p4-ORHdistge0p26-PM-BRopgt0p65-t1s1-long   # NEW 2026-12-02 GEN weekly batch (GEN2, 5 a week; from session 2026-12-03); appended last so existing setups keep their priority
@@ -6745,7 +6744,7 @@ strategies:
         overlap_with: LD2-qqq-dip015-breadthturn-tqqq-t05s1-long
         n_tried_in_run: 3148
   GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short:
-    enabled: true
+    enabled: false   # moved to Testing G 2026-12-31 after the close (Gen graduate, SEATFILL-1231); from session 2027-01-04
     type: lab
     module: research/generator/modules/GEN-261125-08-macdh-lo-lam-short.py
     context:
