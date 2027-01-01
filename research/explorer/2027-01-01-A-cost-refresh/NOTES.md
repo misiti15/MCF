@@ -104,3 +104,11 @@ The all-December cells are kept as `t3_refit/cells_candidate_UNVALIDATED.json` f
 ## Files
 PREREG.md, AMENDMENTS.md, load_live.py, fetch_exitbars.py, build/, t1_headline/, t2_drift/, t3_refit/, t4_backtest_move/,
 verify_*/, skeptic/, charts/ (3 PNG), PROPOSALS.md.
+
+## Summary for the coordinating session (the message could not be delivered from this run)
+- **A22 = PROMISING by the scoring rule; parity gate missed by the letter in one unscored cell.** Frozen LIVE-L cells are
+  short by 0.014R per trade on December Live trades, all of it in stop exits (0.046R each).
+- **Keep the frozen cells; no refit.** About half the gap is setup mix and entry timing; the lasting part is about 0.01R per stop.
+- **PROPOSALS:** keep cells; reading rule (within 0.015R of zero = zero until January is scored); two backlog lines
+  (January score, stop rounding in the engines); one label fix; rules for any future fit. No owner decision needed.
+- **Topics:** A22 done; A79-A84 added. Commits: claim 5a4df893, PREREG ddc56fb1, AMENDMENTS de689ba1, results 86670b33.
