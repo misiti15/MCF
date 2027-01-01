@@ -115,3 +115,8 @@ No dated record is committed for these, and rebuilding each engine was outside t
 - **Rule 26:** nothing here is a reason to trade or not trade on big days. The day's range is not known at entry, and a day-type switch is on the stop list.
 
 Files: PREREG.md (plan + addendum, pushed before scoring), INVENTORY.csv, PROPOSALS.md, code/ (b0-b2 rebuild; a1-a4 scoring; sk_* skeptics), results/ (pool_rescore.csv, pool_summary.json, placebo_*, studies_a3.csv, studies_a4.csv, sk_*), charts/.
+
+## Handoff to the coordinating session (the message could not be delivered from this run)
+- B25 is done: FAIL (the pool's history results hang on 2025-04-03..04-11). No owner decisions, no testing-admission candidates, no setup changes.
+- PROPOSALS.md has two reporting notes ("without best week" on history tables; the "day t" label) and one record-only backlog line.
+- New topics B82 to B86 are in TOPICS.md. Commits: claim e939b397, plan fd37a97d, inventory frozen cebebfce, results 75d9196e.
