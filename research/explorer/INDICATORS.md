@@ -26,7 +26,7 @@ Each run takes the first `open` row (claim and push first), may take a second if
 | I11 | Market context: Market Compass reading, SPY day type, QQQ up/down | claimed 2026-12-31-21 ET |
 | I12 | Bar micro-structure: last bars' body/wick, close location, streaks | claimed 2027-01-01-01 ET |
 | I13 | Sector / ETF leadership (sector ETF vs SPY) | claimed 2027-01-01-09 ET |
-| I14 | Bollinger / mean-reversion bands and z-scores | open |
+| I14 | Bollinger / mean-reversion bands and z-scores | claimed 2027-01-01-17 ET |
 | I15 | MACD / momentum oscillators | open |
 | I16 | Prior-day high / low and round-number distance (`dist_pdh_atr`, `dist_pdl_atr`, `dist_round_atr`; Hunch `pdh`, `pdl`, `d05`..`d100`) | open |
 | I17 | Market breadth (share of names up / above their open, universe median move; `breadth`, `breadth_open`, Hunch `breadth3`, `ew_*`) | open |
