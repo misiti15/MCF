@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCF — Green-week research board (2027-01-02)</title>
+<style>
+  :root {
+    --surface-0:#f6f6f4; --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666;
+    --grid:#e2e2e2; --pos:#257de0; --neg:#ec4647; --mid:#efefef;
+    --good:#0aac23; --warning:#fbb315; --critical:#dc3c3d; --info:#6a4ce2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --surface-0:#111111; --surface-1:#191919; --text-primary:#efefef; --text-secondary:#9c9c9c;
+      --grid:#383838; --pos:#338ced; --neg:#eb6263; --mid:#383838; --info:#9887ef; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--surface-0); color:var(--text-primary); }
+  header, main, footer { max-width:1180px; margin:0 auto; padding:16px 20px; }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  .sub { color:var(--text-secondary); margin:0; }
+  .hero { display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; }
+  .tile { background:var(--surface-1); border-radius:10px; padding:12px 16px; min-width:200px; flex:1; }
+  .tile .big { font-size:28px; font-weight:650; }
+  .tile .lbl { color:var(--text-secondary); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
+  .card { background:var(--surface-1); border-radius:10px; padding:12px 14px 10px; border-top:4px solid var(--c); }
+  .card h2 { font-size:15px; margin:0 0 2px; }
+  .badge { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; color:var(--text-primary); }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--c); display:inline-block; }
+  .card p { margin:6px 0 8px; font-size:13.5px; }
+  .card .src { color:var(--text-secondary); font-size:12px; margin:4px 0 0; }
+  svg text { fill:var(--text-primary); font-size:11px; }
+  svg .muted { fill:var(--text-secondary); }
+  .tip { position:fixed; pointer-events:none; background:var(--surface-1); color:var(--text-primary); border:1px solid var(--grid);
+    border-radius:6px; padding:4px 8px; font-size:12px; display:none; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  details { margin-top:18px; background:var(--surface-1); border-radius:10px; padding:10px 14px; }
+  table { border-collapse:collapse; font-size:13px; width:100%; }
+  th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--grid); }
+  .legend { display:flex; gap:16px; font-size:12px; color:var(--text-secondary); margin:8px 0 12px; flex-wrap:wrap; }
+  .sw { display:inline-block; width:12px; height:8px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+  footer { color:var(--text-secondary); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Can MCF get 4 green days out of 5? What 18 overnight studies found</h1>
+  <p class="sub">2027-01-02 · BDI green-week push · all numbers after trading costs · full text in PLAN.md · <b>Educational only — not financial advice</b></p>
+  <div class="hero">
+    <div class="tile"><div class="big">~1.5 of 5</div><div class="lbl">honest green days a week to expect for the best group (the pooled A–H book: ~1.2)</div></div>
+    <div class="tile"><div class="big">+0.07R vs +0.45R</div><div class="lbl">what the best group earns per trade vs what 4-of-5 green would need</div></div>
+    <div class="tile"><div class="big">0.10R vs 0.06R</div><div class="lbl">trading costs per trade vs the edge before costs</div></div>
+    <div class="tile"><div class="big">2 promising</div><div class="lbl">the Friday exits already due and a fairer backtest tool. 13 found no lift.</div></div>
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="--c:var(--good)"></span> ✔ promising / fixed</span>
+    <span><span class="dot" style="--c:var(--warning)"></span> ⚙ data / tools</span>
+    <span><span class="dot" style="--c:var(--critical)"></span> ✖ no lift found</span>
+    <span><span class="sw" style="background:var(--pos)"></span>above zero</span>
+    <span><span class="sw" style="background:var(--neg)"></span>below zero</span>
+  </div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <details>
+    <summary>Table view (all numbers)</summary>
+    <table id="tbl"><thead><tr><th>Study</th><th>Verdict</th><th>Bar</th><th>Value</th><th>Unit</th><th>Source</th></tr></thead><tbody></tbody></table>
+  </details>
+</main>
+<footer>
+  Sources: Live = real paper-trading journals (ARENA sessions 12-02..12-31 unless noted). Sim = a what-if on those Live trades.
+  2-yr BT = 2-year backtest. R = profit in units of the risk taken. Graveyard excluded. The locked 2024-11..2025-02 data was never read.
+  Rule changes inside the window: ARENA rulebook 12-02, halt scale 12-03, seat moves and generator fills 12-21..12-30.
+  <br><b>Educational only — not financial advice.</b>
+</footer>
+<div class="tip" id="tip"></div>
+<script>
+const V = { good:["var(--good)","✔"], infra:["var(--warning)","⚙"], fail:["var(--critical)","✖"] };
+// each study: bars = [label, value]; unit shown on hover and in table
+const S = [
+ {id:"GW1 Green-day anatomy", v:"fail", vt:"4 of 5 not reachable now",
+  p:"To be green 4 days in 5, the best group would need about 6× its real edge per trade.", u:"R per trade", src:"Live, 21 sessions",
+  bars:[["Best group now (shrunk)",0.069],["Needed for 4/5 green",0.45]]},
+ {id:"GW8 Who makes red days", v:"good", vt:"Promising: use the rules we have",
+  p:"Applying exits the rules already call for (mainly RW7, which missed its 12-11 bar 0 of 5) turns 2 near-flat days green in 8.", u:"green days out of 8", src:"Sim on Live, walk-forward",
+  bars:[["Green days now",1],["With the due exits",3]]},
+ {id:"GW17 Live gates", v:"good", vt:"Promising: fairer backtest tool",
+  p:"The cost filter removes trades that costs alone sink. Adding it (plus a spread charge) to backtests lifts 139 of 163 setups and flips 9% of admission verdicts.", u:"R per trade", src:"2-yr BT",
+  bars:[["Backtest as today",0.058],["With cost filter",0.088]]},
+ {id:"GW18 Earnings blackout fault", v:"good", vt:"Fixed and merged (PR #354)",
+  p:"The blackout list fell back to news headlines from 12-18. It cost nothing over the holidays. The fix is merged. A calendar seed is still needed before 01-11.", u:"R on affected trades", src:"Live, 28 trades",
+  bars:[["Trades that slipped through",7.76]]},
+ {id:"GW2 Afternoon shorts", v:"fail", vt:"No filter works",
+  p:"Nothing known at entry tells a bad afternoon short from a good one. On the same day, the trades a filter would remove did better than the ones it keeps.", u:"R per trade, removed minus kept", src:"Live",
+  bars:[["Crowding filter",0.080],["SPY-pop filter",0.158]]},
+ {id:"GW3 Longs to cover the shorts", v:"fail", vt:"0 of 12 work",
+  p:"Our longs win a little on up days and lose a lot on down days. The new ideas act like market bets, not edges.", u:"R per trade", src:"Live, A–H long book",
+  bars:[["Longs on up days",0.074],["Longs on down days",-0.310]]},
+ {id:"GW4 Edge vs costs", v:"fail", vt:"Costs beat the edge",
+  p:"Before costs the book earns a little, and costs take more than that. Dropping last fortnight's losers would have hurt the next fortnight.", u:"R per trade", src:"Live (estimate)",
+  bars:[["Edge before costs",0.061],["Costs",-0.10]]},
+ {id:"GW5 Picking winners ahead", v:"fail", vt:"No ranking wins",
+  p:"No way of ranking setups picked next week's winners better than today's ranking. The top of any list is mostly last week's luck.", u:"R per trade next week", src:"Live, 7 weekly folds",
+  bars:[["All eligible setups",-0.112],["Today's top 10",-0.206],["Recent form top 10",-0.279]]},
+ {id:"GW6 Why the 12-05 batch won", v:"fail", vt:"Mostly 2 lucky days",
+  p:"The +114R came mostly from one setup and two sessions. Nothing known at pick time would repeat it.", u:"R per trade", src:"Live",
+  bars:[["12-05 batch",0.149],["Without its 2 best days",0.034],["October batches",-0.027]]},
+ {id:"GW7 Earnings-day entries", v:"fail", vt:"0 of 6 pass",
+  p:"The entry triggers add nothing over simply entering at 09:51. The one lead found (big earnings gap-downs) was later killed.", u:"R per trade", src:"2-yr BT",
+  bars:[["With-gap long",0.024],["Enter at 09:51, no trigger",0.025]]},
+ {id:"GW15 Big earnings gap-downs", v:"fail", vt:"Killed: fill artefact",
+  p:"The +0.54R came from an unrealistic fill price. At a realistic price it is close to zero.", u:"R per trade", src:"2-yr BT",
+  bars:[["Optimistic fill",0.536],["Realistic fill",0.097],["Worst-case fill",-0.098]]},
+ {id:"GW19 Fill-rule audit", v:"infra", vt:"Contained",
+  p:"The bad fill rule lived in 2 overnight scripts only. No live or admission path used it. EARN-ODD re-checked: still no edge.", u:"R per trade", src:"2-yr BT",
+  bars:[["EARN-ODD, old fill",-0.007],["EARN-ODD, realistic fill",-0.039]]},
+ {id:"GW9 Gap-up days", v:"fail", vt:"0 of 2 pass",
+  p:"A gap-up open changes results by less than 0.08R, which is smaller than costs. Four gap-up setups have now failed.", u:"R per trade", src:"2-yr screen, VALID",
+  bars:[["Gap-up fade short",-0.037],["Gap-up pullback long",-0.111]]},
+ {id:"GW10 Why targets stopped hitting", v:"infra", vt:"Nothing broken",
+  p:"Targets were where they always are. The price just didn't travel that far in the holiday week.", u:"% of lots with a target that hit it", src:"Live",
+  bars:[["Weeks before",36.3],["Holiday week",18.6]]},
+ {id:"GW11 What really works", v:"fail", vt:"1 of 81 passes",
+  p:"Only one setup holds up across the whole record, fewer than luck alone would give. It trades rarely.", u:"setups passing", src:"Live, 61 sessions",
+  bars:[["Passing",1],["Expected by luck",5.4]]},
+ {id:"GW12 Wider stops", v:"fail", vt:"No real gain",
+  p:"Wider stops at the same money risk mostly just make the position smaller. The trades themselves barely change.", u:"R per trade gained", src:"Rewalk of Live trades",
+  bars:[["Total gain (1.25× stop)",0.007],["From better trades",0.003]]},
+ {id:"GW16 Quiet-tape setups", v:"fail", vt:"0 of 6 pass",
+  p:"No setup pays on quiet days more often than chance. In December the quiet-day losses came from the short side.", u:"R per trade on quiet ARENA days", src:"Live",
+  bars:[["Shorts",-0.134],["Longs",-0.014]]},
+ {id:"GW14 Earnings calendar", v:"infra", vt:"Stand-in built",
+  p:"The calendar sites are blocked from research. A projected calendar counts the season well but not exact days. The real refresh needs an approved workflow run.", u:"names reporting per week", src:"Projection",
+  bars:[["Week of 01-11",23],["Week of 01-25",156],["Week of 02-01",216]]},
+];
+const grid = document.getElementById("grid"), tip = document.getElementById("tip"), tb = document.querySelector("#tbl tbody");
+const W = 300, BH = 16, GAP = 8, LW = 158;
+function fmt(x,u){ return (u.includes("R") && x>0 ? "+" : "") + (Math.abs(x)<1 && u.includes("R") ? x.toFixed(3) : x); }
+for (const s of S) {
+  const [col, icon] = V[s.v];
+  const c = document.createElement("div"); c.className = "card"; c.style.setProperty("--c", col);
+  const vals = s.bars.map(b=>b[1]); const mx = Math.max(0,...vals), mn = Math.min(0,...vals), span = (mx-mn)||1;
+  const pw = W - LW - 50, x0 = LW + (-mn/span)*pw;
+  const h = s.bars.length*(BH+GAP)+2;
+  let svg = `<svg width="100%" viewBox="0 0 ${W} ${h}" role="img" aria-label="${s.id} chart">`;
+  svg += `<line x1="${x0}" x2="${x0}" y1="0" y2="${h}" stroke="var(--grid)" stroke-width="1"/>`;
+  s.bars.forEach((b,i)=>{
+    const y = i*(BH+GAP)+1, w = Math.max(2, Math.abs(b[1])/span*pw), x = b[1]>=0 ? x0 : x0-w;
+    const fill = b[1]>=0 ? "var(--pos)" : "var(--neg)";
+    svg += `<text class="muted" x="0" y="${y+BH-4}">${b[0]}</text>`;
+    svg += `<rect class="hit" data-t="${b[0]}: ${fmt(b[1],s.u)} ${s.u}" x="${x}" y="${y}" width="${w}" height="${BH}" rx="4" fill="${fill}"/>`;
+    const tx = b[1]>=0 ? x+w+4 : x0+4, anc = "start";
+    svg += `<text x="${tx}" y="${y+BH-4}" text-anchor="${anc}">${fmt(b[1],s.u)}</text>`;
+    tb.insertAdjacentHTML("beforeend", `<tr><td>${s.id}</td><td>${s.vt}</td><td>${b[0]}</td><td>${fmt(b[1],s.u)}</td><td>${s.u}</td><td>${s.src}</td></tr>`);
+  });
+  svg += `</svg>`;
+  c.innerHTML = `<h2>${s.id}</h2><span class="badge"><span class="dot"></span>${icon} ${s.vt}</span><p>${s.p}</p>${svg}<div class="src">${s.u} · ${s.src}</div>`;
+  grid.appendChild(c);
+}
+document.addEventListener("mousemove", e=>{
+  const t = e.target.closest && e.target.closest("rect.hit");
+  if (t) { tip.textContent = t.dataset.t; tip.style.display="block"; tip.style.left=(e.clientX+12)+"px"; tip.style.top=(e.clientY+12)+"px"; }
+  else tip.style.display="none";
+});
+</script>
+</body>
+</html>
