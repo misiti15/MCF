@@ -1,5 +1,5 @@
 """WK-08 item 1: Live (journal run 1) vs same-days Session replay (mcf/replay live runner, livecal params_v2, full live
-universe, stored bars; engine of research/replay_prelive/run.py, per-account, only the setup enabled) for the four new
+universe, stored bars; engine of research/replay_prelive/run.py, the four setups pooled in one host account, Testing C) for the four new
 seats, sessions 2026-12-28..2026-12-31. Educational only - not financial advice."""
 import os
 import json, glob, sys
@@ -15,12 +15,12 @@ for sid,a in seats.SEATS.items():
     ls=res.sig(a,DAYS[0],DAYS[-1]); ls=ls[ls.strategy.str.startswith(sid)].copy(); ls['bar']=ls['info'].map(bar)
     lt=seats.trades(a,DAYS[0],DAYS[-1]); lt=lt[lt.strategy.str.startswith(sid)].copy()
     for d in DAYS:
-        R=glob.glob(f'{ST}/runs/prelive/*/{a}/{d}')
+        R=glob.glob(f'{ST}/runs/prelive/WK08-DEFECT/livelab/{d}' if sid=='GEN-261221-18' else f'{ST}/runs/prelive/WK08-POOLED/livelab/{d}')   # the short: own-account replay (the pooled host's small account halt blocked it on 12-30/31)
         if not R or not glob.glob(R[0]+'/stats.json'):
             rows.append(dict(setup=sid,account=a,day=d,status='replay missing')); continue
-        rs=pd.read_csv(R[0]+'/signals.csv.gz'); rs=rs[rs.run_id==1] if len(rs) else rs
+        rs=pd.read_csv(R[0]+'/signals.csv.gz'); rs=rs[(rs.run_id==1)&rs.strategy.str.startswith(sid)].copy() if len(rs) else rs
         rs['bar']=rs['info'].map(bar) if len(rs) else []
-        rt=pd.read_csv(R[0]+'/trades.csv.gz'); rt=rt[rt.run_id==1] if len(rt) else rt
+        rt=pd.read_csv(R[0]+'/trades.csv.gz'); rt=rt[(rt.run_id==1)&rt.strategy.str.startswith(sid)].copy() if len(rt) else rt
         L=ls[ls.day==d]; Lt=lt[lt.date.str[:10]==d]
         lk=set(zip(L.symbol,L.bar)); rk=set(zip(rs.symbol,rs.bar)) if len(rs) else set()
         lsub=set(zip(L[L.status=='submitted'].symbol,L[L.status=='submitted'].bar)); rsub=set(zip(rs[rs.status=='submitted'].symbol,rs[rs.status=='submitted'].bar)) if len(rs) else set()

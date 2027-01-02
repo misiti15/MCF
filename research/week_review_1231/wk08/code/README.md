@@ -7,7 +7,7 @@ Scripts behind WK-08 items 1–2 (read-only; Live = journal run 1).
     export MCF_REPLAY_STORE=<replay store with the 12-28..12-31 packs and runs/prelive/WK08-DEFECT>
     python overlap.py 2026-12-28 2026-12-31 overlap_pairs.csv     # item 2
     python live_checks.py                                          # item 1, Live-side checks
-    python cmp_replay.py                                           # item 1, Live vs same-days Session replay
+    python cmp_replay.py; python agg.py                            # item 1, Live vs same-days Session replay (per day; per setup)
 
 The same-days Session replay was made with the existing recorder engine (no new simulator), into a scratch records
 file, never into research/replay_prelive/records.jsonl:
