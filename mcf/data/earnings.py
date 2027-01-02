@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -31,6 +32,11 @@ TRIES = 3             # EARNFIX: 1 try + 2 retries, backoff BACKOFF * k seconds
 BACKOFF = 3
 HORIZON = 10          # EARNFIX: on a good day also fetch this many weekdays past the window (the carried calendar)
 CARRY_DAYS = 14       # EARNFIX: a saved calendar older than this (calendar days) never stands in
+KEEP_DAYS = 21        # EARNFIX: saved calendars older than this are deleted when a new one is saved
+BUDGET_S = 90         # EARNFIX: wall-clock cap on all Nasdaq requests of one blackout() call, then fall back at once
+AHEAD_MIN_S = 30      # EARNFIX: the look-ahead runs only with at least this much of the budget left
+REUSE_DAYS = 2        # EARNFIX: a calendar saved <= this many days ago that reaches far enough ahead skips the look-ahead
+NEWS_PAGE_LIMIT = 1000  # EARNFIX: items per 50-symbol news request; alpaca-py pages internally (50 per page)
 CAL_DIR = "earnings_cal"
 NEWS_RX = re.compile(r"\b(earnings|quarterly results|Q[1-4] (?:20\d\d )?results|reports? (?:first|second|third|fourth)[- ]quarter)\b", re.I)
 
@@ -53,25 +59,35 @@ def _nasdaq(dates: list[date], get) -> dict[str, list[str]]:
     return out
 
 
-def _http_get(url: str, tries: int = TRIES, sleep=None):
-    """GET with (connect, read) timeouts and retries with linear backoff (EARNFIX)."""
-    import time
+class BudgetSpent(TimeoutError):
+    """The earnings fetch's wall-clock budget (BUDGET_S) is used up."""
 
+
+def _http_get(url: str, tries: int = TRIES, sleep=None, deadline: float | None = None, clock=None):
+    """GET with (connect, read) timeouts and retries with linear backoff (EARNFIX). With `deadline` (a `clock()`
+    value) no request or backoff runs past it: the timeouts shrink to the time left, then BudgetSpent."""
     import requests
 
-    sleep = sleep or time.sleep
+    sleep, clock = sleep or time.sleep, clock or time.monotonic
     for k in range(tries):
+        left = None if deadline is None else deadline - clock()
+        if left is not None and left <= 1:
+            raise BudgetSpent("earnings fetch budget spent")
+        read = TIMEOUT[1] if left is None else max(1.0, min(TIMEOUT[1], left))
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+            resp = requests.get(url, headers=HEADERS, timeout=(min(TIMEOUT[0], read), read))
             resp.raise_for_status()
             return resp.json()
         except Exception:
-            if k == tries - 1:
+            wait = BACKOFF * (k + 1)
+            if k == tries - 1 or (deadline is not None and deadline - clock() <= wait + 1):
                 raise
-            sleep(BACKOFF * (k + 1))
+            sleep(wait)
 
 
-def _alpaca_news(symbols: list[str], start: date, end: date, max_pages: int = 20) -> dict[str, list[str]]:
+def _alpaca_news(symbols: list[str], start: date, end: date, limit: int = NEWS_PAGE_LIMIT) -> dict[str, list[str]]:
+    """Earnings/results headlines per symbol in [start, end]. EARNFIX: `limit` is the total per 50-symbol request;
+    alpaca-py pages internally (50 items per page) and does not expose next_page_token for news, so no hand loop."""
     from alpaca.data.historical.news import NewsClient
     from alpaca.data.requests import NewsRequest
 
@@ -80,18 +96,12 @@ def _alpaca_news(symbols: list[str], start: date, end: date, max_pages: int = 20
     want = set(symbols)
     for i in range(0, len(symbols), 50):
         req = NewsRequest(symbols=",".join(symbols[i:i + 50]), start=pd.Timestamp(start).to_pydatetime(),
-                          end=pd.Timestamp(end + timedelta(days=1)).to_pydatetime(), limit=50)
-        for _ in range(max_pages):   # EARNFIX: page through (limit=50 alone kept only the newest 50 items per batch)
-            page = cli.get_news(req)
-            for n in (page.data or {}).get("news", []):
-                if NEWS_RX.search(n.headline or ""):
-                    for s in n.symbols or []:
-                        if s in want:
-                            out.setdefault(s, []).append(str(n.created_at)[:10])
-            token = getattr(page, "next_page_token", None)
-            if not token:
-                break
-            req.page_token = token
+                          end=pd.Timestamp(end + timedelta(days=1)).to_pydatetime(), limit=limit)
+        for n in (cli.get_news(req).data or {}).get("news", []):
+            if NEWS_RX.search(n.headline or ""):
+                for s in n.symbols or []:
+                    if s in want:
+                        out.setdefault(s, []).append(str(n.created_at)[:10])
     return {s: sorted(set(v)) for s, v in out.items()}
 
 
@@ -99,8 +109,29 @@ def _save_calendar(state_dir: Path, day: date, cal: dict[str, list[str]], covers
     """Keep the day's full Nasdaq calendar (every symbol, window + HORIZON) for a later outage."""
     d = Path(state_dir) / CAL_DIR
     d.mkdir(parents=True, exist_ok=True)
+    for f in d.glob("*.json"):   # prune: keep KEEP_DAYS of history
+        try:
+            if (day - date.fromisoformat(f.stem)).days > KEEP_DAYS:
+                f.unlink()
+        except ValueError:
+            pass
     (d / f"{day}.json").write_text(json.dumps({"day": str(day), "covers": str(covers),
                                                "symbols": {s: sorted(set(v)) for s, v in sorted(cal.items())}}))
+
+
+def _recent(day: date, state_dir: Path, reach: date) -> dict | None:
+    """A calendar saved 1..REUSE_DAYS days before `day` whose `covers` reaches `reach` (the newest one), else None."""
+    for f in sorted((Path(state_dir) / CAL_DIR).glob("*.json"), reverse=True):
+        try:
+            age = (day - date.fromisoformat(f.stem)).days
+            if not 0 < age <= REUSE_DAYS:
+                continue
+            c = json.loads(f.read_text())
+        except Exception:
+            continue
+        if str(c.get("covers", "")) >= str(reach):
+            return c
+    return None
 
 
 def _carried(day: date, n: int, state_dir: Path | None) -> tuple[dict[str, list[str]], str | None]:
@@ -126,13 +157,50 @@ def _carried(day: date, n: int, state_dir: Path | None) -> tuple[dict[str, list[
     return {}, None
 
 
-def blackout(day: date, symbols: list[str], n: int, state_dir: str | Path | None = None, get=None, log=print) -> dict:
-    """{"symbols": {SYM: [dates]}, "source": ..., "complete": bool} for symbols with earnings within ±n trading days."""
+def _keep_calendar(state_dir: Path, day: date, dates: list[date], cal: dict, get, left: float, log) -> None:
+    """Save today's calendar with a forward part. The look-ahead (HORIZON weekdays) is fetched only when no calendar
+    saved in the last REUSE_DAYS days already reaches HORIZON - 2 weekdays past today's window, and only with at least
+    AHEAD_MIN_S of the budget left; otherwise the forward part comes from the newest recent calendar (today's window
+    always from today's fetch)."""
+    ahead = [x.date() for x in pd.bdate_range(pd.Timestamp(dates[-1]) + pd.offsets.BDay(1), periods=HORIZON)]
+    end = dates[-1].isoformat()
+    full = {s: list(v) for s, v in cal.items()}
+    prev = _recent(day, state_dir, ahead[-3])
+    if prev is None and left >= AHEAD_MIN_S:
+        try:
+            for s, v in _nasdaq(ahead, get).items():
+                full.setdefault(s, []).extend(v)
+            _save_calendar(state_dir, day, full, ahead[-1])
+            return
+        except Exception as e:
+            log(f"earnings: look-ahead fetch stopped ({e})")
+            full = {s: list(v) for s, v in cal.items()}
+            prev = _recent(day, state_dir, ahead[0])
+    if prev is None:
+        _save_calendar(state_dir, day, full, dates[-1])   # window only: too short to stand in later
+        return
+    for s, v in (prev.get("symbols") or {}).items():
+        fwd = [x for x in v if x > end]
+        if fwd:
+            full.setdefault(s, []).extend(fwd)
+    _save_calendar(state_dir, day, full, date.fromisoformat(str(prev["covers"])))
+
+
+def blackout(day: date, symbols: list[str], n: int, state_dir: str | Path | None = None, get=None, log=print,
+             budget_s: float = BUDGET_S, clock=time.monotonic) -> dict:
+    """{"symbols": {SYM: [dates]}, "source": ..., "complete": bool} for symbols with earnings within ±n trading days.
+    All Nasdaq requests share one wall-clock budget (budget_s); when it is spent the fallback runs at once."""
     cache = Path(state_dir) / "earnings" / f"{day}.json" if state_dir else None
     if cache and cache.exists():
         return json.loads(cache.read_text())
     dates = window(day, n)
-    get = get or _http_get
+    deadline, base = clock() + budget_s, get or _http_get
+
+    def get(url):
+        if clock() >= deadline:
+            raise BudgetSpent(f"earnings fetch budget ({budget_s:.0f} s) spent")
+        return base(url, deadline=deadline, clock=clock) if base is _http_get else base(url)
+
     want = set(symbols)
     res = {"day": str(day), "days": n, "source": "nasdaq", "complete": True, "symbols": {}}
     try:
@@ -142,11 +210,7 @@ def blackout(day: date, symbols: list[str], n: int, state_dir: str | Path | None
         res["symbols"] = {s: v for s, v in cal.items() if s in want}
         if state_dir:   # EARNFIX: keep the calendar (+HORIZON weekdays) so a later outage can carry the forward side
             try:
-                ahead = [x.date() for x in pd.bdate_range(pd.Timestamp(dates[-1]) + pd.offsets.BDay(1), periods=HORIZON)]
-                full = {s: list(v) for s, v in cal.items()}
-                for s, v in _nasdaq(ahead, get).items():
-                    full.setdefault(s, []).extend(v)
-                _save_calendar(Path(state_dir), day, full, ahead[-1])
+                _keep_calendar(Path(state_dir), day, dates, cal, get, deadline - clock(), log)
             except Exception as e:   # never affects today's list
                 log(f"earnings: forward calendar not saved ({e})")
     except Exception as e:
@@ -159,11 +223,12 @@ def blackout(day: date, symbols: list[str], n: int, state_dir: str | Path | None
         except Exception as e2:
             log(f"::warning::earnings: news fallback failed too ({e2})" + ("" if frm else "; no blackout applied"))
             res.update(source="none", symbols={})
-        if frm:
+        if frm:   # a stand-in, never a fresh Nasdaq list: complete stays false, source and age say what it is
             for s, v in carried.items():
                 if s in want:
                     res["symbols"][s] = sorted(set(res["symbols"].get(s, [])) | set(v))
-            res.update(source=f"nasdaq-carried-{frm}" + ("+news" if res["source"] == "alpaca-news" else ""), complete=True)
+            res.update(source=f"nasdaq-carried-{frm}" + ("+news" if res["source"] == "alpaca-news" else ""),
+                       complete=False, carried_from=frm, carried_age_days=(day - date.fromisoformat(frm)).days)
     if cache:
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(res, indent=1))
