@@ -122,8 +122,20 @@ def cmd_brief(args, cfg):
     load_dotenv()
     from .report.brief import build_brief, send_email
 
+    spy = None
+    try:   # HK-0102: SPY bars of the day, only for the SPY 09:50->15:55 range beside the target line (read-only GET)
+        from datetime import datetime, timedelta
+
+        from .data.bars import normalize, rth
+        from .data.priors import _bars, _client
+
+        d0 = datetime.fromisoformat(args.day or str(pd.Timestamp.now(tz="America/New_York").date()))
+        df = _bars(_client(), ["SPY"], d0, d0 + timedelta(days=1), 1, cfg["data"]["feed"])
+        spy = rth(normalize(df.droplevel(0))) if len(df) else None
+    except Exception as e:   # noqa: BLE001 - the brief is built without the range
+        print(f"SPY bars unavailable (no SPY range in the brief): {type(e).__name__}")
     subject, text, html_body = build_brief(Journal(cfg["data"]["journal_path"]), args.day, args.kind,
-                                           cfg.get("report", {}).get("dashboard_url"))
+                                           cfg.get("report", {}).get("dashboard_url"), spy_bars=spy)
     print(text)
     if args.send:
         send_email(subject, text, html_body, os.environ.get("MCF_EMAIL_TO") or cfg["report"]["email_to"])
@@ -336,7 +348,7 @@ def cmd_eod(args, cfg):
                            cfg=cfg, account=cfg.get("account_name", "primary"), whatif=j.trades(kind="whatif"), spy=spy_hist)
     exmkt = {r["setup"]: r for r in card.get("leaderboard", []) if r.get("mkt_n")}
     rep = eod.build(j, rid, day, spy, review, intraday=intraday, bars=bars, playing=playing,
-                    chart_bars=ext, exmkt=exmkt)
+                    chart_bars=ext, exmkt=exmkt, spy_hist=spy_hist)
     eod.save(rep, Path(args.state_dir) / "reports", day)
     scorecard.save(card, args.state_dir)
     try:   # shadow mode (owner 2026-11-16): per-setup shadow scorecard + this account's trust check, for the leaderboard

@@ -262,6 +262,36 @@ def evaluate(P, spec: Spec, keep_keys: bool = False) -> dict:
     return res
 
 
+def robust_stats(P, spec: Spec) -> dict:
+    """HK-0102 (GW6 P2): REPORT ONLY - never used by rank() / pick(). Per pick, on the same 2-year-screen trades as
+    evaluate() (first qualifying bar per symbol-day, costs in, whole open history: train + valid): best-day share of total
+    R, avg R w/o best day, avg R w/o top 2 days and the day-clustered t (mcf/analytics/robust.py: t of the per-session
+    mean R). Source label: 2-year screen (not a tested edge)."""
+    from ...analytics import robust as RB
+
+    out = f"{spec.side}_{spec.geom}"
+    idx = spec_first_idx(P, spec)
+    r = P.a["r_" + out][idx].astype(np.float64)
+    ok = np.isfinite(r)
+    idx, r = idx[ok], r[ok]
+    res = {"source": "2-year screen", "n": int(len(r)), "days": 0, "best_day_share": None, "avg_r_wo_best_day": None,
+           "avg_r_wo_top2_days": None, "day_t": None}
+    if not len(r):
+        return res
+    u, inv = np.unique(P.day[idx], return_inverse=True)
+    tot = np.bincount(inv, r, minlength=len(u))
+    cnt = np.bincount(inv, minlength=len(u))
+    days = {str(d): [int(c), float(t)] for d, c, t in zip(u, cnt, tot)}
+    total = float(r.sum())
+    rd = lambda v, k=4: None if v is None else round(float(v), k)
+    res.update({"days": int(len(u)),
+                "best_day_share": rd(float(tot.max()) / total, 3) if total > 0 else None,
+                "avg_r_wo_best_day": rd(RB.wo_top_days(days, 1)),
+                "avg_r_wo_top2_days": rd(RB.wo_top_days(days, 2)),
+                "day_t": rd(RB.day_t_daily(days), 2)})
+    return res
+
+
 def _worker(args):
     specs = args
     return [evaluate(_P, s) for s in specs]

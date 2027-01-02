@@ -202,14 +202,44 @@ def _exm(exmkt: dict | None, k: str) -> str:
     return f"{r['exmkt_r']:+.2f} <span style='font-size:11px;color:#52514e'>(beta {r['beta']:+.2f}, n {r['mkt_n']})</span>"
 
 
+def _targets(all_tr: pd.DataFrame, day: str, spy: pd.DataFrame | None, spy_hist: pd.DataFrame | None) -> str:
+    """HK-0102 (GW10 proposal 1): target exits as a share of all lots AND of lots that have a target, with SPY's
+    09:50->15:55 range beside it, today and the last 5 sessions (exact dates). Display only; never fails the email."""
+    try:
+        from . import targets as T
+
+        ranges = T.spy_ranges(spy_hist)
+        ranges.update(T.spy_ranges(spy))
+        d = all_tr["date"].astype(str) if len(all_tr) else pd.Series([], dtype=str)
+        today = T.target_stats(all_tr[d == day] if len(all_tr) else all_tr)
+        td = "style='padding:3px 8px;border-bottom:1px solid #e1e0d9;text-align:right'"
+        rng = lambda v: "–" if v is None else f"{v:.2f}%"
+        rows = "".join(
+            f"<tr><td {td}>{r['date']}</td><td {td}>{r['lots']}</td><td {td}>{r['with_target']}</td>"
+            f"<td {td}>{T._pct(r['share_all'])}</td><td {td}>{T._pct(r['share_of_target_lots'])}</td>"
+            f"<td {td}>{rng(r['spy_range_pct'])}</td></tr>"
+            for r in T.history(all_tr, ranges, day))
+        return (f"<h3>Target exits</h3><p style='font-size:13px'>{T.line(today, ranges.get(day))}</p>"
+                + (f"<table style='border-collapse:collapse;font-size:13px'><tr><th {td}>Session</th><th {td}>Lots</th>"
+                   f"<th {td}>Lots with a target</th><th {td}>Target exits, all lots</th>"
+                   f"<th {td}>Target exits, lots with a target</th><th {td}>SPY 09:50→15:55 range</th></tr>{rows}</table>"
+                   if rows else "")
+                + f"<div style='font-size:12px;color:#52514e'>{T.NOTE} Source: Live (this account's journal), "
+                  f"SPY from Alpaca SIP bars.</div>")
+    except Exception as e:   # noqa: BLE001 - display only
+        return f"<p style='font-size:12px;color:#52514e'>Target-exit line unavailable ({type(e).__name__}).</p>"
+
+
 def build(journal, run_id: int, day: str, spy: pd.DataFrame | None, review: dict | None = None,
           intraday: list | None = None, bars: dict | None = None, playing: dict | None = None,
-          chart_bars: dict | None = None, exmkt: dict | None = None):
+          chart_bars: dict | None = None, exmkt: dict | None = None, spy_hist: pd.DataFrame | None = None):
     """chart_bars: 1-minute bars per symbol incl. pre-market (for the per-trade charts); defaults to `bars`.
-    exmkt: setup -> scorecard leaderboard row (BETA1: exmkt_r / beta / mkt_n over all of the setup's sessions)."""
+    exmkt: setup -> scorecard leaderboard row (BETA1: exmkt_r / beta / mkt_n over all of the setup's sessions).
+    spy_hist: SPY bars over earlier sessions (for the last-5-sessions target line; display only)."""
     from ..costs import with_cost_r
 
     tr = with_cost_r(journal.trades(run_id=run_id))   # LR2: r_multiple = R after costs; raw broker R in r_raw
+    all_tr = tr
     tr = tr[tr["date"].astype(str) == day].copy() if len(tr) else tr
     if len(tr):
         tr["pct"] = tr["side"] * (tr["exit"] / tr["entry"] - 1) * 100
@@ -275,6 +305,7 @@ P/L <b style="color:{'#0b8a3e' if pnl >= 0 else '#d03b3b'}">${pnl:,.2f}</b></p>
 {trade_charts.html(charts['worst'], 'Worst 5 (by % lost)')}
 {_quality(tr, bars or {})}
 {_time_of_day(tr)}
+{_targets(all_tr, day, spy, spy_hist)}
 <h3>By setup</h3>
 <table style="border-collapse:collapse;font-size:13px"><tr><th {td}>Setup</th><th {td}>Trades</th><th {td}>Win</th><th {td}>Avg R after costs</th><th {td}>Adj R (net of SPY)</th><th {td}>Avg R ex-market (all sessions)</th><th {td}>P/L</th></tr>
 {by_setup or '<tr><td colspan=7>No trades.</td></tr>'}</table>
