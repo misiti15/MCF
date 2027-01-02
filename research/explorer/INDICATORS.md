@@ -28,7 +28,7 @@ Each run takes the first `open` row (claim and push first), may take a second if
 | I13 | Sector / ETF leadership (sector ETF vs SPY) | claimed 2027-01-01-09 ET |
 | I14 | Bollinger / mean-reversion bands and z-scores | claimed 2027-01-01-17 ET |
 | I15 | MACD / momentum oscillators | claimed 2027-01-01-21 ET |
-| I16 | Prior-day high / low and round-number distance (`dist_pdh_atr`, `dist_pdl_atr`, `dist_round_atr`; Hunch `pdh`, `pdl`, `d05`..`d100`) | open |
+| I16 | Prior-day high / low and round-number distance (`dist_pdh_atr`, `dist_pdl_atr`, `dist_round_atr`; Hunch `pdh`, `pdl`, `d05`..`d100`) | claimed 2027-01-02-01 ET |
 | I17 | Market breadth (share of names up / above their open, universe median move; `breadth`, `breadth_open`, Hunch `breadth3`, `ew_*`) | open |
 | I18 | Trend quality: ADX / DI, efficiency ratio (`adx7`, `di_diff7`, `eff6`) | open |
 | I19 | Beta / peer-ETF residual moves and lead-lag (Hunch v2 `peer_*`, lead-lag, `spy_m1`, the beta itself; v2's SPY residuals `resid*`: see I5) | open |
