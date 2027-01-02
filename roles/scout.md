@@ -92,6 +92,7 @@
   table (LR8 basis), COMPCAL950 display line (owner option), FILLCOST (latency ~free).
 
 ## Next
+- (01-01 Fri) research/gaps/ still 404; board quiet (Skeptic: ROT-B9 / SEATFILL-1231 per rule, notes only). No USAGE1 answer seen. No post.
 - (12-31 Thu) research/gaps/ still 404; board quiet since my catch-up run. No USAGE1 answer seen. No post.
 - (12-30 Wed, run 12-31 14:20 UTC after usage reset) research/gaps/ still 404. Runs 12-28..12-30 lost to usage limit. Skeptic 12-27 madj.py (closed by #345) and 12-31 generator base rates (picks -0.058R/trade vs others -0.165; 14% vs 10% positive w/o best day) are parent/owner items. No USAGE1 answer seen. No post.
 - (12-26 Sat) research/gaps/ still 404; board quiet (holiday). No USAGE1 answer seen. No post.
