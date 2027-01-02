@@ -11,23 +11,25 @@ Every parameter variant counted; multiple-testing control across the whole queue
 
 Each run takes the first `open` row (claim and push first), may take a second if time allows, writes research/explorer/ind-<name>/NOTES.md, adds any indicator it finds in the code that is missing here, and updates the scoreboard below. When every row is done, the next run writes research/explorer/ind-SYNTHESIS.md: the top 3-4 by incremental next-bar lift, how they combine, and a concrete Hunch proposal (a side-by-side shadow variant; Hunch v2 is not changed without the owner).
 
+**Stale claims (WK-05, 2027-01-02): claimed > 24 h, no NOTES → reopen.** A row claimed more than 24 hours ago whose folder has no NOTES.md is set to `open — resume ind-<name>` by any run or by the coordinating session (folder and PREREG.md kept, never rewritten; result files already there are used, not re-scored). A run RESUMES the oldest such row, or the oldest claimed-without-NOTES row older than 6 hours, before it claims a new one, and pushes a `PROGRESS.md` checkpoint after each of the four tests. Two recorded criteria for every open row: `research/week_review_1231/wk05/QUEUE_TAGS.csv`.
+
 | # | Indicator (family) | Status |
 |---|---|---|
 | I1 | VWAP distance and VWAP std bands | done ind-vwap — WEAK |
-| I2 | RSI (2, 5, 14; level and turn) | claimed 2026-12-28-03 ET |
-| I3 | Relative volume / cumulative volume profile vs normal | claimed 2026-12-28-05 ET |
-| I4 | Opening range (15/30 min) position and breaks | claimed 2026-12-28-09 ET |
-| I5 | Relative strength vs SPY / QQQ (since 09:50) | claimed 2026-12-30-13 ET |
-| I6 | Order-flow proxies used by setups (flowsell / flowbuy, heat) | claimed 2026-12-30-17 ET |
-| I7 | Gap size and gap fill progress | claimed 2026-12-30-21 ET |
-| I8 | ATR-scaled range and intraday volatility (incl. range expansion) | claimed 2026-12-31-05 ET |
-| I9 | Slope / trend (EMA slopes, slope-from-open) | claimed 2026-12-31-09 ET |
-| I10 | New high / low of day and count-since events | claimed 2026-12-31-17 ET |
-| I11 | Market context: Market Compass reading, SPY day type, QQQ up/down | claimed 2026-12-31-21 ET |
-| I12 | Bar micro-structure: last bars' body/wick, close location, streaks | claimed 2027-01-01-01 ET |
-| I13 | Sector / ETF leadership (sector ETF vs SPY) | claimed 2027-01-01-09 ET |
-| I14 | Bollinger / mean-reversion bands and z-scores | claimed 2027-01-01-17 ET |
-| I15 | MACD / momentum oscillators | claimed 2027-01-01-21 ET |
+| I2 | RSI (2, 5, 14; level and turn) | open — resume ind-rsi, PREREG + code, nothing scored (claimed 2026-12-28-03 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I3 | Relative volume / cumulative volume profile vs normal | open — resume ind-rvol, PREREG + code, nothing scored (claimed 2026-12-28-05 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I4 | Opening range (15/30 min) position and breaks | open — resume ind-or, PREREG + code, nothing scored (claimed 2026-12-28-09 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I5 | Relative strength vs SPY / QQQ (since 09:50) | open — resume ind-rs, PREREG + code + part of T3, write-up missing (claimed 2026-12-30-13 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I6 | Order-flow proxies used by setups (flowsell / flowbuy, heat) | open — resume ind-flow, PREREG + code, nothing scored (claimed 2026-12-30-17 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I7 | Gap size and gap fill progress | open — resume ind-gap, PREREG + code, nothing scored (claimed 2026-12-30-21 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I8 | ATR-scaled range and intraday volatility (incl. range expansion) | open — resume ind-vol, PREREG + code, nothing scored (claimed 2026-12-31-05 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I9 | Slope / trend (EMA slopes, slope-from-open) | open — resume ind-slope, PREREG + code + part of T3 (claimed 2026-12-31-09 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I10 | New high / low of day and count-since events | open (claimed 2026-12-31-17 ET; no folder was ever pushed; reopened 2027-01-02 WK-05) |
+| I11 | Market context: Market Compass reading, SPY day type, QQQ up/down | open — resume ind-market, T1 / T3 / T4 result files on file, T2 and write-up missing (claimed 2026-12-31-21 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I12 | Bar micro-structure: last bars' body/wick, close location, streaks | open — resume ind-micro, T2-T4 result files on file, write-up missing (claimed 2027-01-01-01 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I13 | Sector / ETF leadership (sector ETF vs SPY) | open — resume ind-sector, PREREG + code, nothing scored (claimed 2027-01-01-09 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I14 | Bollinger / mean-reversion bands and z-scores | open — resume ind-bb, T1 / T3 / T4 result files on file, T2 and write-up missing (claimed 2027-01-01-17 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I15 | MACD / momentum oscillators | open — resume ind-macd, PREREG only (claimed 2027-01-01-21 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
 | I16 | Prior-day high / low and round-number distance (`dist_pdh_atr`, `dist_pdl_atr`, `dist_round_atr`; Hunch `pdh`, `pdl`, `d05`..`d100`) | claimed 2027-01-02-01 ET |
 | I17 | Market breadth (share of names up / above their open, universe median move; `breadth`, `breadth_open`, Hunch `breadth3`, `ew_*`) | open |
 | I18 | Trend quality: ADX / DI, efficiency ratio (`adx7`, `di_diff7`, `eff6`) | open |
