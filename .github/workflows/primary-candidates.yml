@@ -2,7 +2,11 @@
 # account journal (read-only copies of the mcf-data* state branches) with mcf/report/primary_candidates.py and commits it,
 # then refreshes the other dashboard data files (mcf/report/dash_refresh.py, owner 2026-12-04) in the same commit.
 # REPORT ONLY - no order, setup, exit or trading config is read for trading or written. The dashboard adds the running
-# session live from each account's status.json between runs. Educational only - not financial advice.
+# session live from each account's status.json between runs.
+# Evening chain (WK-04, 2027-01-02): the closing trade run (trade.yml eod-start, mcf/execution/handover.py run_evening)
+# also dispatches this workflow with not_before = 16:20 ET (after EOD's booking pass; before 16:15 ET the build would
+# stamp the prior session). The cron line stays as the backup: a second run rebuilds the same files ("no change").
+# Educational only - not financial advice.
 name: primary-candidates
 
 on:
@@ -12,6 +16,9 @@ on:
     inputs:
       day:
         description: "last closed session YYYY-MM-DD; empty = latest session in the journals"
+        default: ""
+      not_before:
+        description: "evening chain (trade.yml eod-start, WK-04): wait until this ET time HH:MM (at most 60 min); empty = no wait"
         default: ""
 
 permissions:
@@ -24,7 +31,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50     # up to ~25 min of chain wait (not_before) + the build
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,6 +39,12 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -q -e ".[alpaca]"   # requests (SPY daily closes): the base install lacks it, so the S&P 500 side was null
+      - name: Wait until after the close (evening chain, WK-04)
+        # The closing trade run dispatches this workflow at ~15:58 ET with not_before; nothing is read before that time.
+        if: inputs.not_before != ''
+        env:
+          NOT_BEFORE: ${{ inputs.not_before }}
+        run: python -m mcf.execution.handover wait --until "$NOT_BEFORE"
       - name: Account journals (read-only refs)
         run: |
           for b in mcf-data mcf-data-testing mcf-data-testing2 mcf-data-explore1 mcf-data-livelab mcf-data-testingd \

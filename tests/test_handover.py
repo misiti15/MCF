@@ -134,7 +134,8 @@ def test_run_eod_dispatches_with_auto(monkeypatch):
     monkeypatch.setattr(ho.pd.Timestamp, "now", classmethod(lambda cls, tz=None: at("15:58", "2026-11-09")))
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     assert ho.run_eod("main", "act")["dispatched"] is True
-    assert sent == [("eod.yml", "main", {"auto": "true"})]
+    assert sent[0] == ("eod.yml", "main", {"auto": "true"})             # EOD first; the evening chain follows (WK-04)
+    assert [x[0] for x in sent[1:]] == ["store-bars.yml", "primary-candidates.yml", "compass.yml"]
     sent.clear()
     assert "dispatched" not in ho.run_eod("main", "dry") and sent == []
 

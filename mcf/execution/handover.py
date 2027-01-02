@@ -24,6 +24,11 @@ workflow_dispatch made with GITHUB_TOKEN does start a run), so a hand-over no lo
     15:50 ET is active / finished. On 11-09 the closing trade run was a bot workflow_dispatch, which does not fire eod.yml's
     workflow_run chain, and the 16:25 backup cron also did not fire. Both stay as backups.
 
+  * trade.yml (job eod-start, WK-04 2027-01-02) - the same closing-run check then dispatches the evening jobs
+    store-bars.yml, primary-candidates.yml and compass.yml (after-close catch-up) with the input not_before (HH:MM ET;
+    each workflow waits until then: `handover wait`), unless a run for tonight is already queued / running / done.
+    store-bars.yml starts tags1.yml when its packs are up. Their cron lines stay as backups (second runs skip).
+
 Caps: trade.yml shares session_guard.MAX_DISPATCHES (bot dispatches of trade.yml per day); hunch.yml at most
 HUNCH_MAX_DISPATCHES and eod.yml at most EOD_MAX_DISPATCHES bot dispatches a day.
 GitHub API only; no orders, no broker calls, no trading config touched."""
@@ -60,6 +65,19 @@ WATCHDOG_MAX_DISPATCHES = 60
 EOD_WINDOW = (time(15, 55), time(20, 0))   # after the flatten (config session.flatten_by) until well past the EOD backups
 EOD_SINCE = time(15, 50)            # an EOD run created from here on covers today's close
 EOD_MAX_DISPATCHES = 3
+# WK-04 (2027-01-02): the evening jobs also start from the closing run. GitHub delivered their cron lines 4-10 h late
+# (12-28..12-31: primary_candidates.json refreshed 17:33-23:02 ET). After the EOD check, run_eod dispatches each
+# workflow below with the input not_before = HH:MM ET; the workflow itself waits until then (the closing run ends
+# ~15:58 ET, before the close: a bar pack built then would miss the last minutes and packs are never overwritten).
+# (workflow, minutes after the exchange close, earliest ET time or None). An earliest time that is more than
+# EVENING_MAX_WAIT_MIN away (13:00 half day: the chain runs at ~12:58) leaves the job to its cron line. tags1.yml is started by store-bars.yml
+# when its packs are up. The cron lines stay as backups: every job skips or rebuilds the same files on a second run.
+EVENING = (("store-bars.yml", 40, time(16, 40)),           # 16:40 ET, the time its cron line was written for
+           ("primary-candidates.yml", 20, time(16, 20)),   # after EOD's booking pass; last_closed_day needs >= 16:15 ET
+           ("compass.yml", 2, time(16, 2)))                # after-close catch-up: its nightly table needs >= 16:00 ET
+                                                           # (its "0 21" cron line is 16:00 ET; the job timeout is 10 min)
+EVENING_MAX_WAIT_MIN = 60
+EVENING_MAX_DISPATCHES = 2          # bot dispatches per workflow after the close
 STAGGER_S = 30
 
 
@@ -194,7 +212,7 @@ def decide_eod(now: pd.Timestamp, market_open_today: bool, trade_runs: list[dict
     flatten_at: today's flatten time when it is earlier than 15:55 (LR1 half day: 12:55); the window and the 'EOD run
     since' cut-off move with it."""
     now = now.tz_convert(NY)
-    out = {"at": str(now), "action": "none", "reasons": []}
+    out = {"at": str(now), "action": "none", "reasons": [], "closing": False}
     w0 = min(EOD_WINDOW[0], flatten_at) if flatten_at else EOD_WINDOW[0]
     since_t = min(EOD_SINCE, flatten_at) if flatten_at else EOD_SINCE
     since = pd.Timestamp.combine(now.date(), since_t).tz_localize(NY)
@@ -205,6 +223,10 @@ def decide_eod(now: pd.Timestamp, market_open_today: bool, trade_runs: list[dict
         out["reasons"].append("not a market day")
     elif other_trade_active(trade_runs, trade_jobs, own_run_id):
         out["reasons"].append("another trade run still has a session job active: its eod-start goes last")
+    else:
+        out["closing"] = True       # this is the closing run, whatever the EOD decision below (evening chain, WK-04)
+    if not out["closing"]:
+        pass
     elif any(r.get("status") in ACTIVE for r in recent):
         out["reasons"].append("an EOD run is already queued or in progress")
     elif any(r.get("status") == "completed" and r.get("conclusion") == "success" for r in recent):
@@ -216,6 +238,84 @@ def decide_eod(now: pd.Timestamp, market_open_today: bool, trade_runs: list[dict
         out["action"] = "dispatch"
         out["reasons"].append("closing trade run ended and no EOD run since the close")
     return out
+
+
+def wait_seconds(now: pd.Timestamp, until: str, cap_min: float = EVENING_MAX_WAIT_MIN) -> float:
+    """Pure: seconds from now to `until` (HH:MM ET, today); 0 when it has passed, is unreadable or is more than
+    cap_min away (never a long sleep on a runner)."""
+    now = now.tz_convert(NY)
+    try:
+        h, m = str(until).strip().split(":")
+        tgt = pd.Timestamp.combine(now.date(), time(int(h), int(m))).tz_localize(NY)
+    except (ValueError, TypeError):
+        return 0.0
+    w = (tgt - now).total_seconds()
+    return float(w) if 0 < w <= cap_min * 60 else 0.0
+
+
+def decide_evening(workflow: str, now: pd.Timestamp, runs: list[dict], not_before: time, since: time) -> dict:
+    """Pure: should the closing run start this evening workflow? `runs` = its runs today. Covered (no dispatch) when a
+    run that does tonight's work is queued / running / succeeded: a bot dispatch created since `since` (this chain:
+    it waits until not_before itself) or any run created from not_before on (its cron line or a manual start)."""
+    now = now.tz_convert(NY)
+    out = {"workflow": workflow, "action": "none", "not_before": f"{not_before:%H:%M}", "reasons": []}
+    day = now.date()
+    t_since = pd.Timestamp.combine(day, since).tz_localize(NY)
+    t_nb = pd.Timestamp.combine(day, not_before).tz_localize(NY)
+    made = [(r, sg._ts(r["created_at"])) for r in runs if r.get("created_at")]
+    ours = [r for r, t in made if t >= t_since and bot_dispatches([r])]
+    late = [r for r, t in made if t >= t_nb]
+    ok = [r for r in ours + late
+          if r.get("status") in ACTIVE or (r.get("status") == "completed" and r.get("conclusion") == "success")]
+    if (t_nb - now).total_seconds() > EVENING_MAX_WAIT_MIN * 60:
+        out["reasons"].append(f"{not_before:%H:%M} ET is more than {EVENING_MAX_WAIT_MIN} min away: left to its cron line")
+    elif ok:
+        out["reasons"].append("a run for tonight is already queued, in progress or done")
+    elif len(ours) >= EVENING_MAX_DISPATCHES:
+        out["action"] = "capped"
+        out["reasons"].append(f"{len(ours)} bot dispatches since the close (cap {EVENING_MAX_DISPATCHES})")
+    else:
+        out["action"] = "dispatch"
+        out["reasons"].append("closing trade run ended and no run for tonight yet")
+    return out
+
+
+def plus_close(start: time, workflow: str, close: time = time(16, 0)) -> float:
+    """Minutes a chain run of `workflow` dispatched at `start` waits on a regular day (tests: fits the job timeout)."""
+    from .market_calendar import plus
+
+    after, floor = next((a, f) for w, a, f in EVENING if w == workflow)
+    nb = max(plus(close, after), floor) if floor else plus(close, after)
+    return (nb.hour * 60 + nb.minute) - (start.hour * 60 + start.minute)
+
+
+def run_evening(now: pd.Timestamp, day: str, ref: str | None, mode: str, flatten_at: time | None = None) -> list[dict]:
+    """Start the evening workflows (EVENING) from the closing run. One failure never blocks the others or the caller."""
+    from .market_calendar import plus, session_close
+
+    out = []
+    since = min(EOD_SINCE, flatten_at) if flatten_at else EOD_SINCE
+    for wf, after_min, floor in EVENING:
+        try:
+            nb = plus(session_close(day), after_min)
+            nb = max(nb, floor) if floor else nb
+            e = decide_evening(wf, now, _runs_today(wf, now), nb, since)
+            if e["action"] == "dispatch" and mode == "act":
+                _dispatch(wf, _ref(ref), {"not_before": e["not_before"]})
+                e["dispatched"] = True
+        except Exception as ex:  # noqa: BLE001 - the cron line of this workflow is the backup
+            e = {"workflow": wf, "action": "error", "reasons": [str(ex)]}
+        out.append(e)
+    return out
+
+
+def run_wait(until: str) -> dict:
+    """`handover wait --until HH:MM`: first step of a chain-dispatched evening workflow (input not_before)."""
+    w = wait_seconds(pd.Timestamp.now(tz=NY), until)
+    print(f"handover wait: {w:.0f} s until {until} ET" if w else f"handover wait: no wait for '{until}'", flush=True)
+    if w:
+        _time.sleep(w)
+    return {"action": "waited", "seconds": w}
 
 
 def _runs_today(workflow: str, now: pd.Timestamp) -> list[dict]:
@@ -285,17 +385,21 @@ def run_eod(ref: str | None, mode: str) -> dict:
     from .market_calendar import flatten_time, session_close
 
     day = now.strftime("%Y-%m-%d")
-    d = decide_eod(now, sg.market_open_today(day), trade_runs, trade_jobs, own, eod_runs, bot_dispatches(eod_runs),
-                   flatten_time("15:55", session_close(day)))
+    flat = flatten_time("15:55", session_close(day))
+    d = decide_eod(now, sg.market_open_today(day), trade_runs, trade_jobs, own, eod_runs, bot_dispatches(eod_runs), flat)
     d["mode"] = mode
     if d["action"] == "dispatch" and mode == "act":
         _dispatch("eod.yml", _ref(ref), {"auto": "true"})
         d["dispatched"] = True
+    # WK-04: after the EOD start, the evening jobs (report / research data only; their cron lines stay as backups)
+    d["evening"] = run_evening(now, day, ref, mode, flat) if d.get("closing") else []
     print("handover " + json.dumps(d, default=str), flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write("## EOD start check\n\n" + f"- at: {d['at']}\n- action: **{d['action']}**"
                     + (" (sent)" if d.get("dispatched") else "") + "\n" + "".join(f"- {r}\n" for r in d["reasons"])
+                    + "".join(f"- evening {e['workflow']}: **{e['action']}**" + (" (sent)" if e.get("dispatched") else "")
+                              + f" - {'; '.join(e['reasons'])}\n" for e in d["evening"])
                     + "\n_Educational only - not financial advice._\n")
     return d
 
@@ -315,6 +419,8 @@ def main(argv=None):
     e = sub.add_parser("eod", help="after the closing trade run: dispatch eod.yml unless EOD already ran / is running")
     w = sub.add_parser("watchdog", help="loop: start watchdog.yml every ~10 min in market hours unless one ran recently")
     w.add_argument("--account", default="primary")
+    wt = sub.add_parser("wait", help="sleep until HH:MM ET today (at most 60 min): chain-started evening workflows")
+    wt.add_argument("--until", default="")
     for p in (t, h, e, w):
         p.add_argument("--ref", default=None, help="branch to dispatch on (default: the repo's default branch)")
         p.add_argument("--mode", default="act", choices=["dry", "act"])
@@ -324,6 +430,8 @@ def main(argv=None):
             return run_trade(a.account, a.job_start, a.limit_min, a.lead_min, a.ref, a.mode)
         if a.cmd == "eod":
             return run_eod(a.ref, a.mode)
+        if a.cmd == "wait":
+            return run_wait(a.until)
         if a.cmd == "watchdog":
             return run_watchdog_loop(a.account, a.ref, a.mode)
         return run_hunch(a.ref, a.mode, a.relay)

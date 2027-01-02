@@ -21,6 +21,9 @@ on:
         description: "session date YYYY-MM-DD (default: today ET; a past date backfills the whole day)"
         required: false
         default: ""
+      not_before:
+        description: "after-close catch-up started by the evening chain (mcf.execution.handover, WK-04): wait until this ET time HH:MM (at most 60 min); empty = no wait"
+        default: ""
 
 permissions:
   contents: write
@@ -32,7 +35,7 @@ concurrency:
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 10     # ~1 min job; a chain start (not_before = close + 2 min) waits ~4 min first
     env:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -66,6 +69,13 @@ jobs:
       - name: Install
         if: steps.window.outputs.run == 'true'
         run: pip install -q -e ".[alpaca]"
+
+      - name: Wait until after the close (evening chain, WK-04)
+        # The closing trade run dispatches this workflow at ~15:58 ET with not_before; nothing is read before that time.
+        if: steps.window.outputs.run == 'true' && github.event.inputs.not_before != ''
+        env:
+          NOT_BEFORE: ${{ github.event.inputs.not_before }}
+        run: python -m mcf.execution.handover wait --until "$NOT_BEFORE"
 
       - name: Check out the data branch (mcf-data-compass)
         if: steps.window.outputs.run == 'true'
