@@ -1,0 +1,8 @@
+Educational only - not financial advice
+source 1: corporate-actions GET 2025-03-01..2027-01-02: 25 split events on 23 of the 200 names; requests so far 4
+source 2 (cross-check): daily raw against split-adjusted close 2025-03-03..2026-12-31: 200 names with bars, 23 with a ratio off 1 by > 0.1% on some day; requests so far 24
+in source 1 not source 2: [] | in source 2 not source 1: []
+(a split with an ex-date after 2026-12-31 or on / before the first bar 2025-03-03 cannot show in source 2; a difference is reported, the list stays source 1's)
+SPLIT LIST (corporate-actions GET): 23 of 200 names had a split with an ex-date on or after 2025-03-01; 177 names kept for the sensitivity
+names: APH BITO BKNG CRWD INTW IWF KLAC MSTU MSTX MUU NFLX NOW RWM SNDK SOXS SOXX SQQQ TQQQ UVXY XLE XLK XLU XLY
+requests: 24
