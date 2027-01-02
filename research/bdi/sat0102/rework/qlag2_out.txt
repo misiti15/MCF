@@ -1,0 +1,21 @@
+QLAG2 rework sat 0102 (2-year screen, lab frames 2024-10-01..2026-11-25, prod_r t1s1 with tod + borrow; configs 3; lineage 3,011: full bar 4.00, BAR90 day t >= 3.60)
+QLAG2-S (gate + rvol_day <= 0.47 + name fromOpen >= 0): n 4969 / 105 sessions, avg +0.0131, win 53%, day t +0.26; w/o best day -0.0102 (best 2026-11-17, share 176%); w/o top-2 -0.0297; excess vs random +0.0255 (t +1.24)
+  P1: n 1563 / 45 sessions, avg +0.0119, win 52%, day t +0.16; w/o best day -0.0285 (best 2025-04-10, share 324%); w/o top-2 -0.0557; excess vs random +0.0217 (t +0.53)
+  P2: n 1743 / 35 sessions, avg -0.0490, win 51%, day t -0.68; w/o best day -0.0774 (best 2025-11-13, share nan%); w/o top-2 -0.1113; excess vs random +0.0029 (t +0.12)
+  P3: n 1663 / 25 sessions, avg +0.0793, win 57%, day t +0.73; w/o best day +0.0113 (best 2026-11-17, share 87%); w/o top-2 -0.0518; excess vs random +0.0527 (t +1.40)
+  SPY down from the decision bar to the close (hindsight): n 1719 / 33 sessions, avg +0.2633, win 66%, day t +3.82; w/o best day +0.2264 (best 2026-11-20, share 20%); w/o top-2 +0.2015; excess vs random -0.0512 (t -1.72)
+  SPY flat from the decision bar to the close (hindsight): n 2025 / 52 sessions, avg +0.0269, win 54%, day t +0.37; w/o best day -0.0313 (best 2026-11-17, share 209%); w/o top-2 -0.0521; excess vs random +0.0412 (t +1.22)
+  SPY up from the decision bar to the close (hindsight): n 1225 / 37 sessions, avg -0.3609, win 34%, day t -5.35; w/o best day -0.3835 (best 2026-01-29, share nan%); w/o top-2 -0.4038; excess vs random +0.1071 (t +2.84)
+  sessions with a trade: 105; per-session median 39, max 174
+DESCRIPTIVE mirrors (counted as configs, not part of the pass):
+  QLAG2-F already fell (gate + quiet + fromOpen < 0): n 7466 / 108 sessions, avg -0.0032, win 52%, day t -0.06; w/o best day -0.0324 (best 2025-04-10, share nan%); w/o top-2 -0.0481; excess vs random +0.0177 (t +1.24)
+    P1: n 3145 / 47 sessions, avg +0.0806, win 55%, day t +0.92; w/o best day +0.0152 (best 2025-04-10, share 83%); w/o top-2 -0.0222; excess vs random +0.0622 (t +3.67)
+    P2: n 2285 / 35 sessions, avg -0.1272, win 47%, day t -1.79; w/o best day -0.1587 (best 2026-02-12, share nan%); w/o top-2 -0.1818; excess vs random -0.0272 (t -1.01)
+    P3: n 2036 / 26 sessions, avg +0.0065, win 52%, day t +0.07; w/o best day -0.0338 (best 2026-11-20, share 591%); w/o top-2 -0.0754; excess vs random -0.0008 (t -0.03)
+  QLAG2-L lag without quiet (gate + fromOpen >= 0, any rvol): n 26825 / 108 sessions, avg -0.0856, win 49%, day t -2.19; w/o best day -0.0970 (best 2026-11-20, share nan%); w/o top-2 -0.1084; excess vs random -0.0112 (t -0.77)
+    P1: n 9132 / 47 sessions, avg -0.1236, win 47%, day t -2.33; w/o best day -0.1373 (best 2025-04-08, share nan%); w/o top-2 -0.1521; excess vs random -0.0271 (t -1.25)
+    P2: n 10033 / 35 sessions, avg -0.1096, win 48%, day t -1.89; w/o best day -0.1292 (best 2025-11-20, share nan%); w/o top-2 -0.1492; excess vs random +0.0038 (t +0.17)
+    P3: n 7660 / 26 sessions, avg -0.0088, win 53%, day t -0.09; w/o best day -0.0464 (best 2026-11-20, share nan%); w/o top-2 -0.0870; excess vs random -0.0119 (t -0.36)
+  QLAG2-S minus F: +0.0163R per trade; QLAG2-S minus L: +0.0987; 12-30 parent QLAG-S was -0.0022 (n 10,964)
+QLAG2-S PASS False; DEBATABLE True; REALLY BAD False
+Educational only - not financial advice.

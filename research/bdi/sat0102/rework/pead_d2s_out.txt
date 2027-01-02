@@ -1,0 +1,25 @@
+BD&I sat 0102 rework PEAD-D2S | 2-year screen (lab frames + daily bars + gates), production + TOD costs | configs 3 (bar 2.142, lineage 17) | t1s1 long | locked block not read
+   symbol-days: pead8b 615 | pead4b 1227 | pead8m 82 | pead8na 68 | reaction days 7455
+   frame rows 86648, sessions 264 (2024-10-14 .. 2026-11-25)
+== PEAD-D2S|X8|beat|WA: n 303 sessions 139 avg +0.095 day-t +1.37 w/o best day +0.082 w/o top2 +0.069 best-day share 16% total +28.9R
+   TRAIN n 170 avg +0.166 | VALID n 133 avg +0.005 | LATE n 0
+   day type: down n 103 (47 d) avg -0.006 | flat n 102 (47 d) avg +0.017 | up n 98 (45 d) avg +0.284
+   mirror (pead8m, same entry): n 33 sessions 27 avg +0.064
+   random window-A bar on every flagged symbol-day (615 symbol-days, 200 draws): mean +0.046 p90 +0.076 -> pct 100%
+   DEBATABLE True; REALLY BAD False
+   PASS PEAD-D2S|X8|beat|WA: False
+== PEAD-D2S|X4|beat|WA: n 625 sessions 188 avg -0.008 day-t +0.21 w/o best day -0.019 w/o top2 -0.031 best-day share nan% total -4.8R
+   TRAIN n 338 avg +0.082 | VALID n 287 avg -0.113 | LATE n 0
+   day type: down n 214 (60 d) avg -0.202 | flat n 203 (68 d) avg -0.011 | up n 208 (60 d) avg +0.196
+   mirror (pead8m, same entry): n 33 sessions 27 avg +0.064
+   random window-A bar on every flagged symbol-day (1227 symbol-days, 200 draws): mean -0.010 p90 +0.010 -> pct 53%
+   DEBATABLE False; REALLY BAD False
+   PASS PEAD-D2S|X4|beat|WA: False
+== PEAD-D2S|X8|miss|WA (mirror): n 33 sessions 27 avg +0.064 day-t +0.40 w/o best day +0.006 w/o top2 -0.027 best-day share 92% total +2.1R
+   TRAIN n 18 avg +0.135 | VALID n 15 avg -0.020 | LATE n 0
+   day type: down n 8 (7 d) avg -0.225 | flat n 11 (8 d) avg -0.101 | up n 14 (12 d) avg +0.360
+   mirror (pead8b, same entry): n 303 sessions 139 avg +0.095
+   random window-A bar on every flagged symbol-day (82 symbol-days, 200 draws): mean -0.142 p90 -0.061 -> pct 100%
+   DEBATABLE True; REALLY BAD False
+   PASS PEAD-D2S|X8|miss|WA (mirror): False
+Educational only - not financial advice.
