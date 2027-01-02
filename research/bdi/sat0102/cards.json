@@ -1,0 +1,28 @@
+[
+ {
+  "code": "SAT-QLAG2",
+  "title": "Seat the reworked 'quiet stock that hasn't dropped yet' short (QLAG2) in a testing account?",
+  "what": "Saturday rework of the 12-30 quiet-name short: short low-volume stocks that are still flat or up while the market is down 0.5% in late morning. It counts as 'debatable' under your 11-19 admission rule, and its live relative in Testing E is positive, so a seat is allowed if you want one. Reply SAT-QLAG2 yes / no (a condition is welcome).",
+  "recommend": "No - it adds almost nothing over the setup already trading this idea in Testing E",
+  "numbers": [
+   "QLAG2 (2-year screen, costs in): 4,969 trades / 105 sessions, avg +0.013R, w/o best day -0.010R, w/o top 2 -0.030R, day t +0.26 (bar 3.60), best-day share 176%",
+   "The 'hasn't dropped yet' part adds +0.016R over quiet stocks that already fell; edge over a random short in the same minute +0.026R (t 1.24)",
+   "It wins only when the market keeps falling: +0.263R when SPY fell into the close, -0.361R when it rose. 3 configs this round, 7 in the lineage, 0 passed"
+  ],
+  "why": "Rule-18 rework round, pre-registered in commit 927d8f244 before scoring. Debatable on the letter of the rule, weak on every robust check.",
+  "link": "research/bdi/sat0102/NOTES.md"
+ },
+ {
+  "code": "SAT-LOTS",
+  "title": "Look into a lower limit on how many lots one setup can hold open at once (now 100)?",
+  "what": "Asked first because caps are on your 'stop doing' list (rule 26). This week's two biggest hand-backs each had one short setup holding 58 and 65 open lots into the last 45 minutes of 12-30. Nothing was tested. Reply SAT-LOTS yes (research a limit) / no / condition.",
+  "recommend": "No - earlier cap tests lost R, and the open PILE-SHADOW card already logs this without changing trading",
+  "numbers": [
+   "12-30 (Live): Testing A +35.5R at 15:09 -> -4.6R and Testing E +51.8R -> +26.3R; the two big piles gave back 41.9R of the 65.6R",
+   "The same 65-lot pile made Testing E's +26.3R day, the week's only winning account",
+   "Earlier cap results: W7-NOCAP every cap cost -2.8 to -31.6R; GW2 crowding cap 6 setups better / 14 worse, -8.8R over 20 sessions"
+  ],
+  "why": "Weekly give-back review 01-02: 11 real give-back account-days, 230.8R, 7 closed red; the -2R per-setup stop saved about 97R this week.",
+  "link": "research/bdi/sat0102/giveback/concentration_out.txt"
+ }
+]

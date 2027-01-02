@@ -1,0 +1,156 @@
+           acct  trades  total_R  acct_R  alpaca_usd  alpaca_days  journal_usd  avg_R  avg_wo_best  avg_wo_top2   best_day  best_share  day_t  median_day  green_days  short_R  long_R  n_short  setups
+      Testing H     139  -27.605  -0.911     -113.93            4     -133.524 -0.199       -0.220       -0.237 2026-12-30         NaN -1.799      -4.832           0  -25.149  -2.456      122       8
+      Testing G      43  -18.910  -0.797      -99.67            4     -108.201 -0.440       -0.605       -0.638 2026-12-28         NaN -1.484      -2.306           0  -11.029  -7.881       30       8
+      Testing A     228  -61.608  -2.800     -349.97            4     -392.026 -0.270       -0.276       -0.529 2026-12-28         NaN -1.769     -10.590           0  -43.512 -18.095      200      11
+      Testing B      53  -24.267  -1.355     -169.36            4     -180.882 -0.458       -0.484       -0.627 2026-12-28         NaN -1.934      -5.013           1  -21.162  -3.105       38       7
+      Testing C      88  -27.705  -1.645     -205.67            4     -224.068 -0.315       -0.399       -0.400 2026-12-28         NaN -1.324      -3.216           1  -25.104  -2.601       69      12
+      Testing D     131  -21.193  -1.381     -172.68            4     -197.447 -0.162       -0.247       -0.422 2026-12-28         NaN -1.235      -5.033           1   -4.436 -16.757       39       8
+      Testing E     127   27.127   1.147      143.32            4      122.175  0.214        0.017       -0.123 2026-12-30       0.970  1.001       2.590           3   30.154  -3.027      100      12
+      Testing F     209  -54.584  -1.785     -223.16            4     -257.952 -0.261       -0.322       -0.401 2026-12-30         NaN -1.453      -9.461           1  -55.272   0.688      204      10
+Setup Generator      56    5.633   0.270       33.69            4       22.465  0.101        0.066       -0.008 2026-12-31       0.662  1.348       1.584           3    6.859  -1.226       21      11
+      Graveyard     472 -119.052  -1.474     -368.39            4     -494.114 -0.252       -0.316       -0.378 2026-12-28         NaN -2.211     -24.588           0  -22.714 -96.338      170      44
+
+daily R:
+Testing H: {'2026-12-28': -5.6, '2026-12-29': -4.1, '2026-12-30': -0.1, '2026-12-31': -17.9}
+Testing G: {'2026-12-28': -0.1, '2026-12-29': -2.4, '2026-12-30': -2.2, '2026-12-31': -14.2}
+Testing A: {'2026-12-28': -0.9, '2026-12-29': -16.6, '2026-12-30': -4.6, '2026-12-31': -39.5}
+Testing B: {'2026-12-28': 0.4, '2026-12-29': -5.4, '2026-12-30': -4.6, '2026-12-31': -14.6}
+Testing C: {'2026-12-28': 1.0, '2026-12-29': -2.3, '2026-12-30': -4.1, '2026-12-31': -22.3}
+Testing D: {'2026-12-28': 4.0, '2026-12-29': -0.8, '2026-12-30': -15.2, '2026-12-31': -9.3}
+Testing E: {'2026-12-28': 4.9, '2026-12-29': 0.3, '2026-12-30': 26.3, '2026-12-31': -4.4}
+Testing F: {'2026-12-28': -5.3, '2026-12-29': -13.6, '2026-12-30': 4.0, '2026-12-31': -39.7}
+Setup Generator: {'2026-12-28': 2.1, '2026-12-29': -1.3, '2026-12-30': 1.1, '2026-12-31': 3.7}
+Graveyard: {'2026-12-28': -3.2, '2026-12-29': -19.1, '2026-12-30': -66.6, '2026-12-31': -30.1}
+
+GIVE-BACK per account-day (R after costs)
+           acct   day  peak peak_t  close  giveback  open_win  open_lose  after_peak  n_after  twins_tail  n_twins  late_tail  n_trades
+      Testing H 12-28  4.71  11:12  -5.57     10.28     -2.21       0.05       -8.13       32       -0.09        1      -7.71        41
+      Testing H 12-29  2.90  14:25  -4.10      7.00     -3.83      -1.45       -1.72       12       -0.38        3      -4.99        26
+      Testing H 12-30  4.61  15:14  -0.07      4.68     -3.33      -0.26        0.00        0        0.72        1       0.88        14
+      Testing H 12-31  1.60  14:00 -17.87     19.47     -8.86      -2.36       -8.05       29       -0.69        4      -9.23        58
+      Testing G 12-28  2.72  11:10  -0.14      2.86     -3.18       0.32        0.00        0        0.00        0       1.15        12
+      Testing G 12-29  1.24  15:11  -2.44      3.68     -2.77      -0.91        0.00        0        0.00        0      -2.22         9
+      Testing G 12-30  0.00  09:30  -2.18      2.18      0.00       0.00       -2.18        5        0.00        0      -0.04         5
+      Testing G 12-31  0.77  11:10 -14.16     14.92     -5.47      -2.04       -7.41       10        0.00        0      -1.75        17
+      Testing A 12-28  0.42  11:14  -0.91      1.33     -0.50       0.00       -0.83        7        0.00        0      -0.91         8
+      Testing A 12-29  1.00  10:30 -16.58     17.58     -4.79      -1.73      -11.06       33        0.00        0      -2.71        38
+      Testing A 12-30 35.50  15:09  -4.60     40.10    -35.32      -4.79        0.00        0        0.00        0      17.55       114
+      Testing A 12-31  5.44  13:19 -39.52     44.96    -28.73      -9.52       -6.71       19        0.00        0      -5.80        68
+      Testing B 12-28  0.39  14:43   0.41     -0.02      0.05       0.00       -0.03        1        0.00        0       0.41         2
+      Testing B 12-29  0.46  12:27  -5.42      5.88     -1.75      -0.91       -3.23        6        0.00        0      -4.31        11
+      Testing B 12-30  2.04  15:09  -4.60      6.64     -6.29      -0.35        0.00        0        0.00        0      -2.35        19
+      Testing B 12-31  0.22  10:45 -14.65     14.87     -0.62       0.00      -14.25       20        0.00        0      -3.08        21
+      Testing C 12-28  5.14  12:59   1.02      4.12     -2.00       0.73       -2.85        5        0.00        0      -3.56        16
+      Testing C 12-29  0.22  14:35  -2.34      2.55     -2.55       0.00        0.00        0        0.00        0      -1.78         6
+      Testing C 12-30  6.57  15:09  -4.10     10.67     -8.20      -2.47        0.00        0        0.00        0      -1.15        28
+      Testing C 12-31  0.09  10:04 -22.29     22.39     -2.23       0.00      -20.16       36        0.00        0      -3.71        38
+      Testing D 12-28  3.69  15:25   4.03     -0.33      0.49      -0.15        0.00        0       -0.08        1       3.73        29
+      Testing D 12-29  0.77  15:21  -0.76      1.52     -0.21      -1.32        0.00        0        0.00        0      -4.15        44
+      Testing D 12-30  0.02  10:10 -15.16     15.17     -0.20       0.00      -12.97       19        0.00        0       1.42        23
+      Testing D 12-31  0.06  09:58  -9.31      9.36     -1.18       0.00       -8.18       34        0.00        0       2.61        35
+      Testing E 12-28  4.39  15:25   4.87     -0.48      0.79      -0.31        0.00        0        0.00        0       5.65        15
+      Testing E 12-29  0.99  15:33   0.31      0.68     -0.34      -0.34        0.00        0        0.00        0       1.45         6
+      Testing E 12-30 51.78  15:09  26.31     25.47    -22.86      -2.61        0.00        0        0.00        0      34.04        79
+      Testing E 12-31  8.08  12:44  -4.36     12.44    -12.30       0.00       -0.15        3        0.00        0       3.98        27
+      Testing F 12-28  6.95  12:55  -5.28     12.22    -10.09      -5.47        3.34        7        0.00        0      -0.91        49
+      Testing F 12-29  6.88  13:45 -13.64     20.52     -7.11      -4.58       -8.83       31        0.00        0     -12.97        65
+      Testing F 12-30 10.28  15:10   3.99      6.28     -4.06      -2.22        0.00        0        0.00        0      -0.67        27
+      Testing F 12-31  6.77  13:19 -39.66     46.42    -12.17      -3.50      -30.75       45        0.00        0      -8.78        68
+Setup Generator 12-28  1.82  15:38   2.09     -0.26      0.39      -0.13        0.00        0        0.00        0       0.76         5
+Setup Generator 12-29  0.31  12:24  -1.26      1.58     -1.46      -0.12        0.00        0        0.00        0      -1.26         6
+Setup Generator 12-30  8.65  15:10   1.08      7.57     -6.16      -1.40        0.00        0        0.00        0       3.60        18
+Setup Generator 12-31  4.52  15:41   3.73      0.79     -1.26       0.47        0.00        0        0.00        0       8.40        27
+      Graveyard 12-28  3.64  13:08  -3.25      6.88     -2.50       5.85      -10.23       24       -0.71        8       3.25       106
+      Graveyard 12-29  4.37  10:30 -19.12     23.49    -20.40      -4.27        1.18       87        0.23        8       5.62       110
+      Graveyard 12-30  0.08  09:55 -66.63     66.70     -0.95       0.00      -65.75      142        1.84        3      12.80       144
+      Graveyard 12-31  1.57  10:49 -30.05     31.62      0.46      -3.59      -28.49       96       -0.79        1      10.70       112
+
+week sums:
+                 giveback  open_win  open_lose  after_peak  twins_tail  late_tail  n_twins
+acct                                                                                      
+Testing H            41.4     -18.2       -4.0       -17.9        -0.4      -21.0        9
+Testing G            23.6     -11.4       -2.6        -9.6         0.0       -2.9        0
+Testing A           104.0     -69.3      -16.0       -18.6         0.0        8.1        0
+Testing B            27.4      -8.6       -1.3       -17.5         0.0       -9.3        0
+Testing C            39.7     -15.0       -1.7       -23.0         0.0      -10.2        0
+Testing D            25.7      -1.1       -1.5       -21.2        -0.1        3.6        1
+Testing E            38.1     -34.7       -3.3        -0.2         0.0       45.1        0
+Testing F            85.4     -33.4      -15.8       -36.2         0.0      -23.3        0
+Setup Generator       9.7      -8.5       -1.2         0.0         0.0       11.5        0
+Graveyard           128.7     -23.4       -2.0      -103.3         0.6       32.4       20
+
+blocked signals (run 2 what-ifs, engine R):
+           acct   day             rule   n    net  n_setups                                                                                                                                                                           worst                                                                                                                                                                            best
+      Testing H 12-28        latch -2R   1   0.36         1                                                                                                                                    {'RW3-gapdn-rsi5pop-flowsell-short-FD': 0.4}                                                                                                                                    {'RW3-gapdn-rsi5pop-flowsell-short-FD': 0.4}
+      Testing H 12-28 latch -2R (open)  13   2.12         2                                                                                 {'RW5-heat30-flowsell-rsi5pop-gapdn-short-FD': 0.7, 'RW3-gapdn-rsi5pop-flowsell-short-FD': 1.4}                                                                                 {'RW3-gapdn-rsi5pop-flowsell-short-FD': 1.4, 'RW5-heat30-flowsell-rsi5pop-gapdn-short-FD': 0.7}
+      Testing H 12-31 latch -2R (open)   1  -0.62         1                                                                                                                                   {'RW3-gapdn-rsi5pop-flowsell-short-FD': -0.6}                                                                                                                                   {'RW3-gapdn-rsi5pop-flowsell-short-FD': -0.6}
+      Testing G 12-31        latch -2R  39 -17.58         1                                                                                            {'GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short': -17.6}                                                                                            {'GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short': -17.6}
+      Testing G 12-31 latch -2R (open)  18  -7.53         1                                                                                             {'GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short': -7.5}                                                                                             {'GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short': -7.5}
+      Testing A 12-31        latch -2R   7  -4.84         1                                                                                              {'GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short': -4.8}                                                                                              {'GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short': -4.8}
+      Testing A 12-29 latch -2R (open)   6  -1.11         1                                                                                              {'GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short': -1.1}                                                                                              {'GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short': -1.1}
+      Testing A 12-31 latch -2R (open)  84 -30.89         1                                                                                             {'GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short': -30.9}                                                                                             {'GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short': -30.9}
+      Testing B 12-31        latch -2R   9  -3.83         1                                                                                     {'GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short': -3.8}                                                                                     {'GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short': -3.8}
+      Testing B 12-31 latch -2R (open)   5  -3.61         1                                                                                     {'GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short': -3.6}                                                                                     {'GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short': -3.6}
+      Testing C 12-31        latch -2R  11  -5.00         2 {'GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2': -3.8, 'GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short': -1.2} {'GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short': -1.2, 'GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2': -3.8}
+      Testing C 12-31 latch -2R (open)   6  -3.32         2  {'GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2': -3.6, 'GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short': 0.3}  {'GEN-261221-18-MACDhge0p043-DayRngVsPrevle0p34-PM-BRvwlt0p3-t05s1-short': 0.3, 'GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2': -3.6}
+      Testing D 12-29 latch -2R (open)   2  -0.27         1                                                                                                                                        {'CWT14-failbrk-orl-p10-long-WB5': -0.3}                                                                                                                                        {'CWT14-failbrk-orl-p10-long-WB5': -0.3}
+      Testing D 12-31 latch -2R (open)  13  -8.40         2           {'GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long': -8.8, 'GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long': 0.4}           {'GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long': 0.4, 'GEN-261220-02-BBpctle0p092-SMA20slopege0p29-AM-BRvwlt0p3-hold-long': -8.8}
+      Testing E 12-28 latch -2R (open)  57  19.00         1                                                                                                 {'GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long': 19.0}                                                                                                 {'GEN-261205-20-ORBfailUp-Eff6le0p068-Gaplem2-LAM-BRopgt0p5-holdtr-long': 19.0}
+      Testing E 12-31 latch -2R (open) 166  13.04         1                                                                                                 {'GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short': 13.0}                                                                                                 {'GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short': 13.0}
+      Testing F 12-28        latch -2R   3   1.72         1                                                                                                                                        {'RW7-gapdn-bounce-early-short-FD': 1.7}                                                                                                                                        {'RW7-gapdn-bounce-early-short-FD': 1.7}
+      Testing F 12-31        latch -2R  23  -7.18         1                                                                                                                                       {'RW7-gapdn-bounce-early-short-FD': -7.2}                                                                                                                                       {'RW7-gapdn-bounce-early-short-FD': -7.2}
+      Testing F 12-28 latch -2R (open)  79  -2.89         1                                                                                                                                       {'RW7-gapdn-bounce-early-short-FD': -2.9}                                                                                                                                       {'RW7-gapdn-bounce-early-short-FD': -2.9}
+      Testing F 12-31 latch -2R (open)  28  -8.11         1                                                                                                                                       {'RW7-gapdn-bounce-early-short-FD': -8.1}                                                                                                                                       {'RW7-gapdn-bounce-early-short-FD': -8.1}
+Setup Generator 12-30        latch -2R   2   0.16         1                                                                                 {'GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long': 0.2}                                                                                 {'GEN-261202-02-BarRngATRge0p088-BarsSinceLODle8-SMA50dlem1p7-MID-BRoplt0p35-holdtr-long': 0.2}
+      Graveyard 12-28        latch -2R  29   3.05         2                                                                 {'GEN-261027-07-RSI14le35-FromOpenge2-AM-BRvwlt0p5-t1s1-short': -1.1, 'L3-gap-slope-fromopen-FD-RQa-1230': 4.1}                                                                 {'L3-gap-slope-fromopen-FD-RQa-1230': 4.1, 'GEN-261027-07-RSI14le35-FromOpenge2-AM-BRvwlt0p5-t1s1-short': -1.1}
+      Graveyard 12-30        latch -2R  13  -3.35         2         {'GEN-261027-06-ORBfailUp-BarsSinceLODle5-MID-BRoplt0p35-holdtr-long': -4.2, 'GEN-261023-04-EMAdChglem0p028-PDHdistle0p074-EMAdifflem0p46-PM-QQQltm0p6-t1s1-long': 0.8}         {'GEN-261023-04-EMAdChglem0p028-PDHdistle0p074-EMAdifflem0p46-PM-QQQltm0p6-t1s1-long': 0.8, 'GEN-261027-06-ORBfailUp-BarsSinceLODle5-MID-BRoplt0p35-holdtr-long': -4.2}
+      Graveyard 12-31        latch -2R  26   4.99         1                                                                                                     {'GEN-261027-06-ORBfailUp-BarsSinceLODle5-MID-BRoplt0p35-holdtr-long': 5.0}                                                                                                     {'GEN-261027-06-ORBfailUp-BarsSinceLODle5-MID-BRoplt0p35-holdtr-long': 5.0}
+      Graveyard 12-30         twin cap   1  -1.04         1                                                                                                                                {'ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD': -1.0}                                                                                                                                {'ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD': -1.0}
+      Graveyard 12-31         twin cap   2  -2.28         1                                                                                                                                {'ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD': -2.3}                                                                                                                                {'ST7Q-rsi50dn-qqqbelowvwap-long-t1s1-FD': -2.3}
+
+sums:
+                                    n   net
+acct            rule                       
+Graveyard       latch -2R          68   4.7
+                twin cap            3  -3.3
+Setup Generator latch -2R           2   0.2
+Testing A       latch -2R           7  -4.8
+                latch -2R (open)   90 -32.0
+Testing B       latch -2R           9  -3.8
+                latch -2R (open)    5  -3.6
+Testing C       latch -2R          11  -5.0
+                latch -2R (open)    6  -3.3
+Testing D       latch -2R (open)   15  -8.7
+Testing E       latch -2R (open)  223  32.0
+Testing F       latch -2R          26  -5.5
+                latch -2R (open)  107 -11.0
+Testing G       latch -2R          39 -17.6
+                latch -2R (open)   18  -7.5
+Testing H       latch -2R           1   0.4
+                latch -2R (open)   14   1.5
+
+give-back by setup (week, R): open winners lost / after-peak entries
+                                                                                                       open_win  after
+acct            strategy                                                                                              
+Testing A       GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short                  -33.5  -14.7
+Testing E       GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short                     -31.9    0.0
+Testing F       RW7-gapdn-bounce-early-short-FD                                                           -27.0  -38.4
+Graveyard       GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long                    -19.7  -37.0
+Testing A       GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short                               -17.3    0.0
+Testing H       RW3-gapdn-rsi5pop-flowsell-short-FD                                                       -13.0   -4.8
+Testing C       GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short-WB2      -8.7  -12.8
+Testing A       GEN-261205-08-RSI5ge96-DayRngVsPrevge1p9-LUNCH-BRoplt0p35-hold-short                       -8.3    0.3
+Testing B       GEN-261022-05-MACDhge0p079-UpWickge0p71-ORHdistlem0p38-PM-BRoplt0p35-holdtr-short          -6.3  -16.1
+Graveyard       RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230                                               -4.9    0.5
+Testing A       GEN-261227-01-MACDhge0p078-Slope6lem0p018-OPEN-BRvwlt0p4-hold-long                         -4.8    0.0
+                GEN-261205-19-Ret15mATRge0p07-RSI7le30-SMA20slopelem0p29-MID-SPYltm0p25-t1s1-short         -4.8    0.0
+Graveyard       RW6G1-ns2-up3-vwap2sd-short-FD                                                             -4.7   -1.7
+Testing G       GEN-261221-11-Ret15mATRlem0p068-RSIslopege19-SMA20dlem0p94-AM-QQQltm0p3-t1s1-long          -3.9    0.0
+Setup Generator GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short       -3.9    0.0
+Testing E       GEN-261205-03-BearDiv-Ret15mge0p54-OPEN-BRvwlt0p3-hold-short                               -3.8    0.0
+Testing H       RW5-heat30-flowsell-rsi5pop-gapdn-short-FD                                                 -3.5   -4.6
+Testing F       GEN-261022-07-Z12lem1p9-FlowShiftlem0p96-ATRdge3p6-AM-BRopgt0p5-t1s1-short                 -3.4    0.0
+Testing G       GEN-261026-08-RSIslopege19-Ret5mge0p063-DayRngVsPrevge1p2-OPEN-SPYup-holdtr-short          -3.2    0.0
+                GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short                  -2.8   -7.8
+
+Educational only - not financial advice.
