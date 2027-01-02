@@ -9,9 +9,19 @@ replay; A-design/SHADOW_TEST.md, PREREG.md).*
 
 ## When
 
-Right after a GEN batch is placed (GEN-WEEKLY-<mmdd>, GEN-FILL-<mmdd>, any Setup Generator seat fill), i.e. once its
-ledger entry and account blocks are on the code branch. It reads only sessions BEFORE the batch's live start, so the
-numbers are the same whenever it runs; a row written on or after the live start is flagged `late: post-start`.
+In the SAME run that builds the batch, started from the batch's own branch BEFORE its PR is merged (WK-08, 2027-01-02):
+the ledger entry and the account blocks are already on that branch, so `--batch <code>` works there and the replay never
+waits for a merge. (`--setups id@account,...`, `--live-start` and `--block-file` cover a batch with no ledger entry yet.)
+
+**Deadline: the record is written before 09:00 ET of the batch's first live session.** A 20-session pooled run is
+~70 min with 3 jobs, so the latest start is ~07:45 ET on the live-start day; the evening before is the normal slot. The
+run prints its estimated finish and the latest start, and says `LATE START` when it cannot meet 09:00 ET (it still
+runs and records: nothing is blocked). Each row carries `recorded_et` and `before_0900_et`.
+Why: GEN-EXTRA-1228 was merged at 08:25 ET on its live-start day (12-29) and the replay was started after the merge;
+the record landed at 09:35 ET, after the open (`late: post-start`).
+
+It reads only sessions BEFORE the batch's live start, so the numbers are the same whenever it runs; a row written on
+or after the live-start day is flagged `late: post-start`.
 
 ## Steps
 
@@ -40,5 +50,6 @@ git add research/replay_prelive/records.jsonl && git commit -m "Pre-live replay 
 - Row fields: setup, batch, account (target), replayed_in, replay_mode, source, window_from / window_to, sessions,
   trades, sessions_traded, avg_r, total_r, avg_r_wo_best_day, best_day_share (n/a when total <= 0), day_t,
   avg_r_wo_top2_days, cost_r_avg, cost_share (LR8 cost / gross |R|), trades_per_session, win_rate,
-  planned_live_start, run_date (UTC), flag (`pre-start` / `late: post-start`), engine, commit, params, costs, weight 0.
+  planned_live_start, run_date (UTC), flag (`pre-start` / `late: post-start`), recorded_et, before_0900_et
+  (written before 09:00 ET of the live start; rows before 2027-01-02 do not have these two), engine, commit, params, costs, weight 0.
   All R after LR8 costs on the replay's own fills (research/replay_cal/score.py `lots`).

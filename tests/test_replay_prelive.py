@@ -38,3 +38,24 @@ def test_setup_row_figures():
     assert row["trades_per_session"] == 1.0
     empty = m.setup_row(pd.DataFrame(columns=["day", "r", "cost_r"]), 20)
     assert empty["trades"] == 0 and empty["avg_r"] is None
+
+
+# ------------------------------------------------------------------------------------------------ WK-08 (2027-01-02)
+def test_timing_flags_and_the_0900_deadline():
+    m = _mod()
+    eve = m.timing("2026-12-28T01:08Z", "2026-12-28")                 # GEN-WEEKLY-1227: Sunday 20:08 ET
+    assert eve == {"flag": "pre-start", "recorded_et": "2026-12-27 20:08 ET", "before_0900_et": True}
+    late = m.timing("2026-12-29T14:35Z", "2026-12-29")                # GEN-EXTRA-1228: 09:35 ET on the live-start day
+    assert late["flag"] == "late: post-start" and late["recorded_et"] == "2026-12-29 09:35 ET" and not late["before_0900_et"]
+    early = m.timing("2026-12-29T13:40Z", "2026-12-29")               # 08:40 ET the same morning: late flag, deadline met
+    assert early["flag"] == "late: post-start" and early["before_0900_et"]
+    assert not m.timing("2026-12-29T14:00Z", "2026-12-29")["before_0900_et"]   # 09:00:00 ET is not before 09:00
+
+
+def test_eta_warns_when_the_replay_cannot_finish_by_0900():
+    m = _mod()
+    e = m.eta("2026-12-29T13:25Z", "2026-12-29", 20, 3)               # started at the 08:25 ET merge: 7 rounds of 10 min + 5
+    assert e["minutes"] == 75 and e["finish_et"] == "2026-12-29 09:40 ET" and not e["on_time"]
+    assert e["latest_start_et"] == "2026-12-29 07:45 ET"
+    assert m.eta("2026-12-28T23:00Z", "2026-12-29", 20, 3)["on_time"]  # the evening before
+    assert m.eta("2026-12-29T13:25Z", "2026-12-29", 0, 3)["on_time"]   # everything cached: 5 minutes
