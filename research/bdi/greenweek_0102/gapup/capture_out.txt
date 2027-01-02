@@ -1,0 +1,36 @@
+== 2-year history bars catalogue, SPY gap-up sessions (top 25 per side, decision 09:50..14:30; all names, no blackout cut available)
+     set      book  sessions  moves  caught  capture  R_captured  avg_R_on_catch  wrong_side  R_wrong  trades_on_those_sessions  R_all_trades
+2y TRAIN      GUF1        60   3000      49   0.0163        16.1           0.329          90   -42.78                      1050         242.9
+2y TRAIN      GUP1        60   3000      85   0.0283        42.1           0.495          81   -77.26                      6492        -405.5
+2y TRAIN GUF1+GUP1        60   3000     134   0.0447        58.2           0.434         171  -120.03                      7542        -162.6
+     set      book  sessions  moves  caught  capture  R_captured  avg_R_on_catch  wrong_side  R_wrong  trades_on_those_sessions  R_all_trades
+2y VALID      GUF1        58   2900      67   0.0231       26.03           0.388          70   -36.63                      1520         -55.9
+2y VALID      GUP1        58   2900      67   0.0231       38.78           0.579          87   -58.00                      6638        -736.6
+2y VALID GUF1+GUP1        58   2900     134   0.0462       64.81           0.484         157   -94.63                      8158        -792.5
+    set      book  sessions  moves  caught  capture  R_captured  avg_R_on_catch  wrong_side  R_wrong  trades_on_those_sessions  R_all_trades
+2y LATE      GUF1        13    650       5   0.0077        2.81           0.562          33   -27.90                       444         -24.9
+2y LATE      GUP1        13    650      21   0.0323       11.04           0.526          19   -20.04                      1446          99.4
+2y LATE GUF1+GUP1        13    650      26   0.0400       13.85           0.533          52   -47.94                      1890          74.5
+
+== Live catalogue (moves.csv), SPY gap-up sessions 2026-11-02..12-01 (9 sessions; candidates = E2 screen trades on the same sessions, LATE split)
+     set      book  sessions  moves  caught  capture  R_captured  avg_R_on_catch  wrong_side  R_wrong  trades_on_those_sessions  R_all_trades
+Live all      GUF1         9    450       2   0.0044       -0.06          -0.030          24   -18.31                       403         -36.2
+Live all      GUP1         9    450       2   0.0044        1.86           0.928          12   -13.92                       866         183.6
+Live all GUF1+GUP1         9    450       4   0.0089        1.80           0.449          36   -32.23                      1269         147.4
+   live book (Live, journals): caught 21/450 = 0.047, R captured +7.57, wrong-side lots 63 (-44.12R)
+                       set      book  sessions  moves  caught  capture  R_captured  avg_R_on_catch  wrong_side  R_wrong  trades_on_those_sessions  R_all_trades
+Live all, decided >= 09:50      GUF1         9    133       2    0.015       -0.06           -0.03           4    -2.14                       403         -36.2
+Live all, decided >= 09:50      GUP1         9    133       0    0.000        0.00             NaN           1    -1.53                       866         183.6
+Live all, decided >= 09:50 GUF1+GUP1         9    133       2    0.015       -0.06           -0.03           5    -3.67                      1269         147.4
+   live book (Live): caught 6/133 = 0.045, R captured +2.13
+          set      book  sessions  moves  caught  capture  R_captured  avg_R_on_catch  wrong_side  R_wrong  trades_on_those_sessions  R_all_trades
+Live tradable      GUF1         9    450       2   0.0044        1.95           0.975          12   -12.66                       403         -36.2
+Live tradable      GUP1         9    450       6   0.0133        5.66           0.943          18   -21.07                       866         183.6
+Live tradable GUF1+GUP1         9    450       8   0.0178        7.61           0.951          30   -33.73                      1269         147.4
+   live book (Live, journals): caught 44/450 = 0.098, R captured +8.24, wrong-side lots 134 (-103.37R)
+                            set      book  sessions  moves  caught  capture  R_captured  avg_R_on_catch  wrong_side  R_wrong  trades_on_those_sessions  R_all_trades
+Live tradable, decided >= 09:50      GUF1         9    132       2   0.0152        1.95           0.975           2    -2.04                       403         -36.2
+Live tradable, decided >= 09:50      GUP1         9    132       1   0.0076        0.93           0.932           2    -2.61                       866         183.6
+Live tradable, decided >= 09:50 GUF1+GUP1         9    132       3   0.0227        2.88           0.961           4    -4.65                      1269         147.4
+   live book (Live): caught 15/132 = 0.114, R captured -1.13
+Educational only - not financial advice.
