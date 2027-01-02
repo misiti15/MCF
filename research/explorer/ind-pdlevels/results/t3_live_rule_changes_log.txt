@@ -1,0 +1,44 @@
+309 ledger entries effective 2026-10-06 .. 2026-12-31
+kind
+trading              64
+move                 63
+                     40
+process              35
+setup                21
+risk                 19
+report / research    15
+reporting            11
+research             10
+ops                   9
+housekeeping          5
+policy                5
+filter                4
+runtime               3
+rotation              2
+risk / engine         1
+sizing                1
+decision              1
+by month: {'2026-10': 133, '2026-11': 126, '2026-12': 50}
+prior-day-level / round-number related: 16 | ARENA 12-02: 5
+      effective                               ledger_id     kind                                                                                                                                                   what
+8    2026-10-09          2026-10-09-owner-testing-batch                                             Owner-directed (mid-session): Testing account gets 15 setups at a lowered bar (ST1-ST8, RW1-RW7); primary untouched
+30   2026-10-12     2026-10-12-testing1-liquidity-sweep  trading  Testing 1: 2 liquidity-sweep long setups from the owner's Reddit post (LIQ-orl-sweep-open15-s25-long, LIQ-pdl-sweep-open15-vwap-long); LabStrategy...
+47   2026-10-16            2026-10-16-t2-cwt14-scaleout                                                                                  Testing 2: CWT14 orl / orl-lowvol / pdl bank half at +0.25R, rest to breakeven
+82   2026-10-20  2026-10-21-promote-l3fromopen-cwt14pdl                                  Owner promotions (move): L3-gap-slope-fromopen-FD Testing 1 -> Primary; CWT14-failbrk-pdl-p10-lowvol-long Testing 2 -> Primary
+81   2026-10-21     2026-10-21-graveyard-move-cwt14-orl  trading                                               Move the four CWT14-failbrk-orl longs (p05, p05-lowvol, p10, p10-lowvol) from Testing 2 to the Graveyard
+69   2026-10-21              2026-10-21-graveyard-moves  trading  Move 12 setups to the Graveyard account: LIQ-orl-sweep-open15-s25-long, RW2-exhaustion-noon-adv150-short-FD, heat_fade_long (from Testing 2); RW6-...
+88   2026-10-22          2026-10-22-graveyard-cwt14-pdh           Owner N6 (partial): CWT14-failbrk-pdh-p05-lowvol-short (Testing 1) and CWT14-failbrk-pdh-p10-lowvol-short (Testing 2) -> Graveyard; CWT14-failbrk-...
+92   2026-10-23      2026-10-22-graveyard-cwt14-pdh-p10  trading                                                                                    Owner P0: CWT14-failbrk-pdh-p10-short Testing 1 -> Graveyard (move)
+117  2026-10-28  2026-10-27-rotate-cwt14-pdl-p10-lowvol  trading       Owner rotation 2026-10-27: CWT14-failbrk-pdl-p10-lowvol-long (Failed Prior-Day-Low Break Long (0.1 ATR, low volume)) Primary -> Testing 2 (move)
+130  2026-10-30      2026-10-30-graveyard-cwt14-pdl-p05    setup  Owner D1/D2: CWT14-failbrk-pdl-p05-long (Testing 1) and CWT14-failbrk-pdl-p05-lowvol-long (Testing 2) -> Graveyard (move); D3 no: CWT14-failbrk-pd...
+133  2026-11-02           2026-10-30-pdl1a-r2a-testing2    setup  Owner exception PDL-1a: regime-day R2A (Failed Prior-Day-Low Break, SPY-range regime) into Testing 2 as two legs CWT14-failbrk-pdl-p05-R2A-long / ...
+136  2026-11-03          2026-11-02-so1a-r2a-cap-exempt    setup                                                       Owner SO-1A: the PDL-1a R2A legs (Testing 2) scale out outside the account's 2/day scale-out cap
+168  2026-11-17         2026-11-16-wb-cwt14-orl-p10-wb5     move  Workbench copy CWT14-failbrk-orl-p10-long-WB5 added to Testing D at normal priority (last in setup_order; Mechanic rerun pass; replaces the unappl...
+186  2026-11-17  2026-11-16-wb-cwt14-pdl-p10-lowvol-wb3     move      Workbench copy CWT14-failbrk-pdl-p10-lowvol-long-WB3 added to Testing F, at the top of setup_order (Mechanic pass; owner yes to all 15 WB copies)
+264  2026-12-02                    2026-12-02-arena-map     move  ARENA-MAP: 26 setups change testing account to split conflicts (copies, family long/short, corr >= 0.75, shared symbol-days >= 25%) and even out t...
+263  2026-12-02  2026-12-02-arena-retire-primary-ondeck  process  ARENA: Primary becomes Testing H and On Deck becomes Testing G (display names only; same Alpaca accounts, keys, coid prefixes, data branches, work...
+262  2026-12-02                2026-12-02-arena-shock-v     risk  HS-SCALE shock-only: SHOCK-V on in every non-Graveyard account - no new entries for the session (alert, never a flatten) after the account's close...
+265  2026-12-02         2026-12-02-arena-top30-priority     risk  TOP30: the top-30 setups on the leaderboard's new primary ranking C20 (first 20 lots per setup-day, R / (lots + 20)) are first in line in every te...
+261  2026-12-02               2026-12-02-arena-u2-rules     risk  ARENA-U2: one rulebook based on Primary's live-money rules in every non-Graveyard account - 1R = 0.125% of equity (uniform size, TSZ1), 400 slots ...
+290  2026-12-17                   2026-12-17-st1-revive     move  ST1-REVIVE: owner moves ST1-ordn-long-pm-t05s1-FD from the Graveyard to Testing G (key testing), from session 2026-12-17; label 'debatable, rules-...
+295  2026-12-21                       2026-12-21-rot-b7     move  Testing-arena rotation block 7 (ROT3 re-score, from session 2026-12-21): re-score on data to 12-18 (after the Friday review FRIDAY-1218); 6 arena ...
