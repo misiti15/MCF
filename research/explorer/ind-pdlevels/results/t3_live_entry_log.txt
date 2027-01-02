@@ -1,0 +1,65 @@
+closed Live trades 49389 | outside 2026-10-06..2026-12-31: 0 | kept 49389 (16463 Graveyard), sessions 61, no signal time 0
+pool                                                                 Live  Live Graveyard
+trades                                                          32926.000       16463.000
+sessions                                                           61.000          50.000
+symbols                                                          2201.000        1862.000
+symbol_days                                                     18414.000       11659.000
+trades_on_the_200_names                                          8605.000        3731.000
+dropped: no daily bars for the symbol                               2.000           0.000
+dropped: symbol-day changed by a later split (dropped, PREREG)    125.000          70.000
+no_dist_pdh_atr                                                   127.000          70.000
+no_dist_pdl_atr                                                   127.000          70.000
+no_pd_pos                                                         127.000          70.000
+no_dist_round_atr                                                 127.000          70.000
+no_pd_zone                                                        127.000          70.000
+reading_bar_had_no_trade                                           25.000           3.000
+distinct_symbol_date_bar                                        27116.000       14119.000
+long_share                                                          0.486           0.613
+beyond_the_level_ahead                                              0.268           0.191
+outside_yesterdays_range                                            0.523           0.473
+                  count    mean     std      min      1%     25%     50%     75%      99%       max
+dist_pdh_atr    49192.0  0.6132  0.8743  -9.9675 -1.3829  0.0966  0.5620  1.0426   3.0405   11.2411
+dist_pdl_atr    49192.0  0.2555  0.8607 -10.0824 -1.8763 -0.1601  0.1839  0.7062   2.4662   10.6210
+pd_pos          49192.0  0.2758  1.0278  -5.0000 -2.7901 -0.2077  0.2371  0.8767   2.8808    6.0000
+dist_round_atr  49192.0  0.1653  0.1754   0.0000  0.0018  0.0508  0.1125  0.2166   0.8457    2.0521
+pd_zone         49192.0 -0.3578  1.5463  -2.0000 -2.0000 -2.0000 -1.0000  1.0000   2.0000    2.0000
+atr_d           49192.0  6.0584  8.1864   0.1611  0.3605  1.5565  3.1211  7.5400  39.7731  106.6896
+side-turned readings (room ahead = long: dist_pdh_atr, short: dist_pdl_atr; pos_side = side x (pd_pos - 0.5)):
+            count    mean     std      min      1%     25%     50%     75%     99%     max
+room      49192.0  0.4808  0.8939 -10.0824 -1.8019  0.0099  0.4923  0.9501  2.7610  10.621
+pos_side  49192.0 -0.0500  1.0508  -5.5000 -2.7384 -0.5398 -0.1549  0.4872  3.0223   5.500
+zone turned to the trade's side (+2 beyond the level ahead, +1 near half, -1 far half, -2 beyond the level behind), share of trades: {-2.0: 0.2627, -1.0: 0.2999, 1.0: 0.1938, 2.0: 0.2436}
+seconds from the 5-min bar's end to the signal: {'count': 49389.0, 'mean': 84.0, 'std': 47.0, 'min': 0.0, '50%': 74.0, '90%': 146.0, '99%': 236.0, 'max': 300.0}
+minute M: {'count': 49389.0, 'mean': 131.0, 'std': 88.0, 'min': 19.0, '1%': 19.0, '50%': 104.0, '99%': 326.0, 'max': 359.0}
+correlation of the readings (unsigned):
+                dist_pdh_atr  dist_pdl_atr  pd_pos  dist_round_atr  pd_zone
+dist_pdh_atr           1.000        -0.900  -0.878          -0.031   -0.758
+dist_pdl_atr          -0.900         1.000   0.914           0.049    0.780
+pd_pos                -0.878         0.914   1.000           0.047    0.813
+dist_round_atr        -0.031         0.049   0.047           1.000    0.047
+pd_zone               -0.758         0.780   0.813           0.047    1.000
+correlation room ahead vs pos_side: -0.894
+input check prior-day HIGH, daily bar minus the prior session's RTH 1-min bars, in daily ATRs (5091 symbol-days on the 200 names): median |diff| 0.00000, 90% 0.0000, 99% 0.0021, max 0.236, share above 0.02 ATR 0.0033, share above 0.10 ATR 0.0004, daily wider 0.0035
+input check prior-day LOW, daily bar minus the prior session's RTH 1-min bars, in daily ATRs (5091 symbol-days on the 200 names): median |diff| 0.00000, 90% 0.0000, 99% 0.0000, max 1.805, share above 0.02 ATR 0.0029, share above 0.10 ATR 0.0010, daily wider 0.0043
+BLIND fidelity check (inputs only): does the reading rebuilt here satisfy the setup's own prior-day condition at the entry bar? USES / PD_DIST setups, all accounts
+  GEN-261019-05-RSIslopelem9-PDLdistle0p14-EMAdifflem0p46-OPEN-SPYltm0p5 dist_pdl_atr <= 0.14: trades 200, condition true 1.000, true or within 0.05 ATR 1.000, median -0.331
+  GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long  dist_pdl_atr <= -0.045: trades 484, condition true 1.000, true or within 0.05 ATR 1.000, median -0.304
+  GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short           dist_pdh_atr <= -0.65: trades 107, condition true 1.000, true or within 0.05 ATR 1.000, median -0.826
+  GEN-261021-04-NewHOD-PDHdistlem0p65-LAM-QQQltm0p6-hold-short-WB2       dist_pdh_atr <= -0.65: trades 2, condition true 1.000, true or within 0.05 ATR 1.000, median -0.865
+  GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-h dist_pdl_atr <= 0.14: trades 49, condition true 1.000, true or within 0.05 ATR 1.000, median -0.053
+  GEN-261022-10-EMAdChgge0p15-ORLdistge0p41-PDLdistle0p14-PM-BRoplt0p5-h dist_pdl_atr <= 0.14: trades 1, condition true 1.000, true or within 0.05 ATR 1.000, median -0.212
+  GEN-261023-04-EMAdChglem0p028-PDHdistle0p074-EMAdifflem0p46-PM-QQQltm0 dist_pdh_atr <= 0.074: trades 115, condition true 1.000, true or within 0.05 ATR 1.000, median -0.101
+  GEN-261125-02-UpWickge0p71-Slope6ge0p03-PDLdistlem0p59-MID-BRvwlt0p5-t dist_pdl_atr <= -0.59: trades 5, condition true 1.000, true or within 0.05 ATR 1.000, median -0.698
+  GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3- dist_pdl_atr <= 0.14: trades 223, condition true 1.000, true or within 0.05 ATR 1.000, median -0.239
+  GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5 dist_pdl_atr <= -0.043: trades 199, condition true 1.000, true or within 0.05 ATR 1.000, median -0.403
+  GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5 dist_pdl_atr <= -0.043: trades 9, condition true 1.000, true or within 0.05 ATR 1.000, median -0.422
+  GEN-261125-06-MACDhge0p12-BearDiv-PDHdistlem0p39-LATE-BRvwgt0p7-t1s1-s dist_pdh_atr <= -0.39: trades 8, condition true 1.000, true or within 0.05 ATR 1.000, median -0.639
+  GEN-261204-01-UpWickge0p44-PDHdistlem0p11-ORLdistlem0p065-LAM-BRoplt0p dist_pdh_atr <= -0.11: trades 15, condition true 1.000, true or within 0.05 ATR 1.000, median -0.337
+  GEN-261220-05-Ret5mge0p32-PDLdistlem0p59-MID-BRopgt0p65-hold-long      dist_pdl_atr <= -0.59: trades 2, condition true 1.000, true or within 0.05 ATR 1.000, median -0.745
+  GEN-261221-02-RSI5le25-PDLdistlem0p59-OPEN-BRopgt0p65-hold-long        dist_pdl_atr <= -0.59: trades 4, condition true 1.000, true or within 0.05 ATR 1.000, median -0.688
+  NM-PM-gapdn-above-pdh-rvol-short                                       dist_pdh_atr <= -0.1494: trades 30, condition true 1.000, true or within 0.05 ATR 1.000, median -0.228
+all PD_DIST conditions: 1453 of 1453 trade-conditions true = 1.0000
+CWT14-failbrk-pdl* (close back inside the level at the signal bar -> dist_pdl_atr > 0): trades 4510, share > 0 0.9936, median +0.033, 5% +0.003, 95% +0.138
+CWT14-failbrk-pdh* (close back inside the level at the signal bar -> dist_pdh_atr > 0): trades 1550, share > 0 0.9929, median +0.040, 5% +0.005, 95% +0.154
+ST1 (pd_inside): trades 123 share inside yesterday's range 1.0
+ST5 (close crosses above PDH): trades 57 share above PDH 1.0
