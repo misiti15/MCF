@@ -54,7 +54,9 @@ HUNCH_MAX_DISPATCHES = 4
 WATCHDOG_WINDOW = (time(9, 35), time(16, 6))
 WATCHDOG_EVERY_MIN = 10
 WATCHDOG_MIN_GAP_MIN = 8
-WATCHDOG_MAX_DISPATCHES = 45
+# WK-02 (2027-01-02): 45 -> 60. With a loop waking about every minute the 8-min gap gives a start every 8-9 min, i.e.
+# 46-49 starts over 09:35-16:06, so the cap of 45 ended cover at 15:06-15:54 ET on 16 of 22 December sessions.
+WATCHDOG_MAX_DISPATCHES = 60
 EOD_WINDOW = (time(15, 55), time(20, 0))   # after the flatten (config session.flatten_by) until well past the EOD backups
 EOD_SINCE = time(15, 50)            # an EOD run created from here on covers today's close
 EOD_MAX_DISPATCHES = 3
