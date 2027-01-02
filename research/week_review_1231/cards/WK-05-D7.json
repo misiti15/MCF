@@ -1,0 +1,94 @@
+{
+ "id": "WK-05-D7",
+ "title": "Research queues grow about 5x faster than they are finished: change the add-rows rule?",
+ "question": "Every finished Explorer run must add at least 3 new topics and every Kestrel run at least 2 new rows (your 12-23 'this file must never run dry' and the 12-26 Kestrel rule). Result so far: 286 rows created, 52 finished, 207 open, and only 34 of the open rows are ones that could both show +0.20R after costs and bring direction or new information. Should new rows be limited to that kind, paused, or left as they are? Your pick can carry a comment or condition (for example a cap, or a different run cadence).",
+ "recommendation": "Pick 'both tags': a finished run adds at most 1 new row and only if it meets both criteria, so the queue cannot run dry (about 40 days of rows are open) but stops filling with audits.",
+ "options": [
+  {
+   "code": "D7 both-tags",
+   "label": "New rows only if they meet both criteria, at most 1 per finished run (rows stay available; audits stop piling up)"
+  },
+  {
+   "code": "D7 pause",
+   "label": "No new rows at all until open rows fall under 100 (then back to today's rule)"
+  },
+  {
+   "code": "D7 tag-only",
+   "label": "Keep 'at least 3 / at least 2 new rows', but every new row must carry the two tags so the pickers can choose tagged rows first"
+  },
+  {
+   "code": "D7 keep",
+   "label": "Keep today's rule unchanged"
+  }
+ ],
+ "comment_allowed": true,
+ "chart": {
+  "type": "bar",
+  "title": "Explorer + Indicator + Kestrel queues at 2027-01-02 07:15 ET (row counts from the three queue files)",
+  "x_label": "",
+  "y_label": "rows",
+  "labels": [
+   "Rows created",
+   "Finished",
+   "Open now",
+   "Open: both criteria",
+   "Open: direction / new info only",
+   "Open: neither",
+   "Claimed, no notes (before)",
+   "Claimed, no notes (after)"
+  ],
+  "series": [
+   {
+    "name": "rows",
+    "data": [
+     286,
+     52,
+     207,
+     34,
+     42,
+     131,
+     42,
+     13
+    ]
+   }
+  ]
+ },
+ "before_after": {
+  "claimed_without_notes": {
+   "review_12_31": 20,
+   "before_wk05_01_02": 42,
+   "after_wk05": 13,
+   "after_older_than_24h": 0,
+   "how": "2 scored (KH-08, KQ-10), 28 reopened as 'open — resume' (14 indicator, 5 Kestrel, 9 Explorer), 12 left claimed (under 24 h old), 1 new claim since (KM-06)"
+  },
+  "open_rows": {
+   "review_12_31": 159,
+   "before_wk05_01_02": 180,
+   "after_wk05": 207,
+   "note": "after = 179 already open + 28 reopened stale claims; nothing was deleted"
+  },
+  "open_rows_by_tag": {
+   "both": 34,
+   "direction_or_new_information_only": 42,
+   "neither": 131
+  },
+  "rows_created_vs_finished": {
+   "created": 286,
+   "finished": 52,
+   "dup_skipped_blocked": 14,
+   "approx_days_running": 10,
+   "approx_finished_per_day": 5,
+   "approx_days_of_open_rows": 40
+  }
+ },
+ "evidence_files": [
+  "research/week_review_1231/wk05/NOTES.md",
+  "research/week_review_1231/wk05/QUEUE_TAGS.csv",
+  "research/week_review_1231/REVIEW.md",
+  "research/explorer/TOPICS.md",
+  "research/explorer/INDICATORS.md",
+  "research/kestrel/REGISTRY.md",
+  "research/kestrel/KESTREL.md"
+ ],
+ "conflict_note": "This may conflict with two earlier statements of yours: 2026-12-23 (research/explorer/TOPICS.md) 'Add at least 3 NEW topics ... This file must never run dry' and 'it is your responsibility to come up with new things to look into', and the 2026-12-26 Kestrel rule (research/kestrel/KESTREL.md step 8) 'add at least 2 new open rows'. Nothing is changed until you pick; 'D7 keep' leaves both as they are. The tags are a judgment read of each row's text, not a score. Educational only — not financial advice."
+}
