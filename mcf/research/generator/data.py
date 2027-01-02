@@ -114,8 +114,9 @@ def _blackout(sym: np.ndarray, date: np.ndarray) -> np.ndarray:
     return flags[uk.get_indexer(key)]
 
 
-def build_month(month: str, names=PANEL_NAMES) -> dict:
-    """Compact arrays for one open month (see module doc)."""
+def build_month(month: str, names=PANEL_NAMES, tradability: bool = False) -> dict:
+    """Compact arrays for one open month (see module doc). tradability (WK-06, default off): also keep the bar close
+    (t_px) and the screen's 1R = 0.25 x daily ATR in bp of price (t_rvbps) for the TRAD1 mask (tradability.py)."""
     if month in AD.LOCKED_MONTHS:
         raise PermissionError("locked block")
     lib = AD._lib()
@@ -171,11 +172,19 @@ def build_month(month: str, names=PANEL_NAMES) -> dict:
         res[k] = ind[k].to_numpy(np.float32)[uni].astype(np.float16)
     for k in CONTEXT:
         res[k] = df[k].to_numpy(np.float32)[uni].astype(np.float16)
+    if tradability:      # WK-06 report-only mask inputs; float32 (float16 is too coarse for the cost filter)
+        res["t_px"] = c[uni].astype(np.float32)
+        with np.errstate(all="ignore"):
+            res["t_rvbps"] = (Rv / c * 1e4)[uni].astype(np.float32)
     return res
 
 
 def _job(m):
     return m, build_month(m)
+
+
+def _job_trad(m):
+    return m, build_month(m, tradability=True)
 
 
 class Panel:
@@ -229,7 +238,7 @@ class Panel:
         return np.where(u[j] == self.slot[idx], mu[j], np.nan)
 
 
-def load(workers: int = 3, months=None, log=print) -> Panel:
+def load(workers: int = 3, months=None, log=print, tradability: bool = False) -> Panel:
     ms = list(months or AD.months("all"))
     assert not set(ms) & set(AD.LOCKED_MONTHS)
     parts = {}
@@ -237,11 +246,11 @@ def load(workers: int = 3, months=None, log=print) -> Panel:
         from multiprocessing import get_context
 
         with get_context("spawn").Pool(workers) as pool:
-            for m, x in pool.imap_unordered(_job, ms):
+            for m, x in pool.imap_unordered(_job_trad if tradability else _job, ms):
                 parts[m] = x
                 log(f"generator: {m} {len(x['tod'])} rows")
     else:
         for m in ms:
-            parts[m] = build_month(m)
+            parts[m] = build_month(m, tradability=tradability)
             log(f"generator: {m} {len(parts[m]['tod'])} rows")
     return Panel([parts[m] for m in ms], ms)

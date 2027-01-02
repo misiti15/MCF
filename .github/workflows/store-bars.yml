@@ -10,6 +10,11 @@
 # months at once): dispatch the first month with chain_to=<last month> and each run dispatches the next when it is done.
 # The nightly run (no inputs) stores every session of the last 7 days not yet on a release, so a nightly run that a
 # chained dispatch replaced is caught up the next night.
+# Evening chain (WK-04, 2027-01-02): GitHub delivered the 16:40 ET cron line 4-10 h late, so the closing trade run
+# (trade.yml eod-start, mcf/execution/handover.py run_evening) also dispatches this workflow with not_before = 16:40
+# ET; the run waits until then (never builds a pack before the session's bars are complete), stores the session
+# and then starts tags1.yml. The cron line stays as the backup: a second run finds the session on the release and
+# skips it, and does not start tags1 again once the day's tags file is saved.
 # Uses its own concurrency group (one job slot) so a research dispatch can never replace the nightly pending run.
 # Educational only - not financial advice.
 name: store-bars
@@ -28,10 +33,13 @@ on:
       chain_to:
         description: "2-year chunks: after this month, dispatch the next month until this one (YYYY-MM); empty = no chain"
         default: ""
+      not_before:
+        description: "evening chain (trade.yml eod-start, WK-04): wait until this ET time HH:MM (at most 60 min); empty = no wait"
+        default: ""
 
 permissions:
   contents: write     # release assets + docs/live/storage.json
-  actions: write      # chain the next month (gh workflow run)
+  actions: write      # chain the next month, start tags1 (gh workflow run)
 
 concurrency:
   group: mcf-store-bars
@@ -50,6 +58,12 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -q -e . requests
+      - name: Wait until after the close (evening chain, WK-04)
+        # The closing trade run dispatches this workflow at ~15:58 ET with not_before; nothing is read before that time.
+        if: inputs.not_before != ''
+        env:
+          NOT_BEFORE: ${{ inputs.not_before }}
+        run: python -m mcf.execution.handover wait --until "$NOT_BEFORE"
       - name: Live universe history (mcf-data, blobs on demand)
         run: git fetch -q --filter=blob:none origin "+refs/heads/mcf-data:refs/remotes/origin/mcf-data"
       - name: Sessions
@@ -74,6 +88,10 @@ jobs:
           for d in $(python -c "import sys; from mcf.replay import store, packs; lo, hi = packs.month_bounds(sys.argv[1], sys.argv[2]); [print(x) for x in store.sessions(lo, hi) if not store.LOCK_A <= x <= store.LOCK_B]" \
                      "${{ steps.days.outputs.start }}" "${{ steps.days.outputs.end }}"); do
             if grep -qx "$d" on_release.txt; then echo "$d already on the release"; continue; fi
+            # WK-04: packs are never overwritten, so today's session is never built before its bars are complete
+            # (12-02 / 12-15 packs are partial for good). A run before 16:10 ET leaves today to the next run.
+            if [ "$d" = "$(TZ=America/New_York date +%F)" ] && [ "$(TZ=America/New_York date +%H%M)" -lt 1610 ]; then
+              echo "$d: session not complete yet - stored by the next run"; continue; fi
             python -m mcf.replay.packs build --start "$d" --end "$d" --out packs_out || { echo "::warning::$d build failed"; continue; }
             [ -f "packs_out/1min-$d.parquet" ] || continue
             tag=$(python -c "import sys; from mcf.replay import store; print(store.release_tag(sys.argv[1]))" "$d")
@@ -100,6 +118,16 @@ jobs:
             git reset -q --hard HEAD~1; sleep 10
           done
           python -c "import json; d=json.load(open('docs/live/storage.json')); [print(k, d[k]) for k in ('sessions_stored','symbols_per_session','mb_per_session','total_gb','largest_asset_mb')]"
+      - name: Start tags1 (evening chain, WK-04)
+        # the nightly form only (no start input: chain dispatch or cron). tags1 is report only and skips every session
+        # already tagged; its own cron line stays as the backup. Not started when today's tags file is already saved.
+        if: (success() || failure()) && inputs.start == ''
+        run: |
+          d=$(TZ=America/New_York date +%F)
+          if gh api "repos/${{ github.repository }}/contents/research/tags1/tags/$d.csv.gz?ref=${{ github.ref_name }}" --silent 2> /dev/null; then
+            echo "tags for $d already saved: tags1 not started"
+          elif gh workflow run tags1.yml --ref "${{ github.ref_name }}"; then echo "dispatched tags1.yml"
+          else echo "::warning::tags1.yml not dispatched - its cron line is the backup"; fi
       - name: Chain the next month (2-year chunks)
         if: (success() || failure()) && inputs.chain_to != ''     # a cancelled run does not chain
         run: |

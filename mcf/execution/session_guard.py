@@ -8,7 +8,13 @@ Rule: on a market day between 08:40 and 15:30 ET, every account with keys must h
 in progress. If one does not (no run today, a crashed job, the 6-hour job limit hit and no standby run behind it), it
 dispatches trade.yml. A second run is harmless: each account's job waits in its concurrency group behind a live one and
 the live runner resumes from the state branch. At most MAX_DISPATCHES guard dispatches a day, so a job that dies at once
-cannot loop. GitHub API (GITHUB_TOKEN) and the Alpaca calendar (GET only). Educational only - not financial advice."""
+cannot loop. GitHub API (GITHUB_TOKEN) and the Alpaca calendar (GET only).
+
+WK-08 (2027-01-02): the decision reads EVERY trade.yml run created today, so a finished morning run followed by a live
+relay (hand-over) run is "covered". An outside catch-up check must take this module's decision
+(`python -m mcf.execution.session_guard --mode dry` prints it, dispatching nothing), never the state of one run: on
+2026-12-29 a check that read only the morning run dispatched a duplicate at 14:33 ET (cancelled; no effect).
+Educational only - not financial advice."""
 
 from __future__ import annotations
 

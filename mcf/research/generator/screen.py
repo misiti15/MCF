@@ -30,6 +30,7 @@ import numba
 import numpy as np
 import pandas as pd
 
+from . import tradability as T
 from .expect import recent_stats
 from .spec import CONTEXT, IND, QUANT_HI, QUANT_LO, WINDOWS, Spec, family_sig, random_spec, valid
 
@@ -221,12 +222,23 @@ def _dstats(r, day):
             "win": round(float((r > 0).mean()), 3), "days": int(len(u))}
 
 
-def evaluate(P, spec: Spec, keep_keys: bool = False) -> dict:
+def _trades(P, spec: Spec, trad: bool = False):
+    """(rows, R, all first-signal rows, mask info). trad=False: the screen's trades, unchanged. trad=True (WK-06, report
+    only): the TRAD1 tradability mask drops the first signals Live would refuse and R is on the LR8 basis."""
     out = f"{spec.side}_{spec.geom}"
     idx = spec_first_idx(P, spec)
     r = P.a["r_" + out][idx].astype(np.float64)
     ok = np.isfinite(r)
     idx, r = idx[ok], r[ok]
+    if not trad:
+        return idx, r, idx, None
+    kept, r8, info = T.apply(P, spec.side, spec.geom, idx, r)
+    return kept, r8, idx, info
+
+
+def evaluate(P, spec: Spec, keep_keys: bool = False, trad: bool = False) -> dict:
+    out = f"{spec.side}_{spec.geom}"
+    idx, r, raw, tinfo = _trades(P, spec, trad)
     day = P.day[idx]
     sp = P.split[idx]
     res = {"key": spec.key()}
@@ -237,7 +249,7 @@ def evaluate(P, spec: Spec, keep_keys: bool = False) -> dict:
     for k, lab in ((2, "exp_up"), (0, "exp_down"), (1, "exp_flat")):
         res[lab] = round(float(r[reg == k].mean()), 4) if (reg == k).sum() >= 10 else None
     c = P.control(out, idx)
-    x = r - c
+    x = (P.a["r_" + out][idx].astype(np.float64) if trad else r) - c    # excess stays on the engine-cost basis
     for k, lab in ((0, "excess_train"), (1, "excess_valid")):
         sel = (sp == k) & np.isfinite(x)
         res[lab] = round(float(x[sel].mean()), 4) if sel.sum() else None
@@ -257,24 +269,22 @@ def evaluate(P, spec: Spec, keep_keys: bool = False) -> dict:
                  - 1.0 * (res["per_day"] < MIN_PER_DAY))
     res["tier1"] = tier1
     res["score"] = None if score is None else round(float(score), 3)
+    if trad:
+        res["trad"] = tinfo
     if keep_keys:
-        res["_keys"] = np.unique(P.sd[idx])
+        res["_keys"] = np.unique(P.sd[raw])     # overlap rule: always on the unmasked signal symbol-days
     return res
 
 
-def robust_stats(P, spec: Spec) -> dict:
+def robust_stats(P, spec: Spec, trad: bool = False) -> dict:
     """HK-0102 (GW6 P2): REPORT ONLY - never used by rank() / pick(). Per pick, on the same 2-year-screen trades as
     evaluate() (first qualifying bar per symbol-day, costs in, whole open history: train + valid): best-day share of total
     R, avg R w/o best day, avg R w/o top 2 days and the day-clustered t (mcf/analytics/robust.py: t of the per-session
     mean R). Source label: 2-year screen (not a tested edge)."""
     from ...analytics import robust as RB
 
-    out = f"{spec.side}_{spec.geom}"
-    idx = spec_first_idx(P, spec)
-    r = P.a["r_" + out][idx].astype(np.float64)
-    ok = np.isfinite(r)
-    idx, r = idx[ok], r[ok]
-    res = {"source": "2-year screen", "n": int(len(r)), "days": 0, "best_day_share": None, "avg_r_wo_best_day": None,
+    idx, r, _, _ = _trades(P, spec, trad)
+    res = {"source": "2-year screen" + (" (TRAD1 mask, LR8 basis)" if trad else ""), "n": int(len(r)), "days": 0, "best_day_share": None, "avg_r_wo_best_day": None,
            "avg_r_wo_top2_days": None, "day_t": None}
     if not len(r):
         return res
@@ -295,6 +305,10 @@ def robust_stats(P, spec: Spec) -> dict:
 def _worker(args):
     specs = args
     return [evaluate(_P, s) for s in specs]
+
+
+def _worker_trad(args):
+    return [evaluate(_P, s, trad=True) for s in args]
 
 
 def generate(qtab: dict, n: int, seed: int, seen_keys: set, avoid_fams: set, log=print) -> tuple[list[Spec], dict]:
@@ -325,7 +339,7 @@ def generate(qtab: dict, n: int, seed: int, seen_keys: set, avoid_fams: set, log
     return out, rej
 
 
-def screen(P, specs: list[Spec], workers: int = 4, log=print) -> list[dict]:
+def screen(P, specs: list[Spec], workers: int = 4, log=print, trad: bool = False) -> list[dict]:
     global _P
     _P = P
     for o in {f"{s.side}_{s.geom}" for s in specs}:      # build the random baselines once, before forking
@@ -341,13 +355,13 @@ def screen(P, specs: list[Spec], workers: int = 4, log=print) -> list[dict]:
         from multiprocessing import get_context
 
         with get_context("fork").Pool(workers) as pool:
-            for i, r in enumerate(pool.imap(_worker, chunks)):
+            for i, r in enumerate(pool.imap(_worker_trad if trad else _worker, chunks)):
                 res += r
                 if i % 10 == 0:
                     log(f"screen: {len(res)}/{len(specs)} specs ({time.time() - t0:.0f}s)")
     else:
         for c in chunks:
-            res += _worker(c)
+            res += (_worker_trad if trad else _worker)(c)
     return res
 
 
@@ -446,7 +460,7 @@ def rank(results: list[dict]) -> list[dict]:
 
 
 def pick(P, specs_by_key: dict, ranked: list[dict], n: int, existing: dict, prior_gen: dict, months_mask=None,
-         log=print, min_long: int = 0) -> list[dict]:
+         log=print, min_long: int = 0, trad: bool = False) -> list[dict]:
     """Greedy best-first with the overlap rule. existing keys are on sample months only: compare there.
     min_long (owner 2026-10-27: '10 total setups daily, 5 or more being LONGs'): the best long specs are taken first
     until min_long longs are picked, then the rest of the n fill best-first from everything (same tier, ranking and
@@ -454,20 +468,20 @@ def pick(P, specs_by_key: dict, ranked: list[dict], n: int, existing: dict, prio
     picks = []
     if min_long:
         longs = [r for r in ranked if specs_by_key[r["key"]].side == "long"]
-        _pick_pass(P, specs_by_key, longs, min(min_long, n), existing, prior_gen, months_mask, picks)
+        _pick_pass(P, specs_by_key, longs, min(min_long, n), existing, prior_gen, months_mask, picks, trad)
         if len(picks) < min(min_long, n):
             log(f"only {len(picks)} long picks qualified (wanted {min_long})")
     done = {p["name_tmp"] for p in picks}
     return _pick_pass(P, specs_by_key, [r for r in ranked if r["key"] not in done], n, existing, prior_gen,
-                      months_mask, picks)
+                      months_mask, picks, trad)
 
 
-def _pick_pass(P, specs_by_key, ranked, n, existing, prior_gen, months_mask, picks):
+def _pick_pass(P, specs_by_key, ranked, n, existing, prior_gen, months_mask, picks, trad=False):
     for r in ranked:
         if len(picks) >= n:
             break
         s = specs_by_key[r["key"]]
-        full = evaluate(P, s, keep_keys=True)
+        full = evaluate(P, s, keep_keys=True, trad=True) if trad else evaluate(P, s, keep_keys=True)
         keys = full.pop("_keys")
         sub = keys[months_mask[keys]] if months_mask is not None else keys
         worst, with_ = 0.0, None
