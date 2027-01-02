@@ -1,0 +1,57 @@
+{
+ "id": "WK-06C",
+ "title": "PROT-17: does a fresh generator pick with an ORB-fail trigger count as the failed family coming back?",
+ "question": "PROT-17 says the failed families (incl. 'Generator ORB-fail') return only through a mechanism change. 5 of the 22 picks seated 12-28..12-30 are ORB-fail-up longs with new side conditions. Do fresh ORB-fail picks count as that family returning? A pick can carry a comment or condition.",
+ "recommendation": "Treat them as tagged new setups for now ('PROT-17 family' on every pick line) and decide when the 5 seated ones reach 15 active days and 30 trades, because the Live record since 11-20 is no evidence either way.",
+ "options": [
+  {
+   "code": "WK-06C tag",
+   "label": "Keep picking, always tagged 'PROT-17 family'; ask me again when the 5 seated ones reach 15 active days / 30 trades"
+  },
+  {
+   "code": "WK-06C counts",
+   "label": "Yes, it counts: no NEW ORB-fail picks until a mechanism change (the 5 seated ones keep playing)"
+  },
+  {
+   "code": "WK-06C new",
+   "label": "No, fresh specs are new setups: keep picking, no further ask"
+  }
+ ],
+ "comment_allowed": true,
+ "chart": {
+  "type": "bar",
+  "title": "Generator ORB-fail family, Live after 11-20 (1,905 lots, LR8 costs in): avg R per lot",
+  "x_label": "",
+  "y_label": "avg R",
+  "labels": [
+   "avg R",
+   "avg R w/o best day"
+  ],
+  "series": [
+   {
+    "name": "Live, 1,905 lots (day t +0.02)",
+    "data": [
+     0.038,
+     -0.014
+    ]
+   }
+  ]
+ },
+ "numbers": [
+  "Live after 11-20, Generator ORB-fail family: 1,905 lots, +0.038 avg R, -0.014 w/o best day, day t +0.02 (positive only because of its best day: the average without it is negative, so best-day share is above 100%; avg R w/o top 2 days was not in the review table) — no evidence either way",
+  "5 of the 22 picks seated 12-28..12-30 are ORB-fail-up longs: GEN-261227-02 (E), GEN-261228-04 (A), GEN-261229-06 (G), GEN-261229-11 (E), GEN-261229-12 (A)",
+  "Their pre-live Session replay (weight 0, record only; 20 sessions 12-01..12-29; trades / signal-days / avg R / w/o best day / day t / w/o top 2): 261227-02 14 / 5 / +0.228 / -0.038 / -0.46 / -0.686 (best day 110%); 261228-04 300 / 9 / +0.011 / -0.036 / +0.12 / -0.090 (best day 367%); 261229-06 120 / 8 / -0.098 / -0.185 / -0.59 / -0.274; 261229-11 67 / 10 / -0.086 / -0.150 / -1.06 / -0.238; 261229-12 58 / 11 / -0.375 / -0.483 / -3.44 / -0.536",
+  "Live this week: GEN-261205-20 ORBfailUp LAM long (E) +6.0R / 9 lots (record 49 lots / 10 days, +0.335 avg, +0.034 w/o best day, best-day share 92%); GEN-261020-10 ORBfailDn AM short (A) -13.76R / 26 lots, -12.86R of it on 12-31",
+  "Rule changes inside the Live window: LR8 costs 11-12 (applied to all rows), burst brake 11-23, ARENA rulebook 12-02"
+ ],
+ "if_yes": "'counts': an after-hours PR makes the generator skip specs with an ORB-fail trigger for future batches (seated setups untouched; the tag stays). 'tag' / 'new': no code change beyond the tag that ships with WK-06. With no answer: tag only.",
+ "evidence_files": [
+  "docs/PROTECTED.md",
+  "research/week_review_1231/REVIEW.md",
+  "research/week_review_1231/wk06/NOTES.md",
+  "research/replay_prelive/records.jsonl"
+ ],
+ "conflict_note": "PROT-17 (owner WW-PROTECT 2026-11-20) guards 'family revival': a mechanism change plus a split check on later sessions only. Continuing to seat fresh ORB-fail picks may conflict with it; excluding them changes what the generator may propose (owner 2026-10-19: 'no promotion rules for GEN setups', exploration account). Early-kill verdicts below 15 active days / 30 trades are a rule-26 guardrail, so nothing is proposed for the 5 seated picks.",
+ "source": "Live (journals, LR8 costs) for the family record; Session replay (pre-live), weight 0, for the per-pick lines. Never blended.",
+ "disclaimer": "Educational only — not financial advice"
+}
