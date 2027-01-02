@@ -1,0 +1,75 @@
+{
+ "id": "WK-06B",
+ "title": "Setup Generator sides: `--min-long 5` on a batch of 5 makes every pick long — keep it?",
+ "question": "CONFLICT CHECK. Your 10-27 default is 'at least 5 longs per batch' (set when a batch was 10), and on 12-29 you asked for long-focused setups. Batches are now 5, so the default forces 5 of 5 long: all 22 picks seated 12-28..12-30 are long, and 24 of the 36 picks seated 12-20..12-29 fire only on an up tape or strong breadth. Do you still want min-long 5, or should a batch alternate sides with at most half of it tied to one tape direction? A pick can carry a comment or condition.",
+ "recommendation": "Alternate sides (at least half long, never all one side) and cap picks gated to one tape direction at half a batch, so new seats get reps on any tape; this is a reps fix, not an edge claim.",
+ "options": [
+  {
+   "code": "WK-06B half",
+   "label": "Alternate sides: at least half long, and at most half a batch gated to one tape direction"
+  },
+  {
+   "code": "WK-06B tape",
+   "label": "Keep min-long 5 (all long), but cap up-tape-only picks at half a batch"
+  },
+  {
+   "code": "WK-06B keep",
+   "label": "Keep min-long 5 as it is (long-focused, my 10-27 / 12-29 asks stand)"
+  }
+ ],
+ "comment_allowed": true,
+ "chart": {
+  "type": "bar",
+  "stacked": true,
+  "title": "Seated generator picks by side, per batch (pre-live replay records)",
+  "x_label": "batch",
+  "y_label": "picks",
+  "labels": [
+   "GEN-WEEKLY-1220",
+   "GEN-FILL-1221 (min-long 2)",
+   "GEN-WEEKLY-1227",
+   "GEN-EXTRA-1228",
+   "GEN-EXTRA-1229"
+  ],
+  "series": [
+   {
+    "name": "long",
+    "data": [
+     5,
+     4,
+     5,
+     5,
+     12
+    ]
+   },
+   {
+    "name": "short",
+    "data": [
+     0,
+     5,
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "numbers": [
+  "Seated picks 12-28..12-30: 22 of 22 long (GEN-WEEKLY-1227 5, GEN-EXTRA-1228 5, GEN-EXTRA-1229 12); GEN-FILL-1221 ran with min-long 2 and placed 4 long / 5 short",
+  "24 of the 36 picks seated 12-20..12-29 fire only on an up tape or strong breadth; 14 of the 17 extra picks never signalled (Live)",
+  "Live: 1227 batch 32 lots -23.9R; 1228 batch 3 lots +0.9R; 1229 batch 1 lot -1.2R (2-3 sessions: reps, not a verdict)",
+  "Pre-live Session replay (weight 0, record only), 20 sessions 12-01..12-29: 1229 batch 990 trades at -0.131R, 10 of 12 setups negative",
+  "Stated plainly: generator shorts are also negative without their best day (-0.017 avg R w/o best day since ARENA 12-02, Live), so side balance buys reps on down / flat tapes, not edge",
+  "Rule changes around the window: ARENA rulebook 12-02; seat fills GEN-WEEKLY-1227 (12-28), GEN-EXTRA-1228 (12-29), GEN-EXTRA-1229 (12-30)"
+ ],
+ "if_yes": "'half' / 'tape': an after-hours PR changes the generator's pick rule for future batches only (min-long = half the batch rounded up; a cap on picks whose context gate is one tape direction). Seated setups are not touched. With no answer the 10-27 default (min-long 5) stays.",
+ "evidence_files": [
+  "research/week_review_1231/REVIEW.md",
+  "research/week_review_1231/wk06/NOTES.md",
+  "research/replay_prelive/records.jsonl",
+  "mcf/research/generator/__main__.py"
+ ],
+ "conflict_note": "This may conflict with two earlier owner statements, so it is asked first (owner 2026-11-19 conflict rule): (a) 2026-10-27 '10 total setups daily, 5 or more being LONGs' (the --min-long 5 default); (b) 2026-12-29 ask for long-focused setups (GEN-EXTRA-1229: 12 long picks). Do you still want to proceed with a change? Not a whole-side or day-type gate on live trading (rule 26 / PROT-28): it only changes which new ideas the generator proposes.",
+ "source": "Pick counts: generator run reports and pre-live replay records. Live = journals, LR8 costs. Session replay (pre-live) is weight 0 and never blended with Live.",
+ "disclaimer": "Educational only — not financial advice"
+}
