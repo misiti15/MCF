@@ -121,3 +121,11 @@ Day packs are cached in `.cache/packs/` (git-ignored).
   (`mcf.report.compass_live.marks_for`: 25 on a regular day, 13 on a half day). Regular days are unchanged.
 - 11-27 (half day) was `pending: Compass marks incomplete` and never counted, so no scored number changes.
 - Tests: `tests/test_forward_halfday.py`.
+
+## Addendum 2027-01-02: control for the 40-session score (WK-09)
+
+- The control for the one score at 40 sessions is frozen in `CONTROL_ADDENDUM.md` (sha256 in
+  `CONTROL_ADDENDUM.sha256`): blocked minus kept on the same days, the mirror gate, 1,000 random same-count blocks
+  per day, per-setup and per-family improved / worse. Sections 1-5 above are unchanged. Written without opening any
+  outcome file; it discloses that 25 of 40 sessions were already tallied and that the entry-window split is
+  exploratory. No early score.
