@@ -16,7 +16,7 @@ Each run takes the first `open` row (claim and push first), may take a second if
 | # | Indicator (family) | Status |
 |---|---|---|
 | I1 | VWAP distance and VWAP std bands | done ind-vwap — WEAK |
-| I2 | RSI (2, 5, 14; level and turn) | open — resume ind-rsi, PREREG + code, nothing scored (claimed 2026-12-28-03 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
+| I2 | RSI (2, 5, 14; level and turn) | claimed 2027-01-02-13 ET (resumed; first claimed 2026-12-28-03 ET, reopened 2027-01-02 WK-05; PREREG + code on file, nothing scored) |
 | I3 | Relative volume / cumulative volume profile vs normal | open — resume ind-rvol, PREREG + code, nothing scored (claimed 2026-12-28-05 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
 | I4 | Opening range (15/30 min) position and breaks | open — resume ind-or, PREREG + code, nothing scored (claimed 2026-12-28-09 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
 | I5 | Relative strength vs SPY / QQQ (since 09:50) | open — resume ind-rs, PREREG + code + part of T3, write-up missing (claimed 2026-12-30-13 ET; reopened 2027-01-02 WK-05: > 24 h, no NOTES.md) |
