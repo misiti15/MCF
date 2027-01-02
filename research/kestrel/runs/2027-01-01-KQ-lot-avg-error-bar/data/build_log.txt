@@ -1,0 +1,63 @@
+Educational only - not financial advice
+KQ-20 build log (nothing scored). Source: Live (journal run 1, kind paper), R after LR8 costs.
+Rule-change note: ARENA rulebook from session 2026-12-02 is inside W-ALL and W-KQ02.
+numpy 2.6.0 pandas 3.0.5
+
+[OK] input sha256 study_lots.csv.gz (61 sessions)
+[OK] input sha256 KQ-02 lots.csv.gz (57 sessions)
+study_lots rows 49368 cols 30; KQ-02 lots rows 47843 (dup==0: 47822)
+[OK] study_lots 49,368 rows
+[OK] KQ-02 lots 47,843 raw / 47,822 dup==0
+[OK] study_lots: no rows in locked block 2024-11-01..2025-02-28 - dates 2026-10-06..2026-12-31, rows in block 0
+[OK] study_lots: date starts 2026-10-06
+[OK] study_lots: r has no null / inf
+[OK] KQ-02 lots: no rows in locked block 2024-11-01..2025-02-28 - dates 2026-10-06..2026-12-24, rows in block 0
+[OK] KQ-02 lots: date starts 2026-10-06
+[OK] KQ-02 lots: r has no null / inf
+[OK] study_lots: (acct, id) unique
+[OK] KQ-02 lots: lot_id unique
+study_lots: rows sharing the key setup|symbol|date|HH:MM: 0 in 0 keys; keys spanning >1 account: 0 (0 expected: cross-account duplicates were dropped upstream; same-account repeats are separate stacked lots, kept)
+[OK] study_lots: no cross-account duplicate left
+[OK] graveyard flag is 0/1
+[OK] arena_era == (date >= 2026-12-02)
+accounts with graveyard==1 rows: ['graveyard']; arena accounts: ['explore1', 'gen', 'livelab', 'primary', 'testing', 'testing2', 'testingd', 'testinge', 'testingf']
+cost basis (arena, 61 sessions): lots with r < r_gross 32905, equal 0, r > r_gross 0 of 32905
+[OK] cost applied: r <= r_gross on every arena lot, strictly below on >= 99%
+[OK] arena lots to 12-24 match KQ-02's panel one to one - matched 31831
+[OK] r equal to KQ-02's r within rounding (5 vs 4 decimals) - max abs diff 0.000050
+[OK] fresh journal rebuild (mcf.costs.cost_r_lr8) has the same lots - both 49368, fresh 49368 (sha256 4a862592)
+[OK] fresh rebuild: r within rounding, date and graveyard flag equal - max abs r diff 0.000050
+[OK] W-ALL: 61 sessions / 32,905 arena lots - got 61 / 32,905
+[OK] W-ALL: no missing tag, one row per date
+[OK] W-PRE: 40 sessions / 24,865 arena lots - got 40 / 24,865
+[OK] W-PRE: no missing tag, one row per date
+[OK] W-POST: 21 sessions / 8,040 arena lots - got 21 / 8,040
+[OK] W-POST: no missing tag, one row per date
+[OK] W-KQ02: 57 sessions / 31,831 arena lots - got 57 / 31,831
+[OK] W-KQ02: no missing tag, one row per date
+[OK] sessions.csv round trip (T, Q to 1e-9)
+[OK] W-KQ02 vs KQ-02 sessions.csv: lots equal on 57 sessions
+[OK] W-KQ02 vs KQ-02 sessions.csv: session sum R within 0.01 - max abs diff 0.00250
+[OK] half-day flags agree with KQ-02 sessions.csv
+[OK] n_accts: arena accounts only (KQ-02 counts the Graveyard too), never above it
+[OK] W-ALL vs KQ-10 setup_session.csv: lots equal on 61 sessions
+[OK] W-ALL vs KQ-10 setup_session.csv: session sum R within 0.01 - max abs diff 0.00052
+[OK] W-ALL vs W-KQ02 on the 57 shared sessions: n equal, T within 0.03 (4- vs 5-decimal r) - max abs T diff 0.00191
+
+Sessions per window and regime (arena pool):
+  W-ALL: sessions 61 (pre-ARENA 40, ARENA-era 21); lots 32,905 (pre 24,865, ARENA-era 8,040); half days ['2026-11-27', '2026-12-24']; lots/session min 16 median 469 max 2278; largest ['2026-11-25']
+  W-PRE: sessions 40 (pre-ARENA 40, ARENA-era 0); lots 24,865 (pre 24,865, ARENA-era 0); half days ['2026-11-27']; lots/session min 16 median 581 max 2278; largest ['2026-11-25']
+  W-POST: sessions 21 (pre-ARENA 0, ARENA-era 21); lots 8,040 (pre 0, ARENA-era 8,040); half days ['2026-12-24']; lots/session min 143 median 414 max 607; largest ['2026-12-17']
+  W-KQ02: sessions 57 (pre-ARENA 40, ARENA-era 17); lots 31,831 (pre 24,865, ARENA-era 6,966); half days ['2026-11-27', '2026-12-24']; lots/session min 16 median 472 max 2278; largest ['2026-11-25']
+[OK] 11-25: 2,278 arena lots, session total -1,202.4R (+-0.05; published anchor) - n 2278, T -1202.41
+[OK] 11-25 is the largest session of W-ALL, W-PRE and W-KQ02
+[OK] regular sizes for the made-up cells 5-8: 60 sessions, mean 510.45, mean square 329,064 (PREREG section 5) - mean 510.4500, mean square 329063.8
+  tiny sessions 10-06..10-08 lots: [44, 16, 48] (accounts [1, 1, 1])
+  sessions with >= 1,000 lots in W-ALL: {'2026-10-13': 1036, '2026-11-17': 1178, '2026-11-20': 1089, '2026-11-25': 2278}
+  arena sides W-ALL: {'short': 16903, 'long': 16002}; arena setups 316; accounts 9
+  weekdays in 10-06..12-31 without a session: ['2026-11-26', '2026-12-25']
+[OK] arena_lots.csv.gz: 32,905 rows, per-session n equal and T, Q within 1e-8 of sessions.csv W-ALL
+
+sha256 sessions.csv      768795d37cbecc22177759a19172d157f634b80d4c151782218b10c8f0746fba
+sha256 arena_lots.csv.gz b2729cb54665381837b8e08976c3b4645a051068cf8e303de04bc8ff851e0262
+checks failed: 0 
