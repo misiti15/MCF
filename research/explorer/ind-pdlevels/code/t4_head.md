@@ -1,0 +1,30 @@
+Educational only — not financial advice
+
+# I16 prior-day high / low and round-number readings, Test 4: stability (months, horizons, direction flips, halves)
+
+**Report only.** This measures next-bar guess quality. Nothing here is a gate, a switch or a filter proposal (rule 26).
+Source for every number on this page: **2-year backtest bars** (1-min SIP, Hunch's 200 names), 16 full test months 2025-09..2026-12, 336 sessions, 8,069,186 test rows at h = 1. Walk-forward by month, fit on up to 240 sessions before the month. No Live, Shadow or Session replay number is used. Nothing here is R, so no costs apply.
+Skill = Brier skill in % against the training base rate (for scale: the last bar's own move, `ret1`, scores +0.0639% alone on the same rows in T1).
+
+## Result in short
+- **By month, the four T1 Holm passers are steady; the other eleven are not.** Months above 0 of 16 (next bar): `rn_cross` **15** (worst month -0.0002%, 2026-02), `pd_break` 13, `pd_touch` 12, `rn_atr` 11. So three reach the plan's 12-of-16 bar alone and `rn_atr` only the 10-of-16 bar. This count is for readings ALONE; the verdict's month test is on the T2 comparisons (section 5).
+  - Sizes are small: `rn_cross` +0.0302% [+0.0241, +0.0363] (t 9.7), `rn_atr` +0.0084% (t 6.0), `pd_break` +0.0025% (t 4.9), `pd_touch` +0.0015% (t 4.1). The best is under half of `ret1` alone.
+  - No result leans on one day: the best day is 2% to 5% of the gain for the four.
+  - `rn_cross` follows `ret1` month by month (both weakest in 2026-02, `ret1`'s only negative month; both strongest in 2026-03 and 2026-08), which fits T1's reading that it is mostly the last-bar fade.
+  - Of the eleven others only `pdh` has 12 of 16 months above 0, with no Brier pass (+0.0021%, t 1.4). Hunch's own cents inputs (`d05`, `d10`, `d100`, `on_round`) are within 0.0016% of zero in every single month.
+- **Direction does not flip for the readings that have one.** Top group minus bottom group, share of next bars up:
+  - `rn_cross`: -3.05 points (t -14.3), negative in 16 of 16 months (-1.2 to -5.3), significant in 14. A close in a higher dollar bracket is followed by an up bar less often: a fade of the last bar.
+  - `pd_touch`: +2.31 points (t 8.2), positive in 16 of 16 months, significant in 9. A touch of yesterday's high that closed back below is followed by an up bar more often than the mirror case at the low: again a fade of the last bar.
+  - `rn_atr`: -1.35 points (t -14.4), negative in 16 of 16 months, **but the return gap is +0.06 bp**: fewer "up" closes far from a round price without lower returns. That is T1's tie effect (more unchanged closes in quiet, low-priced names; a tie counts as "not up"), not a direction.
+  - `pd_break` (break and failed break of one side pooled here): +0.52 points (t 2.5), 11 of 16 months positive, 8 sign changes. No steady direction in this pooled form; T1's per-category table is the place to read it.
+  - Yesterday's range, a mild continuation lean that does not pass: `pdh` +0.77 points (t 4.2; 13 of 16 months positive), `pd_zone` +0.61 (t 3.2; 13), `pd_pos` +0.56 (t 2.8; 13), `pdl` +0.46 (12). The negative months are shared (2025-09, 2026-03, 2026-07). In money terms nothing: return gap -0.05 to 0.00 bp.
+  - `on_round`: -0.43 points (t -3.9), 13 of 16 months negative, no Brier skill (+0.0001%). No reading has significant months on both sides except `pdh`, `pdl` and `pd_break` (1 against 1 to 3, a loose monthly cut).
+- **Horizon: two different things.**
+  - `rn_cross`, `pd_break`, `pd_touch` fade slowly over 2 and 3 bars (`rn_cross` +0.0302 -> +0.0201 -> +0.0149; `pd_break` +0.0025 -> +0.0021 -> +0.0018; `pd_touch` +0.0015 -> +0.0012 -> +0.0009). For the two prior-day event readings **bar 2 alone and bar 3 alone are nothing** (+0.0003% / +0.0001% and +0.0003% / -0.0001%, no range above 0): the next bar's move is carried along, no second leg.
+  - `rn_atr` is the opposite: gone at 2 and 3 bars (+0.0018%, t 1.6; -0.0003%) yet **the same size on bar 2 alone and bar 3 alone as on bar 1** (+0.0089%, t 6.3; +0.0090%, t 6.4; 12 and 13 of 16 months), with the same -1.3 point spread and the same zero return gap each time. A reading that "predicts" every single bar equally and no cumulative move is describing which names often close unchanged, not where price goes.
+  - `rn_cross` also keeps skill on bar 2 alone and bar 3 alone (+0.0072%, t 5.7; +0.0068%, t 5.6; 14 of 16 months each) **without a direction there**: its +1 against -1 spread is -0.41 points (t -1.8) on bar 2 and +0.03 (t 0.2) on bar 3, changing sign between months. So that part comes from "a crossing bar or not" (an active name, fewer unchanged closes), the same tie effect, and the directional fade is bar 1 only. Described from these tables; a refit on rows where the close changed was not run (outside the plan).
+- **First half against second half: no flip anywhere.** No reading's direction changes sign between 2025-09..2026-04 and 2026-05..2026-12. The four passers are above 0 in both halves on their own (t 2.7 to 7.8): `rn_cross` +0.0241% then +0.0362% (z +1.96; `ret1` is stronger later too), `rn_atr` +0.0079% / +0.0090%, `pd_break` +0.0021% / +0.0030%, `pd_touch` +0.0017% / +0.0013%.
+  - The position-in-yesterday's-range readings are below 0 in the first half and above in the second (`pdl` -0.0037% then +0.0012%, z +2.3; `pd_pos` z +2.4; `pd_zone` -0.0005% then +0.0031%, z +2.2; larger at h = 2 / 3, z up to +3.4). These six readings are functions of the same two levels, so that is one pattern, not six, and none of them passes in either half by the plan's bar. Described only.
+- **Missing values:** all 15 readings exist on every one of the 8,069,186 test rows, so "rows where the reading exists" changes nothing.
+
+**For the verdict rule:** alone, four readings are small and steady by month (WEAK-level evidence, with T1's "last-bar echo / bounce" label on `pd_break` and `pd_touch`, and the tie caveat on `rn_atr` and on part of `rn_cross`). Whether anything ADDS to Hunch v2 is T2's question; its month count is in section 5 (or T2.md if that section is marked partial).
