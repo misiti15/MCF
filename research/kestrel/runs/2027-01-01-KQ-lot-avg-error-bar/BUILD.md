@@ -28,7 +28,7 @@ per-setup stop on / off by account 10-20 / 10-23 / 10-29; burst brake 11-23 (11-
    alone.
 3. The panel matches every earlier build: the same lots as KQ-16's and KQ-02's files and as a fresh rebuild from the
    journals with the cost model; the same lots per session as KQ-02's and KQ-10's session tables.
-4. All 50 build checks pass. Nothing was scored.
+4. All 40 build checks pass. Nothing was scored.
 
 ## 1. Files
 
@@ -92,7 +92,7 @@ or directly: `s = pd.read_csv(RUN + "/data/sessions.csv"); s[s.window == "W-ALL"
 
 `load.py` asserts the two file hashes and the registered counts on every call.
 
-## 3. Checks (all in `data/build_log.txt`; 50 of 50 pass)
+## 3. Checks (all in `data/build_log.txt`; 40 of 40 pass)
 
 | Check | Result |
 |---|---|
