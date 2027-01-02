@@ -1,0 +1,122 @@
+{
+ "ULT-07-pm-volatile-dip-long": {
+  "role": "archive",
+  "fit_last": "2026-12-07",
+  "proven": false,
+  "parent_fit": {
+   "n": 27,
+   "days": 8,
+   "avg": -0.056,
+   "total": -1.51,
+   "wo": -0.0769,
+   "worst": -0.73,
+   "win": 0.407,
+   "best_share": null
+  },
+  "n_configs": 22,
+  "skipped_parts": [],
+  "copies": [
+   {
+    "id": "ULT-07-pm-volatile-dip-long-WB1",
+    "pid": "G-win-late",
+    "text": "window starts 30 min later (1430)",
+    "spec": {
+     "parent": "ULT-07-pm-volatile-dip-long",
+     "window": [
+      1430,
+      1500
+     ]
+    },
+    "fit": {
+     "n": 10,
+     "days": 5,
+     "avg": 0.1151,
+     "total": 1.15,
+     "wo": 0.0489,
+     "worst": -0.61,
+     "win": 0.6,
+     "best_share": 0.66
+    },
+    "parts": [
+     "G-win-late"
+    ],
+    "display_name": "Afternoon Volatile Dip Buy (broad) \u2014 WB1: window starts 30 min later (1430)"
+   },
+   {
+    "id": "ULT-07-pm-volatile-dip-long-WB2",
+    "pid": "G-atr-lo",
+    "text": "daily ATR <= 4% of price (skip the wildest names)",
+    "spec": {
+     "parent": "ULT-07-pm-volatile-dip-long",
+     "gates": [
+      [
+       "atr_d_pct",
+       "<=",
+       4.0
+      ]
+     ]
+    },
+    "fit": {
+     "n": 10,
+     "days": 4,
+     "avg": 0.0943,
+     "total": 0.94,
+     "wo": 0.023,
+     "worst": -0.36,
+     "win": 0.6,
+     "best_share": 0.8
+    },
+    "parts": [
+     "G-atr-lo"
+    ],
+    "display_name": "Afternoon Volatile Dip Buy (broad) \u2014 WB2: daily ATR <= 4% of price (skip the wildest names)"
+   }
+  ],
+  "name": "Afternoon Volatile Dip Buy (broad)"
+ },
+ "CWT13-vwapstretch-z075-long": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-11-20",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "Stretched Below VWAP Bounce (far)"
+ },
+ "RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-12-11",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "Remedy-Q: Gap-Down Pop Fade, Heavy Selling, no entries after 12:30"
+ },
+ "RW3-gapdn-rsi5pop-flowsell-short-FD-WB4": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-12-09",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "Gap-Down Pop Fade, Heavy Selling (all day) \u2014 WB4: up-day entry cut + SPY exit 0.30%"
+ },
+ "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long": {
+  "role": "archive-parent-only",
+  "fit_last": "2026-12-07",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "Generated: Open Tight-Range Sell-Off Buy"
+ },
+ "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230": {
+  "role": "promise-parent-only",
+  "fit_last": "2026-12-11",
+  "proven": false,
+  "parent_fit": null,
+  "n_configs": 1,
+  "copies": [],
+  "name": "Remedy-Q: Gap-Down Pop Fade, no entries after 12:30"
+ }
+}

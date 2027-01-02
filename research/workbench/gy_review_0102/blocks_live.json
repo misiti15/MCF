@@ -1,0 +1,209 @@
+{
+ "ULT-07-pm-volatile-dip-long": {
+  "account": "graveyard",
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/ultimate_1119/modules/ULT-07-pm-volatile-dip-long.py",
+   "min_adv": 20000000,
+   "window": [
+    1400,
+    1500
+   ],
+   "context": [
+    "spy_fo"
+   ],
+   "refire": true,
+   "refire_cooldown": 0,
+   "time_stop_min": 45,
+   "time_stop_min_r": 99,
+   "scale_out_r": null,
+   "tags": [
+    "graveyard",
+    "moved from Testing A 2026-12-14 (ROT-B6 Graveyard floor, GYH V1)",
+    "ultimate_1119",
+    "tierB",
+    "parent:NM-ETF-late-dip (loose"
+   ]
+  }
+ },
+ "CWT13-vwapstretch-z075-long": {
+  "account": "graveyard",
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/bdi/cwt/live/CWT13-vwapstretch-z075-long.py",
+   "min_adv": 95000000,
+   "window": [
+    950,
+    1500
+   ],
+   "scale_out_r": null,
+   "testing2": {
+    "batch": "cwt-2026-10-12",
+    "source": "B2-z0.75-Uall-sidelong-t1s1-full",
+    "fill": false
+   },
+   "tags": [
+    "graveyard",
+    "moved from Testing B 2026-11-25 (GYH V1)"
+   ]
+  }
+ },
+ "RW3-gapdn-rsi5pop-flowsell-short-FD-RQa-1230": {
+  "account": "graveyard",
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/bdi/fullday/RW3-gapdn-rsi5pop-flowsell-short-FD.py",
+   "min_adv": 95000000,
+   "window": [
+    950,
+    1230
+   ],
+   "scale_out_r": null,
+   "remedy_q": "(a) no new entries after 12:30 ET; parent RW3-gapdn-rsi5pop-flowsell-short-FD (Primary)",
+   "tags": [
+    "graveyard",
+    "moved from Testing A 2026-12-18 (FOOTRACE-EXIT)",
+    "remedy_q",
+    "Remedy-Q",
+    "workbench",
+    "parent:RW3-gapdn-rsi5pop-flowsell-short-FD"
+   ]
+  }
+ },
+ "RW3-gapdn-rsi5pop-flowsell-short-FD-WB4": {
+  "account": "graveyard",
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/workbench/RW3-gapdn-rsi5pop-flowsell-short-FD/modules/RW3-gapdn-rsi5pop-flowsell-short-FD-WB4.py",
+   "min_adv": 95000000,
+   "window": [
+    1030,
+    1500
+   ],
+   "context": [
+    "spy_fo"
+   ],
+   "scale_out_r": null,
+   "spy_exit_pct": 0.3,
+   "tags": [
+    "graveyard",
+    "moved from Testing C 2026-12-18 (FOOTRACE-EXIT)",
+    "workbench",
+    "parent:RW3-gapdn-rsi5pop-flowsell-short-FD"
+   ]
+  }
+ },
+ "GEN-261020-08-FlowShiftlem0p41-Compress6le0p077-OPEN-QQQup-t05s05-long": {
+  "account": "graveyard",
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/generator/modules/GEN-261020-08-flowshift-lo-open-long.py",
+   "context": [
+    "qqq_fo"
+   ],
+   "min_adv": 20000000,
+   "window": [
+    950,
+    1030
+   ],
+   "refire": false,
+   "scale_out_r": null,
+   "tags": [
+    "graveyard",
+    "moved from Testing G 2026-12-18 (FOOTRACE-EXIT)",
+    "generated",
+    "gen-2026-10-20"
+   ],
+   "gen": {
+    "date": "2026-10-20",
+    "spec": {
+     "side": "long",
+     "window": "OPEN",
+     "geom": "t05s05",
+     "min_adv": 20000000.0,
+     "conds": [
+      [
+       "compress6_atr",
+       "<=",
+       0.077
+      ],
+      [
+       "flow_shift",
+       "<=",
+       -0.41
+      ],
+      [
+       "qqq_fo",
+       ">",
+       0.0
+      ]
+     ]
+    },
+    "key": "f12ec428c28bbc53",
+    "screen": {
+     "train": {
+      "n": 183,
+      "exp_r": 0.2032,
+      "t": 2.27,
+      "win": 0.76,
+      "days": 49
+     },
+     "valid": {
+      "n": 58,
+      "exp_r": 0.1048,
+      "t": 1.02,
+      "win": 0.621,
+      "days": 31
+     },
+     "all": {
+      "n": 241,
+      "exp_r": 0.1795,
+      "t": 2.29,
+      "win": 0.726,
+      "days": 80
+     },
+     "per_day": 0.566,
+     "per_day_valid": 0.302,
+     "exp_up": 0.2613,
+     "exp_down": 0.0119,
+     "exp_flat": -0.1023,
+     "excess_train": 0.0921,
+     "excess_valid": 0.156,
+     "tier1": false,
+     "score": 0.77,
+     "max_overlap": 0.167,
+     "overlap_with": "MF1-945-flowsell-vwapup",
+     "n_tried_in_run": 3146
+    }
+   }
+  }
+ },
+ "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-RQa-1230": {
+  "account": "graveyard",
+  "block": {
+   "enabled": true,
+   "type": "lab",
+   "module": "research/bdi/fullday/RW5-heat30-flowsell-rsi5pop-gapdn-short-FD.py",
+   "min_adv": 95000000,
+   "window": [
+    950,
+    1230
+   ],
+   "scale_out_r": null,
+   "remedy_q": "(a) no new entries after 12:30 ET; parent RW5-heat30-flowsell-rsi5pop-gapdn-short-FD (Primary)",
+   "tags": [
+    "graveyard",
+    "moved from Testing B 2026-12-18 (ROT-B7 Graveyard floor, GYH V1)",
+    "remedy_q",
+    "Remedy-Q",
+    "workbench",
+    "parent:RW5-heat30-flowsell-rsi5pop-gapdn-short-FD"
+   ]
+  }
+ }
+}
