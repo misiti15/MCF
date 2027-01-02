@@ -47,7 +47,7 @@ def hits(p, y, day, **kw):
 
 
 def score(pk, OUT, RES):
-    allm = [m for m, _, _ in pk.folds()]; assert len(allm) == NMON; REQ = os.environ.get("REQ", "FULL,NOLEV,PLUS").split(","); assert {"FULL", "NOLEV"} <= set(REQ) <= set(V)
+    allm = [str(m) for m, _, _ in pk.folds()]; assert len(allm) == NMON; REQ = os.environ.get("REQ", "FULL,NOLEV,PLUS").split(","); assert {"FULL", "NOLEV"} <= set(REQ) <= set(V)
     mons = [m for m in allm if all((OUT / f"{v}_{m}.npy").exists() for v in REQ)]; assert mons, "no month has all of " + str(REQ); have = lambda v, pre="": all((OUT / f"{pre}{v}_{m}.npy").exists() for m in mons)
     Vh = [v for v in V if have(v)]; missing = [v for v in V if v not in Vh]; bounce_ok = len(mons) == NMON and all(have(v, "bc_") for v in V[:3]); PRIM = [x for x in PRIMARY if x[0] in Vh and x[1] in Vh]
     print(f"MONTHS SCORED: {len(mons)} of {NMON}:", mons, "| not yet fitted:", [m for m in allm if m not in mons] or "none"); print("versions scored on those months:", Vh, "| left out:", missing or "none", "| bounce refits present:", bounce_ok)
