@@ -22,7 +22,7 @@ PREREG.md (section 14 lists them). Nothing outside this run folder was changed.
 3. The bar printed on the real record was not quite the procedure being calibrated (10 times more inner draws, and
    the method's own tuning step is noisier at the smaller number). A registered check now decides which one is read.
 4. The primary method's formulas match the paper. One property was not stated: its width depends on the level of
-   the average, and six of the test worlds have a true average of zero. Now stated, with a companion print.
+   the average, and six of the eight original test worlds had a true average of zero or near zero. Now stated, with a companion print.
 5. Smaller holes closed: random streams per world, a rebuild tolerance that could fail by luck, a grid value that
    depended on float rounding, an undefined BCa case, two vague check tolerances.
 
@@ -37,7 +37,7 @@ PREREG.md (section 14 lists them). Nothing outside this run folder was changed.
 | 5 | T8: real-data C1 ends within 0.003R across different seeds; quantile and b-rule noise can exceed that → INFRA by luck | medium | R5: same-seed re-computation to 1e-6 |
 | 6 | Unfaithful detail: interpolated quantile instead of the paper's inf-definition | low | R6 |
 | 7 | Float hazard in the b grid (28.001); lower stop of the grid and ratio 0.9 are this prereg's own, only one was labelled | low | R7: listed values govern; both named |
-| 8 | **C1 is level-dependent** (the paper's literal form: resampled numerator, full-sample N). θ_j − θ̂ carries θ̂ × (size noise). At b = 30 and the real sizes that term is not small next to the score term when θ̂ is about −0.15. Cells with truth 0 cannot see it | medium | R8: stated; C1e companion print; limit; cell 13 has truth −0.093, cells 1-2 the real level |
+| 8 | **C1 is level-dependent** (the paper's literal form: resampled numerator, full-sample N). θ_j − θ̂ carries θ̂ × (size noise). At b = 30 and the real sizes that term is not small next to the score term when θ̂ is about −0.15. Cells with truth 0 (3-6) cannot see it, cells 7-8 (about −0.04) barely | medium | R8: stated; C1e companion print; limit; cell 13 has truth −0.093, cells 1-2 the real level |
 | 9 | BCa formula undefined for 1 − a·(z0 + z_α) ≤ 0 (possible with one session holding most of the skew) | low | R9 |
 | 10 | T3 "mostly too high" is not a test; T4's ± 5 SE band would pass a harness with a real fault | low | R10 |
 | 11 | **Average pass hiding a two-state mix** (KQ-02: 29% / 0.6%). The real record is in the conservative state, the ARENA-era record in the other | medium | R11: no extra bar; the split is mandatory next to every rate, in the PASS sentence and in any proposal |

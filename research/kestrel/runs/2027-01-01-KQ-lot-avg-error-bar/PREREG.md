@@ -132,8 +132,8 @@ Every choice below is fixed; none may be tuned after a score is seen.
 - **Known property (review):** this is the authors' literal form (checked against their section 4.1). Because N is
   the full-sample lot count while the numerator is resampled, θ_j − θ̂ = (D/b)·Σ w_d e_d / N + θ̂·((D/b)·Σ w_d n_d / N
   − 1): the second term is session-SIZE noise times the LEVEL of θ̂, so the band is not unchanged when a constant is
-  added to every lot's R. It vanishes in truth-0 worlds (cells 3-8) and is present at the real level (cells 1, 2,
-  13). The form is kept (it is the outside method); a no-bar companion print C1e (section 6 item 7) shows its size.
+  added to every lot's R. It vanishes in truth-0 worlds (cells 3-6), is small in cells 7-8 (truth about −0.04)
+  and is present at the real level (cells 1, 2, 13). The form is kept (it is the outside method); a no-bar companion print C1e (section 6 item 7) shows its size.
 - The b rule is part of the method: it is re-run inside every world. The 13-14 grid values are not separate
   configurations; the chosen b is reported (distribution over worlds; value on the real data).
 
@@ -207,8 +207,8 @@ figures only): 0.15 ≈ the spread of session means implied by KQ-02's Day t (0.
 11-25's −1,202.4R ÷ 2,278 lots. Both are fixed here and not re-fitted.
 
 **Cell 13 recipe (SYN-PL; added in review, fixed here).** Size n_d = min(⌈300 · U^(−1/2)⌉, 6,834), U uniform on
-(0, 1] (`U = 1.0 - rng.random(D)`): a Pareto with exponent 2 and minimum 300 (the edge of the authors' range 1.1-2.0, where the usual t just
-stops being safe), capped at 3 × 2,278. From counts only: median 424 (real W-ALL 469), mean 587 (real 539), 9.0% of
+(0, 1] (`U = 1.0 - rng.random(D)`): a Pareto with exponent 2 and minimum 300 (the edge of the authors' range
+1.1-2.0, where the usual t just stops being safe), capped at 3 × 2,278. From counts only: median 424 (real W-ALL 469), mean 587 (real 539), 9.0% of
 sessions ≥ 1,000 lots (real 4 of 61), 1.74% ≥ 2,278 (about 1 in 58; real 1 in 61), 34.4% of panels hold no session
 ≥ 2,278. Session mean μ(n) = −0.53 · clip((n − 1,000) / 1,278, 0, 1). T_d = n_d·(μ(n_d) + s_d) + sqrt(n_d)·z_d with
 the same s_d, z_d as above. The ramp is a made-up shape: no MCF session total other than 11-25's published one was
@@ -424,8 +424,8 @@ too high rates unequal with a centre shift of the giant session's sign.
   pile-up days still belong to the process is not answered here (KQ-21).
 - Calibration uses M = 999 inner draws; the real bands use M = 9,999 only if the M check of section 5 agrees;
   the stability print shows the difference.
-- Six of the nine cells have a true average of 0; C1's level-dependent term (section 4) is exercised only in cells
-  1, 2 and 13 (truths about −0.14, −0.17, −0.09). C1 is not certified for a book whose average is far from that
+- Four of the nine cells have a true average of 0 and two about −0.04; C1's level-dependent term (section 4) is
+  exercised at a realistic level only in cells 1, 2 and 13 (truths about −0.14, −0.17, −0.09). C1 is not certified for a book whose average is far from that
   range.
 - Cell 13's size law and loss ramp are made up. Passing it says the method copes with a graded size-loss link at 61
   sessions; cell 8 shows the no-warning case that nothing copes with.
@@ -449,7 +449,7 @@ made-up recipes and on session counts. Configurations scored so far: still 0.
 | R5 | T8 compared real-data C1 ends across DIFFERENT seeds within 0.003R: Monte-Carlo noise of the b rule could read INFRA by luck | Real-data ends re-computed by the second build with the first build's seeds, equal to 1e-6; rates still with own seeds | 7 |
 | R6 | C1 critical value used numpy's interpolated quantile; the paper defines inf{t : CDF ≥ p} | C1 / C2 use `method="inverted_cdf"` | 4 |
 | R7 | Grid rule on floats "governs": 0.9^7 · 61^0.99 = 28.001 (28 or 29 by rounding luck); the lower stop ⌈D/4⌉ was not named as this prereg's own choice | Listed grid values govern; both adaptations of Algorithm 1 named | 4 |
-| R8 | **Faithfulness check of the primary.** Formulas re-read against arXiv 2308.10138 sections 2, 4.1, 4.2: they match (full-sample inverse factor, scores around the resample's own estimate, no small-sample factor in σ̂, b rule). Consequence not stated before: the band depends on the LEVEL of the average (size noise × θ̂), and 6 of the cells have truth 0 | Property stated; companion print C1e (score form, 3 windows, no bar, counted); limit added; cell 13 has a non-zero truth | 4, 6, 13 |
+| R8 | **Faithfulness check of the primary.** Formulas re-read against arXiv 2308.10138 sections 2, 4.1, 4.2: they match (full-sample inverse factor, scores around the resample's own estimate, no small-sample factor in σ̂, b rule). Consequence not stated before: the band depends on the LEVEL of the average (size noise × θ̂), and 6 of the 8 original cells had a truth of 0 or near 0 | Property stated; companion print C1e (score form, 3 windows, no bar, counted); limit added; cell 13 has a non-zero truth | 4, 6, 13 |
 | R9 | BCa undefined when 1 − a·(z0 + z_α) ≤ 0 | Edge rules and an "edge" count | 4 (C5) |
 | R10 | T3 "mostly too high" not a number; T4's band (3.9-6.1%) was ± 5 SE for a check that is exact by construction | T3: too high > too low; T4: 4.3-5.7%, sides 1.9-3.1% | 7 |
 | R11 | **A pass that is a mix of two states.** KQ-02: 29% misses without 11-25 in the record, 0.6% with it. An average of 5-8% could be the same mix, and the real record is in the "with" state, W-POST in the "without" state | No new bar (the unconditional rate is what a 95% interval promises), but the k = 0 / k ≥ 1 rates must sit next to every rate of cells 1, 2, 13, in the PASS sentence and in any proposal | 6, 9 |
