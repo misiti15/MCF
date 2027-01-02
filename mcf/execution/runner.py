@@ -37,7 +37,7 @@ from ..strategies.base import DayContext, Strategy, t
 from .alpaca_broker import AlpacaBroker, stop_px
 from .outage import outage_cfg, protect_open_lots
 from . import safety as _safety
-from .risk import SETUP_LOT_CAP, RiskManager
+from .risk import SETUP_LOT_CAP, SETUP_STOP_OPEN, RiskManager
 
 NY = TZ
 SPLIT_TAPE_SYMBOLS = ("QQQ", "IWM")
@@ -373,6 +373,8 @@ class PaperRunner:
         if stopped - self.risk.state.setup_stopped:
             print(f"restore: setup daily-loss latch already fired today for {sorted(stopped)}")
         self.risk.state.setup_stopped |= stopped
+        # WK-08: keep the LATCH-OPEN label and status across a hand-over (reporting only; no setup is latched here)
+        self.risk.restore_open_hits(skipped.loc[reasons == SETUP_STOP_OPEN, "strategy"])
         # U9-ETB after a restart (blocked audit 2026-11-19): the once-per-setup/symbol/day ETB skip set was in memory
         # only, so the 14:15 hand-over job journaled every ETB skip again (Primary 33, On Deck 5 duplicate rows on
         # 11-19, each also priced again in the what-if run). Rebuild it from today's journaled ETB skips.

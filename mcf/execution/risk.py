@@ -124,7 +124,8 @@ class RiskManager:
         if why:
             self.safety_refused["scaled_halt"] = why
         self._open_fallback_logged: set[str] = set()
-        self.latch_open_hits: dict[str, float] = {}             # setup -> closed+open R when LATCH-OPEN latched it
+        # setup -> closed+open R when LATCH-OPEN latched it (None: latched before a restart, value not journaled)
+        self.latch_open_hits: dict[str, float | None] = {}
         self.latch_open_fallbacks: dict[str, int] = {}          # setup -> checks that fell back to closed R only
         self.state = RiskState()
 
@@ -170,6 +171,19 @@ class RiskManager:
             if v <= -lim:
                 s.setup_stopped.add(k)
                 self.latch_open_hits[k] = round(v, 3)
+
+    def restore_open_hits(self, setups) -> list[str]:
+        """WK-08 (2027-01-02), reporting only: after a restart / hand-over, mark again the already-latched setups whose
+        latch fired on closed + open R (their journaled skips carry SETUP_STOP_OPEN). latch_open_hits lived in memory
+        only, so the successor job reported `hits: {}` and journaled the same latch under the closed-R reason (Testing F
+        12-31: 28 "(open)" skips before the 14:13 hand-over, 23 plain ones after it). Never latches anything: only a
+        setup already in setup_stopped is marked, with None because the R at the latch was not journaled."""
+        if not self.latch_counts_open:
+            return []
+        new = sorted(k for k in {str(x) for x in setups} if k in self.state.setup_stopped and k not in self.latch_open_hits)
+        for k in new:
+            self.latch_open_hits[k] = None
+        return new
 
     def scaled_check(self) -> bool:
         """HS-SCALE: True (and halted for the day) once the account's closed + open R <= -X. Blocks entries only.

@@ -507,3 +507,33 @@ def test_latch_open_latches_with_carried_mark_and_counts_fallbacks(tmp_path, mon
     assert sf["fallbacks"] == {"S1": 2} and sf["fallbacks_total"] == 2 and sf["carried_marks_total"] == 0
     off = _rm({"latch_counts_open": False}).safety_status()["latch_counts_open"]
     assert "fallbacks" not in off                                      # flags off: status shape unchanged
+
+
+# ------------------------------------------------------------------------------------------------ WK-08 (2027-01-02)
+def test_latch_open_hits_survive_a_handover(tmp_path, monkeypatch):
+    """Testing F 12-31: 28 "(open)" skips before the 14:13 hand-over; the successor reported `hits: {}` and journaled the
+    same latch as "setup daily loss limit". The label and the status are restored; nothing new is latched."""
+    r, _ = _runner(tmp_path, monkeypatch)
+    r.risk = _rm({"latch_counts_open": True})
+    sig = pd.DataFrame({"status": ["skipped", "skipped", "submitted", "skipped"],
+                        "reason": ["setup daily loss limit (open)", "setup daily loss limit", "ok", "lot cap"],
+                        "strategy": ["S2", "S1", "S3", "S4"], "symbol": ["AAA", "BBB", "CCC", "DDD"]})
+    r._restore_latches(sig)
+    assert r.risk.state.setup_stopped == {"S1", "S2"}                       # exactly the latches restored before
+    assert r.risk.latch_open_hits == {"S2": None}                           # R at the latch was never journaled
+    assert r.risk.safety_status()["latch_counts_open"]["hits"] == {"S2": None}
+    assert r.risk.check(_sig("B", setup="S2"), 50.0) == (False, "setup daily loss limit (open)")
+    assert r.risk.check(_sig("B", setup="S1"), 50.0) == (False, "setup daily loss limit")
+    assert r.risk.check(_sig("B", setup="S3"), 50.0)[0]                     # not latched by the restore
+
+
+def test_restore_open_hits_never_latches_and_respects_the_switch():
+    rm = _rm({"latch_counts_open": True})
+    assert rm.restore_open_hits(["S9"]) == [] and not rm.state.setup_stopped and not rm.latch_open_hits
+    rm.state.setup_stopped.add("S9")
+    rm.latch_open_hits["S8"] = -2.4
+    rm.state.setup_stopped.add("S8")
+    assert rm.restore_open_hits(["S9", "S8"]) == ["S9"] and rm.latch_open_hits == {"S8": -2.4, "S9": None}
+    off = _rm({"latch_counts_open": False})
+    off.state.setup_stopped.add("S9")
+    assert off.restore_open_hits(["S9"]) == [] and off.safety_status()["latch_counts_open"]["hits"] == {}
