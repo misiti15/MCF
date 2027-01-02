@@ -1,0 +1,36 @@
+{
+ "id": "WK-08-parent-copy",
+ "title": "One idea, two accounts: GEN-261022-05 and its Workbench copy took the same 33 trades",
+ "question": "GEN-261022-05 (Testing B) and its copy -WB2 (Testing C) took the same trades this week (33 of the copy's 33 entries; 94% of everything the two did). The result was the same on both sides: -20.2R and -20.0R on the shared lots. Keep both running, or halve the bet?",
+ "recommendation": "Keep both running for now and watch it: the copy has only 3 active days, so this is a stacked-exposure flag, not a verdict on either setup.",
+ "options": [
+  "KEEP - both keep running as they are; show the overlap % in each Friday review (no change)",
+  "PAUSE COPY - switch -WB2 off in Testing C until the parent's exit question can be tested another way (record kept)",
+  "PAUSE PARENT - switch the parent off in Testing B while the copy builds its record (record kept)",
+  "Any option with a condition of your own (for example: KEEP, but pause the copy if the pair is still above 80% after 10 sessions)"
+ ],
+ "chart": {
+  "type": "bar",
+  "title": "Identical entries as % of all entries of either setup, Live 12-28..12-31",
+  "labels": ["GEN-261022-05 (B) / -WB2 (C)", "RW6-ns2-up3 (C) / -WB2 (F)", "ST7-rsi50dn (GY) / -WB1 (G)", "RW5-heat30 (H) / -WB4 (D)", "RW3-gapdn (H) / -WB4 (GY)", "GEN-261028-04 (A) / -WB3 (E)", "NM-ETF-late-dip (H) / -WB4 (GY)", "RW7-gapdn (F) / -WB3 (GY)", "RW6G1 (GY) / -WB3 (A)"],
+  "series": [
+   {"name": "% identical", "data": [94.3, 87.5, 66.7, 65.1, 54.2, 50.0, 50.0, 12.3, 10.0]},
+   {"name": "identical entries (count)", "data": [33, 7, 2, 28, 26, 2, 2, 20, 1]}
+  ],
+  "threshold": 80
+ },
+ "evidence_files": [
+  "research/week_review_1231/wk08/OVERLAP.md",
+  "research/week_review_1231/wk08/overlap_pairs_1228_1231.csv",
+  "research/week_review_1231/wk08/overlap_pairs_since_1202.csv"
+ ],
+ "key_numbers": {
+  "source": "Live (journal run 1), 2026-12-28..2026-12-31, R after LR8 costs",
+  "parent": {"account": "Testing B", "entries": 35, "total_r": -21.58},
+  "copy": {"account": "Testing C", "entries": 33, "total_r": -19.99, "active_days": 3},
+  "shared_lots": {"n": 33, "parent_r": -20.17, "copy_r": -19.99, "lot_r_correlation": 1.0},
+  "copy_change": "exit geometry holdtr -> hold (no trailing stop); WBDEPLOY-1216",
+  "second_pair_above_80": "RW6-ns2-up3-short-FD (Testing C) / -WB2 (Testing F): 7 of 8 entries on 12-28, one session"
+ },
+ "conflict_note": "Possible conflict with two earlier owner statements, so nothing was changed: (1) 2026-11-18 'tweaked copies are new setups ... judged only on their own record', with the exception 'compared only when they compete or conflict ... stacked same-bet exposure' - this card is raised under that exception; (2) ODPREP 2026-11-17: a tune runs as a COPY beside its parent in a different testing account by default, which is exactly what produces a doubled bet when the tune changes only the exit. Rule 26 also bars early-kill verdicts below 15 active days / 30 trades: pausing the copy would be an exposure decision, not a verdict. Educational only - not financial advice."
+}
