@@ -96,3 +96,9 @@ jobs:
         if: steps.w.outputs.run == 'true'
         run: |
           cd state && git add reports journal.db && git -c user.name=mcf-bot -c user.email=mcf-bot@users.noreply.github.com commit -q -m "EOD report" && git push -q origin "HEAD:$STATE_BRANCH" || echo "nothing to save"
+      - name: Journal size check (WK-03a; warn 85 MB, system fault 92 MB; annotation only, never fails the job)
+        if: steps.w.outputs.run == 'true'
+        continue-on-error: true
+        env:
+          MCF_ALERT_WEBHOOK: ${{ secrets.MCF_ALERT_WEBHOOK }}
+        run: python -m mcf.report.ops_health --state-dir state || true

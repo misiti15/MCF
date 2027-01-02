@@ -19,6 +19,8 @@ Steps
   6. C20 BOARD      python -m mcf.report.c20 --day <day> -> docs/live/c20.json (leaderboard C20 rank + pile-up columns),
                     docs/live/solo_spy.json (Solo vs SPY card), docs/live/missed_whatif.json + research/missed_top30/<day>.csv
                     (TOP30 "Missed (what-if)", SIMULATED) (owner MCF Board 2026-12-01; commit all)
+  7. OPS LINE       mcf.report.ops_health: journal.db size per state branch (warn 85 MB, system fault 92 MB, projected
+                    100 MB date) + free disk (alert under 10 GB) -> research/reps2/nightly/journal_sizes.jsonl (commit it)
 Writes research/reps2/nightly/<day>.md (the block) and appends research/reps2/nightly/history.jsonl. Alerts (in the
 block) when the rolling numbers miss the targets. Research only: never edits config, setups or accounts.
 Educational only - not financial advice."""
@@ -211,6 +213,18 @@ def c20_step(day: str) -> str:
         return f"- ALERT | C20 board / Solo vs SPY / Missed (what-if) not refreshed ({type(e).__name__}: {e})."
 
 
+def ops_step(day: str) -> str:
+    """Step 7 (WK-03a / WK-07, 2027-01-02): the brief's ops line - journal.db size of the 10 state branches (warn 85 MB,
+    system fault 92 MB, projected date of the 100 MB GitHub limit) and free disk space (alert under 10 GB). Sizes are
+    appended to research/reps2/nightly/journal_sizes.jsonl (the growth record; commit it). Report only; never fatal."""
+    try:
+        from mcf.report import ops_health as OH
+
+        return OH.nightly(day)
+    except Exception as e:
+        return f"- ALERT | Ops line (journal sizes / disk) not built ({type(e).__name__}: {e})."
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--day")
@@ -229,7 +243,8 @@ def main(argv=None):
     fastlane.write(fl, HERE / "fastlane", day)
     sp = sprt.main(["--verdicts-only"])
     txt = block(day, sh, rq, roll, fl, sp)
-    txt = txt.replace("\n\nEducational only", "\n" + footrace_step(day) + "\n" + c20_step(day) + "\n\nEducational only", 1)
+    txt = txt.replace("\n\nEducational only", "\n" + footrace_step(day) + "\n" + c20_step(day) + "\n" + ops_step(day)
+                      + "\n\nEducational only", 1)
     nd = HERE / "nightly"
     nd.mkdir(exist_ok=True)
     (nd / f"{day}.md").write_text(txt)
