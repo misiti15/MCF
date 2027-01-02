@@ -1,0 +1,25 @@
+{
+ "id": "mech-0945-inplay-primitives",
+ "title": "PROPOSAL (research only, not exposed to the generator): 'in play at 09:45' state primitives - drive-hold, failed-push, gap-hold - as who-moves selectors for entries at or after 09:50",
+ "added": "2027-01-02",
+ "source": "WK-10 A 09:35-09:45 decision-frame harness (queue mech-0935-harness, owner C3-MECH 2026-11-18); research/week_review_1231/wk10/a_harness/NOTES.md",
+ "category": "research",
+ "hypothesis": "A name in a 09:45 state keeps a wider range for the next 90 minutes than a K6-matched name, so a setup with its own direction mechanism earns more per trade on state names than on its other names, after costs, entries >= 09:50.",
+ "mechanism": "A name that has already travelled >= 0.5 ATR from the open on >= 2x its usual opening volume by 09:45 (S1), or pushed >= 0.4 ATR one way and closed back through the open (S3), or held a >= 0.5 ATR gap beyond the open and VWAP (S2), is in play: an information or order-flow event is being worked, and realised range clusters for the next hour or more. That is a WHO-moves mechanism only. Falsified if the state's hit-rate lift disappears against a control matched on the 09:50 K6 mover score, or if no directional setup earns more on state names than on its other names after costs.",
+ "module": null,
+ "variant": null,
+ "status": "idea",
+ "configs_tried": 0,
+ "parent": null,
+ "tags": [
+  "c3-mech",
+  "move-hunt",
+  "0945-state",
+  "who-moves",
+  "research-only",
+  "wk10"
+ ],
+ "test_needed": "Pre-register before any run. Gate 1: state hit rate (+0.5 ATR from the 09:50 price by 11:20) vs a control matched on the 09:50 K6 decile (movehunt_1127) - ratio >= 1.25 with day-clustered t >= 2 in both halves; if it fails, park (K6 already covers it). Gate 2: only with a direction mechanism named up front (not the state's own direction: right minus wrong was +2.1 / +1.2 / -1.0 points) - paired per setup, costs in, per-setup effect table, locked block untouched. Entries stay >= 09:50 (PROT-05). No generator exposure before gates 1-2 pass (rule 26: no GEN output without a mechanism; no gates on proven setups without asking).",
+ "evidence": "WK-10 A, 2-year history bars, 466 sessions 2024-10..2026-12-03, locked block never read, 3 pre-registered configs. 57.3% of catalogue moves decide before 09:50; 77.7% of those still have >= 0.5 ATR left from the 09:50 price (median 0.76 ATR). State vs same-minute control hit rate: S1 29.0% vs 12.3% (2.36x, day t 20.9), S2 19.5% vs 12.4% (1.58x, t 11.0; 1.47x in 2026), S3 25.2% vs 12.6% (2.00x, t 15.2). Wrong-way hit 26.9% / 18.3% / 26.2%. 09:50 entry in the state's direction, E2 2-year screen t1s1 with production + time-of-day costs: -0.100R / -0.149R / -0.122R vs control -0.10R.",
+ "notes": "Filed as a proposal only. Neighbours, not repeated: opendrive_1127 (early entries 0 of 24), bdi-tod-open-0935-simple (PK-B, parked, 30 configs), movehunt_1127 K6, greenweek_0102/gapup. Later yardstick: Live capture of pre-09:50 moves (3.8% vs 9.7% for later moves, REVIEW 12-31). Educational only - not financial advice."
+}

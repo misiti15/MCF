@@ -1,0 +1,96 @@
+WK-10 B | K6 FIT standardisation: 137029 symbol-days, 141 sessions; coefficients {'gap': 0.029, 'rvol': 0.258, 'rng': 0.443, 'mv': -0.224, 'idio': 0.152, 'pdr': 0.091, 'dv': -0.085, 'atrp': 0.044}
+K6 from Alpaca bars vs from the history cache on shared symbol-days (18472 rows, 20 sessions <= 12-03): mean per-session rank correlation 0.999 (min 0.993)
+events 59; pool lots 6403 (taken 2934, skipped usable 3469); K6 score present on 99.4% of pool lots
+
+scored events 59 of 59 (dropped 0); sessions 20; setups 38; lots kept 2934; picks that differ from TAKEN 1390 (47.4%)
+TAKEN (first-come) avg R/lot, Live LR8: -0.2392;  K6 picks avg R/lot (Live LR8 for taken, corrected what-if for skipped): -0.2281
+1. per-lot improvement +0.0111R (need >= +0.03)  -> NOT MET   [total +32.7R over 2934 lots; haircut-off sensitivity +0.0348R, not scored]
+2. day-clustered t 0.06 (need >= 2; 20 sessions, mean per-session per-lot diff +0.0021)  -> NOT MET
+3. without the best session (2026-11-24, +25.6R): +0.0026R; without 2026-11-25 (+15.0R, 1288 lots): +0.0107R  -> MET
+4. setups improved: 18 of 38 = 47% (need >= 60%)  -> NOT MET   [worse 20, unchanged 0]
+VERDICT: FAIL   (configurations: 1)
+
+within-pool rank correlation of K6 with lot R (per event, mean): -0.073; events with d > 0: 31, < 0: 28, = 0: 0
+skipped lots avg R (corrected) -0.2479 vs taken -0.2392 (all pool lots)
+
+per session:
+               k       d  per_lot
+day                              
+2026-11-23   349 -14.708   -0.042
+2026-11-24   166  25.574    0.154
+2026-11-25  1288  15.012    0.012
+2026-11-27   165  14.515    0.088
+2026-11-30    33  10.570    0.320
+2026-12-01   133 -22.172   -0.167
+2026-12-02    67   0.830    0.012
+2026-12-03   120   3.988    0.033
+2026-12-04    95   4.887    0.051
+2026-12-08    30  -3.206   -0.107
+2026-12-09    90  21.564    0.240
+2026-12-10    60   2.948    0.049
+2026-12-11    30 -10.098   -0.337
+2026-12-15    60 -11.130   -0.186
+2026-12-16    60  -3.203   -0.053
+2026-12-17    30  -0.406   -0.014
+2026-12-21    30  -1.538   -0.051
+2026-12-22    30   0.249    0.008
+2026-12-24    38   4.800    0.126
+2026-12-30    60  -5.820   -0.097
+
+per setup:
+                                                                                       events    k  swapped       d  per_lot
+setup                                                                                                                       
+GEN-261205-04-VolRatioge0p98-RVolDayle0p47-LAM-SPYltm0p5-holdtr-short                       2   60       31 -21.595   -0.360
+GEN-261023-07-RSIslopege9p1-BarRngATRge0p087-VWAPcrossesge8-LUNCH-BRvwgt0p7-hold-long       1   30       17 -18.681   -0.623
+GEN-261021-06-ORBfailUp-Gapge1p2-MID-BRopgt0p5-hold-long                                    1   30       23 -12.164   -0.405
+L3-gap-slope-lowdist-FD                                                                     1  180       69  -9.821   -0.055
+GEN-261125-05-RSI2ge100-PDLdistlem0p043-SMA20slopelem0p45-LAM-SPYgt0p5-holdtr-long          2   90       16  -7.174   -0.080
+L3-gap-slope-rsi5hi-FD                                                                      1  281      204  -7.097   -0.025
+GEN-261125-04-Ret15mATRlem0p16-Flow3lem1-PDLdistle0p14-LUNCH-QQQgt0p3-hold-long             1   30        1  -6.970   -0.232
+GEN-POD1022-01-thrasher-breadth-thrust-stocks-holdtr-long                                   2   60       49  -5.945   -0.099
+GEN-261029-03-MACDhlem0p12-Ret5mlem0p062-Gapge2-PM-QQQup-hold-long                          2   60       23  -5.131   -0.086
+GEN-261019-06-VWAPxUp-EMAdiffge0p29-PM-SPYgt0p5-holdtr-long                                 1   30       22  -3.920   -0.131
+GEN-261027-06-ORBfailUp-BarsSinceLODle5-MID-BRoplt0p35-holdtr-long                          1   30        8  -3.206   -0.107
+GEN-261029-02-RSI2le0-VWAPcrossesge9-DayRngVsPrevle0p52-MID-BRvwlt0p4-hold-long             1   30       10  -2.796   -0.093
+GEN-261020-10-BBpctge0p81-ORBfailDn-AM-BRvwlt0p3-hold-short                                 2   60       24  -2.570   -0.043
+L3-gap-slope-lowdist-FD-WB4                                                                 1   36       24  -2.311   -0.064
+L3-gap-slope-fromopen-FD-RQa-1230                                                           1   60       33  -2.167   -0.036
+GEN-261020-09-EMAdChgge0p093-Z12lem0p82-VWAPcrossesle0-MID-QQQltm0p3-holdtr-long            1   30        9  -2.062   -0.069
+NS3V1-am-widestop-short                                                                     2   60        4  -0.904   -0.015
+GEN-261027-05-VolRatioge1p5-ORLdistge0p41-ATRdge6-MID-BRvwgt0p7-t05s1-long                  1   30        5  -0.162   -0.005
+GEN-261026-02-VolRatioge2-SMA20dlem0p58-BarsSinceLODle1-LATE-BRoplt0p35-t1s1-long           1   30        5  -0.051   -0.002
+GEN-261026-07-Flow3ge0p56-BBpctge0p98-ADX7le34-PM-BRvwlt0p3-holdtr-short                    1   30        0  -0.000   -0.000
+GEN-261023-09-ORBfailDn-Ret15mge0p54-LATE-BRvwgt0p7-holdtr-short                            2   60       33   0.097    0.002
+GEN-261029-06-EMAdChgge0p092-DayRngVsPrevle0p61-LATE-QQQltm0p3-t1s1-short                   2   60       25   0.274    0.005
+exhaustion_short-FD                                                                         1   30       15   0.468    0.016
+RW3S-gapdn-flowsell-short-FD                                                                1   33        6   1.205    0.037
+GEN-261019-01-VWAPxUp-ATRdge3p6-FromPCATRlem0p68-OPEN-BRvwgt0p7-t05s05-long                 1   30       17   2.004    0.067
+ULT-05-withgap-cont-long                                                                    2  259       83   2.098    0.008
+L3-gap-slope-rsi5hi-FD-WB4                                                                  1  117       14   2.754    0.024
+NM-RWR1-exh150-gapdn-spyup-pm-short                                                         1   30       24   4.039    0.135
+L3-gap-slope-fromopen-FD-WB4                                                                1  100       81   4.751    0.048
+CWT14-failbrk-orl-p10-long-WB5                                                              2   60       23   5.953    0.099
+heat_fade_short-FD                                                                          1   30       13   6.016    0.201
+GEN-261026-10-ORBfailDn-EMAdChglem0p051-PM-BRopgt0p65-t1s1-long                             2  120       44   8.986    0.075
+CWT14-failbrk-orl-p05-long                                                                  7  283      126   9.428    0.033
+GEN-261022-01-ORBfailUp-ATRdge7p9-Eff6ge0p55-AM-SPYdn-hold-long                             2   61       38  12.166    0.199
+GEN-261027-10-FlowShiftlem1p2-MACDhge0p079-SMA20dge0p59-LUNCH-BRopgt0p65-holdtr-long        1   71       47  13.478    0.190
+L3-gap-slope-rsi5hi-FD-WB5                                                                  1  142      105  16.264    0.115
+GEN-261029-01-ORBfailUp-RSI14le41-ADX7le29-LAM-QQQgt0p3-hold-long                           3  128       63  27.704    0.216
+GEN-261021-02-BarRngATRge0p14-PDLdistlem0p045-OPEN-SPYgt0p5-t1s1-long                       2   73       56  29.701    0.407
+
+per account:
+           events    k  swapped       d  per_lot
+acct                                            
+explore1        1  117       14   2.754    0.024
+gen             8  283      131   7.549    0.027
+graveyard      25  925      401  38.540    0.042
+livelab         1  142      105  16.264    0.115
+testing         3  491      274 -16.669   -0.034
+testing2        8  310      143 -15.400   -0.050
+testingd        5  191      118  23.495    0.123
+testinge        6  379      147 -19.400   -0.051
+testingf        2   96       57  -4.479   -0.047
+
+Testing D 11-25 GEN-261027-10 case: k 71, pool 280, swapped 47, taken +49.7R, K6 picks +63.2R, d +13.5R; skipped avg +1.324 vs taken avg +0.700
+Educational only - not financial advice.

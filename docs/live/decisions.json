@@ -3368,12 +3368,12 @@
     "what": "Your 11-18 re-evaluation after 8 more sessions is due. Since 11-19 the setup has lost in Testing F, and on 12-02 it took 33 lots (-17.3R) in one semis / AI cluster at 11:30-11:52. A Graveyard move switches it off in Testing F in the same change (promotion = move). Its WB3 copy in Testing E is not part of this card. Reply 'RW7 keep' or 'RW7 GY yes'.",
     "recommend": "Yes - move it to the Graveyard ('RW7 GY yes'): the record since 11-19 is negative even with its best day, and the full record is negative without it",
     "numbers": [
-      "11-19..12-02: 360 tr, -49.8R, avg -0.138R (t -3.2), w/o best day -0.30R; last 5 sessions -76.6R",
-      "Full record: 1,127 tr, avg -0.021R, w/o best day -0.060R",
-      "Rule changes in the window: 11-19 Epoch 1, 11-20 stop rounding, 11-23 BRAKE-BURST, 11-30 AV50/ETF-STOP50, 12-02 ARENA-U2 (-2R stop, -20R halt, 0.15R cost filter, 0.125% R) and ARENA-MAP; HALT-SCALE-1202 from 12-03"
+      "Whole record 1,568 Live lots -121.6R, avg -0.078, day t -2.51; market-adjusted avg -0.145, day t -4.95",
+      "After your 12-11 condition was met: 11 sessions -95.8R, 0/5 then 0/6 green days",
+      "Red days: -126.5R vs +55.5R on green days; top-3 loser on 8 of 16 red days (GW8)"
     ],
     "why": "Owner 11-18: \"Keep and reevaluate after 8 more sessions.\" The 8th session was 12-01. The owner was asked in chat on 12-02. All accounts, run 1, LR8 R after costs.",
-    "link": "research/owner_inbox/2026-12-02.md",
+    "link": "research/week_review_1231/kq12/TABLE.md",
     "status": "open",
     "answered": null
   },
@@ -3398,12 +3398,12 @@
     "what": "Journal-only, no trading change. Caps are on the rule-26 guardrail list, hence the ask. Reply PILE-SHADOW yes / no / condition.",
     "recommend": "Yes - shadow only (journal-only, scored after 15 sessions)",
     "numbers": [
-      "Since ARENA: 12 setups better +70.6R / 7 worse -27.3R (max -7.8R)",
-      "Longer record w/o 11-25: 23 better +222R / 21 worse -104R",
-      "Blanket version +30R but 26 setups worse (rejected); Mechanic general cap 41 of 93 setups worse"
+      "-2R stop, 20-session readout (12-03..12-31, corrected what-if, simulated): +128.5R saved, but -58.3R w/o 12-09, day t +0.44",
+      "Per setup: 34 better (+563.7R), 29 worse (-433.8R), 14 flat",
+      "Recommendation unchanged: shadow only, scored after 15 sessions"
     ],
     "why": "research/consultant_p4_1204/MONDAY_PLAN.md item 4",
-    "link": "research/consultant_p4_1204/MONDAY_PLAN.md",
+    "link": "research/week_review_1231/wk09/LATCH_READOUT.md",
     "status": "open",
     "answered": null
   },
@@ -3661,12 +3661,12 @@
     "what": "Picks when the overdue weekly review (FOOTRACE-EXIT, GY-LIFE archive, RETIRE-R3) runs. Thursday 12-31 passed without an answer, so nothing was applied; without an answer before Monday 08:35 ET all 12 listed setups play as they are. Options: run this weekend (RW7 included) / run it but keep RW7 in Testing F / wait for Friday 01-08.",
     "recommend": "Yes - run it this weekend on data through 12-31, RW7 included (asked first: the review is a Friday-after-close item, and moving RW7 replaces the provisional 12-11 'Keep it' tap)",
     "numbers": [
-      "FOOTRACE-EXIT watch 4 as of 12-31 (GEN-261125-09 Gen -15.4R; RW7-gapdn-bounce-early-short-FD Testing F -121.6R; ST7-rsi50dn-long-pm-t1s1-FD-WB1 Testing G -16.9R; new 12-31: CWT14-failbrk-orl-p10-long-WB5, Testing D, 532 trades -2.9R, day t -1.71)",
-      "GY-LIFE archive 1 (GEN-261029-03); RETIRE-R3 7 (all Graveyard; RW7-gapdn-bounce-early-short-FD-WB3 new on 12-31)",
-      "Not run on 12-31 (no answer yet), nothing applied; otherwise nothing is reviewed until Friday 01-08"
+      "Due under the rules (data through 12-31): FOOTRACE-EXIT 4, GY-LIFE 1, RETIRE-R3 7 (all Graveyard)",
+      "All 11 names stay negative market-adjusted (KQ-12 table, Live, LR8)",
+      "Exits due: about +1 green day a week, only on near-flat days (GW8, simulated)"
     ],
     "why": "Raised 2026-12-24 (ROT-B8 re-score / FASTVAL apply); the owner's call.",
-    "link": "https://claude.ai/artifact/RecunLxyXN8PsscGpDvkZX",
+    "link": "research/week_review_1231/kq12/TABLE.md",
     "status": "open",
     "answered": null
   },
@@ -3682,6 +3682,153 @@
     ],
     "why": "Raised 2026-12-24 (ROT-B8 re-score / FASTVAL apply); the owner's call.",
     "link": "https://claude.ai/artifact/RecunLxyXN8PsscGpDvkZX",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "JOURNAL-ARCH",
+    "title": "Archive Graveyard journal rows older than last month into monthly files (journal.db hits GitHub's 100 MB limit ~01-22)?",
+    "what": "Rows before 12-01 move to journal_archive_<YYYY-MM>.db; every report reads the archives too (reader change + rule-27 review + restart drill first). Close to DQ-P3 \"journals never rewritten\": rows are moved, not changed. Reply JOURNAL-ARCH yes / no / condition.",
+    "recommend": "Yes - monthly archive, Graveyard first, built and drilled the weekend of 01-09/10",
+    "numbers": [
+      "Dry run on a copy: 80.1 MB -> 32.0 MB; re-joined rows hash-identical",
+      "With archive-aware readers every total identical (49,368 lots, -6,960.28R)",
+      "Graveyard warns ~01-07, fault ~01-14, 100 MB ~01-22; next branch (Gen) ~2027-07"
+    ],
+    "why": "Weekend task WK-03b. Fallbacks in the card file: signals+orders only, year split, Git LFS (not recommended).",
+    "link": "research/week_review_1231/wk03b/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "WK-D6",
+    "title": "Start the morning session and in-session jobs from a dispatch chain instead of GitHub's schedule?",
+    "what": "Session-start and in-session compass dispatches (PROT-03 / PROT-13 adjacent). The evening chain already shipped (PR 360). Reply WK-D6 yes / no / condition.",
+    "recommend": "Optional - the evening chain shipped; decide the morning side after one week of its record",
+    "numbers": [
+      "Scheduled session start on time 0 of 4 sessions (12-28..12-31)",
+      "Watchdog: 178 dispatch vs 9 schedule runs",
+      "EOD by the closing run 4 of 4"
+    ],
+    "why": "Weekend task WK-04.",
+    "link": "research/week_review_1231/wk04/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "WK-D7",
+    "title": "Stop the research queues growing faster than they finish (the add-3-rows rule of Explorer / Kestrel)?",
+    "what": "Changes the add-rows rule or cadence of the research swarms. The Indicator Explorer prompt already finishes before it starts (WK-05). Reply WK-D7 yes / no / condition.",
+    "recommend": "Yes - cap new rows at 1 per run until claimed-without-notes is <= 5",
+    "numbers": [
+      "207 open queue rows; 34 meet both criteria (+0.20R possible, new information)",
+      "Claimed-without-NOTES 42 -> 13 after release",
+      "Indicator Explorer: 15 started, 1 finished this week"
+    ],
+    "why": "Weekend task WK-05.",
+    "link": "research/week_review_1231/wk05/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "GEN-BASIS",
+    "title": "Generator: seat masked-only picks (tradability mask) in free seats for 2 batches, to score the pick basis?",
+    "what": "The mask flag shipped off (PR 362); seating keeps the current list. Without masked-only seats the forward bar can only be scored on picks on both lists. Reply GEN-BASIS yes / no / condition.",
+    "recommend": "Optional - yes for 2 batches in free seats only",
+    "numbers": [
+      "Smoke test (2-year screen, 10 of 23 months): tier 1 9 -> 21 under the mask",
+      "Masked picks lose 20-84% of first signals to the mask",
+      "Forward bar: blocked share >= 15 pts lower and >= 50% signal within 3 sessions"
+    ],
+    "why": "Weekend task WK-06.",
+    "link": "research/week_review_1231/wk06/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "GEN-SIDES",
+    "title": "Generator --min-long: alternate sides and cap one tape-gate direction at half a batch? (may conflict with your 10-27 \"min-long 5\" default and 12-29 \"long-focused\")",
+    "what": "A reps fix, not an edge claim. Reply GEN-SIDES yes / no / condition.",
+    "recommend": "Optional - conflict check with your earlier defaults",
+    "numbers": [
+      "All 22 recent picks long (--min-long 5 on a batch of 5 forces it)",
+      "Generator shorts since ARENA also negative w/o best day (-0.017, Live)",
+      "Long book vs short book daily correlation -0.46 (GW3)"
+    ],
+    "why": "Weekend task WK-06.",
+    "link": "research/week_review_1231/wk06/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "PROT17-ORB",
+    "title": "Does a fresh generator pick with an ORB-fail trigger count as the PROT-17 failed family returning?",
+    "what": "Decides whether ORB-fail picks may be seated. Reply PROT17-ORB counts / does not count / condition.",
+    "recommend": "Optional - no evidence either way",
+    "numbers": [
+      "5 of 22 recent picks are ORB-fail-up longs",
+      "Live after 11-20: 1,905 lots, +0.038 avg, -0.014 w/o best day, day t +0.02"
+    ],
+    "why": "Weekend task WK-06.",
+    "link": "research/week_review_1231/wk06/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "PAIR-COPY",
+    "title": "Parent and Workbench copy trading the same entries (stacked same-bet exposure): move or switch off one of each pair?",
+    "what": "Under the 11-18 \"tweaked copies\" clause parent and copy are compared only when they stack the same bet. Reply PAIR-COPY keep / move copy / condition.",
+    "recommend": "Optional - keep both until 15 active days, report the pair each Friday",
+    "numbers": [
+      "GEN-261022-05 (B) / -WB2 (C): 94% identical entries (33 of 33), -20.2R vs -20.0R",
+      "RW6-ns2-up3 (C) / -WB2 (F): 88%, one session"
+    ],
+    "why": "Weekend task WK-08.",
+    "link": "research/week_review_1231/wk08/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "GATE-BT",
+    "title": "Make the admission / seat-fill 2-year backtest apply the exact 0.15R cost filter AND a quoted-spread charge (always together)?",
+    "what": "Research-tool change, no trading change; flips 9% of admission verdicts, so a conflict check with the 11-19 admission rule. Reply GATE-BT yes / no / condition.",
+    "recommend": "Yes - it lands slightly below Live (\"underestimate, not overestimate\")",
+    "numbers": [
+      "Live cost-filter skips -0.172R, day t -3.12 (what-if, simulated)",
+      "2-year backtest, 163 setups: +0.030R lift, 139 better / 24 worse",
+      "14 of 163 verdicts flip (RW7, RW3 \"rescued\" without the spread charge)"
+    ],
+    "why": "Green-week study GW17 (01-02).",
+    "link": "research/bdi/greenweek_0102/gates/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "EARN-ODD",
+    "title": "Close the EARN-ODD retest (your 12-11 ask): no edge at a realistic fill",
+    "what": "Closes the earnings breakout-short retest; the EG-BIGDN lead died under the same fill check. Reply EARN-ODD close / keep open.",
+    "recommend": "Yes - close it",
+    "numbers": [
+      "A-short at open fill -0.039R, day t -1.91 (2-year backtest)",
+      "Restricted-names leg +0.102 -> +0.037R (day t 0.44) once filled at the open",
+      "EG-BIGDN +0.536 -> +0.097R at open fill; top 5 symbols 52% of R"
+    ],
+    "why": "Green-week studies GW7 / GW15 / GW19 (01-02).",
+    "link": "research/bdi/greenweek_0102/r201audit/NOTES.md",
+    "status": "open",
+    "answered": null
+  },
+  {
+    "code": "OPTW-BLACK",
+    "title": "Apply the earnings blackout in the options-watch job too? (it also turns that job's stock alerts back on, off since 12-03)",
+    "what": "Installing the alpaca extra in options_watch.yml makes the blackout apply there, and re-enables its stock alerts. Reply OPTW-BLACK yes / no.",
+    "recommend": "Optional - your call on the alerts",
+    "numbers": [
+      "options-watch never applied the blackout (GW18)",
+      "PR 354 (merged) fixed the blackout fetch for the trade jobs only"
+    ],
+    "why": "Green-week study GW18 (01-02).",
+    "link": "research/bdi/greenweek_0102/earnfault/NOTES.md",
     "status": "open",
     "answered": null
   }
