@@ -300,7 +300,7 @@ not a calibrated band". C5 and C6 never enter the headline (C5 is predicted too 
 | T5 | Algebra: on ONE made-up lot-level panel (SYN-D0 recipe with lots drawn one by one, seed `[2027010122, 12, 0]`) the closed forms of R0, C3 (CV3) and C1's θ_j, σ_j for one fixed draw equal a generic matrix OLS-on-a-constant routine (cluster sandwich; refit leaving each session out; the paper's matrix form) | relative difference ≤ 1e-9 |
 | T6 | C6 formula against an open implementation (`scipy.stats.mstats.trimmed_mean`, `trimmed_stde`) on a fixed made-up vector | ≤ 1e-9. If it fails or cannot be run: C6 is reported "formula unverified" and is void for every bar; NOT an INFRA for the run |
 | T7 | Invalid draws | ≤ 1% in every cell and method |
-| T8 | Independent rebuild (second analyst or skeptic, own code, own seeds, K = 4,000) of C1, C3 and R0 on cells 1, 2, 8 | every two-sided rate within 1.5 points of the first build (own seeds). Real-data C1 and C3 ends: re-computed with the FIRST build's registered seeds and the draw calls of section 4, equal to 1e-6, same chosen b (a different-seed comparison of C1's ends would mix in the b rule's Monte-Carlo noise and could read INFRA by luck; that noise is what the stability print shows) |
+| T8 | Independent rebuild (second analyst or skeptic, own code, own seeds, K = 4,000) of C1, C3 and R0 on cells 1, 2, 13 (the hard cells) | every two-sided rate within 1.5 points of the first build (own seeds). Real-data C1 and C3 ends: re-computed with the FIRST build's registered seeds and the draw calls of section 4, equal to 1e-6, same chosen b (a different-seed comparison of C1's ends would mix in the b rule's Monte-Carlo noise and could read INFRA by luck; that noise is what the stability print shows) |
 
 Order of work: T1-T7 → the 9 calibration cells and the M check → verdict written to `results/verdict.json` → the band script (a
 separate script that is not run before the verdict file exists) → T8 → skeptic. The skeptic's numbers win where they
@@ -453,7 +453,7 @@ made-up recipes and on session counts. Configurations scored so far: still 0.
 | R9 | BCa undefined when 1 − a·(z0 + z_α) ≤ 0 | Edge rules and an "edge" count | 4 (C5) |
 | R10 | T3 "mostly too high" not a number; T4's band (3.9-6.1%) was ± 5 SE for a check that is exact by construction | T3: too high > too low; T4: 4.3-5.7%, sides 1.9-3.1% | 7 |
 | R11 | **A pass that is a mix of two states.** KQ-02: 29% misses without 11-25 in the record, 0.6% with it. An average of 5-8% could be the same mix, and the real record is in the "with" state, W-POST in the "without" state | No new bar (the unconditional rate is what a 95% interval promises), but the k = 0 / k ≥ 1 rates must sit next to every rate of cells 1, 2, 13, in the PASS sentence and in any proposal | 6, 9 |
-| R12 | PROMISING did not say the checks must pass | "T1-T8 pass" added to PROMISING | 9 |
+| R12 | PROMISING did not say the checks must pass; T8's rebuild covered cell 8, which is no longer a hard cell | "T1-T8 pass" added to PROMISING; T8 rebuilds cells 1, 2, 13 | 9, 7 |
 
 Counts after review: 6 interval configurations (unchanged), ONE primary (unchanged); 54 registered rates + 18
 bands = 72, plus 5 counted companion reads (M check 2, C1e 3) = 77. Bars unchanged in their numbers (3.0-8.0%,
