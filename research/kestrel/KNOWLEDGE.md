@@ -675,6 +675,31 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   5.75% base (ratio 1.68; 1,431 rows, 111 names) against 6.36% / 4.24% (1.50) for survivors, and the survivor-free
   Live session tier shows the larger effect (1.80 vs 1.54). Direction and size for other rates are unmeasured
   (KH-20). (kestrel/runs/2026-12-30-KH-repeat-movers/SKEPTIC_LEAK.md §4)
+- 2027-01-01: CORRECTS the line above: KH-04's "gone names repeat more" was not survivorship. Of its 110 gone
+  names 97 are still listed and had fallen under the $5 floor (repeat 11.31% vs base 6.09%, ratio 1.86; +3.87 points,
+  257 sessions, day t 3.26; a hindsight label); the 10 truly dead repeat at their base rate (5.11% / 5.03%, 1.02).
+  The 1.77 (Live session bars) vs 1.52 (2-year history bars) repeat-ratio gap is not survivorship either (it would
+  need +6 per 1% of names dropped; measured upper ends +1.2 and +0.75) and sits 1.4 block-sd above the 2-year tier's
+  own 52-session blocks (1.32-1.80). (kestrel/runs/2027-01-01-KH-survivorship-bend/SKEPTIC_MEANING.md F3-F4; SKEPTIC_STATS.md F9)
+- 2027-01-01: Survivorship above $75-95M a day is too small to measure at 0-3 months (KH-20 FAIL): 4 truly dead
+  names / 55 of 64,754 name-sessions (0.09%) in 57 Live-tier sessions. What shows is pool-size arithmetic, the same
+  as deleting random names (placebo p 0.16-0.99): per-name rates read HIGH on a survivor universe by about the
+  dropped share (base rate −0.09% Live, −0.59% on 2-year visible later-gone names; repeat rate the same), ratios are
+  left alone (repeat ratio −0.17%, t −1.07), lifts read LOW by about 1.5x the share (gap lift +0.85%, two thirds
+  arithmetic), recall@50 unmoved. The 2-year hole before 2026-10-06 is still unmeasured (MODEL 0.2%-5.6% of liquid
+  names). POST-HOC lead, not firm: at a $5M floor dead names are movers 5.80% vs 1.86% matched (t 2.97, 14 names),
+  14 of 18 failing the spread gate (KH-40). (kestrel/runs/2027-01-01-KH-survivorship-bend/NOTES.md; SKEPTIC_UNIVERSE.md findings 1, 3-4)
+- 2027-01-01: Bar packs, symbol identity: the 2-year packs hold two companies twice (PSKY / SKYD 179 sessions,
+  ECHO / SATS 200, SATS a re-used ticker; 758 rows; base rate −0.11%, repeat ratio +0.22%). Match renames by Alpaca
+  corporate actions plus identical history, never by "closes within 0.5% on 5 dates" (that matched KVUE, ROKU, VAL
+  and VRNS to unrelated funds); a price match misses a rename whose new symbol is already in the packs (INDV -> SUPN,
+  PSKY -> SKYD). Alpaca's bulk asset list is an irregular death clock (names dead 5 days already off it, one dead 16
+  months still on it); single-symbol lookups return them as inactive. (kestrel/runs/2027-01-01-KH-survivorship-bend/SKEPTIC_UNIVERSE.md findings 2, 3, 6; BUILD.md warning 2)
+- 2027-01-01: Comparing two universes that share 99.9% of rows: the per-session difference is mostly exact zeros
+  (58-98%), so day t misleads both ways (t −5.9 on an identity, t 1.00 for any single non-zero session) and a
+  "within ±3%" band passes by construction. Use the delete-random-names placebo as the null, sign-flip and
+  entity-level tests, and state the result as bias per 1% of name-sessions dropped; the dropped entities are the
+  sample size. (kestrel/runs/2027-01-01-KH-survivorship-bend/SKEPTIC_STATS.md F1, F5)
 - 2026-12-30: ATR-unit mover lists with funds in fill with index clones on market-shock afternoons: 20% of holdout
   afternoon movers (27% DEV) are not common stocks and on 8 of 141 sessions half or more are index funds and their
   leveraged / inverse / volatility twins (2026-06-09: 36 of 42 movers on one 12:55 decision). Day t is safe (one value
