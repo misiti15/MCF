@@ -598,6 +598,16 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   skeptic number on the same holdout (KH-06: 10.3% restricted) makes a later 'first reading' a re-measurement.
   (kestrel/runs/2027-01-01-KH-short-restriction-ceiling/SKEPTIC_STATS.md F1; SKEPTIC_COSTS.md findings 5, 9; SKEPTIC_LEAK.md finding 3)
 
+- 2027-01-02: Mechanism, information-source and family labels do not separate setups once the market is taken out.
+  Live, LR8, market-adjusted R, 253 copy groups, 40 sessions before ARENA: spread between groups within a side 0.009 /
+  0 / 0.041 R (placebo p 0.40 / 1.0 / 0.067), against a level of about −0.13 R for every group; on raw R the spread
+  looks like 0.14 R (p 0.001) and that is shared market exposure. Forecasting the 21 ARENA sessions of December, the
+  shrunk group number did not beat the group's raw average or zero by the bar, and the plain side average beat both.
+  Compare groups on market-adjusted R; a group label is not a forecast. A group average needs about a fifth of the
+  sessions a single setup needs (median 893 vs 3,252 for +0.05 R at the study bar; 165-365 for the four broadest
+  groups): still not reps for any setup. KQ-10 PROMISING by the letter on one clause (negative groups stayed
+  negative: 9 of 14), unreviewed, 61 configurations. (kestrel/runs/2026-12-31-KQ-partial-pooling/NOTES.md §1-§5)
+
 ## 8. Data rules
 - Live journals: `git show origin/mcf-data*:journal.db`, run_id 1, kind 'paper', closed lots; LR8 via
   `mcf.costs.cost_r_lr8`; identical signals across accounts count once (strategy|symbol|date|HH:MM). (research/
