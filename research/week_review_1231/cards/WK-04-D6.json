@@ -1,0 +1,41 @@
+{
+ "id": "WK-04-D6",
+ "title": "D6: start the session and the in-session jobs ourselves instead of waiting for GitHub's schedule?",
+ "question": "GitHub's schedule started 0 of 4 sessions this week and delivered every in-session job after 15:00 ET. The evening jobs now start from our own closing chain (WK-04, no decision needed). Do you want the same for the session-start and in-session jobs: (a) the 10:08 late-start check started by the running trade job, (b) the compass 15-minute marks started in-session, (c) one extra early-morning session start? These sit next to protected items PROT-03 (session guard) and PROT-13 (job hand-over), so nothing is changed without your yes. You can add a comment or condition to any pick.",
+ "recommendation": "Say yes to (a) and (b) only, as report / alert jobs that place no orders, and keep the morning start as it is until a restart drill is run: the late-start alert has arrived 5.5 to 8.5 hours late on 5 of 5 runs, so today it cannot warn anyone in time.",
+ "options": [
+  {"code": "D6 a+b", "label": "Yes to (a) late-start check and (b) compass marks from our own dispatch; morning start unchanged"},
+  {"code": "D6 all", "label": "Yes to all three, the extra morning start only after a restart drill and a skeptic review"},
+  {"code": "D6 a", "label": "Only (a): the late-start check on time"},
+  {"code": "D6 no", "label": "No change: keep all three on GitHub's schedule plus the current Claude starts"}
+ ],
+ "comment_allowed": true,
+ "chart": {
+  "type": "bar",
+  "title": "Runs this week (12-28 to 01-01, 4 sessions + the holiday): GitHub schedule vs our own dispatch",
+  "x_label": "job",
+  "y_label": "runs",
+  "labels": ["Session start (trade)", "Late-start check", "Compass marks", "Watchdog", "Hunch loop", "Session guard"],
+  "series": [
+   {"name": "Schedule runs that arrived", "data": [10, 5, 21, 9, 10, 9]},
+   {"name": "Schedule runs that arrived when due", "data": [0, 0, 0, 0, 0, 0]},
+   {"name": "Runs started by dispatch", "data": [9, 0, 11, 178, 11, 0]}
+  ],
+  "notes": [
+   "Source: GitHub Actions run records (REST, read-only), runs created 2026-12-28..2027-01-01 UTC, counted 2027-01-02. No trade or R figure on this card.",
+   "When due = session start before 09:30 ET; late-start check 09:50-10:45 ET; compass, watchdog and hunch before 15:00 ET; session guard before 09:50 ET.",
+   "Session start: 4 of 4 sessions were started by dispatch at 08:35-08:51 ET; the 10 schedule runs arrived 14:51-18:50 ET.",
+   "Late-start check: due 10:08 / 10:23 ET, arrived 15:42-18:46 ET on all 5 days; it has no dispatch start at all.",
+   "Compass: 21 schedule runs arrived 15:26-23:19 ET; the 11 dispatch runs (10:33-16:33 ET) are the Claude hourly monitor.",
+   "Watchdog: 178 runs started by the trade jobs, 9 by schedule (15:11-20:47 ET).",
+   "Evening jobs (not part of this decision): store-bars, primary-candidates and tags1 each got 5 schedule runs at 20:56-23:59 ET and 4 dispatch runs at 17:08-20:33 ET; EOD was started by the closing run on 4 of 4 sessions at 15:57-15:59 ET."
+  ]
+ },
+ "evidence_files": [
+  "research/week_review_1231/wk04/NOTES.md",
+  "research/week_review_1231/wk04/run_counts_1228_0101.json",
+  "research/week_review_1231/REVIEW.md",
+  "research/explorer/2026-12-24-A-ops-schedule/NOTES.md"
+ ],
+ "conflict_note": "PROT-03 (session guard) and PROT-13 (successor-job hand-over) are protected: a change to how sessions start needs the fire / restart drill in their Change guard column plus your approval, and a rule-27 skeptic review because it is on the live path. ACCEL-LATESTART was approved 2026-12-24 as 'alert only': option (a) keeps it alert-only and changes only who starts the check. The 12-24 ops study found no provable R loss from late starts (+1.5R, range -30 to +29, Live), so this is about reliability, not a measured gain."
+}

@@ -1,0 +1,140 @@
+{
+ "id": "WK-09",
+ "code": "PILE-SHADOW",
+ "update_of": "PILE-SHADOW (open since 2026-12-04, docs/live/decisions.json)",
+ "title": "Pile-up guard, record-only: the 20-session −2R stop readout is in — answer PILE-SHADOW once",
+ "question": "The −2R per-setup stop has now run 20 sessions in every account (12-03..12-31). Start the record-only pile-up log (would-skip lots once a setup is past −4R on the day; no trade changes), yes / no / with a condition?",
+ "recommendation": "Yes, record-only with the 12-07 condition: the −2R stop's own blocking is a coin flip (+128.5R saved, −58.3R without one day, day t +0.44), while setup-days still ran −535.9R past −4R on all 20 sessions, which is the part only this log can measure.",
+ "options": [
+  {
+   "code": "PILE-SHADOW yes+tag",
+   "label": "Yes, record-only, plus tag lots opened while the setup holds 8 or more open lots (recommended)"
+  },
+  {
+   "code": "PILE-SHADOW yes",
+   "label": "Yes, record-only as first proposed (−4R line only)"
+  },
+  {
+   "code": "PILE-SHADOW no",
+   "label": "No: close the card, the −2R stop stays as it is"
+  }
+ ],
+ "comment_allowed": true,
+ "chart": {
+  "type": "bar",
+  "title": "Per session, non-Graveyard: R the −2R stop saved (+) or cost (−) [What-if, corrected] vs R lost past −2R on setup-days it did not stop [Live, LR8]",
+  "x_label": "session",
+  "y_label": "R",
+  "labels": [
+   "12-03",
+   "12-04",
+   "12-07",
+   "12-08",
+   "12-09",
+   "12-10",
+   "12-11",
+   "12-14",
+   "12-15",
+   "12-16",
+   "12-17",
+   "12-18",
+   "12-21",
+   "12-22",
+   "12-23",
+   "12-24",
+   "12-28",
+   "12-29",
+   "12-30",
+   "12-31"
+  ],
+  "series": [
+   {
+    "name": "−2R stop: saved (+) / cost (−), What-if corrected",
+    "data": [
+     23.6,
+     -50.5,
+     18.6,
+     12.6,
+     186.8,
+     -59.1,
+     22.8,
+     -109.7,
+     -65.3,
+     -68.1,
+     29.0,
+     72.3,
+     10.3,
+     4.1,
+     3.3,
+     0.3,
+     -12.7,
+     1.8,
+     -0.1,
+     108.4
+    ]
+   },
+   {
+    "name": "R past the −2R line, Live",
+    "data": [
+     -39.8,
+     -27.5,
+     -24.4,
+     -8.5,
+     -47.7,
+     -93.9,
+     -117.5,
+     -48.1,
+     -27.4,
+     -57.0,
+     -48.9,
+     -40.4,
+     -7.4,
+     -35.1,
+     -19.1,
+     -19.3,
+     -7.9,
+     -26.6,
+     -28.2,
+     -122.2
+    ]
+   }
+  ]
+ },
+ "key_numbers": {
+  "stop_effect_R_20_sessions": 128.5,
+  "stop_effect_wo_best_day": -58.3,
+  "stop_day_t": 0.44,
+  "stop_best_day": "2026-12-09 +186.8R (one setup +200.7R)",
+  "raw_whatif_blocked_R": 48.8,
+  "setups_better": 34,
+  "setups_better_R": 563.7,
+  "setups_worse": 29,
+  "setups_worse_R": -433.8,
+  "setups_flat": 14,
+  "better_still_better_wo_best_day": 14,
+  "live_setup_days": 1179,
+  "live_setup_days_below_m2": 228,
+  "live_R_past_m2": -846.6,
+  "live_setup_days_below_m4": 107,
+  "live_R_past_m4": -535.9,
+  "sessions_with_overshoot": "20 of 20",
+  "live_total_R_non_graveyard": -304.3,
+  "sources": "Stop effect = What-if (journal run 2, engine R, corrected what-if: first signal per account-name-day, 0.05R haircut), not Live. Overshoot = Live, LR8 R after costs. Non-Graveyard, 2026-12-03..12-31, 20 sessions."
+ },
+ "caveats": [
+  "The stop's total is one day: without 12-09 it is −58.3R; raw (no haircut) the blocked signals made +48.8R.",
+  "R past the line is the size of the tail, not what a guard would save: the same piling-up made +1,069.4R on 147 setup-days above +2R.",
+  "Rule changes inside the window: ARENA 12-02, HALT-SCALE 12-03, ROT-B8 and seat fills 12-28..12-30."
+ ],
+ "evidence_files": [
+  "research/week_review_1231/wk09/LATCH_READOUT.md",
+  "research/week_review_1231/wk09/out/latch_readout.json",
+  "research/week_review_1231/wk09/out/latch_per_setup.csv",
+  "research/week_review_1231/wk09/out/latch_per_family.csv",
+  "research/week_review_1231/wk09/out/live_overshoot_per_setup.csv",
+  "research/consultant_p4_1204/MONDAY_PLAN.md",
+  "research/owner_inbox/2026-12-07.md"
+ ],
+ "conflict_note": "Caps are on the rule-26 guardrail list (P8 daily caps cut R 50–100%, research/consultant_p3/RESULTS.md; cross-setup entry caps STOP2) and the owner refused LATCH-CLOSE on 11-21; PROT-21 protects the −2R stop and −20R halt. This card asks only for a record-only log: no stop, cap or code on a live path changes, and any live guard later is a separate owner decision. It is a research-log question, not a decision on a live loss.",
+ "disclaimer": "Educational only — not financial advice."
+}
