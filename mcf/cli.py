@@ -225,7 +225,7 @@ def cmd_live(args, cfg):
         runner.health.update(earnings_excluded=len(eb["symbols"]), earnings_source=eb["source"],
                              earnings_complete=eb["complete"])
     runner.run(until=until)
-    paths = ["status.json", "journal.db", "universe.csv", "setups", "earnings", "polls", "quotes", "adopted"]
+    paths = ["status.json", "journal.db", "universe.csv", "setups", "earnings", "earnings_cal", "polls", "quotes", "adopted"]
     end = pd.Timestamp.now(tz=NY)
     if runner.session_done or end.time() >= pd.Timestamp(cfg["session"]["flatten_by"]).time():   # LR1: half days
         from .report.daily_review import write_review
