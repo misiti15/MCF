@@ -53,7 +53,7 @@ W("\nHalves at h = 2 / h = 3 (skill 1st half -> 2nd half):\n\n| Reading | h = 2 
 for v in BB: W(f"| `{v}` | " + " | ".join(f"{g(V, v, l).h1_skill:+.4f} -> {g(V, v, l).h2_skill:+.4f} (z {g(V, v, l).skill_diff_z:+.2f})" for l in ["h2", "h3"]) + " |")
 W("\n## 5. The two T2 primaries by month (PLUS over FULL, FULL over NOLEV)\n")
 if (R / "t2_months.csv").exists():
-    T2 = pd.read_csv(R / "t2_months.csv"); T2 = T2[(T2.label == "M1") & (T2.role == "primary")]; W("Source: 2-year backtest bars, `t2_months.csv` (T2's own fits, not refitted here). Paired Brier skill in %, x 1000 in the month columns.\n"); TH = ("| Comparison | " + " | ".join(m[2:] for m in months) + " | months above 0 | 1st half mean | 2nd half mean |\n|" + "---|" * (len(months) + 4)
+    T2 = pd.read_csv(R / "t2_months.csv"); T2 = T2[(T2.label == "M1") & (T2.role == "primary")]; W("Source: 2-year backtest bars, `t2_months.csv` (T2's own fits, not refitted here). Paired Brier skill in %, x 1000 in the month columns.\n"); TH = ("| Comparison | " + " | ".join(m[2:] for m in months) + " | months above 0 | 1st half mean | 2nd half mean |\n|" + "---|" * (len(months) + 4))
     nm2 = T2.month.astype(str).nunique()
     if nm2 < 16: W(f"**PARTIAL: `t2_months.csv` held {nm2} of 16 months when this page was written** (T2 was still fitting). The counts below are of the months present only; for the full 16 see T2.md.\n")
     W(TH)
@@ -61,7 +61,7 @@ if (R / "t2_months.csv").exists():
     for c, f in T2.groupby("cmp", sort=False):
         f = f.set_index("month").brier_skill; f.index = f.index.astype(str); W(f"| {c} | " + " | ".join(f"{1000 * f[m]:+.1f}" if m in f.index else "n/a" for m in months) + f" | {int((f > 0).sum())} of {len(f)} | {hm(f, months[:8])} | {hm(f, months[8:])} |")
     W("\nHalf means are plain means of the monthly skills (not row-weighted); the pooled figure and its CI are in T2's own table.\n")
-else: W("**GAP, NOT RUN HERE:** `results/t2_months.csv` did not exist when T4 finished. The writer must fill the months-positive count of PLUS over FULL and FULL over NOLEV (of 16): see T2.md from T2's own output; nothing on this page stands in for it.\n")
+else: W("**GAP, NOT RUN HERE:** `results/t2_months.csv` did not exist when T4 finished. The writer must fill the months-positive count of PLUS over FULL and FULL over NOLEV (of 16) from T2's own output: see T2.md; nothing on this page stands in for it.\n")
 head = (Path(__file__).parent / "t4_head.md").read_text() if (Path(__file__).parent / "t4_head.md").exists() else "Educational only — not financial advice\n\n# I16 T4 (head not written yet)\n"
 tail = (Path(__file__).parent / "t4_tail.md").read_text() if (Path(__file__).parent / "t4_tail.md").exists() else ""
 (R / "T4.md").write_text(head.rstrip("\n") + "\n\n" + "\n".join(o).replace("\n\n\n", "\n\n") + "\n" + tail); print("wrote", R / "T4.md", len("\n".join(o)))
