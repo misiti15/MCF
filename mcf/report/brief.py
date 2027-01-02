@@ -28,7 +28,9 @@ def _fmt(v, kind="r"):
     return {"r": f"{v:+.2f}R", "pct": f"{v * 100:.1f}%", "usd": f"${v:,.0f}"}[kind]
 
 
-def build_brief(journal: Journal, day: str | None = None, kind: str = "paper", dashboard_url: str | None = None):
+def build_brief(journal: Journal, day: str | None = None, kind: str = "paper", dashboard_url: str | None = None,
+                spy_bars: pd.DataFrame | None = None):
+    """spy_bars: optional SPY bars of the day, only for the SPY 09:50->15:55 range beside the target line (display)."""
     from ..costs import with_cost_r
 
     tr = with_cost_r(journal.trades(kind=kind))   # LR2: every R in the brief is R after costs
@@ -70,6 +72,14 @@ def build_brief(journal: Journal, day: str | None = None, kind: str = "paper", d
     text = [subject, ""] + [" | ".join(map(str, r)) for r in [head] + rows] + ["", "By setup today:"]
     text += [f"  {k}: {int(v.trades)} trades, win {_fmt(v.win, 'pct')}, {_fmt(v.exp)}, {_fmt(v.pnl, 'usd')}"
              for k, v in by_setup.iterrows()]
+    tgt = None
+    try:   # HK-0102 (GW10 proposal 1): target exits of lots that HAVE a target, SPY range beside it (display only)
+        from . import targets as T
+
+        tgt = T.line(T.target_stats(today), T.spy_ranges(spy_bars).get(day))
+        text += ["", tgt]
+    except Exception as e:   # noqa: BLE001 - display only
+        text += ["", f"Target-exit line unavailable ({type(e).__name__})"]
     text += ["", "What to improve:"] + [f"  - {n}" for n in notes or ["Nothing flagged."]]
     score = None
     try:   # C3-SCORE (owner 2026-11-18): the Primary scorecard line, dashboard R next to account R
@@ -95,6 +105,7 @@ def build_brief(journal: Journal, day: str | None = None, kind: str = "paper", d
 <h3 style="font-size:15px">By setup today</h3>
 <table style="border-collapse:collapse"><tr><th {td}>Setup</th><th {td}>Trades</th><th {td}>Win %</th><th {td}>Avg</th><th {td}>P/L</th></tr>{setups}</table>
 {f'<p style="font-size:13px">{html.escape(score)}</p>' if score else ''}
+{f'<p style="font-size:13px">{html.escape(tgt)}</p>' if tgt else ''}
 <h3 style="font-size:15px">What to improve</h3><ul>{''.join(f'<li>{html.escape(n)}</li>' for n in notes or ['Nothing flagged.'])}</ul>
 {f'<p><a href="{html.escape(dashboard_url)}">Open the dashboard</a></p>' if dashboard_url else ''}
 <p style="color:#52514e;font-size:12px">{DISCLAIMER}</p></div>"""

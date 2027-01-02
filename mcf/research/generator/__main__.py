@@ -76,6 +76,12 @@ def main(argv=None):
         print(f"{p['name']}{tag}: train {tr['n']} trades {tr['exp_r']}R t {tr['t']} | valid {va['n']} {va['exp_r']}R t {va['t']}"
               f" | {p['screen']['per_day']}/day (expected live {p['screen'].get('expected_live_per_day')}/day)"
               f" | score {p['screen']['score']}")
+        rb = p["screen"].get("robust") or {}
+        if "day_t" in rb:   # HK-0102 (GW6 P2): 2-year screen, report only
+            f = lambda v, fmt: "n/a" if v is None else format(v, fmt)
+            print(f"    2-year screen: best-day share {f(rb['best_day_share'], '.0%')}, avg R w/o best day "
+                  f"{f(rb['avg_r_wo_best_day'], '+.3f')}, w/o top 2 days {f(rb['avg_r_wo_top2_days'], '+.3f')}, "
+                  f"day t {f(rb['day_t'], '.2f')} ({rb['days']} sessions)")
     print(f"runtime {time.time() - t0:.0f}s. Educational only - not financial advice.")
     return 0
 

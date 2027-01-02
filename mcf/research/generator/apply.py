@@ -208,6 +208,10 @@ def run(date: str, n: int = 10, apply: bool = False, n_specs: int = 3000, seed: 
         if p["key"] in seed_meta:
             stats["seed"] = seed_meta[p["key"]]
         stats["expected_live_per_day"] = E.expected_live_per_day(stats.get("per_day_median60"))   # GX5
+        try:   # HK-0102 (GW6 P2): report only, computed after the picks are made (pick selection unchanged)
+            stats["robust"] = S.robust_stats(P, s)
+        except Exception as e:   # noqa: BLE001 - a missing robustness column never stops a run
+            stats["robust"] = {"source": "2-year screen", "error": type(e).__name__}
         out.append({"name": nm, "module": f"research/generator/modules/{module_slug(s, date, i)}.py", "spec": s.canon(),
                     "display": display_name(s), "what": what(s), "screen": stats})
     finalists = []
@@ -230,6 +234,9 @@ def run(date: str, n: int = 10, apply: bool = False, n_specs: int = 3000, seed: 
            "expected_live": {**{k: E.entry(v) for k, v in sorted(prior_eval.items())},
                              **{x["name"]: E.entry(x["screen"]) for x in out}},
            "expected_live_basis": E.basis(),
+           "robust_note": "picks[].screen.robust (HK-0102, GW6 P2): 2-year screen best-day share of total R, avg R w/o "
+                          "best day, avg R w/o top 2 days, day-clustered t (mcf/analytics/robust.py) on the pick's "
+                          "screen trades (train + valid). Report only: not used to rank or pick.",
            "applied": bool(apply), "runtime_s": round(time.time() - t0),
            "note": "Quick screen, open history only (train <= 2025-12, valid 2026-01..2026-10-07), costs in, "
                    "first qualifying bar per symbol-day, day-clustered t. No locked holdout; not a tested edge. "
