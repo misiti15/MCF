@@ -136,3 +136,10 @@ Done 2027-01-02 before any fit, with no label, forward return or R read. Script:
 6. **One pack, one source:** T1, T2 and T4 read the stored float16 pack only.
 
 **Left open, stated so nobody fills it in later:** prior-day levels are constant all session, so several of `pd_zone`, `pd_pos`, `pd_near`, `pdh`, `pdl`, `pdc_atr` passing together is one finding, not several; and `d100` = |`rn_side`|.
+
+**Pack spot-check (added when the build finished 2027-01-02; still no outcome read: `code/prereg_check.py` part D, row counts only).**
+- **Pack:** `/home/user/ie/pack` (not in git, 2.6 GB), 438 sessions 2025-04-04..2026-12-31, 200 names, 121 bars (b = 6..126), built from the 200 complete 1-min files (all three fetch logs end with DONE) in 14 chunks with the pre-registered `pdlib.py`. Meta keys: `dates`, `symbols`, `base`, `vwap` (empty), `pd` (9), `pd_cat` (7), `pd_own` (6), `pd15`, `nolev`, `micro`, `ctx`, `g0`.
+- **Stored against fresh values** computed from each name's FULL history (not the build's chunk), all 15 readings, traded bars 6..126: AAPL, SPY (306 bars each) and RWM (293) x sessions 2026-12-24, 12-28, 12-31, plus CRWV x the pack's first 3 sessions (363 bars; 5 to 7 sessions after its first bar): 0 missing-value mismatches; the 7 categories, `d100` and `rn_side` exact; the others within 0.05% (float16 rounding). So the chunked build and its 24-session warm-up change nothing, and the columns sit on the right name and bar.
+- **Missing share** on the 10,495,293 rows with a trade at b and at b+1: 0.0000 for 14 readings, 0.0001 for `rn_atr` (a new listing's first 14 sessions). Every category value occurs: `d05` 0..2, `d10` 0..5, `on_round` 0 / 1, `pd_zone` -2, -1, 1, 2, `pd_break` -2..2, `pd_touch` -1..1, `rn_cross` -1..1. |`rn_side`| = `d100` on all 10,495,293 rows.
+- **`ielib.Pack` loads; `Pack.folds` yields 16 months** 2025-09..2026-12 (train 2,426,107 to 5,780,875 rows, test 447,814 to 551,832).
+- **Rows per session:** median 24,175, largest 24,200; five half days have about 12,500 to 12,600 (2025-07-03, 2025-11-28, 2025-12-24, 2026-11-27, 2026-12-24).
