@@ -1,0 +1,77 @@
+{
+ "id": "WK-06A",
+ "title": "Setup Generator: pick new setups on trades Live would actually take?",
+ "question": "The generator ranks ideas on every signal in the 2-year screen, but Live refuses many of them (spread, cost filter, borrow, $5). A second 'masked' pick list (TRAD1) now prints beside the current one, report only. Should the pick basis switch to the masked list once the forward bar is met? A pick can carry a comment or condition.",
+ "recommendation": "Keep seating on the current basis for now, let the next 2 batches also seat the masked-only picks in otherwise-free seats so the bar can be scored on Live, and decide the switch when it is scored once.",
+ "options": [
+  {
+   "code": "WK-06A test",
+   "label": "Next 2 batches: seat masked-only picks too (free seats only, labelled); score the bar once, then ask me"
+  },
+  {
+   "code": "WK-06A auto",
+   "label": "Switch the pick basis to the masked list automatically if the bar is met (no second ask)"
+  },
+  {
+   "code": "WK-06A print",
+   "label": "Print both lists only; seat the current list; ask me again after 2 batches"
+  },
+  {
+   "code": "WK-06A no",
+   "label": "Keep the current basis; stop the side-by-side after 2 batches"
+  }
+ ],
+ "comment_allowed": true,
+ "chart": {
+  "type": "bar",
+  "title": "Why the current pick basis is in question (share, %)",
+  "x_label": "",
+  "y_label": "%",
+  "labels": [
+   "Signals skipped, non-Graveyard, week 12-28 (Live)",
+   "Tier-1 specs that lose on their 2026 block under LR8 (2-year screen, 100 of 284)",
+   "Extra picks that never signalled (Live, 14 of 17)",
+   "Picks that signalled within 3 sessions (Live, 3 of 17)",
+   "Forward bar: picks signalling within 3 sessions"
+  ],
+  "series": [
+   {
+    "name": "share %",
+    "data": [
+     64,
+     35,
+     82,
+     18,
+     50
+    ]
+   }
+  ],
+  "annotations": [
+   {
+    "at": "Forward bar: picks signalling within 3 sessions",
+    "text": "bar >= 50%, AND blocked share >= 15 points lower"
+   }
+  ]
+ },
+ "numbers": [
+  "Live, week of 12-28: 64% of non-Graveyard signals skipped; Live never took 63% of the screen's signals (A10)",
+  "2-year screen (A10, one look, not a finding): 100 of 284 tier-1 specs lose on their 2026 block once LR8 is charged",
+  "Live: 14 of the 17 extra picks (GEN-EXTRA-1228 / 1229) never signalled; 3 of 17 signalled within their first 3 sessions",
+  "GW17 (2-year backtest, 163 setups): the exact 0.15R cost filter carries +0.029R of the +0.030R gate lift; spread proxy ~0 (AUC 0.756, over-blocks); borrow proxy weak",
+  "A10: a pick's screen score shows no visible link to its Live result (corr 0.01, 110 picks)",
+  "Mask TRAD1 = ONE configuration (PREREG.md): $5 minimum, exact 0.15R cost filter, 30 bp / 25%-of-stop spread proxy, easy-to-borrow proxy for shorts, LR8-basis R. Configurations tried: 1",
+  "Forward bar (scored once after both batches reach 10 sessions, Live): blocked share of signals at least 15 points lower AND >= 50% of picks signal within 3 sessions. Live avg R w/o best day, best-day share, day t and w/o top 2 days are shown beside it, not used as the bar at these reps",
+  "Rule changes around the window: ARENA rulebook 12-02 (0.15R cost filter and -2R per-setup stop everywhere), ROT-B8 / ACCEL-K12 12-28, seat fills 12-28..12-30"
+ ],
+ "if_yes": "'test': the next 2 weekly batches seat the current list as today PLUS masked-only picks into free seats (labelled 'masked basis / TRAD1', ledger + assignments as usual, no crowding). 'auto': the basis switch ships as an after-hours PR once the bar is scored and met. Nothing changes without an answer: both lists print, the current list is seated.",
+ "evidence_files": [
+  "research/week_review_1231/wk06/PREREG.md",
+  "research/week_review_1231/wk06/NOTES.md",
+  "research/week_review_1231/REVIEW.md",
+  "research/explorer/2026-12-25-A-generator-throughput/NOTES.md",
+  "research/bdi/greenweek_0102/gates/NOTES.md"
+ ],
+ "conflict_note": "Rule-26 neighbour ('GEN output without a mechanism') and Testing admission (owner 2026-11-19): a masked-only pick is tier 1 on the masked screen, not always on the current screen, so seating it is a change to how generator picks are admitted. Caveat: masking removes losers, so the masked tier 1 looks better on the screen by construction; this is a reps / tradability fix, not an edge claim. Without seating masked-only picks the bar can only be scored on picks that happen to be on both lists. No live filter (PROT-19 / 20 / 22 / 32) is touched by any option.",
+ "source": "Live (journals, LR8) for skip / signal counts; 2-year screen (generator quick screen) and 2-year backtest (GW17) as labelled. Never blended.",
+ "disclaimer": "Educational only — not financial advice"
+}

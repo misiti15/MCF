@@ -1,0 +1,69 @@
+{
+ "id": "WK-03b",
+ "title": "Graveyard trade journal hits GitHub's 100 MB file limit around 01-22: allow a monthly archive of old rows?",
+ "question": "The Graveyard journal file is 80.1 MB and grows about 1.4 MB a session; GitHub rejects files over 100 MB, so its state push would start failing around 01-22. May I move rows older than the previous calendar month into separate monthly archive files on the same branch (nothing deleted, no value changed), Graveyard first? This may conflict with your DQ-P3 rule \"journals never rewritten\" (2026-11-18) — do you still want to proceed? Your pick can carry a comment or condition.",
+ "recommendation": "Yes to the monthly archive: on a copy it cut the file from 80.1 MB to 32.0 MB with every row byte-identical and every leaderboard, C20 and foot-race total unchanged once the reports read the archive files too, so the report change goes in first and the archive runs on the weekend of 01-09/10.",
+ "options": [
+  {
+   "code": "WK-03b yes",
+   "label": "Yes: monthly archive, Graveyard first (report change + skeptic review + restart drill before it runs; other accounts only past 60 MB)"
+  },
+  {
+   "code": "WK-03b lite",
+   "label": "Stop-gap only: archive old signal and order rows, keep every trade row in the main file (47.3 MB; buys about three months; leaderboard / C20 / foot race need no change)"
+  },
+  {
+   "code": "WK-03b year",
+   "label": "Split by year or quarter instead (same work and same report change; the new file is back at 85 MB by about early April)"
+  },
+  {
+   "code": "WK-03b lfs",
+   "label": "Git LFS instead (no rows moved; every report still has to change, and about 6 GB a day of uploads becomes a paid bill)"
+  },
+  {
+   "code": "WK-03b no",
+   "label": "No change for now (size alarm only: warning about 01-07, fault alert about 01-14, Graveyard push rejected about 01-22)"
+  }
+ ],
+ "comment_allowed": true,
+ "chart": {
+  "type": "line",
+  "title": "Graveyard journal.db size by week (MB) — measured 80.1 MB on 12-31, then projected at 1.43 MB a session; archive applied the weekend of 01-09/10 and again on 02-01",
+  "x_label": "Friday",
+  "y_label": "MB",
+  "labels": ["12-31", "01-08", "01-15", "01-22", "01-29", "02-05", "02-12", "02-19"],
+  "series": [
+   {"name": "No archive", "data": [80.1, 87.2, 94.4, 100.1, 107.3, 114.4, 121.6, 127.3]},
+   {"name": "Monthly archive", "data": [80.1, 87.2, 46.3, 52.0, 59.2, 34.3, 41.5, 47.2]},
+   {"name": "GitHub limit", "data": [100, 100, 100, 100, 100, 100, 100, 100]},
+   {"name": "Warning level", "data": [85, 85, 85, 85, 85, 85, 85, 85]}
+  ],
+  "note": "Dry run on a copy (Live journal through 2026-12-31): main file 32.0 MB after the archive (pass bar 40 MB), archives 5.8 MB (October) and 40.3 MB (November). Projection, not a promise."
+ },
+ "key_numbers": {
+  "source": "Live journal, origin/mcf-data-graveyard as of the 2026-12-31 session; dry run on a scratch copy, nothing applied",
+  "size_mb": {"original": 80.1, "main_after_archive": 32.0, "archive_2026_10": 5.8, "archive_2026_11": 40.3, "lite_variant_main": 47.3},
+  "rows_identical_after_rejoin": {"trades": 56722, "signals": 69834, "orders": 25894},
+  "reader_totals_original_vs_archive_aware": {
+   "c20_lots_all_accounts": [49368, 49368],
+   "c20_total_r_lr8_all_accounts": [-6960.28, -6960.28],
+   "graveyard_total_r_lr8": [-2277.87, -2277.87],
+   "graveyard_pnl_usd": [-10627.42, -10627.42],
+   "leaderboard_graveyard_trades": [16463, 16463],
+   "footrace_exit_archive_retire_lists": ["4 / 1 / 7", "4 / 1 / 7"]
+  },
+  "if_reports_are_not_changed_first": "Graveyard lots read 4,807 instead of 16,463 and Graveyard total R −546.92 instead of −2,277.87 (October–November missing), so the report change must be merged before any archive runs",
+  "other_accounts_100mb_dates": {"gen": "2027-07-16", "testing2": "2027-09-03", "primary": "2027-09-24", "testinge": "2027-11-09", "testingf": "2027-11-29", "testingd": "2028-01-03", "explore1": "2028-01-24", "testing": "2028-03-23", "livelab": "2028-04-17"}
+ },
+ "evidence_files": [
+  "research/week_review_1231/wk03b/NOTES.md",
+  "research/week_review_1231/wk03b/dryrun_v1.json",
+  "research/week_review_1231/wk03b/dryrun_v2.json",
+  "research/week_review_1231/wk03b/reader_diff.json",
+  "research/week_review_1231/wk03b/branch_sizes.json",
+  "research/week_review_1231/wk07/NOTES.md"
+ ],
+ "conflict_note": "Possible conflict with DQ-P3 / rule 32 (owner 2026-11-18) \"journals never rewritten\": the archive changes no value (rows move byte-for-byte; the re-joined tables hash to the original) and deletes nothing (rule 20), but the journal.db file itself is rewritten, so this is asked, not assumed. PROT-13 (restart restore / hand-over) is adjacent: the runner's restart reads only today's rows, which stay in the main file and were identical in the dry run, but the restart drill in its change guard has not been run and is required before applying. The Journal class is on the live path, so rule 27 (skeptic review before merge) applies. Applied only outside market hours. Nothing has been applied to any state branch.",
+ "fallback_if_no": "The size alarm (PR #357) still warns at 85 MB and raises a system-fault alert at 92 MB; the Graveyard push is expected to be rejected about 01-22. Cheapest stop-gap is 'WK-03b lite' (47.3 MB, no change to the leaderboard / C20 / foot-race reports). Git LFS and a yearly split both need the same report change as the archive and are worse on cost or headroom.",
+ "disclaimer": "Educational only — not financial advice"
+}

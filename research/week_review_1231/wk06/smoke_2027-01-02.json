@@ -1,0 +1,1747 @@
+{
+ "date": "2027-01-02",
+ "seed": 20270102,
+ "n_tried": 1500,
+ "n_scored": 904,
+ "n_tier1": 9,
+ "rejected_before_screen": {
+  "invalid": 147,
+  "seen": 6,
+  "tried_family": 0,
+  "dup": 0
+ },
+ "prior_families_avoided": 188,
+ "overlap_sample_months": [
+  "2025-06",
+  "2026-03"
+ ],
+ "seeds": null,
+ "picks": [
+  {
+   "name": "GEN-270102-01-BullDiv-MACDhlem0p077-VWAPatrlem0p16-PM-BRvwlt0p4-hold-long",
+   "module": "research/generator/modules/GEN-270102-01-bulldiv-pm-long.py",
+   "spec": {
+    "side": "long",
+    "window": "PM",
+    "geom": "hold",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "breadth",
+      "<",
+      0.4
+     ],
+     [
+      "bull_div",
+      "==",
+      1.0
+     ],
+     [
+      "macd_hist",
+      "<=",
+      -0.077
+     ],
+     [
+      "vwap_atr",
+      "<=",
+      -0.16
+     ]
+    ]
+   },
+   "display": "Generated: BullDiv, MACDhlem0p077 PM long (BRvwlt0p4, hold)",
+   "what": "Buy on the first 5-minute bar closing 13:00-15:00 ET where the share of stocks above their VWAP is below 0.4; 20-bar low with RSI above its low (frame column) = 1; macdPct minus its in-day EMA9 (histogram) <= -0.077; close - session VWAP in daily ATRs <= -0.16 (stocks with 20-day average dollar volume >= $150M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+   "screen": {
+    "key": "64013d4a2ac1cbf8",
+    "train": {
+     "n": 1461,
+     "exp_r": 0.0245,
+     "t": 0.26,
+     "win": 0.493,
+     "days": 44
+    },
+    "valid": {
+     "n": 2381,
+     "exp_r": 0.0218,
+     "t": 0.24,
+     "win": 0.471,
+     "days": 63
+    },
+    "all": {
+     "n": 3842,
+     "exp_r": 0.0228,
+     "t": 0.34,
+     "win": 0.479,
+     "days": 107
+    },
+    "exp_up": 0.7881,
+    "exp_down": -0.1739,
+    "exp_flat": 0.2445,
+    "excess_train": 0.1,
+    "excess_valid": 0.1087,
+    "per_day": 18.471,
+    "per_day_valid": 19.358,
+    "per_day_median60": 2.0,
+    "per_day_mean60": 17.45,
+    "recent_window": [
+     "2026-04-06",
+     "2026-06-30"
+    ],
+    "counts60": [
+     8,
+     8,
+     39,
+     0,
+     14,
+     0,
+     0,
+     0,
+     21,
+     8,
+     0,
+     82,
+     14,
+     188,
+     0,
+     4,
+     0,
+     11,
+     0,
+     4,
+     6,
+     0,
+     0,
+     56,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     38,
+     0,
+     0,
+     0,
+     0,
+     0,
+     21,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     50,
+     31,
+     21,
+     60,
+     14,
+     0,
+     29,
+     10,
+     119,
+     0,
+     8,
+     17,
+     109,
+     39,
+     13,
+     0,
+     0
+    ],
+    "tier1": true,
+    "score": 0.49,
+    "max_overlap": 0.414,
+    "overlap_with": "LD2-qqq-dip015-breadthturn-tqqq-t05s1-long",
+    "date": "2027-01-02",
+    "expected_live_per_day": 2.2,
+    "robust": {
+     "source": "2-year screen",
+     "n": 3842,
+     "days": 107,
+     "best_day_share": 1.079,
+     "avg_r_wo_best_day": -0.0019,
+     "avg_r_wo_top2_days": -0.0251,
+     "day_t": 2.24
+    }
+   },
+   "masked_view": {
+    "train": {
+     "n": 1119,
+     "exp_r": 0.0077,
+     "t": 0.08,
+     "win": 0.497,
+     "days": 44
+    },
+    "valid": {
+     "n": 1956,
+     "exp_r": 0.0235,
+     "t": 0.27,
+     "win": 0.476,
+     "days": 63
+    },
+    "per_day": 14.784,
+    "tier1": true,
+    "score": 0.33,
+    "trad": {
+     "signals": 3842,
+     "kept": 3075,
+     "blocked_share": 0.2,
+     "by_rule": {
+      "price": 0.004,
+      "cost": 0.169,
+      "spread": 0.041,
+      "borrow": 0.0
+     },
+     "lr8_topup_avg_r": 0.0101
+    }
+   },
+   "also_masked": false
+  },
+  {
+   "name": "GEN-270102-02-VWAPxDn-EMAdiffge0p15-LUNCH-QQQgt0p3-holdtr-long",
+   "module": "research/generator/modules/GEN-270102-02-vwapx-lunch-long.py",
+   "spec": {
+    "side": "long",
+    "window": "LUNCH",
+    "geom": "holdtr",
+    "min_adv": 95000000.0,
+    "conds": [
+     [
+      "emaDiff",
+      ">=",
+      0.15
+     ],
+     [
+      "qqq_fo",
+      ">",
+      0.3
+     ],
+     [
+      "vwapReclaim",
+      "==",
+      -1.0
+     ]
+    ]
+   },
+   "display": "Generated: VWAPxDn LUNCH long (QQQgt0p3, holdtr)",
+   "what": "Buy on the first 5-minute bar closing 11:30-14:00 ET where QQQ's move since its open (%) is above 0.3; VWAP reclaim/loss over 3 bars (frame column) = -1; EMA9 vs EMA21 % (frame column) >= 0.15 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+   "screen": {
+    "key": "fa176080732608c2",
+    "train": {
+     "n": 678,
+     "exp_r": 0.0062,
+     "t": 0.09,
+     "win": 0.524,
+     "days": 38
+    },
+    "valid": {
+     "n": 2868,
+     "exp_r": 0.025,
+     "t": 0.15,
+     "win": 0.474,
+     "days": 68
+    },
+    "all": {
+     "n": 3546,
+     "exp_r": 0.0214,
+     "t": 0.16,
+     "win": 0.484,
+     "days": 106
+    },
+    "exp_up": 0.1835,
+    "exp_down": -0.3359,
+    "exp_flat": -0.0909,
+    "excess_train": 0.0932,
+    "excess_valid": 0.031,
+    "per_day": 17.048,
+    "per_day_valid": 23.317,
+    "per_day_median60": 13.5,
+    "per_day_mean60": 25.633,
+    "recent_window": [
+     "2026-04-06",
+     "2026-06-30"
+    ],
+    "counts60": [
+     0,
+     0,
+     0,
+     21,
+     0,
+     26,
+     61,
+     45,
+     7,
+     110,
+     0,
+     0,
+     51,
+     20,
+     33,
+     0,
+     0,
+     0,
+     0,
+     32,
+     0,
+     36,
+     95,
+     31,
+     21,
+     38,
+     0,
+     11,
+     33,
+     5,
+     0,
+     5,
+     46,
+     3,
+     29,
+     57,
+     0,
+     22,
+     0,
+     60,
+     45,
+     0,
+     93,
+     0,
+     57,
+     0,
+     0,
+     34,
+     75,
+     133,
+     0,
+     0,
+     11,
+     0,
+     16,
+     0,
+     0,
+     55,
+     65,
+     56
+    ],
+    "tier1": true,
+    "score": 0.34,
+    "max_overlap": 0.255,
+    "overlap_with": "GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long",
+    "date": "2027-01-02",
+    "expected_live_per_day": 14.85,
+    "robust": {
+     "source": "2-year screen",
+     "n": 3546,
+     "days": 106,
+     "best_day_share": 5.868,
+     "avg_r_wo_best_day": -0.1125,
+     "avg_r_wo_top2_days": -0.1243,
+     "day_t": -1.19
+    }
+   },
+   "masked_view": {
+    "train": {
+     "n": 535,
+     "exp_r": 0.0405,
+     "t": 0.53,
+     "win": 0.525,
+     "days": 38
+    },
+    "valid": {
+     "n": 2302,
+     "exp_r": 0.0306,
+     "t": 0.19,
+     "win": 0.484,
+     "days": 68
+    },
+    "per_day": 13.639,
+    "tier1": true,
+    "score": 0.44,
+    "trad": {
+     "signals": 3546,
+     "kept": 2837,
+     "blocked_share": 0.2,
+     "by_rule": {
+      "price": 0.003,
+      "cost": 0.15,
+      "spread": 0.062,
+      "borrow": 0.0
+     },
+     "lr8_topup_avg_r": 0.0262
+    }
+   },
+   "also_masked": true
+  },
+  {
+   "name": "GEN-270102-03-Ret15mATRlem0p069-UpWickge0p44-SMA50dlem0p3-LATE-SPYgt0p5-hold-long",
+   "module": "research/generator/modules/GEN-270102-03-ret15matr-lo-late-long.py",
+   "spec": {
+    "side": "long",
+    "window": "LATE",
+    "geom": "hold",
+    "min_adv": 20000000.0,
+    "conds": [
+     [
+      "ret3_atr",
+      "<=",
+      -0.069
+     ],
+     [
+      "sma50_dist_pct",
+      "<=",
+      -0.3
+     ],
+     [
+      "spy_fo",
+      ">",
+      0.5
+     ],
+     [
+      "upper_wick",
+      ">=",
+      0.44
+     ]
+    ]
+   },
+   "display": "Generated: Ret15mATRlem0p069, UpWickge0p44 LATE long (SPYgt0p5, hold)",
+   "what": "Buy on the first 5-minute bar closing 14:00-15:00 ET where SPY's move since its open (%) is above 0.5; 15-min change in daily ATRs <= -0.069; upper wick share of the bar (frame column) >= 0.44; close vs 5-min SMA50 % (frame column) <= -0.3 (stocks with 20-day average dollar volume >= $20M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+   "screen": {
+    "key": "7949080ec64e4ebf",
+    "train": {
+     "n": 999,
+     "exp_r": -0.015,
+     "t": -0.31,
+     "win": 0.504,
+     "days": 21
+    },
+    "valid": {
+     "n": 2826,
+     "exp_r": -0.0081,
+     "t": -0.21,
+     "win": 0.499,
+     "days": 38
+    },
+    "all": {
+     "n": 3825,
+     "exp_r": -0.0099,
+     "t": -0.32,
+     "win": 0.5,
+     "days": 59
+    },
+    "exp_up": 0.0139,
+    "exp_down": 0.6707,
+    "exp_flat": -0.1207,
+    "excess_train": 0.0205,
+    "excess_valid": 0.0097,
+    "per_day": 18.389,
+    "per_day_valid": 22.976,
+    "per_day_median60": 0.0,
+    "per_day_mean60": 25.583,
+    "recent_window": [
+     "2026-04-06",
+     "2026-06-30"
+    ],
+    "counts60": [
+     0,
+     0,
+     0,
+     107,
+     0,
+     40,
+     166,
+     16,
+     0,
+     59,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11,
+     0,
+     0,
+     0,
+     64,
+     0,
+     0,
+     74,
+     0,
+     104,
+     175,
+     0,
+     0,
+     0,
+     130,
+     34,
+     0,
+     0,
+     0,
+     100,
+     0,
+     67,
+     0,
+     0,
+     86,
+     0,
+     0,
+     0,
+     0,
+     55,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     90,
+     72,
+     85
+    ],
+    "tier1": false,
+    "score": 0.44,
+    "max_overlap": 0.5,
+    "overlap_with": "LD3-st2-idxturn-t05s1-long",
+    "date": "2027-01-02",
+    "expected_live_per_day": 0.0,
+    "robust": {
+     "source": "2-year screen",
+     "n": 3825,
+     "days": 59,
+     "best_day_share": null,
+     "avg_r_wo_best_day": -0.0199,
+     "avg_r_wo_top2_days": -0.0266,
+     "day_t": -0.99
+    }
+   },
+   "masked_view": {
+    "train": {
+     "n": 532,
+     "exp_r": 0.0265,
+     "t": 0.5,
+     "win": 0.513,
+     "days": 20
+    },
+    "valid": {
+     "n": 1754,
+     "exp_r": 0.0306,
+     "t": 1.05,
+     "win": 0.514,
+     "days": 38
+    },
+    "per_day": 10.99,
+    "tier1": true,
+    "score": 1.25,
+    "trad": {
+     "signals": 3825,
+     "kept": 2286,
+     "blocked_share": 0.402,
+     "by_rule": {
+      "price": 0.01,
+      "cost": 0.253,
+      "spread": 0.204,
+      "borrow": 0.0
+     },
+     "lr8_topup_avg_r": 0.0078
+    }
+   },
+   "also_masked": true
+  },
+  {
+   "name": "GEN-270102-04-VolRatioge2-ADX7ge64-ORLdistlem0p27-LATE-BRopgt0p5-holdtr-long",
+   "module": "research/generator/modules/GEN-270102-04-volratio-hi-late-long.py",
+   "spec": {
+    "side": "long",
+    "window": "LATE",
+    "geom": "holdtr",
+    "min_adv": 50000000.0,
+    "conds": [
+     [
+      "adx7",
+      ">=",
+      64.0
+     ],
+     [
+      "breadth_open",
+      ">",
+      0.5
+     ],
+     [
+      "or_low_dist_atr",
+      "<=",
+      -0.27
+     ],
+     [
+      "volumeRatio",
+      ">=",
+      2.0
+     ]
+    ]
+   },
+   "display": "Generated: VolRatioge2 LATE long (BRopgt0p5, holdtr)",
+   "what": "Buy on the first 5-minute bar closing 14:00-15:00 ET where the share of stocks above their open is above 0.5; bar volume / 20-bar mean (frame column) >= 2; ADX(7), in-day >= 64; close - opening-range low in daily ATRs <= -0.27 (stocks with 20-day average dollar volume >= $50M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+   "screen": {
+    "key": "c956a2892b3d2ae1",
+    "train": {
+     "n": 511,
+     "exp_r": -0.0217,
+     "t": -0.28,
+     "win": 0.485,
+     "days": 43
+    },
+    "valid": {
+     "n": 930,
+     "exp_r": -0.0285,
+     "t": -0.56,
+     "win": 0.492,
+     "days": 75
+    },
+    "all": {
+     "n": 1441,
+     "exp_r": -0.0261,
+     "t": -0.61,
+     "win": 0.49,
+     "days": 118
+    },
+    "exp_up": 0.0463,
+    "exp_down": -0.3724,
+    "exp_flat": -0.1122,
+    "excess_train": 0.0346,
+    "excess_valid": 0.0582,
+    "per_day": 6.928,
+    "per_day_valid": 7.561,
+    "per_day_median60": 2.0,
+    "per_day_mean60": 5.967,
+    "recent_window": [
+     "2026-04-06",
+     "2026-06-30"
+    ],
+    "counts60": [
+     1,
+     1,
+     13,
+     37,
+     0,
+     6,
+     19,
+     5,
+     0,
+     7,
+     2,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     10,
+     0,
+     0,
+     9,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11,
+     0,
+     0,
+     2,
+     10,
+     27,
+     3,
+     15,
+     0,
+     18,
+     0,
+     11,
+     20,
+     0,
+     22,
+     0,
+     0,
+     5,
+     0,
+     10,
+     2,
+     0,
+     0,
+     4,
+     0,
+     14,
+     14,
+     17,
+     3,
+     13,
+     0,
+     20
+    ],
+    "tier1": false,
+    "score": -0.31,
+    "max_overlap": 0.223,
+    "overlap_with": "LD8-spy-dip030-breadthturn-spxl-holdtr-long",
+    "date": "2027-01-02",
+    "expected_live_per_day": 2.2,
+    "robust": {
+     "source": "2-year screen",
+     "n": 1441,
+     "days": 118,
+     "best_day_share": null,
+     "avg_r_wo_best_day": -0.0407,
+     "avg_r_wo_top2_days": -0.0539,
+     "day_t": -0.65
+    }
+   },
+   "masked_view": {
+    "train": {
+     "n": 228,
+     "exp_r": 0.0353,
+     "t": 0.45,
+     "win": 0.513,
+     "days": 40
+    },
+    "valid": {
+     "n": 538,
+     "exp_r": -0.0237,
+     "t": -0.44,
+     "win": 0.502,
+     "days": 74
+    },
+    "per_day": 3.683,
+    "tier1": false,
+    "score": -0.19,
+    "trad": {
+     "signals": 1441,
+     "kept": 766,
+     "blocked_share": 0.468,
+     "by_rule": {
+      "price": 0.002,
+      "cost": 0.31,
+      "spread": 0.266,
+      "borrow": 0.0
+     },
+     "lr8_topup_avg_r": 0.035
+    }
+   },
+   "also_masked": false
+  },
+  {
+   "name": "GEN-270102-05-Ret15mge0p1-ORLdistlem0p47-SMA50dlem0p55-LATE-QQQltm0p6-t05s1-long",
+   "module": "research/generator/modules/GEN-270102-05-ret15m-hi-late-long.py",
+   "spec": {
+    "side": "long",
+    "window": "LATE",
+    "geom": "t05s1",
+    "min_adv": 150000000.0,
+    "conds": [
+     [
+      "or_low_dist_atr",
+      "<=",
+      -0.47
+     ],
+     [
+      "qqq_fo",
+      "<",
+      -0.6
+     ],
+     [
+      "ret3",
+      ">=",
+      0.1
+     ],
+     [
+      "sma50_dist_pct",
+      "<=",
+      -0.55
+     ]
+    ]
+   },
+   "display": "Generated: Ret15mge0p1 LATE long (QQQltm0p6, t05s1)",
+   "what": "Buy on the first 5-minute bar closing 14:00-15:00 ET where QQQ's move since its open (%) is below -0.6; 3-bar (15 min) return % >= 0.1; close - opening-range low in daily ATRs <= -0.47; close vs 5-min SMA50 % (frame column) <= -0.55 (stocks with 20-day average dollar volume >= $150M). Exit target +0.5R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+   "screen": {
+    "key": "2ae84f58bf1e3fb1",
+    "train": {
+     "n": 1415,
+     "exp_r": -0.0717,
+     "t": -0.59,
+     "win": 0.603,
+     "days": 23
+    },
+    "valid": {
+     "n": 1443,
+     "exp_r": 0.0089,
+     "t": 0.1,
+     "win": 0.641,
+     "days": 32
+    },
+    "all": {
+     "n": 2858,
+     "exp_r": -0.031,
+     "t": -0.41,
+     "win": 0.622,
+     "days": 55
+    },
+    "exp_up": 0.1868,
+    "exp_down": -0.1451,
+    "exp_flat": 0.3384,
+    "excess_train": 0.0512,
+    "excess_valid": 0.0511,
+    "per_day": 13.74,
+    "per_day_valid": 11.732,
+    "per_day_median60": 0.0,
+    "per_day_mean60": 7.2,
+    "recent_window": [
+     "2026-04-06",
+     "2026-06-30"
+    ],
+    "counts60": [
+     0,
+     0,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     10,
+     0,
+     0,
+     0,
+     49,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     145,
+     0,
+     98,
+     9,
+     0,
+     0,
+     0,
+     17,
+     34,
+     0,
+     14,
+     0,
+     21,
+     21,
+     0,
+     0,
+     0
+    ],
+    "tier1": false,
+    "score": -0.34,
+    "max_overlap": 0.389,
+    "overlap_with": "LD2-qqq-dip015-breadthturn-tqqq-t05s1-long",
+    "date": "2027-01-02",
+    "expected_live_per_day": 0.0,
+    "robust": {
+     "source": "2-year screen",
+     "n": 2858,
+     "days": 55,
+     "best_day_share": null,
+     "avg_r_wo_best_day": -0.0535,
+     "avg_r_wo_top2_days": -0.0762,
+     "day_t": 0.62
+    }
+   },
+   "masked_view": {
+    "train": {
+     "n": 1094,
+     "exp_r": -0.0644,
+     "t": -0.59,
+     "win": 0.601,
+     "days": 23
+    },
+    "valid": {
+     "n": 1218,
+     "exp_r": 0.0157,
+     "t": 0.18,
+     "win": 0.645,
+     "days": 31
+    },
+    "per_day": 11.115,
+    "tier1": false,
+    "score": -0.34,
+    "trad": {
+     "signals": 2858,
+     "kept": 2312,
+     "blocked_share": 0.191,
+     "by_rule": {
+      "price": 0.003,
+      "cost": 0.132,
+      "spread": 0.075,
+      "borrow": 0.0
+     },
+     "lr8_topup_avg_r": 0.0088
+    }
+   },
+   "also_masked": false
+  }
+ ],
+ "robust_note": "picks[].screen.robust (HK-0102, GW6 P2): 2-year screen best-day share of total R, avg R w/o best day, avg R w/o top 2 days, day-clustered t (mcf/analytics/robust.py) on the pick's screen trades (train + valid). Report only: not used to rank or pick.",
+ "applied": false,
+ "runtime_s": 364,
+ "note": "Quick screen, open history only (train <= 2025-12, valid 2026-01..2026-10-07), costs in, first qualifying bar per symbol-day, day-clustered t. No locked holdout; not a tested edge. 1500 configurations scored in this run. Educational only - not financial advice.",
+ "tradability": {
+  "config": {
+   "id": "TRAD1",
+   "prereg": "research/week_review_1231/wk06/PREREG.md (research branch)",
+   "configs_tried": 1,
+   "min_price": 5.0,
+   "cost_filter_r": 0.15,
+   "slip_per_share": 0.01,
+   "slip_bps": 1.0,
+   "stop_slip_per_share": 0.02,
+   "max_spread_bps": 30.0,
+   "max_spread_risk_frac": 0.25,
+   "spread_model": "GW17 OLS (research/bdi/greenweek_0102/gates/spread_model.json): PROXY, AUC 0.756, over-blocks",
+   "etb": "shorts: shortable AND easy_to_borrow in data/universe.csv at run time: PROXY, weak, hindsight",
+   "lr8_topup_bps": {
+    "short": 1.4,
+    "long": 0.2,
+    "stop_fill": 3.0
+   },
+   "blocked_signal": "consumed (no later bar that symbol-day)",
+   "source": "2-year screen"
+  },
+  "caveat": "Masking removes losers, so the masked tier 1 looks better on the 2-year screen by construction: a reps / tradability view, not evidence of edge. Seating keeps the current basis.",
+  "etb_note": "universe.csv built 2026-10-05: 3803 of 4947 symbols shortable + easy to borrow",
+  "source": "2-year screen",
+  "n_scored": 1005,
+  "summary": {
+   "tier1_current": 9,
+   "tier1_masked": 21,
+   "tier1_current_kept": 5,
+   "picks_on_both": 2,
+   "sides_current": {
+    "long": 5,
+    "short": 0
+   },
+   "sides_masked": {
+    "long": 5,
+    "short": 0
+   },
+   "prot17_current": 0,
+   "prot17_masked": 1
+  },
+  "picks": [
+   {
+    "key": "7949080ec64e4ebf",
+    "display": "Generated: Ret15mATRlem0p069, UpWickge0p44 LATE long (SPYgt0p5, hold)",
+    "what": "Buy on the first 5-minute bar closing 14:00-15:00 ET where SPY's move since its open (%) is above 0.5; 15-min change in daily ATRs <= -0.069; upper wick share of the bar (frame column) >= 0.44; close vs 5-min SMA50 % (frame column) <= -0.3 (stocks with 20-day average dollar volume >= $20M). Exit stop 1R, no target, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+    "spec": {
+     "side": "long",
+     "window": "LATE",
+     "geom": "hold",
+     "min_adv": 20000000.0,
+     "conds": [
+      [
+       "ret3_atr",
+       "<=",
+       -0.069
+      ],
+      [
+       "sma50_dist_pct",
+       "<=",
+       -0.3
+      ],
+      [
+       "spy_fo",
+       ">",
+       0.5
+      ],
+      [
+       "upper_wick",
+       ">=",
+       0.44
+      ]
+     ]
+    },
+    "seed": false,
+    "also_current": true,
+    "screen": {
+     "key": "7949080ec64e4ebf",
+     "train": {
+      "n": 532,
+      "exp_r": 0.0265,
+      "t": 0.5,
+      "win": 0.513,
+      "days": 20
+     },
+     "valid": {
+      "n": 1754,
+      "exp_r": 0.0306,
+      "t": 1.05,
+      "win": 0.514,
+      "days": 38
+     },
+     "all": {
+      "n": 2286,
+      "exp_r": 0.0296,
+      "t": 1.16,
+      "win": 0.514,
+      "days": 58
+     },
+     "exp_up": 0.0414,
+     "exp_down": 0.8452,
+     "exp_flat": -0.0553,
+     "excess_train": 0.0947,
+     "excess_valid": 0.0597,
+     "per_day": 10.99,
+     "per_day_valid": 14.26,
+     "per_day_median60": 0.0,
+     "per_day_mean60": 16.767,
+     "recent_window": [
+      "2026-04-06",
+      "2026-06-30"
+     ],
+     "counts60": [
+      0,
+      0,
+      0,
+      75,
+      0,
+      24,
+      119,
+      9,
+      0,
+      37,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      44,
+      0,
+      0,
+      50,
+      0,
+      64,
+      111,
+      0,
+      0,
+      0,
+      89,
+      20,
+      0,
+      0,
+      0,
+      63,
+      0,
+      27,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      28,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      70,
+      56,
+      63
+     ],
+     "tier1": true,
+     "score": 1.25,
+     "trad": {
+      "signals": 3825,
+      "kept": 2286,
+      "blocked_share": 0.402,
+      "by_rule": {
+       "price": 0.01,
+       "cost": 0.253,
+       "spread": 0.204,
+       "borrow": 0.0
+      },
+      "lr8_topup_avg_r": 0.0078
+     },
+     "max_overlap": 0.5,
+     "overlap_with": "LD3-st2-idxturn-t05s1-long",
+     "robust": {
+      "source": "2-year screen (TRAD1 mask, LR8 basis)",
+      "n": 2286,
+      "days": 58,
+      "best_day_share": 0.374,
+      "avg_r_wo_best_day": 0.0188,
+      "avg_r_wo_top2_days": 0.0114,
+      "day_t": -0.55
+     }
+    }
+   },
+   {
+    "key": "0b47aac154fe4377",
+    "display": "Generated: RSI2le0, ORBfailDn LAM long (BRvwlt0p4, t05s05)",
+    "what": "Buy on the first 5-minute bar closing 10:30-12:00 ET where the share of stocks above their VWAP is below 0.4; RSI(2) on in-day 5-min closes <= 0; closed below the OR low earlier today, now back above = 1; close - prior-day low in ATRs (frame column) <= -0.31 (stocks with 20-day average dollar volume >= $150M). Exit target +0.5R / stop 0.5R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+    "spec": {
+     "side": "long",
+     "window": "LAM",
+     "geom": "t05s05",
+     "min_adv": 150000000.0,
+     "conds": [
+      [
+       "breadth",
+       "<",
+       0.4
+      ],
+      [
+       "dist_pdl_atr",
+       "<=",
+       -0.31
+      ],
+      [
+       "orb_fail_dn",
+       "==",
+       1.0
+      ],
+      [
+       "rsi2",
+       "<=",
+       0.0
+      ]
+     ]
+    },
+    "seed": false,
+    "also_current": false,
+    "screen": {
+     "key": "0b47aac154fe4377",
+     "train": {
+      "n": 55,
+      "exp_r": 0.0042,
+      "t": 0.06,
+      "win": 0.545,
+      "days": 22
+     },
+     "valid": {
+      "n": 157,
+      "exp_r": 0.0962,
+      "t": 1.6,
+      "win": 0.631,
+      "days": 42
+     },
+     "all": {
+      "n": 212,
+      "exp_r": 0.0723,
+      "t": 1.48,
+      "win": 0.608,
+      "days": 64
+     },
+     "exp_up": 0.0827,
+     "exp_down": 0.0871,
+     "exp_flat": 0.0335,
+     "excess_train": 0.1193,
+     "excess_valid": 0.1612,
+     "per_day": 1.019,
+     "per_day_valid": 1.276,
+     "per_day_median60": 0.0,
+     "per_day_mean60": 1.25,
+     "recent_window": [
+      "2026-04-06",
+      "2026-06-30"
+     ],
+     "counts60": [
+      0,
+      2,
+      2,
+      5,
+      4,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      10,
+      6,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      8,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      1,
+      0
+     ],
+     "tier1": true,
+     "score": 0.81,
+     "trad": {
+      "signals": 772,
+      "kept": 212,
+      "blocked_share": 0.725,
+      "by_rule": {
+       "price": 0.0,
+       "cost": 0.553,
+       "spread": 0.482,
+       "borrow": 0.0
+      },
+      "lr8_topup_avg_r": 0.0118
+     },
+     "max_overlap": 0.377,
+     "overlap_with": "LD8-spy-dip030-breadthturn-spxl-holdtr-long",
+     "robust": {
+      "source": "2-year screen (TRAD1 mask, LR8 basis)",
+      "n": 212,
+      "days": 64,
+      "best_day_share": 0.475,
+      "avg_r_wo_best_day": 0.0413,
+      "avg_r_wo_top2_days": 0.0248,
+      "day_t": -0.06
+     }
+    }
+   },
+   {
+    "key": "8cff2456b147bcad",
+    "display": "Generated: VolRatioge2 PM long (BRoplt0p35, t1s05)",
+    "what": "Buy on the first 5-minute bar closing 13:00-15:00 ET where the share of stocks above their open is below 0.35; bar volume / 20-bar mean (frame column) >= 2; today's range so far / prior day's range >= 1.5; close - prior-day low in ATRs (frame column) <= -0.57 (stocks with 20-day average dollar volume >= $50M). Exit target +1R / stop 0.5R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+    "spec": {
+     "side": "long",
+     "window": "PM",
+     "geom": "t1s05",
+     "min_adv": 50000000.0,
+     "conds": [
+      [
+       "breadth_open",
+       "<",
+       0.35
+      ],
+      [
+       "day_vs_prev_range",
+       ">=",
+       1.5
+      ],
+      [
+       "dist_pdl_atr",
+       "<=",
+       -0.57
+      ],
+      [
+       "volumeRatio",
+       ">=",
+       2.0
+      ]
+     ]
+    },
+    "seed": false,
+    "also_current": false,
+    "screen": {
+     "key": "8cff2456b147bcad",
+     "train": {
+      "n": 173,
+      "exp_r": 0.0491,
+      "t": 0.57,
+      "win": 0.434,
+      "days": 21
+     },
+     "valid": {
+      "n": 219,
+      "exp_r": 0.0255,
+      "t": 0.27,
+      "win": 0.42,
+      "days": 26
+     },
+     "all": {
+      "n": 392,
+      "exp_r": 0.0359,
+      "t": 0.55,
+      "win": 0.426,
+      "days": 47
+     },
+     "exp_up": null,
+     "exp_down": 0.0078,
+     "exp_flat": 0.6957,
+     "excess_train": 0.234,
+     "excess_valid": 0.143,
+     "per_day": 1.885,
+     "per_day_valid": 1.78,
+     "per_day_median60": 0.0,
+     "per_day_mean60": 1.35,
+     "recent_window": [
+      "2026-04-06",
+      "2026-06-30"
+     ],
+     "counts60": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      1,
+      18,
+      0,
+      0,
+      5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      35,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "tier1": true,
+     "score": 0.52,
+     "trad": {
+      "signals": 2374,
+      "kept": 392,
+      "blocked_share": 0.835,
+      "by_rule": {
+       "price": 0.004,
+       "cost": 0.605,
+       "spread": 0.655,
+       "borrow": 0.0
+      },
+      "lr8_topup_avg_r": 0.0137
+     },
+     "max_overlap": 0.485,
+     "overlap_with": "LD2-qqq-dip015-breadthturn-tqqq-t05s1-long",
+     "robust": {
+      "source": "2-year screen (TRAD1 mask, LR8 basis)",
+      "n": 392,
+      "days": 47,
+      "best_day_share": 0.751,
+      "avg_r_wo_best_day": 0.0093,
+      "avg_r_wo_top2_days": -0.0152,
+      "day_t": 1.49
+     }
+    }
+   },
+   {
+    "key": "ebaf0f5d063737bd",
+    "display": "Generated: NewLOD LATE long (SPYgt0p5, t1s1)",
+    "what": "Buy on the first 5-minute bar closing 14:00-15:00 ET where SPY's move since its open (%) is above 0.5; bar made a new low of day = 1 (stocks with 20-day average dollar volume >= $20M). Exit target +1R / stop 1R, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+    "spec": {
+     "side": "long",
+     "window": "LATE",
+     "geom": "t1s1",
+     "min_adv": 20000000.0,
+     "conds": [
+      [
+       "new_lod",
+       "==",
+       1.0
+      ],
+      [
+       "spy_fo",
+       ">",
+       0.5
+      ]
+     ]
+    },
+    "seed": false,
+    "also_current": false,
+    "screen": {
+     "key": "ebaf0f5d063737bd",
+     "train": {
+      "n": 153,
+      "exp_r": 0.0791,
+      "t": 1.39,
+      "win": 0.556,
+      "days": 19
+     },
+     "valid": {
+      "n": 510,
+      "exp_r": 0.0078,
+      "t": 0.23,
+      "win": 0.506,
+      "days": 37
+     },
+     "all": {
+      "n": 663,
+      "exp_r": 0.0243,
+      "t": 0.83,
+      "win": 0.517,
+      "days": 56
+     },
+     "exp_up": 0.0439,
+     "exp_down": null,
+     "exp_flat": -0.0106,
+     "excess_train": 0.1204,
+     "excess_valid": 0.0317,
+     "per_day": 3.188,
+     "per_day_valid": 4.146,
+     "per_day_median60": 0.0,
+     "per_day_mean60": 6.067,
+     "recent_window": [
+      "2026-04-06",
+      "2026-06-30"
+     ],
+     "counts60": [
+      0,
+      0,
+      0,
+      21,
+      0,
+      25,
+      64,
+      7,
+      0,
+      12,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      18,
+      0,
+      0,
+      21,
+      0,
+      22,
+      31,
+      0,
+      0,
+      0,
+      19,
+      2,
+      0,
+      0,
+      0,
+      20,
+      0,
+      5,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      21,
+      25,
+      26
+     ],
+     "tier1": true,
+     "score": 0.48,
+     "trad": {
+      "signals": 1428,
+      "kept": 663,
+      "blocked_share": 0.536,
+      "by_rule": {
+       "price": 0.004,
+       "cost": 0.356,
+       "spread": 0.305,
+       "borrow": 0.0
+      },
+      "lr8_topup_avg_r": 0.0067
+     },
+     "max_overlap": 0.395,
+     "overlap_with": "7949080ec64e4ebf",
+     "robust": {
+      "source": "2-year screen (TRAD1 mask, LR8 basis)",
+      "n": 663,
+      "days": 56,
+      "best_day_share": 0.398,
+      "avg_r_wo_best_day": 0.0151,
+      "avg_r_wo_top2_days": 0.0064,
+      "day_t": -0.72
+     }
+    }
+   },
+   {
+    "key": "fa176080732608c2",
+    "display": "Generated: VWAPxDn LUNCH long (QQQgt0p3, holdtr)",
+    "what": "Buy on the first 5-minute bar closing 11:30-14:00 ET where QQQ's move since its open (%) is above 0.3; VWAP reclaim/loss over 3 bars (frame column) = -1; EMA9 vs EMA21 % (frame column) >= 0.15 (stocks with 20-day average dollar volume >= $95M). Exit stop 1R, no target, 1R trailing stop once +1R, flat 15:55, R = 0.25 x daily ATR. Machine-generated for exploration; not a tested edge.",
+    "spec": {
+     "side": "long",
+     "window": "LUNCH",
+     "geom": "holdtr",
+     "min_adv": 95000000.0,
+     "conds": [
+      [
+       "emaDiff",
+       ">=",
+       0.15
+      ],
+      [
+       "qqq_fo",
+       ">",
+       0.3
+      ],
+      [
+       "vwapReclaim",
+       "==",
+       -1.0
+      ]
+     ]
+    },
+    "seed": false,
+    "also_current": true,
+    "screen": {
+     "key": "fa176080732608c2",
+     "train": {
+      "n": 535,
+      "exp_r": 0.0405,
+      "t": 0.53,
+      "win": 0.525,
+      "days": 38
+     },
+     "valid": {
+      "n": 2302,
+      "exp_r": 0.0306,
+      "t": 0.19,
+      "win": 0.484,
+      "days": 68
+     },
+     "all": {
+      "n": 2837,
+      "exp_r": 0.0325,
+      "t": 0.25,
+      "win": 0.492,
+      "days": 106
+     },
+     "exp_up": 0.2095,
+     "exp_down": -0.3324,
+     "exp_flat": -0.0933,
+     "excess_train": 0.1503,
+     "excess_valid": 0.0624,
+     "per_day": 13.639,
+     "per_day_valid": 18.715,
+     "per_day_median60": 13.0,
+     "per_day_mean60": 20.583,
+     "recent_window": [
+      "2026-04-06",
+      "2026-06-30"
+     ],
+     "counts60": [
+      0,
+      0,
+      0,
+      16,
+      0,
+      23,
+      45,
+      39,
+      7,
+      77,
+      0,
+      0,
+      43,
+      16,
+      28,
+      0,
+      0,
+      0,
+      0,
+      21,
+      0,
+      33,
+      63,
+      27,
+      17,
+      33,
+      0,
+      11,
+      26,
+      5,
+      0,
+      5,
+      40,
+      3,
+      24,
+      55,
+      0,
+      19,
+      0,
+      46,
+      37,
+      0,
+      63,
+      0,
+      45,
+      0,
+      0,
+      34,
+      61,
+      108,
+      0,
+      0,
+      11,
+      0,
+      15,
+      0,
+      0,
+      38,
+      52,
+      49
+     ],
+     "tier1": true,
+     "score": 0.44,
+     "trad": {
+      "signals": 3546,
+      "kept": 2837,
+      "blocked_share": 0.2,
+      "by_rule": {
+       "price": 0.003,
+       "cost": 0.15,
+       "spread": 0.062,
+       "borrow": 0.0
+      },
+      "lr8_topup_avg_r": 0.0262
+     },
+     "max_overlap": 0.255,
+     "overlap_with": "GEN-261021-08-RSI2le0-Ret15mATRge0p16-ATRdge3p6-LUNCH-QQQgt0p6-holdtr-long",
+     "robust": {
+      "source": "2-year screen (TRAD1 mask, LR8 basis)",
+      "n": 2837,
+      "days": 106,
+      "best_day_share": 3.675,
+      "avg_r_wo_best_day": -0.0941,
+      "avg_r_wo_top2_days": -0.1084,
+      "day_t": -0.83
+     }
+    }
+   }
+  ],
+  "note": "REPORT ONLY (WK-06): seating, modules, config, registry and ledger use the current basis. picks[].masked_view = each seated pick's own stats under the mask."
+ },
+ "smoke_note": "SMOKE TEST ONLY: panel = 10 of 23 open months (2025-09..2026-06), 1500 specs, no seeds; memory limit on the shared machine. Not a pick list."
+}
