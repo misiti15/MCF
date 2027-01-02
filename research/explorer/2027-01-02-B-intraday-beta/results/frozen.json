@@ -1,0 +1,1032 @@
+{
+ "note": "Educational only - not financial advice. B27 DEV fits, frozen before 2026 is read. Source: 2-year history bars.",
+ "script": "code/dev_fit.py",
+ "definitions": "PREREG.md + ADDENDUM.md A1-A8, B1-B11, B3'",
+ "dev": {
+  "sessions": 191,
+  "first": "2024-09-30",
+  "last": "2025-12-31",
+  "stock_days": 288100,
+  "etf_symbol_days": 52366
+ },
+ "constants": {
+  "base": "H1",
+  "a": 0.19473423,
+  "b": 0.83772569,
+  "kappa": 96,
+  "kappa_at_grid_edge": false,
+  "kappa_grid": [
+   1,
+   1.5,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48,
+   96,
+   192
+  ],
+  "lin": {
+   "c0": 0.01804935,
+   "c1": 0.94765084,
+   "c2": 0.03547521
+  },
+  "s_limit": 2.0,
+  "clip": [
+   0.2,
+   3.0
+  ],
+  "q3_hist": {
+   "a": 0.34962115,
+   "b": 0.69896934,
+   "sessions": 221,
+   "stock_days": 341551,
+   "fallback_share": 0.11227313,
+   "E_b5beta_clipped": 3.43936585,
+   "E_fit_clipped": 3.40759432
+  },
+  "q2_cuts_abs_x_over_spy_atr": [
+   0.10327065,
+   0.23888198
+  ],
+  "q2_d0_min_abs_x_over_spy_atr": 0.2,
+  "q4_cost_line": {
+   "K1": false,
+   "K2": false,
+   "K3": false,
+   "K4": false
+  },
+  "q4_cost_line_bp": 16.0
+ },
+ "fits": {
+  "hist_fits": {
+   "H1": {
+    "a": 0.19473423,
+    "b": 0.83772569,
+    "E_raw_clipped": 7.61003188,
+    "E_fit_clipped": 7.60485293,
+    "E_fit_unclipped": 7.59999765
+   },
+   "H2": {
+    "a": 0.81302356,
+    "b": 0.23821327,
+    "E_raw_clipped": 7.91116674,
+    "E_fit_clipped": 7.80472509,
+    "E_fit_unclipped": 7.84423429
+   },
+   "H3": {
+    "a": 1.02553293,
+    "b": 0.04374214,
+    "E_raw_clipped": 7.75702665,
+    "E_fit_clipped": 7.92676675,
+    "E_fit_unclipped": 7.94409491
+   },
+   "H4": {
+    "a": 0.13428429,
+    "b": 0.85741875,
+    "E_raw_clipped": 7.63059839,
+    "E_fit_clipped": 7.62652193,
+    "E_fit_unclipped": 7.62329087
+   }
+  },
+  "clipped_base_check_B11_not_used": {
+   "H1": {
+    "a": 0.08228022,
+    "b": 0.95942468,
+    "E_fit_clipped": 7.60776366
+   },
+   "H2": {
+    "a": 0.47820452,
+    "b": 0.5399634,
+    "E_fit_clipped": 7.77108867
+   },
+   "H3": {
+    "a": 0.30913904,
+    "b": 0.70602386,
+    "E_fit_clipped": 7.7137379
+   },
+   "H4": {
+    "a": 0.03863487,
+    "b": 0.95585057,
+    "E_fit_clipped": 7.62980457
+   }
+  },
+  "kappa_E": {
+   "1": 7.74660583,
+   "1.5": 7.70984962,
+   "2": 7.68708788,
+   "3": 7.66041534,
+   "4": 7.64543824,
+   "6": 7.62943261,
+   "8": 7.62124835,
+   "12": 7.61334973,
+   "16": 7.60974759,
+   "24": 7.6066675,
+   "32": 7.60544218,
+   "48": 7.60456461,
+   "96": 7.60422126,
+   "192": 7.60436002
+  },
+  "E_HIST": 7.60485293
+ },
+ "tries": {
+  "hist_bases": 4,
+  "kappa_values": 14,
+  "lin_fit": 1,
+  "q3_hist_fits": 2,
+  "clipped_base_check": 4,
+  "total_fitting_tries": 25,
+  "note": "all in-sample on DEV; PREREG counted 18 (4 + 14); also named: LIN's fit, the Q3 fit twice (B3 degenerate and discarded, B3' kept) and the 4 clipped-base check fits (B11, not used)"
+ },
+ "dev_numbers": {
+  "q1": [
+   {
+    "period": "DEV (in-sample)",
+    "row": "PRIMARY E(HIST) - E(BLEND)",
+    "delta": 0.00063168,
+    "se": 0.00050213,
+    "t": 1.25800169,
+    "visible": 0.00140595,
+    "se_block5": 0.00051344,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(H2)",
+    "delta": -0.30113486,
+    "se": 0.02147979,
+    "t": -14.01944839,
+    "visible": 0.06014342,
+    "se_block5": 0.02968047,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(H3)",
+    "delta": -0.14699477,
+    "se": 0.01128567,
+    "t": -13.02490357,
+    "visible": 0.03159988,
+    "se_block5": 0.0155581,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(H4)",
+    "delta": -0.02056651,
+    "se": 0.004627,
+    "t": -4.44489135,
+    "visible": 0.0129556,
+    "se_block5": 0.0055437,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(HIST)",
+    "delta": 0.00517895,
+    "se": 0.00286495,
+    "t": 1.8076916,
+    "visible": 0.00802186,
+    "se_block5": 0.00337058,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(M1)",
+    "delta": -0.47203649,
+    "se": 0.02729004,
+    "t": -17.29702615,
+    "visible": 0.0764121,
+    "se_block5": 0.03594076,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(M2)",
+    "delta": -0.95187529,
+    "se": 0.054468,
+    "t": -17.47586291,
+    "visible": 0.1525104,
+    "se_block5": 0.06646723,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(BLEND)",
+    "delta": 0.00581062,
+    "se": 0.00267646,
+    "t": 2.17101194,
+    "visible": 0.00749408,
+    "se_block5": 0.00311039,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(HIST) - E(LIN)",
+    "delta": 0.0014719,
+    "se": 0.00110589,
+    "t": 1.33096226,
+    "visible": 0.00309649,
+    "se_block5": 0.00105221,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "test",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "ETF row: E(HIST) - E(BLEND), ETFs",
+    "delta": 0.00134325,
+    "se": 0.00055675,
+    "t": 2.41264693,
+    "visible": 0.00155891,
+    "se_block5": 0.0005824,
+    "days": 191,
+    "stock_days": 52366,
+    "kind": "test (described)",
+    "note": "E(H1) 12.0734"
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary on 5-minute steps",
+    "delta": 0.00075167,
+    "se": 0.00041918,
+    "t": 1.79319907,
+    "visible": 0.00117371,
+    "se_block5": 0.00045583,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "described repeat",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary on 5-minute lead-lag steps",
+    "delta": 0.00065344,
+    "se": 0.00056228,
+    "t": 1.16212157,
+    "visible": 0.00157438,
+    "se_block5": 0.00052161,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "described repeat",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(HIST) - E(BLEND-day)",
+    "delta": -0.00021854,
+    "se": 0.00025929,
+    "t": -0.84285059,
+    "visible": 0.00072602,
+    "se_block5": 0.00025314,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "described repeat",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(HIST) - E(BLEND-stock)",
+    "delta": 0.00073878,
+    "se": 0.0004125,
+    "t": 1.7909654,
+    "visible": 0.00115501,
+    "se_block5": 0.00047441,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "described repeat",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(M2) - E(M1) (>= 0.01 against M1 = stale-price handicap)",
+    "delta": 0.4798388,
+    "se": 0.04409029,
+    "t": 10.88309431,
+    "visible": 0.12345282,
+    "se_block5": 0.04750031,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "check",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(H2 without big daily returns)",
+    "delta": -0.30337585,
+    "se": 0.02160481,
+    "t": -14.04204927,
+    "visible": 0.06049348,
+    "se_block5": 0.02969336,
+    "days": 191,
+    "stock_days": 288100,
+    "kind": "check",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "E(H1) - E(H3 without big daily returns)",
+    "delta": -0.14737326,
+    "se": 0.01122884,
+    "t": -13.12453036,
+    "visible": 0.03144075,
+    "se_block5": 0.01531219,
+    "days": 191,
+    "stock_days": 288091,
+    "kind": "check",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, without the 5 days with the largest SPY afternoon sum of squares",
+    "delta": 0.00092395,
+    "se": 0.00059254,
+    "t": 1.55929647,
+    "visible": 0.00165912,
+    "se_block5": 0.0006171,
+    "days": 186,
+    "stock_days": 280353,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, SPY-up mornings",
+    "delta": 0.00046005,
+    "se": 0.0004382,
+    "t": 1.04988313,
+    "visible": 0.00122695,
+    "se_block5": 0.00046137,
+    "days": 106,
+    "stock_days": 158508,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, SPY-down mornings",
+    "delta": 0.00078718,
+    "se": 0.00089365,
+    "t": 0.88086719,
+    "visible": 0.00250221,
+    "se_block5": 0.00095138,
+    "days": 85,
+    "stock_days": 129592,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, lowest third of SPY afternoon sum of squares",
+    "delta": 0.0007929,
+    "se": 0.00047001,
+    "t": 1.68697188,
+    "visible": 0.00131603,
+    "se_block5": 0.00042927,
+    "days": 63,
+    "stock_days": 95218,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, middle third of SPY afternoon sum of squares",
+    "delta": 0.00120822,
+    "se": 0.00061314,
+    "t": 1.97054951,
+    "visible": 0.00171679,
+    "se_block5": 0.0005435,
+    "days": 64,
+    "stock_days": 96802,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, highest third of SPY afternoon sum of squares",
+    "delta": 0.00049277,
+    "se": 0.00062402,
+    "t": 0.78967899,
+    "visible": 0.00174724,
+    "se_block5": 0.00064775,
+    "days": 64,
+    "stock_days": 96080,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, fifth of days with the largest SPY morning move",
+    "delta": 0.00054518,
+    "se": 0.00152877,
+    "t": 0.35661087,
+    "visible": 0.00428057,
+    "se_block5": 0.00151628,
+    "days": 39,
+    "stock_days": 59193,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, dollar volume $1B+ a day",
+    "delta": 0.00134681,
+    "se": 0.00061895,
+    "t": 2.17594685,
+    "visible": 0.00173307,
+    "se_block5": 0.00065242,
+    "days": 191,
+    "stock_days": 15779,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, dollar volume $100M-1B",
+    "delta": 0.00067428,
+    "se": 0.00057817,
+    "t": 1.16623702,
+    "visible": 0.00161887,
+    "se_block5": 0.00057704,
+    "days": 191,
+    "stock_days": 139618,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, dollar volume $50-100M",
+    "delta": 0.00045173,
+    "se": 0.00045495,
+    "t": 0.99293395,
+    "visible": 0.00127385,
+    "se_block5": 0.0004587,
+    "days": 191,
+    "stock_days": 71744,
+    "kind": "robustness",
+    "note": null
+   },
+   {
+    "period": "DEV (in-sample)",
+    "row": "primary, dollar volume under $50M",
+    "delta": 0.00050197,
+    "se": 0.00050668,
+    "t": 0.99069882,
+    "visible": 0.00141871,
+    "se_block5": 0.00053618,
+    "days": 191,
+    "stock_days": 60959,
+    "kind": "robustness",
+    "note": null
+   }
+  ],
+  "q1_extras": {
+   "E": {
+    "H1": 7.61003188,
+    "H2": 7.91116674,
+    "H3": 7.75702665,
+    "H4": 7.63059839,
+    "M1": 8.08206837,
+    "M2": 8.56190717,
+    "HIST": 7.60485293,
+    "BLEND": 7.60422126,
+    "LIN": 7.60338104,
+    "BLENDday": 7.60507148,
+    "BLENDstock": 7.60411415
+   },
+   "calib_H1": {
+    "slope": 0.96075921,
+    "intercept": 0.0831333
+   },
+   "calib_HIST": {
+    "slope": 1.09830594,
+    "intercept": -0.0910686
+   },
+   "calib_BLEND": {
+    "slope": 1.09172844,
+    "intercept": -0.08245369
+   },
+   "pooled_regression": {
+    "coef_HIST": 1.03000375,
+    "coef_BLEND_minus_HIST": 0.91871395
+   },
+   "clip_share": {
+    "H1": 0.07636237,
+    "H2": 0.22585213,
+    "H3": 0.13950712,
+    "H4": 0.06164526,
+    "M1": 0.38196112,
+    "M2": 0.55245748,
+    "HIST": 0.0316522,
+    "BLEND": 0.0329226,
+    "LIN": 0.03181187,
+    "BLENDday": 0.03190559,
+    "BLENDstock": 0.03298855
+   },
+   "mean_w": 0.02538119,
+   "mean_abs_S": 0.01295809
+  },
+  "q1_calibration": [
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 1,
+    "forecast": 0.28126947,
+    "realized": 0.32663494
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 2,
+    "forecast": 0.44666758,
+    "realized": 0.54562638
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 3,
+    "forecast": 0.59789317,
+    "realized": 0.68908326
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 4,
+    "forecast": 0.72858803,
+    "realized": 0.81004379
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 5,
+    "forecast": 0.85185807,
+    "realized": 0.91079823
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 6,
+    "forecast": 0.97937315,
+    "realized": 1.03072056
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 7,
+    "forecast": 1.11999132,
+    "realized": 1.14221369
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 8,
+    "forecast": 1.30218472,
+    "realized": 1.28417077
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 9,
+    "forecast": 1.60924238,
+    "realized": 1.55642701
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "H1",
+    "g": 10,
+    "forecast": 2.39679487,
+    "realized": 2.44475301
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 1,
+    "forecast": 0.38104414,
+    "realized": 0.32405459
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 2,
+    "forecast": 0.56866678,
+    "realized": 0.54819768
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 3,
+    "forecast": 0.69560471,
+    "realized": 0.68908326
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 4,
+    "forecast": 0.80509115,
+    "realized": 0.81004379
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 5,
+    "forecast": 0.90835763,
+    "realized": 0.91079823
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 6,
+    "forecast": 1.01518028,
+    "realized": 1.03072056
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 7,
+    "forecast": 1.13297974,
+    "realized": 1.14221369
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 8,
+    "forecast": 1.28560783,
+    "realized": 1.28417077
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 9,
+    "forecast": 1.54283792,
+    "realized": 1.55642701
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "HIST",
+    "g": 10,
+    "forecast": 2.27292041,
+    "realized": 2.44475301
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 1,
+    "forecast": 0.37126899,
+    "realized": 0.32334415
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 2,
+    "forecast": 0.56083982,
+    "realized": 0.54718068
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 3,
+    "forecast": 0.69092993,
+    "realized": 0.68681204
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 4,
+    "forecast": 0.80319783,
+    "realized": 0.81021815
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 5,
+    "forecast": 0.90731218,
+    "realized": 0.9110176
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 6,
+    "forecast": 1.01544187,
+    "realized": 1.0318049
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 7,
+    "forecast": 1.13433267,
+    "realized": 1.14003165
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 8,
+    "forecast": 1.28777226,
+    "realized": 1.28923828
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 9,
+    "forecast": 1.54624883,
+    "realized": 1.55513648
+   },
+   {
+    "period": "DEV (in-sample)",
+    "forecaster": "BLEND",
+    "g": 10,
+    "forecast": 2.27594289,
+    "realized": 2.44567212
+   }
+  ],
+  "q2": [
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D0 fixed-clock analogue: G with H1, |x| >= 0.20 ATR",
+    "G": 0.01874287,
+    "se": 0.05020879,
+    "t": 0.37329865,
+    "visible": 0.14058461,
+    "days": 80,
+    "mean_gap_bp": -1.39797527,
+    "gap_day_t": -0.47752659,
+    "gap_bp_wo_best_day": -2.30051074,
+    "gap_best_day_share": null,
+    "G0_same_days": null,
+    "ratio_to_G0": null,
+    "se_diff_vs_G0": null
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D1 same lists, PREVIOUS session's afternoon",
+    "G": 0.16311999,
+    "se": 0.07833816,
+    "t": 2.08225445,
+    "visible": 0.21934686,
+    "days": 80,
+    "mean_gap_bp": 1.86917875,
+    "gap_day_t": 0.65949191,
+    "gap_bp_wo_best_day": 1.00407679,
+    "gap_best_day_share": 0.46953932,
+    "G0_same_days": 0.01874287,
+    "ratio_to_G0": 8.70304098,
+    "se_diff_vs_G0": 0.08997848
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D2 same lists, NEXT session's afternoon",
+    "G": 0.10654975,
+    "se": 0.08939439,
+    "t": 1.19190641,
+    "visible": 0.2503043,
+    "days": 78,
+    "mean_gap_bp": -0.94019486,
+    "gap_day_t": -0.32846203,
+    "gap_bp_wo_best_day": -1.64647549,
+    "gap_best_day_share": null,
+    "G0_same_days": 0.02163605,
+    "ratio_to_G0": 4.92463882,
+    "se_diff_vs_G0": 0.09987298
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D3 sort and hedge with HIST",
+    "G": 0.01275076,
+    "se": 0.05087175,
+    "t": 0.25064511,
+    "visible": 0.14244091,
+    "days": 80,
+    "mean_gap_bp": -1.73450238,
+    "gap_day_t": -0.58848577,
+    "gap_bp_wo_best_day": -2.65400582,
+    "gap_best_day_share": null,
+    "G0_same_days": 0.01874287,
+    "ratio_to_G0": 0.68029894,
+    "se_diff_vs_G0": 0.00600879
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D4 sort with HIST, hedge with BLEND",
+    "G": 0.01001543,
+    "se": 0.05063539,
+    "t": 0.19779504,
+    "visible": 0.1417791,
+    "days": 80,
+    "mean_gap_bp": -1.73062709,
+    "gap_day_t": -0.58669025,
+    "gap_bp_wo_best_day": -2.66432734,
+    "gap_best_day_share": null,
+    "G0_same_days": 0.01874287,
+    "ratio_to_G0": 0.53435936,
+    "se_diff_vs_G0": 0.00597759
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D5 flat third of SPY morning size: G with H1",
+    "G": -0.01209197,
+    "se": 0.08355754,
+    "t": -0.14471431,
+    "visible": 0.23396111,
+    "days": 64,
+    "mean_gap_bp": -0.50121906,
+    "gap_day_t": -0.16922936,
+    "gap_bp_wo_best_day": -1.41282521,
+    "gap_best_day_share": null,
+    "G0_same_days": null,
+    "ratio_to_G0": null,
+    "se_diff_vs_G0": null
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D6 middle third: G with H1",
+    "G": -0.17675391,
+    "se": 0.06909937,
+    "t": -2.55796712,
+    "visible": 0.19347823,
+    "days": 63,
+    "mean_gap_bp": 4.18873435,
+    "gap_day_t": 1.20896523,
+    "gap_bp_wo_best_day": 2.95490638,
+    "gap_best_day_share": 0.30575614,
+    "G0_same_days": null,
+    "ratio_to_G0": null,
+    "se_diff_vs_G0": null
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D7 big third: G with H1",
+    "G": 0.03491831,
+    "se": 0.05266652,
+    "t": 0.66300782,
+    "visible": 0.14746624,
+    "days": 64,
+    "mean_gap_bp": -2.19157277,
+    "gap_day_t": -0.65262404,
+    "gap_bp_wo_best_day": -3.33592038,
+    "gap_best_day_share": null,
+    "G0_same_days": null,
+    "ratio_to_G0": null,
+    "se_diff_vs_G0": null
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D8 movers of either sign (flat third): top fifth of |own move| minus middle fifth",
+    "G": 0.10353784,
+    "se": 0.06061435,
+    "t": 1.70814075,
+    "visible": 0.16972017,
+    "days": 64,
+    "mean_gap_bp": 2.4832158,
+    "gap_day_t": 1.19895807,
+    "gap_bp_wo_best_day": 1.67162806,
+    "gap_best_day_share": 0.33734761,
+    "G0_same_days": null,
+    "ratio_to_G0": null,
+    "se_diff_vs_G0": null
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D9 SPY-up mornings: G with H1",
+    "G": 0.02885681,
+    "se": 0.10688444,
+    "t": 0.26998142,
+    "visible": 0.29927644,
+    "days": 41,
+    "mean_gap_bp": 3.94899233,
+    "gap_day_t": 0.88772076,
+    "gap_bp_wo_best_day": 2.30015896,
+    "gap_best_day_share": 0.4317392,
+    "G0_same_days": null,
+    "ratio_to_G0": null,
+    "se_diff_vs_G0": null
+   },
+   {
+    "period": "DEV (in-sample for D3 / D4)",
+    "test": "D10 SPY-down mornings: G with H1",
+    "G": -2.648e-05,
+    "se": 0.05258769,
+    "t": -0.00050361,
+    "visible": 0.14724554,
+    "days": 39,
+    "mean_gap_bp": -7.01914633,
+    "gap_day_t": -1.94468689,
+    "gap_bp_wo_best_day": -8.40263894,
+    "gap_best_day_share": null,
+    "G0_same_days": null,
+    "ratio_to_G0": null,
+    "se_diff_vs_G0": null
+   }
+  ],
+  "q2_extras": {
+   "days_in_period": 191,
+   "d0_days": 80,
+   "third_days": [
+    64,
+    63,
+    64
+   ],
+   "D9_minus_D10": 0.0288833,
+   "se_D9_minus_D10": 0.11912073
+  },
+  "q4": [
+   {
+    "period": "DEV (in-sample)",
+    "config": "K1",
+    "what": "K1 top S fifth: losers minus winners",
+    "unit": "bp",
+    "days": 191,
+    "mean": 0.22095502,
+    "se": 2.0456993,
+    "t": 0.10800953,
+    "visible": 5.72795804,
+    "wo_best_day": -0.19593799,
+    "wo_best_2": -0.53241325,
+    "best_day_share": 1.88213491,
+    "worth_cost_line": false
+   },
+   {
+    "period": "DEV (in-sample)",
+    "config": "K2",
+    "what": "K2 bottom S fifth: losers minus winners",
+    "unit": "bp",
+    "days": 191,
+    "mean": -3.55547308,
+    "se": 2.27496427,
+    "t": -1.56286986,
+    "visible": 6.36989995,
+    "wo_best_day": -4.11872349,
+    "wo_best_2": -4.60711373,
+    "best_day_share": null,
+    "worth_cost_line": false
+   },
+   {
+    "period": "DEV (in-sample)",
+    "config": "K3",
+    "what": "K3 = K1 - K2",
+    "unit": "bp",
+    "days": 191,
+    "mean": 3.7764281,
+    "se": 2.31305923,
+    "t": 1.63265516,
+    "visible": 6.47656585,
+    "wo_best_day": 3.28792465,
+    "wo_best_2": 2.8157555,
+    "best_day_share": 0.1339143,
+    "worth_cost_line": false
+   },
+   {
+    "period": "DEV (in-sample)",
+    "config": "K4",
+    "what": "K4 |afternoon move| / ATR, top S fifth minus bottom (not a trade)",
+    "unit": "ATR",
+    "days": 191,
+    "mean": 0.00086073,
+    "se": 0.00217612,
+    "t": 0.39553729,
+    "visible": 0.00609312,
+    "wo_best_day": 0.00024547,
+    "wo_best_2": -0.00024475,
+    "best_day_share": 0.71631168,
+    "worth_cost_line": false
+   }
+  ],
+  "q4_extras": {
+   "stock_days": 288100,
+   "no_bar19_print": 3249,
+   "top_S_fifth_mean_S": 0.02045481,
+   "bottom_S_fifth_mean_S": -0.02526503,
+   "stocks_per_leg_median": 61.0,
+   "two_side_cost_bp_K1": 36.21504699,
+   "short_leg_easy_to_borrow_share": 0.99287204
+  }
+ }
+}
