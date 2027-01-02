@@ -1,16 +1,201 @@
 {
- "note": "ROT2 (owner yes 2026-11-18): per-account resource-skip share of signals (slots, buying power, per-setup cap, account halt, symbol crowding), current regime 11-17..11-18 (TSZ1 sizing + caps), research/crunch/w3_reps/recent_skips.txt. C3-ROT family caps apply only where resource_skip_frac > arena_rotation.min_resource_skip_frac (0.05). Refreshed by the Mon/Thu blocked-signal audit. Educational only - not financial advice.",
- "asof": "2026-11-18",
- "window": "2026-11-17..2026-11-18",
- "source": "research/crunch/w3_reps/recent_skips.txt",
+ "note": "ROT2 (owner yes 2026-11-18): per-account resource-skip share of Live signals (symbol crowding, per-setup cap, slots, buying power, account halt; NOT the per-setup -2R latch or the cost / spread / borrow filters), last sessions of journal run 1. C3-ROT family caps apply only where resource_skip_frac > arena_rotation.min_resource_skip_frac (0.05). crowding_held_by / lot_cap_held_by: own = only the skipped setup's own lots were in the way, other = another setup held a lot (display only; no rule change). python -m mcf.report.arena_resources. Educational only - not financial advice.",
+ "asof": "2026-12-31",
+ "window": "2026-12-24..2026-12-31",
+ "source": "Live: journal run 1 signals on the state branches (mcf/report/arena_resources.py)",
  "accounts": {
-  "testing": {"signals": 420, "resource_skips": 2, "resource_skip_frac": 0.005},
-  "testing2": {"signals": 1277, "resource_skips": 18, "resource_skip_frac": 0.014},
-  "explore1": {"signals": 286, "resource_skips": 7, "resource_skip_frac": 0.024},
-  "livelab": {"signals": 266, "resource_skips": 2, "resource_skip_frac": 0.008},
-  "testingd": {"signals": 486, "resource_skips": 1, "resource_skip_frac": 0.002},
-  "testinge": {"signals": 250, "resource_skips": 2, "resource_skip_frac": 0.008},
-  "testingf": {"signals": 571, "resource_skips": 5, "resource_skip_frac": 0.009},
-  "gen": {"signals": 494, "resource_skips": 5, "resource_skip_frac": 0.010}
+  "primary": {
+   "signals": 470,
+   "resource_skips": 5,
+   "resource_skip_frac": 0.0106,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {
+    "symbol crowding": 5
+   },
+   "crowding_held_by": {
+    "own": 4,
+    "other": 1,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 4,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {
+    "L3-gap-slope-fromopen-FD": 4,
+    "ST3-rsi5up-short-pm-t1s1-FD": 1
+   }
+  },
+  "testing": {
+   "signals": 246,
+   "resource_skips": 0,
+   "resource_skip_frac": 0.0,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {},
+   "crowding_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {}
+  },
+  "testing2": {
+   "signals": 593,
+   "resource_skips": 1,
+   "resource_skip_frac": 0.0017,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {
+    "symbol crowding": 1
+   },
+   "crowding_held_by": {
+    "own": 0,
+    "other": 1,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {
+    "GEN-261228-02-RSI7le20-SMA20slopege0p29-LATE-QQQdn-hold-long": 1
+   }
+  },
+  "explore1": {
+   "signals": 188,
+   "resource_skips": 1,
+   "resource_skip_frac": 0.0053,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {
+    "symbol crowding": 1
+   },
+   "crowding_held_by": {
+    "own": 0,
+    "other": 1,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {
+    "ST8-volspikedn-long-pm-t1s1-FD": 1
+   }
+  },
+  "livelab": {
+   "signals": 226,
+   "resource_skips": 0,
+   "resource_skip_frac": 0.0,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {},
+   "crowding_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {}
+  },
+  "testingd": {
+   "signals": 252,
+   "resource_skips": 2,
+   "resource_skip_frac": 0.0079,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {
+    "symbol crowding": 2
+   },
+   "crowding_held_by": {
+    "own": 0,
+    "other": 2,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {
+    "RW5-heat30-flowsell-rsi5pop-gapdn-short-FD-WB4": 2
+   }
+  },
+  "testinge": {
+   "signals": 530,
+   "resource_skips": 0,
+   "resource_skip_frac": 0.0,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {},
+   "crowding_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {}
+  },
+  "testingf": {
+   "signals": 602,
+   "resource_skips": 0,
+   "resource_skip_frac": 0.0,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {},
+   "crowding_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {}
+  },
+  "gen": {
+   "signals": 250,
+   "resource_skips": 3,
+   "resource_skip_frac": 0.012,
+   "window": "2026-12-24..2026-12-31",
+   "sessions": 5,
+   "by_reason": {
+    "symbol crowding": 3
+   },
+   "crowding_held_by": {
+    "own": 0,
+    "other": 3,
+    "unknown": 0
+   },
+   "lot_cap_held_by": {
+    "own": 0,
+    "other": 0,
+    "unknown": 0
+   },
+   "top_setups": {
+    "GEN-261125-07-Flow3ge1-MACDhlem0p078-Since950ATRlem0p25-LUNCH-QQQltm0p6-holdtr-short": 2,
+    "GEN-261125-08-MACDhlem0p12-BarRngATRge0p18-ADX7ge57-LAM-BRvwlt0p3-holdtr-short": 1
+   }
+  }
  }
 }
