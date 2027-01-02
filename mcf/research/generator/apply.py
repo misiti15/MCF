@@ -161,15 +161,18 @@ def spec_from_cfg(v: dict) -> Spec | None:
 
 # ------------------------------------------------------------------------------------------------ run
 def run(date: str, n: int = 10, apply: bool = False, n_specs: int = 3000, seed: int | None = None, workers: int = 3,
-        screen_workers: int = 4, log=print, panel=None, seeds: bool = True, discovery=None, min_long: int = 5) -> dict:
+        screen_workers: int = 4, log=print, panel=None, seeds: bool = True, discovery=None, min_long: int = 5,
+        tradability: bool = False) -> dict:
     """seeds: add the weekly Setup lab scan's replicated rules (seeds.py) to the pool; discovery: a path to a
-    discovery latest.json, or a loaded dict (default: origin/mcf-data:discovery/latest.json, fail soft)."""
+    discovery latest.json, or a loaded dict (default: origin/mcf-data:discovery/latest.json, fail soft).
+    tradability (WK-06, default off, REPORT ONLY): also build the TRAD1 masked pick list (tradability.py) into
+    rep["tradability"]; the picks, modules, config, registry and ledger stay on the current basis."""
     from . import data as D
     from . import seeds as SD
 
     t0 = time.time()
     seed = int(date.replace("-", "")) if seed is None else seed
-    P = panel if panel is not None else D.load(workers=workers, log=log)
+    P = panel if panel is not None else D.load(workers=workers, log=log, tradability=tradability)
     log(f"panel: {P.n} rows, {P.n_days} sessions ({time.time() - t0:.0f}s)")
     qtab = S.quantile_table(P, seed=seed)
     acct = load_account()
@@ -241,9 +244,63 @@ def run(date: str, n: int = 10, apply: bool = False, n_specs: int = 3000, seed: 
            "note": "Quick screen, open history only (train <= 2025-12, valid 2026-01..2026-10-07), costs in, "
                    "first qualifying bar per symbol-day, day-clustered t. No locked holdout; not a tested edge. "
                    f"{len(res)} configurations scored in this run. Educational only - not financial advice."}
+    if tradability:   # WK-06: report only, after the current-basis picks are final
+        try:
+            rep["tradability"] = _masked_list(P, specs, by_key, ranked, out, [p["key"] for p in picks], n, existing, prior_keys, months_mask,
+                                              min_long, screen_workers, seed_meta, log)
+        except Exception as e:   # noqa: BLE001 - the side-by-side list never stops a run
+            rep["tradability"] = None
+            rep["tradability_error"] = f"{type(e).__name__}: {e}"[:200]
+            log(f"tradability: masked list not built ({rep['tradability_error']})")
     if apply:
         _apply(date, rep, specs, acct)
     return rep
+
+
+def _masked_list(P, specs, by_key, ranked, out, out_keys, n, existing, prior_keys, months_mask, min_long, screen_workers,
+                 seed_meta, log) -> dict:
+    """WK-06 (report only): the same screen / tier / score / rank / overlap / min-long rules on the TRAD1 trades."""
+    from . import tags as TG
+    from . import tradability as T
+
+    etb, etb_note = T.etb_symbols()
+    T.prepare(P, etb, etb_note)
+    res_m = S.screen(P, specs, workers=screen_workers, log=log, trad=True)
+    ranked_m = S.rank(res_m)
+    picks_m = S.pick(P, by_key, ranked_m, n, existing, prior_keys, months_mask=months_mask, log=log,
+                     min_long=min_long, trad=True)
+    cur_keys = set(out_keys)
+    m_by_key = {r["key"]: r for r in res_m}
+    masked = []
+    for p in picks_m:
+        s = by_key[p["key"]]
+        stats = {k: v for k, v in p.items() if not k.startswith("_") and k != "name_tmp"}
+        if stats.get("overlap_with") == p["key"]:
+            stats["overlap_with"] = None
+        try:
+            stats["robust"] = S.robust_stats(P, s, trad=True)
+        except Exception as e:   # noqa: BLE001
+            stats["robust"] = {"source": "2-year screen (TRAD1 mask, LR8 basis)", "error": type(e).__name__}
+        masked.append({"key": p["key"], "display": display_name(s), "what": what(s), "spec": s.canon(),
+                       "seed": p["key"] in seed_meta, "also_current": p["key"] in cur_keys, "screen": stats})
+    m_keys = {p["key"] for p in masked}
+    for p, k in zip(out, out_keys):
+        mv = m_by_key.get(k) or {}
+        p["masked_view"] = {x: mv.get(x) for x in ("train", "valid", "per_day", "tier1", "score", "trad")}
+        p["also_masked"] = k in m_keys
+    t1_cur = {r["key"] for r in ranked if r["tier1"]}
+    sides = lambda L: {sd: sum(1 for p in L if p["spec"]["side"] == sd) for sd in ("long", "short")}   # noqa: E731
+    return {"config": T.CONFIG, "caveat": T.CAVEAT, "etb_note": etb_note, "source": "2-year screen",
+            "n_scored": len(ranked_m),
+            "summary": {"tier1_current": len(t1_cur), "tier1_masked": int(sum(r["tier1"] for r in ranked_m)),
+                        "tier1_current_kept": int(sum(1 for r in ranked_m if r["tier1"] and r["key"] in t1_cur)),
+                        "picks_on_both": int(sum(p["also_current"] for p in masked)),
+                        "sides_current": sides(out), "sides_masked": sides(masked),
+                        "prot17_current": int(sum(TG.prot17(p["spec"]) for p in out)),
+                        "prot17_masked": int(sum(TG.prot17(p["spec"]) for p in masked))},
+            "picks": masked,
+            "note": "REPORT ONLY (WK-06): seating, modules, config, registry and ledger use the current basis. "
+                    "picks[].masked_view = each seated pick's own stats under the mask."}
 
 
 def _apply(date: str, rep: dict, specs: list, acct: dict) -> None:

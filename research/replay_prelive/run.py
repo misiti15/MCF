@@ -244,6 +244,21 @@ def setup_row(L: pd.DataFrame, n_sessions: int) -> dict:
             "trades_per_session": r3(len(L) / max(1, n_sessions)), "win_rate": r3((L["r"] > 0).mean())}
 
 
+def signal_day_fields(L: pd.DataFrame, window_days: list[str], buckets: dict | None = None) -> dict:
+    """WK-06 (record only, weight 0): the sessions replayed, the sessions with >= 1 replay trade ("signal-days") and
+    their split by SPY day type (mcf/report/daytype.py cache docs/live/spy_daytypes.json: 09:50 -> close, up / flat /
+    down; no fetch here - sessions missing from the cache count as 'unknown')."""
+    from mcf.report import daytype as DTY
+    from mcf.research.generator.tags import day_type_split
+
+    sig = sorted({str(d)[:10] for d in L["day"]}) if len(L) and "day" in L else []
+    if buckets is None:
+        buckets = {d: v.get("bucket") for d, v in DTY._read_cache(DTY.CACHE).items()}
+    return {"window_days": [str(d)[:10] for d in window_days], "signal_days": sig,
+            "signal_days_by_day_type": day_type_split(sig, window_days, buckets),
+            "day_type_basis": "SPY 09:50 -> close, up > +0.3% / down < -0.3% (mcf/report/daytype.py); display only"}
+
+
 def commit() -> str:
     r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=10", "HEAD"], capture_output=True, text=True)
     return r.stdout.strip() or "unknown"
@@ -355,6 +370,7 @@ def main(argv=None):
                "flag": "late: post-start" if late else "pre-start",
                "engine": ENGINE, "commit": commit(), "params": PARAMS, "costs": "LR8 (research/replay_cal/score.py lots)",
                "skipped_sessions": skipped, "note": a.note, "weight": 0, "disclaimer": DISCLAIMER}
+        row.update(signal_day_fields(L[L["setup"] == sid] if len(L) else L, done_sessions[h]))   # WK-06 tags
         if (sid, row["batch"], row["window_from"], row["window_to"]) in have:
             log(f"record: {sid} already recorded for this batch and window; skipped (rows are never overwritten)")
             continue
