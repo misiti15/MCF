@@ -5,7 +5,7 @@ Educational only — not financial advice
 **Status: report + tags built (PR open, not merged); three switches wait as owner cards. No setup, seat, exit, sizing
 or live filter changed.**
 
-## What was built (code PR `claude/wk06-0102` → `claude/intraday-trading-system-witis4`)
+## What was built (code PR https://github.com/misiti15/MCF/pull/362, `claude/wk06-0102` → `claude/intraday-trading-system-witis4`, commit ddf40a982; full suite 1300 passed, 12 skipped)
 | Piece | Where | Default |
 |---|---|---|
 | Tradability mask TRAD1 (one configuration, PREREG.md, pushed before any run) | `mcf/research/generator/tradability.py`; `--tradability` flag | **OFF** |
