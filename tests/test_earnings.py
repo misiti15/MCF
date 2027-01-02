@@ -221,3 +221,35 @@ def test_saved_calendars_are_pruned(tmp_path):
         (d / f"{x}.json").write_text("{}")
     E._save_calendar(tmp_path, date(2027, 1, 4), {"A": ["2027-01-05"]}, date(2027, 1, 20))
     assert sorted(f.stem for f in d.glob("*.json")) == ["2026-12-20", "2027-01-04", "notes"]
+
+
+def test_slow_but_working_day_keeps_the_full_nasdaq_list(tmp_path, monkeypatch):
+    """Re-review: 12 s per request (pre-fault days took up to 83 s for the window) must still give the full Nasdaq list
+    under the default budget; the look-ahead runs only while AHEAD_MIN_S is left after the window."""
+    monkeypatch.setattr(E, "_alpaca_news", lambda syms, a, b: (_ for _ in ()).throw(AssertionError("no fallback")))
+    clk, calls = _Clock(), []
+
+    def slow(url):
+        calls.append(url.rsplit("=", 1)[1])
+        clk.t += 12
+        return {"data": {"rows": [{"symbol": "GH"}] if calls[-1] == "2027-01-14" else [{"symbol": "ZZZ"}]}}
+
+    r = E.blackout(date(2027, 1, 8), ["GH", "ZZZ"], 4, tmp_path, get=slow, log=lambda *a: None, clock=clk)
+    assert r["source"] == "nasdaq" and r["complete"] and r["symbols"]["GH"] == ["2027-01-14"]
+    assert len(r["symbols"]["ZZZ"]) == 8                                  # every window date answered
+    # the window took 108 s; 102 s were left (>= AHEAD_MIN_S), so the look-ahead ran until the budget stopped it (the
+    # fake request ignores the deadline; the real _http_get shrinks its timeout to the time left)
+    assert len(calls) > 9 and clk.t <= E.BUDGET_S + 12
+    assert (tmp_path / E.CAL_DIR / "2027-01-08.json").exists()
+
+
+def test_look_ahead_is_skipped_when_the_window_used_most_of_the_budget(tmp_path):
+    clk, calls = _Clock(), []
+
+    def slow(url):
+        calls.append(url)
+        clk.t += 20
+        return {"data": {"rows": [{"symbol": "GH"}]}}
+
+    r = E.blackout(date(2027, 1, 8), ["GH"], 4, tmp_path, get=slow, log=lambda *a: None, clock=clk)  # 180 s window
+    assert r["source"] == "nasdaq" and r["complete"] and len(calls) == 9   # 30 s left < AHEAD_MIN_S: no look-ahead

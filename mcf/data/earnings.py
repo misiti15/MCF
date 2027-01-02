@@ -33,8 +33,8 @@ BACKOFF = 3
 HORIZON = 10          # EARNFIX: on a good day also fetch this many weekdays past the window (the carried calendar)
 CARRY_DAYS = 14       # EARNFIX: a saved calendar older than this (calendar days) never stands in
 KEEP_DAYS = 21        # EARNFIX: saved calendars older than this are deleted when a new one is saved
-BUDGET_S = 90         # EARNFIX: wall-clock cap on all Nasdaq requests of one blackout() call, then fall back at once
-AHEAD_MIN_S = 30      # EARNFIX: the look-ahead runs only with at least this much of the budget left
+BUDGET_S = 210        # EARNFIX: wall-clock cap on all Nasdaq requests of one blackout() call, then fall back at once
+AHEAD_MIN_S = 60      # EARNFIX: the look-ahead runs only with at least this much of the budget left (after the window)
 REUSE_DAYS = 2        # EARNFIX: a calendar saved <= this many days ago that reaches far enough ahead skips the look-ahead
 NEWS_PAGE_LIMIT = 1000  # EARNFIX: items per 50-symbol news request; alpaca-py pages internally (50 per page)
 CAL_DIR = "earnings_cal"
