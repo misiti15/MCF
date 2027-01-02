@@ -27,7 +27,8 @@ Rule changes inside the Live window (10-29..12-31): LR8 cost booking from 11-12;
    the same share of movers as on other days — **5.3% of all movers (37 of 700), 8.8% of tradable ones (60 of 682)** vs
    5.6–6.1% / 8.4–9.7% — but **earns less per catch and pays more on the wrong side**: +18.3R captured in 14 sessions
    (+1.3R a session; flat +2.4R, gap-down +3.3R), wrong-side lots on catalogue movers −78R (all) / −137R (tradable).
-   Shorts: 5.4% caught, +6.2R captured, −51R wrong side. Before ARENA (9 sessions) 4.7% / +7.6R; from 12-02 (5 sessions)
+   By mover side: names that FELL — 5.4% caught, shorts captured +6.2R, while the book's LONG lots on those names lost
+   −51R; names that ROSE — 5.1% caught, +12.1R, short lots on them −27R. Before ARENA (9 sessions) 4.7% / +7.6R; from 12-02 (5 sessions)
    6.4% / +10.7R. Catchers before 12-03 (setup names stored only then): GEN shorts 9 moves +2.2R, CWT14 6 moves +1.1R,
    GEN longs 2 (+1.4R), LD / NS1 / LIQ longs 5 (+1.6R); the most frequent was
    `GEN-261023-03-RSI5le13-VWAPatrlem0p34-OPEN-BRvwgt0p6-holdtr-short` (4 moves on 3 sessions, +2.0R). Misses: no setup
@@ -75,8 +76,9 @@ would add ~2–5 points of capture at a net loss: more capture is not more R, th
   "it is a gap-up day"** — the day type is worth ≤ 0.08R. (A day-type switch on existing setups is a guarded category,
   rule 26; prior: P2 "0 of 67 setups positive on gap-up days in both halves", GUD1 −0.042R; not tested here.)
 - Optimistic salvage (observations only, not tested, no proposal): (a) the live gap-up shortfall is mostly R per catch and
-  wrong-side lots (−51R on shorts against +6R captured), i.e. an exit / side problem on names that gapped with the index,
-  not a coverage problem — the weekend WK items on the afternoon short book look at the same leak from the other end;
+  wrong-side lots — the largest piece is LONG lots in names that then fell (−51R, against +6R captured by shorts on the
+  same movers; short lots in risers −27R): a side problem on names that gapped with the index, not a coverage problem.
+  Worth one descriptive follow-up (which long setups buy gap-up-day fallers), no rule change implied;
   (b) 172 of 700 gap-up movers were earnings-blackout names (C3-EARN, already queued); (c) the fade of > 4% gappers is
   positive before costs in all three splits (+0.29 / +0.02 / +0.00R) only because of single sessions — a re-test would
   need the earnings calendar and its own pre-registration, and the B6 big-event-gap FAIL (Kestrel) argues against it.
