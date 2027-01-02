@@ -253,6 +253,15 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
   open + LR8, −0.287R at the quote (2,038 trades, 52 sessions, w/o top 2 −0.323, t −4.37). Not a correction factor
   for stock short lists. (kestrel/runs/2027-01-01-KH-short-restriction-ceiling/NOTES.md §1 item 5, §5; SKEPTIC_STATS.md F1-F5; SKEPTIC_LEAK.md findings 2-4)
 
+- 2027-01-02: How MANY big moves a session will hold is rankable at 09:50, and the first-20-minute busy-name count
+  does it alone: rank correlation with the actual count 0.50 (all names) / 0.64 (stock-specific, SPY removed) on 141
+  holdout sessions (88 2-year history bars + 53 Live session bars; bar-built counts, no trade R); a 34-fact ridge
+  reaches 0.62 / 0.78 but does not beat that count on error by the bar (MAE ratio 1.000, day t −0.00; 0.899, day t
+  1.51, w/o best day and w/o top 2 positive, best-day share 15%). It is not index volatility restated (partial rank
+  correlation 0.51 / 0.68 given SPY range facts). Earnings count, FOMC and calendar flags add nothing. KH-08 FAIL by
+  the letter (59 configurations, holdout once). A count forecast only: never a switch, sizing dial or cap (rule 26).
+  (kestrel/runs/2026-12-31-KH-move-rich-days/NOTES.md §1-§4)
+
 ## 5. Families and ideas that failed (do not repeat without a new mechanism)
 - Up-day long mechanisms: 0/16 and 0 of 3,358 configs. (upday_1127, upday_1218)
 - Up-day shorts: the 6 profitable pool shorts were a few market-reversal days; no factor makes an up-day short pay.
@@ -755,7 +764,8 @@ Numbers are Live (paper) after LR8 costs unless the line names another source (d
    only entry friction ranks inside setups, no R, no winners; the yardstick itself needs a shared-tape fix: KM-19..KM-22)
 4. Do catalysts that arrive DURING the session (news, filings, crypto shocks) give direction that pre-open
    catalysts did not? (KH-02, KH-03, KH-07)
-5. Can we forecast how many big moves a day will have (move-rich days) without a day-type switch? (KH-08)
+5. Can we forecast how many big moves a day will have (move-rich days) without a day-type switch? (KH-08 done 01-02: yes to a rank
+   correlation of 0.50 / 0.64 from the first-20-minute busy-name count alone; extra facts add nothing by the bar)
 6. Are our t-stats honest given shared days across setups, and how many leaderboard records survive a haircut?
    (KQ-02, KQ-03, KQ-06)
 7. Up-day shorts (owner 12-22): what do the catalogue's big down-moves on up days have in common at 09:50/10:30? (KH-06 done 12-31: the same marks as
