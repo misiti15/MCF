@@ -1,0 +1,119 @@
+{
+ "id": "WK-01",
+ "title": "Overdue weekly review (holiday Fridays 12-25 and 01-01) and RW7: run it now on data through 12-31, and does RW7 go to the Graveyard?",
+ "question": "Two picks on one card. (1) FRIDAY-DATE: run the holiday-week review now on data through 12-31 (effective Monday 01-04), or wait for Friday 01-08? (2) RW7-REEVAL: move RW7-gapdn-bounce-early-short-FD (Testing F) to the Graveyard, or keep it? Each pick can carry a comment or condition.",
+ "recommendation": "Run the review now and move RW7 to the Graveyard: it is −121.6R on 1,568 Live lots (day t −2.51), worse with the market taken out (avg −0.145 vs −0.078, day t −4.95), and it lost 95.8R in the 11 sessions after your 12-11 condition was met.",
+ "options": [
+  {
+   "code": "WK-01 run+GY",
+   "label": "Run the review now (effective Mon 01-04), RW7 to the Graveyard"
+  },
+  {
+   "code": "WK-01 run+keep",
+   "label": "Run the review now, keep RW7 in Testing F"
+  },
+  {
+   "code": "WK-01 wait",
+   "label": "Wait for Friday 01-08 (everything plays as it is next week)"
+  },
+  {
+   "code": "WK-01 wait+GY",
+   "label": "Wait for 01-08 for the rest, but move RW7 to the Graveyard now"
+  }
+ ],
+ "comment_allowed": true,
+ "chart": {
+  "type": "bar",
+  "title": "RW7 (Testing F) R per session since the 12-11 'Keep it' tap — Live, LR8 costs in",
+  "x_label": "session",
+  "y_label": "R",
+  "labels": [
+   "12-11",
+   "12-14",
+   "12-15",
+   "12-16",
+   "12-17",
+   "12-18",
+   "12-21",
+   "12-22",
+   "12-23",
+   "12-24",
+   "12-28",
+   "12-29",
+   "12-30",
+   "12-31"
+  ],
+  "series": [
+   {
+    "name": "Raw R",
+    "data": [
+     -3.6,
+     18.3,
+     11.3,
+     -4.5,
+     -7.9,
+     -3.5,
+     -3.6,
+     -13.1,
+     -8.8,
+     -0.3,
+     -2.3,
+     -11.4,
+     -0.7,
+     -39.6
+    ]
+   },
+   {
+    "name": "Market-adjusted R",
+    "data": [
+     -1.9,
+     -0.5,
+     2.2,
+     2.7,
+     3.6,
+     -2.2,
+     -3.3,
+     -4.8,
+     -1.5,
+     -0.4,
+     3.1,
+     -9.1,
+     -1.7,
+     -19.3
+    ]
+   }
+  ],
+  "annotations": [
+   {
+    "at": "12-15",
+    "text": "condition met (12-14, 12-15 green)"
+   },
+   {
+    "at": "12-22",
+    "text": "next 5 sessions: 0 of 5 green"
+   }
+  ]
+ },
+ "numbers": [
+  "RW7 whole Live record: 1,568 lots / 55 days, −121.6R, avg −0.078, w/o best day −0.107, w/o top 2 −0.132, day t −2.51, shrunk −0.080, last 10 sessions −91.3R; best-day share n/a (total below 0)",
+  "RW7 market-adjusted: avg −0.145, w/o best day −0.149, w/o top 2 −0.153, day t −4.95",
+  "12-11 condition: 12-14 +18.3R and 12-15 +11.3R were green (adjusted −0.5 / +2.2); next 5 sessions 0 of 5 green (−32.7R); 6 sessions since 0 green (−63.1R); 11 sessions −95.8R raw, −32.9R adjusted",
+  "Review lists on data through 12-31: FOOTRACE-EXIT 4 (RW7-FD in F, ST7-rsi50dn-long-pm-t1s1-FD-WB1 in G, CWT14-failbrk-orl-p10-long-WB5 in D, GEN-261125-09 in Gen), RETIRE-R3 7 (all Graveyard), GY-LIFE archive 1 (GEN-261029-03)",
+  "Market-adjusted check: 11 of 11 listed names stay negative with the market taken out",
+  "Rule changes inside the record: ARENA-U2 from 12-02 (−2R per-setup stop, 0.15R cost filter, 1R = 0.125%), HALT-SCALE 12-03, ROT-B8 / ACCEL-K12 12-28, EXT-SL-1229 12-30",
+  "Honest size: RW7 alone is about −2.7R per session since 12-03 (not a promise); GW8 SIMULATED removal from 12-21 turns 2 near-flat days green and leaves 12-31 deep red"
+ ],
+ "if_yes": "After-hours PR (not applied now): listed moves as the rules say, RW7 switched off in Testing F in the same change as its Graveyard move, ledger entries, assignments.json regenerated, then a seat audit for the freed seats (F, G, D, Gen). The GEN names leave only with your consent (rule 20).",
+ "evidence_files": [
+  "research/week_review_1231/kq12/TABLE.md",
+  "research/week_review_1231/kq12/out/table.csv",
+  "research/week_review_1231/kq12/out/rw7_sessions.csv",
+  "research/week_review_1231/wk01/footrace.json",
+  "research/week_review_1231/wk01/arena_reps.json",
+  "research/bdi/greenweek_0102/reddrag/NOTES.md",
+  "research/week_review_1231/REVIEW.md"
+ ],
+ "conflict_note": "Two earlier statements may conflict with a yes, so this is asked first. (a) The weekly review (FOOTRACE-EXIT, RETIRE-R3, GY-LIFE) is a Friday-after-close item (owner 2026-11-19 / 11-20); 12-25 and 01-01 were holidays, so a run this weekend on data through 12-31 is off the Friday window. (b) Moving RW7 replaces your provisional 12-11 'Keep it' tap, whose condition was 'needs green 12-14 and 12-15': both were green, the follow-on bar (3 of the next 5 green) was missed 0 of 5, and whether a miss means 'move' or 'ask again' is your call. This is a rule-based review item, not a losing-day ask (owner 2026-11-23). Replaces the open FRIDAY-DATE and RW7-REEVAL cards. Nothing is applied without your answer; with no answer before Monday 08:35 ET every listed setup plays as it is.",
+ "source": "Live (journal run 1, all accounts, identical signals once), LR8 R after costs, through 2026-12-31. Market-adjusted R per mcf/analytics/madj.py: a measurement, not a rule.",
+ "disclaimer": "Educational only — not financial advice"
+}
