@@ -244,6 +244,33 @@ def setup_row(L: pd.DataFrame, n_sessions: int) -> dict:
             "trades_per_session": r3(len(L) / max(1, n_sessions)), "win_rate": r3((L["r"] > 0).mean())}
 
 
+DEADLINE_ET = "09:00"            # WK-08 (2027-01-02): the record should exist before 09:00 ET of the first live session
+CPU_MIN_PER_SESSION = 10.0       # measured: ~10 CPU-minutes per account-session on the full universe
+SETUP_MIN = 5.0                  # install, packs, priors
+
+
+def timing(now, live_start) -> dict:
+    """When a row is written, relative to the batch's first live session (record only; nothing is blocked).
+    flag: `pre-start` before the live-start day, `late: post-start` on or after it (unchanged).
+    before_0900_et: written before 09:00 ET of the live-start day - the deadline a pre-live record should meet."""
+    ts = pd.Timestamp(now)
+    ts = (ts.tz_localize("UTC") if ts.tzinfo is None else ts).tz_convert(NY)
+    start = pd.Timestamp(f"{pd.Timestamp(str(live_start)).date()} {DEADLINE_ET}", tz=NY)
+    return {"flag": "late: post-start" if ts.date() >= start.date() else "pre-start",
+            "recorded_et": ts.strftime("%Y-%m-%d %H:%M ET"), "before_0900_et": bool(ts < start)}
+
+
+def eta(now, live_start, todo: int, jobs: int) -> dict:
+    """Estimated finish of `todo` account-sessions at `jobs` in parallel, and the latest start that still meets the
+    09:00 ET deadline. An estimate for the start-of-run warning only; the run goes ahead either way."""
+    ts = pd.Timestamp(now)
+    ts = (ts.tz_localize("UTC") if ts.tzinfo is None else ts).tz_convert(NY)
+    need = pd.Timedelta(minutes=SETUP_MIN + CPU_MIN_PER_SESSION * -(-int(todo) // max(1, int(jobs))))
+    start = pd.Timestamp(f"{pd.Timestamp(str(live_start)).date()} {DEADLINE_ET}", tz=NY)
+    return {"minutes": round(need.total_seconds() / 60), "finish_et": (ts + need).strftime("%Y-%m-%d %H:%M ET"),
+            "latest_start_et": (start - need).strftime("%Y-%m-%d %H:%M ET"), "on_time": bool(ts + need <= start)}
+
+
 def signal_day_fields(L: pd.DataFrame, window_days: list[str], buckets: dict | None = None) -> dict:
     """WK-06 (record only, weight 0): the sessions replayed, the sessions with >= 1 replay trade ("signal-days") and
     their split by SPY day type (mcf/report/daytype.py cache docs/live/spy_daytypes.json: 09:50 -> close, up / flat /
@@ -319,6 +346,13 @@ def main(argv=None):
     runs = Path(a.runs) / tag
     jobs = [dict(account=acct, day=str(d), setups=sorted(ids), blocks={i: blocks[i] for i in ids if i in blocks},
                  out=str(runs / acct / str(d))) for acct, ids in sorted(by_acct.items()) for d in days]
+    todo = sum(1 for j in jobs if not (Path(j["out"]) / "stats.json").exists())
+    e = eta(datetime.now(timezone.utc), live_start, todo, a.jobs)
+    log(f"timing: {todo} account-sessions at {a.jobs} jobs ~ {e['minutes']} min, estimated finish {e['finish_et']}; "
+        f"deadline {DEADLINE_ET} ET on {live_start} (latest start {e['latest_start_et']})")
+    if not e["on_time"]:
+        log(f"timing: LATE START - the record will land after {DEADLINE_ET} ET of the live start; it is still written "
+            f"(record only). Start the replay from the batch's branch before the merge (RUN.md 'When').")
     run_all(jobs, a.jobs)
 
     import score
@@ -354,7 +388,7 @@ def main(argv=None):
                 x = json.loads(line)
                 have.add((x.get("setup"), x.get("batch"), x.get("window_from"), x.get("window_to")))
     now = datetime.now(timezone.utc)
-    late = now.astimezone(__import__("zoneinfo").ZoneInfo(NY)).date() >= pd.Timestamp(live_start).date()
+    when = timing(now, live_start)
     done_sessions = {acct: [str(d) for d in days if (runs / acct / str(d) / "stats.json").exists()] for acct in by_acct}
     for sid, acct in sorted(setups.items(), key=lambda kv: kv[0]):
         h = host_of[sid]
@@ -367,7 +401,7 @@ def main(argv=None):
                "sessions_wanted": a.sessions, "sessions_failed": len(days) - n_ok,
                **setup_row(L[L["setup"] == sid] if len(L) else L, n_ok),
                "planned_live_start": str(live_start), "run_date": now.strftime("%Y-%m-%dT%H:%MZ"),
-               "flag": "late: post-start" if late else "pre-start",
+               "flag": when["flag"], "recorded_et": when["recorded_et"], "before_0900_et": when["before_0900_et"],
                "engine": ENGINE, "commit": commit(), "params": PARAMS, "costs": "LR8 (research/replay_cal/score.py lots)",
                "skipped_sessions": skipped, "note": a.note, "weight": 0, "disclaimer": DISCLAIMER}
         row.update(signal_day_fields(L[L["setup"] == sid] if len(L) else L, done_sessions[h]))   # WK-06 tags
