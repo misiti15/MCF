@@ -74,7 +74,7 @@ jobs:
           cache: pip
 
       - name: Install
-        run: pip install -q -e .
+        run: pip install -q -e ".[alpaca]"   # EARNFIX: requests + alpaca-py, so the earnings blackout applies here
 
       - name: Check out state branch (mcf-data-options-watch)
         run: |
